@@ -1,0 +1,7 @@
+A20 verified, corrupted row rejected
+T8 output 2 counts 136 135 136 135 135 135 135 135 135
+T8 max above 4 18, nonresets 48
+T4 reset and three suffixes verified
+A16 period 4 34697
+A20 period <=4 555106
+T16 input 4 output <=2 34692

@@ -1,0 +1,17 @@
+# Findings and status
+
+Version 0.1.0. The original files are in [research](../research/). This ledger distinguishes changes to the proof from remaining source work. No independent referee has reviewed this revision.
+
+| ID | Question or change | Disposition |
+| --- | --- | --- |
+| F1 | Original G8 compares words as long as $2D$. The pair estimate only covers length $D$. Can one condition on a first successful test? | The original compression works. The revision uses a shorter spacing and the second square estimate. At $j=d/2-1$ the cut is still $2d$, and at the first hit the shortened length is at most $D$. Conditioning specifies only positions at or above the cut. See [G8](../manuscript/laver-geometry.pdf#page=7). |
+| F2 | Original G14 argues from finite truncations to infinitely many high bits. | The tests below each truncation suffice for descent. On their common event the same bound holds on a cofinal sequence for every fixed cut. Monotonicity fills intervening lengths. The four extra bits are independent. See [G14](../manuscript/laver-geometry.pdf#page=11). |
+| F3 | A finite output action valid at a single level does not automatically give arbitrary-level square estimates. | [G §3](../manuscript/laver-geometry.pdf#page=4) now proves the weak inequality at arbitrary levels and isolates the strict case at $D+1$. It derives the carry step, including the negated column, and the induction triples. This adaptation of Hu's proof deserves separate review. |
+| F4 | The original checking program was unavailable. | K1 and K2 are new implementations. The period-four count 34697 and the byte counts agree with the originals. The revised inequalities use additional level-20 counts. This establishes no identity with the missing program. |
+| F5 | A delay of one partial revolution might enter the reduction in B5. | The product of the other strands has its new value immediately after the selected pass. Before the selected strand next reaches the front, each remaining crossing preserves the product of those other strands or leaves the passing color unchanged. The revised proof spells out the timing. Small examples check the selected position as well as the time. |
+| F6 | Which external results are available in final editions? | S1 uses the journal PDF and S2 has a published formulation there. Final-edition and correction checks for the original Dougherty papers, Dougherty–Jech and Dehornoy have not all been completed. Hu's reflection and program results are preprint inputs and explicitly assumed. There is no Protocol_A completion claim. |
+| F7 | Scope of the motivating questions | The limiting law and braid bounds are proposed results. Neither efficiency of individual frequency computation nor the generator-pair extremality problem is settled. Priority has not been established. |
+
+The [Lean supplement](../formal/README.md) checks the finite conditioning step of F1 assuming the two square bounds, and proves the width reduction of F5 for all starting positions. F2 and F3 remain paper arguments. The proof of the two mixed-block estimates in F3 is the main missing finite input for the Lean probability recurrence.
+
+The current author pass covers the arguments and dependencies in [CLAIMS.md](CLAIMS.md). The highest-value next checks are the full-block entry computation in G §3, the new recurrence constants, the conditional probability estimate for the last byte and the moving suffix test in B6.

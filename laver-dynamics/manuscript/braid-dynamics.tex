@@ -1,0 +1,663 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.96in,headheight=14pt,headsep=18pt,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\crit}{\operatorname{cr}}
+\date{December 19, 2026. Version 0.1.0}
+\thanks{Research draft. Rewritten with ChatGPT from the supplied working
+note. The accompanying research guide records the revisions, finite
+checks and open source checks.}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\axis}{\mathcal X}
+\begin{document}
+\title[Full twists in Laver tables]
+{Full twists and survival times in Laver tables}
+\keywords{Positive braids, Laver tables, left distributivity,
+arithmetic reflection}
+\begin{abstract}
+Color the strands of a positive braid by a finite Laver table. A
+crossing replaces $(a,b)$ by $(a*b,a)$. We show that the worst
+number of full twists needed to leave at most one nonzero color
+is the same on every number of strands greater than one. The
+surviving color and its position are explicit. On the inverse limit,
+full twists converge uniformly to a retraction onto the coordinate
+axes. We also bound the length of arbitrary words with no zero
+output and the sizes of positive braid orbits. For each fixed width
+the divergence of any of these three quantities is
+equivalent to unboundedness of the first-row periods.
+\end{abstract}
+\maketitle
+
+\section{How long can colors survive?}
+
+A full twist on a hundred strands makes $9900$ crossings. On two
+strands it makes two. We shall see that in the worst case the same
+number of full twists suffices to concentrate all the nonzero color
+on one strand. The reason is that once we choose the first strand of least valuation,
+the other ninety-nine can be treated as a single color.
+
+Write $A_m$ for the classical Laver table with $2^m$ elements, $m\ge1$,
+using residues modulo $2^m$ with $0$ last. Thus
+\[
+ a*1=a+1,\qquad a*(b*c)=(a*b)*(a*c),\qquad 0*a=a,\qquad a*0=0.
+\]
+On $N\ge2$ strands the positive crossing $\sigma_i$ replaces entries
+$i,i+1$ by
+\[
+                         R(a,b)=(a*b,a).
+\]
+Read a word from left to right. Disjoint crossings commute. The two
+sides of the braid relation on $(a,b,c)$ give the same triple
+$(a*(b*c),a*b,a)$ by left distributivity. This is the familiar
+Hurwitz action of the positive braid monoid $B_N^+$ \cite{D}.
+
+\subsection*{Arbitrary words}
+Write $T_N(m)$ for the greatest length of a word for which some
+initial coloring has no zero in the output. One zero always survives
+as a zero since crossing a zero just interchanges the two entries.
+Thus the same condition holds at every earlier time. Let $L_N(m)$
+be the largest orbit size of a coloring under all positive words,
+including the empty word. Van Name \cite{V} asked for bounds and the
+strength of the divergence assertion. His $T(n,m)$ and $L(m,n)$ are
+our $T_{n+1}(m)$ and $L_{n+1}(m)$.
+
+\subsection*{Full twists}
+Let $F_N$ be the operator of the full twist
+$(\sigma_1\cdots\sigma_{N-1})^N$. Let $\axis_N$ be the union of the
+coordinate axes, consisting of the tuples with at most one nonzero
+entry. Write $\tau_N(m)$ for the least $t$ for which $F_N^t$ has
+image in $\axis_N$. A full twist fixes every point of $\axis_N$.
+
+\subsection*{One scale for both problems}
+Let $p_m$ be the period of row $1$ and put
+\[
+ q(k)=\min\{m\ge1:p_m\ge2^k\},\qquad Q_0=1,\qquad
+ Q_{r+1}=q(Q_r),\qquad d_m=\min\{r:Q_r>m\}.
+\]
+An empty minimum in $q$ is $\infty$, which remains $\infty$ on
+iteration. The number $d_m$ is always finite and can be computed
+in $A_m$ alone. Denote unboundedness of the periods by $\LT$.
+
+\begin{theorem}\label{main}
+For every $N\ge2$ and $m\ge1$, putting $d=d_m$, we have
+\begin{align}
+ \left\lceil\frac{d+1}{2}\right\rceil
+       &\le \tau_N(m)=\tau_2(m)=\left\lceil\frac{T_2(m)+1}{2}\right\rceil
+       \le d, \label{mainfull}\\
+ \lfloor N/2\rfloor(d-1)
+       &\le T_N(m)\le (N!)^{2d}-1. \label{mainsurv}
+\end{align}
+For each fixed $N$, unboundedness of the periods is equivalent to
+each of $\tau_N(m)\to\infty$, $T_N(m)\to\infty$ and $L_N(m)\to\infty$.
+\end{theorem}
+
+The first few $Q_r$ are $1,2,3,5,q(5)$, since the first-row periods
+at levels $1$ through $5$ are $1,2,4,4,8$. Thus \emph{four full twists
+leave at most one nonzero color, in every width and for every input,
+at every order $m<q(5)$}. The assertion about arbitrary words is
+different. A word can avoid a full twist for its entire length.
+For it we follow a strand of minimum valuation and record what the
+colors on its left do to successive points in its critical sequence.
+
+For orientation, the following small examples use all colorings.
+A dash marks an uncomputed entry. Levels $2$ and $3$ have the same
+two-strand survival time but different three-strand times.
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+$m$ & $p_m$ & $d_m$ & $\tau_2(m)$ & $T_2(m)$ & $T_3(m)$ & $T_4(m)$\\
+\midrule
+1&1&1&1&0&0&0\\
+2&2&2&2&2&4&7\\
+3&4&3&2&2&6&10\\
+4&4&3&3&4&7&---\\
+5&8&4&3&4&---&---\\
+6&8&4&3&4&---&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{finite.py} computes the last three columns by
+taking the longest path in the directed graph of tuples without
+zero. Theorem~\ref{main} implies this graph has no cycle. The table
+plays no role in the proof.
+
+The companion paper \emph{Random endomorphisms of Laver tables and
+the geometry of their images} identifies $2^{Q_r}$ as the least
+size of a finite faithful monogenic shelf admitting $r+1$ strict
+image drops. In particular $d_m$ is exactly the largest number
+of such drops in $A_m$. We give the braid argument independently.
+The comparison between an arbitrary ordered pair and the generator
+pair in \cite{VF} remains open here. We make no claim of priority.
+
+\section{The action on the levels}
+
+Let $\crit a$ be the $2$-adic valuation of $a$ capped at $m$, including
+$\crit 0=m$. Denote the action on levels by a hat,
+\[
+       \widehat a(s)=\crit(a*2^s)\qquad(0\le s\le m).
+\]
+Recall the standard facts about rows \cite[\S3, Proposition 3.2]{DJ}.
+At level $l$ each row has period $2^{e_l}$, vanishes exactly at
+multiples of that period, and is injective on one period. For the
+successive reductions of a fixed row, $e_0=0$ and each increment is
+zero or one. Here $A_0$ is the singleton. Reduction is a homomorphism.
+
+\begin{lemma}\label{action}
+The map $\widehat a$ fixes the levels below $\crit a$, moves all
+levels from $\crit a$ through $m-1$ strictly upwards, and is strictly
+increasing until it attains $m$. We have
+\begin{equation}\label{transport}
+ \crit(a*b)=\widehat a(\crit b),\qquad
+ \widehat{a*b}(\widehat a(s))=\widehat a(\widehat b(s)).
+\end{equation}
+The row product $a\circ b=a*(b+1)-1$ is associative with identity
+$0$, and
+\begin{equation}\label{compose}
+\begin{gathered}
+ (a\circ b)*z=a*(b*z),\qquad
+ a\circ b=(a*b)\circ a,\qquad a*(b\circ c)=(a*b)\circ(a*c),\\
+ \widehat{a\circ b}=\widehat a\circ\widehat b,\qquad
+ \crit(a\circ b)=\min(\crit a,\crit b).
+\end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The valuation of $a*b$ is the last $l\le m$ for which $e_l\le\crit b$.
+This proves the first identity and strict increase before saturation,
+since the exponents grow in steps of at most one. A zero row index at
+level $l$ gives the identity map there and hence $e_l=l$. A nonzero
+row index gives $e_l<l$, since its entries on a period increase from
+$a+1$ to $0$ in the order with zero last, using the reduced $a$.
+Applying these facts at $l=s+1$ proves the assertions about fixed
+points and motion. Left distributivity applied to $a*(b*2^s)$ gives
+the second identity of \eqref{transport}.
+
+Left translations are endomorphisms, determined by their value at
+the generator $1$. Composing two gives the left translation with
+index $a*(b+1)-1$. The map from indices to translations is injective,
+so composition gives associativity and the identity. Left distributivity
+gives $a\circ b=(a*b)\circ a$. For the other mixed law use descending
+induction on $b$ with $0$ last, as in \cite[\S3]{DJ}. The case $b=0$
+is immediate. For $b\ne0$ we have $b*c>b$ in that order, so
+\[
+ a*(b\circ c)=a*((b*c)\circ b)=(a*(b*c))\circ(a*b)
+                 =(a*b)\circ(a*c).
+\]
+The action of the product on levels
+follows by applying the first identity of \eqref{transport} twice,
+and its first moved point is the earlier of the two first moved points.
+\end{proof}
+
+\begin{lemma}\label{orbit}
+Put $j=\widehat 1$ and $\kappa_i=j^i(0)$ in the current table. Then
+\[
+ \kappa_i=\min(m,Q_i-1),\qquad
+ d_m=\min\{i:\kappa_i=m\},\qquad
+ \widehat a^{\,i}(\crit a)=\widehat{a-1}(\kappa_i)\ge\kappa_i .
+\]
+Moreover every term $w$ on the generator $1$ of binary depth at most
+$i$ has $\crit w\le\kappa_i$. Equality is attained by the right comb
+$w_0=1$, $w_{i+1}=1*w_i$.
+\end{lemma}
+
+\begin{proof}
+For $s<m$, the last level at which the period of row $1$ divides
+$2^s$ is $\min(m,q(s+1)-1)$. This gives the formula for $\kappa_i$
+by induction, with $j(m)=m$. Since $j$ moves every point below $m$,
+this also proves finiteness of $d_m$. The identity $a=(a-1)*1$
+and \eqref{transport} give the assertion for an arbitrary color.
+
+For the depth argument compare \cite[Lemma 2.7 and Theorem 4.4]{DJ}.
+Count the generator as depth zero. For a term $w$ of depth at most
+$i$, we claim $\widehat w(\kappa_r)=\kappa_{r+1}$ whenever $r\ge i$.
+This holds for $1$. If $w=u*v$ and $r\ge i\ge1$, both children take
+$\kappa_{r-1}$ to $\kappa_r$. Hence
+\[
+ \widehat w(\kappa_r)
+ =\widehat{u*v}(\widehat u(\kappa_{r-1}))
+ =\widehat u(\widehat v(\kappa_{r-1}))=\kappa_{r+1}.
+\]
+In particular $w$ moves $\kappa_i$ if it is below $m$. The right
+comb has valuation $\kappa_i$ by \eqref{transport}.
+\end{proof}
+
+Every output from the all-$1$ input after $r$ crossings has depth at
+most $r$. Thus no positive word of length less than $d_m$ can give
+a zero on this input. Conversely $\sigma_d\cdots\sigma_1$ produces
+$w_d$ in its first position on $d+1$ strands. This first output is
+zero simultaneously on \emph{every} constant input, since the left
+translation by $a-1$ takes $1$ to $a$ and fixes zero. This proves
+the exact minimum length for producing such a zero when the number
+of strands is unrestricted.
+
+\section{A full twist on any number of strands}
+
+The product of the entries in their current order under $\circ$ is
+invariant under every crossing by \eqref{compose}. Follow individual
+strands. The strand initially on the left at a crossing moves to the
+right with its color unchanged. The other strand moves left with
+valuation weakly increased. Mark the earliest initial strand $W$
+of minimum valuation $p$. Until the end its valuation is $p$ and
+all strands on its left have valuation strictly greater than $p$,
+provided $p<m$. Indeed whenever $W$ moves left the other color
+fixes $p$, and whenever $W$ moves right the other strand acquires
+valuation strictly above $p$. The case $p=m$ is stationary.
+
+\begin{lemma}\label{two}
+For $a,b$ with $\crit a=p\le q=\crit b$, set
+$(a_i,b_i)=R^{2i}(a,b)$. Then for $i\ge1$,
+\[
+           \crit b_i\ge\widehat a^{\,i}(p)\ge\kappa_i.
+\]
+In fact $\crit b_{i+1}\ge\min(m,1+\widehat a(\crit b_i))$
+for $i\ge1$.
+\end{lemma}
+\begin{proof}
+The first new second color is $a*b$ of valuation
+$\widehat a(q)\ge\widehat a(p)$. If $q=m$ it stays zero.
+Otherwise this valuation exceeds $q$. Suppose $q<h=\crit b_i<m$.
+Since $b_i$ fixes $h-1$ and the product is constant,
+\[
+ \widehat{a_i}(h-1)
+    =\widehat a(\widehat b(h-1))\ge\widehat a(h).
+\]
+The inequality uses $h-1\ge q$. The next valuation is
+$\widehat{a_i}(h)$, strictly larger than the left side unless already
+capped. Thus it is at least $\min(m,\widehat a(h)+1)$. Induction and
+Lemma~\ref{orbit} give the result.
+\end{proof}
+
+\subsection*{Replacing the other strands by one color}
+\begin{proposition}\label{reduce}
+The least $t$ for which the second color of $R^{2t}(a,b)$ vanishes
+for all pairs with $\crit a\le\crit b$ equals $\tau_N(m)$ for every
+$N\ge2$. At that time the output is the original row product in the
+position of $W$ and zero elsewhere.
+\end{proposition}
+\begin{proof}
+One pass $C=\sigma_1\cdots\sigma_{N-1}$ changes
+$(a,b_1,\ldots,b_l)$ into $(a*b_1,\ldots,a*b_l,a)$, where $l=N-1$.
+Start at a pass with $W$ first and write $a$ for its color,
+$b=b_1\circ\cdots\circ b_l$ for the other colors' product.
+The pass changes their product to $b'=a*b$. Over the next $l$ passes
+these other strands execute their own full twist and preserve that
+product. The strand $W$ receives the color $b'*a$. One can check the order of multiplication by following
+the last strand. A block $c_1,\ldots,c_l$ moving past a final strand $z$ in $l$ such passes
+gives the final strand color
+$c_1*(c_2*(\cdots*(c_l*z)))$. For $l=1$ this is one crossing. For $l>1$ the first
+pass sends $c_1$ to the end and applies $L_{c_1}$ to each of
+$c_2,\ldots,c_l,z$. To compute the color reaching the front, one may ignore every
+crossing to the right of the original last strand. In each pass it
+moves one place left, and no color to its right can pass it before it
+reaches the front. Thus the remaining calculation is exactly the
+shorter one on the transformed prefix. Induction and the endomorphism law
+give the claimed nesting. This accounts for all $l$ passes. Thus the pair read at successive appearances of
+$W$ in front changes by
+\[
+ (a,b)\ \longmapsto\ (b'*a,b')=((a*b)*a,a*b)=R^2(a,b).
+\]
+The second component is already determined immediately after the
+first pass. This timing matters when $W$ starts at the far right.
+
+The strand $W$ is first once per $N$ passes, starting somewhere in
+the first $N$. Already immediately after its $t$th pass as first,
+the other colors have product equal to the second entry after $t$
+two-strand steps of $R^2$. A product is zero exactly when every
+factor is zero by \eqref{compose}. Once this occurs all further
+crossings just swap entries. At the end of $t$ full twists $W$ is
+back at its initial position, with the invariant product as color.
+
+Conversely put an ordered pair first and pad by zeros. The same
+calculation starting at the first pass shows that a nonzero second
+entry after $t$ steps leaves some other color nonzero. The minimum
+strand is still nonzero. This proves the equality.
+\end{proof}
+
+Lemma~\ref{two} gives $\tau_N(m)\le d$. Conversely, on $(1,1)$ the
+second coordinate after $2t$ crossings is a term of depth at most
+$2t-1$ for $t\ge1$. The first strand always has valuation zero.
+Lemma~\ref{orbit} therefore gives $2t-1\ge d$ at stabilization.
+To see the remaining equality in
+\eqref{mainfull}, on two strands there is only one word of each
+length. The first length by which all inputs have a zero is
+$T_2(m)+1$, now known to be finite. A zero persists and one twist
+uses exactly two crossings. Rounding up gives the formula.
+
+\subsection*{The generator pair}
+Deciding if the input $(1,1)$ always
+attains the worst time amounts, over all $m$, to asking whether
+the answer to the counterexample question in \cite{VF} is negative. In that notation $t_1=b$, $t_2=a$ and
+$t_{i+2}=t_{i+1}*t_i$, so $b_i=t_{2i+1}(a,b)$. If an ordered
+pair gives a strictly smaller valuation of $b_i$ than $(1,1)$, project
+one level above that smaller valuation. There the ordered pair still
+has both colors nonzero after $i$ twists while $(1,1)$ has already
+stabilized. Conversely a strictly longer survival gives a strict
+valuation inequality at the first time the generator pair stabilizes.
+
+\section{Arbitrary positive words}
+
+We prove \eqref{mainsurv}. The lower bound follows from disjoint
+pairs, each colored $(1,1)$ and crossed $d-1$ times. For the upper
+bound consider any word and coloring with no zero output. Throughout
+the word every color is nonzero. Keep following the physical strand
+$W$ above. When its current color is $a$, define the moving levels
+\[
+                         y_k=\widehat a^{\,k}(p).
+\]
+Always $y_0=p$ and $y_d=m$. In cutting a word into intervals below,
+a removed letter is still performed when computing subsequent colors.
+Count empty intervals between removed letters. The difficulty is
+that when $W$ moves left the numbers $y_k$ themselves can increase.
+The product between another strand and $W$ records just enough
+information to account for this change.
+
+\begin{lemma}\label{marks}
+Suppose that throughout an interval every strand meeting $W$ has
+valuation $h>y_{k-1}$ just before the meeting, for some $1\le k\le d$.
+Then at most $N-1$ times in that interval does a strand on the left
+of $W$ cross it with $h\le y_k$.
+\end{lemma}
+\begin{proof}
+For a strand $X$ to the left of $W$, let $S$ denote the product of
+the colors strictly between $X$ and $W$, in their present order.
+An empty product acts as the identity. Give $X$ a mark if
+\[
+                        \crit X\le\widehat S(y_k),
+\]
+where $\crit X$ refers to its current color. We prove that the set
+of marked physical strands only loses members.
+
+Consider a crossing of colors $u,v$ left of $W$, and let $x$ be the
+result of applying the intervening suffix after the pair to $y_k$.
+The strand of color $v$ was marked if $\crit v\le x$. Afterwards
+the test is $\widehat u(\crit v)\le\widehat u(x)$, equivalent since
+$\widehat u(\crit v)=\crit(u*v)<m$. The test for the strand of color
+$u$ changes from $\crit u\le\widehat v(x)$ to $\crit u\le x$. Other
+tests are unchanged by product invariance. Crossings wholly to the
+right do nothing to the marked set.
+
+When $W$ crosses to the right past a color of valuation $h$, the new
+strand on its immediate left has valuation
+\[
+                    \widehat a(h)>\widehat a(y_{k-1})=y_k .
+\]
+Strictness follows from the absence of zero. It is unmarked and fixes
+$y_k$, so no other test changes. Finally suppose a color $u$ immediately
+left of $W$ crosses to its right. It fixes $p$. The new color of $W$
+is $u*a$, so the new $y_k$ is $\widehat u(y_k)$ by
+\eqref{transport}. This exactly compensates the disappearance of $u$
+from all the other suffixes. The crossing strand loses its mark if
+it had one, which here means precisely $\crit u\le y_k$. There were
+at most $N-1$ marks initially.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in \eqref{mainsurv}]
+First remove all crossings of $W$ to the right past a strand tied
+at $p$. There are at most $N-1$ since each such crossing raises the
+other valuation and valuations on physical strands never decrease.
+At crossings of $W$ to the left there are no ties. The at most $N$
+intervals therefore satisfy the hypothesis of Lemma~\ref{marks}
+for $k=1$.
+
+For each $k=1,\ldots,d-1$ subdivide every current interval as follows.
+Remove the crossings counted by Lemma~\ref{marks}. On each of the
+at most $N$ resulting intervals, $y_k$ is constant. Indeed a crossing
+of $W$ to the left now applies a color fixing $y_k$ and the other
+crossings do not change it. Remove also crossings of $W$ to the right
+past a strand of valuation at most $y_k$. Each raises that strand
+strictly above $y_k$ as in the proof of the lemma. Thus at most
+$N-1$ further letters are removed on each of these intervals. In
+all there are at most $N^2$ subintervals per parent interval, now
+satisfying the hypothesis for $k+1$.
+
+At stage $d$, a crossing of $W$ to the right would raise the other
+valuation strictly above $y_d=m$, which is impossible. Remove at
+most $N-1$ crossings to the left. We have cut the word into at most
+$N(N^2)^{d-1}N=N^{2d}$ intervals free of crossings involving $W$.
+Within each interval delete the stationary strand $W$. The other
+strands give a word on $N-1$ strands with no zero anywhere.
+Starting with $T_1(m)=0$, induction gives
+\[
+             T_N(m)+1\le N^{2d}(T_{N-1}(m)+1)\le(N!)^{2d}.
+\]
+In this count an interval of length zero contributes one to
+length plus one. Cutting at a single letter preserves the sum of
+these quantities. This proves finiteness as well as the bound.
+Using the two-strand estimate as the base instead gives the refinement
+\[
+              T_N(m)+1\le 2d\,(N!/2)^{2d} .
+\]
+\end{proof}
+
+\section{Orbits and rates of growth}
+
+\begin{proposition}\label{orbits}
+Writing $H_N(d)=(N-1)(N!)^{2d}$, we have
+\begin{align*}
+ d-1&\le T_2(m)\le 2d-1,\qquad L_2(m)=T_2(m)+3,\\
+ L_2(m)^{\lfloor N/2\rfloor}&\le L_N(m)
+                    \le 2^N\sum_{j=0}^{H_N(d)}(N-1)^j .
+\end{align*}
+\end{proposition}
+\begin{proof}
+On two strands \eqref{mainfull} bounds the first appearance of a zero
+by $2d$ crossings. Before that appearance no state can repeat, since
+a repetition would give arbitrarily long survival. From an initially
+nonzero pair the first zero leaves one nonzero entry, giving exactly
+two more states. A longest surviving word thus gives $T_2(m)+1$
+states without zero and two states with a zero. An initially vanishing
+entry permits at most two states. Independent pairs give the lower
+bound in general.
+
+Delete all zero entries from each state and record only crossings
+between two nonzero colors. Each recorded crossing operates on two
+consecutive entries of the shortened list and may delete one of them.
+While there are $s\ge2$ entries, at most $T_s(m)$ recorded crossings
+can preserve the length, and one more can decrease it. The total
+number recorded is at most
+$\sum_{s=2}^N(T_s(m)+1)\le H_N(d)$. Recording their indices and the
+final set of nonzero positions suffices to recover the output from
+the input. Counting these records gives the upper bound.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+If $q$ is total, each $Q_r$ is finite, hence $d_m$ tends to infinity.
+If a threshold fails to exist then some $Q_r$ is infinite, since
+$q(k)>k$ whenever it is finite. Thus $d_m$ is uniformly bounded.
+The estimates now give all three equivalences.
+\end{proof}
+
+The bounds locate thresholds for arbitrary words without using a
+full twist. With $\min\varnothing=\infty$, for every $r\ge1$ we get
+\[
+ \min\{m:T_N(m)\ge r\lfloor N/2\rfloor\}
+ \ \le\ Q_r\ \le\
+ \min\{m:T_N(m)\ge (N!)^{2r}\}.
+\]
+Indeed $m\ge Q_r$ implies $d_m\ge r+1$, whereas $m<Q_r$ implies
+$d_m\le r$. The finite arguments and the equivalences for a fixed
+width use only induction on finite codes and hence work in $\PA$.
+One can avoid partial functions altogether by replacing $q(k)$
+in the table of order $m$ by its search truncated at $m+1$, with
+default value $m+1$. Every test $Q_r>m$ remains unchanged. One
+can compute $T_N(m)$ by bounded search using \eqref{mainsurv} and
+$L_N(m)$ by reachability in a finite directed graph.
+
+\subsection*{Conditional proof-theoretic consequences}
+Assume the comparison in Hu's preprint \cite[Theorem 18.1, (18.3)]{H}.
+Then over $\PA$ each divergence
+assertion of Theorem~\ref{main} is equivalent to uniform arithmetic
+$\Sigma^0_1$ reflection for $\ZFC$ with a separate $n$-huge cardinal
+axiom for each positive standard $n$. In particular, if this theory is
+consistent it cannot prove any of the three assertions. Indeed each
+would give reflection for the fixed false sentence $0=1$, hence
+consistency of the theory, contrary to the second incompleteness
+theorem. Already at
+$N=2$ the question about arbitrary braid words has this strength.
+
+\begin{corollary}
+Assume $\LT$ and the domination result \cite[Corollary 18.3]{H}. Fix $N\ge2$. If a program $f$ on natural numbers is
+provably total in $\ZFC$ with the scheme asserting an $n$-huge
+cardinal for each positive standard $n$, then eventually
+\[
+             \max\{f(T_N(m)),f(L_N(m)),f(\tau_N(m))\}< m .
+\]
+\end{corollary}
+\begin{proof}
+Take $B(r)$ to be the sum of the three upper bounds above at $d=r+1$,
+using $2^N\sum_{j=0}^{H_N(d)}(N-1)^j$ for the orbit bound.
+The program $r\mapsto\max_{i\le B(r)} f(i)$ is provably total in
+the same theory. By Hu \cite[Corollary 18.3]{H} its value is eventually
+less than $q(r)$. Apply this at $r=d_m-1$, which tends to infinity.
+For $r\ge1$ we have $m\ge Q_r=q(Q_{r-1})\ge q(r)$.
+\end{proof}
+
+\section{The limiting retraction and closed braids}
+
+Let $A=\varprojlim A_m$ with its usual $2$-adic metric. Give $A^N$
+the maximum metric. Define $E$ on tuples by putting the row product
+on the earliest strand of minimum valuation and zero elsewhere.
+Set $E(0,\ldots,0)=(0,\ldots,0)$. The same prescription defines
+$E_m$ on $A_m^N$. It commutes with projection, since the selected
+position is unchanged whenever some entry remains nonzero.
+
+\begin{theorem}\label{geometry}
+The full twists $F_N^t$ converge uniformly on $A^N$ to $E$. If $\LT$
+holds, for $t\ge1$ the uniform distance satisfies
+\[
+            2^{1-Q_{2t-1}}\le \|F_N^t-E\|_\infty\le 2^{1-Q_t}.
+\]
+In that case no positive braid maps $A^N$ into the axes. If $\LT$
+fails, $E$ is a finite power of the full twist.
+\end{theorem}
+\begin{proof}
+At every $m<Q_t$, Proposition~\ref{reduce} gives $F_N^t=E_m$ at
+level $m$. Since $Q_t\ge t+1$ this proves convergence. It also
+gives the upper bound and the assertion when some $Q_t$ is infinite.
+If all are finite, put $m=Q_{2t-1}$. Then $d_m\ge 2t$, so
+\eqref{mainfull} gives disagreement at level $m$, hence distance
+at least $2^{1-m}$. Finally a fixed word of length $r$ on the
+all-$1$ input has no zero even at level $Q_r$ by Lemma~\ref{orbit}.
+\end{proof}
+
+\subsection*{The smallest ideal}
+There is a semigroup interpretation. In the finite image monoid
+of $B_N^+$ the minimum rank of a transformation is $1+N(2^m-1)$.
+Every transformation permutes the axes and $E_m$ has exactly the
+axes as image. Moreover $E_m$ is central. Indeed a crossing preserves
+the product and carries the selected physical strand to the selected
+position, by the minimum valuation rule. Thus the transformations of
+minimum rank form a group isomorphic to the symmetric group $S_N$.
+Indeed a transformation $U$ of minimum rank has image exactly the
+axes, because its restriction to the axes is a permutation. Hence
+$U=E_m U=U E_m$, so these maps are precisely $E_m$ followed by a
+coordinate permutation. Every permutation occurs since adjacent
+transpositions generate $S_N$. This
+group is the unique minimal nonempty two-sided ideal, since multiplying
+any element by $E_m$ enters the group. The analogous argument in the uniform
+closure on $A^N$ gives the minimal ideal consisting of $E$ followed by
+permutations. Here use centrality and the restriction to the axes
+directly. A uniform limit still acts there by a permutation, since
+there are only finitely many such restrictions. Thus the stated group
+is an ideal, and any nonempty ideal meets it by composition with $E$. By Theorem~\ref{geometry} it is disjoint from the actual
+braid image exactly under $\LT$.
+
+\begin{corollary}
+For each $N\ge2$, the action of $B_N^+$ on $A^N$ is faithful if and
+only if $\LT$ holds. Under $\LT$ the single input $(1,\ldots,1)$
+separates all positive braids.
+\end{corollary}
+\begin{proof}
+If the periods are bounded, consecutive sufficiently high full-twist
+powers act identically. The braids have different lengths. Under
+$\LT$, the subalgebra of $A$ generated by $1$ is free on one
+generator \cite[Theorem 4.4]{DJ}. Send its generator to the trivial
+braid in the braid shelf. This homomorphism commutes with coloring.
+By the special decomposition \cite[Proposition 3.12]{DS} the product
+of the output braids shifted by $0,1,\ldots,N-1$ respectively recovers
+the input positive braid. Thus equality of outputs in $A$ implies
+equality of braids.
+\end{proof}
+
+\subsection*{Fixed colorings}
+\begin{proposition}
+For a positive braid $\beta$, form a graph on the strands fixed by
+its endpoint permutation. Join two if they cross. The number of fixed
+colorings of $\beta$ in $A_m^N$ is
+\[
+                  \sum_{I\ {\rm independent}}(2^m-1)^{|I|}.
+\]
+\end{proposition}
+\begin{proof}
+The support of a fixed coloring travels with the strands since no
+loss of a nonzero color is possible. If two supported strands cross,
+repeating the word and deleting all zero strands gives arbitrarily
+long survival in the smaller width, contrary to \eqref{mainsurv}.
+Thus the support has no crossings within it. The induced permutation
+on its positions is increasing, hence the identity. Conversely
+arbitrary nonzero labels on such an independent set return unchanged.
+The crossing graph is well defined since a braid relation preserves
+the crossing count of each pair of physical strands.
+\end{proof}
+
+In particular a positive braid on at least two strands whose closure
+is a knot admits only the zero fixed coloring. The count is an invariant
+of the braid. Positive stabilization of the one-strand identity already
+changes the count, so it does not descend to a knot invariant.
+
+\begin{thebibliography}{9}
+
+\bibitem{D}
+P.~Dehornoy, \href{https://dehornoy.lmno.cnrs.fr/Surveys/Dij.pdf}
+{\emph{Laver's results and low-dimensional topology}}, Lemma~1.7.
+
+\bibitem{DS}
+P.~Dehornoy, \href{https://dehornoy.lmno.cnrs.fr/Surveys/Dja.pdf}
+{\emph{The braid shelf}}, Proposition~3.12.
+
+\bibitem{DJ}
+R.~Dougherty and T.~Jech,
+\href{https://arxiv.org/abs/math/9209202}{\emph{Finite left-distributive
+algebras and embedding algebras}}, Adv. Math. \textbf{130} (1997),
+201--241. Numbering follows the preprint.
+
+\bibitem{H}
+B.~Hu, \href{https://hexagonmath.org/pdf/2612.03816v1}
+{\emph{Classical Laver tables and the Wholeness Axiom}},
+Hexagon 2612.03816v1, 2026.
+
+\bibitem{V}
+J.~Van Name, \href{https://mathoverflow.net/questions/232876/how-long-does-it-take-for-the-action-of-the-braid-monoids-on-laver-tables-to-bec}
+{\emph{How long does it take for the action of the braid monoids on
+Laver tables to become trivial?}}, MathOverflow 232876, 2016.
+
+\bibitem{VF}
+J.~Van Name, \href{https://mathoverflow.net/questions/325058/growth-rate-of-the-critical-points-of-the-fibonacci-terms-t-nx-y-vs-t-n}
+{\emph{Growth rate of the critical points of the Fibonacci terms
+$t_n(x,y)$ vs $t_n(1,1)$ in the classical Laver tables}},
+MathOverflow 325058, 2019.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1201 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[letterpaper,textwidth=6.25in,textheight=9.1in,headheight=14pt,headsep=18pt,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\THuge}{T_{\rm H}}
+\date{December 19, 2026. Version 0.1.0}
+\thanks{Research draft. Rewritten with ChatGPT from the supplied working
+note. The accompanying research guide records the revisions, finite
+checks and open source checks.}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\A}{\mathcal A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathcal E}
+\begin{document}
+\title[Random endomorphisms of Laver tables]
+{Random endomorphisms of Laver tables\\ and the geometry of their images}
+\keywords{Laver tables, left distributivity, random endomorphisms,
+Hausdorff dimension, arithmetic reflection}
+\begin{abstract}
+How much of a large Laver table does a random endomorphism see?
+We give an argument that the limiting frequencies of the row periods
+sum to one, as suggested by Biane. Every power of two from four on
+has positive mass. The mass at four is between $0.52844$ and $0.52940$.
+The proof bounds the probability that a longer binary word changes the
+period already observed. It uses finite table identities alone.
+
+On the inverse limit a random endomorphism thus has finite image almost
+surely, with infinite mean size. If the first-row periods are unbounded,
+a comeager set of endomorphisms are proper embeddings, each with image
+of upper box dimension zero. We also determine the smallest finite
+faithful monogenic shelf on which the images of the iterates of an
+endomorphism drop strictly a prescribed number of times.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Choose a row uniformly from the Laver table of size $2^m$. The number
+of different entries in it is a power of two. Biane
+\cite[Proposition 8.1 and p.~20]{B} proved that the frequency of each fixed period has a limit. His argument left open the possibility that
+\emph{every} limit vanishes. Yet in his sample at level $31$, over half
+the rows have just four distinct entries. We study the limiting law by
+coupling all the tables on a single probability space.
+
+A \emph{shelf} is a set with a binary operation satisfying
+\[
+                    a*(b*c)=(a*b)*(a*c).
+\]
+Each left translation $L_a(x)=a*x$ is therefore an endomorphism.
+In the classical Laver table $A_m$ the entries are $1,\ldots,2^m$,
+with $0$ denoting the last, and $a*1=a+1$ modulo $2^m$. Reduction
+gives the maps in the inverse limit $\A=\varprojlim A_m$. Its points
+are the $2$-adic integers. Give them the metric $2^{-v(x-y)}$ and
+the additive Haar probability, so their binary digits are independent
+fair bits. Put
+\[
+ \pi_m(a)=|L_{a\bmod 2^m}(A_m)|,\qquad R_m(a)=\log_2\pi_m(a),
+ \qquad R_\infty(a)=\sup_m R_m(a).
+\]
+The exponents increase by zero or one at each step. Write
+$\omega_k=\lim_m\Pr(R_m=k)$.
+
+\begin{theorem}[The limiting law]\label{prob}
+For every $n\ge256$,
+\[
+ \Pr(R_\infty\ne R_n)\le 3\cdot2^{-n/36},
+ \qquad \Pr(R_\infty\ne R_{256})<1.1\cdot10^{-7}.
+\]
+The limiting law is computable in total variation and satisfies
+\[
+ \sum_{k\ge0}\omega_k=1,\qquad
+ \omega_k>0\ \Longleftrightarrow\ k\ge2,\qquad
+ 0.52844<\omega_2<0.52940.
+\]
+The parameters $a$ for which $L_a$ is injective on $\A$ form a set
+of Hausdorff dimension at most $11/12$.
+\end{theorem}
+
+The issue is that a word of any fixed length may admit exceptional
+extensions. We count low blocks that can distinguish two high parts
+when the incoming exponents are bounded. Dougherty's block identities
+allow us to replace either high part by a short run of ones. A finite
+square estimate, proved below following Dougherty and Hu, supplies the
+bound on the incoming exponents. The main step is
+Proposition~\ref{rec}, which passes from blocks of length $d$ to
+blocks of length $d^2$ without conditioning on the lower bits.
+Theorem~\ref{support} proves the assertion about positive mass by a
+separate construction.
+
+\subsection*{A finite question}
+A shelf is \emph{faithful} if distinct elements have distinct left
+translations, and \emph{monogenic} if one element generates it.
+Consider the following assertion, which names no element of a shelf.
+\begin{quote}
+For every $n\ge1$ there is a finite faithful monogenic shelf $S$
+and an endomorphism $f$ of $S$ for which
+$S\supsetneq f(S)\supsetneq\cdots\supsetneq f^n(S)$.
+\end{quote}
+Write
+\[
+ q(k)=\min\{m:\pi_m(1)\ge 2^k\}\quad(k\ge1),\qquad
+ b_0=1,\qquad b_{r+1}=q(b_r).
+\]
+An empty minimum is $\infty$, and $q(\infty)=\infty$. The Laver
+table principle $\LT$ says that $q$ is total. Theorem~\ref{prob}
+does not use this principle.
+
+\begin{theorem}\label{first}
+For $r\ge0$ the least size of a finite faithful monogenic shelf
+admitting an endomorphism with $f^{r+1}\ne f^r$ is $2^{b_r}$, with infinity
+meaning that no example exists. At this size, when finite, exactly one
+endomorphism witnesses the inequality. The same answer holds if we
+require
+\[
+       S\supsetneq f(S)\supsetneq\cdots\supsetneq f^{r+1}(S).
+\]
+\end{theorem}
+
+The assertion in the quotation is equivalent to $\LT$ over $\PA$.
+The first five exponents are $1,2,3,5,q(5)$. Thus the first four
+drops are already visible on $32$ elements. The fifth requires the
+first table in which a first row has at least $32$ entries in one
+period. To indicate the size of this jump, Dougherty's lower bound
+\cite[\S\S4--5]{D0}, \cite[p.~18]{B} is
+\[
+     q(5)> F_9(F_8(F_8(254))),\quad
+     F_0(x)=x+1,\quad F_{i+1}(x)=F_i^{\circ(x+1)}(1).
+\]
+The sequence of levels here is classical, coming from the
+critical sequence or equivalently the right-associated powers of
+the generator \cite[\S2]{D}. Our use of it is an extremal statement
+about \emph{all} endomorphisms. In fact we obtain their exact height
+distribution from the row frequencies.
+
+
+\subsection*{Two notions of typicality}
+Every abstract endomorphism of $\A$ is a unique translation, and
+evaluation at $1$ recovers its parameter up to addition of one.
+Thus sampling the parameter by Haar measure has a direct algebraic
+meaning. Almost surely the image is finite, though its mean size
+is infinite. Under $\LT$ the proper embeddings form a dense
+$G_\delta$. Even then, each of their images has upper box dimension
+zero. In the last section on moduli we construct copies for which the
+existence of a surjection with computable modulus expresses inclusion
+modulo finite sets.
+
+The companion paper \emph{Full twists and survival times in Laver
+tables} studies the same iterated thresholds for positive braids.
+The comparisons with reflection and provably total functions in both
+papers invoke Hu's preprint separately. We state those applications
+conditionally. No claim of priority is intended.
+
+\section{Rows and their actions on levels}
+
+The finite question was motivated by comments of
+\texttt{@ModelOfTheory} in a discussion of Elliot Glazer's question
+about natural combinatorial principles. In particular the discussion
+pointed out the link between unbounded periods and injectivity in the
+inverse limit.
+
+We recall the elementary table facts used below
+\cite[\S\S2--3,5]{B}, \cite[\S3]{DJ}. Reduction is a homomorphism.
+The row of $0$ is the identity and $a*0=0$. For $a\ne0$ a period
+increases strictly from $a+1$ to $0$ in the order with $0$ last,
+and repeats. Its length is a power of two. In passing up one level
+the length stays fixed or doubles. We include $A_0$, the singleton.
+
+\begin{lemma}\label{class}
+Every finite faithful monogenic shelf is a Laver table. In a finite
+Laver table every endomorphism is a unique left translation.
+\end{lemma}
+\begin{proof}
+Let $g$ generate the shelf. If $x*g=y*g$ the endomorphisms $L_x,L_y$
+agree at $g$, hence everywhere. Thus $x\mapsto x*g$ is a permutation.
+Write the cycle starting at $g$ as $x_1,\dots,x_N$. Then $L_{x_N}$
+fixes $g$ and is the identity. By descending induction on $i<N$,
+all $x_i*x_j$ belong to $\{x_{i+1},\ldots,x_N\}$. Indeed start with
+$x_{i+1}$ and apply the recursion
+\[
+                    x_i*x_{j+1}=(x_i*x_j)*x_{i+1}.
+\]
+Thus the cycle is a subalgebra, hence the entire shelf. By the
+cyclic table theorem \cite[\S2.2]{B}, this operation is left
+distributive only for $N$ a power of two, when it gives $A_m$.
+Conversely $L_a(1)=a+1$ proves faithfulness and realizes every
+possible image of the generator.
+\end{proof}
+
+Write $v$ for the $2$-adic valuation, capped at $m$ in $A_m$.
+For the inverse limit take $v(0)=\infty$. Define
+\[
+          J_a(t)=v(a*2^t)
+\]
+using the ambient table or limit, with the top level fixed.
+For finite $m$ we have the identities
+\begin{align}
+ v(L_a(x)-L_a(y))&=J_a(v(x-y)),\label{metric}\\
+ J_a(t)&=\max\{l\le m:R_l(a)\le t\},\label{dual}\\
+ J_{a*b}J_a&=J_aJ_b,\qquad v(a*b)=J_a(v(b)).\label{LD}
+\end{align}
+Indeed equality of two outputs modulo $2^l$ means precisely that
+their arguments agree modulo $2^{R_l(a)}$. Taking $y=0$ and then
+using left distributivity proves the formulas. They pass to the
+limit with a supremum in \eqref{dual}. Each $J_a$ increases strictly
+until saturation, since $R_l$ grows in steps of at most one.
+It fixes positions below $v(a)$ and moves every later position
+strictly upwards until the cap. To see this, project at $t+1$ and
+use that only row zero has full period there. In particular
+$L_a$ on $\A$ is injective exactly when $R_\infty(a)=\infty$,
+and otherwise has image of size $2^{R_\infty(a)}$.
+
+\begin{proposition}\label{heights}
+In $A_m$ set $H(f)=\min\{r:f^{r+1}=f^r\}$. Then
+\[
+                H(L_a)>r\quad\Longleftrightarrow\quad
+                R_m(a-1)\ge b_r
+\]
+for finite $b_r$. For $b_r=\infty$ the event on the left is empty.
+The stable image has cardinality $2^{v(a)}$.
+\end{proposition}
+\begin{proof}
+Write $f=L_a$. Since $f^r$ is a homomorphism,
+$f^{r+1}(z)=f^r(a)*f^r(z)$. Consequently $f^{r+1}=f^r$ exactly
+when $f^r(a)=0$. Necessity follows at $z=a$ since $0$ is the only
+idempotent. By \eqref{dual} the row $j=J_1$ satisfies
+$j(t)=\min(m,q(t+1)-1)$ for $t<m$. Thus
+\[
+          v(L_1^r(1))=j^r(0)=\min(m,b_r-1).
+\]
+Applying $L_{a-1}$ to this right-associated term gives $f^r(a)$.
+It vanishes precisely when the valuation displayed is at least
+$R_m(a-1)$. The stable cardinality follows from \eqref{metric},
+since iterating $J_a$ sends every level at least $v(a)$ to $m$
+and fixes all smaller levels.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{first}]
+If two successive images agree, $f$ permutes that image. The
+permutation must be trivial since the powers eventually stabilize.
+Thus $H$ counts strict drops. At $m=b_r$ the only predecessor row
+of full rank is $0$, so $a=1$ is the unique witness. Smaller tables
+cannot suffice.
+\end{proof}
+
+The equivalence of unbounded $H$ and $\LT$ works over $\PA$.
+One can replace each search for $q$ by search through level $m$
+with default $m+1$. Conversely $b_r\ge r+1$ whenever finite,
+and witnesses for arbitrarily many drops therefore give unbounded
+first-row periods. More explicitly, for a requested exponent $k$ take $r=k$.
+A witness forces $b_r$ finite and $b_{r-1}\ge k$, so
+$q(k)\le b_r$. In the other direction $\PA+\LT$ constructs the
+finite list of iterates by induction. The shelf, operation, generator
+and endomorphism tests all use finite codes.
+
+Assuming Hu's comparison \cite[Theorem 18.1, (18.3)]{H},
+the resulting finite assertion is equivalent over $\PA$ to uniform
+$\Sigma_1$ reflection for $\THuge$, the extension of $\ZFC$ by the
+scheme asserting an $n$-huge cardinal for each standard $n\ge1$.
+Assuming also \cite[Corollary 18.3]{H}, under $\LT$ the minimum
+size eventually exceeds every function
+provably total in $\THuge$, since $b_r\ge q(r)$ for $r\ge1$.
+
+\section{Two estimates on binary words}
+
+We work with the reversed numbering of \cite{D}. For $0\le w<2^m$
+put
+\[
+                  \ell(w)=R_m(-1-w).
+\]
+This does not depend on $m$. In a larger table all the outputs
+of this row lie among the last $w+1$ representatives, where
+projection to $A_m$ is injective. This also treats $w=2^m-1$,
+with $\ell(w)=m$. In Dougherty's $B_\infty$ notation $2^{\ell(w)}$
+is the period of $w+1$, or the size of the subalgebra generated
+by $w$. Adding a new leading one (with any intervening zeros)
+increases $\ell$ by zero or one.
+
+For $d$ a power of two, $0\le y<2^d$ and $0\le r\le d$ set
+\[
+             T_d(y,r)=\ell\big((2^r-1)2^d+y\big).
+\]
+It is nondecreasing in $r$, by the leading-one observation. We
+use the following form of Dougherty's block theorem
+\cite[Theorem 4.1, Corollary 4.2 and Lemma 4.5]{D}.
+\begin{align}
+  \ell(X+2^s y)&=T_d(y,\ell(X))
+        &&\text{if }d\mid s,\quad 2^{s+d}\mid X,\quad \ell(X)\le d,
+        \label{block}\\
+ T_d(y,r)&\le d &&\text{if }y<2^d-1,\label{small}\\
+ T_d(2^d-1,r)&=d+r. \label{full}
+\end{align}
+In particular $\ell((2^r-1)2^s)=r$ for $d\mid s$, $r\le d$,
+by \eqref{block} with $X=0$, since $\ell(2^r-1)=r$.
+
+Here is the precise dictionary with the published formulation in
+\cite[Theorem 9.4]{B}. For $X>0$ take $n=d$, $m=s/d$, $x=X$
+and $l=\ell(X)$ in part (2). The comparison row has reversed index
+$2^{l+d}-2^d+y+1$, as required. Part (1) with high part $2^r-1$
+gives \eqref{small}. For \eqref{full} the comparison row is the
+identity at level $d+r$. For $X=0$ one needs
+$\ell(2^s y)=\ell(y)$. If $s>0$, multiplication by $2^s$ embeds
+the reversed table of level $d$ into that of level $d+s$ by
+\cite[Proposition 7.1]{B}, since $d\mid s$ and $d$ is a power of
+two. It preserves the size of the subalgebra generated by $y$.
+Indeed in reversed numbering this subalgebra is the image of row
+$y+1$, as that translation sends the generator $-1$ to $y$.
+The case $s=0$ is immediate.
+
+\begin{lemma}[Replacing the high part]\label{cut}
+Suppose $d$ is a power of two, $d\mid s$, $2^s\mid X$ and
+$\ell(X)=r\le d$. For \emph{every} $z<2^s$ with $z\ge0$,
+\[
+                   \ell(X+z)=\ell((2^r-1)2^s+z).
+\]
+\end{lemma}
+\begin{proof}
+Both high parts have value $r$. At a positive cut $h$, starting
+with $h=s$, let $b$ be the largest power of two dividing $h$.
+Read the next $b$ bits of $z$ downwards, in positions $h-b$ through
+$h-1$, numbering from the low end starting at zero. If the current
+common value is at most $b$, \eqref{block} gives equal new values
+at most $2b$. When $h-b>0$ the largest power of two dividing the
+new cut is at least $2b$. The starting condition follows from
+$d\mid s$. Continue to zero.
+\end{proof}
+
+\subsection*{Three consequences of the block identities}
+We give the details to isolate the finite input of the argument.
+The first zero bit of $a$ is $J_a(0)$, by $a*1=a+1$. Its second
+zero bit is $J_a(1)$, with a missing bit interpreted as $m$.
+Indeed in $w=-1-a$ the first one gives exponent one, and adding
+the next one gives two by \eqref{block} and \eqref{full} with
+$d=1$, inserting the lower one last. Also, every unsaturated
+$J_a(i)=h$ is a zero bit of $a$. At level $h+1$ the output
+is $2^h$, so the reduced row index is zero or strictly smaller.
+
+For a power of two $b$ dividing $t$ we have
+\begin{equation}\label{translate}
+ J_{2^t-1}(i)=\min(m,t+i)\qquad(0\le i\le b).
+\end{equation}
+Indeed the reversed word at level $t+i$ is a run of $i$ ones
+starting at $t$. Its exponent is $i$. For $i<b$ the same calculation
+at the next level gives $i+1$. For $i=b$ first place the one at
+$t+b$ and then use \eqref{full} on the block starting at $t$.
+Projection covers small $m$.
+
+Finally suppose $b$ is a power of two, $b\mid t$, $2^t\mid K$, $a'=K+2^t-1$ and
+$u=J_{a'}(b)\ge t+b$ in a table of level $m\ge t+b$. Then
+\begin{equation}\label{carry}
+ J_K(t+b)\ge u,\qquad K*2^t\equiv K+2^t\pmod{2^u}.
+\end{equation}
+Work at level $u$. In the reversed word $X=-1-a'\bmod 2^u$ the
+low $t$ bits vanish and $\ell(X)\le b$. Fill those bits with ones
+in the successive blocks of Lemma~\ref{cut}. At each step the
+exponent is at most the current block length before filling, and
+increases by that length. The final exponent is at most $t+b$,
+which proves the first inequality. For the entry itself use the
+output formula in \cite[Corollary 4.2]{D}. In reversed numbering
+both row and column indices are negated. At a step adding a block of
+$h$ ones at position $s$ to $Z$, the reversed row with index
+$Z+2^s(2^h-1)+1$ at column $2^h i$ gives the old reversed row
+$Z+1$ at column $i$. Read the steps backwards at column $-2^t$,
+starting with representative $2^u-2^t$. After division by $2^t$
+the column $2^{u-t}-1$ agrees with $-1$ modulo the period of row
+$X+1$ since $\ell(X)\le b\le u-t$. Its output is $X$. Negating back gives $K+2^t$.
+All indices of rows are understood modulo $2^u$. Alternatively,
+the output formula here follows from \cite[Theorem 9.4(2)]{B}
+by taking the low block full. The comparison row is the identity
+modulo $2^{h+\ell(Z)}$, so the output there is the reduction of
+$2^h i$ to that modulus. For $Z=0$ the asserted output is zero by
+the period $2^h$ alone.
+
+Call a block \emph{mixed} if it contains both digits. We need the
+following square estimate and two consequences. All of them concern
+ordinary finite tables.
+
+\begin{lemma}\label{square}
+Let $d=2^{2^i}$, $D=d^2$, $d\mid s$, $2^s\mid X$, and suppose
+the block of $X$ in positions $s,\ldots,s+d-1$ is mixed. Then
+\[
+\begin{array}{rll}
+ \ell(X)\le d   &\text{if}& X<2^{s+D},\\
+ \ell(X)\le 2d  &\text{if}& X<2^{s+2D-d},\\
+ \ell(X)\le 4d  &\text{if}& X<2^{s+4D-3d}.
+\end{array}
+\]
+At all levels $m>d^2$ we also have
+\begin{equation}\label{scaling}
+                  J_{2^d-2}(i)=di\qquad(0\le i\le d).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $a=-1-X$. The low $s$ bits of $a$ are ones and the next
+$d$ bits are mixed. We follow the argument of Dougherty
+\cite[Theorem 7.2]{D} in the finite formulation of Hu
+\cite[Lemma 11.1]{H}. We prove simultaneously by induction on $i$
+the scaling formula and the estimate
+\begin{equation}\label{squareaction}
+ J_a(d)\ge\min(m,s+D)\qquad(m\ge s+d).
+\end{equation}
+For $s=0$ we need the following strict version at $m=D+1$.
+If $a\bmod 2^D>2^d$, then $J_a(d)=m$. At stage $i$ we have
+rows with triples $(\alpha,\beta,d)$, meaning
+$v(w)=\alpha$, $J_w(\alpha)=\beta$, $J_w(\beta)=d$, for
+$(\alpha,\beta)=(d/2^{2^{j+1}},d/2^{2^j})$, $0\le j<i$.
+For $d=2$ this list is empty. Work high enough to use all triples
+and project down as needed. Unsaturated values persist under lifts.
+
+Write $a\bmod 2^{s+d}=2^sx+2^s-1$, $1\le x\le 2^d-2$, and
+put $A=J_a$. Assume $A(d)<m$. For $x=2^d-2$ the first two
+zero bits give $A(0)=s$, $A(1)\ge s+d$
+by the zero-bit calculation. Each gap $A(i+1)-A(i)$ for $i<d$
+is at least $A(1)-A(0)$, since by \eqref{LD} the row $a*(2^i-1)$
+sends the first pair of levels to the $i$th pair. Here the row
+$2^i-1$ translates $0,1$ to $i,i+1$. This proves the weak initial case.
+If $s=0$ and $A(d)=D$ at $m=D+1$, all $d$ gaps equal $d$.
+For $1\le i<d$ the row $a*(2^i-1)$ is odd by reduction modulo two.
+Its level action therefore takes $[0,d]$ onto $[id,(i+1)d]$,
+since the endpoints agree with those of this interval and the action
+is strictly increasing there. At each position $h$ in this range the
+row has a zero bit. Its projection at $h+1$ is a nonzero output of
+$a$, forcing the same bit of $a$ to be zero. Thus positions $d$
+through $D-1$ of $a$ all vanish, proving the strict initial case.
+
+For smaller $x$, take a row $w$ of valuation $\alpha$ with
+$J_w(\alpha)=\beta$, $J_w(\beta)=d$ and
+\[
+                  s<A(\alpha)<s+d\le A(\beta).
+\]
+Here are the choices. If $A(1)\ge s+d$ there is only one zero in
+the block and it is not at $s$, by the exclusion of the initial
+case. Use $(\alpha,\beta)=(0,1)$ and $w=2^d-3$. Otherwise
+$s<A(1)<s+d$ and $A(d-1)\ge s+d$, since unsaturated output
+levels are zero bits of $a$ and the block has fewer than $d$ zeros.
+The pairs
+\[
+ (d/2^{2^{j+1}},d/2^{2^j})\quad(0\le j<i),\qquad
+ (d-2b,d-b)\quad(b=1,2,4,\ldots,d/4)
+\]
+give successive intervals covering $[1,d-1]$ for $d\ge4$.
+Use one crossing the required level. The first list is the induction input.
+For the second, transport the triple $(0,b,2b)$ of row $2^b-1$
+by row $2^{d-2b}-1$ using \eqref{LD} and \eqref{translate}. For $d=2$ this second case is empty.
+
+Set $K=a*w$. Then $v(K)=A(\alpha)$, so modulo $2^{s+d}$ the
+residue of $K$ is $2^sx'$ with $x'$ positive and even. Being a
+nonzero output it is larger than the residue of $a$, so $x'>x$.
+Apply descending induction to $a'=K+2^s-1$. If the extra strict hypothesis holds, it passes to $K$ since its
+projection at level $D$ is still a nonzero output of $a$.
+By \eqref{LD} and \eqref{carry},
+\[
+            A(d)=J_K(A(\beta))\ge J_K(s+d)\ge J_{a'}(d).
+\]
+This proves \eqref{squareaction}.
+
+To finish the induction we establish \eqref{scaling} at $m=D+1$.
+Put $Y=2^d-1$. Let $F$ repeat each of the $d$ bits of its argument
+$d$ times. For $1\le z<Y$, putting $t=d\,v(z+1)$ gives
+\[
+ F(z)=C+2^t-1,\qquad F(z+1)=C+2^tY,\qquad 2^{t+d}\mid C.
+\]
+We claim $F(z)*u=C+2^tu$ for $1\le u\le Y$. The first case is the
+successor rule. Given the previous output $K=C+2^t(u-1)$, the mixed
+block of $K+2^t-1$ starts at $t$. Its action at $d$ is saturated by
+\eqref{squareaction} if $t>0$. For $t=0$, the nonzero multiple
+$C=F(z)$ of $2^d$ satisfies $2^d<C+u-1<2^D$, so the strict version
+applies. By \eqref{carry}, $K*(C+2^t)=K*2^t=K+2^t$,
+which is the induction step by the row recursion. Now
+$(Y-1)*1=F(1)$ and $F(z)*Y=F(z+1)$ give $(Y-1)*z=F(z)$
+for $1\le z\le Y$. Taking $z=2^i$ gives \eqref{scaling} for $i<d$.
+For $i=d$ use \eqref{LD} with $J_Y(0)=d$, $J_{Y-1}(0)=0$
+and $(Y-1)*Y=2^D-1$. All values are unsaturated, so they lift.
+Transporting the available triples by this scaling row multiplies
+all their entries by $d$. Together with the scaling row's own
+triple $(1,d,D)$ these give the next list.
+
+To read the first length bound from \eqref{squareaction}, take
+$m=s+D$. The reduced row is the one defining $\ell(X)$, and
+$J_a(d)=m$ means precisely $R_m(a)\le d$. For $b=d,2d$, the row $2^b-1$ sends $0,b$ to $b,2b$
+by \eqref{translate}. Transporting by $a$ gives
+\[
+       A(2b)\ge\min(m,2A(b)-A(0))
+\]
+by strict increase up to saturation. Use $A(0)<s+d$ and apply
+this twice. At each of the two remaining lengths the corresponding
+level is therefore saturated, which gives the asserted bounds
+by \eqref{dual}.
+\end{proof}
+
+\section{When does a block forget the higher bits?}
+
+Say that a $d$-bit word $y$ is a \emph{reset} if
+$T_d(y,0)=T_d(y,d)$. By monotonicity this is exactly independence
+of the input $r\in[0,d]$. The common output is at most $d$.
+For independent fair bits put
+\[
+              \alpha_d=\Pr(y\text{ is not a reset}),\qquad
+              \eps_d=\Pr(y\text{ is not mixed})=2^{1-d}.
+\]
+The reset condition is relative to a bound on the incoming value. It need
+not settle the period against arbitrary extensions.
+
+\begin{lemma}\label{pairs}
+Let $d=2^{2^i}$, $D=d^2$. Two words of length at most $D$ agree
+in the low $kd$ bits, allowing padding with zeros. If among these
+$k$ blocks, read from high to low, a mixed block is immediately
+followed by a reset, the two $\ell$ values agree.
+For uniform common bits and $k\ge1$, the probability that no such
+pair occurs is at most $u^{k-1}$ whenever
+\[
+               0<u\le1,\qquad \alpha_d+\eps_d/u\le u.
+\]
+\end{lemma}
+\begin{proof}
+Zero out all positions below the mixed block. Both high parts now
+have value at most $d$ by Lemma~\ref{square}. Filling in the reset
+gives equal values at most $d$ by \eqref{block}, so
+Lemma~\ref{cut} applies to the rest of the word. For the probability
+$P_k$ of no pair, $P_0=P_1=1$, and
+\[
+                  P_k\le\alpha_d P_{k-1}+\eps_d P_{k-2}.
+\]
+Indeed either the last block is not a reset or the penultimate block
+is not mixed. The remaining earlier blocks are independent of these
+tests. This gives $P_2\le u$ and then the assertion by induction.
+\end{proof}
+
+\begin{proposition}[Passing to the square]\label{rec}
+Let $d=2^{2^i}\ge16$, $D=d^2$ and let $u$ satisfy the inequalities
+in Lemma~\ref{pairs} and $\eps_d<u^2$. Then
+\[
+           \alpha_D\le \eps_d^{d/2-1}
+                       +\frac{u^{d-3}}{1-\eps_d/u^2}.
+\]
+\end{proposition}
+\begin{proof}
+For a uniform $D$-bit integer $Y$ we compare
+\[
+                       Y,\qquad (2^D-1)2^D+Y .
+\]
+These are the extreme inputs for a reset of length $D$. The second
+word has length $2D$, twice the length allowed by Lemma~\ref{pairs}.
+Our first task is to shorten both words without reading most of $Y$.
+
+Test for a mixed $d$-bit block at the successive starting positions
+\[
+                    s_j=D-2jd,\qquad 1\le j\le d/2-1,
+\]
+stopping at the first success. The tests are disjoint, so the first
+term of the bound pays for no success. Given the first hit at $s_j$,
+temporarily erase the bits below this cut. The second line of
+Lemma~\ref{square} applies since $s_j\ge2d$ and
+$2D\le s_j+2D-d$. Both resulting exponents are at most $2d$.
+Also $2d\mid s_j$. Lemma~\ref{cut} now replaces each high part by a
+run of at most $2d$ ones for \emph{every} possible lower part.
+The two shortened words have length at most $s_j+2d\le D$.
+
+Even conditional on the exact prefix through the hit, the remaining
+$d-2j$ blocks are uniform and independent. Indeed the event specifying
+the first hit and this prefix is measurable in the digits at positions
+$\ge s_j$. Apply Lemma~\ref{pairs} conditionally to these shorter
+words. Summing the probabilities of disagreement on the hit events
+gives at most
+\[
+  \sum_{j=1}^{d/2-1}\eps_d^{j-1}(1-\eps_d)u^{d-2j-1}
+  \le\frac{u^{d-3}}{1-\eps_d/u^2}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Starting the recurrence]\label{numeric}
+We have $\alpha_{16}\le37/128$, $\alpha_{256}<1.03\cdot10^{-7}$,
+and for every $d=2^{2^i}\ge256$,
+\[
+                    \alpha_d\le \tfrac12\,2^{-d/12}.
+\]
+\end{lemma}
+\begin{proof}
+Here are the finite counts used in this section. In the first
+three rows $0\le y<256$, and $0\le t\le8$.
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+Test & Count\\
+\midrule
+$T_8(y,0)\ne T_8(y,8)$ & 48\\
+$T_8(y,t)=2$, in order of $t$ & $136,135,136,135,135,135,135,135,135$\\
+$T_8(y,t)>4$, maximum over $t$ & 18\\
+$T_{16}(y,4)\le2$, $0\le y<65536$ & 34692\\
+$R_{20}(a)\le2$, $0\le a<2^{20}$ & 555106\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, store one period $P[a]$ of each row, starting at
+offset zero in column one. Put $M=2^{20}$. The following is the entire
+table construction.
+\begin{quote}\small\ttfamily
+P[0] = [1,2,...,M-1,0]\\
+for a = M-1 down to 1 do\\
+\hspace*{1.4em}P[a] = [(a+1) mod M]\\
+\hspace*{1.4em}while last(P[a]) is nonzero do\\
+\hspace*{2.8em}Q = P[last(P[a])]\\
+\hspace*{2.8em}append Q[a mod length(Q)] to P[a]
+\end{quote}
+The loop is $a*(j+1)=(a*j)*(a+1)$. Each nonzero entry exceeds
+$a$, so its row is available. The first zero ends the period.
+Thus $2^{T_d(y,t)}=|P[M-2^{d+t}+2^d-1-y]|$ for $d+t\le20$.
+The companion program \texttt{rows.cpp} checks the cyclic successor
+equations on the resulting table before counting. Only the first count
+is needed for convergence.
+
+Compare a uniform $16$-bit word to the same word with $16$ ones
+prepended. With probability $7/8$ positions $8$ through $11$ are
+mixed. Erasing the low byte then leaves both exponents at most $8$
+by Lemma~\ref{square} with $d=4$, $s=8$, since $8+2\cdot16-4\ge32$.
+An independent reset byte gives equality. Hence
+\[
+ \alpha_{16}\le 1/8+(7/8)(48/256)=37/128.
+\]
+At $d=16$ take $u=29/100$. Then $\alpha_{16}+2^{-15}/u<u$, so
+Proposition~\ref{rec} gives
+\[
+ \alpha_{256}\le 2^{-105}+\frac{u^{13}}{1-2^{-15}/u^2}
+ <1.03\cdot10^{-7}<2^{-23}.
+\]
+For the induction take $u=(3/4)2^{-d/12}$. Here $\eps_d/u^2<1/3$,
+so $\alpha_d+\eps_d/u\le u$. Divide the two terms of
+Proposition~\ref{rec} by $2^{-d^2/12}$. They are bounded by
+\[
+ 2^{-(d-1)(d/2-1)+d^2/12},\qquad 2(3/4)^{d-3}2^{d/4}.
+\]
+Both are less than $1/4$ at $256$ and decrease thereafter.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{prob}, convergence and dimension]
+Use the common random word $w=-1-a$ so that
+$R_n=\ell(w\bmod 2^n)$. For $D=d^2$ as above,
+\begin{equation}\label{onejump}
+        \Pr(R_D\ne R_d)\le\eps_d+\alpha_d.
+\end{equation}
+Indeed, if the second block from the bottom is mixed, erasing
+the bottom block leaves a high part of value at most $d$.
+A reset at the bottom makes its effect identical to that of the
+empty high part. Sum \eqref{onejump} over $d,d^2,d^4,\ldots$.
+For $d\ge256$ the sum is at most $2\cdot 2^{-d/12}$ by
+Lemma~\ref{numeric}. Indeed each summand is at most $2^{-d/12}$
+at its own scale, and the next majorant is at most half the current
+one. At $256$ use the sharper first term to get
+$1.1\cdot10^{-7}$ as a strict upper bound.
+
+For arbitrary $n\ge256$ choose $d\le n<D$. When $n<2d$, use
+monotonicity and the estimate at $d$. Otherwise compare $n$ and
+$D$ by Lemma~\ref{pairs} with $k=\lfloor n/d\rfloor$. Since
+$k-1\ge n/(3d)$, the probability of disagreement is at most
+$2^{-n/36}$. Add the estimate at $D$ to get the stated bound.
+The coupling gives convergence in total variation to a law on
+finite integers, with a computable error since every finite table
+can be constructed.
+
+If $R_\infty=\infty$, infinitely many of the comparisons in
+\eqref{onejump} must fail. At scale $d$ the offending points
+are covered by at most $\alpha_d 2^d$ cylinders of length $d$
+and $2^{d+1}$ cylinders of length $2d$. Their diameters are
+$2^{-d}$ and $2^{-2d}$. For any $\sigma>11/12$ the sum of the
+$\sigma$th powers of all these diameters over the scales is finite.
+Taking tails proves the dimension assertion.
+\end{proof}
+
+\begin{proof}[The mass at four]
+The exponent is at most one on just $m+1$ rows at level $m$, by the
+first two zero bits. Thus $\omega_2=\Pr(R_\infty\le2)$.
+Monotonicity and the table in Lemma~\ref{numeric} give
+\[
+                 \omega_2\le555106/2^{20}<0.52940 .
+\]
+For a lower bound start at level $256$ and expose positions $80$
+and higher in $w$. Except on an event of probability $2^{-15}$,
+positions $80$ through $95$ are mixed. By Lemma~\ref{square} the
+high part with the lower positions zeroed then has exponent at most
+$16$. Read the remaining five $16$-bit blocks towards the low end.
+Each step takes an incoming $t\le16$ to $T_{16}(Y,t)$ for a fresh
+uniform word $Y$, by \eqref{block}. Discard a path if it exceeds
+$16$. This requires the all-ones word by \eqref{small}.
+
+Write $Y=256U+V$. If $t\le8$ and $U\ne255$, inserting the upper
+byte first gives $r=T_8(U,t)\le8$. For any $t\le16$ we also get
+$r\le8$ if the low four bits of $U$ are mixed, by the $32$-bit
+argument of Lemma~\ref{numeric} applied to the compressed word.
+In either case the final output is $T_8(V,r)$. The chance of output
+above eight is at most $1/256$ conditional on this upper byte.
+Hence the surviving mass above eight after $i$ steps is bounded by
+\[
+ z_0=1,\qquad z_{i+1}=2/256+(1/8+1/256)z_i.
+\]
+In particular $z_4<0.01$. For the threshold four use the third
+count in Lemma~\ref{numeric}. The surviving mass above four after
+four steps is at most $19/256+z_3/8<0.08$.
+
+At the last step the following lower bounds apply to output at most two.
+\[
+\begin{array}{cc}
+\toprule
+\text{Incoming exponent}&\text{Lower bound}\\
+\midrule
+0\le t\le4 &34692/65536\\
+5\le t\le8 &135/256\\
+9\le t\le16 &(7/8)(135/256)\\
+\bottomrule
+\end{array}
+\]
+The first uses monotonicity in $t$. For the second, each of the
+$255$ choices $U\ne255$ gives at least $135$ good final bytes.
+At least $135$ of these choices have $T_8(U,t)=2$, each giving
+an extra good byte. The last row uses just the mixed nibble.
+Charging the discarded mass at unit cost and allowing for later
+changes, we obtain
+\[
+ \omega_2\ge
+ 0.92\,\frac{34692}{65536}+0.07\,\frac{135}{256}
+ +0.01\,\frac78\,\frac{135}{256}
+ -\frac6{65536}-1.1\cdot10^{-7}>0.52844 .
+\]
+Here $6/65536$ covers the initial failure and four possible discards.
+The coefficients use the worst distribution allowed by the two
+upper tail bounds, since the three lower bounds decrease.
+\end{proof}
+
+\section{Heights and image sizes in the limit}
+
+\begin{corollary}\label{tail}
+Define $H$ as before, allowing infinity. The height of a Haar random row in the limit is finite almost
+surely, with a computable law. Its support is unbounded exactly
+under $\LT$. For finite $b_r\ge257$,
+\[
+ 2^{-b_r}\le\Pr(H(L_a)>r)=\sum_{k\ge b_r}\omega_k
+                         \le 3\cdot2^{-(b_r-1)/36}.
+\]
+\end{corollary}
+\begin{proof}
+Take the supremum of the finite heights, which equals the
+height in the limit by projection. Proposition~\ref{heights}
+and translation invariance give the equality, with probability zero
+if $b_r=\infty$. The cylinder $a\equiv1\bmod 2^{b_r}$ gives the
+lower bound also for smaller finite $b_r$. The upper bound follows
+since $R_{b_r-1}(a-1)\le b_r-1$. For computability couple to
+the finite height at level $n$. If $R_n(a-1)=R_\infty(a-1)$
+then all the height comparisons already agree.
+\end{proof}
+
+Thus a single computable probability distribution has the feature
+that its unbounded support expresses the finite principle of
+Theorem~\ref{first}. The approximation bound alone gives no zero test
+for a specified tail. For example, since $b_1=2$ and $b_2=3$,
+Theorem~\ref{prob} gives for $f=L_a$
+\[
+       \Pr(H=2)=\Pr(f^2=f^3)=\omega_2>\tfrac12 ,
+       \qquad \Pr(H\le1)=0.
+\]
+The probability of five or more strict drops, on the other hand,
+is at most $3\cdot2^{-(q(5)-1)/36}$ when $q(5)$ is finite, and is
+zero otherwise. Under $\LT$, each height $h\ge2$ has positive
+probability by Theorem~\ref{support}.
+
+There is also a distinction between finiteness and integrability.
+If $M=|L_a(\A)|$, then
+\[
+       2^{-k}\le \Pr(M\ge2^k)\le 3\cdot2^{-(k-1)/36}
+                  \qquad(k\ge257).
+\]
+Indeed the row is the identity modulo $2^k$ with probability $2^{-k}$,
+and the upper bound again follows by comparison with level $k-1$.
+Summing the tails gives $\mathbb E M=\infty$, whereas
+$\mathbb E M^\alpha<\infty$ for $0<\alpha<1/36$.
+
+\section{The abstract shelf and its metric}
+
+\begin{proposition}\label{auto}
+The congruences of $\A$ are equality and congruence modulo $2^t$
+for $t\ge0$. Every abstract endomorphism is a unique $L_a$.
+The identity is the only automorphism.
+\end{proposition}
+\begin{proof}
+In a nontrivial congruence $\theta$ take a distinct related pair
+minimizing $t=v(x-y)$. Write $e=2^t$. The map $L_{-2e}$ sends
+each argument to its representative modulo $2e$ in $[1-2e,0]$.
+Indeed its reduction there is the identity and at every higher
+level its outputs are confined to this final segment. Thus the
+two related outputs differ by $e$. Apply the successor map $z\mapsto
+z*1$ until the larger becomes zero. This gives $-e\mathrel\theta0$,
+so $L_{-e}(z)\mathrel\theta z$ for every $z$. The same representative
+argument gives every pair congruent modulo $e$. Minimality proves
+the reverse inclusion.
+
+For an abstract endomorphism $f$, the kernel of each finite projection
+of $f$ is a finite-index congruence and therefore open. This proves
+continuity. On the dense subalgebra generated by $1$, $f$ agrees
+with $L_{f(1)-1}$, hence everywhere. A surjective translation
+must project to row zero at every level.
+\end{proof}
+
+Thus the metric is intrinsic. Its closed balls of radius $2^{-m}$
+are the classes of the unique congruence of index $2^m$.
+The parametrization $a\mapsto L_a$ is an isometry for the uniform
+metric, by reduction and evaluation at $1$.
+
+\begin{proposition}[Individual linearization]\label{linear}
+For each endomorphism $L_a$ of $A_m$ or $\A$ there are isometric
+binary coordinates in which it sends the input bit at $i$ to position
+$J_a(i)$, discards bits sent to the top and fills unused positions
+with zeros. Two endomorphisms are isometrically conjugate exactly
+when their actions on levels agree.
+\end{proposition}
+\begin{proof}
+Write $f=L_a$, $J=J_a$, and $x_i$ for bit $i$ of $x$. We construct
+an isometry $\chi$ fixing zero by choosing its bits in order,
+\[
+           \chi_i(x)=x_i+h_i(x\bmod 2^i)\qquad\text{in }\F_2.
+\]
+If $J(i)=i$ then $f$ is the identity through bit $i$ and we take
+$h_i=0$. If $i=J(k)>k$, prescribe
+\[
+          h_i(f(x)\bmod 2^i)=f(x)_i+\chi_k(x).
+\]
+This is well defined by \eqref{metric}. Two inputs with equal
+output prefixes of length $i$ agree below $k$, and the two summands
+change together exactly when the inputs differ at $k$. At an unused
+position prescribe $h_i(f(x)\bmod 2^i)=f(x)_i$, well defined since
+two outputs cannot first differ there. Extend by zero off the
+indicated prefixes. Inductively $h_i(0)=0$. The triangular change
+is invertible bit by bit and gives the stated action. Necessity
+of equality of level actions follows from \eqref{metric}.
+\end{proof}
+
+The coordinates must depend on the map. In $A_4$ the rows of
+$1$ and $9$ both act on the first four levels by $(1,2,4,4)$.
+Their images are $\{2,12,14,0\}$ and $\{10,12,14,0\}$. They are
+isometrically conjugate, yet no common change of coordinates can
+make both linear over $\F_2$, since their images meet in three
+points. The same example works in the limit with the representatives
+$-15,-7$, by projection of the final segment.
+
+\begin{theorem}\label{proper}
+Let $\EE=\{a:L_a\text{ is injective on }\A\}$.
+If $\LT$ fails then $\EE=\{0\}$. Under $\LT$ the set
+$\EE\setminus\{0\}$ is a dense $G_\delta$. For every
+$a\in\EE\setminus\{0\}$ the image $I_a=L_a(\A)$ has upper box
+dimension zero.
+\end{theorem}
+\begin{proof}
+If $\LT$ fails all endomorphisms have bounded height by
+Proposition~\ref{heights}. For an injective map eventual stabilization
+of powers implies the identity. Conversely assume $\LT$. With
+$j=J_1$ we have
+\begin{equation}\label{conjugate}
+                  J_aJ_{a-1}=J_{a-1}j.
+\end{equation}
+If $a-1\in\EE$, the right side is finite at every finite argument
+and $J_{a-1}$ is unbounded, so $a\in\EE$. This proves density
+using the positive integers. The condition
+$\forall k\,\exists m\ R_m(a)\ge k$ is $G_\delta$.
+
+Fix a proper embedding. Then $a-1\in\EE$, since otherwise
+$R_\infty(a-1)<\infty$ would give finite height by
+Proposition~\ref{heights}. Write $h=J_{a-1}$, $c=h(0)=v(a)$ and
+$B_i=h(j(i))=J_a(h(i))$. We claim
+\begin{equation}\label{double}
+              j(i+1)\ge2j(i),\qquad B_{i+1}-c\ge 2(B_i-c).
+\end{equation}
+For completeness we use the rows of \cite[proof of Proposition 12.1]{H}.
+Put $y_i=1*(2^i-1)$ and $u_i=y_i*1$. The row $J_{y_i}$ fixes
+zero and sends $1,2$ to $j(i),j(i+1)$ by \eqref{LD}, since
+$j(0)=1$, $j(1)=2$ and $J_{2^i-1}$ translates $0,1$ by $i$.
+Thus $J_{u_i}$ sends $0,j(i)$ to $j(i),j(i+1)$. Transport by
+$a-1$ to see that $J_{(a-1)*u_i}$ sends $c,B_i$ to $B_i,B_{i+1}$.
+Strict increase between the indicated endpoints proves both claims.
+
+For $h(i)\le t<h(i+1)$ take $s=\lceil\log_2(i+1)\rceil$.
+Since $j(s)\ge2^s\ge i+1$, we have $t<B_s$ and $J_a(t)\ge B_i$.
+For $t>c$ this yields
+\[
+                \frac{J_a(t)-c}{t-c}\ge 2^{i-s}.
+\]
+Consequently $J_a(t)/t\to\infty$. By \eqref{dual} this is
+equivalent to $R_m(a)=o(m)$, since $R_m(a)$ is the number of
+positions $t$ with $J_a(t)<m$. Exactly $2^{R_m(a)}$ balls of
+radius $2^{-m}$ are needed to cover $I_a$, as desired.
+\end{proof}
+
+
+\section{Which periods have positive frequency?}
+
+The following argument controls infinitely many higher bits at a
+fixed cost. It also provides a finite certificate for positivity.
+
+\begin{lemma}\label{forcing}
+Fix a positive multiple $d$ of $16$. For independent uniform bits at
+positions $d,d+1,\ldots$, with probability at least $1/32$ the
+word $X$ obtained by setting all lower bits to zero satisfies
+\[
+             \lim_{n\to\infty}\ell(X\bmod 2^n)=2.
+\]
+\end{lemma}
+\begin{proof}
+Set $h_4=d+4$. For $t=4,8,16,32,\ldots$ take $h_{2t}$ to
+be the least multiple of $2t$ strictly greater than $h_t$.
+Thus $t\mid h_t$ and $h_{2t}-h_t$ is $t$ or $2t$. In the first
+two steps the difference is $t$ because $16\mid d$.
+Let $p=p(t)$ be the largest
+number of the form $2^{2^i}$ at most $t$. Require the $p$ bits starting
+at $h_t$ to be mixed. These tests use disjoint bits.
+
+We claim that at every cut $h_t$ the part at and above the cut,
+with all lower positions zeroed, has $\ell$ at most $t$. First
+truncate the entire word just below some $h_T$, for arbitrarily
+large $T$ in the list. At $h_T$ the claim holds with value zero.
+Suppose it holds at $h_{2t}$. Apply Lemma~\ref{cut} there with
+block length $2t$, keeping the bits down to $h_t$ and zeroing all
+lower positions. The compressed word has length at most
+$h_{2t}+2t\le h_t+4t$. Its block at $h_t$ is still mixed.
+\begin{itemize}
+\item For $t=4,8$ the length above $h_t$ is at most $3t$.
+The first two bounds in Lemma~\ref{square} with $p=4$ cover
+respectively $12\le16$ and $24\le28$ positions.
+\item For $t\ge16$ we have $p\ge16$ and $p\le t\le p^2/2$.
+If $t=p$ or $2p$, then $4t\le p^2$. Otherwise $4p\le t$ and
+$4t\le2p^2\le4p^2-3p$. The first or third bound in
+Lemma~\ref{square} gives the claim.
+\end{itemize}
+For a fixed cut this proves the bound along a cofinal sequence
+of truncations. Every intervening truncation has smaller or equal
+exponent by monotonicity in the length. The argument uses only the
+mixed tests strictly below the truncation, so the same event works
+simultaneously for all cuts.
+
+In particular the incoming value at $h_4=d+4$ is at most four.
+Require the four bits starting at $d$ to encode the integer $5$.
+Since $T_4(5,r)=2$ for all $0\le r\le4$, the claim follows
+by \eqref{block}. The mixed-block tests together fail with
+probability at most
+\[
+       \sum_{p=4,16,256,\ldots}(\log_2 p)2^{1-p}<1/2,
+\]
+since $p(t)=p$ exactly for the $\log_2 p$ powers of two in
+$[p,p^2)$. For example $(\log_2 p)2^{1-p}\le 2^{-p/2}$ for $p\ge16$,
+so even summing this bound over all integers $p\ge16$ after the
+first term $1/4$ suffices. The extra four bits are independent of
+these tests. The joint probability thus exceeds $(1-1/2)/16=1/32$.
+\end{proof}
+
+\begin{theorem}\label{support}
+Without any large cardinal assumption, the support of the limiting
+law of $R_\infty$ is exactly $\{2,3,\ldots\}$. More precisely, for
+$k\ge2$ let $p$ be the least number of the form $2^{2^i}$ with
+$p\ge\max(16,k)$. Then
+\[
+                     \omega_k\ge 2^{-p(k-1)-5}.
+\]
+\end{theorem}
+\begin{proof}
+We have $\omega_0=\omega_1=0$ by the first two zero bits, or by
+the finite counts $1$ and $m$ at level $m$.
+Put $s=p(k-1)$ and $a_0=2^p-2$. Equation~\eqref{scaling} gives, at level $p^2+1$,
+\[
+                      J_{a_0}(i)=pi\qquad(0\le i\le p).
+\]
+In particular the positions $k-1,k$ go to $s,s+p$.
+Projecting to $s+2$ saturates the second value and leaves the
+first unchanged. Hence $R_{s+2}(a_0)=k$.
+
+Now choose the bottom $s$ bits of $w=-1-a$ to be
+$y=2^s-1-a_0$, a legal word since $s\ge p$. Independently impose
+the event of Lemma~\ref{forcing} at the cut $s$. For all sufficiently
+long truncations, the high part has value two. By Lemma~\ref{cut}
+with block length two, the value of the whole word is therefore
+\[
+                 \ell(3\cdot2^s+y)
+                 =\ell(2^{s+2}-1-a_0)=R_{s+2}(a_0)=k.
+\]
+This event has probability at least $2^{-s}/32$.
+\end{proof}
+
+For $k>16$ the chosen $p$ is less than $k^2$. Thus the negative
+base-two logarithm of the frequency lies between a linear lower
+bound (by Theorem~\ref{prob}) and a cubic upper bound. Here one
+can improve the elementary side of the estimate for most exponents.
+
+\begin{corollary}
+If $k\ge2$ and $k\not\equiv1\bmod4$, then $\omega_k\ge2^{-k-19}$.
+\end{corollary}
+\begin{proof}
+Write $k=u+r$ with $4\mid u$ and $r\in\{2,3,4\}$. Take $s$ to
+be the least multiple of $16$ at least $u+4$. Impose the event of
+Lemma~\ref{forcing} at $s$. In the bottom $s$ bits put ones below
+$u$, the four-bit word $y=0,13,3$ at $u$ according as $r=2,3,4$,
+and zeros elsewhere. Applying \eqref{block} to the high part of
+value two and the block at $u$ gives $T_4(y,2)=r$. Filling the
+bottom $u$ bits with ones adds exactly $u$ to the value. Indeed
+use \eqref{full} at the successive cuts in Lemma~\ref{cut},
+starting with $r\le4$. Since $s\le u+16$, the resulting probability
+is at least $2^{-s-5}\ge2^{-k-19}$.
+\end{proof}
+
+\section{The cost of mapping one copy onto another}
+
+Assume $\LT$ throughout this section. A modulus $g$ means that
+agreement of inputs modulo $2^{g(m)}$ implies agreement of outputs
+modulo $2^m$. Write $\mu_b$ for the pushforward of Haar measure
+by $L_b$. In particular $I_0=\A$.
+
+\begin{proposition}\label{mod}
+For $a,b\in\EE$, a surjection $I_a\to I_b$ with modulus $g$ exists
+if and only if
+\[
+                       R_{g(m)}(a)\ge R_m(b)\quad(m\ge1).
+\]
+When it exists the canonical isomorphism $L_b L_a^{-1}$ has this
+modulus. For any map $F:I_a\to I_b$ with modulus $g$,
+\[
+          \mu_b(F(I_a))\le
+                \inf_{m\ge1}2^{R_{g(m)}(a)-R_m(b)} .
+\]
+\end{proposition}
+\begin{proof}
+There are $2^{R_{g(m)}(a)}$ source balls at the required precision.
+Each maps into a target ball of mass $2^{-R_m(b)}$, by
+\eqref{metric}. Conversely agreement of $L_a(x),L_a(y)$ at
+precision $g(m)$ is equivalent to agreement of $x,y$ at precision
+$R_{g(m)}(a)$. The asserted inequality then gives agreement of
+$L_b(x),L_b(y)$ at precision $m$.
+\end{proof}
+
+\begin{corollary}\label{cost}
+For a proper copy $I_a$ the pointwise least modulus for mapping
+it onto $\A$ is $u_a(k)=1+J_a(k-1)$ for $k\ge1$. For $c=v(a)$,
+\[
+              u_a^{\circ r}(c+1)
+              =1+J_{a-1}(j^r(0))\ge b_r .
+\]
+Equality holds for $a=1$. Assuming \cite[Corollary 18.3]{H}, no surjection from a proper copy onto
+$\A$ has a modulus provably total in $\THuge$.
+\end{corollary}
+\begin{proof}
+Use Proposition~\ref{mod} with $b=0$ and \eqref{dual}. The
+iteration formula follows from \eqref{conjugate} and $J_{a-1}(0)=c$.
+If a provably total modulus existed, its nondecreasing majorant
+obtained by taking running maxima could be iterated $r$ times from
+the fixed integer $c+1$ by a provably total program. This contradicts
+the domination following Theorem~\ref{first}.
+\end{proof}
+
+For $a=1$ in particular the least modulus is exactly $q$. More
+generally the geometric comparison of copies is already complicated
+within the class of zero-dimensional images. In the next result
+$X\subseteq^*Y$ means $X\setminus Y$ is finite. Only the modulus
+is required to be computable. The map itself may be arbitrary.
+
+\begin{theorem}\label{coding}
+There is a continuous family of proper embeddings $F_X$, indexed
+by $X\in2^{\N}$, with images $C_X$ and induced probabilities
+$\nu_X$, such that
+\begin{enumerate}
+\item a $1$-Lipschitz surjection $C_X\to C_Y$ exists exactly when
+$X\subseteq Y$,
+\item a surjection $C_X\to C_Y$ with computable modulus exists
+exactly when $X\subseteq^*Y$,
+\item if $X\setminus Y$ is infinite, every map $C_X\to C_Y$
+with computable modulus has $\nu_Y$-null image.
+\end{enumerate}
+In the positive cases the canonical shelf isomorphism suffices.
+\end{theorem}
+\begin{proof}
+List all total computable nondecreasing functions as $g_0,g_1,\ldots$,
+without requiring an effective enumeration. Put $c_i=(i+1)^2$.
+Construct rows $a_i$ in order. At stage $i$ set
+\[
+ P_i=jJ_{a_0}\cdots J_{a_{i-1}},\qquad m_i=P_i(c_i+i)+1.
+\]
+Choose $B_i$ larger than $m_i$ and all $g_k(m_i)$ for $k\le i$,
+and put
+\[
+                      a_i=2^{B_i}-2^{c_i}.
+\]
+Each is a positive integer, so its row is injective. Its action
+fixes levels below $c_i$ and sends $c_i$ to at least $B_i$,
+by the final-segment calculation modulo $2^{B_i}$. Each finite
+$P_i$ is computable. To evaluate a fixed positive row at a finite
+position, compute successive finite tables until the value is
+unsaturated. This halts by injectivity.
+
+Define $F_X$ by composing $L_1$ on the left of the product of the
+$L_{a_i}$ for $i\in X$ in increasing order, the later factors acting
+first. Modulo $2^m$ the factors with $c_i\ge m$ are identities,
+so the limit exists uniformly and varies continuously with $X$.
+At a fixed position $t$, the factors with $c_i>t$ act first and
+fix $t$. Thus the resulting level action $E_X$ is finite there.
+This proves injectivity. The leading $L_1$ ensures properness.
+By Proposition~\ref{auto} these are rows.
+
+Inserting any factors increases the level action weakly. If
+$X\subseteq Y$ then $E_X\le E_Y$, so the canonical map is
+$1$-Lipschitz. If $i\in X\setminus Y$, the later factors fix
+$c_i$ and
+\[
+                   E_X(c_i)\ge B_i>m_i,\qquad
+                   E_Y(c_i)\le P_i(c_i)<m_i .
+\]
+This alone excludes a $1$-Lipschitz surjection.
+
+For the null-image assertion we need a gap of increasing size.
+Our spacing gives $c_{i+1}>c_i+i$, so for $i\in X\setminus Y$
+we have $E_Y(c_i+i)\le P_i(c_i+i)<m_i$. For $k\le i$ this gives
+\[
+ \log_2 |C_X\bmod 2^{g_k(m_i)}|\le c_i,\qquad
+ \log_2 |C_Y\bmod 2^{m_i}|\ge c_i+i+1.
+\]
+Apply Proposition~\ref{mod} at arbitrarily large such $i$ for
+each fixed $k$. An arbitrary computable modulus is bounded by
+one of the $g_k$.
+
+Finally if $X\setminus Y\subseteq[0,d)$, discard the first $d$
+factors in the product for $X$ after the initial $L_1$. The tail
+action is bounded by $E_Y$, since every remaining factor occurs
+there and all actions are increasing and inflationary. Thus
+$E_X(t)\le P_d(E_Y(t))$. Agreement at precision $1+P_d(m)$ in
+$C_X$ implies agreement at precision $m$ in $C_Y$, by
+\eqref{metric}. This modulus is computable.
+\end{proof}
+
+In particular mutual surjectivity with computable moduli on this
+family is exactly eventual equality of the indexing sequences.
+All the copies are isomorphic as abstract shelves. The distinction
+comes from the precisions inherited from the ambient finite quotients.
+
+\section{Further questions}
+
+The exponent $1/36$ estimates the probability of any later change.
+Biane's data concern the finer question of a change at the very
+next level. Let $P(n)$ count rows of $A_n$ whose lower lift doubles
+its period at level $n+1$. The upper lift always has the old period
+by projection of the final segment. Hence
+\[
+           P(n)=2^{n+1}\Pr(R_{n+1}>R_n)
+                 \le 6\cdot2^{35n/36}\quad(n\ge256).
+\]
+What are the lower and upper exponential growth rates of $P(n)$?
+A bound $P(n)\le 2^{(\delta+o(1))n}$ would imply
+$\dim_{\rm H}\EE\le\delta$ by covering the infinitely many doublings.
+Biane's small samples suggest testing $\delta=1/4$.
+
+Is $-\log_2\omega_k=O(k)$ for all $k\ge2$? The remaining case
+is $k\equiv1\bmod4$. For a different direction, can one give
+an intrinsic description of the limiting law, as asked by Biane,
+that computes individual frequencies efficiently?
+
+\begin{thebibliography}{9}
+\bibitem{B}
+P.~Biane, \href{https://www.mat.univie.ac.at/~slc/wpapers/s80biane.pdf}
+{\emph{Laver tables and combinatorics}}, S\'em. Lothar. Combin.
+\textbf{80} (2019), Art.~B80c.
+\bibitem{D0}
+R.~Dougherty, \href{https://arxiv.org/abs/math/9205202}
+{\emph{Critical points in an algebra of elementary embeddings}},
+Ann. Pure Appl. Logic \textbf{65} (1993), 211--241.
+Citations follow arXiv:math/9205202.
+\bibitem{D}
+R.~Dougherty, \href{https://arxiv.org/abs/math/9503204}
+{\emph{Critical points in an algebra of elementary embeddings, II}},
+arXiv:math/9503204, 1995.
+\bibitem{DJ}
+R.~Dougherty and T.~Jech, \href{https://arxiv.org/abs/math/9209202}
+{\emph{Finite left-distributive algebras and embedding algebras}},
+Adv. Math. \textbf{130} (1997), 201--241.
+\bibitem{H}
+B.~Hu, \href{https://hexagonmath.org/pdf/2612.03816v1}
+{\emph{Classical Laver tables and the Wholeness Axiom}},
+Hexagon 2612.03816v1, 18 December 2026.
+\end{thebibliography}
+\end{document}
