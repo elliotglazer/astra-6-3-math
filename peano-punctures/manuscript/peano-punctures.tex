@@ -1,0 +1,1104 @@
+% Compile twice with pdfLaTeX. Bibliography included.
+\documentclass[11pt,reqno,oneside,letterpaper]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.96in,
+  headheight=14pt,headsep=18pt,centering]{geometry}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Finite punctures of a planar Peano continuum},
+  pdfsubject={Continuum theory and descriptive set theory}}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem*{orderhyp}{Order lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\HH}{\operatorname{Homeo}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\A}{\mathcal A}
+\title[Finite punctures of a planar Peano continuum]
+  {\large\boldmath Finite punctures of a planar Peano continuum}
+\date{December 19, 2026. Version 0.1.0}
+\keywords{Peano continua, Sierpi\'nski carpets, homeomorphism groups,
+  Vaught's conjecture, thin equivalence relations}
+\thanks{This draft was generated with ChatGPT from the December 2026 note
+\emph{Punctures of Peano continua}, principally Theorem 2.4.
+The last section specifies the scope of the accompanying Lean proofs.}
+\begin{document}
+\begin{abstract}
+We propose a construction of a one-dimensional planar Peano continuum with exactly
+$\aleph_1$ homeomorphism types of $k$-point complements for every
+$k\ge1$. All these complements are connected. For each $k$ there is
+no perfect family of pairwise nonhomeomorphic complements, even under
+the continuum hypothesis. The space has no free arcs. We use the infinitary counterexample
+of Ackerman, Freer and Knight and a simultaneous version of the
+branch construction for counting smooth structures.
+
+The two coordinates of a complementary rectangle in a Cantor grid
+record an ordered pair. Local branch numbers recover its color.
+The two endpoint identifications on the grid force every homeomorphism
+to act on the quotient square by a single increasing map in both
+coordinates. A separate extension argument turns inequivalent points
+into inequivalent finite punctures. Section~7 gives a conditional
+transfer theorem. Lean checks both cardinalities and thinness on tuple
+codes. We give the passage to the Vietoris topology on paper. The
+proposed realization of the hypotheses remains under review.
+\end{abstract}
+\maketitle
+
+\section*{Introduction}
+
+How many spaces can one obtain by deleting one point from a compact
+connected space $X$? If $X$ is Hausdorff and connected with more than one point,
+the one-point compactification recovers the pair $(X,x)$ from
+$X\setminus\{x\}$. Thus the question counts orbits of $\HH(X)$.
+With several points missing, the compactification remembers only one
+point at infinity. We shall recover the missing points separately on
+a large enough part of a single planar curve.
+
+We use covering dimension. A Peano continuum is a compact connected
+locally connected metrizable space. A free arc is an arc $J$ such that $J$ minus its two endpoints is open in $X$. Write $[X]^k$ for the space of
+$k$-element subsets with its Vietoris topology. On this space put
+\[
+ A\mathrel{\Pow_k} B\quad\Longleftrightarrow\quad
+ X\setminus A\ \text{is homeomorphic to}\ X\setminus B .
+\]
+There is no marking at infinity. On $X^k$ we use the diagonal action of
+$\HH(X)$, allowing repeated entries. A relation is \emph{thin} if no
+nonempty perfect set consists of pairwise inequivalent points. In Polish
+spaces one may equivalently test compact copies of Cantor space.
+
+\begin{thm}\label{main}
+There is a one-dimensional Peano continuum
+$X\subset\R^2$ with no free arc such that $X\setminus F$ is connected
+for every finite $F\subset X$. For every $k\ge1$ the relations on
+$X^k$ and $[X]^k$ above are thin and
+\[
+ \bigl|X^k/\HH(X)\bigr|=\bigl|[X]^k/\Pow_k\bigr|=\aleph_1 .
+\]
+\end{thm}
+
+Theorem~\ref{main} is our proposed result. The verification in this
+version covers the conditional Theorem~\ref{assembly} below. The
+argument from the infinitary theorem is in ZFC. The cardinality is strictly intermediate if the
+continuum hypothesis fails. Under the continuum hypothesis the
+thinness assertion still excludes a Borel assignment of pairwise
+inequivalent punctures to all reals. Indeed such an assignment is
+continuous on a Cantor subset.
+
+Put $D=[0,1]$ and $S=\Q\cap(0,1)$. For a coloring $c:S^2\to\N$ let
+$\A=\Aut(S,{<},c)$. Every member extends uniquely to an increasing
+homeomorphism of $D$.
+\begin{orderhyp}
+There is such a coloring for which $\A$ has uncountably many orbits
+on $D$, and for every $n\ge1$ its action on $D^n$ is thin with at most
+$\aleph_1$ orbits.
+\end{orderhyp}
+
+
+We give our argument for the order lemma in Section~\ref{orderhyp}. We use the formal
+proof of the infinitary theorem of Ackerman, Freer and Knight
+\cite{AFK} and the construction in \cite[Appendix A]{SV}. The
+additional step is to realize prescribed isomorphisms along several
+branches by \emph{one} automorphism. A count of single-branch orbits
+alone would leave the upper bound open already for pairs. We first
+deduce the theorem from the order lemma.
+
+\section{What a finite puncture remembers}\label{punctures}
+
+Call $A\subset X$ \emph{good} if each $a\in A$ has arbitrarily small
+neighborhoods $V$ for which $V\setminus A$ is connected and nonempty.
+A neighborhood need only contain an open neighborhood. In a $T_1$
+space a finite set of good singletons is good, since we can avoid all
+the other points before making the choice at $a$.
+
+\begin{lem}\label{extend}
+Let $X,Y$ be compact Hausdorff spaces and $A\subset X$, $B\subset Y$
+good finite sets. Every homeomorphism $h:X\setminus A\to Y\setminus B$
+extends uniquely to a homeomorphism of $X$ onto $Y$.
+\end{lem}
+\begin{proof}
+The complements are dense. At $a\in A$ consider the filter generated
+by $h(V\setminus A)$ as $V$ runs through neighborhoods of $a$. It
+has a connected basis. Compactness gives a cluster point. Every such
+point belongs to $B$, since otherwise continuity of $h^{-1}$ gives
+a cluster point of the original filter different from $a$.
+
+Suppose $b$ is one cluster point. Separate $\{b\}$ and $B\setminus\{b\}$
+by disjoint open sets $U,W$. Some filter member lies in $U\cup W$.
+Otherwise compactness of the closed complement gives a cluster point
+there. A connected basis member inside this union meets $U$, so it
+misses $W$. Thus $b$ is the only cluster point. The same compactness
+argument with any neighborhood of $b$ gives convergence to $b$.
+
+The closure of the graph of $h$ now projects bijectively onto $X$.
+This projection is a homeomorphism by compactness. Interchanging the
+two spaces gives the same assertion for the other projection.
+Density gives uniqueness.
+\end{proof}
+
+\begin{prop}\label{transfer}
+Let $X$ be compact metrizable. Suppose $\aleph_1$ different point
+orbits have good representatives. If the action on $X^k$ is thin with
+at most $\aleph_1$ orbits, $k\ge1$, then both conclusions about
+quotients in Theorem~\ref{main} hold at $k$.
+\end{prop}
+\begin{proof}
+Keep $k-1$ representatives fixed and add one of the remaining ones.
+An extension as in Lemma~\ref{extend} must carry this last point
+to the varying point of the target set, since none of the fixed points
+belongs to its orbit. This gives the lower bound without ordering the
+punctures. The argument includes the empty fixed set.
+
+Every enumeration of a deletion gives a tuple. Tuples in one orbit
+give homeomorphic complements by restriction. This proves the upper
+bound. For thinness, near any given $k$-element set choose pairwise
+disjoint open neighborhoods of its elements. Sets having one point
+in each have a continuous enumeration there. A perfect antichain
+would have a nonempty relatively open part in one chart. The chart is
+homeomorphic to the product of the chosen neighborhoods, with inverse
+given by taking the range. Thus this part contains a Cantor set.
+Indeed it is relatively closed in the chart and has no isolated
+points. Split repeatedly into pairs of relatively open pieces with
+disjoint closures of diameter tending to zero, taking the closures
+inside the parent and away from the chart boundary in $X^k$.
+Compactness gives one limit per branch. This produces a compact
+perfect tuple antichain.
+\end{proof}
+
+\section{The marked square}\label{square}
+
+We build the coordinate set in a form useful for keeping track of
+the two ends of a gap. In $D\times\{0,1\}^S$ take
+\[
+ C_*=\{(x,b):\ b(r)=1\Rightarrow r\le x,\quad
+                   b(r)=0\Rightarrow x\le r\quad(r\in S)\}.
+\]
+These closed conditions give a compact space. Projection $q$ onto $D$
+has one point over $x\notin S$ and two over $r\in S$. The only choice
+is the bit at $r$.
+
+Enumerate $S$ without repetitions as $(r_i)_{i\ge1}$. The map
+\[
+ (x,b)\longmapsto \tfrac12\left(x+\sum_{i\ge1}2^{-i}b(r_i)\right)
+\]
+is continuous by uniform convergence and strictly increasing in the
+order which places the zero bit first in a double fiber. It embeds
+$C_*$ as a compact set $C\subset D$ containing both endpoints. Write
+$U_r$ for the open interval between the two images over $r$. These
+are exactly the gaps. Indeed adjacent points must have equal projection,
+since any intervening projection supplies an intervening point.
+Each lower endpoint is approached from below and each upper endpoint
+from above, by coordinatewise convergence of the bits. The same
+argument applies to single fibers from each available side. Thus
+$C$ is perfect, and density of $S$ gives empty interior.
+
+Put
+\[
+ G=(C\times D)\cup(D\times C),\qquad R_{rs}=U_r\times U_s .
+\]
+The $R_{rs}$ are the components of $D^2\setminus G$. Give each the
+label $(\operatorname{cmp}(r,s),c(r,s))$, where the first entry is
+one of $<,=,>$. Distinguish the horizontal pair of its sides from the
+vertical pair.
+
+\begin{lem}\label{rigid}
+A homeomorphism of $G$ carrying the rectangle boundaries to one
+another with their labels and side distinctions induces on the quotient
+of $C^2$ by $q\times q$ a map
+\[
+                         (x,y)\longmapsto(f(x),f(y))
+\]
+for a unique increasing extension $f$ of a member of $\A$.
+Conversely every such member acts by a product homeomorphism of $G$.
+\end{lem}
+\begin{proof}
+The points of local connectedness of $G$ are exactly $C^2$. At these
+points small rectangular neighborhoods in the grid are connected by
+their intersecting coordinate lines. Elsewhere there is locally a
+product of an interval with a relatively open part of a Cantor set.
+The components off $C^2$ are the open segments across gaps. The
+horizontal ones together are the relative closure there of the open
+horizontal sides, by density of gap endpoints in $C$. Thus segment
+directions are preserved.
+
+For $a,b\in C^2$ the horizontal endpoint relation, allowing equality,
+is $q(a_1)=q(b_1)$ and $a_2=b_2$. The vertical relation interchanges
+coordinates. Their composite is exactly equality under $q\times q$,
+using $(b_1,a_2)$ as the intermediate point. The map and its inverse
+therefore descend. Continuity follows from the compact quotient map.
+
+Having a distinct horizontal partner characterizes the inverse image
+of $S\times D$. The analogous vertical test gives $D\times S$.
+Consequently the descended map $H$ preserves both unions of lines.
+On $\{r\}\times D$ for $r\in S$ the first coordinate of $H$ is
+continuous with countable image, hence constant. Density extends the
+equality $H_1(x,y)=H_1(x,0)$ to every $x$. Similarly
+$H_2(x,y)=H_2(0,y)$. The two factors are continuous bijections of $D$.
+
+The corners of each rectangle project to its index pair. Equality
+labels make the factors agree on $S$, hence everywhere. An injective
+continuous interval map is strictly monotone. A single strict comparison
+rules out reversal. All colors are preserved, and uniqueness follows
+from surjectivity of $q$.
+
+Conversely an order automorphism acts on $C_*$ by extending on $D$
+and permuting the bits by the same change of index. This is a
+homeomorphism. Fill in each gap increasingly, independently on the
+two axes. Each resulting increasing bijection of $D$ is continuous.
+\end{proof}
+
+\section{The curve and its local cuts}\label{curve}
+
+Enumerate the rectangles as $R_j$, $j\ge1$. Inside each place four
+sequences of pairwise disjoint closed round disks, one sequence for
+each side. We call these the \emph{marked disks}. Each sequence is
+locally finite inside the rectangle and accumulates on exactly its
+whole assigned side. Encode the label and the direction of that side
+by a single integer $m\ge3$, injectively, using the same integer for
+opposite sides. Figure~\ref{fig:grid} shows the three scales.
+
+\begin{figure}[tbp]
+\centering
+\definecolor{gridink}{RGB}{25,64,79}
+\definecolor{warm}{RGB}{163,67,24}
+\definecolor{cool}{RGB}{17,104,123}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line cap=round,line join=round]
+% A finite grid made from selected gap endpoints, with one cell picked out.
+\begin{scope}[scale=3.65]
+  \fill[warm!11] (.34,.34) rectangle (.66,.66);
+  \foreach \x in {0,.02,.055,.083,.11,.22,.247,.28,.315,.34,
+                   .66,.68,.704,.735,.78,.89,.91,.94,.98,1}{
+    \draw[gridink!80,line width=.26pt] (\x,0)--(\x,1) (0,\x)--(1,\x);
+  }
+  \draw[gridink,semithick] (0,0) rectangle (1,1);
+  \draw[warm,thick] (.34,.34) rectangle (.66,.66);
+  \node at (.5,.5) {$R_{rs}$};
+  \draw[gridink] (.34,-.025) |- (.5,-.046) -| (.66,-.025);
+  \node[below] at (.5,-.046) {$U_r$};
+  \draw[gridink] (-.025,.34) -| (-.046,.5) |- (-.025,.66);
+  \node[left] at (-.046,.5) {$U_s$};
+\end{scope}
+\draw[->,gridink] (3.87,1.825)--(4.45,1.825);
+% Horizontal and vertical families have different codes.
+\begin{scope}[shift={(4.68,0)}]
+  \draw[cool,thick] (0,0)--(0,3.65) (4.5,0)--(4.5,3.65);
+  \draw[warm,thick] (0,0)--(4.5,0) (0,3.65)--(4.5,3.65);
+  \foreach \d/\rad/\count in {.49/.099/6,.255/.055/11,.115/.029/22}{
+    \foreach \i in {0,...,\count}{
+      \pgfmathsetmacro{\xx}{1.6*\d+(4.5-3.2*\d)*\i/\count}
+      \pgfmathsetmacro{\yy}{1.6*\d+(3.65-3.2*\d)*\i/\count}
+      \foreach \a in {\d,3.65-\d}
+        \draw[warm,fill=warm!24] (\xx,\a) circle[radius=\rad];
+      \foreach \a in {\d,4.5-\d}
+        \draw[cool,fill=white] (\a,\yy) circle[radius=\rad];
+    }
+  }
+  \node[text=warm] at (2.25,2.58) {$m_{\rm h}=4$};
+  \node[text=cool] at (2.25,1.825) {$m_{\rm v}=5$};
+  \draw[warm,semithick] (2.25,.49) circle[radius=.167];
+\end{scope}
+\draw[->,gridink] (9.4,1.825)--(9.98,1.825);
+% A single horizontal mark with four sectors and separate contact arcs.
+\begin{scope}[shift={(12.04,1.825)}]
+  \draw[gridink,semithick] (0,0) circle[radius=1.825];
+  \foreach \a in {0,90,180,270}{
+    \begin{scope}[rotate=\a]
+      \path[draw=warm,fill=warm!14] (0,0)--(-22.5:1.825)
+          arc[start angle=-22.5,end angle=22.5,radius=1.825]--cycle;
+      \draw[warm,line width=1.6pt] (-22.5:1.825)
+          arc[start angle=-22.5,end angle=22.5,radius=1.825];
+      \foreach \x/\rad in {.48/.061,.82/.128,1.3/.215,1.65/.075}{
+        \draw[warm!70,fill=white,line width=.35pt] (\x,0) circle[radius=\rad];
+      }
+      \foreach \y in {-.31,.31}{
+        \draw[warm!70,fill=white,line width=.35pt] (1.48,\y) circle[radius=.09];
+        \draw[warm!70,fill=white,line width=.35pt] (1.1,.79*\y) circle[radius=.052];
+      }
+    \end{scope}
+  }
+  \fill[gridink] (0,0) circle[radius=1.6pt];
+  \node at (.49,.48) {$p$};
+  \draw[gridink,thin] (.35,.35)--(.045,.045);
+\end{scope}
+\node at (1.825,4.05) {(a) The grid};
+\node at (6.93,4.05) {(b) A rectangle};
+\node at (12.04,4.05) {(c) A marked disk};
+\end{tikzpicture}
+\caption{Three scales of the construction. In (b) the shaded disks
+accumulate on the horizontal sides and the unshaded disks on the
+vertical sides. The codes are illustrative. In (c) four carpets
+meet at $p$ and attach to the base along the four heavy arcs.
+Removing $p$ separates the branches locally. Each still meets the
+base. Only selected lines and holes are shown, with spacings enlarged.}
+\label{fig:grid}
+\end{figure}
+
+Here are placement details needed in Section~\ref{lift}. Use affine
+coordinates in which the rectangle is a unit square. Put
+$\delta_j=2^{-j-5}$. At inward distance $a_n=\delta_j2^{-n}$,
+$n\ge1$, place a row with centers spaced at most $a_n$ apart between
+the two points at distance $3a_n$ from the ends, including those
+points. Shrink the radii in the original plane so that each disk has
+diameter at most $2^{-j-n}$, lies within normalized distance $a_n/10$
+of its center and has projection along the row disjoint from those of
+its row mates. Each disk lies strictly nearer its assigned side than
+any other side. All the disks are disjoint and form a null family,
+meaning only finitely many have diameter above any positive threshold.
+
+Let $O$ be the open part of the square outside $G$ and all the marked
+disks. In $O$ choose disjoint closed round disks whose interiors have
+dense union there and whose diameters tend to zero. Run through a
+countable basis, inserting at stage $n$ a disk of diameter below
+$2^{-n}$ inside the current basis element and off all preceding disks
+if their interiors miss that element. Finitely many circles cannot
+exhaust an open set. These further disks are unmarked.
+
+Delete the interiors of both families from the square. The residual
+set $B$ is a Sierpi\'nski carpet by Whyburn's characterization
+\cite[Theorems 7.1 and 7.2]{Bonk}. On the sphere the exterior of the
+square supplies one more Jordan domain. The closures are disjoint,
+the family is null and the residual set has empty interior. In
+particular $B$ is a one-dimensional Peano continuum without local
+cut points.
+
+In each marked disk take $m$ closed sectors meeting only at the
+center. Their bases are pairwise disjoint nondegenerate closed arcs of
+the rim, with gaps between successive arcs. Use equal arcs alternating
+with equal gaps. Make each sector a carpet by the same basis construction
+in its interior, keeping the entire boundary. Use identical patterns
+for identical codes. Adjoin all these carpets to $B$, obtaining $X$.
+Call the center of each marked disk an \emph{apex}.
+
+\begin{prop}\label{geometry}
+The space $X$ is a one-dimensional planar Peano continuum without
+free arcs. Every finite complement is connected. Its local cut points
+are exactly the apexes, and the local branch number at each is its code.
+Every nonapex is a good singleton.
+\end{prop}
+\begin{proof}
+The added pieces are compact, meet the base and form a null family.
+Any sequence running through distinct pieces has distance to the
+compact base tending to zero. This gives compactness, and the contacts
+give connectedness. A finite union of the base and whole pieces is
+Peano by concatenating interval surjections, inserting a traversal of
+each new piece at a contact point and returning to it. If uniform local
+connectedness failed, take pairs tending to a common point with no
+connections of diameter below some fixed positive number. Pass to a
+subsequence on which each entry lies in a fixed piece or in pieces
+of diameters tending to zero. In the latter case join it to the base
+by the entire small piece. The remaining problem lies in a fixed finite
+union, a contradiction. The countable closed sum theorem for covering
+dimension gives the upper bound one, and $X$ contains arcs. Every
+relative neighborhood in a carpet contains a peripheral circle.
+Indeed one can avoid any finite list of large closed holes on the
+carpet side and then use density and nullness of the holes. Hence no
+open subset of $X$ is an open interval.
+
+A connected relatively open part of a carpet stays connected when one
+point is deleted, by absence of local cut points. The remainder is
+again relatively open. Iteration handles finite sets. Each base arc
+has infinitely many points, so each punctured sector still meets the
+punctured base. Their union is connected even when apexes are deleted.
+
+For the local assertion at $p\in B$, start inside an arbitrarily small
+open neighborhood of $p$. Take a connected relatively open neighborhood
+$V$ in $B$, and one in the sector through $p$ if present. At a seam
+their intersection contains an arc through $p$ or ending at $p$.
+Thus the union remains connected on puncturing. Adjoin all other
+sectors contained in the chosen open set whose bases lie in $V$.
+They still meet $V\setminus\{p\}$. This union contains a neighborhood
+of $p$. Otherwise omitted points approaching $p$ would belong, after
+passing to a subsequence, to distinct shrinking pieces. Their entire
+bases eventually lie in $V$ and the pieces in the chosen open set.
+This contradicts their omission. Away from $B$ and the apexes the
+claim follows inside a single sector. These good neighborhoods also
+exclude a local cut. Indeed every component of a punctured connected
+open neighborhood is open by local connectedness and has $p$ in
+its closure, so must meet any smaller punctured neighborhood.
+
+At an apex small neighborhoods lie in the wedge of the $m$ sectors.
+In each take a connected relatively open neighborhood of the apex.
+Their union is a neighborhood and its puncturing gives precisely $m$
+components. This number is intrinsic. In any connected open
+neighborhood contained in the wedge, retraction to each summand gives
+a connected relatively open intersection with that summand. Each
+intersection stays connected on puncturing.
+\end{proof}
+
+\begin{cor}\label{recover}
+Every homeomorphism of $X$ preserves $G$, the rectangle labels and
+the two pairs of sides. There are at least $\aleph_1$ orbits of good
+points for the coloring of the order lemma.
+\end{cor}
+\begin{proof}
+The derived set of the apexes is exactly $G$. Local finiteness excludes
+points in the open rectangles. All rectangle boundaries occur, and
+their union is dense in the grid. Components off $G$ correspond to
+rectangles. Indeed join two base points in one rectangle by a segment
+and replace excursions into holes by circular detours. Infinitely
+many replacements are continuous by nullness. Each sector meets this
+part of the base. In such a component the two branch numbers recover
+the label, and the closures of their respective apex sets meet $G$
+in the two horizontal and two vertical sides respectively.
+Lemma~\ref{rigid} applies. Vary the first coordinate in $C^2$ over
+representatives of distinct $\A$-orbits in $D$ and keep the second
+fixed. Proposition~\ref{geometry} supplies goodness.
+\end{proof}
+
+\section{Extending the action}\label{lift}
+
+The marked disks are locally finite inside each rectangle. The
+unmarked disks are dense in the remaining open set. We must arrange
+the marked disks first, since their positions encode the action.
+
+\begin{lem}\label{local}
+Suppose two closed Jordan disks contain locally finite null families
+of disjoint closed round disks in their interiors with finitely many
+codes. For each code used on either side suppose the boundary
+accumulation sets of the disks are nonempty and correspond under a
+specified outer boundary homeomorphism. That homeomorphism extends
+over the full disks matching the two families by code.
+\end{lem}
+\begin{proof}
+First extend the boundary map arbitrarily between the full disks, and work in a common round
+disk. The two families of centers can be matched respecting codes with distances tending to
+zero. Use back and forth in enumeration order, sending the next unused center to an unused
+center of the corresponding code as close as possible to a nearest point of its boundary
+accumulation set, up to error tending to zero. Distances to those sets tend to zero by
+compactness and local finiteness. Each transported disk has a marked interior point, its
+transported center.
+
+Here are details of the ambient matching of the centers relative to the boundary. Make the
+two lists disjoint if needed by small perturbations on disjoint neighborhoods of one list.
+Move any finite exceptional pairs first by compactly supported homeomorphisms of the open
+disk avoiding all unrelated centers. For the remaining pairs choose concentric circles of
+radii tending to one, avoiding all centers, so partners lie in the same or successive
+annuli. Indeed at each stage choose the next radius beyond all partners of the finitely many
+points within the current radius, making the radii tend to one. Sort the pairs by the
+smaller annulus index $n$. They fit into open bands consisting of two successive annuli
+together with the intervening circle. Bands of the same parity are disjoint. In each band
+the angular differences of partners are bounded by a number tending to zero with $n$. Divide
+the angular circle into an even number of equal intervals of length tending to zero but
+greater than this bound, shifting the subdivision to avoid endpoints. Group pairs again into
+open double intervals of successive angular intervals containing the pair, using the
+intervening endpoint as well. Such double intervals also split into two disjoint families by
+parity, including at the wraparound. Discarding finitely many initial pairs as above allows
+all subdivisions to have at least four intervals.
+
+This gives four rounds of moves, each on disjoint open sectors of diameters tending to zero,
+with finitely many pairs per sector. In each sector a compactly supported homeomorphism can
+move those finitely many points to their specified places while fixing all unrelated
+centers, by motion along paths avoiding finitely many points. The simultaneous maps extend
+by the identity continuously at the boundary by the diameter condition. Their composition
+realizes the desired matching.
+
+Finally shrink each family of disks about its now paired marked points into common disjoint
+small neighborhoods, by homeomorphisms supported on disjoint slightly enlarged disks within
+that family. The enlargements exist by local finiteness and planar Schoenflies, and can be
+taken null. In each common neighborhood match the shrunk disks,
+interpolating across the surrounding annulus by the planar annulus
+theorem, and undo the target shrinking. We may prescribe any compatible
+rim maps by the same interpolation. Nullness gives continuity at
+the outer boundary.
+\end{proof}
+
+\begin{lem}\label{uniform}
+Every product map of Lemma~\ref{rigid} extends from $G$ to a
+homeomorphism of the square matching the marked disks and their
+cyclic patterns of sector bases.
+\end{lem}
+\begin{proof}
+Lemma~\ref{local} supplies an extension on each rectangle closure.
+Let $F$ be a product map of the square as
+above. It is essential that the extensions on the rectangles tend uniformly to $F$ as $j \to
+\infty$, since the rectangles need not be null in diameter. We prove that the infimum of the
+uniform errors tends to zero, which suffices by taking extensions within $2^{-j}$ of the
+infimum.
+
+Otherwise take a sequence of distinct rectangles with errors bounded below. If their image
+diameters tend to zero this is impossible. Passing to a subsequence and interchanging
+coordinates if needed, we can thus fix their image horizontal gap, and hence also their
+source horizontal gap, since only finitely many gaps have length above a fixed positive
+threshold. The vertical gap lengths on both sides tend to zero. In normalized horizontal
+coordinates the prescribed increasing map $u$ is now fixed. Take a finite partition of the
+source horizontal interval such that the corresponding target partition has arbitrarily
+small mesh. At each interior partition point $t$ make a crosscut from $(t,0)$ to $(t,1)$ in
+the closed normalized source rectangle, missing all closed holes, with horizontal deviation
+at most $2\delta_j$. Make corresponding crosscuts at $u(t)$ in the target. For sufficiently
+late rectangles they are disjoint in their respective orders. To construct them, the left
+and right rows are out of the way since all partition points are fixed and interior. In each
+top or bottom row band use a constant horizontal coordinate within $a_n$ of $t$ avoiding the
+projections of the holes in that row. We may and do take the radii so small that those
+finitely many horizontal projections are disjoint. Interpolate linearly across the empty
+strips and use the fixed coordinate in the middle. The deviations tend to zero at either
+end, as required.
+
+Match crosscuts in order by arbitrary endpoint-preserving maps. Each resulting closed cell
+is a disk to which Lemma~\ref{local} applies. In fact the horizontal code accumulates
+exactly on its top and bottom sides, and the vertical code occurs just in the outer cells on
+their respective outer sides. This follows since the cuts miss the holes, approach their
+prescribed endpoints, and all open portions of the original sides see hole centers
+accumulating. There is no accumulation on an interior crosscut except at its ends. Pasting
+these extensions gives a map with horizontal error bounded by the target mesh plus a
+quantity tending to zero, by uniform continuity of $u$ and the deviation bounds. The
+vertical error is at most the target height. Taking the mesh small contradicts the lower
+bound. This proves the desired control. Consequently the maps on the rectangles paste
+continuously to the prescribed map on $G$. The resulting continuous
+bijection of the square is a homeomorphism.
+\end{proof}
+
+For the second family we use the controlled uniqueness theorem of
+Banakh and Repov\v s \cite[Theorem 2]{BR}.
+\begin{lem}\label{dense}
+Let $O$ be a bounded open subset of the plane. Suppose each of two families of disjoint
+closed Jordan disks contained in $O$ is null in Euclidean diameter and the union of the
+interiors in each family is dense in $O$. There is a homeomorphism of the plane, the
+identity off $O$, matching the families.
+\end{lem}
+
+\begin{proof} The unions of the interiors are dense tame open sets in the manifold $O$. The
+Jordan disks are tame by Schoenflies. Nullness implies the required vanishing condition,
+since for any open cover, near each point of $O$ all but finitely many disks meeting a
+sufficiently small neighborhood lie in one cover member. Take the cover of $O$ by balls of
+radii one tenth the distance from their centers to the complement. The cited theorem
+supplies a homeomorphism $h$ of $O$ matching the two unions, thus also matching the
+individual disks by components and closure. For each $x$ the two points $x,h(x)$ lie in the
+union of two intersecting stars, one from each family, a star being the union of cover balls
+meeting a fixed closed disk.
+
+If $x_i \to p \in \partial O$, any such star containing $x_i$ shrinks to $p$. Indeed the
+cover ball containing $x_i$ and meeting the disk shrinks to $p$, the disk then shrinks to
+$p$ by nullness and compact containment, and all balls meeting that disk shrink to $p$ by
+the radius choice. The intersecting star does likewise. Consequently $h(x_i) \to p$ and the
+same holds for the inverse, proving the claim.
+\end{proof}
+
+Apply Lemma~\ref{uniform} first. On $O$ the transported unmarked
+family is null by uniform continuity. Lemma~\ref{dense} corrects
+it without disturbing the grid or marked disks. Extend the assigned
+base maps along the radial sides of each sector, then over the sector
+disk by Schoenflies. Apply Lemma~\ref{dense} in its interior. These
+sector maps paste by nullness of the marked disks and their images.
+We have lifted every required product action to $X$.
+
+\section{Counting all tuples}\label{count}
+
+We recall the category argument to make clear which regularity
+is used. A set is analytic if it is empty or is a continuous image
+of $\N^\N$. In a Polish space Borel sets are analytic. Indeed every
+nonempty complete separable metric space is a continuous image of
+$\N^\N$, by covering each nonempty closed set successively by
+countably many nonempty closed subsets of diameter at most $2^{-n}$
+at step $n$, repeating sets if necessary. Take the unique point on
+each branch. Analytic sets are closed under countable unions by using
+the first coordinate to choose a map. For nonempty countable
+intersections restrict the product of the parameter spaces to the
+closed set where all the images agree. Thus the sets which are
+analytic together with their complements form a $\sigma$-algebra
+containing the closed sets, since open sets are countable unions of
+closed sets. The inverse image of an analytic set under a Borel map
+$u$ is analytic. For a parametrization $f$ of the set, project the
+Borel set of pairs satisfying $u(x)=f(a)$ onto the first coordinate.
+
+Here is a proof of the Baire property. Write $K(A)$ for the closed
+set of points $x$ such that $A$ meets every neighborhood of $x$
+in a nonmeager set.
+A countable base shows that $A\setminus K(A)$ is meager. If
+$A=\bigcup_i A_i$, then outside a meager set
+$K(A)\subset\bigcup_i K(A_i)$. Indeed the latter union differs
+from an open set $U$ by a meager set, by taking interiors and
+discarding the boundaries of the closed sets. Thus $A\setminus U$
+is meager and $K(A)\subset\cl U$. Discard also the boundary of $U$.
+
+Apply this observation to the images under $f$ of all cylinders of
+finite sequences, each split into its immediate subcylinders. Outside
+one meager set a point of $K(\operatorname{ran} f)$ belongs along
+some branch to the closed sets $K$ of all its cylinder images.
+Each is contained in the closure of the corresponding image.
+Continuity of $f$ at that branch forces its value to be the point.
+This proves the Baire property. For a Borel map into a space with
+a countable base, replace the preimages of basis elements by open
+sets modulo meager sets. On a dense $G_\delta$ avoiding the errors
+the map is continuous. We use here that a countable intersection
+of dense open sets in a complete metric space is dense. Inside any
+nonempty open set take nested closed balls of positive radii tending
+to zero, each inside the preceding open ball and the next dense open
+set. Their common point suffices.
+
+Finally, a residual subset of a Polish square has residual sections
+at residually many first coordinates. For a dense open subset,
+intersect it with each horizontal strip having nonempty basic open
+second factor. The first projections are dense open. Intersect
+these projections and repeat for countably many dense open subsets.
+Consequently a nonmeager set with the Baire property has a section
+residual in a nonempty open set. Indeed take a nonempty open
+rectangle in its open approximation and apply the preceding argument
+to the complement of the error set.
+
+\begin{lem}\label{thin}
+Let $u:P\to Q$ be Borel between Polish spaces, and let $E$ be a thin
+analytic equivalence relation on $Q$. If the inverse image of each
+$E$-class meets only countably many classes of an equivalence
+relation $F$ on $P$, then $F$ is thin.
+\end{lem}
+\begin{proof}
+On a Cantor antichain for $F$ the pullback of $E$ has countable
+sections. It is analytic, hence has the Baire property, and is meager
+by Kuratowski--Ulam. Restrict first to a dense $G_\delta$ on which
+$u$ is continuous. By the Cantor construction of Mycielski
+\cite{Myc} there is a Cantor subset on which distinct points avoid
+this meager relation. Its image is a Cantor antichain for $E$.
+
+Here are the details of the construction. Cover the meager relation
+by closed nowhere dense sets $N_i$ in the original Cantor square.
+In the original Cantor set take a binary tree of nonempty clopen sets
+with disjoint children and diameters tending uniformly to zero.
+At level $n$ require membership in the first $n$ dense open sets
+defining the continuity domain, and require every ordered product of
+distinct level sets to miss $N_1,\ldots,N_n$. To do this, choose
+two disjoint clopen children in each parent inside the required dense
+open sets, then shrink the finitely many rectangles one at a time.
+Each rectangle uses distinct children, so shrinking its two factors
+independently is possible and preserves all earlier avoidances.
+The branch limits have the asserted property.
+\end{proof}
+
+We also use that a finite product of thin analytic equivalence
+relations is thin. In fact, on a Cantor set of parameters, pull
+back one relation along a Borel coordinate map. If the pullback were
+meager the preceding proof would give a contradiction. Some section
+is therefore nonmeager and has the Baire property, so contains a
+Cantor set. Pass to that set and repeat for the remaining coordinates.
+The same argument allows countable Borel partitions of parameter
+spaces, by first restricting to a Cantor subset of one piece.
+
+\begin{proof}[Proof of Theorem~\ref{main} from the order lemma]
+Fix a coloring as in the lemma and take the space of Proposition~\ref{geometry}.
+For a tuple in $G$ record both coordinates of each entry after
+extending $q$ constantly across each gap. These are continuous
+records. The order action on the records is analytic, since $\A$
+is a closed permutation group on $S$ and its action on $D$ is
+continuous. Indeed two rational bounds arbitrarily close to the
+desired image control it, with one bound enough at an endpoint.
+The records have at most $\aleph_1$ orbits and are thin by the order lemma.
+
+Over one record orbit, transport the records to a fixed representative.
+A rational record has three possibilities, the two ends and the
+interior of its gap. Record finite equality and order patterns within
+each gap, separately on each axis. Increasing homeomorphisms in the
+gaps realize these patterns. Section~\ref{lift} lifts them. Thus there
+are at most countably many grid tuple orbits over one record orbit.
+
+For a general tuple first specify which entries lie on $G$. After
+the grid entries have been transported to fixed positions, it suffices
+to bound the remaining choices under the pointwise stabilizer of $G$.
+We explain this step because the extra holes need not be locally finite.
+
+On the base, record the rectangle of each remaining entry and whether
+it lies on a marked circle, on an unmarked circle, or off all such
+circles. For a circle give its index. Record equality and cyclic order,
+including the endpoints of the base arcs on each selected marked
+circle. The entries off the circles have just their equality pattern
+within each rectangle. To realize matching records, first reparametrize
+the selected circles in disjoint collars, preserving the selected
+disks. For marked circles use orientation-preserving maps fixing the
+base endpoints. The collars may move unselected unmarked disks.
+They can miss all other marked disks by local finiteness. Work before
+deleting the unmarked interiors. The ordinary points can now be moved
+to their targets by compactly supported motions in each rectangle
+outside the marked disks and the finitely many selected unmarked
+disks. This region is path connected by detours, using local finiteness
+on a compact path and slightly enlarged disks. Move distinct points
+one by one via temporary positions if necessary. Apply
+Lemma~\ref{dense} to the remaining disk families in $O$ minus the
+selected closed unmarked disks and the matched ordinary points.
+The source family here is the transported one. Both families are
+contained in this open set and still have dense union of interiors.
+The correction fixes the specified matches.
+
+Every resulting base match extends across the sectors. After making
+one such extension it remains to count sector tuples relative to
+their bases. Record disk and sector indices, apexes, the two radial
+sides with their finite order patterns, interior peripheral circles
+with cyclic patterns, and ordinary interior points with equalities.
+The same collar, motion and correction argument in the sector works
+with the base arc fixed pointwise. Radial sides may be reparametrized
+independently, fixing their ends. Only countably many records occur.
+
+These choices of transports need no uniformity. The map to the
+coarse data, namely the grid index set and projected grid tuple, is
+Borel, and the preceding count holds over each coarse orbit. Use
+Lemma~\ref{thin}, with a single trivial record for no grid entries.
+This proves the upper bound and thinness for all tuples.
+Corollary~\ref{recover} and Proposition~\ref{transfer} finish the
+proof.
+\end{proof}
+
+\section{The simultaneous order input}\label{orderhyp}
+
+We first pass from tuples of branches to tuples of cuts, then
+construct a single tree with the required branch action.
+
+\begin{prop}\label{tree}
+Suppose a structure $B_0$ in a countable language has a countable
+universe and a distinguished rooted tree
+$T$ of height $\omega$ without leaves. Suppose $\Aut(B_0)$ has
+uncountably many branch orbits and on every positive finite power
+of the branch space the orbit relation is thin with at most $\aleph_1$
+classes. Then the order lemma follows.
+\end{prop}
+\begin{proof}
+The branch orbit relations are analytic, being induced by the
+continuous action of a closed permutation group on the space of
+paths through a countable tree. Take the lexicographic order $I_0=\Q^{<\omega}$, prefixes first.
+Project its root to the root of $T$. At each node project the
+rationally ordered children onto the children of its image with
+dense fibers, by meeting every request for a color in a rational
+interval. Name the prefix order, lexicographic order and projection
+in the expansion of $B_0$. For any prescribed automorphism of $B_0$,
+a back and forth at each node lifts it. Finitely many specified
+children can be matched if order and projected colors agree. An
+irrational cut in a child order can also be matched with another,
+by doing the back and forth separately on the two sides. The same
+holds for finitely many such cuts in the same order, using all
+intervening intervals.
+
+Every infinite path gives the cut of words lexicographically preceding
+it. Its prefixes are exactly the words whose cones meet both sides,
+so such a cut recovers the path equivariantly. Every branch of $T$
+lifts to a path by surjectivity at each node. Conversely follow a cut into the unique child cone meeting both
+sides as long as possible. Infinite descent determines its path.
+If descent stops, the cut is specified by a finite node and a cut of
+its child order, apart from the two extreme cuts. These tests are
+Borel since the words form a countable set. On tuples, project the
+infinite paths to $T$. Fix representatives of the projected tuple
+orbit, lifting the chosen transport. Over that representative record
+the repetition pattern and the actual finite prefixes of all paths
+through one level beyond every splitting and stopping node. There
+are countably many such finite lists. In particular a path passing
+through a stopping node records its child there. Record also the stopping nodes and rational
+endpoints for the stopped cuts. For nonprincipal child cuts record
+their relative order and comparisons with the finitely many specified
+children at that node. There are countably many choices. Beyond the
+last splitting or stopping level there is only one prescribed child
+along each remaining path. The back and forth just described matches
+tuples with equal records while fixing $B_0$ pointwise. Thus
+Lemma~\ref{thin} and the cardinal bound apply to all finite powers
+of the cuts. The projected paths give the lower bound.
+
+For clarity we describe the conversion to pair colors. Remove the
+definable least word from the distinguished order, retaining it
+in the structure. This changes the extreme cuts only by finitely
+many possibilities. The remaining order $I$ is countable dense
+without endpoints. Replace functions by graphs. Add a vertex for
+each true relational tuple, with its relation symbol as unary color,
+and color its incidence to each argument by the set of positions
+occupied. Distinguish original elements, sorts and $I$. This
+countable binary structure has exactly the old induced action on $I$.
+
+Adjoin after $I$ a copy $J$ of $\Q$ mapping onto the vertex set
+with dense fibers. On $I+J$ distinguish the summands, name equality
+of fibers and pull the unary and binary colors back to $J$. Link
+each member of $I$ to its fiber in $J$. This data fits in countably
+many pair colors. The induced action on $I$ is unchanged, since
+every vertex permutation preserving the structure lifts by the
+colored back and forth. Identify $I+J$ increasingly with $S$.
+
+In passing to the completed interval we identify the two cuts
+at each rational. The resulting projection admits the Borel
+equivariant section choosing the strict lower cut. Only countably
+many points participate in identifications. On the $J$ part the
+kernel fixing all vertices has countably many tuple orbits by the
+child-order argument, recording rational fibers, order and equalities.
+The junction and endpoints contribute finitely many possibilities.
+Applying Lemma~\ref{thin} to the $I$ records proves the assertion.
+\end{proof}
+
+\subsection*{The configuration used in the proof}
+By Ackerman, Freer and Knight \cite{AFK} there is a sentence
+$\varphi$ of $L_{\omega_1,\omega}$ in a countable relational
+language with no finite models whose models on $\N$ form a thin
+class with exactly $\aleph_1$ isomorphism types. The precise version
+used here is Theorem (V) in \cite{SV}. Its formal supplement checks
+all three clauses for the same sentence. We use the mathematical
+content of that Lean theorem, with the foundational interpretation
+in \cite{SV}. We make no claim of a formal translation into ZFC. In particular this input
+uses neither CH nor a hypothesis about first-order Vaught.
+
+Use the construction in \cite[Appendix A, \S\S A.1--A.3]{SV} for this
+$\varphi$. We use the proofs of the decorated-ideal construction,
+amalgamation, finite extension and realization there. We recall
+their conclusions and the closure rules since the direction of
+closure matters below. The countable structure $B_0$ has a rooted
+tree $T$ of height $\omega$ with infinitely many children at every node.
+At a node the representatives form a poset with finite decorated
+principal ideals. Bounded pairs have joins. A closed selection is
+downward closed and contains joins of its bounded pairs. Finite
+selections have finite closure. On an edge the partial map $p$
+meets each principal ideal in an empty or principal domain and
+maps a nonempty such domain isomorphically onto a principal ideal.
+
+A closed subconfiguration retains an ancestor-closed tree and a
+closed selection at each retained node. On retained edges it keeps
+all defined images of selected elements and records undefinedness.
+It need not contain preimages. The extension property says that
+if $E\subseteq F$ is a closed inclusion of finite configurations,
+every closed embedding of $E$ into $B_0$ extends to a closed
+embedding of $F$ into $B_0$.
+
+For a finite selection $U$ write
+\[
+               U^+=\cl\bigl(p[U\cap\operatorname{dom}p]\bigr)
+\]
+for its successor, using closure in the child poset. Nonempty
+unbounded finite sets carry positive integer ranks which strictly
+decrease when the successor is again nonempty and unbounded.
+Once a set is bounded its successor is empty or principal.
+Thereafter the sizes cannot increase, and equal positive sizes
+force the whole ideal to be carried isomorphically onto the next.
+Thus iteration along any branch eventually gives empty selections
+or a tail of isomorphically transported principal ideals.
+
+A survivor has images at every subsequent level of the branch.
+Identify survivors that eventually merge. Comparison at a common
+level defines the order on classes. The ideal of a survivor maps
+isomorphically to the ideal of its class. Indeed transport on the
+whole ideal is injective, and any comparison with the class can
+be pulled back from the level at which it holds. The induced
+decorations give the diagram of the branch.
+
+By the realization and decoding arguments of \cite[Appendices A
+and B]{SV}, all infinite diagrams occur and their isomorphism types
+are precisely the model types of $\varphi$. Only countably many
+finite types occur, including the empty type. The decoding on
+branches with infinite diagram is Borel. Survival requires countably
+many finite transport tests, merging requires one common image,
+and we may use the first representative of each class and read
+each tuple in a common surviving ideal. We next prove the
+simultaneous orbit assertion for this particular structure.
+
+\begin{lem}\label{simultaneous}
+Two ordered finite tuples of branches of $T$ are conjugate under
+$\Aut(B_0)$ if and only if their equality patterns, lengths of
+common prefixes of distinct entries, and corresponding diagram
+types agree. For different source branches one may prescribe the
+diagram isomorphisms independently.
+\end{lem}
+
+\begin{proof}
+Necessity follows from preservation of the rooted tree and transport.
+Discard repeated entries on both sides.
+Consider two ordered lists of distinct branches. Suppose corresponding
+diagrams are isomorphic and the common-prefix lengths agree for
+each pair. Start with the induced match of the two unions of paths,
+with empty selections. Fix a diagram isomorphism for each pair of
+corresponding branches. Maintain a closed partial match with finitely
+many off-path nodes, finite selections at every node, and the given
+identifications on every selected survivor along every relevant path.
+Require eventual forward closure by the successor rule on each tail.
+
+To add a source node or representative, include its ancestors, then
+work from the root down. At each node close the union of its old
+selection, the requested representative if there, and all defined
+images from the enlarged parent selection. Each selection remains
+finite. Beyond the new item and the old exceptions, the old selection
+is already included in the successor of the enlarged one at the
+preceding level, by monotonicity. Hence on each tail we are again
+iterating the successor operation.
+Past the last splitting level the tails are disjoint. On each tail
+the enlarged selection eventually stabilizes. For a principal ideal,
+choose on the target path a representative of the image of its
+surviving top. Sufficiently far out, the two transported ideals are
+identified by the fixed diagram map. These identifications commute
+with transport by uniqueness inside each surviving ideal. They
+eventually agree with the old match on the entire old tail. Indeed,
+at a fixed stabilized level the two images of each old representative
+have equal survivor class and so eventually merge. There are only
+finitely many representatives at that level, and all later old
+selections are their images. If the enlarged tail is empty, the two old tails are also
+eventually empty since they correspond under the old match.
+We take the new target tail empty.
+
+Choose one level $L$ beyond all splittings, the new item, all
+off-path nodes on either side and every threshold just obtained.
+There are finitely many paths, so a single $L$ suffices. Write $F$
+for the enlarged source truncated at $L$. Inside $F$ take the old
+truncation and enlarge it \emph{only at level $L$} to include the
+full new terminal selections. Call the result $E$. This is closed
+in $F$. All previously defined images are still present, no edge
+out of level $L$ is retained, and the new terminal ideals are
+closed. The old match extended at the terminal nodes by the
+prescribed ideal maps is a closed embedding of $E$ in $B_0$.
+Indeed those maps agree with the old images into the cut, there
+are no unbounded ranks inside a principal ideal, and distinct
+terminal nodes carry no relations comparing their representatives.
+No backward closure is required.
+
+Apply the extension property \emph{once} to $E\subseteq F$. This
+is where one must account for representatives above which several
+of the paths split. The finite embedding matches their images on
+all retained edges at once. It preserves depth and has no nodes
+beyond $L$. On each terminal path node its selection is exactly
+the prescribed ideal, since the whole selection there already
+belonged to $E$. Reattach the disjoint tails with the commuting
+ideal maps. Each new edge carries the entire selected ideal onto
+the next, so the resulting match is closed. For any earlier
+selected representative and any path through its node, its images
+either stop at the same edge on both sides or reach the cut. In
+the latter case its class is matched there by the prescribed
+diagram isomorphism. This verifies the invariant separately on
+every such path.
+
+The same extension applies to the inverse match and inverse diagram
+maps. Alternating over enumerations of both structures gives an
+automorphism with all the required identifications.
+\end{proof}
+
+\begin{proof}[Proof of the order lemma]
+For a single branch Lemma~\ref{simultaneous} and realization give
+exactly $\aleph_1$ orbits. A Cantor antichain would have at most
+countably many entries with finite diagram. On a further Cantor
+subset the Borel decoding of infinite diagrams is continuous.
+Its image would be a Cantor family of pairwise nonisomorphic
+models of $\varphi$, contrary to the infinitary theorem.
+
+The branch space is closed in a countable product of countable
+discrete spaces. The branch orbit relation is analytic by projection
+from the continuous action of the closed automorphism group.
+On a finite power first take the product of the single-branch
+relations. It is thin by Section~\ref{count}, with at most
+$\aleph_1$ classes by finite cardinal arithmetic. By
+Lemma~\ref{simultaneous} each product class meets at most countably
+many diagonal orbits, since only equality patterns and finite common
+prefix lengths remain. Apply Lemma~\ref{thin} to the identity map
+and then Proposition~\ref{tree}. This proves the order lemma and
+completes the proof of Theorem~\ref{main}.
+\end{proof}
+
+\section{The transfer theorem and the formal supplement}
+
+The following result isolates what one must verify about a realization.
+We retain $C_*,q,S,D,c$ and $\A$ from Section~\ref{square}.
+In particular we allow any coloring, without assuming the order lemma.
+
+\begin{thm}\label{assembly}
+Let $X$ be a compact metric space and $k\ge1$. Suppose the following.
+\begin{enumerate}
+\item There is an injection $j:C_*^2\to X$ with good singleton images.
+For every $H\in\HH(X)$ there is a homeomorphism $g$ of $C_*^2$
+with $Hj=jg$. It preserves and reflects the horizontal and vertical
+endpoint relations of Section~\ref{square}. Whenever $(q\times q)(a)$
+belongs to $S^2$, the comparison and color of this pair are unchanged
+on replacing $a$ by $g(a)$.
+\item There are $\aleph_1$ representatives in $D$ in distinct
+$\A$-orbits.
+\item On a Polish space $Y$ there is a thin analytic equivalence
+relation $E$ with at most $\aleph_1$ classes. For some finite $n$
+there are Borel maps $u_1,\ldots,u_n:X^k\to Y$ such that for any
+$E$-classes $B_1,\ldots,B_n$ the set
+$\bigcap_{i=1}^n u_i^{-1}(B_i)$ meets at most countably many
+$\HH(X)$-orbits on $X^k$.
+\end{enumerate}
+Then the two quotients in Theorem~\ref{main} have cardinality
+$\aleph_1$ at $k$ and both relations are thin.
+\end{thm}
+
+\begin{proof}
+The descent part of Lemma~\ref{rigid} starts with the two endpoint
+relations. It applies directly to $g$ on $C_*^2$. Thus $g$ acts
+on the quotient by a single member of $\A$ in both coordinates.
+Use the lower lift of each representative in the first coordinate
+and the unique lift of zero in the second. Their images under $j$
+are good and no two lie in the same orbit.
+
+The records take at most $\aleph_1$ values modulo coordinatewise
+$E$, since the power is finite. Over each value there are only
+countably many tuple orbits to count. An orbit may meet several
+record fibers. Choosing one tuple in each orbit suffices for the
+upper bound. Thinness follows by the finite product argument after
+Lemma~\ref{thin} and that lemma applied to the joint record map.
+For $n=0$ the record space is a singleton. The corresponding lower
+bound on tuples follows by repetition of a single point.
+Proposition~\ref{transfer} gives the assertions on unordered sets.
+\end{proof}
+
+For the proposed application take as one record the set of grid
+indices and the projected tuple of all their coordinates. The
+target is a finite disjoint union of powers of $D$, one for each
+index set, including the singleton for the empty set. Compare
+records within each summand by the diagonal $\A$-action. This is
+why Section~\ref{count} counts orbits over an entire coarse orbit.
+Replacing this action by separate actions on each coordinate
+would require a different count.
+
+\subsection*{Verification boundary}
+
+The Lean project \texttt{PeanoPunctures} proves Lemma~\ref{extend}
+and counts unordered deletions. It handles thinness on tuple codes.
+The Vietoris chart argument remains informal.
+
+For the grid it constructs the embedded Cantor set, identifies the
+gaps and rectangles and proves compactness and connectedness.
+It recognizes $C^2$ in $G$ by local connectedness and determines the
+components of $G\setminus C^2$. Rigidity assumes the two endpoint
+relations and the crossing labels are preserved. Connectivity after
+finite deletion uses the hypotheses on the pieces and seams.
+In Lemma~\ref{dense} the extension by the identity is checked
+assuming the control by stars.
+
+The project proves Lemma~\ref{thin} and thinness of finite powers
+using compatible complete separable metrics. This includes the
+Baire property of analytic sets, the residual section argument
+and Cantor avoidance.
+
+For Section~\ref{orderhyp} Lean checks finite matches in densely
+colored orders. In Lemma~\ref{simultaneous} it proves the extension
+step for one source request, including stabilization, the common cut
+and gluing. It assumes the local closure and rank rules, finite
+extension and realization of the prescribed maps on individual stable
+ideals. Verifying these inputs for $B_0$, completing the automorphism
+and passing to cuts remain informal.
+
+Finally \texttt{Assembly} proves Theorem~\ref{assembly} with
+thinness of the complement relation tested on tuple codes.
+Proposition~\ref{transfer} supplies the chart argument on paper.
+The construction of a space and coloring realizing these hypotheses
+in Theorem~\ref{main} remains outside the formal proof.
+
+\begin{thebibliography}{9}
+\bibitem[AFK]{AFK}
+N.~L. Ackerman, C.~E. Freer and R.~W. Knight,
+\href{https://github.com/cameronfreer/vaught-conjecture-palomar/blob/032ccb7a25b0ff6227128aa0aeba549c5901ea9a/Palomar/Solution.lean}{\emph{A counterexample to Vaught's conjecture for infinitary logic}},
+Lean formalization by C.~E. Freer in collaboration with the other
+authors, Palomar 2026-10-07-000001, version 1, 2026.
+\bibitem[BR]{BR}
+T.~O. Banakh and D. Repov\v s,
+\href{https://dml.cz/bitstream/handle/10338.dmlcz/143268/CommentatMathUnivCarolRetro_54-2013-2_5.pdf}{\emph{Universal meager $F_\sigma$-sets in locally compact manifolds}},
+Comment. Math. Univ. Carolin. \textbf{54} (2013), 179--188.
+\bibitem[Bo]{Bonk}
+M. Bonk,
+\href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM2006.2/ICM2006.2.ocr.pdf\#page=1373}{\emph{Quasiconformal geometry of fractals}},
+Proceedings of the International Congress of Mathematicians, Madrid
+2006, vol.~II, 1349--1373.
+\bibitem[My]{Myc}
+J. Mycielski,
+\href{https://doi.org/10.4064/fm-55-2-139-147}{\emph{Independent sets in topological algebras}},
+Fund. Math. \textbf{55} (1964), 139--147.
+\bibitem[SV]{SV}
+\href{https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.3.0/smoothings-and-vaught}{\emph{An open manifold with exactly $\aleph_1$ smooth structures up to diffeomorphism}},
+version 1.3.0, December 15, 2026. See Section~1, Appendices A and B
+and the formal supplement.
+\end{thebibliography}
+\end{document}
