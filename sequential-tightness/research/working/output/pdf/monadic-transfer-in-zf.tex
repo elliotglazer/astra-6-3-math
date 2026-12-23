@@ -1,0 +1,601 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[letterpaper,margin=1.08in]{geometry}
+\usepackage[bookmarks=false,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\ST}{\mathrm{ST}}
+\newcommand{\MSO}{\mathrm{MSO}}
+\newcommand{\HOD}{\mathrm{HOD}}
+\newcommand{\OD}{\mathrm{OD}}
+\newcommand{\restr}{\upharpoonright}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Sk}{Sk}
+\DeclareMathOperator{\cf}{cf}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{\bfseries Monadic second-order separation and\\ semantic tightness in ZF}
+\author{Research draft}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show in $\ZF$ that a monadic second-order distinction between
+two interpreted structures in an auxiliary universe of choice
+can be converted into nonisomorphism of the interpretations
+in a model in the original universe. We assume that tuples of
+points code all finite sets of points. The construction uses a
+chain of elementary extensions in which old internally finite sets
+acquire no new members. We index the blocks by real codes for
+countable ordinals, so that the chain has regular cofinality inside
+the inner model used to analyze a proposed isomorphism. As an
+application, moderate and strong semantic tightness coincide in
+$\ZF$ for countable conceptual theories admitting one-object codes
+for unordered pairs. We isolate a remaining problem for general
+conceptual theories.
+\end{abstract}
+
+\section{Statements}
+
+Use finite-dimensional interpretations with definable quotients and
+a fixed finite tuple of parameters for each interpretation. An
+isomorphism definable with parameters on a quotient means one whose
+graph on representatives is so definable. A presentation of a
+bi-interpretation specifies both translations and the definable
+identifications on the two round trips. Write $\MT(T)$ for the
+assertion that bi-interpretable models of $T$ are isomorphic,
+and $\ST(T)$ for the assertion that in every presentation of such
+a pair the interpreted copy is isomorphic to the original model
+by a map definable there with parameters. The domains may be arbitrary
+sets.
+
+A conceptual theory has a parameter-free formula $R(x;\bar u)$
+representing every finite subset of its domain exactly. Here $x$ is
+a single point and $\bar u$ is a tuple of $r<\omega$ points.
+Indeed, the object-direct interpretation of adjunctive class theory
+provides an empty class and permits successive adjunctions.
+Use representatives for classes and give invalid tuples empty trace.
+This is the only consequence of conceptuality we require.
+
+\begin{definition}
+Say that $T$ admits \emph{one-object codes for unordered pairs} if
+there is a formula $Q(x;u,\bar v)$, with $u$ a single point, such that
+in every infinite model there are parameters $\bar v$ for which
+every two-element subset is $Q(-;u,\bar v)$ for some $u$.
+The parameters must work for all pairs simultaneously.
+\end{definition}
+
+\begin{theorem}[$\ZF$]\label{main}
+For every countable conceptual theory $T$ in a countable language
+admitting one-object codes for unordered pairs,
+\[
+                   \MT(T)\ \longleftrightarrow\ \ST(T).
+\]
+\end{theorem}
+
+In particular this applies when $r=1$ or when there is a
+definable pairing function. We use the finite determination
+theorem of \cite{countable} and the large-model theorem of \cite{svc}.
+The new transfer argument below works for every finite $r$.
+
+Fix a complete consistent countable theory $S$ and interpretations
+of two infinite structures $P_0,P_1$ in a common finite relational
+language $K$ containing $R$. Name all interpretation parameters in
+$S$. Suppose $S$ verifies every standard finite-set representation
+axiom for both interpretations. Monadic second-order logic here
+has full point quantification and quantification over unary subsets,
+with ordinary finitary syntax. Write $s$ for a real coding the data.
+
+\begin{theorem}[Monadic transfer, $\ZF$]\label{transfer}
+Suppose that in $L[s]$ or in some set-forcing extension of $L[s]$
+there is a model $B\models S$ for which $P_0(B)$ and $P_1(B)$
+disagree on a monadic second-order sentence. Then in the original
+universe there exists $M\models S$ for which $P_0(M)$ and $P_1(M)$
+are nonisomorphic.
+\end{theorem}
+
+The forcing hypothesis can be read as a statement in $L[s]$
+that some condition forces the asserted existence. We shall only
+need a forcing adding no reals. The index order below is constructed
+without choosing a sequence of real codes for the countable ordinals.
+
+\section{A definable type for finite covers}
+
+Work first in the auxiliary universe of $\ZFC$ in
+Theorem~\ref{transfer}. Fix a witnessing sentence $\sigma$, interchanging
+subscripts if necessary so that it holds on $P_1$ and fails on $P_0$.
+In a forcing argument, strengthen to decide its finite syntax.
+Put the data in $H_\chi$ for a sufficiently large regular $\chi$.
+For each $i$, the internal subsets of $P_i(B)$ are precisely its actual
+subsets. Thus the first-order translation of $\sigma$ in set theory,
+with the set variables ranging over subsets of the point domain, has
+the required truth values in $H_\chi$.
+
+\begin{lemma}\label{type}
+There is a consistent complete theory $U$ in a countable Skolem
+language, with constants for the structures, the domains and the
+relations, having the following properties.
+\begin{enumerate}
+\item The external reading of $B$ satisfies $S$ and the named
+interpretations agree with the given formulas. Internally $\sigma$
+holds on $P_1$ and fails on $P_0$. Every internally finite
+subset of each point set has an exact representing column.
+Separation holds in the expanded language.
+\item There is a uniformly definable complete type $p(z)$ over
+models of $U$. In the extension obtained by adjoining a realization
+$d$ and taking the Skolem hull, $d$ is internally finite and
+contains every old element.
+\item In this extension no old internally finite set gains any
+member. Every old internally infinite set gains a member.
+\end{enumerate}
+Moreover, such a theory and the definition scheme for $p$ exist
+in the original universe.
+\end{lemma}
+\begin{proof}
+Following the finite-cover construction of
+Mekler and Shelah \cite[Theorem 3.1]{ms}, take a fine ultrafilter
+on the finite subsets of $H_\chi$. Let $d$ be the class of the identity
+function in the ultrapower. Starting with the named structure, add
+Skolem functions and a predicate $D_\varphi$ for each formula
+$\varphi(z,\bar y)$ in the language so far. Interpret it on $H_\chi$
+by the truth of $\varphi(d,\bar y)$ in the ultrapower, using the
+diagonal image of $\bar y$. Iterate for $\omega$ steps with the
+same ultrafilter. Take the complete theory of the union.
+Separation holds since every subset of any member of $H_\chi$ is
+in $H_\chi$. The assertions about $S$ and its interpretations
+are taken one standard formula at a time.
+
+The predicates give a complete, finitely satisfiable type over
+each model. Each instance of this assertion for a finite list
+transfers by first-order elementarity. Fineness gives the cover
+property. For every Skolem term $t$ the following sentence holds
+in the original expansion and hence in every model:
+\[
+ \forall a\,\forall\bar y\ 
+ \bigl(a\text{ finite}\ \land\ D_{t(z,\bar y)\in a}(a,\bar y)
+      \ \longrightarrow\
+      \exists b\in a\ D_{t(z,\bar y)=b}(\bar y,b)\bigr).
+\]
+Indeed the actual finite sets of the original structure have only
+old members in the ultrapower. This proves the assertion for old
+internally finite sets even in nonstandard models. If $a$ is
+internally infinite, a member of $a\setminus d$ exists by
+elementarity and is necessarily new.
+
+Finally, all the required conditions on a code for $U$ and the
+definition scheme are arithmetical in $s$ and the fixed syntax.
+These conditions include consistency, completeness, the Skolem
+axioms, set theory without Power Set with Collection, the standard
+translation schemes, Separation, and the finite lists and term
+schemes above. Existence of such a code is analytic in $s$.
+If the corresponding tree on $\omega$ were well-founded in $L[s]$,
+its rank would survive forcing. Thus the code already exists there
+and can be used in the original universe. No well-foundedness of
+models of $U$ is required.
+\end{proof}
+
+For a linear order $I$ let $\C(I)$ be the term model over a sequence
+$(d_i:i\in I)$ of successive realizations of $p$. Begin with the
+Skolem hull of the empty set. For each finite increasing list of
+indices the diagram of its terms is obtained by eliminating the last
+generator using $D_\varphi$, then the next to last, and so on. This
+defines a coherent diagram by Lemma~\ref{type}. Quotient the terms
+by the specified equalities. The Skolem functions give the truth
+lemma and inclusions of suborders give elementary embeddings. This
+construction uses only the code for $U,p$ and finite tuples of indices.
+For suborders we identify elements by the embeddings.
+
+We will use three consequences for an initial segment $J$ of $I$.
+\begin{enumerate}
+\item Every internally finite set in $\C(J)$ has exactly the
+same members in $\C(I)$. Each putative member is given by a term
+using only finitely many additional generators, so apply
+Lemma~\ref{type} finitely many times.
+\item Every internally infinite set in $\C(J)$ has at least
+$|I\setminus J|$ members in $\C(I)$. For each later index $i$ take
+the Skolem witness in $a\setminus d_i$. It is distinct from all
+earlier witnesses since $d_i$ contains every term using earlier
+indices.
+\item The trace on $\C(J)$ of any subset defined in $\C(I)$
+with parameters is definable with parameters in $\C(J)$.
+Express the parameters by terms and eliminate the finitely many
+generators outside $J$ in reverse order. In particular, on an
+old point domain, such a trace is represented by an internal subset
+in $\C(J)$ by Separation.
+\end{enumerate}
+
+\section{The index order and a restriction of the proposed map}
+
+We return to $\ZF$. For $\alpha<\omega_1$ let $X_\alpha$ be the
+nonempty set of real codes for well-orders of subsets of $\omega$
+of type $\alpha$, with the lexicographic order. Define ordinals
+$\tau_\alpha$ and blocks $I_\alpha$ recursively. Put
+\[
+ J_\alpha=\sum_{\beta<\alpha} I_\beta,\qquad
+ \tau_\alpha=\operatorname{hartogs}\bigl(\omega\times
+                       (J_\alpha\sqcup\{*\})^{<\omega}\bigr),
+ \qquad
+ I_\alpha=X_\alpha\times\tau_\alpha\times\mathbb Q
+\]
+with lexicographic order in each block. The Hartogs number of a set
+is the least ordinal not injecting into it. Let
+$I=\sum_{\alpha<\omega_1}I_\alpha$. The last factor ensures density
+without endpoints, also for the suborders considered below.
+
+Set $\C=\C(I)$ and read $M=B^\C$ externally, using the actual
+members in the sense of $\C$ as its domain. Then $M\models S$.
+The interpretations of $M$ can be identified with the externally
+read $P_i^\C$. In particular an internal quotient agrees with the
+external quotient since all representatives have fixed finite
+length, the equivalence test is first order, and every class has
+a representative. Suppose a $K$-isomorphism
+\[
+                  h:P_1^\C\longrightarrow P_0^\C
+\]
+exists.
+
+Let $a$ be a single parameter coding $h,s,U,p$ and the sequence
+of ordinals $(\tau_\alpha:\alpha<\omega_1)$. Write $W=\HOD(a)$
+for the class of sets hereditarily ordinal definable using $a$ as
+one additional parameter. Here we do not allow elements of the
+transitive closure of $a$ as additional parameters. Thus $W$ is an
+inner model of $\ZFC$. We do not claim $h\in W$.
+Put $\delta=\omega_1^W$ and $I^*=I\cap W$. Then
+\[
+ I^*=\sum_{\alpha<\delta}
+           (X_\alpha\cap W)\times\tau_\alpha\times\mathbb Q .
+\]
+Indeed a real in $W$ codes a well-order of type $\alpha$ in $V$
+exactly when it does in $W$. A computed order isomorphism witnesses
+this upward, and any actual well-order is well-founded in $W$.
+The displayed sum belongs to $W$ since the ordinal sequence belongs
+to $W$. Write $J_\alpha^*=J_\alpha\cap W$ for $\alpha<\delta$.
+
+\begin{lemma}\label{restrict}
+The isomorphism $h$ restricts to an isomorphism on the two point
+sets of $\C(I^*)$, and the resulting map on the term model computed
+in $W$ belongs to $W$.
+\end{lemma}
+\begin{proof}
+In $\C(I)$ a term value is $\OD(a)$ if and only if it has a
+presentation by a term with indices in $I^*$. The reverse direction
+is immediate. For the forward direction fix a term $t$ of $n$
+variables presenting the value, using an increasing tuple of indices.
+The equivalence relation
+\[
+ \bar i\sim\bar j\quad\Longleftrightarrow\quad
+             t(d_{\bar i})=t(d_{\bar j})
+\]
+depends only on the joint order pattern. Call a position essential
+if changing just that position, keeping the tuple increasing,
+changes the value. By indiscernibility and symmetry of equality
+the test is independent of the particular change.
+
+If two tuples are equivalent, every essential entry of the first
+occurs in the second. Otherwise move the missing entry slightly
+while preserving the joint order pattern, using density. The
+new tuple is still equivalent to the second, a contradiction.
+In fact the entry occurs at the same position. To see this, realize
+the joint pattern in $\mathbb Q$ and extend the increasing bijection
+between the two tuples to an order automorphism $g$ of $\mathbb Q$.
+Equivalence holds between the first tuple and all its positive
+iterates by transitivity. Thus every essential entry belongs to
+each iterate. Its inverse orbit stays within a finite set and
+therefore it is fixed by $g$. This proves the assertion about
+positions in the original pattern.
+
+The essential entries are consequently $\OD(a)$, being determined
+by the value and term number. Each belongs to $W$ since an index
+is coded by ordinals, a real and a rational. Fill the gaps with
+indices from the dense order $I^*$, which has no endpoints. Two
+increasing tuples agreeing on the essential entries give equal
+values. Indeed one may pass from each to their coordinatewise
+minimum by changing single inessential positions from left to
+right. This proves the claim.
+
+Both $h$ and $h^{-1}$ carry $\OD(a)$ points to $\OD(a)$ points.
+Use the canonical embedding of the term model computed in $W$
+into $\C(I)$, sending each term class to the class of the same
+term in the larger diagram. The induced graph on the smaller
+model is $\OD(a)$, and all its pairs belong to $W$. Hence the
+graph belongs to $W$, as asserted.
+\end{proof}
+
+\section{A cut preserving all internal unary predicates}
+
+We now work in $W$, writing $h$ for the restricted map,
+$\C^*=\C(I^*)$, $\C_\alpha=\C(J_\alpha^*)$ and
+$P_i^\alpha=P_i^{\C_\alpha}$. The chain is continuous and
+$\delta$ is regular uncountable here. The Hartogs bound ensures
+\begin{equation}\label{growth}
+              |\C_\alpha|<|\tau_\alpha|
+                        \le |I_\alpha\cap W|
+                   \qquad(\alpha<\delta).
+\end{equation}
+In fact an injection of $\tau_\alpha$ into the term codes over
+$J_\alpha^*$ would also be such an injection in the original
+universe. Choice in $W$ gives the first strict inequality by
+selecting representatives. The second uses just one code for
+$\alpha$ in $W$.
+
+Call a subset of a point set bounded if it is contained in some
+$P_i^\alpha$. Every bounded set has cardinality less than $|I^*|$.
+Each tail above a full block has cardinality $|I^*|$, by
+\eqref{growth} and the corresponding bound for the earlier
+indices. It follows from Section~2 that for any internal set of
+points in $\C^*$ the following are equivalent:
+\begin{enumerate}
+\item it is internally finite,
+\item its external set of members is bounded,
+\item its external cardinality is less than $|I^*|$.
+\end{enumerate}
+Indeed the set appears in some stage, which retains precisely
+its old members if it is internally finite. Otherwise it gains
+a distinct member for every later index.
+
+\begin{lemma}\label{cut}
+There is a limit $\alpha<\delta$ with
+$h[P_1^\alpha]=P_0^\alpha$. At every such cut, $h$ transports the
+internal subsets of the first point domain in $\C_\alpha$ onto
+those of the second.
+\end{lemma}
+\begin{proof}
+Each $P_1^\beta$ is covered by an internally finite set of points
+in $\C^*$. Intersect $P_1$ with a generator in the next block.
+Choose a column representing this set exactly. Its image under $h$
+is the column with the image tuple of parameters, so it is an
+internal set. Its cardinality is still less than $|I^*|$ and hence
+it is bounded. Thus $h[P_1^\beta]$ is bounded, and likewise for
+$h^{-1}[P_0^\beta]$. Iterate the two bounds simultaneously,
+increasing the stage strictly at each of $\omega$ steps, and
+take the supremum. This gives the desired cut by regularity and
+continuity.
+
+Now let $A$ be an internal subset of $P_1$ in $\C_\alpha$.
+In $\C^*$ intersect its interpretation with a generator after
+the cut and choose a column $\bar u$ representing the resulting
+internally finite set. Its trace on $P_1^\alpha$ is exactly the
+original set of members of $A$. The column with parameters
+$h\bar u$ has trace on $P_0^\alpha$ exactly the image of that set.
+By the trace property in Section~2 this trace is an internal
+subset in $\C_\alpha$. Apply the same argument to the inverse.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{transfer}]
+At the cut, the two-sorted structures consisting of points with
+their $K$-relations and internal unary subsets with membership
+are isomorphic by Lemma~\ref{cut}. By induction on the fixed
+standard formula $\sigma$, its truth in either of these structures
+agrees with its first-order translation in $\C_\alpha$. The two
+truth values must coincide. This contradicts the theory $U$.
+Thus the original map could not exist.
+\end{proof}
+
+\section{Obtaining a monadic distinction from pair codes}
+
+\begin{lemma}\label{pair}
+On infinite structures in a fixed finite language with one-object
+codes for unordered pairs, each full second-order sentence has an
+equivalent monadic second-order sentence in $\ZFC$.
+\end{lemma}
+\begin{proof}
+Quantify parameters for the coding formula and require the
+two-element representation axiom. Any symmetric irreflexive
+binary relation can be coded by the unary set of all codes of
+its edges. For decoding, require the endpoints to be distinct
+and some member of the given unary set to code exactly that pair.
+
+Split the point set into two unary parts and specify a perfect
+matching between them, using this coding. Require both properties
+inside the sentence. Edges between the parts code arbitrary
+relations from the first part to the second. To code an arbitrary
+directed relation on the whole domain take four such bipartite
+graphs, one for each pair of parts. Transport the first argument
+to the first part and the second argument to the second part
+by the matching wherever necessary. This allows loops as well.
+
+For completeness, two binary relations can specify the projections
+of a bijection from the domain to its square. Require exactly one
+code for each ordered pair and one ordered pair for each code.
+Such a bijection exists by choice and infinitude. Iterating it
+allows arbitrary relations of each specified finite arity to be
+represented by unary subsets. Quantification over the preliminary
+parameters, matching and pairing data can be existential since
+the translation works with any valid choices.
+\end{proof}
+
+\begin{lemma}\label{second}
+Suppose that in $\ZFC$, $D$ is a structure of infinite cardinality
+$\lambda$ in a fixed finite relational language and is definable
+without parameters in $(H_{\lambda^+},\in)$. There is a full
+second-order sentence true of $D$ and false of every nonisomorphic
+structure of cardinality $\lambda$.
+\end{lemma}
+\begin{proof}
+On a domain $X$ of cardinality $\lambda$, full second-order logic
+interprets $(H_{\lambda^+},\in)$ by pointed well-founded extensional
+relations on subsets of $X$. Require the domain to consist of the
+distinguished element and its predecessors under finite descent,
+using the least predecessor-closed set containing the point.
+Well-foundedness is expressed by quantifying over all unary subsets.
+Equality is isomorphism of pointed codes, and membership is
+isomorphism with the downward closure of an immediate predecessor.
+The collapses are precisely the sets of hereditary size at most
+$\lambda$.
+
+Translate the defining formula of $D$ in this interpretation.
+Ask for a code satisfying it and an isomorphism from the given
+structure onto the structure so coded. In detail, in an ordinary
+set coding of a structure its domain and relations belong to the
+transitive closure of the code. The points of the coded domain
+are represented by nodes of the well-founded relation. A binary
+relation can match $X$ bijectively to those nodes. For each of
+the finitely many symbols check agreement on tuples, using its
+fixed set-theoretic tuple coding. This is a single sentence.
+\end{proof}
+
+\section{Making the syntactic data definable}
+
+The next step is needed because the real coding the theory and its
+interpretations is arbitrary. We work in $L[s]$.
+
+\begin{lemma}\label{coding}
+There is a set forcing $\PP$ preserving all cardinals and adding
+no reals such that, in its extension, $s$ is definable without
+parameters over $H_{\lambda^+}$ for every cardinal
+$\lambda>\aleph_\omega$.
+\end{lemma}
+\begin{proof}
+Use $\mathrm{GCH}$ in $L[s]$. For $n<\omega$ put
+$\kappa_n=\aleph_{3n+1}$ and take the full support product
+\[
+               \PP=\prod_{n\in s}
+                    \operatorname{Add}(\kappa_n,\kappa_n^{++})
+\]
+with conditions of size less than the indicated first argument
+in each coordinate. The product is countably closed.
+
+Here are details of the cardinal calculation. The factor at $n$
+has size $\kappa_n^{++}$, is $<\kappa_n$-closed and has the
+$\kappa_n^+$-chain condition by the $\Delta$-system lemma and
+$\kappa_n^{<\kappa_n}=\kappa_n$. It preserves cardinals.
+Each finite initial product preserves cardinals as well. For
+induction force first with the largest factor. It adds no subsets
+to the smaller product, whose size is below $\kappa_n$, so that
+the smaller product retains its cardinal preservation below
+$\kappa_n$ and has size too small to collapse larger cardinals.
+Equivalently, a name for a collapsing map between ordinals below
+$\kappa_n$ can be given by a subset of the smaller forcing times
+two such ordinals.
+
+The tail beyond $n$ is $<\kappa_{n+1}$-closed. Force with it first.
+The product through $n$ has size below $\kappa_{n+1}$, so the same
+name calculation preserves all cardinals below $\kappa_{n+1}$
+in the full extension. Consequently $\aleph_\omega$ is preserved.
+For larger cardinals it suffices to note that $|\PP|\le
+(\aleph_\omega)^{\aleph_0}\le\aleph_{\omega+1}$, and
+$\aleph_{\omega+1}$ is preserved too. Indeed any name for an
+$\aleph_\omega$-sequence of ordinals is the union of its
+restrictions to the $\kappa_n$. Each restriction has, in the
+extension, range covered by a ground set of size at most
+$\kappa_n^{++}$: force first with the tail, then use the size
+of the initial product and the closure of the tail to read the
+cover in the ground model. Each such range in $\aleph_{\omega+1}$
+is therefore bounded. Countable closure prevents a countable
+sequence of their bounds from being cofinal.
+
+At an active coordinate at least $\kappa_n^{++}$ subsets are
+added to $\kappa_n$. At an inactive one the higher tail adds
+no subsets of $\kappa_n$ and the finite lower product has size
+less than $\kappa_n$, yielding at most $\kappa_n^+$ subsets by
+counting names. Thus the formula
+\[
+             n\in s\quad\longleftrightarrow\quad
+                   2^{\aleph_{3n+1}}>\aleph_{3n+2}
+\]
+works over every indicated $H_{\lambda^+}$. The comparison can
+be made by asking for an injection of $\aleph_{3n+3}$ into the
+subsets of $\aleph_{3n+1}$. All required witnesses have hereditary
+size at most $\lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Only the forward implication requires proof. Suppose $\MT(T)$ holds
+and $\ST(T)$ fails. A finite witness is impossible since an external
+isomorphism on a finite domain is definable with parameters. By
+\cite[Theorem 1.1 and Corollary 1.2]{countable}, moderate tightness
+on countable models implies that some finite reduct of a witnessing
+pair admits no parameter-definable isomorphism. Enlarge this reduct
+by the symbols needed for $R,Q$ and name these formulas by defined
+relations. Relationalize the resulting finite language $K$.
+
+Take $S$ to be the complete theory of the original home model with
+the finite presentation parameters named. For every model of $S$
+the original reduct and the interpreted copy are bi-interpretable
+models of $T$. This is a scheme of ordinary first-order assertions.
+For each prospective graph formula, failure of all parameter
+tuples to give a $K$-isomorphism is also a first-order assertion,
+by finiteness of $K$. These data are coded by a real $s$, using
+fixed recursive coding conventions.
+
+In $L[s]$, choose a regular cardinal $\theta$ larger than
+$\aleph_\omega$ and the size of the forcing of Lemma~\ref{coding}.
+By the large-model theorem \cite[Theorem 1.2]{svc} there is a
+$\theta$-saturated $B\models S$ whose two interpretations are
+nonisomorphic on $K$ even after this forcing. Their cardinalities
+are equal to $\lambda=|B|\ge\theta$: one is the home reduct,
+and each is interpreted in the other in finite dimension.
+Relabel $B$ on $\lambda$.
+
+In the extension, $H_{\lambda^+}$ sees a member of $L[s]$ on
+domain $\lambda$ satisfying $S$ and witnessing this nonisomorphism.
+Indeed every candidate isomorphism belongs to $H_{\lambda^+}$,
+as does the structure just chosen. Membership here in $L[s]$
+is tested by the relative constructible hierarchy below $\lambda^+$.
+The original structure occurs there by condensation in $L[s]$:
+collapse an elementary hull of size $\lambda$ containing its
+transitive closure and the real $s$ in a sufficiently high limit
+level. The collapse fixes the structure and $s$. Cardinal preservation
+keeps the bound $\lambda^+$ unchanged. All these levels and their
+construction sequences are available in $H_{\lambda^+}$.
+
+Choose the least such structure in the canonical well-order of
+$L[s]$, testing the stated properties in $H_{\lambda^+}$.
+This choice and its two interpreted $K$-structures are definable
+without parameters there: $\lambda$ is its largest cardinal and
+$s$ is recovered by Lemma~\ref{coding}. By Lemmas~\ref{second}
+and~\ref{pair} there is a monadic second-order sentence separating
+the two structures. Theorem~\ref{transfer} now contradicts $\MT(T)$
+in the original universe.
+\end{proof}
+
+\section{The remaining question}
+
+The transfer theorem does not require one-object pair codes.
+It suffices, for a fixed failure of definable isomorphism as above,
+to obtain in an auxiliary universe of choice a model in which the
+two interpretations have different monadic second-order theories.
+
+The elementary coding argument of Lemma~\ref{pair} cannot simply
+be applied coordinatewise to a tuple code. Consider two disjoint
+infinite structures on $X$ and $Y$, with separate predicates for
+the parts and with one-object finite-set coding relations $R_X,R_Y$.
+Define the joint test by
+\[
+ R(x;u,v)\ \longleftrightarrow\
+      (x\in X\land R_X(x;u))\lor(x\in Y\land R_Y(x;v)).
+\]
+Here each local relation is false outside its own sort. The joint
+test represents every finite set. Even with finitely many unary
+predicates, every first-order definable subset of $X\times Y$
+is a finite union of rectangles. This follows by induction on
+formulas, using closure of finite unions of boxes under complement
+and projection. The same holds for monadic formulas: a quantified
+unary set splits into its two independently quantified restrictions.
+In particular a matching of two infinite parts cannot be coded this
+way. This obstruction concerns the coding method. It does not
+provide a separation of the two forms of semantic tightness.
+
+\begin{thebibliography}{9}
+\bibitem{countable}
+\emph{Countable signatures and semantic tightness},
+companion note, 22 December 2026.
+\bibitem{svc}
+\emph{Semantic tightness when choice is forceable},
+companion research draft, 22 December 2026.
+\bibitem{ms}
+A.~H. Mekler and S. Shelah,
+\href{https://shelah.logic.at/files/198148/375.pdf}{Some compact
+logics --- results in ZFC}, Theorem~3.1.
+\end{thebibliography}
+\end{document}

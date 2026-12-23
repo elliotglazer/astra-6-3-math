@@ -1,0 +1,674 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.06in]{geometry}
+\usepackage[bookmarks=false,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\acl}{acl}
+\DeclareMathOperator{\dcl}{dcl}
+\DeclareMathOperator{\tp}{tp}
+\DeclareMathOperator{\cf}{cf}
+\newcommand{\ST}{\mathrm{ST}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\restr}{\upharpoonright}
+\newcommand{\la}{\lambda}
+\newcommand{\ka}{\kappa}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\SVC}{\mathsf{SVC}}
+\newcommand{\AC}{\mathsf{AC}}
+\newcommand{\NS}{\preccurlyeq^{\,*}_{\theta}}
+\newcommand{\sk}{\operatorname{Sk}}
+\newcommand{\res}{\upharpoonright}
+\newcommand{\C}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathbb P}
+\title{\bfseries Semantic tightness when choice is forceable}
+\author{Research draft}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In $\ZF$, if some set forcing forces the axiom of choice, then
+moderate and strong semantic tightness coincide for conceptual
+theories in countable signatures. In fact one need only test moderate
+tightness on well-orderable models. We show that a fixed failure of
+definable isomorphism can be witnessed by nonisomorphic interpreted
+structures in a model of arbitrarily high prescribed saturation.
+We adapt a construction of Mekler and Shelah to tests represented by
+tuples of points. Small forcing adds no isomorphisms between the
+resulting structures. The unrestricted question over $\ZF$ remains.
+\end{abstract}
+
+\section{Statement}
+
+Interpretations may have parameters, finite dimension and definable
+quotients. A presentation of a bi-interpretation includes the formulas
+for both interpretations and the definable identifications on the two
+round trips. We use a fixed finite tuple of parameters for each
+interpretation. Write $\MT(T)$ for the assertion that bi-interpretable
+models of $T$ are isomorphic, and $\ST(T)$ for the assertion that for
+each presentation there is an isomorphism from the interpreted copy
+to the original model definable with parameters in the latter. Denote
+by $\MT_{\rm wo}(T)$ the first assertion restricted to well-orderable
+domains.
+
+We use the following consequence of conceptuality. A single
+parameter-free formula $R(x;\bar u)$, with $x$ a point and $\bar u$
+an $r$-tuple of points, represents every finite subset of the domain
+exactly. This follows by starting with the empty class and adjoining
+one object at a time in the object-direct interpretation of adjunctive
+class theory. The tuple consists of representatives, and the formula
+can be taken false on invalid tuples.
+
+\begin{theorem}\label{main}
+In $\ZF+\SVC$, for every conceptual theory $T$ in a countable
+signature,
+\[
+           \ST(T)\quad\Longleftrightarrow\quad
+           \MT(T)\quad\Longleftrightarrow\quad\MT_{\rm wo}(T).
+\]
+Here $\SVC$ is the axiom of small violations of choice, equivalently
+the assertion that choice is forceable by a set forcing.
+\end{theorem}
+
+The following is the main model-theoretic input. All interpretations
+and formulas are fixed in advance. We allow naming the finitely many
+presentation parameters.
+
+\begin{theorem}[$\ZFC$]\label{large}
+Let $S$ be a complete consistent countable theory with two interpreted
+infinite structures $P_0,P_1$ in a common finite relational language
+$K$. Suppose $K$ includes a relation $R(x;\bar u)$ representing all
+finite sets exactly in each interpretation. Suppose further that in
+no model of $S$ is there a parameter-definable $K$-isomorphism
+$P_1\to P_0$. For every regular uncountable cardinal $\theta$ there
+is a $\theta$-saturated $B\models S$ such that $P_1(B)$ and $P_0(B)$
+are nonisomorphic. They remain nonisomorphic after any forcing of
+size less than $\theta$.
+\end{theorem}
+
+The method of \cite[\S\S3--4]{ms} first bounds the possible images of
+each point by an internally finite set. It then gives definability
+on independent sets in a graph. The extra step here is to choose
+finitely many independent sets, one for each varying coordinate of
+a column, so that the resulting columns still separate all points
+outside a finite set. We include the prediction argument for this
+application. It uses the intersection of fewer than $\lambda$ clubs
+of $\lambda$ and no diamond hypothesis.
+
+\section{Small forcing}
+
+\begin{lemma}\label{small}
+Let $\rho$ be infinite and $\PP$ a forcing of size at most $\rho$.
+Let $P_i$ be structures in the ground model with tests $R_i$ on
+tuples as above. Suppose $P_0$ is $\rho^+$-saturated and its test
+realizes every finite positive and negative prescription.
+Every bijection $h:P_1\to P_0$ in the extension satisfying
+\[
+ R_1(y;\bar v)\quad\longleftrightarrow\quad R_0(hy;h\bar v)
+\]
+belongs to the ground model.
+\end{lemma}
+\begin{proof}
+Work below a condition forcing these requirements for $\dot h$.
+We first show that some stronger condition decides all its values
+outside a ground-model set of size at most $\rho$. Otherwise enumerate
+all stronger conditions $q$, including the given one. For each $q$
+pick a $y_q$ and two distinct possible values $x_q^0,x_q^1$ of
+$\dot h(y_q)$ below $q$, avoiding every earlier value. Indeed at
+most $\rho$ points of $P_1$ can have a possible image among the
+earlier points, since each inverse value has at most $\rho$ possibilities.
+If $q$ decided every other value it would contradict our assumption.
+
+In the ground model choose a column $\bar u$ on $P_0$ containing
+all $x_q^0$ and none of the $x_q^1$, by saturation. A condition $q$
+deciding $\dot h^{-1}\bar u$ decides the bit of $\dot h(y_q)$ in
+this column, a contradiction. The argument works below every
+starting condition.
+
+In the extension, $h$ is therefore known on $P_1\setminus D$ for a
+ground-model $D$ of size at most $\rho$. Its remaining target
+$A=P_0\setminus h[P_1\setminus D]$ is an old set of old size at
+most $\rho$, since it is covered by the old set of possible values
+on $D$ below the deciding condition.
+
+In the ground model fix as many coordinates of $\bar u$ as possible
+to particular members of $A$ while keeping the closure of the traces
+on $A$ of the resulting columns of nonempty interior in $2^A$.
+This is possible since before fixing any coordinates the traces are
+dense. Take a cylinder with finite support $F$ inside that closure.
+Each further constraint setting one free coordinate to a given point
+of $A$ has nowhere dense trace closure. Hence any two distinct
+members of $A\setminus F$ can be separated by a column of this
+form avoiding $A$ in its free coordinates. Indeed the separation
+can be imposed in the cylinder while avoiding finitely many such
+constraints. Use saturation to avoid all of them.
+
+Record the inverse images of the fixed coordinates and of $F$.
+This is finite old data. Every separating tuple just described now
+has known inverse image. On the remaining points of $D$ the graph
+is determined by agreement of the corresponding bits on all these
+columns. This description uses only old data and bounded quantifiers
+over old sets. It gives the remaining graph in the ground model.
+\end{proof}
+
+\section{An auxiliary theory}
+
+Throughout the proof of Theorem~\ref{large} we work in $\ZFC$.
+The notation $P_i$ may stand for the interpreted structure or
+its underlying set. A set regarded as finite by an auxiliary model
+will be called \emph{pseudofinite} when viewed from outside.
+
+\begin{lemma}\label{seed}
+There is a consistent complete theory in a countable Skolem language
+extending set theory without Power Set, with Collection, Choice and
+Separation in the expanded language, having the following properties.
+\begin{enumerate}
+\item There is a distinguished set structure $B$ whose external
+reading satisfies $S$, and distinguished sets for $P_i(B)$ and their
+relations. Internally there is no $K$-isomorphism between the two
+interpreted structures. Every internally finite subset of either
+point set is represented exactly by a column.
+\item For some fixed set of positions $J\subseteq\{1,\ldots,r\}$
+there are fixed entries $a_j\in P_1$ for $j\notin J$ and a
+standard finite set $F\subset P_1$ such that the following holds
+internally. For any locally finite simple graph on $P_1$ there are
+independent sets $A_j\subseteq P_1$, $j\in J$, such that columns with
+\[
+          u_j=a_j\ (j\notin J),\qquad u_j\in A_j\ (j\in J)
+\]
+separate all distinct points of $P_1\setminus F$.
+\item Each model $N$ has an elementary extension generated over $N$
+by a pseudofinite set containing every element of $N$, whose type over
+$N$ is definable without parameters.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We first work in an auxiliary forcing extension satisfying
+$\diamondsuit_{\omega_1}$ and
+$\diamondsuit(\{\alpha<\omega_2:\cf\alpha=\omega_1\})$.
+By the construction in \cite[\S\S2--5]{without} there is a
+model $B$ of $S$ of size $\omega_2$ with no $K$-isomorphism between
+the interpretations. Here is the precise part of that construction
+used. Apply the splitting and ordinary extension steps, omitting the
+sparse coloring steps. Diamond guesses a proposed graph on a stage
+of cofinality $\omega_1$ elementary in the expansion by the graph.
+By the hypothesis on $S$ it cannot be definable. Its splitting column
+and preserved array rule out the full isomorphism. The successive
+ordinary extensions are countably saturated. Every finite tuple type
+over a countable set with all coordinates nonalgebraic has a
+realization outside the previous stage. Both point sets have size
+$\omega_2$. Consequently any type on either point set over finitely
+many parameters with all coordinates nonalgebraic in the point
+language has $\omega_2$ pairwise disjoint realizations. To apply the
+extension step, first avoid algebraic closure of the parameters in
+the full language by countable saturation and finite avoidance, and
+use the resulting full type. The hypothesis on $S$ persists to the
+forcing extension since for each graph formula it is a sentence of $S$.
+
+As in the proof of Lemma~\ref{small}, maximize the number of entries
+fixed in a column with trace closure of nonempty interior, this time
+on the whole set $P_1$. Let $J$ be the free positions and $F$ the
+support of a cylinder in the closure. For any two distinct points
+outside $F$ there is a separating tuple avoiding any specified finite
+set in the free positions. Compactness gives a type of such a tuple
+over the two points and the fixed entries with all its free coordinates
+nonalgebraic. It has $\omega_2$ disjoint realizations.
+
+Now take a locally finite graph. Enumerate the pairs of points to
+separate. At each step choose a separating tuple whose free entries
+avoid all previously used free entries and their neighbors. Fewer
+than $\omega_2$ points are forbidden. For each $j\in J$ retain the
+set of entries chosen in position $j$. Each such set is independent.
+No independence is needed between different positions of one tuple.
+
+Place the data inside a sufficiently large $H_\chi$ for $\chi$ regular.
+Name the data, including the finite list enumerating $F$.
+The required assertions about $B$ and the interpretations can be
+given one standard sentence at a time, using representatives for
+the quotients. The absence of an internal isomorphism is a single
+sentence since $K$ is finite.
+
+For the last item we recall \cite[Theorem 3.1]{ms}. Fix a fine
+ultrafilter on the finite subsets of $H_\chi$, extending the filter
+requiring any prescribed finite list of elements to be present.
+In the ultrapower let $d$ be the class of the identity function.
+Iteratively add Skolem functions and predicates for each formula
+$\varphi(z,\bar x)$ in the language so far, interpreted on $H_\chi$
+by
+\[
+              D_\varphi(\bar b)
+              \quad\Longleftrightarrow\quad
+              \text{the ultrapower satisfies }\varphi(d,\bar b).
+\]
+Always use the same ultrafilter. Form the union after $\omega$ steps.
+Separation holds for every new formula, since every subset of a
+member of $H_\chi$ belongs to $H_\chi$. Collection also holds by
+regularity. In each model $N$ of the resulting complete theory the
+predicates specify a complete type, finitely satisfiable by elementarity,
+of an internally finite set containing all old elements. Realize
+this type and take the Skolem hull. This proves the last item.
+
+One can use the two closed end-extension forcings described in
+\cite[\S5]{without} to obtain the diamonds. In particular they add
+no reals, so the complete theory just constructed, in a fixed
+countable syntax, belongs to the original universe. Its consistency,
+the definition scheme for the type and the distinguished standard
+sentences are absolute. No well-foundedness of its subsequent models
+is needed.
+\end{proof}
+
+\section{Prediction and nonsplitting}
+
+Fix $\theta$ as in Theorem~\ref{large}. Take a strong limit singular
+cardinal $\kappa$ of cofinality $\theta$, and set
+\[
+        \mu=2^\kappa,\qquad \lambda=\mu^+,\qquad
+        E=\{\delta<\lambda:\cf\delta=\theta\}.
+\]
+For example take a limit of a strictly increasing continuous
+beth sequence of length $\theta$ starting above $\theta$.
+Fix strictly increasing infinite cardinals $\kappa_i$ cofinal in
+$\kappa$ for $i<\theta$. Write $T_i={}^{\kappa_i}2$. We will use
+blocks of intervals, with one interval for each $t\in T_i$ in
+block $i$. Inside each block order $T_i$ by a fixed well-order of
+its cardinality. There are $\kappa$ intervals altogether.
+
+\begin{lemma}\label{prediction}
+On a subset of $E$ one can fix ordinals
+\[
+       l^\delta_{i,t}<u^\delta_{i,t}<\delta
+       \qquad (i<\theta,\ t\in T_i)
+\]
+in increasing order, with disjoint closed intervals, blocks bounded
+strictly below the next block and cofinal in $\delta$, such that for
+each club $D$ of $\lambda$ there is a $\delta$ for which every
+endpoint belongs to $D$.
+\end{lemma}
+\begin{proof}
+Include an extra location above each block and below every later
+block. For each $\delta\in E$ admitting such a system, list all
+systems with repetitions in length $\mu$, since
+$|\delta|^\kappa\le\mu^\kappa=\mu$. Some common list index works.
+Otherwise take the intersection of the $\mu$ clubs witnessing
+failure at the individual indices. In the intersection choose an
+increasing sequence of the specified order type, including the
+extra locations. Its supremum $\delta$ has cofinality $\theta$
+and is below $\lambda$. The system so obtained occurs at one index
+of its list, contrary to the choice of the corresponding club.
+\end{proof}
+
+We use the following terminology from \cite[\S2]{ms}. For sets of
+elements $X,D$ and $A\subseteq D$, say that $X/D$ \emph{does not
+split over} $A$ if any two finite tuples from $D$ of the same
+complete type over $A$ have the same type over $X$. Types are in the
+full expanded language. Write $N\NS N'$ if $N\preccurlyeq N'$ and
+each finite tuple of $N'$ has nonsplitting type over $N$ over some
+subset of $N$ of size less than $\theta$. The definition then holds
+for each set of fewer than $\theta$ elements by regularity, taking the
+union of the bases for its finite tuples.
+
+Here are the rules we use. If $X/D$ does not split over $A$, the
+same holds for $\sk(X)/D$. If $D\subseteq D'$, $X/D'$ does not
+split over $Y\subseteq D'$, and $Y/D$ does not split over $A$, then
+$X/D$ does not split over $A$. Indeed two tuples in $D$ agreeing
+over $A$ agree over $Y$ and then over $X$. Consequently $\NS$ is
+transitive and passes to increasing continuous unions in its right
+argument. We also use the following rule for adjoining successive
+tuples. If $X/D$ does not split over $A$ and $Y/(D\cup X)$ does
+not split over $A\cup X$, then $(X\cup Y)/D$ does not split over $A$.
+Compare the two tuples from $D$ together with any finite tuple from
+$X$ before applying the second hypothesis.
+
+\begin{lemma}\label{ordinary}
+Each model $N$ of the auxiliary theory of size $\mu$ has an
+extension $N'$ of size $\mu$ with $N\NS N'$ such that $N'$ is
+$\theta$-saturated and contains a pseudofinite set covering $N$.
+\end{lemma}
+\begin{proof}
+First apply Lemma~\ref{seed}(3). The definable type does not split
+over the empty set. To realize a type over fewer than $\theta$
+parameters, take its traces on tuples from the Skolem hull of the
+parameters and complete their filter to an ultrafilter. Its average
+over the current model realizes the type and does not split over
+that hull. Take the Skolem hull with this realization. There are
+at most $\mu$ types to treat at a given stage since
+$\mu^{<\theta}=\mu$. Repeat in $\theta$ rounds. Transitivity and
+unions give the nonsplitting assertion.
+\end{proof}
+
+\section{A model bounding the images of points}
+
+We construct a continuous elementary chain
+$(\C_\alpha:\alpha<\lambda)$ of models of the auxiliary theory
+of size $\mu$, starting with any such model. Write
+$\C=\bigcup_{\alpha<\lambda}\C_\alpha$. For each $\delta$ let
+$\HH_\delta$ be an intermediate elementary extension of $\C_\delta$
+of size $\mu$. Apply Lemma~\ref{ordinary} to $\HH_\delta$ to get
+$\C_{\delta+1}$. Unless $\delta$ has an interval system as in
+Lemma~\ref{prediction}, take $\HH_\delta=\C_\delta$.
+The requirements are
+\begin{align}
+ \C_\alpha&\NS\C_\beta
+       &&(\alpha<\beta,\ \alpha\notin E),\label{chain}\\
+ \HH_\alpha&\NS\C_\beta
+       &&(\alpha<\beta).\label{inter}
+\end{align}
+In \eqref{inter} it suffices to use the ordinary extension step
+and \eqref{chain} with $\alpha+1$. Every successor stage is
+$\theta$-saturated, as is every limit of cofinality at least
+$\theta$, including the final union. Denote the two point sets in
+$\C_\alpha$ by $P_i^\alpha$. The point sets and the interpretation
+of $B$ are always read externally using actual elements of the
+ambient structure.
+
+\subsection*{The extra step at $\delta$}
+
+Suppress the superscript $\delta$ on the endpoints. Consider all
+choices $\nu$ of the following data.
+\begin{enumerate}
+\item A direction $e\in\{0,1\}$, a set $N_\nu\subset\C_\delta$
+of size less than $\theta$, and a starting block $i_\nu<\theta$
+with $N_\nu$ contained in the stage at the first lower endpoint
+of that block.
+\item For every $i\ge i_\nu$ and $t\in T_i$ a point
+\[
+          a^\nu_{i,t}\in P_e^{u_{i,t}}\setminus P_e^{l_{i,t}}
+\]
+whose type over $\C_{l_{i,t}}$ does not split over $N_\nu$.
+\end{enumerate}
+There are at most $\mu$ choices since $\mu^\kappa=\mu$.
+Assign distinct $b_\nu\in{}^\kappa2$ to them. Retain for $\nu$
+only the points
+\[
+   a^\nu_i=a^\nu_{i,b_\nu\res\kappa_i},\qquad
+   Y_\nu=\{a^\nu_i:i_\nu\le i<\theta\}.
+\]
+For any two different choices their retained intervals in a common
+block are disjoint from some block on.
+
+In a well-order of the choices adjoin a tuple $\bar c_\nu$ for each.
+For each finite $s\subseteq Y_\nu$ use the Skolem functions to take
+a column in $\C_\delta$ representing exactly $s$ on $P_e^\delta$.
+Realize the average type of these tuples over $\C_\delta$ and the
+previously adjoined tuples, using a fine ultrafilter on the finite
+subsets of $Y_\nu$. In particular
+\begin{equation}\label{trace}
+ \{a\in P_e^\delta:R_e(a;\bar c_\nu)\}=Y_\nu .
+\end{equation}
+Let $\HH_\delta$ be the Skolem hull of $\C_\delta$ with all the
+adjoined tuples. The averaging is external. Fineness, together with
+exact finite representation, gives both inclusions in \eqref{trace}.
+
+\subsection*{Verification of nonsplitting}
+
+For $w$ a set of fewer than $\theta$ choices put
+$Y_w=\bigcup_{\nu\in w}Y_\nu$. Over $\C_\delta$ the tuples
+$(\bar c_\nu:\nu\in w)$ do not split over $Y_w$. Indeed their joint
+type on any finite sublist is an iterated ultrafilter average of
+tuples made by Skolem functions on $Y_w$. If two parameter tuples
+have the same type over $Y_w$, every instance in that average has
+the same truth value. This argument still works with other choices
+interleaved in the construction by restricting each average to the
+sublist in question.
+
+It follows that for any $D\subseteq\HH_\delta$ of size less than
+$\theta$ there are such a $w$ and $Z\subseteq\C_\delta$ of size
+less than $\theta$ with
+\begin{equation}\label{base}
+            D/\C_\delta\ \text{not splitting over }Z\cup Y_w .
+\end{equation}
+Take the parameters and indices in Skolem expressions for members
+of $D$. Include every $N_\nu$ for $\nu\in w$ in $Z$. Beyond some
+block all the retained intervals in each block for these choices
+are pairwise disjoint, and $Z$ lies below the block. Here we use
+regularity of $\theta$ and $|w|<\theta$.
+
+Take a sufficiently late block $i$ and an ordinal $\eta$ just
+after that block and before the next, or equal to the first lower
+endpoint of the next block. The part of $Y_w$ through block $i$
+has size less than $\theta$ and is in $\C_\eta$. The remaining
+points in order of their intervals have types over their lower
+stages not splitting over $Z$. Those lower stages contain
+$\C_\eta$ and all earlier retained points. By the rule for
+successive tuples and unions, $(Z\cup Y_w)/\C_\eta$ does not split
+over $Z$ together with the retained points through block $i$.
+By \eqref{base} the same holds for $D/\C_\eta$.
+One can choose $\eta$ a successor by taking the supremum of
+the upper endpoints in the block plus one and using the extra
+location in Lemma~\ref{prediction}. For any earlier
+$\alpha\notin E$, the induction hypothesis $\C_\alpha\NS\C_\eta$
+now gives a base of size less than $\theta$ for $D/\C_\alpha$.
+This proves \eqref{chain} through the extra step and hence
+through the ordinary step. Limits follow by unions.
+
+We need a more precise consequence. Fix a choice $\nu$ and denote
+its retained lower and upper endpoints by $l_i,u_i$. For every
+finite tuple $d$ of the final union and all sufficiently large $i$,
+\begin{equation}\label{local}
+ d/\C_{u_i}\ \text{does not split over }Z_i\cup\{a_i^\nu\},
+ \qquad Z_i\subseteq\C_{l_i},\quad |Z_i|<\theta .
+\end{equation}
+Indeed by \eqref{inter} and unions, $d/\HH_\delta$ does not split
+over some $D$ as above. Include $\nu$ in $w$. At the cut $u_i$,
+the earlier retained points lie in $\C_{l_i}$ except for the single
+current point $a_i^\nu$. The later retained points have lower stages
+containing $\C_{u_i}$ and all preceding points. Repeat the preceding
+argument with this cut and take $Z_i$ to be $Z$ together with the
+strictly earlier retained points. Twice applying the nonsplitting
+rule for restriction gives \eqref{local}.
+
+\subsection*{Pointwise definability}
+
+\begin{lemma}\label{pointwise}
+Suppose $h:P_e\to P_{1-e}$ is an external bijection of the point sets in
+$\C$ transporting $R_e$ to $R_{1-e}$ by its action on tuples.
+For some $\gamma<\lambda$,
+\[
+              h(a)\in\dcl_{\C}(\C_\gamma\cup\{a\})
+              \qquad(a\in P_e).
+\]
+\end{lemma}
+\begin{proof}
+Suppose otherwise. At each $\gamma$ of cofinality $\theta^+$
+choose a counterexample $a$. It is outside $\C_\gamma$, since
+elementary submodels are definably closed, provided $h$ maps the
+stage onto its counterpart. We accordingly make these choices on
+the club of stages closed under $h$ and $h^{-1}$, intersected with
+the indicated cofinality. By \eqref{chain}, $a/\C_\gamma$ does not
+split over some set of size less than $\theta$ from $\C_\gamma$.
+That set is contained in a strictly earlier stage. Press down the
+stage index. There are at most $\mu$ possible bases in the resulting
+fixed stage, so an unbounded subfamily works with one base $N$.
+
+Thus for \emph{every} sufficiently large $\gamma$ we can choose
+$a_\gamma\in P_e\setminus P_e^\gamma$ such that
+\[
+ h(a_\gamma)\notin\dcl_\C(\C_\gamma\cup\{a_\gamma\}),\qquad
+ a_\gamma/\C_\gamma\ \text{does not split over }N.
+\]
+Use a witness from a later member of the unbounded subfamily
+and restrict its type. Choose $\beta_\gamma>\gamma$ with
+$a_\gamma\in\C_{\beta_\gamma}$, $\C_{\beta_\gamma}$
+$\theta$-saturated and $h[P_e^{\beta_\gamma}]=P_{1-e}^{\beta_\gamma}$.
+This is possible by taking a closure point of cofinality at least
+$\theta$ above the stage containing $a_\gamma$.
+
+Take a club of sufficiently large ordinals closed under the function
+$\gamma\mapsto\beta_\gamma$. Use Lemma~\ref{prediction} to place
+all endpoints in that club. Then at $\delta$ we included the choice
+$\nu$ given by this direction, $N$ and the points
+$a_{l_{i,t}}$ at every slot, since
+$\beta_{l_{i,t}}<u_{i,t}$. At the retained slots write
+$a_i=a^\nu_i$ and $\beta_i=\beta_{l_i}$.
+Apply \eqref{local} to $d=h\bar c_\nu$. For sufficiently large $i$
+the point $h(a_i)$ in $\C_{\beta_i}$ has a distinct realization $b$
+of its type there over
+\[
+          Z_i\cup\{a_i\}\cup\{h(a_j):j<i\}
+\]
+(with the earlier indices restricted to those in the choice).
+Indeed all the parameters other than $a_i$ are in $\C_{l_i}$,
+and $h(a_i)$ is not definable over this set. Use elementarity for
+finite satisfiability and $\theta$-saturation for realization.
+
+By \eqref{trace}, the column $d$ contains $h(a_i)$ and omits $b$.
+For $h^{-1}(b)$ belongs to $\C_{\beta_i}$ and is none of the
+$a_j$ for $j\le i$, while the later $a_j$ lie outside that stage.
+This contradicts \eqref{local}, since both points are in
+$\C_{u_i}$ and have the same type over $Z_i\cup\{a_i\}$.
+\end{proof}
+
+\section{From individual definitions to a single isomorphism}
+
+Suppose now that $h:P_1\to P_0$ is an external $K$-isomorphism.
+Apply Lemma~\ref{pointwise} to both directions and take a common
+$\gamma$. There is a pseudofinite $c$ containing all elements of
+$\C_\gamma$. We claim there is an internal relation
+$\Gamma\subseteq P_1\times P_0$ with internally finite fibers in
+both directions containing the graph of $h$.
+
+For each standard formula $\varphi(x,y,\bar z)$ form the internal
+relation consisting of pairs for which some $\bar z$ from $c$
+makes $y$ the unique point of $P_0$ satisfying $\varphi$ for $x$.
+It exists by Separation in the expanded language and has internally
+finite forward fibers. There is an internal relation with internally
+finite forward fibers containing every one of these relations.
+This is a countable type with the indicated inclusions as
+requirements. Each finite part is realized by the finite union,
+and $\C$ is countably saturated. The resulting relation contains
+the graph of $h$. Intersect with the converse of the relation
+obtained for $h^{-1}$. This gives $\Gamma$.
+
+On $P_1$ draw an edge between distinct points with a common
+$\Gamma$-neighbor. This graph is internally locally finite.
+For an internal independent set $A$ we show that $h\res A$ is
+definable in $\C$. If $D\subseteq A$ is pseudofinite, take
+$\bar u$ with trace exactly $D$ and put $\bar v=h\bar u$.
+For each $a\in D$ and $b\in P_0$ we have
+\begin{equation}\label{unique}
+       b=h(a)\quad\Longleftrightarrow\quad
+       \Gamma(a,b)\ \land\ R_0(b;\bar v).
+\end{equation}
+Indeed a point in the right-hand column is the image of a member
+of $D$, and at most one member of $A$ is adjacent to $b$ in
+$\Gamma$.
+
+For $\xi$ of cofinality $\theta^+$ containing the fixed parameters
+in its stage, choose $D_\xi\subseteq A$ pseudofinite and containing
+$A\cap\C_\xi$, using the pseudofinite cover of $\C_\xi$. Apply
+\eqref{unique} with $\bar u_\xi,\bar v_\xi$. By \eqref{chain}
+the tuple of these parameters together with $A,\Gamma$ has
+nonsplitting type over $\C_\xi$ over a set of size less than $\theta$.
+As before pressing down gives one such base $N$ on unboundedly
+many indices.
+
+On $A\times P_0$, membership in the graph depends only on complete
+type over $N$. To compare any two pairs take one of those indices
+containing both. Use \eqref{unique} and nonsplitting.
+In fact finitely many formulas over $N$ suffice. Otherwise for
+each finite list choose two pairs agreeing on the list but differing
+on graph membership. There are fewer than $\theta$ such pairs
+altogether. Choose a single $\xi$ covering all of them and use the
+same $D_\xi,\bar v_\xi$. By saturation one can now realize two
+pairs in $D_\xi\times P_0$ of the same complete type over $N$
+differing on the right side of \eqref{unique}. This contradicts
+dependence on type. A finite truth table thus defines $h\res A$.
+
+Apply Lemma~\ref{seed}(2) to the graph just constructed. Each
+$h\res A_j$ is definable. Include as parameters the images of
+the fixed entries and of $F$. The image of every column tuple
+of the specified form is now known definably. For $x\notin F$,
+$h(x)$ is the unique $y$ outside $h[F]$ such that
+\[
+          \forall\bar u\ \bigl(R_1(x;\bar u)
+                    \longleftrightarrow R_0(y;h\bar u)\bigr),
+\]
+where $\bar u$ ranges over these tuples. Existence follows from
+$h$, and uniqueness follows by applying separation to the two
+inverse images. Thus $h$ is definable in $\C$ with parameters.
+By Separation its graph is an internal set. Since $K$ is finite,
+the external isomorphism assertions give the internal isomorphism
+assertion, contrary to Lemma~\ref{seed}(1).
+
+This proves nonisomorphism. The external $B$ is $\theta$-saturated
+since each type over a small set translates formula by formula
+into a type in $\C$. The same holds for its interpreted structures.
+Lemma~\ref{small} proves the forcing assertion and completes the
+proof of Theorem~\ref{large}.
+
+\section{The choiceless conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Assume $\MT_{\rm wo}(T)$ and suppose $\ST(T)$ fails. A finite
+witness would contradict $\MT_{\rm wo}(T)$ since every isomorphism
+on a finite domain is definable with parameters. For an infinite
+witness the finite determination theorem of \cite[Theorem 1.1 and
+Corollary 1.2]{countable} applies since moderate tightness holds on
+countable models. Thus there is a finite fragment on which the
+witness admits no parameter-definable isomorphism. Relationalize
+the language and include $R$ as a defined symbol. Take $S$ to be
+the complete theory of the home model with the finitely many
+parameters named, $P_0$ the home reduct and $P_1$ the interpretation.
+In every model of $S$ the full interpretations give bi-interpretable
+models of $T$ and on this fixed finite fragment $K$ no definable
+isomorphism exists. The former assertions are first-order schemes.
+The latter assertion is one sentence per candidate graph formula.
+
+Code these countable data by a real $r$. By Usuba's
+theorem \cite[Theorem 4]{usuba} there is an inner model $W$ of
+$\ZFC$ contained in the present universe $V$, and a set-forcing
+extension $U$ of $V$ which is a set-forcing extension of $W$.
+Pass to $W[r]$ if necessary. This is still contained in $V$
+and is a ground of $U$ by the intermediate model theorem. Explicitly
+one may use the complete subalgebra generated by the truth values
+of the bits of a name for $r$. The corresponding intermediate
+extension is generated by $r$.
+
+In this ground take a regular $\theta$ larger than the size of a
+forcing giving $U$. The consistency and the stipulated schemes
+for $S$ hold there, since they are statements about standard
+syntax coded by $r$. Theorem~\ref{large} supplies the model $B$.
+It is in $V$, with well-orderable interpreted domains. Their
+nonisomorphism on $K$ holds even in $U$, so also in $V$. This
+contradicts $\MT_{\rm wo}(T)$. The other implications are immediate.
+\end{proof}
+
+\begin{remark}
+For the proof it is enough that for each real $r$ there be an inner
+model of choice containing $r$ and a set-generic extension of it
+containing every candidate isomorphism of the particular model used.
+The small-forcing argument requires the bound on the forcing size
+\emph{before} the model is built. Merely observing that each
+individual candidate is a set of ordinals in some generic extension
+does not supply that bound.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{ms}
+A.~H.~Mekler and S.~Shelah,
+\href{https://shelah.logic.at/files/198148/375.pdf}{Some compact
+logics --- results in ZFC}, \S\S2--4, especially Theorems 3.1 and
+4.1, Claim 4.4 and Lemma 4.10.
+\bibitem{usuba}
+T.~Usuba,
+\href{https://arxiv.org/abs/1904.00895}{Choiceless
+L\"owenheim--Skolem property and uniform definability of grounds},
+Theorem 4.
+\bibitem{without}
+\emph{Semantic tightness without the continuum hypothesis},
+companion research draft, 22 December 2026, \S\S2--5.
+\bibitem{countable}
+\emph{Countable signatures and semantic tightness},
+companion research note, 22 December 2026, \S1.
+\end{thebibliography}
+\end{document}

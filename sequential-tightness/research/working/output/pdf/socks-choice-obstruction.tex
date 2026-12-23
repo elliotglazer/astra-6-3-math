@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[letterpaper,margin=1.08in]{geometry}
+\usepackage[bookmarks=false,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\ST}{\mathrm{ST}}
+\newcommand{\res}{\upharpoonright}
+\newcommand{\Ts}{T_{\rm socks}}
+\newcommand{\Tr}{T_{\rm std}}
+\DeclareMathOperator{\Th}{Th}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{\bfseries A choice obstruction to semantic tightness\\for pairs of atoms}
+\author{Research note}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose there is no sequence assigning each countable ordinal a
+real coding it. In $\ZF$ we construct a model of the complete theory
+of hereditarily finite sets over pairs of labelled atoms which is
+not isomorphic to its even--odd relabelling. The construction also
+works for any ordinal-indexed family of nonempty linearly ordered
+sets without a choice function. An isomorphism would select compatible
+binary strings in an external system of cosets over a model of
+arithmetic. A finite Ramsey argument arranges that even an arbitrary
+selection from these cosets would give the missing choices.
+\end{abstract}
+
+\section{A necessary choice principle}
+
+Let $H$ consist of all hereditarily finite sets over atoms
+$a_{i,b}$ for $i<\omega$ and $b<2$, including the atoms themselves.
+The signature contains membership, the empty set and the graph of
+the labelling map $F(a_{i,b})=i$, with each index interpreted as a
+pure finite ordinal. Put $\Tr=\Th(H)$. In particular this theory
+extends $\Ts$, the theory of finite sets with atoms, transitive
+containment, full Separation and Replacement, and two atoms over
+each natural number. Write $\tau$ for the permutation of the
+natural numbers exchanging $2i$ with $2i+1$ for every $i$.
+Replacing $F$ by $\tau\circ F$ gives a parameter-free involution
+$M\mapsto M^\tau$. It preserves $\Tr$ since it preserves the theory
+of the standard structure, where the indicated relabelling lifts to
+a permutation of the atoms. The two round trips are the identity.
+
+\begin{theorem}[$\ZF$]\label{thm:main}
+Let $(X_\xi,\le_\xi)_{\xi<\lambda}$ be an ordinal-indexed family of
+nonempty linearly ordered sets. There exists $M\models\Tr$ such that
+an isomorphism $M\to M^\tau$ yields a choice function for the family.
+Consequently moderate semantic tightness for $\Tr$, or for $\Ts$,
+implies choice for every such family.
+\end{theorem}
+
+The family of orders is supplied as part of the hypothesis.
+For the application to ordinal codes, take $X_\xi$ to consist of
+real codes for well-orders of subsets of $\omega$ of type $\xi$,
+with the lexicographic order. In particular the hypothesis concerns
+a \emph{sequence} of codes, since each ordinal below $\omega_1$
+already has a code separately.
+
+\begin{corollary}\label{cor:zf}
+In $\ZF$, if no such sequence of codes exists, both $\Tr$ and $\Ts$
+fail moderate semantic tightness. Together with the rigidity theorem
+of \cite[\S8]{previous}, this rules out both theories as examples
+of moderate but not strong semantic tightness in any model of $\ZF$.
+\end{corollary}
+\begin{proof}
+The first assertion follows from Theorem~\ref{thm:main}.
+In the remaining case the given sequence permits the direct rigidity
+argument of the companion draft, so for these finite signatures
+moderate semantic tightness implies strong semantic tightness.
+Already on $H$ the twist has no parameter-definable isomorphism.
+Indeed, swap the atoms of an even pair untouched by the transitive
+closures of the parameters. The swap fixes the parameters and acts
+as an automorphism in both structures. A definable isomorphism would
+commute with it and would send the moved atoms to fixed atoms of
+the corresponding odd pair, contradicting injectivity.
+\end{proof}
+
+\section{Binary strings and their differences}
+
+If a choice function already exists, take $M=H$. Otherwise let
+$\kappa\le\lambda$ be the least ordinal such that the initial family
+of length $\kappa$ has no choice function. It is a nonzero limit.
+For $\xi<\kappa$ let
+\[
+                    Y_\xi=\prod_{\nu\le\xi}X_\nu .
+\]
+These sets are nonempty and carry the lexicographic order since the
+coordinates are well-ordered. Let $I$ be the ordered sum of the $Y_\xi$,
+using disjoint tags. Write $\ell(i)$ for the level of $i\in I$.
+An index of level at least $\xi$ therefore supplies an element of $X_\xi$.
+For the specific application to ordinal codes one can just take
+$Y_\xi=X_\xi$, since an order of type $\zeta$ canonically supplies
+codes for all smaller ordinals by restriction. Work in the language
+of true arithmetic with definable Skolem functions given by least
+witnesses, using zero as default. A binary string of length $u$ is
+a number below $2^u$, with positions numbered from the low end.
+Write $b|u$ for reduction modulo $2^u$, and $\oplus$ for bitwise
+exclusive or with implicit zero padding.
+
+We use a model $B$ of true arithmetic with numbers
+$L_\xi<U_\xi$ for $\xi<\kappa$ and $b_i<2^{U_{\ell(i)}}$
+for $i\in I$. Require $U_\xi<L_\zeta$ for $\xi<\zeta$. Put
+\[
+  d_{ij}=(b_i|U_\nu)\oplus(b_j|U_\nu),
+  \qquad \nu=\min\{\ell(i),\ell(j)\}.
+\]
+Let $A\preccurlyeq B$ be the Skolem hull of the endpoints and all
+$d_{ij}$. Only the differences, together with the endpoints, are used
+as generators of $A$. Define
+\[
+ C_\xi=\{b_i\oplus a:\ell(i)=\xi,\quad
+                      a\in A,\quad a<2^{U_\xi}\}.
+\]
+Each $C_\xi$ is a single coset of the group of strings of length
+$U_\xi$ in $A$. For $z\in C_\xi$, $z'\in C_\zeta$ and
+$\xi\le\zeta$ we have
+\begin{equation}\label{eq:transition}
+                     z\oplus(z'|U_\xi)\in A .
+\end{equation}
+
+
+A presentation of $z\in C_\xi$ consists of $i$ of level $\xi$ and
+a term $t$ in finitely many endpoints and differences with
+$z=b_i\oplus t$, $t<2^{U_\xi}$. Its \emph{upper support} consists of
+$i$ and all indices in the displayed differences of level at least
+$\xi$. Mere occurrences of endpoints do not contribute to the support.
+
+\begin{lemma}\label{lem:strings}
+The arithmetic data can be chosen in $\ZF$ so that
+\begin{enumerate}
+\item the $U_\xi$ are cofinal in $A$,
+\item for every $\xi$ and every $z\in C_\xi$ any two presentations
+of $z$ have intersecting upper supports.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First specify a countable family of requirements on finite ordered
+lists of levels, with finite increasing lists of indices at each
+level. Include the order and length conditions above. Require every
+term in endpoints and strings at levels strictly below $\zeta$ to be
+smaller than $L_\zeta$. For every two formal presentations at level
+$\xi$ with disjoint upper supports require their outputs to differ,
+whenever both terms satisfy the bounds. Finally require the truth
+of formulas on these lists to depend only on the finite ordered
+pattern, with the designated level of each entry retained. These
+requirements of indiscernibility will permit the construction to be
+used over arbitrary $I$.
+
+Here is finite satisfiability before imposing indiscernibility.
+Take any finite ordered system of levels and indices and a finite list
+of requirements. Write $N$ for the number of requested inequalities
+between presentations. Choose successive ordinary endpoints so that
+$2^{U_\xi-L_\xi}>N$ at every level. At each step also take $L_\xi$
+larger than all the finitely many required values of earlier terms,
+for \emph{every} possible choice of earlier strings. This is possible
+since there are only finitely many choices. Choose the strings
+independently and uniformly at their prescribed lengths.
+
+Consider one of the requested inequalities. On the block of positions
+$[L_\xi,U_\xi)$ add the same arbitrary binary word to all the strings
+in the first upper support by exclusive or. This is a measure-preserving
+permutation of the finite sample space. Every difference in the first
+presentation is unchanged. If both indices are at least at level $\xi$,
+both strings have changed by the same word. If either index is lower,
+the difference is truncated before the block. All differences of the
+second presentation are unchanged as well, by disjointness. The terms
+and the second output therefore remain fixed, whereas the first
+output takes distinct values under all the $2^{U_\xi-L_\xi}$ changes.
+The probability of a violation is at most $2^{-(U_\xi-L_\xi)}$.
+The union bound gives a simultaneous solution.
+
+For the indiscernibility requirements start with sufficiently many
+levels, each of sufficiently large finite width. Impose the preceding
+requirements at all placements of the finitely many listed patterns
+in this finite system, before making the random choices. The number
+$N$ is still finite. Color each placement by the truth values of
+the specified formulas. Finite Ramsey gives a subsystem of any
+requested finite dimensions homogeneous for each pattern. Explicitly,
+first fix a sufficiently large number of levels for ordinary Ramsey
+on the level patterns. For each fixed placement of levels and each
+pattern, apply the finite product Ramsey theorem to the choices of
+indices within the designated levels, shrinking the widths successively
+for this finite list. Product Ramsey follows by induction on the number
+of factors, homogenizing the last factor simultaneously for the
+finitely many choices in the earlier ones, then applying induction.
+After this, the color depends only on the placement of the levels.
+Apply ordinary finite Ramsey for the finitely many patterns on the
+levels. All earlier inequalities persist on the subsystem.
+
+Apply countable compactness to the pattern requirements on a template
+with $\omega$ levels of width $\omega$. This is available in $\ZF$,
+for instance by the least consistent Henkin construction. For the
+actual ordered system take the term model using the resulting truth
+values on finite patterns, identifying terms by the prescribed
+equalities. Every finite set of indices, including levels mentioned
+only as endpoints, embeds as a pattern in the template. Coherence
+gives well-defined operations and the Skolem functions give the
+truth lemma by induction. Thus no ultrafilter on the actual family,
+nor any choice of one index per level, is used. The term bounds imply
+cofinality since $\kappa$ is a limit, and the inequalities give (2).
+\end{proof}
+
+\begin{lemma}\label{lem:nochoices}
+There is no function assigning $z_\xi\in C_\xi$ to all $\xi<\kappa$.
+\end{lemma}
+\begin{proof}
+For $z\in C_\xi$ the family of upper supports is a nonempty
+pairwise intersecting family of nonempty finite subsets of $I$.
+It has a finite transversal, since any member meets all the others.
+The union of its minimum-size transversals is finite. Indeed, for
+any family of finite sets with minimum transversal size $k$, induct
+on $k$, starting with the empty family. Fix one member $F$. A
+minimum transversal contains some $i\in F$, and deleting $i$ from
+it gives a minimum transversal of size $k-1$ for the subfamily of
+members omitting $i$. Use induction and the finiteness of $F$.
+
+The union is nonempty and defined from the family without any choices.
+Its least element in the order of $I$ has level at least $\xi$, hence
+supplies an element of $X_\xi$. A simultaneous selection from the
+cosets would give a choice function for the initial family of length
+$\kappa$, a contradiction.
+\end{proof}
+
+\section{Gluing copies of the finite sets}
+
+Use the usual arithmetic coding of $H$ in $A$, and write $H(A)$ for
+the resulting structure. Concretely, an atom $a_{i,b}$ has code
+$4i+2b+1$ and a set of code $2m$ has the objects at the set bits
+of $m$ as its members. The pure ordinal corresponding to $i$ and
+the relation $F$ are definable in the arithmetic. This gives $H$ in
+standard arithmetic, whence $H(A)\models\Tr$ by translation.
+Identify pure ordinals with their arithmetic indices in what follows.
+
+For a mask $d\in A$, let $\sigma_d$ interchange the two atoms
+over $2j$ if bit $j$ of $d$ is one, fixing the other atoms, and
+extend the permutation recursively to sets. These are automorphisms
+of $H(A)$ satisfying $\sigma_d\sigma_e=\sigma_{d\oplus e}$. The
+operations are defined by ordinary finite recursion in arithmetic
+and the asserted laws transfer from true arithmetic. For each
+$\xi<\kappa$ let $H_\xi$ consist of the objects of $H(A)$ for
+which every atom with even label $2j$ in the internal transitive
+closure, including the object itself, has $j<U_\xi$. Odd labels
+are unrestricted. These domains increase and cover $H(A)$, by
+Lemma~\ref{lem:strings} and the internal finiteness of the support
+of each object. Each mask preserves the domains.
+
+Take a separate copy of $H_\xi$ for each $z\in C_\xi$. For
+$\xi\le\zeta$ pass from the copy $(\xi,z)$ to $(\zeta,z')$ by
+\begin{equation}\label{eq:glue}
+         a\longmapsto \sigma_{\,z\oplus(z'|U_\xi)}(a).
+\end{equation}
+This is defined by \eqref{eq:transition}. The maps compose correctly
+since on $H_\xi$ only bits below $U_\xi$ matter, and the intermediate
+string cancels. This includes the changes between two copies at one
+level. Let $M$ be the quotient of triples $(\xi,z,a)$ by these
+identifications, with relations evaluated in any common later copy.
+Every finite tuple can be read in a common copy, and the result is
+independent of that copy since the maps extend to automorphisms
+of $H(A)$.
+
+\begin{lemma}
+For every formula and every tuple in one copy, truth in $M$ of
+the formula on the corresponding classes agrees with truth in
+$H(A)$ on the tuple.
+\end{lemma}
+\begin{proof}
+Induct on formulas. Atomic formulas and Boolean operations are clear.
+A witness in $M$ can be moved to a common later copy with the tuple.
+Apply induction and pull back in $H(A)$ by the inverse of the
+automorphism in \eqref{eq:glue}. Conversely, given a witness in
+$H(A)$ take a later level large enough to include it and choose any
+string at that level. Transport the tuple and the witness by the
+same automorphism. The witness remains in the later domain, and
+induction applies.
+\end{proof}
+
+In particular $M\models\Tr$. For each arithmetic bound $u\in A$
+there is a specified element $O_u$ of $M$ selecting exactly one
+atom over each $2j+1$ for $j<u$ and no others. Use the set of the
+atoms $a_{2j+1,0}$ in $H(A)$, which is fixed by every transition.
+These elements are given simultaneously in the ambient universe.
+There is no claim that the function $u\mapsto O_u$ is definable
+inside $M$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Suppose $f:M\to M^\tau$ is an isomorphism. On pure arithmetic it
+induces an automorphism $\rho$ of $A$. For each $\xi$ form
+\[
+                        D_\xi=f^{-1}(O_{\rho(U_\xi)}).
+\]
+In $M^\tau$ the indicated odd atoms have even labels. Hence $D_\xi$
+selects exactly one atom at every even label $2j$ for $j<U_\xi$
+and contains no other objects. This argument does not assume that
+$\rho$ fixes nonstandard bounds.
+
+In any copy $(\xi,z)$, $D_\xi$ is represented by a set with these
+same properties. Indeed, read it first in a common later copy and
+pull back by the transition automorphism. Its support already lies
+below $U_\xi$. The selected second coordinates give a binary mask
+$m_z<2^{U_\xi}$ in $A$, by internal finite coding. On changing the
+copy to $(\xi,z')$ one has
+\[
+                    m_{z'}=m_z\oplus z\oplus z'.
+\]
+Thus $z\oplus m_z$ is a well-defined member of $C_\xi$ independent
+of the choice of $z$. Replacement supplies the full selection
+for $\xi<\kappa$, contradicting Lemma~\ref{lem:nochoices}.
+\end{proof}
+
+\begin{remark}
+The individual strings lie in an auxiliary arithmetic model. The
+calculation with masks uses their pairwise differences in $A$.
+The quotient construction never orients one chosen copy at every
+level. Doing that in advance would assume the choice it is designed
+to detect. No regularity of $\omega_1$ or dependent choice is used.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{previous}
+\emph{Semantic tightness without the continuum hypothesis},
+companion research draft, 22 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,289 @@
+\section{Pairs of atoms in the absence of choice}
+
+We work in $\mathsf{ZF}$ externally. The theory $T_{\rm socks}$ uses
+set theory with atoms, without Infinity, with all sets finite,
+transitive containment, and full Separation and Replacement in the
+language containing $F$.  The atoms form a class, with exactly two
+over each finite ordinal under $F$.  We use the graph convention for
+this map. Equivalently a function symbol can be assigned a fixed
+default value, say $\varnothing$, off the atoms.  In particular the
+axioms do not collect all atoms into one internal set.
+
+For a model $M$ let $P_M$ be the class of its pure finite ordinals,
+viewed externally as an arithmetic structure.  Full induction for
+formulas of $M$, including parameters, follows by applying Separation
+to an initial segment ending at a putative counterexample and taking
+the least counterexample.  In particular the usual finite recursions
+are available and $P_M$ satisfies Peano arithmetic.
+
+\paragraph{A necessary choice principle.}
+Write $\mathrm{AC}_{\omega}(2)$ for choice for sequences of
+two-element sets.  Then
+\[
+ \mathrm{MT}(T_{\rm socks})\ \Longrightarrow\ \mathrm{AC}_{\omega}(2).
+\]
+Indeed, given such a sequence $(X_n:n<\omega)$, make the two atoms
+over $2n$ distinct tagged copies of the members of $X_n$, and the
+two atoms over $2n+1$ tagged copies of $0,1$.  Include the index in
+the tags.  Form the structure $M$ of hereditarily finite sets over
+these atoms.  Explicitly, starting with the atom objects, at each
+successive step adjoin one set object with a disjoint tag for each
+finite subset of the preceding domain.  Keep all previous objects
+and take the union over the natural numbers.  Membership of set
+objects is given by their contents.  This construction needs no
+choice. Every finite collection of objects is represented, and
+every object has a finite transitive closure. In particular all the
+instances of the two schemes hold, since subsets and functional
+images of finite sets are finite. Interpret $F$ by the indicated
+labels as internal numerals.
+
+Let $\tau$ interchange $2n$ and $2n+1$ for every $n$.  The structure
+$M^\tau$ leaves the set structure untouched and replaces $F$ on atoms
+by $\tau\circ F$.  This is a parameter-free bi-interpretation, with
+the same interpretation in reverse and both composites the identity.
+Every external isomorphism $M\to M^\tau$ fixes the standard numerals,
+so it takes the pair over $2n$ to the original pair over $2n+1$.
+Pulling back the atom tagged by $0$ in each latter pair chooses from
+every $X_n$.
+
+Already $\mathsf{ZF}$ proves $\neg\mathrm{ST}(T_{\rm socks})$, even
+on wellorderable domains. Take $X_n=\{0,1\}$ throughout. Each finite
+tuple of parameters involves only finitely many atoms in its
+transitive closure.  Interchange the atoms of an untouched even pair
+and extend the interchange to all sets by recursion.  This is an
+automorphism of both structures fixing the parameters. A definable
+isomorphism $M\to M^\tau$ would commute with it and carry the moved
+atoms to fixed atoms, which contradicts injectivity. A definable
+isomorphism in the reverse direction would have a definable inverse.
+
+\subsection{The standard Gitik symmetric model}
+
+We verify the failure of $\mathrm{AC}_{\omega}(2)$ using the
+specific symmetry of the construction. We use the presentation of
+M.~Gitik, \emph{All uncountable cardinals can be singular},
+Israel J. Math.\ \textbf{35} (1980), 61--88, reviewed by
+D.~Ikegami and P.~Schlicht, \emph{Forcing over choiceless models and
+generic absoluteness}, arXiv:2212.14240, \S4.4.1.  Their footnote~28
+addresses the equivalence of presentations.  We give the details of
+the low-coordinate argument since failure of general countable
+choice alone would not suffice.
+
+Let $\kappa$ be the first ground-model strongly compact and take
+distinct regulars $\alpha_n<\kappa$ in the ground model, for example
+its $\aleph_{n+1}$, $n<\omega$.  Write $g_\alpha$ for the generic
+injection $\omega\to\alpha$ at a low coordinate $\alpha=\alpha_n$.
+The finite stems give injections, and filling each specified slot is
+dense. We use no surjectivity assumption. Recall the following features
+of the presentation, using Notation~4.21, Definitions~4.22--4.23
+and 4.25--4.27, and Lemmas~4.26 and 4.28 of Ikegami and Schlicht.
+\begin{itemize}
+\item The group acts by finitary permutations of the values at each
+of finitely many coordinates.  A symmetric name has a finite support
+$s$ closed under $\operatorname{cof}'$, so every group element acting
+trivially there fixes the name. A low coordinate satisfies
+$\operatorname{cof}'(\alpha)=\alpha$. The canonical Boolean name for
+$g_\alpha$ has support $\{\alpha\}$, by taking as coefficients of
+its graph the Boolean values of the individual slot assignments.
+The group action relabels these values.
+\item A decision about names supported by $u$ can be restricted to
+the coordinates of $u$ whenever $u$ is finite and closed under
+$\operatorname{cof}'$. We may first strengthen to a stem whose
+slot domains at $\gamma$ and $\operatorname{cof}'(\gamma)$ agree
+for every coordinate $\gamma$ present, by the density statement for
+the identity permutation. Restriction to $u$ preserves these equalities.
+\item If $\alpha\notin s$, in the restriction to
+$u=s\cup\{\alpha\}$ no high coordinate uses $\alpha$ as its
+$\operatorname{cof}'$ index. Two unused slots at $\alpha$ may
+therefore receive a fresh adjacent pair of values in either order
+without changing the other stems. The low part is ordered by extension
+of finite injections, and the high successor requirements are
+unchanged. The resulting conditions may be taken to have identical
+high parts. A transposition of the two fresh values takes the first
+extension to a condition compatible with the old decision. Indeed the
+domains remain aligned, the moved values now occur in the stem,
+and the transposition acts by relabelling on this dense domain.
+\end{itemize}
+
+For clarity, in the presentation with co-bounded low successor
+filters the same last observation follows directly from the tree
+axioms. See J.~P.~Sch\"urz, \emph{Gitik's Model or A model of ZF
+where all uncountable cardinals are singular} (2018), \S\S2--3,
+Definition~2.2 and Lemmas~2, 4, 5 and 7. At the fixed high stem,
+each unused low slot admits a co-bounded set of values by (P5).
+Choose the fresh adjacent pair in the intersection for both slots.
+Both orders give tree nodes by (P6), which permits unions of
+compatible low extensions. Localize the tree at the first node.
+Its transposed condition has the second stem, hence is compatible
+with the tree localized at the second node by same-stem intersection.
+
+Partition each $\alpha$ in the ground model into adjacent pairs,
+pairing $\lambda+2j$ with $\lambda+2j+1$ for $j<\omega$ and
+$\lambda$ zero or limit. Define a real $b_\alpha\subseteq\omega$
+by putting $k$ in $b_\alpha$ just when $g_\alpha(k)$ is the larger
+member of its pair and its mate occurs at some $m<k$. For $i=0,1$
+put
+\[
+ E_i(b)=\{b\mathbin{\triangle}d:
+ d\in[\omega]^{<\omega},\quad |d|\equiv i\pmod 2\},
+ \qquad A_\alpha=\{E_0(b_\alpha),E_1(b_\alpha)\}.
+\]
+These two classes of finite modifications are nonempty and disjoint.
+Any finitary permutation at $\alpha$ changes only finitely many bits
+of $b_\alpha$. Indeed it suffices to consider the finitely many pairs
+meeting its support, and injectivity bounds the number of occurrences
+of their members. Thus such a permutation preserves the unordered
+pair $A_\alpha$, possibly interchanging its elements.
+
+Here is the name-level verification. Use the Boolean values of the bit
+tests as coefficients in a name for $b_\alpha$, and the corresponding
+names for each of its finite modifications.  The names for
+$E_i(b_\alpha)$ formed from these have support $\{\alpha\}$ and are
+hereditarily symmetric.  For $A_\alpha$ take all translates of both
+names as member names with coefficient one, allowing all ground-model
+finitary permutations at $\alpha$.  This is a set of names.  Every
+translate is forced to equal one of the original two, by the
+finite-change calculation.  The resulting name is literally invariant
+under the group, as the action on the other coordinates fixes each
+member name.  Consequently $(A_{\alpha_n}:n<\omega)$ has a
+hereditarily symmetric name with empty support. No sequence of the
+individual $g_{\alpha_n}$ is required in the symmetric model.
+
+If a choice function existed, take a hereditarily symmetric name
+$\dot f$ for it with finite closed support $s$. Fix $n$ with
+$\alpha=\alpha_n\notin s$. Take a condition forcing the function
+property and the decision
+\[
+                    \dot f(n)=E_i(\dot b_\alpha)
+\]
+for one $i$. We may ensure $\alpha$ is in its domain and the
+stem is aligned as above. Project this decision to
+$s\cup\{\alpha\}$, obtaining $p$. Extend $p$ to $q$ assigning
+fresh adjacent values in increasing order to unused slots $m<k$ at
+$\alpha$. Let $\pi$ transpose these values at $\alpha$ alone.
+Then $\pi q$ is compatible with $p$, and $\pi$ fixes $\dot f$.
+On $\pi q$, the reals $\pi\dot b_\alpha$ and $\dot b_\alpha$
+differ at exactly $k$.  The two values occur only at $m,k$,
+so only the second occurrence switches its bit.  Hence $\pi q$
+forces
+\[
+          \dot f(n)=E_i(\pi\dot b_\alpha)
+                   =E_{1-i}(\dot b_\alpha),
+\]
+contradicting compatibility. All decisions here may equally be
+made in the full forcing extension, as evaluating the asserted
+choice property and the displayed equations is absolute for the
+specified names between the two transitive models.
+
+It follows that in the standard Gitik symmetric model
+$\mathrm{MT}(T_{\rm socks})$ fails when all set-sized domains are
+allowed. The counterexample has standard arithmetic. Its domain
+cannot be wellordered, since a wellorder would itself give a choice
+function for the even pairs.
+
+\subsection{What happens on wellorderable domains}
+
+Assume only $\mathsf{ZF}$ and that there is no uncountable regular
+initial ordinal. Then any two bi-interpretable models of
+$T_{\rm socks}$ on wellorderable domains are isomorphic. This
+assertion includes arbitrary finite-dimensional interpretations with
+parameters and definable quotients.
+
+\paragraph{Comparing the arithmetics.}
+First work in $\mathsf{ZF}$ without the cofinality assumption.
+Let $N$ be interpreted in $M$ and $M^*$ interpreted in $N$, with an
+$M$-definable round-trip isomorphism $h:M\to M^*$. There is an
+$M$-definable initial embedding $i:P_M\to P_N$.  For $a\in P_M$,
+take an internally coded sequence of length $a+1$ of representatives
+for the interpreted natural numbers, beginning with a representative
+of zero and proceeding at each step to a representative of the
+interpreted successor. Define $i(a)$ to be the class of the last
+entry.  All requirements on the sequence are formulas of $M$.
+Induction in $M$ proves existence, since at each step a single
+representative can be appended. A second induction proves uniqueness
+modulo the interpreted congruence. Finite tuples and any finite
+auxiliary sorts can be treated by their real representatives.
+No choice of representatives simultaneously for the whole quotient
+is involved.
+
+Thus $i$ preserves zero and successor.  Induction on $a$ gives
+\[
+       \{y\in P_N:y<i(a)\}=\{i(b):b\in P_M,\ b<a\},
+\]
+by the predecessor description of each successor segment in $P_N$.
+This also gives strict monotonicity and injectivity. The recursion
+equations and induction on the second argument show that $i$
+respects addition and multiplication. Construct $j:P_N\to P_{M^*}$
+in exactly this way inside $N$. The map $h^{-1}ji$ on $P_M$ is
+$M$-definable after translating through the interpretations. It
+fixes zero and commutes with successor, so induction makes it the
+identity. Thus $ji$ is onto. Since $j$ is injective, $i$ is onto
+as well.  This yields $P_M\cong P_N$ for every such round trip.
+
+\paragraph{Coherent orientations.}
+In any model $M$, for each internal $n\in P_M$ the family of fibers
+indexed below $n$ is an internal finite family of pairs. Replacement
+collects it and finite induction gives an internal orientation $e$,
+labelling each pair by $0,1$. Any such orientation extends to every
+larger initial segment by finite induction in $M$.
+
+If the domain of $M$ is wellorderable, $P_M$ has an increasing
+cofinal $\omega$-sequence under the cofinality assumption.  To see
+this, fix an external wellorder and repeatedly take its first point
+in $P_M$ strictly above all points previously selected in the
+arithmetic order.  Hartogs' theorem ensures that this recursion
+terminates, and the resulting cofinal sequence has limit ordinal
+length because the arithmetic order has no last element. That ordinal
+has cofinality $\omega$, since its cofinality is an infinite regular
+initial ordinal.  Thin the sequence accordingly. At each term choose
+the first internal orientation in the fixed external wellorder
+extending the previous one. This recursive construction gives coherent
+orientations along the cofinal sequence without countable choice.
+
+\paragraph{Recovering the whole structure.}
+For an internal orientation $e$ of length $n$ and an object $x$
+whose atom labels in its transitive closure, including $x$ itself,
+are all below $n$, define the code
+\[
+ c_e(a)=2(2j+\epsilon)\quad
+   \text{for the atom labelled $\epsilon$ over $j$},
+ \qquad
+ c_e(x)=1+2\sum_{y\in x}2^{c_e(y)}
+   \quad\text{for sets }x .
+\]
+All assertions about this recursion are internal.  Transitive
+containment puts $x$ into a finite transitive set, after adjoining
+$x$ if necessary.  A finite well-founded membership relation can
+be exhausted by successively treating its minimal remaining
+elements, so finite induction gives existence and uniqueness of the
+coding. Codes do not change on extending an orientation.  Every
+object has some bound $n$ by finiteness and Replacement for $F$.
+
+For precision, an even integer is valid at bound $n$ if it has the
+displayed form with $j<n$.  An odd integer $1+2u$ is valid if all
+indices of one-bits of $u$ are valid. These indices are strictly
+below $1+2u$, so validity is given by ordinary arithmetic recursion
+on codes.  Each valid code decodes uniquely in $M$ by strong induction,
+using the labelled atom in the even case and collecting the decodings
+of the set bits in the odd case.  In the latter case distinct
+subcodes yield distinct objects since their codes are recovered.
+The same induction, or finite induction on the membership diagram,
+gives decoding of the code of every eligible object back to that
+object. Hence at each bound these codes are bijective onto the valid
+integers. Every integer is valid at some bound, for instance one
+larger than itself.
+
+Using the coherent orientations and taking the union of their
+coding maps now gives a bijection of $M$ with $P_M$.  In this
+presentation membership in the object coded $1+2u$ is the bit test
+on $u$, atoms have even codes, and $\varnothing$ has code $1$.
+For an atom coded $2(2j+\epsilon)$ the value of $F$ has code
+$d(j)$, where
+\[
+                   d(0)=1,\qquad d(j+1)=d(j)+2^{d(j)+1}.
+\]
+This is the code of the pure ordinal $j$, by induction using the
+von Neumann successor.  In particular the entire presented structure
+is given by fixed arithmetic formulas.  Applying the same argument
+to $N$ and transporting along $P_M\cong P_N$ gives $M\cong N$.
+This last isomorphism need not be definable in $M$. The external
+wellorders supplied the coherent orientations.

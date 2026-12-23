@@ -1,0 +1,119 @@
+% Mathematical fragment. Requires amsmath and amssymb.
+\section{A certificate for nonisomorphism}
+
+Suppose in an auxiliary universe of ZFC that $\lambda=\aleph_1$ and
+$\kappa=\lambda^+$. Let $P,Q$ be nonisomorphic structures of size $\kappa$
+in a fixed countable language, with continuous increasing elementary
+filtrations $(P_\alpha,Q_\alpha)_{\alpha<\kappa}$ by structures of size
+at most $\lambda$. The domains may be tagged to be disjoint. We use
+the same parameter-free formula $R(x;\bar y)$ on both structures. Assume
+that on a stationary set $S\subseteq\kappa$ we have the following data.
+The colors of the sparse identification lemma for $P_\alpha$ are
+traces on $P_\alpha$ of finitely many columns $R^P(-;\bar a_{\alpha,j})$
+with tuples from $P$. For example, such traces can be inserted after
+the colored stage has been built. The tuples themselves need not lie
+in $P_\alpha$. By restricting $S$ to a stationary subset we can and do
+fix both their number $m$ and a single comparison formula $\Delta$ from
+the countable list. This uses the countable completeness of the
+nonstationary ideal.
+
+For $\alpha\in S$ and $\bar b=(\bar b_1,\ldots,\bar b_m)$ from $Q$,
+define
+\[
+  G_{\alpha,\bar b}=
+  \{(x,y)\in P_\alpha\times Q_\alpha:
+         (P_\alpha^{\bar a_\alpha},Q_\alpha^{\bar b})
+           \models\Delta(x,y)\}.
+\]
+The superscripts add only the unary traces. In particular the second
+structure is colored using $R^Q(-;\bar b_j)$ evaluated in $Q$, even
+when the parameters are outside $Q_\alpha$. Within the comparison
+formula the two copies of the original language are evaluated locally.
+The identity assertion on the first structure is
+\begin{equation}\label{eq:local-identity}
+  (P_\alpha^{\bar a_\alpha},P_\alpha^{\bar a_\alpha})
+       \models\forall x\,\forall x'\,
+             (\Delta(x,x')\leftrightarrow x=x'),
+\end{equation}
+where equality across copies refers to the canonical identification.
+Only the first side of the comparison needs this assertion.
+
+\paragraph{Collapse and specialization.}
+Form the tree of pairs $(\alpha,G)$ where $G=G_{\alpha,\bar b}$ for
+at least one $\bar b$ and $G$ is the graph of an isomorphism
+$P_\alpha\longrightarrow Q_\alpha$ in the original language. Order
+strictly by increasing index and inclusion of graphs. There is at most
+one predecessor at any earlier index, and predecessors are linearly
+ordered by restriction. The tree has size at most $\kappa$ and no chain
+of size $\kappa$. Such a chain would have unbounded indices and its
+union would be an isomorphism $P\longrightarrow Q$.
+
+Force with $\operatorname{Col}(\omega,\lambda)$ of size $\lambda$.
+Then $\kappa=\omega_1$ and $S$ is stationary, by the $\kappa$-chain
+condition. There is still no chain of size $\kappa$ in the tree. Indeed,
+given a name for such a chain, choose in a putative extension one
+condition in the generic filter for each of $\kappa$ nodes in the chain,
+forcing its membership. Below a condition forcing that the name is a
+chain, one condition must be used $\kappa$ times by regularity. The
+ground-model set of nodes that it forces to belong to the chain would
+already be a chain with unbounded indices.
+
+We give the specialization argument to allow arbitrary widths.
+Force by finite partial functions from the tree to $\omega$ assigning
+distinct values to comparable distinct nodes, ordered by extension.
+This forcing is ccc. From an uncountable family thin to a
+$\Delta$-system with common values on the root and pairwise disjoint
+petals $(F_\xi:\xi<\omega_1)$ of a fixed size $n$, enumerated
+$F_\xi=\{t_{\xi,j}:j<n\}$. Take a uniform ultrafilter $\mathcal U$
+on $\omega_1$. For each $j$ the set
+\[
+  B_j=\{t:\{\eta:t<t_{\eta,j}\}\in\mathcal U\}
+\]
+is a chain since any two of its nodes have a common strict upper
+bound. Thus $\bigcup_{j<n} B_j$ is countable. Take a petal $F_\xi$
+disjoint from this union. For $\mathcal U$-many $\eta$ no member of
+$F_\xi$ lies below a member of $F_\eta$. Only countably many petals
+meet the set of predecessors of members of $F_\xi$, since each node has
+countably many predecessors. Hence some distinct petal is entirely
+incomparable with $F_\xi$, making the two original conditions compatible.
+Assigning a new value to any as yet uncolored node is dense. The union
+of the generic filter therefore yields the specializing function $c$.
+
+In this second extension $\kappa$ is still $\omega_1$, the filtrations
+are by countable sets, and $S$ is still stationary. All the graphs
+$G_{\alpha,\bar b}$ and the assertions that they are isomorphisms are
+unchanged. Indeed, $\bar b$ is finite, and truth of the fixed
+$L_{\omega_1,\omega}$ formula in fixed structures is absolute by
+induction on its syntax. No completeness assertion about a list of
+external countable partial maps is needed.
+
+\paragraph{The certificate.}
+We have obtained an $\omega_1$-sized pair with a continuous filtration
+by countable sets and a stationary set $S\subseteq\omega_1$ of indices
+carrying the following data.
+\begin{enumerate}
+\item The tuples $\bar a_\alpha$ in $P$ satisfy
+\eqref{eq:local-identity}.
+\item A function $\ell(\alpha,\bar b)\in\omega$ is defined whenever
+$G_{\alpha,\bar b}$ is an isomorphism graph. If $\alpha<\beta$ and
+$G_{\alpha,\bar b}\subseteq G_{\beta,\bar b'}$ are two such graphs,
+then $\ell(\alpha,\bar b)\neq\ell(\beta,\bar b')$.
+\end{enumerate}
+For the second clause take
+$\ell(\alpha,\bar b)=c(\alpha,G_{\alpha,\bar b})$.
+Any other fixed first-order theory of the underlying structures,
+interpretations, or round-trip data is preserved by these forcings.
+
+These two clauses suffice externally whenever the filtration and
+stationarity are genuine. If $h:P\longrightarrow Q$ is an isomorphism,
+there is a club of indices $\alpha$ for which $h[P_\alpha]=Q_\alpha$,
+by continuity and closure under $h,h^{-1}$. On the intersection with
+$S$, substitute $\bar b=h(\bar a_\alpha)$ coordinatewise. Then
+$h\upharpoonright P_\alpha$ is a colored isomorphism and
+\eqref{eq:local-identity} implies that its graph is exactly
+$G_{\alpha,\bar b}$, by transporting the second copy. These uncountably
+many compatible graphs would have pairwise different integer labels.
+The same argument requires only an uncountable increasing family of
+such closed stages. In particular it applies to cuts obtained by
+iterating a countable $\omega$-model, provided the two certificate
+clauses hold at those cuts and the comparison has its standard syntax.

@@ -1,0 +1,320 @@
+% Mathematical fragment. Requires amsmath and amssymb.
+\section{Sparse colors and local identification}
+
+We use a fixed formula $R(x;\bar y)$ on the home sort, where
+$|\bar y|=r<\omega$.  Invalid representatives may be given the empty
+neighborhood.  The hypothesis is that every
+finite positive and negative incidence pattern on distinct home points
+is realized. In particular this holds for a direct strong-independence
+envelope, by padding the two sides of a finite prescription. It holds
+for object-direct adjunctive class theory even when the class
+interpretation uses a quotient. The arity $r$ is positive since the
+home sort is infinite. All languages below are countable.
+
+\paragraph{Sparse identification lemma.}
+Assume CH, let $\lambda=\aleph_1$, and let $M$ be a $\lambda$-saturated
+model of size $\lambda$.  Suppose $(M_\xi:\xi<\lambda)$ is an increasing
+cover of $M$ with the following property.  For any countable $A\subseteq M$,
+any complete finite tuple type over $A$ all of whose coordinates are
+individually nonalgebraic over $A$, and any $\xi<\lambda$, there is a
+realization with all coordinates outside $M_\xi$.  The sets $M_\xi$ can,
+for example, be taken from a cofinal sequence of earlier stages of a
+continuous construction.
+
+There are finitely many unary colors on $M$, each meeting each $M_\xi$
+in a countable set, and a parameter-free $L_{\omega_1,\omega}$ formula
+$\Delta(x,x')$ on two disjoint copies of the colored language such that
+on two copies of the same colored structure it defines equality under the
+canonical identification.  In particular for every isomorphism to another
+colored structure it defines the graph of that isomorphism.  The formula
+uses only the language of $R$ and the colors.  Its syntactic choices,
+including the number of colors, range over a countable list independent
+of $M$.
+
+\paragraph{Proof.}
+Use a saturated homogeneous model $\mathfrak C$ of the same complete theory
+and a countable elementary submodel $B\preccurlyeq\mathfrak C$,
+chosen below to include a finite set.
+Saturation and homogeneity over countable sets suffice throughout.
+Algebraic closure in the next two paragraphs is in the original language.
+We shall use the predicate for $B$ in an auxiliary structure, without
+adding it to the colors.
+
+\smallskip
+\noindent\emph{Free incidence patterns.}
+A finite prescription is a function $\sigma$ from finitely many points to
+$\{0,1\}$. Write $\sigma(\bar y)$ for its conjunction of incidence
+literals. Call a formula $\varphi(\bar y)$ large if there is a finite set
+$F$ such that $\varphi(\bar y)\land\sigma(\bar y)$ is realizable for every
+prescription with domain disjoint from $F$. The formulas which are not
+large form an ideal. Indeed, to exclude two such formulas outside a given
+finite set, first exclude the first and then exclude the second outside
+that set and the support of the first prescription. Their union excludes
+both. The ideal is proper by the hypothesis on $R$. Consequently there
+are complete types over any countable parameter set consisting of large
+formulas, by extending the dual filter on the Boolean algebra of formulas.
+
+For a finite tuple of points outside $\operatorname{acl}(A)$ one can
+move all entries off any given finite set by an automorphism over $A$.
+Here is a proof. Induct on tuple length. Take infinitely many translates
+having disjoint tuples in the first $m-1$ coordinates. If the last
+coordinates have infinite range, one of these translates works. Otherwise
+pass to an infinite subsequence with constant last coordinate, move that
+coordinate off the finite set and apply the same automorphism to the
+whole subsequence. Some translated prefix still avoids the set.
+It follows that any large formula over $A$ admits every prescription
+outside $\operatorname{acl}(A)$, by moving its support off $F$ and moving
+back. If $p(\bar y,\bar z/A)$ is a complete type whose projection to
+$\bar y$ consists of large formulas, compactness gives the same conclusion
+for $p$.
+
+We shall also use the following strengthening. For countable
+$C\subseteq\mathfrak C\setminus\operatorname{acl}(A)$ one can realize
+$p\cup\{\sigma\}$ as above with
+\[
+  \operatorname{acl}(A,\bar y,\bar z)\cap C=\varnothing.
+\]
+Otherwise a finite obstruction forces, over $p\cup\{\sigma\}$, a
+disjunction of formulas $\theta_j(c_j;\bar y,\bar z)$ over $A$ with
+$c_j\in C$, each having at most $d_j$ solutions in its first variable
+for every value of the other variables. Uniform bounds are included by
+conjoining the corresponding finite counting conditions. Translate
+$(\operatorname{dom}\sigma,(c_j)_j)$ over $A$ to more than
+$\sum_j d_j$ pairwise disjoint copies. All translated prescriptions are
+jointly consistent with $p$. A realization would satisfy at least one
+translated disjunct for each copy, contradicting the sum of the bounds.
+
+\smallskip
+\noindent\emph{Two markers and three copies.}
+Take a complete type $p(\bar y)$ of large formulas over all of
+$\mathfrak C$, using the same ideal construction. We only realize its
+countable restrictions. Partition the possible marker tuples $\bar w$
+in $\mathfrak C$ by the $r$ truth values of $R(y_h;\bar w)$ determined
+by $p$. In $2^{\mathfrak C}$ the closures of the trace families of these
+finitely many cells cover the space, since their union contains all
+realized traces and those are dense. One cell has closure containing a
+nonempty cylinder based on a finite set $F$. Thus in this same cell we
+can realize every finite prescription outside $F$. Choose $B$ to
+contain $F$.
+
+Recursively choose blocks $t_i=(\bar y_i,\bar z_i)$, $i<\omega$, with
+$\bar z_i=(\bar w_i^0,\bar w_i^1)$ of length $s=2r$. Choose $\bar y_i$
+to realize the restriction of $p$ to $B$ and the earlier blocks. Choose
+$\bar w_i^0,\bar w_i^1$ in the cell just obtained with opposite bits
+on every entry outside $F$ of every $\bar y_j$ for $j\leq i$. For
+$j>i$ the two bits agree on every entry of $\bar y_j$, by the choice
+of $p$ and the cell. Put
+\[
+ U(x;\bar z) \ \longleftrightarrow\
+ \neg\bigl(R(x;\bar w^0)\leftrightarrow R(x;\bar w^1)\bigr).
+\]
+Thin the sequence so that each coordinate is either constant or
+injective in $i$, and every varying coordinate avoids $F$.
+For every varying $\bar y$-coordinate $h$,
+\begin{equation}\label{eq:sparse-threshold}
+ U(y_{j,h};\bar z_i)\quad\Longleftrightarrow\quad j\leq i .
+\end{equation}
+Retain the original types of these blocks. For $u$ a finite increasing
+index tuple and $i>\max u$, the type of $t_i$ over $B,t_u$ has a large
+projection to $\bar y$, by restriction.
+
+Let $T^*=\operatorname{Th}(\mathfrak C,B)$ in the language expanded by
+one predicate. For $u$ of length $n$, take three copies of $t_u$ by
+automorphisms of $\mathfrak C$ fixing $B$ pointwise, requiring that the
+three algebraic closures together with $B$ meet pairwise exactly in $B$.
+Let $K_u$ be the closure of the resulting joint types over the empty set
+in the Stone space $X_n$ for three lists of $n$ blocks in $T^*$.
+Such copies exist by the preceding avoidance argument, adding one block
+at a time. Deleting positions gives the corresponding projection into
+$K_v$ for every subsequence $v$ of $u$. The marginal type of each list
+is constant on $K_u$.
+
+The important assertion is the following extension property of
+$(K_u,K_{u^\frown i})$. Given any joint type of the old lists and two
+distinct points $a,b$, with old-list type in $K_u$ and at least one of
+$a,b$ outside $B$, it has an extension with new-list type in
+$K_{u^\frown i}$ for which at least one of the three new $\bar y$-tuples
+separates $a,b$.
+
+First check the assertion for actual copies and points in $\mathfrak C$.
+At most two of the three old closures contain a member of
+$\{a,b\}\setminus B$. In a remaining copy prescribe opposite bits at
+$a,b$ if both are outside $B$. If one is in $B$, prescribe the opposite
+of its already decided bit at the other point. Realize the next-block
+type over this copy and $B$, keeping its enlarged closure disjoint from
+the other two outside $B$, by the strengthening above. Extend the other
+two copies in turn with the same avoidance requirement and no
+prescription. Homogeneity over $B$ shows that each resulting list is
+still a copy of the required original list. Every original-language
+automorphism fixing $B$ preserves the predicate for $B$.
+
+For clarity, the extension property is closed in the two compact sets
+involved. Projection of a Stone space forgetting variables is open,
+since a basic clopen projects to the clopen given by existential
+quantification. Thus joint types with the two extra points can be
+approximated by actual joint types used above. For each finite
+neighborhood of the joint type, first choose actual lists in its
+projection and then witnesses for the existential formula. Compactness
+gives the desired extension in the closure. More generally, if
+$F_j\longrightarrow F$ and $G_j\longrightarrow G$ in the Hausdorff
+metrics on nonempty compact subsets of $X_n,X_{n+1}$ and the assertion
+holds for all $(F_j,G_j)$, the same argument approximates a specified
+joint type over $F$ by joint types over $F_j$. A convergent subsequence
+of their extensions gives an extension over $G$. Both the condition on
+the extra points and the separation condition are clopen. The projection
+inclusions are likewise closed.
+
+The spaces $X_n$ are compact metrizable and so are their hyperspaces of
+nonempty compact subsets. By Ramsey's theorem and diagonal thinning,
+choose an infinite set of indices along which $K_u$ tends, for each
+fixed length $n$, to a compact set $K_n$ as $\min u$ tends to infinity.
+Indeed, for every length and every positive integer $m$, color the
+increasing tuples using a finite cover of the hyperspace by sets of
+diameter less than $1/m$, and diagonalize the successive homogeneous
+sets. Use the singleton empty history for $K_0$. The limiting systems
+retain all projection inclusions and the extension property. For each
+of the three lists the marginal on $K_n$ is still a single type, by
+continuity of projection. These types are coherent under all increasing
+subsequences. In particular they impose order indiscernibility on each
+of the three lists, with the constant or injective coordinate behavior
+and \eqref{eq:sparse-threshold} retained. We make no assertion that
+largeness of a type survives this limiting operation.
+
+\smallskip
+\noindent\emph{Realization and sparseness.}
+Let $(P,B^*)$ be a $\lambda$-saturated model of $T^*$ of size $\lambda$,
+using $\lambda^{\aleph_0}=\lambda$. In this pair construct three lists of
+length $\lambda$ whose simultaneous increasing $n$-subtuples have type in
+$K_n$. After a countable history with this property, any prescribed
+distinct $a,b$ with at least one outside $B^*$ can be separated by one
+of the three new $\bar y$-tuples. For each finite subhistory impose
+membership in the next compact set. Membership in a closed set of types
+is a partial type. Finite satisfiability follows by taking the union of
+the finitely many subhistories, using the extension property over its
+joint type with $a,b$, and projecting. Saturation now gives a whole next
+block.
+
+Every varying coordinate of the next block can be required to avoid a
+prescribed countable set. For a finite forbidden set, extend by
+sufficiently many consecutive blocks separating the same pair every
+time. An injective coordinate meets the finite set only finitely many
+times, with the bound given by the size of the set. Some new block avoids
+the set in every varying coordinate, and projection permits us to keep
+just this block. Saturation handles countably many forbidden points.
+
+Mark the indices $i_\nu=\omega\cdot(\nu+1)$ for $\nu<\omega_1$. At
+these stages enumerate all required pairs from $P$ and separate them.
+At the other stages use any eligible pair. The complement of $B^*$ is
+infinite by elementarity. Simultaneously construct an isomorphism $g$
+from the original-language reduct of $P$ onto $M$ by countable back and
+forth. Start by mapping the first blocks, hence all constant coordinates.
+Thereafter choose each new block with varying coordinates outside the
+original-language algebraic closure of the current countable domain of
+the partial map. This closure is countable. At stage $i$ transfer their
+complete type using the partial map and apply the hypothesis on $M_i$ to
+put all these coordinates outside $M_i$. Extend the partial map and also
+attend to the next element on each side by ordinary saturation. Take
+unions at limits. This ensures that the image of each coordinate set
+meets every $M_\xi$ countably. We describe the colors on $P$ and
+transport them by $g$.
+
+\smallskip
+\noindent\emph{Recovering the marked points.}
+For each list color separately the $s$ coordinate sets of its
+$\bar z$-tuples. Color each varying $\bar y$-coordinate at the marked
+indices as a separate set $X$. Use singleton colors for constants.
+Colors may overlap. Fix one $X$ and give it for now the external order
+of its indices. Form all tuples $\bar v$ choosing the $h$th entry from
+the $h$th $\bar z$-coordinate set of the same list, with no requirement
+that these entries come from one block. By indiscernibility, as the
+index of $x\in X$ varies, $U(x;\bar v)$ can change at most $2s$ times.
+Indeed the at most $s$ indices supplying $\bar v$ partition the order
+into intervals and singletons. On every increasing $d$-tuple from $X$
+we obtain the same set $L_d$ of binary words by varying $\bar v$.
+Every finite order pattern of the supplying indices relative to the
+$d$ marked indices is available, since there are infinitely many
+indices before, between and after the selected indices.
+
+Take $d=2s+2$. The alternating word is absent, whereas
+\eqref{eq:sparse-threshold} supplies a word of every weight. Therefore
+the stabilizer $H$ of $L_d$ in the group of permutations of the
+positions is proper. Choose the \emph{largest} $k<d$ such that the
+transposition of positions $k,k+1$ is absent from $H$, numbering from
+$1$. Then $H$ contains the full symmetric group on positions
+$k+1,\ldots,d$. Any member of $H$ fixing the first $k-1$ positions fixes
+$k$. Indeed, otherwise the suffix group and its conjugate generate the
+full symmetric group on $k,\ldots,d$ when the suffix has at least two
+members. For a singleton suffix the offending permutation is itself the
+missing transposition.
+
+Mark the first $d$ elements of $X$ individually. The order on $X$ is
+now first-order definable. For distinct points $x,y$ after the initial
+$d$ points, test whether there is a tuple of distinct points consisting
+of the first $k-1$ marked points in order, then $x,y$, then $d-k-1$
+further points outside the initial $d$, whose word set is exactly
+$L_d$. This is a finite first-order test. If $x<y$ an increasing
+completion works. If $x>y$ the sorting permutation fixes the first
+$k-1$ positions and moves $k$, which is impossible. Comparisons with
+the individually marked points are immediate.
+
+The resulting order has type $\omega_1$. It is a sum of consecutive
+blocks of type $\omega$. Give the blocks distinct binary sequences,
+using one additional unary color on $X$ for the bits at their successive
+points. Each point is identified within $X$ by the countable list of
+first-order tests for its finite position after a block start and for
+the successive bits in that block. A block start is a point with no
+immediate predecessor. All references to finite successor distance are
+first-order, one formula for each distance. Thus there is a countable
+list of unary first-order formulas separating all points in each marked
+coordinate set and all individually marked points, including membership
+tests for the colors. The bit assignments themselves are data in the
+structure. They do not occur as real parameters in the syntax.
+
+\smallskip
+\noindent\emph{Recovering the remaining points.}
+We need one additional finite choice of singleton colors. In the original
+pair $(\mathfrak C,B)$ every subset of $B$ is a trace of a column by
+saturation. Classify its possible real representatives by the coordinate
+positions lying in $B$ and their particular values in $B$. There are
+only countably many choices. For each choice the set of possible traces
+is closed in $2^B$, by compactness and saturation, requiring the remaining
+coordinates to differ from each member of $B$. The Baire category theorem
+gives one such choice whose traces contain a cylinder specified on a
+finite $E\subseteq B$. In particular, for some finite tuple of fixed
+entries $\bar c$ from $B$, any distinct $a,b\in B\setminus E$ are
+separated by a column using these entries in the specified positions
+and only points outside $B$ elsewhere. This last statement, with
+existentially quantified $\bar c,E$ of the fixed lengths, is first-order
+in the pair. It therefore holds also in $(P,B^*)$. Give its witnesses
+singleton colors.
+
+We detail the formula $\Delta$ to distinguish identification by
+$L_{\omega_1,\omega}$ tests from mere rigidity. On two colored copies,
+write $D_0(u,u')$ if both points are among the marked
+$\bar y$-coordinates or individually named points and agree on all the
+unary tests just described, including the singleton colors. On two
+identical copies this gives equality on the designated points.
+For a comparison $D$ of points define
+\[
+ C_D(x,x')\ \longleftrightarrow\
+ \forall \bar u\,\forall \bar u'\,
+ \left(\bigwedge_{h=1}^r D(u_h,u'_h)
+ \ \longrightarrow\
+ (R(x;\bar u)\leftrightarrow R(x';\bar u'))\right).
+\]
+Let $E_0(x,x')$ be $C_{D_0}(x,x')$ together with agreement on all
+singleton colors. On identical copies this is an equivalence relation
+and all points outside $B^*$ have singleton classes, by the pair
+separations at the marked indices. The individually named points have
+singleton classes as well. Put $D_1(x,x')$ equal to $E_0(x,x')$ with
+the additional requirements that $x$ has a unique match and $x'$ has
+a unique match in the other direction. Finally put
+\[
+       \Delta(x,x')= E_0(x,x')\land C_{D_1}(x,x').
+\]
+The columns supplied by the Baire argument separate any remaining
+distinct pair in $B^*\setminus E$. Hence $\Delta$ defines equality on
+two copies. All colors are subsets of the previously described
+coordinate sets or are finite. The finitely many arities, positions,
+word sets and singleton choices needed for the syntax range over a
+countable list. This proves the lemma. \hfill$\square$

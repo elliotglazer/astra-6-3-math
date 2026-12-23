@@ -1,0 +1,693 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.06in]{geometry}
+\usepackage[bookmarks=false,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\acl}{acl}
+\DeclareMathOperator{\tp}{tp}
+\DeclareMathOperator{\cof}{cof}
+\DeclareMathOperator{\Fix}{fix}
+\newcommand{\ST}{\mathrm{ST}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\res}{\upharpoonright}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\scm}{\mathcal N}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{\bfseries Semantic tightness in Gitik's symmetric model}
+\author{Research draft}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the standard Gitik model where every infinite initial ordinal has
+countable cofinality, strong and moderate semantic tightness coincide
+for theories with a direct strong-independence envelope, when all
+set-sized structures are allowed. A failure of strong semantic
+tightness has witnesses to failure of moderate semantic tightness on
+countable unions of countable sets. We construct models in which
+every bijection preserving a definable strong-independence relation
+on tuples of points is parameter-definable. The construction uses
+the finite supports of the symmetric model. A column separating a
+representative from every orbit of distinct pairs makes an equivariant
+isomorphism recoverable even if it was initially given in a further
+extension.
+\end{abstract}
+
+\section{Statement}
+
+Use finite-dimensional interpretations, allowing parameters, definable
+quotients, and finitely many imaginary sorts. In a presented
+bi-interpretation the second model is the interpreted copy and there
+are definable round-trip isomorphisms. Strong semantic tightness
+$\ST(T)$ asks that in every such presentation of models of $T$ there
+be a parameter-definable isomorphism from the interpreted copy to
+the original model. Moderate semantic tightness $\MT(T)$ asks that
+bi-interpretable models of $T$ always be isomorphic externally.
+Here domains may be arbitrary sets. A countable union of countable
+sets means a union of a sequence of countable sets, without requiring
+a simultaneous sequence of enumerations.
+
+\begin{theorem}\label{thm:main}
+In Gitik's standard symmetric model $\scm$ of \cite{gitik}, let $T$
+be a theory in a finite language with only infinite models. Suppose
+there is a parameter-free formula $R(x;\bar u)$ on its home sort,
+with $x$ a single variable, which realizes every finite positive and
+negative incidence prescription on distinct points in every model
+of $T$. The following are equivalent in $\scm$.
+\begin{enumerate}
+\item $\ST(T)$.
+\item $\MT(T)$.
+\item Any two bi-interpretable models of $T$ whose domains are
+countable unions of countable sets are isomorphic.
+\end{enumerate}
+In particular the equivalence holds for conceptual theories with no
+finite models.
+\end{theorem}
+
+An object-direct interpretation of adjunctive class theory supplies
+the formula by adjoining the desired finitely many points. For a
+column represented by an equivalence class, use representative
+variables and give invalid representatives the empty trace.
+This also gives the hypothesis for a direct strong-independence
+envelope in the sense of \cite[\S6]{glazer}.
+
+We will prove the following stronger statement. All languages in
+its formulation are coded on subsets of $\omega$.
+
+\begin{theorem}\label{thm:rigid}
+In $\scm$, for every consistent complete countable first-order
+theory $S$ with infinite models there is a model $N\models S$
+whose domain is a countable union of countable sets, with the
+following property. Let $P_0,P_1$ be infinite definable sorts
+in $N$, possibly quotients of definable sets of finite tuples.
+Let $R_i(x;\bar u)$ be definable relations on $P_i^{1+r}$ for the
+same finite $r$, each realizing every finite incidence prescription
+on distinct points. Every bijection $f:P_1\to P_0$ satisfying
+\[
+               R_1(y;\bar v)\ \longleftrightarrow\
+                    R_0(fy;f\bar v)
+\]
+is definable in $N$ with parameters, on representative domains.
+The sorts and tests may themselves use parameters.
+\end{theorem}
+
+The requirement that the tests use \emph{tuples of points} and
+that the bijection act coordinatewise on these tuples is essential
+to the argument. We do not assert the corresponding statement
+for arbitrary isomorphisms with an independent column sort.
+
+\begin{proof}[Derivation of Theorem~\ref{thm:main} from Theorem~\ref{thm:rigid}]
+Assume a failure of $\ST(T)$ in $\scm$. Name a finite tuple of home-sort
+parameters coding the interpretations and the two round-trip
+isomorphisms, and take the complete theory $S$ of this expanded
+witness. For $M\models S$ let $P_0(M)$ denote the original reduct
+and $P_1(M)$ the interpreted copy. We also use these symbols for
+their point sets. In every such model we have
+\begin{equation}\label{eq:forbidden}
+  \begin{gathered}
+  P_1(M)\ \text{and}\ P_0(M)\ \text{are bi-interpretable, with no}\\
+  \text{parameter-definable isomorphism in }M .
+  \end{gathered}
+\end{equation}
+Indeed each candidate graph formula gives one first-order sentence
+asserting that no parameter tuple makes it an isomorphism, since the
+language is finite. The assertions that the interpretations work
+and that the round trips are isomorphisms are also first-order
+schemes. Taking a complete theory here requires no choice.
+All syntactic information, including $T,S$ and the fixed presentation,
+can be coded by a real. We can and do use relationalized signatures.
+
+Apply Theorem~\ref{thm:rigid} to $S$ and write $R_i$ for $R$
+evaluated on $P_i$. Every $T$-isomorphism of the two copies would
+preserve these tests, so would be parameter-definable, contradicting
+\eqref{eq:forbidden}. Both copies have domains that are countable
+unions of countable sets. Indeed finite powers of an increasing
+countable union of countable sets have the same property, as do
+subsets and quotients. This proves (3) implies (1) by
+contraposition, and the remaining implications are immediate.
+\end{proof}
+
+For the rest of the proof $S$ is arbitrary as in
+Theorem~\ref{thm:rigid}. We identify interpreted quotients of
+elementary substructures containing the relevant parameters with
+their images under the canonical maps induced by inclusion.
+Imaginary parameters can be replaced by finite tuples of
+representatives.
+
+\section{Equivariant isomorphisms after forcing}
+
+The following lemma is applied in an intermediate universe of
+$\ZFC$.  Its outer extension need not preserve any saturation or
+cardinal arithmetic. In particular all automorphisms in the
+hypothesis are the \emph{old} ones.
+
+\begin{lemma}\label{lem:equiv}
+Work in a transitive universe $W$ of $\ZFC$, with $A\preccurlyeq
+B\models S$, $B$ saturated of size $\lambda$, and
+$2^{|A|}<\lambda$. Fix sorts $P_i$ and relations $R_i$ in $B$
+as in Theorem~\ref{thm:rigid}, defined with parameters from $A$.
+Let $H=\Aut(B/A)$ in $W$, fixing $A$ pointwise.
+Suppose that in an outer extension there is a test-preserving
+bijection $h:P_1(B)\to P_0(B)$ commuting with $H$ on the two
+sorts. Then $h$ belongs to $W$ and is definable in $B$ there
+with parameters from $A$.
+\end{lemma}
+
+\begin{proof}
+All preparations take place in $W$. We use the finite imaginary
+expansion, so the fixed points of $H$ on $P_i(B)$ are precisely
+$P_i(A)$. Indeed an element outside the elementary submodel is
+nonalgebraic over $A$ and has a conjugate by saturation and
+homogeneity. Both assertions apply to finite imaginary sorts by
+translation to representatives. Consequently $h$ carries the two
+fixed parts onto one another and also matches their complements.
+
+\smallskip
+\noindent\emph{Recovery away from $A$.}
+Choose one ordered pair $(x_t,x'_t)$ in each $H$-orbit $t$ of
+distinct points of $P_0(B)\setminus P_0(A)$, with all chosen
+coordinates pairwise distinct. The orbits are complete types over
+$A$, at most $2^{|A|}$ in number. At any step a translate avoiding
+the earlier points exists by saturation. For finite avoidance, take
+infinitely many translates with distinct first coordinates. If their
+second coordinates have infinite range, a translate avoids the given
+finite set in both coordinates. Otherwise pass to an infinite
+subsequence with constant second coordinate and move this coordinate
+off the finite set by a common automorphism. Some first coordinate
+still avoids the set. This proves finite satisfiability of the
+required inequalities for the entire earlier set.
+
+By saturation and the hypothesis on $R_0$, take a single tuple
+$\bar c$ with
+\[
+           R_0(x_t;\bar c),\qquad \neg R_0(x'_t;\bar c)
+                 \qquad\text{for every }t.
+\]
+In the outer extension let $\bar d=h^{-1}(\bar c)$, an old finite
+tuple. For $y\in P_1(B)\setminus P_1(A)$ its image is the unique
+$x\in P_0(B)\setminus P_0(A)$ satisfying
+\begin{equation}\label{eq:column}
+ \forall \sigma\in H\quad
+ \bigl(R_0(\sigma x;\bar c)\ \longleftrightarrow\
+ R_1(\sigma y;\bar d)\bigr).
+\end{equation}
+Equivariance gives existence.  A competing pair of distinct $x$'s
+can be carried to its chosen representative, proving uniqueness.
+The test uses only old sets and finite tuples. Thus this entire
+restriction of $h$ is in $W$.
+
+\smallskip
+\noindent\emph{Recovery on $A$.}
+Among choices fixing some positions of $\bar u$ to a tuple $\bar a$
+from $P_0(A)$, maximize the number of fixed positions subject to the
+following condition. The closure of the traces on $P_0(A)$ obtained
+by allowing the remaining positions to vary in $P_0(B)$ has nonempty
+interior in $2^{P_0(A)}$. At the outset the closure is the whole
+space. Choose a cylinder in the resulting closure with finite base
+$F\subseteq P_0(A)$.  Each further slice fixing one more position
+to one specified member of $P_0(A)$ has nowhere dense trace closure,
+by maximality.  Thus in every nonempty open part of the cylinder we
+can realize a trace with all remaining positions avoiding any given
+finite subset of $P_0(A)$.  Indeed avoid the finite union of the
+corresponding closed nowhere dense sets first, and then use density
+of the original traces there.
+
+By saturation any two distinct points of $P_0(A)\setminus F$ can
+therefore be separated by a column with the designated entries
+$\bar a$ and all remaining entries outside $P_0(A)$. The inverse
+images under $h$ of $\bar a$ and of the finitely many points of
+$F$ constitute finite old data.  These data and the part of $h$
+already recovered determine the inverse image of every such column
+tuple. On the points in $P_1(A)$ outside $h^{-1}[F]$ the image is
+now determined by agreement of incidence on all these tuples.
+Again this is a definition from old sets, with all quantifiers
+over old sets. Hence $h\in W$.
+
+\smallskip
+\noindent\emph{First-order definability.}
+Work entirely in $W$ again. We include the argument of
+\cite[Claim~1.9.1]{shelah} with a finite coloring to allow
+uncountable $A$. For $y\in P_1(B)$, equivariance implies that
+$h(y)$ is fixed by every automorphism over $A,y$, so it is
+definable there by homogeneity and saturation. The reverse implication
+holds for $y$ over $A,h(y)$.  Combining the two formulas and imposing
+uniqueness in both directions yields a partial $A$-definable
+injection $f$ agreeing with $h$ on every realization of
+$p=\tp(y/A)$.
+
+Suppose no neighborhood of $p$ works for $f$. For all bad arguments
+$z$ in its domain, draw the directed edge from $f(z)$ to $h(z)$.
+There are no loops, and at most one edge enters and one leaves each
+vertex. We can color the edges with three colors so that edges
+sharing an endpoint have distinct colors, by wellordering and using
+at most two earlier adjacent edges. One color has bad arguments
+whose types accumulate at $p$, since the union is finite. Choose
+one such bad argument for each basic neighborhood of $p$ contained
+in the domain of $f$, always in that color. The set of chosen
+arguments has size at most $|A|$, and their $f$-images are disjoint
+from their $h$-images.
+
+There is consequently a column $\bar b$ containing all the former
+and none of the latter, by saturation. Then
+\[
+ p(z)\ \cup\
+ \{R_0(f(z);\bar b),\ \neg R_1(z;h^{-1}(\bar b))\}
+\]
+is finitely satisfiable, so is realized. This contradicts agreement
+of $f$ with $h$ on $p$. Thus for each type there is an open
+neighborhood on which an $A$-definable formula gives the graph.
+Every type over $A$ is realized, so compactness of the type space
+gives a finite subcover and a single definition over $A$.
+\end{proof}
+
+\section{The part of Gitik's construction used here}
+
+Use the notation of Ikegami and Schlicht
+\cite[\S4.4.1]{is}, whose footnote~28 discusses the presentation
+of Gitik's construction. Write $V$ for the ground model,
+$\kappa$ for its first strongly compact cardinal, $G$ for the
+full generic, and $\scm=V(G)$ for the symmetric model. We recall
+the precise support and forcing facts needed below.
+
+\begin{enumerate}
+\item Stems at low coordinates, the ground infinite regulars
+$\alpha<\kappa$, are finite partial injections from $\omega$ to
+$\alpha$. Their generic unions $g_\alpha$ are total injections.
+The symmetry group permits all finitary permutations of the values
+at each of finitely many coordinates. A support $s$ is a finite set
+of coordinates closed under $\cof'$, with
+$\cof'(\alpha)=\alpha$ at low coordinates. We write $\Fix(s)$ for
+the permutations trivial on $s$. A name is supported by $s$ when
+all these permutations fix it. The graph name for $g_\alpha$ given
+by the Boolean values of its individual assignments has support
+$\{\alpha\}$.
+\item For finite closed $s$, the restriction $G_s$ is generic over
+$V$ for the set forcing $\mathbb P_s$, and a statement about
+hereditarily symmetric names supported by $s$ forced by a condition
+is already forced by its restriction to $s$
+\cite[Lemma~4.28]{is}. Every object of $V[G_s]$ has a hereditarily
+symmetric name supported by $s$. Indeed the Boolean values of
+conditions on $s$ are fixed by $\Fix(s)$. On the dense domain of
+any such permutation the restriction to $s$ is unchanged, so it
+preserves being below a condition on $s$. Translate set-forcing
+names recursively using these coefficients.
+\item Every real of $\scm$ belongs to some $W=V[G_s]$ with
+$\kappa\in s$, by \cite[Theorem~4.29]{is} and enlargement of
+support. The forcing on $s$ factors as a forcing of size below
+$\kappa$ followed by one adding no bounded subsets of $\kappa$,
+by \cite[Lemma~4.24]{is}. In particular sufficiently large
+ground-model inaccessibles below $\kappa$ remain inaccessible in
+$W$, as in \cite[Lemma~4.31]{is}. Indeed the small first part
+preserves such inaccessibles by the chain condition and the bound
+on names for subsets of smaller ordinals. The second part preserves
+them by coding bounded relations as bounded subsets of $\kappa$.
+The ground $\kappa$ is measurable, hence a limit of inaccessibles.
+In $\scm$ every ordinal below $\kappa$ is countable by
+\cite[Theorem~4.29]{is}.
+\item Finite coordinate sets can be included in the stem by
+strengthening. One can also arrange that the slot domains at every
+coordinate and its $\cof'$ index agree, by density for the identity
+permutation in \cite[Lemma~4.26]{is}. Call such stems aligned.
+Restriction to a closed set preserves alignment. A transposition
+at a low coordinate acts literally on an aligned condition containing
+that coordinate with both moved values in its stem. It exchanges the
+two values in the stem and relabels the tree, by the same lemma.
+\end{enumerate}
+
+\paragraph{Isolating a low coordinate.}
+We spell out the independence needed for deciding finite data.
+Let $v$ be a finite closed set containing $\kappa$ and let
+$\alpha<\kappa$ be a low coordinate outside $v$. On
+$u=v\cup\{\alpha\}$ no high index depends on $\alpha$ through
+$\cof'$. Once a condition has been projected to $u$ we can refine
+it so that the other coordinates can be extended independently of
+the low stem at $\alpha$. In the finite-injection presentation this
+is immediate from \cite[Definitions~4.22--4.23]{is}. The order at
+$\alpha$ is extension of finite injections, and neither alignment
+at the other coordinates nor their high successor requirements
+involve this coordinate. If desired the extension on $v$ may be
+aligned before assigning the two fresh values at $\alpha$.
+
+Here are details for the tree presentation in which even the low
+successor sets are required to be co-bounded. We use Definition~2.2,
+conditions (P5)--(P10), and Lemmas~2, 4, 5 and 7 of
+Sch\"urz \cite{schuerz}. Write $(p,U)$ for the condition on $u$
+with all its coordinates present. Keep on $v$ precisely the tree
+\[
+           U_v^0=\{t:t\cup (p\res\{\alpha\})\in U,\
+                         \operatorname{dom}_1(t)=v\}.
+\]
+This is a condition with stem $p\res v$. The low extension,
+union and restriction axioms are inherited with the $\alpha$-part
+fixed, and the high successor and predecessor rules are unchanged
+because $\alpha$ is low and no other coordinate depends on it.
+For each unused slot at $\alpha$ allow its co-bounded set of
+values at $p$ given by (P5), subject to injectivity. Take the
+product with $U_v^0$. For a node $t$ in $U_v^0$, (P7) first
+retains its low assignments above the original high stem.
+By (P6) those assignments can be joined with the new ones at
+$\alpha$, and the same axiom carries the high continuation of $t$
+along that extension. Thus the product is contained in $U$.
+It satisfies the tree rules directly by independence of the high
+requirements from $\alpha$. This proves the stated refinement
+also in this presentation. In particular two adjacent fresh values
+can always be assigned in either order to two chosen unused slots,
+with both values taken from the intersection of the two co-bounded
+sets. A transposition of those values takes the first extension
+to a condition compatible with the original refinement, by
+localization at the other node and intersection of equal-stem
+trees.
+
+When a decision concerning names supported by $v$ is needed,
+one may first make it below the $v$-part and project the deciding
+condition back to $v$. This follows from the support statement
+above. The isolated part at $\alpha$ can therefore be left unchanged
+during that decision.
+
+\section{An increasing sequence of saturated structures}
+
+Fix $s$ containing $\kappa$ so that $W=V[G_s]$ contains a real
+coding $S$ as in Theorem~\ref{thm:rigid}. Since $W$ and $\scm$
+have the same natural numbers, the syntactic consistency and
+completeness of $S$ are absolute. Choose in $V$ increasing inaccessibles
+\[
+     \lambda_0<\lambda_1<\cdots<\rho<\alpha_0<\alpha_1<\cdots<\kappa
+\]
+with $\sup_n\lambda_n<\rho$, all above the size of the small
+first factor and above $\max(s\cap\kappa)$ when nonempty. They
+remain inaccessible in $W$. These choices are possible since
+$\kappa$ is regular in $V$.
+
+In $W$ form an elementary chain
+\[
+          M_0\preccurlyeq M_1\preccurlyeq\cdots,\qquad
+          M=\bigcup_{i<\omega}M_i ,
+\]
+where $M_i\models S$ is saturated of size $\lambda_i$ and has
+domain $\lambda_i$. This uses $\lambda_i^{<\lambda_i}=\lambda_i$
+and relabelling the extensions. Put $\Lambda=\sup_i\lambda_i$.
+Let $K$ be the group in $W$ of automorphisms of $M$ mapping each
+$M_i$ onto itself. Let $K_i$ be its normal subgroup fixing $M_i$
+pointwise. Then $K_{i+1}\subseteq K_i$, and restriction gives
+\begin{equation}\label{eq:surj}
+                 K_i\longrightarrow\Aut(M_{i+1}/M_i)
+                      \quad\text{onto in }W .
+\end{equation}
+Indeed any automorphism on the right can be extended at each later
+stage by homogeneity, as the previous domain is smaller than the
+size of that saturated stage. Also, for any definable sort $P_j(M)$
+using parameters in $M_i$,
+\begin{equation}\label{eq:fixed}
+            \text{the common fixed points of }K_i
+                      \text{ are precisely }P_j(M_i).
+\end{equation}
+For a point outside this set take the first later stage $M_l$ in
+whose corresponding sort it lies. It is nonalgebraic over
+$M_{l-1}$ and is moved by an automorphism from $K_{l-1}\subseteq K_i$
+by \eqref{eq:surj}. Every interpreted point lies in some stage,
+by finite dimensionality. The witnesses to both displayed assertions
+are old automorphisms, and \eqref{eq:fixed} remains true of these
+old groups in the full extension.
+
+The group $K$ has size at most $2^\Lambda<\rho$ in $W$. Choose in $W$
+surjections
+\[
+                         e_i:\rho\longrightarrow K_i .
+\]
+In $V$ partition each $\alpha_i$ into the adjacent pairs
+$\{\xi+2j,\xi+2j+1\}$ where $\xi$ is zero or limit and $j<\omega$.
+Choose in $V$ a function $c_i$ from these pairs to $\rho$ with
+each fiber unbounded in $\alpha_i$. This is possible by cardinal
+arithmetic in $V$. Write $L_i(a)$ for the pair containing $a$.
+
+\section{A symmetric copy}
+
+Abbreviate $g_{\alpha_i}$ by $g_i$. In the full extension define
+$u_{i,k}\in K_i$ for $k<\omega$ by the following rule. If $g_i(k)$
+is the larger member of its pair and the smaller member occurred
+at some earlier slot, let
+\[
+                   u_{i,k}=e_i(c_i(L_i(g_i(k)))).
+\]
+In all other cases put $u_{i,k}=\id$. A finitary permutation of
+the values at $\alpha_i$ changes only finitely many entries of this
+sequence, since $g_i$ is injective and only finitely many pairs
+meet the support. Moreover, assigning an unused adjacent pair to
+two fresh slots and exchanging its order changes only the factor
+at the second slot. It switches that factor between the identity
+and the value assigned to the pair. This holds even if the injection
+is surjective.
+
+For $m,k<\omega$ define products, with the rightmost factor acting
+first, by
+\[
+  H_{m,k}=u_{m-1,k}\cdots u_{0,k},\qquad
+  V_{m,k}=H_{m,k}H_{m,k-1}\cdots H_{m,0}.
+\]
+Empty products are identities. For $m'\ge m$, these products at
+$m'$ and $m$ agree on $M_m$, since all factors preserve $M_m$ and
+the additional ones fix it pointwise. For a sequence in
+$\Lambda^\omega$ use brackets for its class modulo eventual equality.
+Such a class consists exactly of the finite modifications, a set
+formed without taking a power set. Define
+\[
+ \theta_m(x)=[\,k\mapsto V_{m,k}(x)\,]\quad(x\in M_m),\qquad
+ N_m=\theta_m[M_m],\qquad N=\bigcup_{m<\omega}N_m.
+\]
+The common ambient alphabet $\Lambda$ in the finite modifications
+ensures that the maps literally agree on earlier domains. Each map
+is injective because each $V_{m,k}$ is an automorphism.
+
+\begin{lemma}\label{lem:sym}
+Each $\theta_m$ belongs to $\scm$, and the sequence $(N_m:m<\omega)$
+has a hereditarily symmetric name supported by $s$. In $\scm$
+the set $N$ carries a structure in the language of $S$ which in the
+full extension is isomorphic to $M$ by $\theta=\bigcup_m\theta_m$.
+In $\scm$ the $N_m$ are countable elementary submodels of $N$.
+\end{lemma}
+\begin{proof}
+All the data from $W$ have names supported by $s$. The finite list
+of injections $g_i$ for $i<m$ gives names for $\theta_m,N_m$
+supported by $s\cup\{\alpha_i:i<m\}$. More explicitly, take Boolean
+values for each slot of the sequence representing $\theta_m(x)$,
+then use all finite alterations by ordinals below $\Lambda$ to form
+its class. The alterations and the ordinals $x<\lambda_m$ are
+ground-model indices. These operations give hereditarily symmetric
+names since each coefficient is fixed by the indicated subgroup.
+One may work below a condition of $G_s$ forcing the stated properties
+of the $W$-data and use empty names off that condition. Its Boolean
+value is fixed by $\Fix(s)$.
+
+For a permutation fixing $s$, write $V'_{m,k}$ for the corresponding
+translated product. Only finitely many factors $H_{m,k}$ change for
+this $m$. Thus
+\[
+                  V'_{m,k}=V_{m,k}D_m
+                         \quad\text{for all sufficiently large } k,
+\]
+where $D_m\in K$ is the constant eventual value of
+$V_{m,k}^{-1}V'_{m,k}$. It is an old element of $K$ because each
+finite product is. In particular the translated range is forced
+to be the same $N_m$. To obtain literal name invariance, take the
+union at the name level of the translates of the range name under
+all finitary value permutations on $\{\alpha_i:i<m\}$. This is
+a set of names, and their evaluations all agree. The union is
+invariant under $\Fix(s)$ since the other coordinates outside $s$
+act trivially on the original name. The resulting range names
+together give the asserted sequence with support $s$.
+
+For any finite tuple of elements of $N$, test each relation of $M$
+on representatives of the sequences at every sufficiently late
+slot. Eventual truth is independent of the representatives. It
+gives the desired structure on $N$ in $\scm$, since the old $M$
+belongs to $W\subseteq\scm$. In the full extension the maps
+$\theta_m$ agree and the resulting $\theta$ is an isomorphism,
+as all the simultaneous slot evaluations are automorphisms. Thus
+$N\models S$ also in $\scm$ by absoluteness of first-order truth
+on a fixed structure. Each $N_m$ is elementary in $N$ and is
+countable in $\scm$, since $\theta_m$ belongs to $\scm$ and
+$\lambda_m<\kappa$.
+No simultaneous sequence of the maps $\theta_m$ in $\scm$ is used.
+\end{proof}
+
+\section{The constraint on supported isomorphisms}
+
+Fix any definable sorts and tests in $N$ as in
+Theorem~\ref{thm:rigid}, and any bijection $f:P_1(N)\to P_0(N)$
+preserving the tests in $\scm$. Choose representatives for the
+parameters defining the sorts and tests in some $N_{m_*}$.
+Via $\theta_{m_*}$ these give
+a finite tuple in $M_{m_*}$ and hence old parameters in $W$. Use
+the same formulas with this tuple on $M$ and $M_m$ for $m\ge m_*$.
+All the first-order requirements on the sorts and tests, including
+each finite incidence axiom, hold there by isomorphism and
+elementarity.
+
+Take a hereditarily symmetric name for $f$ with support $s'$,
+enlarged to contain $s\cup\{\alpha_i:i<m_*\}$. Thus the defining
+parameters in $N$ also have names supported by $s'$, by using
+their images under $\theta_{m_*}$. In the full extension put
+\[
+                         h=\theta^{-1} f\theta
+                                   :P_1(M)\longrightarrow P_0(M),
+\]
+using the maps induced by $\theta$ on the interpreted sorts.  We
+use $\theta$ here only externally. A statement about its value on
+any one finite tuple can be written with $\theta_m$ for a sufficiently
+large $m$.
+
+\begin{lemma}\label{lem:commute}
+For every $n\ge m_*$ with $\alpha_n\notin s'$ the map $h$ commutes with
+every $w\in K_n$.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. Fix a witness $h(x)=y$ but
+$h(wx)\ne wy$ with $w\in K_n$. Choose $m>n$ with $x,y$ in the
+corresponding sorts of $M_m$, taking representatives there.
+The same is true for $wx,wy$, since $w$ preserves $M_m$.
+Every point and group element used here has a name supported by
+$s$ since it belongs to $W$. Choose a condition forcing
+\begin{equation}\label{eq:bad}
+       f(\theta_m x)=\theta_m y,\qquad
+       f(\theta_m(wx))\ne\theta_m(wy).
+\end{equation}
+The maps on interpreted points take classes of representative
+tuples to their images in the full quotient. All equations in
+\eqref{eq:bad} use names supported by
+$u=s'\cup\{\alpha_i:i<m\}$. Include the coordinates of $u$ in the
+stem and project the decision onto $u$. Denote the projected
+condition by $p$. We may keep throughout the condition on $s$
+fixing the properties of the old data, including membership of
+$w$ in $K_n$.
+
+Set $\alpha=\alpha_n$ and $v=u\setminus\{\alpha\}$.  This set is
+closed under $\cof'$ because $s'$ was closed and all added indices
+are low.  Refine $p$ as in the isolated-coordinate argument of
+Section~3, separating the $\alpha$-part from $v$. Choose adjacent
+slots $k-1,k$ at $\alpha$, above the entire current stem there.
+Fill all earlier unused slots, up to but excluding $k-1$, by allowed
+distinct values. Leave $k-1,k$ free for the moment. They will
+receive the members of a pair disjoint from all previous values.
+In particular $u_{n,k-1}$ will be the identity in either order.
+
+We need to prescribe a conjugate of $w$. Write formally
+\[
+ H_{m,k}=L\,u_{n,k}\,R_* ,\qquad
+ L=u_{m-1,k}\cdots u_{n+1,k},\qquad
+ R_*=u_{n-1,k}\cdots u_{0,k}.
+\]
+Let $D=R_*V_{m,k-1}$, computed with the chosen prefix at $\alpha$
+and $u_{n,k-1}=\id$. This expression has a name supported by $v$,
+since the only information it needs from $\alpha$ is a fixed
+finite tuple of ground ordinals. It takes values in $K$, so by normality
+$D w D^{-1}$ belongs to $K_n$. Extend the $v$-part to decide some
+ordinal $\zeta<\rho$ with
+\begin{equation}\label{eq:conj}
+                           e_n(\zeta)=D w D^{-1}.
+\end{equation}
+Indeed the surjection and the group operations are old, and only
+finitely many old elements are multiplied in this expression.
+An extension deciding the ordinal can be aligned and projected
+to $v$, because the equality with this specified ordinal involves
+only names supported by $v$. Thus the two free slots at $\alpha$
+have not been restricted by the decision.
+
+Choose an adjacent pair $\{a,b\}$, $a<b$, with
+$c_n(\{a,b\})=\zeta$, disjoint from all previous values and with
+both values allowed at both free slots. Such pairs are unbounded.
+Let $q$ assign $a,b$ in that order at $k-1,k$ together with the
+strengthened $v$-part. Let $\pi$ transpose $a,b$ at $\alpha$ alone.
+The condition $q$ is in the dense domain for this transposition,
+since the $v$-part was aligned and the isolated coordinate has
+both moved values in its stem. Thus $\pi q$ is compatible with $p$.
+The permutation fixes the names for $f$, the old data and the
+decision \eqref{eq:conj}.
+
+On $\pi q$ the actual order of the two entries is decreasing
+and the translated order is increasing. Hence $u_{n,k}=\id$ and
+$\pi u_{n,k}=e_n(\zeta)$. No other slot factor changes, since
+the injection uses the two members only in these slots.
+Consequently on $\pi q$ we have
+\[
+           V_{m,k}=L D,\qquad
+           \pi V_{m,k}=L e_n(\zeta)D=L D w.
+\]
+Every subsequent multiplier on the left is unchanged. Passing to
+eventual classes yields
+\[
+                    (\pi\theta_m)(z)=\theta_m(wz)
+                             \qquad(z\in M_m)
+\]
+and likewise on interpreted points, since $w$ fixes the parameters
+in $M_{m_*}$ and $\pi$ fixes the names of the corresponding parameters
+in $N$. In these displays $\pi$ acts on names.
+The first equation of \eqref{eq:bad} forced by $q$ therefore implies
+that $\pi q$ forces $f(\theta_m(wx))=\theta_m(wy)$, contradicting
+compatibility with $p$ and its second decision. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigid}]
+Choose $n_0\ge m_*$ such that $\alpha_n\notin s'$ for all $n\ge n_0$.
+For every such $n$, Lemma~\ref{lem:commute} and
+\eqref{eq:fixed} for $K_{n+1}$ imply that $h$ restricts to a
+test-preserving bijection
+\[
+                       P_1(M_{n+1})\longrightarrow P_0(M_{n+1}).
+\]
+By the lemma for $K_n$ and the surjectivity in \eqref{eq:surj},
+this restriction commutes with every old automorphism of $M_{n+1}$
+over $M_n$. Apply Lemma~\ref{lem:equiv} with $A=M_n$, $B=M_{n+1}$,
+using $2^{\lambda_n}<\lambda_{n+1}$ in $W$. It gives a formula
+defining this restriction in $M_{n+1}$ with parameters in $M_n$.
+
+Any definitions so obtained for consecutive $n,n+1$ agree in
+$M_{n+1}$. Indeed the second formula, with parameters in $M_{n+1}$,
+defines the next restriction in $M_{n+2}$, and $M_{n+1}$ is
+elementary there. Agreement of the two formulas is first-order and
+therefore persists in $M$. It follows by induction that the very
+first definition, for $n_0$, works on every later stage. Their
+union gives all of $h$ by finite dimensionality. Transport this
+formula by $\theta$ to $N$ using just the image of its finite
+tuple of parameters. It defines $f$ in $\scm$ by absoluteness of
+first-order truth, as required.
+\end{proof}
+
+\begin{remark}
+The result uses the specific finite-support symmetry of Gitik's
+model. The conclusion for countable unions of countable sets must
+be distinguished from one restricted to wellorderable domains.
+The maps identifying the countable stages individually need not
+form a sequence in the symmetric model.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{gitik}
+M.~Gitik, \href{https://doi.org/10.1007/BF02760939}{All uncountable
+cardinals can be singular}, \emph{Israel J.\ Math.} \textbf{35}
+(1980), 61--88.
+\bibitem{glazer}
+E.~Glazer, \emph{Semantic Tightness under the Continuum Hypothesis},
+manuscript, July 2026.
+\bibitem{is}
+D.~Ikegami and P.~Schlicht,
+\href{https://arxiv.org/pdf/2212.14240\#page=23}{Forcing over
+choiceless models and generic absoluteness}, arXiv:2212.14240,
+\S4.4.1.
+\bibitem{schuerz}
+J.~P.~Sch\"urz, \href{https://repositum.tuwien.at/handle/20.500.12708/5394}{Gitik's
+model or a model of ZF where all uncountable cardinals are singular},
+diploma thesis, Technische Universit\"at Wien (2018), \S\S2--3.
+\bibitem{shelah}
+S.~Shelah, \href{https://shelah.logic.at/files/95477/72.pdf}{Models
+with second order properties I. Boolean algebras with no undefinable
+automorphisms}, \emph{Ann.\ Math.\ Logic} \textbf{14} (1978), 57--72.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,406 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[letterpaper,margin=1.09in]{geometry}
+\usepackage[bookmarks=false,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\ST}{\mathrm{ST}}
+\newcommand{\res}{\upharpoonright}
+\DeclareMathOperator{\acl}{acl}
+\DeclareMathOperator{\dcl}{dcl}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\tp}{tp}
+\DeclareMathOperator{\Th}{Th}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{\bfseries Countable signatures and semantic tightness}
+\author{Research note}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a conceptual theory in a countable signature, moderate semantic
+tightness on countable models implies a finite determination property
+for definable automorphisms. Consequently, any failure of strong
+semantic tightness that persists under this hypothesis is witnessed
+by a single finite reduct of a presented pair. Both assertions hold
+in $\ZF$. The proof encodes a countable elementary submodel in the
+definable closure of a finite tuple using only the incidence relation
+for adjunctive classes. No coding of ordered pairs by objects is assumed.
+\end{abstract}
+
+\section{The finite determination theorem}
+
+We use the conventions of \cite[Definition 2.1]{draft}.
+Interpretations may use quotients and a fixed finite tuple of
+parameters. A translation specifies a formula for each relation
+symbol. Strong semantic tightness, denoted by $\ST(T)$, asks for
+a parameter-definable isomorphism between $M$ and its presented
+bi-interpretable copy $I(M)$ whenever both are models of $T$.
+Moderate semantic tightness, denoted by $\MT(T)$, asks only for an
+external isomorphism between any two bi-interpretable models of $T$.
+Write $\MT_\omega(T)$ for the restriction to countably infinite
+models. We may relationalize all symbols.
+
+A conceptual theory has a parameter-free formula $R(x;\bar u)$,
+where $x$ is a single object and $|\bar u|=r<\omega$, such that
+each finite subset of the domain is exactly $R(-;\bar u)$ for some
+$\bar u$. Indeed, use representatives in the object-direct
+interpretation of adjunctive class theory \cite{fv}, starting with
+the empty class and adjoining the given objects. Only this consequence
+of conceptuality will be used.
+
+\begin{theorem}[$\ZF$]\label{thm:finite}
+Let $T$ be conceptual in a countable language $L$. If $\MT_\omega(T)$
+holds, then for each complete consistent extension $S$ of $T$ in $L$
+there is a finite $L_0\subseteq L$ with the following property.
+For every $M\models S$, any automorphism of $M\res L_0$ definable in
+$M$ with parameters is an automorphism of $M$.
+\end{theorem}
+
+\begin{corollary}[$\ZF$]\label{cor:pair}
+Suppose $T$ is as above and $\MT_\omega(T)$ holds. Given a
+presented pair $M,I(M)\models T$, choose $L_0$ for $\Th(M)$ as in
+Theorem~\ref{thm:finite}. If any isomorphism
+$I(M)\res L_0\to M\res L_0$ is definable in $M$ with parameters,
+then so is a full isomorphism, provided that every larger finite
+reduct also admits a parameter-definable isomorphism. In fact the
+first map itself works.
+\end{corollary}
+\begin{proof}
+Fix the first map $h_0$. For any symbol $Q$, take an isomorphism
+$h$ on $L_0\cup\{Q\}$ as in the hypothesis. Then $h_0h^{-1}$ is a
+definable automorphism of $M\res L_0$, so preserves $Q$. Thus $h_0$
+preserves $Q$. This argument makes no simultaneous choice of maps.
+\end{proof}
+
+In particular, if $\ST(T)$ fails while $\MT_\omega(T)$ holds, then
+some finite fragment admits no definable isomorphism. This statement
+transfers to every model of the complete theory of the witness with
+the presentation parameters named. For each graph formula the
+nonexistence of parameters making it an isomorphism on the fixed
+fragment is a single first-order sentence. This is the point at issue
+in \cite[Remark 2.4]{draft}.
+
+\section{Coding by a finite tuple}
+
+\begin{lemma}\label{lem:code}
+Let $B$ be a countably infinite structure in a countable language
+containing a relation $R(x;\bar u)$ representing every finite subset
+of $B$ exactly. There is a countable elementary extension $D$ of $B$
+and a finite tuple $\bar e$ in $D$ such that
+\[
+            B\ \subseteq\ \dcl_{D\res\{R\}}(\bar e).
+\]
+One may equally well use a definable relation, by a definitional
+expansion. The assertion holds in $\ZF$.
+\end{lemma}
+
+We first work in $\ZFC$ in a sufficiently saturated and homogeneous
+elementary extension $\mathfrak C$ of $B$, using the full language
+for types and algebraic closure. All our formulas for decoding use
+only $R$ and equality. The finite subset property holds in elementary
+extensions, by a separate sentence for each finite size.
+
+\subsection*{Free prescriptions}
+
+Call a formula $\psi(\bar u)$ with parameters \emph{large} if for some
+finite $F$, every finite assignment of truth values to $R(a;\bar u)$
+at distinct points $a$ outside $F$ is consistent with $\psi$.
+The formulas which are not large form a proper ideal. To exclude a
+disjunction of two such formulas outside a given finite set, exclude
+the first one, then exclude the second away from all points used so
+far. In particular over any countable parameter set $A$ we can take a
+complete type in $\bar u$ consisting of large formulas.
+
+We record a useful consequence. Suppose $p(\bar u,\bar v)$ is a
+complete type over $A$ whose projection to $\bar u$ consists of
+large formulas. For a finite set $E$ disjoint from $\acl(A)$, and
+any assignment of bits on $E$, there is a realization satisfying
+the assignment and
+\begin{equation}\label{eq:avoid}
+           E\cap\acl(A,\bar u,\bar v)=\varnothing.
+\end{equation}
+First, the assignment is consistent with $p$. For each finite
+conjunction project existentially to $\bar u$, move $E$ over $A$
+off the finite exceptional set, and move back. The simultaneous
+movement uses the elementary fact that a tuple with nonalgebraic
+entries over $A$ has arbitrarily many disjoint conjugates. To see
+this, induct on the tuple length. Take infinitely many conjugates
+with disjoint prefixes. If their last entries have infinite range,
+thin to distinct last entries and then to disjoint tuples, since
+each entry occurs only finitely often. Otherwise a fixed last
+entry occurs infinitely often. Move it away from any given finite
+set and then take a prefix avoiding that set.
+
+If \eqref{eq:avoid} cannot be imposed, compactness gives a finite
+list of formulas $\theta_j(x;\bar u,\bar v)$ over $A$, each with
+at most $m_j$ solutions for every parameter tuple, such that any
+realization meeting the prescription satisfies one of these formulas
+at a point of $E$. Uniform bounds can be built into the formulas.
+Move $E$ to more than $\sum_j m_j$ disjoint conjugates. Their joint
+prescription is consistent with $p$ by the preceding paragraph, but
+its realization would have to cover at least one point of every
+conjugate by the bounded formulas. This is impossible.
+
+\subsection*{Reading a finite list of columns}
+
+Here is the finite combinatorial step. There are a fixed length of
+parameter tuple $\bar c$ and formulas in $R$ reading the $i$th
+column tuple from $\bar c$, one formula for each $i<\omega$, with
+the following property. For every $n$ and every finite
+$E\subseteq\mathfrak C\setminus\acl(B)$, we may prescribe the
+traces on $E$ of the first $n$ columns arbitrarily. For some
+choice of $\bar c$ the first $n$ formulas then define unique tuples
+with these traces. The length of $\bar c$ is independent of both
+$n$ and $E$.
+
+Construct blocks $(\bar u_j,\bar v_j)$, $j<\omega$. Take $\bar u_j$
+to realize a type consisting of large formulas over $B$ and the
+preceding blocks. Take $\bar v_j$ to represent exactly the finite set
+of all entries of $\bar u_i$ for $i\le j$. Thin the sequence so that
+each $\bar u$-coordinate is constant or injective. By further thinning
+make every varying coordinate at each retained block avoid all
+$\bar u$-entries at or before the preceding retained block in the
+original list. Thus for each varying coordinate $h$,
+\begin{equation}\label{eq:threshold}
+            R(u_{i,h};\bar v_j)\quad\Longleftrightarrow\quad i\le j
+\end{equation}
+on retained indices. At least one coordinate varies, since equality
+to a fixed tuple from earlier blocks is not large.
+
+Put $d=2r+2$. Thin once more by Ramsey's theorem so that the truth
+of every test
+\[
+       R(u_{i,h};v_{j_1,1},\ldots,v_{j_r,r})
+\]
+depends only on $h$ and the order and equality pattern of the
+indices. There are finitely many patterns. The large-type property
+over earlier retained blocks persists under all the thinnings.
+
+In a sufficiently long finite segment select $n$ main indices,
+with $d$ additional selected indices at each end. Leave at least $r$
+unselected indices before, between and after the selected indices.
+For each $\ell\le r$ represent by a parameter tuple the finite set
+$V_\ell$ of $\ell$th $\bar v$-coordinates of the whole segment.
+For each varying $h$ represent likewise the set $X_h$ of
+$h$th $\bar u$-coordinates at the main indices. Name the extra
+selected $\bar u$-tuples at both ends, and name all constant
+coordinates.
+
+To see that this recovers the order on $X_h$, consider any increasing
+$d$ selected indices. The set $W_h$ of binary words seen on their
+$h$th entries by the tests $R(-;\bar v)$ with
+$\bar v\in\prod_{\ell=1}^r V_\ell$ is independent of the indices
+and the segment. Indeed every order pattern of the supplying indices
+relative to the $d$ indices is available, by the spacing. Each word
+changes value at most $2r$ times, since the $r$ supplying indices
+divide the ordered positions into intervals and singletons. But by
+\eqref{eq:threshold}, $W_h$ contains a word of every weight, including
+the two constant words. Hence it is not closed under all coordinate
+permutations, since it omits the alternating word.
+
+Choose an adjacent transposition $(k,k+1)$ which does not preserve
+$W_h$, numbering from $1$. To compare distinct $x,y\in X_h$, put
+$k-1$ of the fixed left entries in order before $x,y$, followed by
+$d-k-1$ of the fixed right entries in order. Test whether the word
+set of this tuple is exactly $W_h$. This finite first-order test
+holds precisely when $x$ precedes $y$. Thus one may read the $i$th
+element of each $X_h$ by counting its predecessors, and so recover
+the whole $i$th main tuple. All word sets, transpositions and decoding
+formulas were fixed independently of $n$.
+
+Finally copy the finite segment one block at a time over $B$,
+preserving its complete type over $B$. At each step use
+\eqref{eq:avoid} over $B$ and the blocks already copied, prescribing
+the desired bits on $E$ at main indices. At other indices use any
+bits on $E$. The required hypothesis on the projection of the next
+block is preserved by homogeneity. After the copying, take the
+finite sets and named entries described above in the new segment.
+This proves the assertion about reading columns.
+
+\subsection*{Coding the old submodel}
+
+For any countable $C\subseteq\mathfrak C\setminus\acl(B)$, in a
+further elementary extension a finite tuple defines each element
+of $C$ using only $R$. To see this, enumerate $C$ without repetitions.
+For each finite initial list take $E$ to consist of its elements
+and prescribe the singleton of the $i$th element to the $i$th main
+column. Use one additional tuple representing $E$ itself. The $i$th
+element is now the unique point of this additional set in the $i$th
+column. These are fixed formulas, so compactness with the elementary
+diagram gives the assertion simultaneously for all $i$.
+
+To handle $B$ itself, classify the tuples representing traces on $B$
+by the positions occupied by elements of $B$ and the values in those
+positions, requiring every other coordinate to be outside $B$.
+There are countably many classes. Each class gives a closed set
+of traces in $2^B$ by saturation, using the inequalities to all
+elements of $B$ in the remaining positions. Together they cover
+$2^B$, again by saturation. By the Baire category theorem one class
+covers a cylinder with finite base $F\subset B$. For each
+$a\in B\setminus F$ choose a representative in this class whose trace
+off $F$ is exactly $\{a\}$. The outside coordinates of all these
+representatives form a countable set $C$ as above, since
+$\acl(B)=B$. Code $C$ by a finite tuple and include the finitely
+many fixed entries and the elements of $F$ as parameters.
+
+For clarity, the trace argument alone singles out $a$ only among
+the old elements off $F$. Introduce one more tuple $\bar w$ in an
+elementary extension. Require $R(-;\bar w)$ to contain each element
+of $B\setminus F$ and to meet the column chosen for $a$ in exactly
+$\{a\}$ for each $a\in B\setminus F$. Every finite part is realized
+by representing exactly a suitable finite subset of $B\setminus F$.
+Compactness supplies $\bar w$. Each old element now has a unique
+definition in the whole extension. Downward L\"owenheim--Skolem
+gives the desired countable extension.
+
+This also proves Lemma~\ref{lem:code} in $\ZF$. Present $B$ and
+its language by a real $b$ and carry out the $\ZFC$ proof in $L[b]$.
+The resulting countable structure, finite tuple and definitions have
+the same first-order properties in the universe. Transport back along
+the given presentation.
+
+\section{A binary tree of presentations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+For a complete theory with finite models it suffices to take the
+finitely many symbols witnessing failure for each permutation which
+is not an automorphism of one finite model. Indeed any other model
+is isomorphic to this one, by the finite intersection property on
+the finite set of bijections.
+
+Otherwise suppose the conclusion fails for $S$, and take a countable
+model $B\models S$. For each finite $K\subset L$ there is a
+permutation $g$ of $B$ definable with parameters, preserving $K$ but
+failing to preserve some symbol. This transfers to $B$ because, once
+the graph formula, $K$ and the violated symbol are fixed, the
+existence of the requisite parameters is a first-order sentence.
+
+Fix an enumeration of $L$. Starting with a finite $K_0$ containing
+the symbols used to define $R$, choose permutations $g_n$ as above
+for $K_n$, symbols $Q_n$ moved by $g_n$, and witnessing tuples.
+Let $K_{n+1}$ include $K_n$, $Q_n$ and the next symbol on the list.
+Crucially, put into $K_{n+1}$ also every symbol used in the graph
+formula defining $g_n$. This is a finite requirement.
+All choices may be made by least codes in the countable presentation.
+Use Lemma~\ref{lem:code} to obtain $B\preccurlyeq D$ and $\bar e$
+as there. The same definitions give permutations $g_n$ of $D$,
+with the same witnesses in $B$. Each permutation and its inverse
+map $B$ onto $B$.
+
+For a permutation $\pi$ of $D$ write $\pi D$ for transport of
+structure, so $\pi:D\to\pi D$ is an isomorphism. Define
+\[
+ \pi_\varnothing=\mathrm{id},\qquad
+ \pi_{s^\frown 0}=\pi_s,\qquad
+ \pi_{s^\frown 1}=\pi_s\circ g_{|s|}.
+\]
+For a branch $z\in 2^\omega$ define a structure $D_z$ on the same
+domain by
+\[
+              D_z\res K_n=(\pi_{z\res n}D)\res K_n .
+\]
+These prescriptions are compatible because $g_n$ preserves $K_n$.
+Every sentence sees only finitely many symbols, hence $D_z\models S$.
+All structures agree on $R$. If two branches first split at $n$,
+the two structures disagree on $Q_n$ at a tuple from $B$, by applying
+their common prefix permutation to a witnessing tuple. This
+disagreement is unaffected by all later choices.
+
+Each $D_z$ is definable symbol by symbol in $D$ using only $\bar e$.
+Indeed each finite product $\pi_s$ is definable over a finite tuple
+$\bar b_s$ from $B$, whose entries have definitions from $\bar e$
+in the common $R$-structure. For the reverse direction fix a symbol
+$Q\in K_n$ and let $s=z\res n$. In $\pi_sD$ the formula defining
+$\pi_s$ in $D$, with parameters transported to $\pi_s\bar b_s$,
+defines
+\[
+                      \pi_s\circ\pi_s\circ\pi_s^{-1}=\pi_s.
+\]
+This formula uses only symbols in $K_n$, since the finite product
+uses just the graph definitions of $g_j$ for $j<n$. Consequently
+the transported definition already works in $D_z$. The tuple
+$\pi_s\bar b_s$ lies in $B$, hence is definable from $\bar e$ using
+$R$. Pulling back $Q^{D_z}$ along $\pi_s$ recovers $Q^D$. The empty
+prefix uses the identity. Both interpretations are on the actual
+domain with equality, and the two round trips are the identity.
+
+Finally, for each candidate image $\bar a\in D^{|\bar e|}$, at most
+one branch $z$ admits an isomorphism $D_z\to D$ carrying $\bar e$ to
+$\bar a$. Two such maps would agree on all of $B$ by the common
+$R$-definitions. This contradicts the witnessed disagreement on $B$
+at the first split. There are only countably many candidate images
+and $2^\omega$ is uncountable in $\ZF$. Thus some $D_z$ is
+bi-interpretable with $D$ but not isomorphic to it, contrary to
+$\MT_\omega(T)$.
+\end{proof}
+
+\section{The remaining set-theoretic hypothesis}
+
+The preceding argument handles exactly the obstacle presented by the
+countable language. Here is the additional input needed to conclude
+the equivalence by the rigidity method.
+
+\begin{proposition}\label{prop:remaining}
+Assume in $\ZF$ the following assertion for every complete countable
+theory $S$ with infinite models. Given two definable infinite sorts
+$P_i$, possibly quotients, with definable incidence tests
+$R_i(x;\bar u)$ on $P_i^{1+r}$ representing finite sets exactly,
+there is a model of $S$ in which every bijection $h:P_1\to P_0$
+satisfying
+\[
+             R_1(x;\bar u)\ \longleftrightarrow\
+             R_0(hx;h\bar u)
+\]
+is definable with parameters. Then $\MT(T)\iff\ST(T)$ for all
+countable conceptual $T$.
+\end{proposition}
+\begin{proof}
+Assume $\MT(T)$ and let a presented pair witness failure of
+$\ST(T)$. The pair is isomorphic, so both models are infinite,
+since any isomorphism of finite structures is definable with
+parameters. Corollary~\ref{cor:pair} supplies a finite fragment with
+no definable isomorphism. Name the finitely many parameters of the
+presentation and take the complete theory $S$ of the expanded home
+model. The bi-interpretation and the failure on this fragment hold
+in every model of $S$. Apply the hypothesis to the home and
+interpreted sorts, with the two copies of $R$. By $\MT(T)$ there is
+a full isomorphism. It transports the incidence tests and thus is
+definable, a contradiction.
+\end{proof}
+
+The hypothesis is supplied by the direct rigidity theorem in
+\cite{without} under $\ZFC$, or under the weaker hypothesis that
+a sequence of real codes for all countable ordinals exists. It is
+also supplied by the separate construction in \cite{gitik} for the
+standard Gitik symmetric model. These are applications of the
+companion drafts. The proof of the finite determination theorem is
+independent of these constructions. In particular, the argument
+alone does not settle the consistency question in arbitrary
+choiceless universes.
+
+\begin{thebibliography}{9}
+\bibitem{fv}
+H.~M.~Friedman and A.~Visser,
+\href{https://doi.org/10.1017/S1755020325100920}{When bi-interpretability
+implies synonymy}, \S3.
+\bibitem{draft}
+E.~Glazer, \emph{Semantic tightness under the continuum hypothesis},
+manuscript, July 2026.
+\bibitem{without}
+\emph{Semantic tightness without the continuum hypothesis},
+companion research draft, 22 December 2026, \S\S7--8.
+\bibitem{gitik}
+\emph{Semantic tightness in Gitik's symmetric model},
+companion research draft, 22 December 2026, Theorem 1.2.
+\end{thebibliography}
+\end{document}

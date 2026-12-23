@@ -1,0 +1,1144 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[letterpaper,margin=1.08in]{geometry}
+\usepackage[bookmarks=false,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\ST}{\mathrm{ST}}
+\newcommand{\MSO}{\mathrm{MSO}}
+\newcommand{\HOD}{\mathrm{HOD}}
+\newcommand{\OD}{\mathrm{OD}}
+\newcommand{\restr}{\upharpoonright}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Sk}{Sk}
+\DeclareMathOperator{\cf}{cf}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\cl}{\operatorname{acl}}
+\newcommand{\EM}{\operatorname{EM}}
+\newcommand{\tp}{\operatorname{tp}}
+\newcommand{\rect}{\mathcal R}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\enc}{\operatorname{Enc}}
+\title{\bfseries Semantic tightness for countable\\ conceptual theories in ZF}
+\author{Research draft}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove in $\ZF$ that moderate and strong semantic tightness
+coincide for conceptual theories in countable signatures.
+The class codes may be tuples of any fixed finite length.
+In a sufficiently saturated model in a universe of choice, we
+partition the domain into finitely many pieces on each of which
+arbitrary finite graphs can be coded by finitely many unary
+predicates. Relations across the pieces are finite unions of
+rectangles. A second construction produces a model in the original
+universe. At two elementary cuts, a putative isomorphism preserves
+the internal unary predicates. Finite graph coding at the larger
+cut then gives full second-order transport on each piece at the
+smaller cut. We use this to recover an internal isomorphism,
+contradicting the choice of the auxiliary model.
+\end{abstract}
+
+\section{Statement and organization}
+
+Use the conventions of \cite[Definition 2.1]{glazer}. Interpretations
+are finite-dimensional and may use definable quotients and a fixed
+finite tuple of parameters. In a countable language a translation
+specifies one formula for each relation symbol. We may relationalize
+function symbols. A presentation of a bi-interpretation includes
+both interpretations and the definable identifications on the two
+round trips. A definable map on quotients is given by a formula
+on representatives. Definability allows parameters.
+
+Write $\MT(T)$ for the assertion that any two bi-interpretable
+models of $T$ are isomorphic. Write $\ST(T)$ for the assertion
+that for every presented bi-interpretation of models $M,I(M)$
+of $T$, there is an isomorphism $I(M)\to M$ definable in $M$.
+All set-sized models are included, with no well-orderability
+restriction.
+
+\begin{theorem}[$\ZF$]\label{main}
+Let $T$ be a countable first-order theory in a countable signature.
+Suppose a parameter-free formula $R(x;\bar u)$, $x$ a single point
+and $\bar u$ an $r$-tuple of points for fixed $r<\omega$, represents
+every finite subset of every infinite model of $T$ exactly. Then
+\[
+                    \MT(T)\quad\Longleftrightarrow\quad\ST(T).
+\]
+In particular the equivalence holds for every countable conceptual
+theory in a countable language.
+\end{theorem}
+
+Indeed, an object-direct interpretation of adjunctive class theory
+\cite{fv} supplies the empty class and permits successive adjunctions.
+Use representatives for the class sort and make invalid tuples
+represent the empty trace. We call $R(-;\bar u)$ a \emph{column}.
+
+The length $r$ matters. With a one-object code for each unordered
+pair, a unary predicate on codes specifies the edges of an arbitrary
+graph. With tuple codes this need not work. In the disjoint sum
+of two infinite structures with local finite-set coding, one can
+take one column coordinate from each part. Even after adding unary
+predicates, every first-order definable relation between the two
+parts is a finite union of rectangles, by induction on formulas.
+In particular no infinite matching can be so defined. Our first
+step is to use this obstruction to obtain a decomposition.
+
+We use two earlier results. We indicate the exact dependence to
+distinguish the model-theoretic input in choice from the transfer
+back to $\ZF$.
+\begin{enumerate}
+\item By the finite determination theorem of \cite[Theorem 1.1
+and Corollary 1.2]{countable}, in $\ZF$, moderate tightness on
+countable models implies that, in each completion of $T$, a fixed
+finite reduct determines all parameter-definable automorphisms.
+Consequently a failure of strong tightness under this hypothesis
+has a presented witness for which some finite reduct has no
+parameter-definable isomorphism.
+\item We use the large-model theorem of \cite[Theorem 1.2]{svc}
+in $\ZFC$, including an immediate strengthening of its construction
+recorded in Lemma~\ref{large} below. Its proof uses
+\cite[\S\S2--5]{without}. We do not assume that choice can be
+forced over the original universe.
+\end{enumerate}
+
+Sections~\ref{finite}--\ref{classify} take place in choice.
+The combinatorial results use only ordinary first-order formulas
+with finitely many extra unary predicates, interpreted by finite
+sets. The resulting assertions about all finite diagrams are
+each expressible in set theory by a single standard formula.
+This uniformity is needed in Sections~\ref{transfer}--\ref{finish},
+where the auxiliary models need not have standard integers.
+
+\section{Finite graphs and rectangles}\label{finite}
+
+Throughout this section work in $\ZFC$ and fix an infinite structure
+$P$ in a finite relational language $K$. A \emph{code formula}
+is a first-order formula in $K$ with point parameters and finitely
+many additional unary predicate symbols. The latter are interpreted
+by finite sets. The number of symbols and parameters is fixed,
+while the sizes of the finite sets are unrestricted. Witnesses may
+use the whole ambient structure $P$.
+
+\begin{definition}\label{coded}
+A subset $A\subseteq P$ \emph{admits finite graph coding} if some
+code formula $\varphi(x,y)$ has the following property. For every
+finite $D\subseteq A$ and every $G\subseteq D^2$, some choice of
+the parameters and the finite unary predicates gives
+\[
+                G=\{(x,y)\in D^2:P\models\varphi(x,y)\}.
+\]
+Graphs are directed and may have loops. Two infinite subsets
+$A,B\subseteq P$ are \emph{linked} if some code formula defines
+bijections between arbitrarily large finite subsets of $A$ and
+$B$. In this definition we restrict the formula to the product
+of the selected subsets, which may themselves be named by unary
+predicates.
+\end{definition}
+
+A finite list of possible code formulas can always be replaced
+by one. Use separate parameter lists and unary flags to select
+a disjunct. The following observations will be used repeatedly.
+
+\begin{lemma}\label{operations}
+\begin{enumerate}
+\item If an infinite set $A$ admits finite graph coding, then for
+each fixed $k$ all $k$-ary relations on any finite $D\subseteq A$
+admit uniform coding. One can use different finite subsets of $A$
+in different positions.
+\item If infinite sets $A,B$ admit finite graph coding and are
+linked, then $A\cup B$ admits finite graph coding. A fixed finite
+set can always be adjoined as well.
+\item Suppose there is a uniform bound $d$ and a finite list
+of formulas such that every finite $D\subseteq X$ admits a coloring
+with $d$ colors for which every binary relation on each color
+class can be coded by a formula on the list. Then $X$ is a union
+of at most $d$ sets admitting finite graph coding.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1) give each tuple of the desired relation its own label
+in $A$ outside the finite sets in question. Code the $k$ binary
+projections from these labels to the entries, on the finite union
+of all the sets used. Name the label set and quantify over it.
+For (2) divide a finite set between $A$ and $B$, assigning any
+point in the intersection to just one side. Use an auxiliary
+matching at least as large as the $B$-part. By graph coding in
+$B$, inject this part into the $B$-end of the matching. Use the
+matching and graph coding in $A$ to transfer it to fresh points
+of $A$. The requested graph is now coded entirely in $A$ and can
+be pulled back. All auxiliary finite domains can be named.
+Finitely many additional points can be named individually, with
+their rows and columns given by unary predicates.
+
+For (3) combine the list into one formula. A code working on a
+finite set for an arbitrary graph works on any smaller set by
+extending its graph first. Thus the conditions that every finite
+monochromatic subset have the stated property are closed in the
+compact space $d^X$ and have the finite intersection property.
+\end{proof}
+
+\begin{lemma}[Bounded number of rows]\label{rows}
+Let $A_1,\ldots,A_q$ be infinite subsets admitting finite graph
+coding, no two linked. Fix positive integers $m_j$ and a code
+formula $\psi(\bar u_1,\ldots,\bar u_q)$ with
+$|\bar u_j|=m_j$. On every box
+\[
+               D_1^{m_1}\times\cdots\times D_q^{m_q},
+                 \qquad D_j\subseteq A_j\text{ finite},
+\]
+the number of different rows in any one factor is bounded by a
+constant depending only on the formula and the sets $A_j$.
+The bound is uniform in the box, parameters and finite unary
+predicates. A row of $\bar u_j$ is the set of tuples in all other
+factors satisfying $\psi$ with $\bar u_j$.
+\end{lemma}
+\begin{proof}
+Use induction on $q$, the assertion for $q=1$ having bound two.
+Take the last factor and fix $\bar z\in D_q^{m_q}$. In the
+section at $\bar z$, for $j<q$ let $E_{j,\bar z}$ be the
+equivalence relation of having equal $j$-rows. Its number of
+classes is uniformly bounded by induction. The relation itself
+is given by a fixed formula using the $D_i$ as unary predicates.
+
+For fixed $j<q$, the number of distinct $E_{j,\bar z}$ as $\bar z$
+varies is also bounded. Otherwise, for arbitrarily large $n$,
+choose $n$ tuples $\bar z$ yielding pairwise distinct equivalence
+relations. Label the chosen tuples by $n$ distinct points of
+$A_q$ and code the list there by Lemma~\ref{operations}(1).
+Label the $n$ equivalence relations by $n$ distinct points of
+$A_j$ and code the list there as a relation of arity $1+2m_j$.
+Match two labels just when the latter table on $D_j^{m_j}$ is
+exactly $E_{j,\bar z}$ computed using the tuple given by the
+first label. This defines a matching by one fixed code formula,
+contradicting nonlinkage.
+
+There are now boundedly many possible lists of equivalence relations
+for a section. For a given list, membership is constant on products
+of classes, so there are boundedly many possible truth tables.
+This bounds the rows in the last factor. Permute the factors to
+obtain every bound.
+\end{proof}
+
+In particular, on the full product $\prod_j A_j^{m_j}$ each such
+relation is a finite union of rectangles, one local relation per
+factor in a rectangle. Indeed an arbitrarily large finite list
+of distinct rows can be distinguished in a finite box by choosing
+one witness for each pair. Finite bounds on the whole product
+therefore follow, and one takes products of the row classes.
+
+\begin{lemma}[Separating profiles]\label{profiles}
+Keep the assumptions of Lemma~\ref{rows}. Suppose distinct points
+of a set $X\subseteq P$ can be distinguished by their truth values
+\[
+          \psi(x;\bar u_1,\ldots,\bar u_q)
+                         \qquad(\bar u_j\in A_j^{m_j}),
+\]
+where $\psi$ and its parameters are fixed. Then $X$ has a finite
+partition into sets admitting finite graph coding. More precisely,
+for a finite set of points distinguishable in this way the number
+of parts is bounded uniformly, and a fixed finite list of formulas
+suffices.
+\end{lemma}
+\begin{proof}
+Fix a finite $F\subseteq X$ and choose a finite box distinguishing
+its members. For $x\in F$ write $E_j(x)$ for the equal-row
+equivalence in factor $j$ for the section at $x$ on this box.
+The numbers of classes are uniformly bounded by Lemma~\ref{rows}.
+
+For distinct $j,k$ form the finite bipartite graph with edges
+$(E_j(x),E_k(x))$ for $x\in F$. Its matching number is bounded
+uniformly in $F$ and the box. Otherwise choose a large matching
+and mark one witnessing $x$ per edge by a single unary predicate.
+Give the selected $E_j$ and $E_k$ distinct labels in $A_j$ and
+$A_k$, respectively, and code their two lists as in the preceding
+proof. A label on the left matches a label on the right precisely
+when some marked $x$ produces the indicated two tables. This is
+a forbidden family of arbitrarily large matchings.
+
+The endpoints of a maximal matching cover all edges. For each $j$
+collect the endpoints on side $j$ of all these covers involving
+$j$, obtaining a bounded list $\mathcal E_j$ of equivalence
+relations. For each $x$ at most one $E_j(x)$ is off its list.
+Designate that $j$ as its varying position, choosing any position
+if none is off its list. Color $x$ by this position, the entries
+on all other lists, and the truth table on the product of row
+classes. For the table choose one enumeration of the classes of
+each equivalence relation that occurs, consistently across its
+occurrences. These choices need not be definable. There are
+boundedly many colors.
+
+On any one color the map $x\mapsto E_j(x)$ is injective. Equality
+would give identical profiles on the box. As before, give these
+tables distinct labels in $A_j$ and code their list there.
+A point is matched to its label by equality of the computed and
+recorded tables. An arbitrary graph on the labels can be coded
+in $A_j$, hence pulled back to the color. All required formulas
+come from a fixed finite list. Apply Lemma~\ref{operations}(3).
+\end{proof}
+
+\section{From finite-set representation to a partition}\label{partition}
+
+In this section $P$ is an $\aleph_1$-saturated infinite structure
+in a finite relational language $K$ containing a relation
+$R(x;\bar u)$ representing all finite sets exactly. Write
+$\cl$ for algebraic closure in this language. We first work in
+a sufficiently saturated and homogeneous elementary extension.
+
+\begin{lemma}\label{ind}
+Let $(b_i:i<\omega)$ be an indiscernible sequence of distinct
+points. Its range admits finite graph coding, with a formula that
+works for every sequence of the same increasing-tuple types.
+\end{lemma}
+\begin{proof}
+By finite representation and compactness we can prescribe alternating
+bits of $R(b_i;\bar c)$ along the sequence. By Ramsey and
+compactness take an indiscernible sequence of consecutive pairs
+over $\bar c$, each pair having one bit of each kind, with the
+unwrapped sequence still of the original increasing-tuple types.
+Here and below the Ramsey construction may take place in a further
+elementary extension. Index the pairs by $\mathbb Q$. Picking one
+entry from each pair according to a dense and codense coloring gives
+a sequence $(b'_i:i\in\mathbb Q)$ indiscernible over $\bar c$
+for increasing tuples of the same color pattern.
+
+Let $k$ be the first coordinate such that the uncolored sequence
+is no longer indiscernible over $c_1,\ldots,c_k$. Such $k$ exists
+by the prescribed bits. Some formula over these parameters differs
+on two color patterns of the same length. Changing one bit at a
+time, choose patterns differing at just one position. Fix entries
+at the other positions. In the remaining open interval we now
+have a formula
+\[
+                       \varphi(x;c_k,\bar a)
+\]
+detecting the color, possibly with the bits reversed. The tuple
+$\bar a$ consists of the preceding parameters and the fixed
+entries. The interval sequence is indiscernible over $\bar a$
+by minimality of $k$. Consequently the family
+$\varphi(x;u,\bar a)$, with just the single point $u$ varying,
+realizes every trace on each finite sublist of this interval.
+Indeed choose a sublist with the desired colors and transport
+the existential assertion over $\bar a$. For any fixed finite
+length, existence of suitable $\bar a$ and the finitely many
+witnesses is first order. It transfers to every increasing
+sublist of that length in the original sequence.
+
+To code a directed graph on $D$ choose a disjoint copy $D'$ of
+the same finite size from the sequence. Use the preceding
+conclusion on $D\cup D'$. One finite unary predicate on witnesses
+$u$ marks the unordered pairs of a matching between $D$ and $D'$.
+Another marks the edges from $D$ to the copy $D'$ of the target.
+For decoding require the trace on $D\cup D'$ to be exactly the
+specified pair. This gives a fixed code formula for all sizes.
+\end{proof}
+
+\begin{lemma}\label{array}
+There are fixed increasing-tuple types of an indiscernible sequence
+$(\bar u_i:i<\omega)$ of column tuples with the following property.
+For any finite $F\subseteq P\setminus\cl(\varnothing)$, any $n$
+and any subsets $F_i\subseteq F$ for $i<n$, the sequence can be
+realized in $P$ so that
+\[
+               \{x\in F:R(x;\bar u_i)\}=F_i \qquad(i<n).
+\]
+\end{lemma}
+\begin{proof}
+We give the largeness argument, including the passage to the
+indiscernible sequence. Call a formula in $\bar u$ large if,
+outside some finite exceptional set, every prescription of
+finitely many bits $R(x;\bar u)$ is consistent with the formula.
+The formulas which are not large form a proper ideal. To rule
+out the disjunction of two such formulas away from a given finite
+set, first rule out one, then the other also avoiding the finitely
+many points just used. Thus over any small parameter set $A$ there
+is a complete type in $\bar u$ consisting of large formulas.
+
+Suppose $p$ is such a type over $A$ and $F$ is finite and disjoint
+from $\cl(A)$. Any bit assignment on $F$ is consistent with $p$.
+For each finite conjunction, move $F$ over $A$ away from its finite
+exceptional set, and move back. Here a finite tuple of nonalgebraic
+entries has arbitrarily many disjoint conjugates over $A$.
+For example, induct on the length, taking infinitely many conjugates
+with disjoint prefixes. If the last entries have infinite range,
+thin to distinct last entries and then disjoint tuples. Otherwise
+move the common last entry of an infinite subfamily off any given
+finite set by a single automorphism, and use a remaining disjoint
+prefix to avoid that set.
+
+We may realize the prescription while keeping $F$ disjoint from
+$\cl(A,\bar u)$. If not, compactness gives finitely many formulas
+over $A$ with uniformly bounded finite fibers in the point variable
+such that every realization satisfying the prescription has some
+member of $F$ in one of these fibers. Take more disjoint conjugates
+of $F$ than the sum of the bounds. All their prescribed bits are
+jointly consistent with $p$, contradicting the bounds.
+
+Build a sequence of column tuples, each realizing a type consisting
+of large formulas over its predecessors. Every finite subsequence
+has the same successive largeness property. We can copy any such
+subsequence preserving its complete type over the empty set,
+giving its columns arbitrary specified traces on $F$. At each step
+transport the next type by homogeneity and use the preceding
+avoidance argument to keep $F$ outside the algebraic closure of
+the new prefix.
+
+Take an indiscernible sequence locally based on this sequence by
+Ramsey and compactness. Explicitly, successively thin infinite
+sublists to make the first finitely many tests constant on increasing
+tuples of each required length. The stabilized finite diagrams give
+coherent complete types. Each finite part is witnessed on a finite
+subsequence of the original list, hence can be copied with the
+desired prescriptions on $F$. Compactness gives the full types
+together with the prescriptions. We have used the closure of the
+joint realizability conditions, without assuming that a limit
+of large types is large. Finally $\aleph_1$-saturation realizes the
+resulting countable diagram over $F$ in $P$, by realizing successive
+finite-tuple types from a completion of the diagram.
+\end{proof}
+
+\begin{theorem}[Decomposition in $\ZFC$]\label{decomposition}
+The domain of $P$ admits a finite partition into infinite sets
+$A_1,\ldots,A_d$ with the following properties.
+\begin{enumerate}
+\item Each $A_j$ admits finite graph coding.
+\item For each basic relation and each assignment of its positions
+to pieces, the restriction of the relation to that box is a
+finite union of products of local relations, grouping together
+all positions in the same piece.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Take the sequence type from Lemma~\ref{array}. For each coordinate
+its sequence is either constant or injective. At least one varies.
+Two varying sequences are disjoint or coincide term by term, by
+indiscernibility. Each varying range admits finite graph coding
+by Lemma~\ref{ind}. Merge linked ranges repeatedly using
+Lemma~\ref{operations}(2), until there are no links between the
+remaining unions.
+
+These operations can be performed uniformly for all realizations
+of our fixed sequence type. Indeed, that a particular code formula
+defines a matching of size $n$ on specified indices, using unary
+sets of given finite sizes, is first order on the corresponding
+finite subtuple. Replace each finite predicate by a list of its
+entries. Thus all such witnesses transfer to any realization,
+with the same indices. This applies to unions of specified
+coordinate ranges as well. In particular, if a bound in the proof
+of Lemma~\ref{rows} or Lemma~\ref{profiles} failed uniformly over
+these realizations, the resulting arbitrarily large matchings by
+one formula would transfer to a single realization.
+
+For any finite $F\subseteq P\setminus\cl(\varnothing)$ realize
+the sequence so that the first $|F|$ traces on $F$ are its
+singletons. The diagonal column tuples distinguish the points.
+Allow all mixed tuples in the corresponding ranges, keeping
+constant coordinates fixed. Group positions according to the
+merged ranges. The finite assertion of Lemma~\ref{profiles}
+gives uniformly bounded partitions of $F$ with a fixed finite
+list of coding formulas. Lemma~\ref{operations}(3) gives such a
+partition of $P\setminus\cl(\varnothing)$. Absorb any finite parts
+into an infinite part, then merge linked parts once more.
+
+We include the algebraic points. Fix as many column positions as
+possible to particular elements of $\cl(\varnothing)$ while
+retaining nonempty interior for the closure of the column traces
+on $P$ in $2^P$. Initially the traces are dense. Fix a cylinder
+in the resulting closure, with finite base $F_0$. For any two
+distinct points outside $F_0$ one can separate them with all
+free positions avoiding any specified finite portion of
+$\cl(\varnothing)$. Indeed fixing one further position to one
+of these values gives nowhere dense trace closure by maximality.
+Avoid the finite union of the resulting closed sets in the open
+subcylinder imposing separation and use density there.
+Since $\cl(\varnothing)$ is countable, saturation gives a
+separating column with all free entries nonalgebraic.
+
+Now the product of the parts covering the nonalgebraic points,
+in the free positions, separates all points outside $F_0$.
+There are only finitely many assignments of these positions
+to parts. To apply Lemma~\ref{profiles} to all at once, take
+a variable in each part for each position it supplies in each
+assignment, and regard the profile as the finite list of truth
+values for the assignments. The row argument works for this
+finite palette: take the intersection of the equal-row
+equivalences of its bits, whose index is bounded by the product
+of their bounds. The profile proof uses these intersections and
+the finite-valued truth table without further change. We obtain
+a finite partition of $P\setminus F_0$ with finite graph coding.
+Absorb $F_0$ and all finite parts, and merge linked parts a last
+time. Lemma~\ref{rows} applied to the remaining pieces gives (2).
+\end{proof}
+
+\section{A canonical pair in a universe of choice}\label{classify}
+
+For this section fix a complete countable theory $S$ and two
+interpretations of infinite structures $P_0,P_1$ in a common
+finite relational language $K$ containing the test $R$. All
+presentation parameters are named in $S$. Suppose $S$ verifies
+every standard finite-set representation axiom for each test and
+rules out every parameter-definable $K$-isomorphism from $P_1$
+to $P_0$. Assume $P_0$ is on the home domain and the two domains
+are each interpretable in finite dimension in the other, as in
+the application. Let $s$ be a real coding these data.
+
+Call a finite partition \emph{rectangular} if it satisfies part
+(2) of Theorem~\ref{decomposition}. The following size observation
+will ensure the categorical descriptions of the individual parts
+can be used on the other side of an isomorphism.
+
+\begin{lemma}\label{large}
+In $\ZFC$, for every uncountable regular $\theta$ there is a
+$\theta$-saturated $B\models S$ of cardinality $\lambda\ge\theta$
+such that:
+\begin{enumerate}
+\item both interpreted structures have size $\lambda$ and admit
+no $K$-isomorphism even after any forcing of size below $\theta$,
+\item on each side, after fixing some column entries to constants,
+there is a finite exceptional set $F$ such that any two distinct
+points outside $F$ are separated by $\lambda$ column tuples whose
+free entries are pairwise disjoint between tuples.
+\end{enumerate}
+Consequently, even after such forcing, every infinite part of
+a finite rectangular partition on either side has size $\lambda$.
+\end{lemma}
+\begin{proof}
+For (1) use \cite[Theorem 1.2]{svc}. The cardinalities agree
+by the interpretations in both directions, and infinitude and
+saturation give the lower bound.
+
+For (2) we spell out the minor strengthening of that construction.
+In the initial transitive auxiliary structure of
+\cite[Lemma 3.1]{svc} require for both point sets the following
+assertion. There are fixed column entries and a fixed standard
+finite exceptional set $F$ such that for any two distinct points
+off $F$ and any finite set $Z$, there is a separating tuple
+whose free entries avoid $Z$. This is true by the maximal-cylinder
+argument above, now maximizing over all point values, and requiring
+only finite avoidance. There is at least one free position.
+Name the entries and the finite list enumerating $F$ in the
+countable language at that step.
+
+In the resulting construction of \cite[\S\S4--6]{svc} the
+ambient elementary chain has length $\lambda$, all stages have
+size less than $\lambda$, and a later internally finite set
+covers each given stage. For a fixed pair of points, starting
+after both appear, apply the displayed avoidance requirement
+inside the auxiliary universe with the cover intersected with
+the point set. This gives a separating tuple whose free entries
+are outside the given stage. Iteration gives $\lambda$ disjoint
+choices, using regularity of the successor cardinal $\lambda$
+of that construction. This also directly witnesses the required
+sizes. All further choices and arguments in that construction
+are unchanged by these additional first-order requirements.
+
+The witnesses persist in the forcing extension, and $\lambda$
+is preserved. In an infinite part $A$ of a rectangular partition,
+consider separating tests with the fixed entries as above and
+the free entries restricted to the complement of $A$.
+As the other entries vary there are only finitely many traces
+on $A$, by rectangularity and the finitely many placements of
+coordinates. Choose two points of $A\setminus F$ agreeing on all
+these traces. Each of their $\lambda$ separating tuples must
+then have a free entry in $A$, proving the claim.
+\end{proof}
+
+\begin{lemma}\label{second}
+Suppose that in $\ZFC$, $D$ is a structure of infinite cardinality
+$\lambda$ in a fixed finite relational language and is definable
+without parameters in $(H_{\lambda^+},\in)$. There is a full
+second-order sentence true of $D$ and false of every nonisomorphic
+structure of cardinality $\lambda$.
+\end{lemma}
+\begin{proof}
+On a domain $X$ of cardinality $\lambda$, full second-order logic
+interprets $(H_{\lambda^+},\in)$ by pointed well-founded extensional
+relations on subsets of $X$. Require the domain to be the least
+predecessor-closed set containing the distinguished point.
+Well-foundedness is expressed by quantifying over all unary subsets.
+Equality is isomorphism of pointed codes, and membership is
+isomorphism with the downward closure of an immediate predecessor.
+The collapses are precisely the sets of hereditary size at most
+$\lambda$.
+
+Translate the defining formula of $D$ in this interpretation.
+Ask for a code satisfying it and an isomorphism from the given
+structure onto the structure so coded. In the usual set coding of
+a structure the domain and relations belong to the transitive
+closure of the code. The points of the coded domain are represented
+by nodes of the well-founded relation. A binary relation can match
+$X$ bijectively to those nodes. For each of the finitely many
+symbols check agreement on tuples, using its fixed set-theoretic
+tuple coding. This is one sentence.
+\end{proof}
+
+The real coding the theory need not be ordinal definable.
+We make it definable by a small preliminary forcing.
+
+
+\begin{lemma}\label{coding}
+In $L[s]$ there is a set forcing $\PP$ preserving all cardinals and adding
+no reals such that, in its extension, $s$ is definable without
+parameters over $H_{\lambda^+}$ for every cardinal
+$\lambda>\aleph_\omega$.
+\end{lemma}
+\begin{proof}
+Use $\mathrm{GCH}$ in $L[s]$. For $n<\omega$ put
+$\kappa_n=\aleph_{3n+1}$ and take the full support product
+\[
+               \PP=\prod_{n\in s}
+                    \operatorname{Add}(\kappa_n,\kappa_n^{++})
+\]
+with conditions of size less than the indicated first argument
+in each coordinate. The product is countably closed.
+
+Here are details of the cardinal calculation. The factor at $n$
+has size $\kappa_n^{++}$, is $<\kappa_n$-closed and has the
+$\kappa_n^+$-chain condition by the $\Delta$-system lemma and
+$\kappa_n^{<\kappa_n}=\kappa_n$. It preserves cardinals.
+Each finite initial product preserves cardinals as well. For
+induction force first with the largest factor. It adds no subsets
+to the smaller product, whose size is below $\kappa_n$, so that
+the smaller product retains its cardinal preservation below
+$\kappa_n$ and has size too small to collapse larger cardinals.
+Equivalently, a name for a collapsing map between ordinals below
+$\kappa_n$ can be given by a subset of the smaller forcing times
+two such ordinals.
+
+The tail beyond $n$ is $<\kappa_{n+1}$-closed. Force with it first.
+The product through $n$ has size below $\kappa_{n+1}$, so the same
+name calculation preserves all cardinals below $\kappa_{n+1}$
+in the full extension. Consequently $\aleph_\omega$ is preserved.
+For larger cardinals it suffices to note that $|\PP|\le
+(\aleph_\omega)^{\aleph_0}\le\aleph_{\omega+1}$, and
+$\aleph_{\omega+1}$ is preserved too. Indeed any name for an
+$\aleph_\omega$-sequence of ordinals is the union of its
+restrictions to the $\kappa_n$. Each restriction has, in the
+extension, range covered by a ground set of size at most
+$\kappa_n^{++}$: force first with the tail, then use the size
+of the initial product and the closure of the tail to read the
+cover in the ground model. Each such range in $\aleph_{\omega+1}$
+is therefore bounded. Countable closure prevents a countable
+sequence of their bounds from being cofinal.
+
+At an active coordinate at least $\kappa_n^{++}$ subsets are
+added to $\kappa_n$. At an inactive one the higher tail adds
+no subsets of $\kappa_n$ and the finite lower product has size
+less than $\kappa_n$, yielding at most $\kappa_n^+$ subsets by
+counting names. Thus the formula
+\[
+             n\in s\quad\longleftrightarrow\quad
+                   2^{\aleph_{3n+1}}>\aleph_{3n+2}
+\]
+works over every indicated $H_{\lambda^+}$. The comparison can
+be made by asking for an injection of $\aleph_{3n+3}$ into the
+subsets of $\aleph_{3n+1}$. All required witnesses have hereditary
+size at most $\lambda$.
+\end{proof}
+
+
+\begin{proposition}\label{canonical}
+In a set-forcing extension of $L[s]$ adding no reals there is a
+model $B\models S$ with the following data.
+\begin{enumerate}
+\item The $K$-structures $P_1,P_0$ are nonisomorphic of the same
+infinite size $\lambda$. On both sides every infinite part of any
+finite rectangular partition has size $\lambda$.
+\item There is a finite rectangular partition
+$P_1=A_1\sqcup\cdots\sqcup A_d$ into infinite sets admitting
+finite graph coding. Fix finite rectangle descriptions of the
+basic relations on all placements of their arguments. Let $D_j$
+be the structure on $A_j$ with a symbol for every local relation
+used on $A_j$ in these descriptions.
+\item For each $j$ a full second-order sentence $\sigma_j$ holds
+in $D_j$ and characterizes it up to isomorphism among structures
+of size $\lambda$ in its finite language.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In $L[s]$ take $\theta$ regular above $\aleph_\omega$ and the size
+of $\PP$ from Lemma~\ref{coding}. Apply Lemma~\ref{large}. The
+point structures are $\aleph_1$-saturated, since types on
+interpreted sorts translate to types on representatives. Apply
+Theorem~\ref{decomposition} to $P_1$ and choose descriptions and
+code formulas as in (2). Relabel $B$ on its cardinal $\lambda$.
+
+After forcing with $\PP$, the data still satisfy (1) and (2).
+Finite graph coding uses finite witnesses for finite problems,
+so its validity persists. In particular there are data in
+$L[s]$ with these properties tested in the extension.
+In $H_{\lambda^+}$ of the extension choose the least such data
+in the canonical well-order of $L[s]$, requiring also the
+separating families of Lemma~\ref{large} on both sides.
+One may use the latter families in place of the general size
+condition on rectangular partitions.
+
+Here the largest cardinal in $H_{\lambda^+}$ is $\lambda$,
+and $s$ is definable there by Lemma~\ref{coding}. All tests are
+expressible and correct there. In particular all possible
+isomorphisms have hereditary size at most $\lambda$, and
+satisfaction for coded first-order formulas on the structures
+is available. For the restriction to $L[s]$ use its levels below
+$\lambda^+$. The original witnessing data occur there by relative
+condensation in $L[s]$: collapse an elementary hull of size
+$\lambda$ containing their transitive closure and the real $s$
+in a sufficiently high limit level. The collapse fixes the data
+and $s$. Cardinal preservation keeps the bound $\lambda^+$
+unchanged, and each required initial construction sequence is
+in $H_{\lambda^+}$.
+
+Each $D_j$ from the chosen data is now parameter-free definable
+over $H_{\lambda^+}$, with its standard finite index written into
+the definition. It has cardinality $\lambda$ by (1).
+Lemma~\ref{second} gives (3).
+\end{proof}
+
+\section{Transferring the data to ZF}\label{transfer}
+
+In the extension of Proposition~\ref{canonical} place the data
+in $H_\chi$ for sufficiently large regular $\chi$. We can
+express the needed properties using ordinary first-order set
+theory. In particular use one fixed finite code formula
+$\varphi_j$ for each $A_j$. For a given finite set $E\subseteq A_j$
+and binary relation $G\subseteq E^2$, the witnesses are points
+and finite subsets of $P_1$. The requirement is a single sentence
+for each $j$. In (1) we need only partitions with the given
+number of pieces and the given finite bounds on rectangles.
+For (3), translate each fixed $\sigma_j$ into set theory, with
+relation variables ranging over the subsets of the appropriate
+finite powers. Require categoricity only for structures on subsets
+of $P_0$ of size $\lambda$. These statements are true in $H_\chi$
+since all required subsets, relations and isomorphisms are there.
+
+\begin{lemma}\label{type}
+There is a consistent complete theory $U$ in a countable Skolem
+language with named data as above, with the following properties.
+\begin{enumerate}
+\item The external reading of $B$ satisfies $S$ and the named
+interpretations agree with the given formulas. The assertions of
+Proposition~\ref{canonical} in the form just specified hold
+internally. Every internally finite subset of each point set has
+an exact representing column. Separation holds in the expanded
+language.
+\item There is a uniformly definable complete type $p(z)$ over
+models of $U$. In the extension obtained by adjoining a realization
+$d$ and taking the Skolem hull, $d$ is internally finite and
+contains every old element.
+\item In this extension no old internally finite set gains any
+member. Every old internally infinite set gains a member.
+\end{enumerate}
+Such a theory and the definition scheme for $p$ exist in the
+original universe.
+\end{lemma}
+\begin{proof}
+Following the finite-cover construction of
+Mekler and Shelah \cite[Theorem 3.1]{ms}, take a fine ultrafilter
+on the finite subsets of $H_\chi$. Let $d$ be the class of the identity
+function in the ultrapower. Starting with the named structure, add
+Skolem functions and a predicate $D_\varphi$ for each formula
+$\varphi(z,\bar y)$ in the language so far. Interpret it on $H_\chi$
+by the truth of $\varphi(d,\bar y)$ in the ultrapower, using the
+diagonal image of $\bar y$. Iterate for $\omega$ steps with the
+same ultrafilter. Take the complete theory of the union.
+Separation holds since every subset of any member of $H_\chi$ is
+in $H_\chi$. The assertions about $S$ and its interpretations
+are taken one standard formula at a time.
+
+The predicates give a complete, finitely satisfiable type over
+each model. Each instance of this assertion for a finite list
+transfers by first-order elementarity. Fineness gives the cover
+property. For every Skolem term $t$ the following sentence holds
+in the original expansion and hence in every model:
+\[
+ \forall a\,\forall\bar y\ 
+ \bigl(a\text{ finite}\ \land\ D_{t(z,\bar y)\in a}(a,\bar y)
+      \ \longrightarrow\
+      \exists b\in a\ D_{t(z,\bar y)=b}(\bar y,b)\bigr).
+\]
+Indeed the actual finite sets of the original structure have only
+old members in the ultrapower. This proves the assertion for old
+internally finite sets even in nonstandard models. If $a$ is
+internally infinite, a member of $a\setminus d$ exists by
+elementarity and is necessarily new.
+
+Finally the complete theory in this fixed countable syntax,
+the finite lists of formulas and the type-definition scheme are
+coded by a real. The forcing added no reals. Equivalently one can
+strengthen a condition to decide this real as a ground real in
+$L[s]$. Consistency and all the stipulated syntactic schemes are
+absolute. We may therefore use the code in the original universe,
+without any well-foundedness assumption on the models of $U$.
+\end{proof}
+For a linear order $I$ let $\C(I)$ be the term model over a sequence
+$(d_i:i\in I)$ of successive realizations of $p$. Begin with the
+Skolem hull of the empty set. For each finite increasing list of
+indices the diagram of its terms is obtained by eliminating the last
+generator using $D_\varphi$, then the next to last, and so on. This
+defines a coherent diagram by Lemma~\ref{type}. Quotient the terms
+by the specified equalities. The Skolem functions give the truth
+lemma and inclusions of suborders give elementary embeddings. This
+construction uses only the code for $U,p$ and finite tuples of indices.
+For suborders we identify elements by the embeddings.
+
+We will use three consequences for an initial segment $J$ of $I$.
+\begin{enumerate}
+\item Every internally finite set in $\C(J)$ has exactly the
+same members in $\C(I)$. Each putative member is given by a term
+using only finitely many additional generators, so apply
+Lemma~\ref{type} finitely many times.
+\item Every internally infinite set in $\C(J)$ has at least
+$|I\setminus J|$ members in $\C(I)$. For each later index $i$ take
+the Skolem witness in $a\setminus d_i$. It is distinct from all
+earlier witnesses since $d_i$ contains every term using earlier
+indices.
+\item The trace on $\C(J)$ of any subset defined in $\C(I)$
+with parameters is definable with parameters in $\C(J)$.
+Express the parameters by terms and eliminate the finitely many
+generators outside $J$ in reverse order. In particular, on an
+old point domain, such a trace is represented by an internal subset
+in $\C(J)$ by Separation.
+\end{enumerate}
+
+\section{The index order and a restriction of the proposed map}
+
+We return to $\ZF$. For $\alpha<\omega_1$ let $X_\alpha$ be the
+nonempty set of real codes for well-orders of subsets of $\omega$
+of type $\alpha$, with the lexicographic order. Define ordinals
+$\tau_\alpha$ and blocks $I_\alpha$ recursively. Put
+\[
+ J_\alpha=\sum_{\beta<\alpha} I_\beta,\qquad
+ \tau_\alpha=\operatorname{hartogs}\bigl(\omega\times
+                       (J_\alpha\sqcup\{*\})^{<\omega}\bigr),
+ \qquad
+ I_\alpha=X_\alpha\times\tau_\alpha\times\mathbb Q
+\]
+with lexicographic order in each block. The Hartogs number of a set
+is the least ordinal not injecting into it. Let
+$I=\sum_{\alpha<\omega_1}I_\alpha$. The last factor ensures density
+without endpoints, also for the suborders considered below.
+
+Set $\C=\C(I)$ and read $M=B^\C$ externally, using the actual
+members in the sense of $\C$ as its domain. Then $M\models S$.
+The interpretations of $M$ can be identified with the externally
+read $P_i^\C$. In particular an internal quotient agrees with the
+external quotient since all representatives have fixed finite
+length, the equivalence test is first order, and every class has
+a representative. Suppose a $K$-isomorphism
+\[
+                  h:P_1^\C\longrightarrow P_0^\C
+\]
+exists.
+
+Let $a$ be a single parameter coding $h,s,U,p$ and the sequence
+of ordinals $(\tau_\alpha:\alpha<\omega_1)$. Write $W=\HOD(a)$
+for the class of sets hereditarily ordinal definable using $a$ as
+one additional parameter. Here we do not allow elements of the
+transitive closure of $a$ as additional parameters. Thus $W$ is an
+inner model of $\ZFC$. We do not claim $h\in W$.
+Put $\delta=\omega_1^W$ and $I^*=I\cap W$. Then
+\[
+ I^*=\sum_{\alpha<\delta}
+           (X_\alpha\cap W)\times\tau_\alpha\times\mathbb Q .
+\]
+Indeed a real in $W$ codes a well-order of type $\alpha$ in $V$
+exactly when it does in $W$. A computed order isomorphism witnesses
+this upward, and any actual well-order is well-founded in $W$.
+The displayed sum belongs to $W$ since the ordinal sequence belongs
+to $W$. Write $J_\alpha^*=J_\alpha\cap W$ for $\alpha<\delta$.
+
+\begin{lemma}\label{restrict}
+The isomorphism $h$ restricts to an isomorphism on the two point
+sets of $\C(I^*)$, and the resulting map on the term model computed
+in $W$ belongs to $W$.
+\end{lemma}
+\begin{proof}
+In $\C(I)$ a term value is $\OD(a)$ if and only if it has a
+presentation by a term with indices in $I^*$. The reverse direction
+is immediate. For the forward direction fix a term $t$ of $n$
+variables presenting the value, using an increasing tuple of indices.
+The equivalence relation
+\[
+ \bar i\sim\bar j\quad\Longleftrightarrow\quad
+             t(d_{\bar i})=t(d_{\bar j})
+\]
+depends only on the joint order pattern. Call a position essential
+if changing just that position, keeping the tuple increasing,
+changes the value. By indiscernibility and symmetry of equality
+the test is independent of the particular change.
+
+If two tuples are equivalent, every essential entry of the first
+occurs in the second. Otherwise move the missing entry slightly
+while preserving the joint order pattern, using density. The
+new tuple is still equivalent to the second, a contradiction.
+In fact the entry occurs at the same position. To see this, realize
+the joint pattern in $\mathbb Q$ and extend the increasing bijection
+between the two tuples to an order automorphism $g$ of $\mathbb Q$.
+Equivalence holds between the first tuple and all its positive
+iterates by transitivity. Thus every essential entry belongs to
+each iterate. Its inverse orbit stays within a finite set and
+therefore it is fixed by $g$. This proves the assertion about
+positions in the original pattern.
+
+The essential entries are consequently $\OD(a)$, being determined
+by the value and term number. Each belongs to $W$ since an index
+is coded by ordinals, a real and a rational. Fill the gaps with
+indices from the dense order $I^*$, which has no endpoints. Two
+increasing tuples agreeing on the essential entries give equal
+values. Indeed one may pass from each to their coordinatewise
+minimum by changing single inessential positions from left to
+right. This proves the claim.
+
+Both $h$ and $h^{-1}$ carry $\OD(a)$ points to $\OD(a)$ points.
+Use the canonical embedding of the term model computed in $W$
+into $\C(I)$, sending each term class to the class of the same
+term in the larger diagram. The induced graph on the smaller
+model is $\OD(a)$, and all its pairs belong to $W$. Hence the
+graph belongs to $W$, as asserted.
+\end{proof}
+
+\section{A cut preserving all internal unary predicates}
+
+We now work in $W$, writing $h$ for the restricted map,
+$\C^*=\C(I^*)$, $\C_\alpha=\C(J_\alpha^*)$ and
+$P_i^\alpha=P_i^{\C_\alpha}$. The chain is continuous and
+$\delta$ is regular uncountable here. The Hartogs bound ensures
+\begin{equation}\label{growth}
+              |\C_\alpha|<|\tau_\alpha|
+                        \le |I_\alpha\cap W|
+                   \qquad(\alpha<\delta).
+\end{equation}
+In fact an injection of $\tau_\alpha$ into the term codes over
+$J_\alpha^*$ would also be such an injection in the original
+universe. Choice in $W$ gives the first strict inequality by
+selecting representatives. The second uses just one code for
+$\alpha$ in $W$.
+
+Call a subset of a point set bounded if it is contained in some
+$P_i^\alpha$. Every bounded set has cardinality less than $|I^*|$.
+Each tail above a full block has cardinality $|I^*|$, by
+\eqref{growth} and the corresponding bound for the earlier
+indices. It follows from Section~\ref{transfer} that for any internal set of
+points in $\C^*$ the following are equivalent:
+\begin{enumerate}
+\item it is internally finite,
+\item its external set of members is bounded,
+\item its external cardinality is less than $|I^*|$.
+\end{enumerate}
+Indeed the set appears in some stage, which retains precisely
+its old members if it is internally finite. Otherwise it gains
+a distinct member for every later index.
+
+\begin{lemma}\label{cut}
+There are arbitrarily large limit ordinals $\alpha<\delta$ with
+$h[P_1^\alpha]=P_0^\alpha$. At every such cut, $h$ transports the
+internal subsets of the first point domain in $\C_\alpha$ onto
+those of the second.
+\end{lemma}
+\begin{proof}
+Each $P_1^\beta$ is covered by an internally finite set of points
+in $\C^*$. Intersect $P_1$ with a generator in the next block.
+Choose a column representing this set exactly. Its image under $h$
+is the column with the image tuple of parameters, so it is an
+internal set. Its cardinality is still less than $|I^*|$ and hence
+it is bounded. Thus $h[P_1^\beta]$ is bounded, and likewise for
+$h^{-1}[P_0^\beta]$. Starting above any prescribed stage, iterate the two bounds simultaneously,
+increasing the stage strictly at each of $\omega$ steps, and
+take the supremum. This gives the desired cut by regularity and
+continuity.
+
+Now let $A$ be an internal subset of $P_1$ in $\C_\alpha$.
+In $\C^*$ intersect its interpretation with a generator after
+the cut and choose a column $\bar u$ representing the resulting
+internally finite set. Its trace on $P_1^\alpha$ is exactly the
+original set of members of $A$. The column with parameters
+$h\bar u$ has trace on $P_0^\alpha$ exactly the image of that set.
+By the trace property in Section~\ref{transfer} this trace is an internal
+subset in $\C_\alpha$. Apply the same argument to the inverse.
+\end{proof}
+
+
+\section{Transport on each piece}\label{finish}
+
+Call a limit ordinal as in Lemma~\ref{cut} a closed cut.
+At each closed cut $\alpha$ the external restriction of $h$
+is an isomorphism of the structures with points and internal
+unary predicates, including membership. It also preserves the
+predicate of internal finiteness on the latter. Indeed, within
+$\C_\alpha$ the internally finite sets of points have external
+cardinality less than $|J_\alpha^*|$ and the internally infinite
+ones have cardinality $|J_\alpha^*|$. The proof using
+\eqref{growth} works unchanged since $\alpha$ is a limit ordinal.
+This cardinal calculation takes place in $W$.
+
+\begin{lemma}\label{reverse}
+At each closed cut $\beta$ let $A=A_j^{\C_\beta}$, and let
+$A'=h[A]$, internally represented there by Lemma~\ref{cut}.
+Internally in $\C_\beta$, both sets admit finite graph coding
+with the same standard formula $\varphi_j$, using the respective
+point structures.
+\end{lemma}
+\begin{proof}
+For $A$ this is one of the assertions of $U$. For any internally
+finite $E\subseteq A$, consider the following two conditions
+on the relations on $E$ decoded by $\varphi_j$:
+\begin{enumerate}
+\item the empty relation is decoded by some parameter choice,
+\item for every parameter choice and every ordered pair from
+$E$ there is another choice whose relation on $E$ is the old
+one with that pair adjoined.
+\end{enumerate}
+These are assertions using only point variables, unary predicates
+and the internal finiteness test on the unary parameters.
+In (2) compare the two formulas at all pairs of points of $E$.
+Thus these conditions hold on $h[E]$ as well. Every internally
+finite subset of $A'$ is the image of such an $E$, by unary
+transport and preservation of internal finiteness. Inside
+$\C_\beta$, induction on the size of a finite graph now yields
+all graphs. This last induction is internal, so no external
+enumeration of a pseudofinite set is needed.
+\end{proof}
+
+In particular, for each fixed standard arity $k$, on either piece
+every internal $k$-ary relation on an internally finite subdomain
+admits a uniform code using unary predicates and point parameters.
+Indeed both pieces are internally infinite, and the finite-label
+proof of Lemma~\ref{operations}(1) is an internal argument in
+set theory. One can use a fixed resulting formula for each $j,k$.
+
+\begin{lemma}\label{full}
+At a closed cut $\alpha$, put $X=A_j^{\C_\alpha}$ and
+$Y=h[X]$. For every standard finite $k>0$ the map $h$ transports
+the internal subsets of $X^k$ onto the internal subsets of $Y^k$
+in $\C_\alpha$.
+\end{lemma}
+\begin{proof}
+Choose a larger closed cut $\beta$. Work with $A=A_j^{\C_\beta}$
+and $A'=h[A]$ as in Lemma~\ref{reverse}. Intersect $A$ with a
+generator between the cuts to obtain an internally finite
+$E\subseteq A$ containing every old member of $X$. Its image
+$E'=h[E]$ is internally finite in $\C_\beta$ and covers $Y$.
+The traces of $E,E'$ on the old point domains are exactly $X,Y$
+since $h$ respects both cuts.
+
+For an internal relation $G\subseteq X^k$ in $\C_\alpha$, take
+its interpretation in $\C_\beta$ and restrict it to $E^k$.
+Use the preceding coding observation. The code consists of
+finitely many points and internal unary predicates. At $\beta$
+these are transported to internal data, so the transported
+relation on $(E')^k$ is internal there. Its trace on the smaller
+point domain is internal in $\C_\alpha$ by the trace property of
+Section~\ref{transfer}, and equals $h[G]$.
+
+Conversely, given an internal relation on $Y$ in $\C_\alpha$,
+read it at $\beta$ and restrict it to $(E')^k$. This makes
+sense even though the interpretation at $\beta$ of the old
+set representing $Y$ need not equal $A'$. Its trace on the old
+points is what matters. Code this restriction on $E'$ using
+Lemma~\ref{reverse}, apply $h^{-1}$ to the code, and take the
+trace on $X^k$. This gives the inverse transport.
+\end{proof}
+
+\begin{proposition}\label{noniso}
+The interpreted structures on $M$ in the original universe
+are nonisomorphic.
+\end{proposition}
+\begin{proof}
+Continue under the assumption that $h$ exists. Fix a closed
+cut $\alpha$. Write $X_j=A_j^{\C_\alpha}$, $Y_j=h[X_j]$.
+The internally represented $Y_j$ partition $P_0^\alpha$ into
+internally infinite sets. Give each $Y_j$ the local relations
+transported from $D_j$ by $h$. These relations are internal
+by Lemma~\ref{full}. The same finite rectangle descriptions
+therefore hold for $P_0^\alpha$, with these local relations.
+Indeed all placements and descriptions are standard finite
+lists and the assertion is first order on the points with these
+additional relations. In particular the partition is internally
+rectangular. By the size assertion in $U$, every $Y_j$ has
+cardinality $\lambda$ internally.
+
+For the fixed full second-order sentence $\sigma_j$, induction
+on its standard syntax and Lemma~\ref{full} show that the
+internal second-order truth value on $Y_j$ agrees with that on
+$X_j$. For a relation quantifier the ranges correspond in both
+directions at its particular finite arity. Hence the internal
+categoricity assertion of Proposition~\ref{canonical} gives
+in $\C_\alpha$ an isomorphism of $D_j$ onto the resulting
+structure on $Y_j$. The union of these finitely many internal
+isomorphisms is an internal $K$-isomorphism from $P_1$ onto
+$P_0$. It preserves every relation by the common rectangle
+descriptions. This contradicts $U$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Strong tightness implies moderate tightness directly.
+Assume $\MT(T)$ and suppose $\ST(T)$ fails. A finite witness
+is impossible since every isomorphism of finite structures is
+definable with parameters. Take a presented infinite witness.
+By the finite determination theorem quoted in Section~1, there is
+a finite reduct on which no parameter-definable isomorphism exists.
+To recall the deduction, let $K_0$ determine the definable
+automorphisms in the home completion. If each finite enlargement
+admitted a definable isomorphism, fix one on $K_0$ and compare
+it with one on $K_0$ enlarged by a single symbol. Their composite,
+using the inverse of the second, is a definable automorphism of
+the $K_0$-reduct, hence preserves the additional symbol.
+The fixed map therefore works for every symbol.
+
+Enlarge the obstructing finite reduct by the symbols used to
+define $R$ and add $R$ as a defined relation. Take $S$ to be
+the complete theory of the home model with the finite tuple of
+presentation parameters named. For each graph formula, failure
+of all parameters to define an isomorphism on the finite reduct
+$K$ is a first-order sentence in $S$. The facts that the two
+full structures are models of $T$ and that the interpretations
+and round trips work are first-order schemes. The assumptions
+of Section~\ref{classify} follow. By Proposition~\ref{noniso}
+we obtain a model of $S$ in the original universe whose two
+interpretations are nonisomorphic even on $K$. This contradicts
+$\MT(T)$ for the full structures.
+\end{proof}
+
+\begin{remark}
+The construction uses no choice principle in the original universe.
+The chain analyzed in $W$ is indexed up to $\omega_1^W$, which
+need not be the actual $\omega_1$. The original index set includes
+every real code rather than a selected code for each ordinal.
+Consequently the result concerns arbitrary domains. It makes no
+claim that testing only well-orderable models suffices in $\ZF$.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{fv}
+H.~Friedman and A.~Visser,
+\href{https://doi.org/10.1017/S1755020325100920}{When bi-interpretability
+implies synonymy}, \S3.
+\bibitem{glazer}
+E.~Glazer, \emph{Semantic Tightness under the Continuum Hypothesis},
+manuscript, July 2026.
+\bibitem{countable}
+\emph{Countable signatures and semantic tightness}, companion
+note, 22 December 2026.
+\bibitem{svc}
+\emph{Semantic tightness when choice is forceable}, companion
+research draft, 22 December 2026.
+\bibitem{without}
+\emph{Semantic tightness without the continuum hypothesis},
+companion research draft, 22 December 2026.
+\bibitem{ms}
+A.~H. Mekler and S. Shelah,
+\href{https://shelah.logic.at/files/198148/375.pdf}{Some compact
+logics --- results in ZFC}, Theorem~3.1.
+\end{thebibliography}
+\end{document}

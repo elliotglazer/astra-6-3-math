@@ -1,0 +1,508 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.06in]{geometry}
+\usepackage[bookmarks=false,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\acl}{acl}
+\DeclareMathOperator{\dcl}{dcl}
+\DeclareMathOperator{\tp}{tp}
+\DeclareMathOperator{\cf}{cf}
+\newcommand{\ST}{\mathrm{ST}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\restr}{\upharpoonright}
+\newcommand{\la}{\lambda}
+\newcommand{\ka}{\kappa}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{\bfseries Semantic tightness without the continuum hypothesis}
+\author{Research draft}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In ZFC, for a consistent conceptual theory in a finite language with
+no finite models, strong semantic tightness is equivalent to moderate
+semantic tightness on models of size $\aleph_1$. It suffices that one
+parameter-free formula on the home sort realize all finite incidence
+patterns. We construct a pair of nonisomorphic models at $\aleph_2$
+under auxiliary diamond principles. Finitely many sparse colors identify
+the points of stationarily many stages in a uniform infinitary sense.
+Representing the colors by incidence columns allows a tree of restrictions
+to be specialized after a collapse. An iteration of countable
+$\omega$-models gives the required pair in the original universe.
+\end{abstract}
+
+\section{The statement and the reduction}
+
+Interpretations are finite dimensional, allow definable quotients and
+may use parameters. A presented bi-interpretation gives a model $M$,
+an interpreted structure $I(M)$, a reverse interpretation and definable
+isomorphisms for the two composites. For a theory $T$, write $\ST(T)$
+if in every such presentation between models of $T$ there is an
+isomorphism $I(M)\to M$ definable with parameters in $M$. Write
+$\MT(T)$ if any two bi-interpretable models of $T$ are isomorphic,
+and $\MT_{\aleph_1}(T)$ for the restriction to pairs of models of
+cardinality $\aleph_1$.
+
+\begin{theorem}\label{thm:main}
+Assume $\ZFC$. Let $T$ be a consistent first-order theory in a finite
+language, all of whose models are infinite. Suppose there is a
+parameter-free formula $R(x;\bar y)$ with one home-sort variable $x$
+such that in each model of $T$, for every pair of disjoint finite
+sets $A,B$ of points there is a tuple $\bar b$ with
+\[
+      R(a;\bar b)\quad(a\in A),\qquad
+      \neg R(b;\bar b)\quad(b\in B).
+\]
+Then
+\[
+           \ST(T)\quad\Longleftrightarrow\quad\MT(T)
+              \quad\Longleftrightarrow\quad\MT_{\aleph_1}(T).
+\]
+In particular this holds for conceptual theories without finite models
+and for the direct strong-independence envelopes of \cite{draft}.
+\end{theorem}
+
+Indeed in a conceptual theory, the object-direct interpretation of
+adjunctive class theory gives a column for every finite subset by
+adjoining one object at a time. In a direct strong-independence envelope
+one pads the smaller side of a finite prescription to equalize the
+sizes. A column represented by an equivalence class can be evaluated on
+representatives, giving invalid tuples the empty trace. No coding of
+pairs of home points by single home points is assumed.
+
+\begin{proposition}\label{prop:reduction}
+If $\ST(T)$ fails, there is a complete countable theory $S$ in the
+language of $T$ with finitely many constants, and a fixed presentation,
+such that for every $M\models S$ the original reduct and $I(M)$ are
+bi-interpretable models of $T$ and no isomorphism between them is
+definable in $M$ with parameters.
+\end{proposition}
+\begin{proof}
+Take the complete theory of a witness with all presentation parameters
+named, choosing representatives of imaginary parameters. The
+interpretations, the translations of the axioms, and the requirements
+on the two composite maps are first-order schemes. For each candidate
+graph formula there is a single first-order sentence saying that no
+tuple of parameters makes it an isomorphism. This is where the finiteness
+of the signature of $T$ is used.
+\end{proof}
+
+Fix these data. In a definitional expansion by finitely many imaginary
+sorts write $P_0(M)$ for the original reduct and $P_1(M)$ for $I(M)$.
+Write $R_i$ for the test $R$ evaluated on $P_i$. We use $P_i$
+both for the structure and for its set of points. Isomorphisms of the
+two $T$-structures transport columns by acting on the parameter tuple.
+Definability in the expanded sorts gives definability in the home model
+by pulling graphs back to representatives. Countable saturation passes
+to these sorts by the same translation.
+
+The proof has two parts. The first uses a construction at two
+successive uncountable cardinals, following the indiscernible sequences
+of \cite[\S1]{shelah72}. At some stages we prevent one proposed
+isomorphism from extending. At others we code finitely many colors that
+recover a comparison between two copies of the stage. The two tasks
+are compatible because the positive parts of the colors are small on
+every earlier stage. The second part reduces the size of the models.
+The comparisons restrict the possible graphs to a tree which continues
+to list every relevant graph after forcing and in the final transfer.
+We never require a model of size $\aleph_1$ to realize every countable
+incidence pattern.
+
+\section{A local obstruction to extension}\label{sec:local}
+
+In this section $M\models S$ is saturated of cardinality
+$\lambda=\aleph_1$, and $\pi:P_1(M)\to P_0(M)$ is an isomorphism
+of $T$-structures. Types, algebraic closures and indiscernibility
+are taken in the full model with its named parameters and imaginary
+sorts. We work with countable elementary submodels $A\preccurlyeq M$
+which are closed under $\pi$ and $\pi^{-1}$ on the relevant sorts.
+Such submodels are obtained by closing under these two maps as well
+as taking elementary hulls. We write $P_i$ for $P_i(M)$.
+
+\begin{lemma}[First-order definability]\label{lem:fo}
+If membership in the graph of $\pi$ depends only on the complete
+type of a pair over $A$, then $\pi$ is first-order definable with
+parameters in $M$.
+\end{lemma}
+\begin{proof}
+We give the argument of \cite[Claim 1.9.1]{shelah72} for this setting.
+For each $y\in P_1$, the type of $\pi(y)$ over $A,y$ has just
+one realization. By countable saturation some finite part defines it
+uniquely. The same holds in the reverse direction. Combining the two
+formulas and imposing uniqueness in each direction gives a partial
+$A$-definable injection $f$ carrying $y$ to $\pi(y)$. Homogeneity and
+the hypothesis imply that $f$ agrees with $\pi$ on all realizations
+of $p=\tp(y/A)$.
+
+Suppose that no formula of $p$ gives a neighborhood on which $f$ works.
+Choose distinct $y_n$ in its domain whose types converge to $p$ and
+with $f(y_n)\ne\pi(y_n)$. At each choice the finitely many previously
+used types can be excluded. By injectivity on both sides, thinning
+leaves the two sequences of values disjoint. Saturation and finite
+independence give a column on $P_0$ containing all $f(y_n)$ and none
+of the $\pi(y_n)$. Pull this column back by $\pi$ to a column on
+$P_1$. The type $p$ together with membership of $f(y)$ in the first
+column and nonmembership of $y$ in the second is finitely satisfiable,
+hence realized, a contradiction. The resulting neighborhoods cover
+the complete type space over $A$ since $M$ is saturated. A finite
+subcover supplies a single first-order definition.
+\end{proof}
+
+\subsection{Prescriptions and indiscernibles}
+Write $\bar c$ for a tuple of variables for a column of $P_0$.
+A prescription is a finite partial function from $P_0$ to $2$, read
+as a conjunction of literals $R_0(x;\bar c)$ or their negations.
+We also allow countably many auxiliary variables $\bar d$, only
+finitely many in each formula.
+
+\begin{definition}
+A formula $\psi(\bar c,\bar d)$ with parameters in $M$ is
+\emph{big} if for each $n<\omega$ there is a finite $F_n\subset P_0$
+such that $\psi$ is realizable with every prescription of size at most
+$n$ off $F_n$. A partial type is big if every finite conjunction is big.
+\end{definition}
+
+This is the finite-pattern notion of \cite[Definition 4.5]{shelah107}.
+The nonbig formulas form an ideal. If two formulas fail the test
+at $m$ and $n$, respectively, then outside any prescribed finite
+set one can first choose an obstruction to the first formula and
+then a disjoint obstruction to the second. Their union excludes the
+disjunction at $m+n$. Consequently a big partial type can be extended
+by one of $\theta,\neg\theta$ remaining big. Otherwise a finite
+conjunction from the type would be nonbig. Increasing unions preserve
+bigness.
+
+We record three facts about this definition.
+\begin{enumerate}
+\item For parameters in an elementary submodel $A$, the finite
+exceptional sets can be chosen in $A$. For each fixed $n$ the existence
+of witnesses of any specified finite size is first-order.
+\item A finite tuple of points outside $\acl(D)$, $D$ countable,
+has translates under automorphisms over $D$ avoiding any prescribed
+finite set. Induct on the length. Choose infinitely many translates
+with pairwise disjoint prefixes of length one less. If the last
+coordinates have infinite range, some translate works. Otherwise
+pass to a subsequence with the same last coordinate and move that
+coordinate off the forbidden set by one automorphism. The prefixes
+remain disjoint. By saturation and homogeneity one can avoid a
+countable set as well.
+\item If a big type has parameters in a countable $D$, one can add
+any prescribed finite pattern off $\acl(D)$ and retain bigness.
+In fact a big formula over $D$ allows any finite prescription outside
+$\acl(D)$ by moving its domain off the appropriate exceptional set
+and moving back. Conversely, if a formula admits all prescriptions
+off a countable set, it is big. Otherwise for some $n$ there are
+bad prescriptions of size at most $n$ off every finite set. Fix
+a size and sign pattern that works off every finite set, using that
+there are only finitely many possibilities. Saturation gives a bad
+prescription off the whole countable set. Apply this criterion to
+each finite conjunction after adjoining the new literals.
+\end{enumerate}
+
+\begin{lemma}[Preserving a row]\label{lem:row}
+Suppose $p(\bar c,\bar d)$ is big over a countable elementary $A$
+and $Y=(t_j:j<\omega)$ is an $A$-indiscernible sequence in $M$.
+One may add to $p$ the assertion that $Y$ is indiscernible over
+$A,\bar c,\bar d$, retaining bigness. One may simultaneously impose
+a finite prescription at each $t_j$, provided the prescriptions are
+defined uniformly over $A,t_j$, have pairwise disjoint domains and
+are supported outside $A$.
+\end{lemma}
+\begin{proof}
+Take a finite test involving $m$ positions and a further arbitrary
+prescription $\sigma$ off $\acl(A,Y)$. Take a finite initial segment
+of $Y$ long enough for the finite Ramsey theorem applied to the
+finitely many formulas of the test and the desired length $m$.
+For every increasing placement of the $m$ positions in that segment,
+choose an automorphism over $A$ making the placement. After composition
+with an automorphism fixing $A$ and the placed positions, the image of
+$\operatorname{dom}\sigma$ can avoid all the row prescriptions in
+the finite segment as well as the images chosen for earlier placements.
+Indeed each point is nonalgebraic over $A$ and the placed positions.
+Together all these images of $\sigma$ and the row prescriptions form
+a finite prescription off $A$. Realize it with the finite part of $p$.
+
+Ramsey's theorem now gives a homogeneous placement for the required
+formulas with the chosen values of $\bar c,\bar d$. Pull back by the
+inverse of the automorphism chosen for that placement. This preserves
+the finite part of $p$, realizes $\sigma$, and gives the required
+indiscernibility tests and uniform prescriptions at the original
+positions. The countable-exception criterion proves bigness.
+\end{proof}
+
+We use the following elementary observation about coheirs. If two
+finite tuples have the same type over $A\preccurlyeq M$, there is a
+common infinite tail in $M$ which makes either tuple followed by that
+tail indiscernible over $A$. Extend their common type to a type over
+$M$ finitely satisfiable in $A$ by taking an ultrafilter on tuples
+from $A$ extending the traces of its formulas. This type is invariant
+under automorphisms fixing $A$. Recursively realize its restrictions
+over $A$, both initial tuples, the previous choices and any prescribed
+countable set. Indiscernibility follows by induction on tuple length
+from invariance. We may include the algebraic closures of these
+parameter sets at each step. For an entry $t$ so chosen over an
+algebraically closed set $D\supseteq A$, one has
+\[
+                   \acl(A,t)\cap D=A.
+\]
+Indeed if $e\in D$ is algebraic over $A,t$, the formula witnessing
+this with its finite bound has a witness $t'$ from $A$ in place of
+$t$ by finite satisfiability, whence $e\in\acl(A)=A$.
+The same argument with extra parameters $D_0\subseteq D$ gives
+$\acl(D_0,A,t)\cap D=\acl(D_0,A)$. In particular a point outside
+$\acl(A,t_0)$ can be kept outside the algebraic closure of $A$ and
+an entire row beginning with $t_0$, by including the point in the
+sets over which the tail is chosen.
+
+\begin{lemma}[Splitting a proposed isomorphism]\label{lem:split}
+Suppose that $\pi$ is not parameter-definable in $M$. For every big
+countable $p(\bar c,\bar d)$ over $A$ there is a big countable extension
+and a row $(y_j:j<\omega)$ of points of $P_1$ in $M$ such that the
+extension makes the row indiscernible over $A,\bar c,\bar d$ and
+requires
+\[
+                R_0(\pi(y_0);\bar c)\ \not\longleftrightarrow\
+                R_0(\pi(y_1);\bar c).
+\]
+\end{lemma}
+\begin{proof}
+Suppose first that $x=\pi(y_0)\notin\acl(A,y_0)$. Choose a coheir
+row $Y$ beginning with $y_0$ keeping $x$ outside $\acl(A,Y)$.
+The points are distinct, since $y_0\notin A$. Apply
+Lemma~\ref{lem:row}. If $\pi(y_1)$ is outside $\acl(A,Y)$ as well,
+prescribe the two opposite bits together. Otherwise decide its bit
+by the ideal property and then give $x$ the other bit. The new
+parameter $\pi(y_1)$ in the latter case does not enlarge the
+algebraic closure.
+
+Thus suppose $\pi(y)\in\acl(A,y)$ for all $y$. By
+Lemma~\ref{lem:fo} there are pairs
+\[
+    (y,x)\equiv_A(y',x'), \qquad x=\pi(y),\qquad x'\ne\pi(y').
+\]
+All entries are outside $A$ by closure under $\pi$ and $\pi^{-1}$.
+Choose a common coheir tail of pairs beginning with $(u,v)$ as above.
+If $\pi(u)\ne v$, use the row beginning with $(y,x),(u,v)$.
+If $\pi(u)=v$, use the row beginning with $(y',x'),(u,v)$.
+In either case, writing the pairs as $(y_j,x_j)$, exactly one of
+the first two satisfies $x_j=\pi(y_j)$. The sets $\acl(A,y_j)$
+meet pairwise in $A$.
+
+At the incorrect position $k$, take a finite $A,y_k$-definable set
+containing $x_k$ and $\pi(y_k)$, deleting all of its finitely many
+members in $A$. Use its defining formula at every $y_j$ to get
+finite sets $D_j$. These are disjoint, avoid $A$, and contain $x_j$,
+by indiscernibility and the intersection property. Prescribe the
+value one at $x_j$ and zero on $D_j\setminus\{x_j\}$.
+Lemma~\ref{lem:row} applied to the row of pairs gives the desired
+extension. Its first-coordinate row has opposite bits at the two
+actual images, as required.
+\end{proof}
+
+\section{Preserving the obstructions}\label{sec:preserve}
+
+Continue to put $\la=\aleph_1$ and assume CH for the construction.
+We use a stationary set $E\subseteq\la$ for each obstruction.
+An array consists of rows
+\[
+          Y_i=(y_{i,j}:j<\omega)\quad(i\in E)
+\]
+of points of $P_1$. Call the array \emph{preserved} in $M$ if
+for each finite tuple $b$ of $M$ the row $Y_i$ is indiscernible
+over $b$ for all $i$ in $E$ intersected with some club of $\la$.
+This is the strong nonseparation device of
+\cite[Definition 1.5]{shelah72}. When the array is introduced for a
+map $\pi$ on an earlier model, one column $\bar c$ splits the
+$\pi$-images of the first two points for $i$ in $E$ intersected
+with a club. Preservation rules out every subsequent isomorphism
+extending $\pi$, since pulling $\bar c$ back would distinguish the
+first two points on one of the rows indiscernible over its pullback.
+
+We always have at most $\la$ earlier arrays at a given step and their
+stationary sets have pairwise nonstationary intersection. They can be
+assigned disjoint sets of indices modulo the nonstationary ideal.
+Enumerate the arrays in order type at most $\omega_1$ and remove from
+each set its intersection with the union of the preceding sets.
+Only countably many nonstationary sets are removed at any one step.
+The original stationary sets remain the bases for future steps.
+
+If $(A_i:i<\la)$ is a continuous increasing cover of $M$ by
+countable elementary submodels, then for each preserved array
+$Y_i$ is indiscernible over $A_i$ on a club relative to its
+stationary set. To see this, intersect the clubs for the countably
+many finite tuples in each $A_j$ and take the diagonal intersection
+over $j$. At limit indices this suffices. Preservation passes to a
+union of an elementary chain, since every finite parameter tuple occurs
+at some stage.
+
+\begin{lemma}[Ordinary extensions]\label{lem:thick}
+Let $M$ have size $\la$ and preserve all earlier arrays. There is a
+saturated $N\succcurlyeq M$ of size $\la$ preserving them in which
+every type of a finite tuple over a countable subset of $M$, with
+each coordinate nonalgebraic over that subset, has a realization
+with all coordinates outside $M$.
+\end{lemma}
+\begin{proof}
+For one type, extend it to a complete type over a countable elementary
+submodel $B$ containing its parameters so as to avoid $B$ in each
+nonalgebraic coordinate. Finite satisfiability of these inequalities
+follows by simultaneous avoidance in a saturated elementary extension.
+Take an ultrapower of $M$ over a countable index set of tuples from
+$B$ using an ultrafilter extending the traces of this type. The
+coordinate projections realize it and cannot equal a constant from
+$M\setminus B$. This construction also realizes arbitrary types when
+no avoidance is required.
+
+Every finite tuple of parameters in the ultrapower is represented
+by functions with countable joint range. Intersect the clubs for
+these countably many tuples in the old model. By {\L}o\'s's theorem
+the same rows are indiscernible over the new tuple on the resulting
+relative club. Take a size-$\la$ elementary submodel containing the
+old model and the required tuple. By CH there are at most $\la$
+types over countable subsets of a given stage. Realize them one by
+one, then repeat this procedure through $\la$ rounds, taking unions
+at limits. In the first round for types over $M$ insist on avoiding
+all of $M$ whenever required, using the current model in the
+ultrapower construction. Every countable parameter set in the final
+union occurs in one round.
+\end{proof}
+
+\begin{lemma}[Introducing an obstruction]\label{lem:kill}
+Let $M$ be saturated of size $\la$ and $\pi:P_1(M)\to P_0(M)$
+a nondefinable isomorphism. Given a new stationary set $E$ almost
+disjoint modulo the nonstationary ideal from the old sets, there is
+an elementary extension of size $\la$ preserving all the arrays and
+introducing a preserved array on $E$ and a column splitting its
+$\pi$-images on a relative club. The new rows lie in $M$.
+\end{lemma}
+\begin{proof}
+Disjointify the assignments including $E$. Build an increasing
+continuous sequence of countable big partial types $p_i$ in the
+column variables $\bar c$ and auxiliary variables, with parameters in
+a continuous increasing cover $A_i\preccurlyeq M$ closed under both
+maps. Start with the empty type. At index $i$ assigned to an old row,
+if that row is indiscernible over $A_i$, impose its indiscernibility
+over $A_i,\bar c$ and all auxiliary variables introduced so far,
+using Lemma~\ref{lem:row}. If the row fails the test, do nothing.
+For each old array the omitted indices are nonstationary by the
+diagonal intersection argument. At an index assigned to $E$ apply
+Lemma~\ref{lem:split} instead and record the new row. Fill the
+unused positions of the new array arbitrarily.
+
+After the row step, add witness variables for all existential
+formulas over $A_i$ and the current variables. Each new requirement
+has the form
+\[
+                 (\exists w\,\varphi(w,\bar u))
+                    \longrightarrow\varphi(d,\bar u)
+\]
+with $d$ fresh, so any values of the old variables permit these
+requirements and bigness is preserved. Include all new parameters
+and row entries in $A_{i+1}$, as well as the next element of $M$.
+At the end realize the union in an elementary extension. The old
+elements and the values of all variables form an elementary
+submodel by the witness requirements. Every finite tuple used to
+test preservation is covered from some index on. The assertions about
+the new array follow from the splitting step.
+\end{proof}
+
+\subsection{Representing sparse predicates by columns}
+
+The next lemma permits positive prescriptions on an uncountable
+set without undoing any of the preceding obstructions.
+
+\begin{lemma}\label{lem:sparseinsert}
+Suppose $M$ is saturated of size $\la$ and is the union of an
+increasing chain $(N_\xi:\xi<\la)$ of elementary submodels.
+Each earlier array is contained in some $N_\xi$. Suppose the
+subsets $D_1,\ldots,D_m$ of $P_0(M)$ satisfy
+\[
+                 |D_j\cap N_\xi|\leq\aleph_0
+                     \qquad(j\leq m,\ \xi<\la).
+\]
+Then $M$ has a size-$\la$ elementary extension preserving all
+earlier arrays and containing tuples $\bar c_j$ with
+$R_0(-;\bar c_j)\cap P_0(M)=D_j$ for every $j$.
+\end{lemma}
+\begin{proof}
+Let $D=\bigcup_{j=1}^m D_j$. Disjointify the old assignments,
+and at an assigned index $i$ write $Y_i$ for its row. Choose a
+continuous elementary cover $(A_i:i<\la)$ by countable submodels
+with $Y_i\subseteq A_{i+1}$. Retain each assignment on a relative
+club on which
+\begin{equation}\label{eq:protect}
+    Y_i\text{ is indiscernible over }A_i,\qquad
+    D\cap\acl(A_i,Y_i)\subseteq A_i .
+\end{equation}
+For the second assertion, fix an old array contained in $N_\xi$.
+For each $j$, the set $D\cap\acl(A_j,N_\xi)$ is countable since
+$A_j\cup N_\xi$ is contained in some later $N_\eta$.
+It is contained in $A_{f(j)}$ for some $f(j)<\la$. Take limit
+closure points of $f$ and use finite character of algebraic closure.
+
+Skolemize the original expanded first-order language, choosing
+witness functions for all formulas of that language. The new
+functions need not have any preassigned values on $M$. Require the
+elementary diagram of $M$ in its old language, the prescribed
+traces, and indiscernibility of each retained $Y_i$ in the
+Skolemized language over $A_i$ and all $\bar c_j$. The Skolem
+hull of $M$ and the columns in any realization is sufficient, since
+each finite tuple in it is given by terms with finitely many old
+parameters. We prove finite satisfiability in expansions of $M$
+itself.
+
+More precisely, take a finite list of row tests and a finite list
+of consistent signed column requirements on old points.
+For each tested index $i$ require of every positive point $a$ in
+that list that
+\begin{equation}\label{eq:freepositive}
+                 a\in A_i\quad\text{or}\quad
+                 a\notin\acl(A_i,Y_i).
+\end{equation}
+This holds for the original list by \eqref{eq:protect}. We prove
+the assertion for arbitrary such finite lists by induction on the
+number of rows. With no rows, finite independence for each column
+suffices, and the Skolem functions may then be chosen arbitrarily
+subject to their witness axioms.
+
+Let $i$ be the largest tested index. Take the finite segment of
+$Y_i$ used in the tests and a longer finite segment $L$ large enough
+for Ramsey's theorem for all these tests. For each increasing placement
+of the former segment into $L$, take an automorphism of the old
+structure over $A_i$ inducing it. We claim that the automorphisms can
+be chosen so that all images of the signed list are consistent
+together. To see this, after each placement compose with an
+automorphism over $A_i$ and the placed segment. Move simultaneously
+all images of listed points nonalgebraic over this base off
+$\acl(A_i,L)$ and off all preceding finite lists of images, using
+countable avoidance. Images algebraic over this base already lie in
+$\acl(A_i,L)$. By \eqref{eq:freepositive}, every positive point is
+either fixed in $A_i$ or belongs to the moved group. Thus an
+algebraic negative image cannot coincide with a moved positive
+image from any placement. Positive points fixed in $A_i$ cause no
+conflict since the maps fix $A_i$. The moved groups for distinct
+placements are disjoint. This proves the claim separately for each
+column, even when the colors overlap.
+
+The enlarged list still satisfies \eqref{eq:freepositive} for all
+earlier tested indices $j$. In fact $A_j\cup Y_j\subseteq A_i$,
+and each map fixes $A_i$ pointwise. By induction realize the enlarged
+list and the earlier tests in a Skolem expansion of $M$. Find a
+homogeneous placement in $L$ for the last row's finite tests in
+this expansion with the chosen column parameters. Pull back the
+columns and the entire Skolem expansion along the automorphism for
+that placement. It fixes all earlier tested parameters and rows.
+It therefore gives the desired realization of the original finite
+test. Compactness and the hull argument finish the proof.
+\end{proof}
+
