@@ -1,0 +1,99 @@
+{
+  "sha256": {
+    "D1": "8a5b01b7bdd35272b9f647a1d9deada54353888d39781d76325e516b87d08fe0",
+    "D2": "18b72a11a1e0b9fd6fa7e0892e57eb43d0ecc4fb030562138e8e6bc5b2d2c70b",
+    "R1": "f0d3cb91949d455cf2ce122a97c5d21d185a14e21562f3fc0f8033eef3eafdeb"
+  },
+  "R1_to_D2": [
+    {
+      "line": 2330,
+      "remove": 2,
+      "insert": [
+        "It is \\(\\Sigma_1\\) by totality and uniqueness on the ordinals."
+      ]
+    },
+    {
+      "line": 1473,
+      "remove": 3,
+      "insert": [
+        "two components would then decide membership the same way,",
+        "since any incompatible decisions on opposite sides could be",
+        "combined. The common value would belong to the common model."
+      ]
+    },
+    {
+      "line": 1464,
+      "remove": 3,
+      "insert": [
+        "extension, of cardinality \\(\\Lambda\\) there and in \\(U^*_0\\)."
+      ]
+    },
+    {
+      "line": 1185,
+      "remove": 4,
+      "insert": [
+        "The moved witness has the same rank bound. It is therefore dense",
+        "below \\(p\\) to have a witness within this bound. A rank segment"
+      ]
+    },
+    {
+      "line": 1181,
+      "remove": 2,
+      "insert": [
+        "and hence its prefix \\(p\\). The selected condition can be moved"
+      ]
+    },
+    {
+      "line": 555,
+      "remove": 3,
+      "insert": [
+        "The group acts weakly homogeneously. Given two raw conditions,"
+      ]
+    },
+    {
+      "line": 228,
+      "remove": 2,
+      "insert": [
+        "The ground model is \\(L\\). Cardinal arithmetic and all choices of"
+      ]
+    },
+    {
+      "line": 147,
+      "remove": 3,
+      "insert": [
+        "Here terms serve only as names of elements. Require extensionality,"
+      ]
+    },
+    {
+      "line": 93,
+      "remove": 3,
+      "insert": [
+        "pointwise. Its transitive collapse fixes \\(\\lambda\\) and \\(p\\)."
+      ]
+    },
+    {
+      "line": 58,
+      "remove": 2,
+      "insert": [
+        "\\title{Defining the power set from the first\\\\ uncountable ordinal}",
+        "\\author{ChatGPT}"
+      ]
+    },
+    {
+      "line": 45,
+      "remove": 0,
+      "insert": [
+        "\\newcommand{\\eqfin}{=^{*}}"
+      ]
+    }
+  ],
+  "D2_to_D1": [
+    {
+      "line": 2350,
+      "remove": 0,
+      "insert": [
+        "\\href{https://arxiv.org/abs/1811.10977}{arXiv:1811.10977}."
+      ]
+    }
+  ]
+}
