@@ -1,0 +1,271 @@
+ Amorphous atoms and the genericity of HOD over the pure kernel
+
+
+
+                                                Abstract
+         The pure kernel of a universe with atoms can forget a proper class of ordinal information
+      recoverable from its membership structure. We construct an example with an amorphous set of
+      atoms by coding at increasing ranks over an auxiliary set of atoms and recovering these atoms as
+      simple factors of a group of permutations modulo finite changes. For strictly amorphous atoms
+      a dichotomy between pure labels and finite supports gives the opposite result.
+
+
+1    Statement and conventions
+An infinite set is amorphous if every subset is finite or cofinite. It is strictly amorphous if, in
+addition, in every partition into finite blocks all but finitely many blocks are singletons. We use ZFA
+with Foundation, without Choice. Write W = WFM for the sets whose transitive closures, including
+the starting objects, contain no atoms. In particular HODW is computed using quantification over
+W.
+Theorem 1. Relative to the consistency of ZF, there is a model M of ZFA whose atoms form an
+amorphous set, with HODW = L and HODM a proper class forcing extension of L which is no
+set-forcing extension of L. If the set of atoms is strictly amorphous, ZFA proves that HODM is a
+set-generic extension of HODW , allowing trivial forcing.
+   Every internal transposition extends by recursion to an automorphism of the universe. Con-
+sequently no individual atom of an infinite set of atoms is OD, and every HOD object is pure.
+Relativizing definitions to the pure kernel gives HODW ⊆ HODM .
+
+
+2    Strict amorphousness
+First suppose the atoms A admit a bijection with a pure set S. In W interpret the cumulative
+hierarchy with tagged atoms labeled by S. Recursion using the bijection gives an isomorphism with
+M , acting canonically on the pure kernel. Every set of ordinals OD in M is therefore definable in
+W from S and ordinals.
+    Here is the bounded-parameter version of Vopěnka forcing needed in this argument. Fix θ with
+S ∈ VθW . In W code the nonempty OD subsets of Vθ by their least ordinal definition codes and
+order them by inclusion. The collection of codes and order are OD sets of ordinals or ordinal tuples,
+so the poset belongs to HODW . The conditions containing S form a generic filter there: for an
+OD-coded dense set the union of its represented subsets covers Vθ , since any nonempty complement
+would be an OD condition. For each definition from S of a subset of an ordinal, the ground model
+contains the sequence of codes of the truth sets of its individual membership questions (with a
+special code for the empty set). The generic filter hence computes the defined subset. Coding
+HOD objects by well-founded ordinal relations places HODM inside this set-generic extension. The
+intermediate-model theorem for ZFC now gives the assertion.
+
+                                                     1
+    Suppose henceforth that A does not inject into any pure set. Every map from A to a pure
+set has finite image: otherwise its fibers are finite, strictness makes them almost all singletons,
+and finitely many exceptional points can be labeled separately. The same observation applies after
+deleting finitely many points.
+
+Lemma 2. Every relation on injective n-tuples of atoms with values in a pure set (that is, every
+pure-valued function on those tuples) is invariant under finitary permutations fixing some finite set
+pointwise.
+
+Proof. Induct on n. At arity one the finite image has a cofinite fiber. For the induction step take
+sections at the first atom a, on the remaining atoms. By induction each section has a least finite
+support Ea in the complement of a. Two supports have supporting intersection: the point stabilizers
+of the two supports generate the stabilizer of their intersection among finitary permutations, as is
+seen by factoring transpositions using a fresh point. This gives existence of the least support by
+minimizing its size.
+    The sizes of Ea are uniformly bounded by the finite-image observation. Draw edges from
+a to Ea . Vertices of infinite indegree have cofinite indegree; their number is bounded by the
+uniform outdegree, by intersecting finitely many cofinite sets. Delete these vertices. The remaining
+undirected graph is locally finite. Each connected component is finite: otherwise the finite distance
+spheres about a vertex would give disjoint infinite unions of even and odd spheres. Strictness
+applied to its components shows that only finitely many edges survive. Enlarge the deleted finite
+set D to contain their endpoints. For a ∈  / D, Ea ⊆ D. Such a section is described by its table of
+values on equality patterns over D ∪{a}, treating a as a distinguished slot. Fix a finite enumeration
+of D. These tables are pure and the table is constant off a finite set. Add the exceptions, and
+the supports of the finitely many sections at the distinguished or exceptional points. The resulting
+finite set supports the whole function.
+
+    For clarity, the finite-support conclusion extends to arbitrary ranks as follows. Use pure expres-
+sion trees of finite arity. Leaves select an argument atom. A set constructor of arity n lists a pure
+set of pairs consisting of a child expression and an equality pattern between its argument tuple and
+the n current arguments. Its value collects all child values on tuples realizing the indicated patterns.
+All trees are well-founded. Pure sets themselves have constant expressions by rank recursion.
+    Induct on rank to represent any set x. By Collection applied to its elements, the ranks of the
+pure expressions needed to represent members are bounded by an ordinal. Take all expressions
+below a sufficiently large such bound. For each arity n, send an injective tuple to the pure set
+of those arity-n expressions in the bound whose values belong to x (repeated coordinates can be
+identified in the syntax). The lemma supplies a least finite support for each table. The union of this
+sequence of finite supports is finite, since otherwise successive nonempty increments would split A
+into two infinite subsets. Relative to an enumeration of the union, membership thus depends only
+on the expression and equality pattern. Listing the successful pairs yields a pure expression for x.
+    Evaluate these same expressions in W on an infinite formal atom set, say ω with atom tags.
+Quantify only over expression values there. Equality and membership of values agree across the
+two evaluations on matched finite tuples: recursively match each child tuple by its equality pattern,
+in both directions, and apply extensionality, distinguishing leaves from sets. This induction is on
+the ranks of the compared expressions. Induction on formulas now gives agreement, since a witness
+has an expression and only finitely many argument atoms need matching. Pure constants match
+canonically. The interpretation in W is parameter-free. In particular an ordinal definition of a set
+of ordinals over M translates to one over W . Ordinal coding of HOD finishes the strict case.
+
+
+
+                                                   2
+3    The background class generic
+Start over L with the Easton-support product adding one Cohen subset at each infinite regular
+cardinal, using conditions of size less than the cardinal at each coordinate. Denote its generic, coded
+using the constructible well-order as an ordinal predicate, by C, and the extension by W = L[C].
+We work with the accompanying classes definable from the generic and ground classes. The usual
+Easton factorization gives ZFC and the class forcing theorem (progressive closure); coordinate bit
+flips give weak homogeneity. Thus HODW = L. There are fresh subsets of arbitrarily large regular
+κ: each added Cohen subset of κ has every proper initial segment in L. No forcing in L of size
+λ < κ adds such a subset. Indeed for each initial segment choose a condition of the generic deciding
+it; one condition occurs unboundedly often, and its forced bits reconstruct the entire subset in L.
+Thus W is no set-forcing extension of L.
+
+
+4    A hierarchy over auxiliary atoms
+Over W take a countably infinite external stock B of distinct atoms. All size computations in the
+construction are external, in W . Write V0 (B) = B, Vr+1 (B) = Vr (B) ∪ P(Vr (B)), taking unions at
+limits. Choose in W recursively
+
+     αi = sup(rj + 2),   ri = ω · (αi + 2),   χi = max(ℵ0 , |i|, |ri |, sup µj ),   µi = (ℶri +2 (χi ))+ .
+          j<i                                                           j<i
+
+Here the beth iteration starts at χi . This recursion is definable in the pure kernel.
+    At height α the live nodes Iα are pairs (b, f ), with b ∈ B and f : α → ω finitely supported,
+ordered by restriction. Each has countably many live children. At height αi for i ∈ C attach to
+each live node countably many terminal children of each color ξ < µi . Write Jβ for all nodes of
+height β. Force by finite partial binary functions on the class of coordinates (s, t) with s ∈ Jβ+1
+and t ∈ Iβ . Use set-sized names, with the following symmetries: root permutations, permutations
+of siblings of the same kind and color (extended by preserving subsequent coordinates), and finite
+bit flips. Finite products suffice. A finite node support fixes its nodes and prohibits flips in their
+rows. These subgroups generate a normal filter: conjugating by a finite flip introduces only finitely
+many column and row endpoints, which can be added to the support. Use hereditarily symmetric
+names, with check atoms transformed by root permutations. Denote the interpreted universe by
+N.
+    At height zero put xb = b. At a successor node s use the row Ys = {xt : G(s, t) = 1} and let
+xs be its class modulo finite symmetric difference inside the set of preceding live objects. The raw
+row is supported by s; the class transforms exactly by the node action even under flips. At limits
+use the sequence of ancestor objects. Objects at each height are distinct: at successors the dense
+requirements for two rows to disagree at arbitrarily many columns give this by induction; at limits
+distinct paths separate earlier. The sets of objects of any fixed height and color, and the color map
+on terminal objects, are symmetric. With ordinal indices represented in the hierarchy over B, the
+successor construction costs at most three power-set steps and sequence formation at a limit costs
+finitely many steps above a bound for the ancestors and indices. Induction gives rank less than
+ω · (β + 1) at height β (at a limit use the bound ω · β). In particular the colored successor objects
+at αi + 1 belong to Vri (B).
+
+
+
+
+                                                   3
+5    Localization and the axioms
+Call a name local through η if its entire name uses forcing coordinates and nodes through η and
+admits supports there hereditarily. The following argument concerns an invariant local domain
+with an invariant set D of local potential element names. For a symmetric subset name z with
+support F and d ∈ D, consider the question d ∈ z. In a protected successor row s ∈ F strictly above
+η + 1, mark the columns of its height minus one that are ancestors of members of F (including the
+member itself when heights agree). This gives a finite set K of exceptional coordinates independent
+of d.
+     Two conditions agreeing on overlaps through η + 1 and on overlaps in K cannot force opposite
+answers. To see this, fix F and a support of d through η, and move every movable endpoint of the
+first condition away from the finitely many endpoints of the second at the same height. At the first
+free sibling on a path choose a fresh sibling of the same color and kind; for a finite list of paths
+this takes finitely many moves, including at roots. The fixed endpoints are exactly ancestors of the
+fixed nodes. Any remaining disagreement was already an overlap on fixed endpoints. Above η + 1
+in a protected row it belongs to K. In an unprotected row above that height correct it by a flip,
+which fixes the names z, d. This makes the conditions compatible. For pure d with empty support
+the same proof keeps only the finitely many protected row/ancestor-column overlaps at all heights,
+with no initial forcing segment.
+     Fix the generic values on K. A localized name collects d under the restrictions through η + 1 of
+conditions forcing membership compatible with these fixed values. The compatibility argument and
+density give exactly the intended subset (intersect with the original domain if its potential names
+can sometimes fall outside it). The name is supported locally: fix the projections of F through
+η + 1, protecting also its local rows. Local tree moves fixing these projections extend to the full tree
+fixing F , by leaving the tails over fixed projections alone. Finite local flips respecting those rows
+also extend. The defining projected membership relation is therefore invariant. The argument for
+subsets of a pure ground set uses just the finite exceptional assignment and gives a ground subset.
+Induction on rank now gives WFN = W .
+     We give details on the use of class forcing here. Atomic forcing on set names is ordinary forcing
+on a bounded initial segment containing the names. Define symmetric forcing for each fixed formula
+by recursion, using density for negation and existence, with witnesses restricted to hereditarily
+symmetric names. These are definable classes in the background with C, so a class generic meets
+the dense decision and witness classes; induction gives the truth lemma and the symmetry lemma.
+For Collection below a condition forcing totality on a set domain, for each potential element name
+choose a maximal antichain deciding nonmembership or providing a witness. Such antichains can
+be built by the background global well-order: any class antichain of finite binary functions is
+countable, by the finite delta-system lemma applied to an initial subfamily of size ℵ1 . Hence the
+recursion stops at a set stage. Collect the selected names by background Replacement and close
+under the stabilizer of the parameters, domain, and condition (fix its endpoints and prohibit its row
+flips). Each orbit is a set because moves preserve heights and name ranks. This gives a symmetric
+collecting name. Separation uses normalized names on bounded domains: for any fixed formula and
+each potential element choose a deciding antichain as above, and close the selected positive pairs
+under the parameter stabilizer. The same truth and symmetry argument verifies the result. Power
+Set follows from localization: enclose all potential elements of the given set in an invariant bounded
+local domain by taking orbits, then collect all hereditarily symmetric localized subset names on
+this domain, restricted to the given set. There is a set of normalized names since both the domain
+and the truncated forcing are sets. Pairing, Union and the other elementary axioms use the usual
+name operations. This proves ZFA without appealing to Power Set in the full finite-condition class
+
+
+                                                   4
+extension.
+    Starting with B, induction gives invariant sets Dr of representative names for Vr (B) local
+through r. At successors use the localized subset names on Dr , retaining the previous names; at
+limits take unions. If i ∈
+                         / C, the coordinates through ri have cardinal at most χi , since all terminal
+colors there occur at earlier coding stages. The normalized-name recurrence is bounded by taking a
+power set of Dr times the truncated forcing. Thus |Dri | ≤ ℶri +2 (χi ) < µi . To exclude a symmetric
+surjection one must also preserve this external cardinal bound. Any proposed function name uses a
+set of coordinates; together with the representatives it can be evaluated in a set-sized finite-function
+extension of W , which is ccc and preserves cardinals. Conversely the color map at an active stage
+extends to a surjection by giving all other inputs a default value. We have obtained
+
+                                   i∈C      ⇐⇒     N |= Vri (B) ↠ µi .
+
+Every set of L[C] is constructible from a bounded part of C and ordinals, since the background is
+the definable Easton product extension of L. Hence this definition, together with purity of HOD,
+gives HODN = W .
+
+
+6    Recovering the coding atoms from amorphous atoms
+                        L
+Inside N form H =          b∈B A5 and adjoin a disjoint stock A labeled by H. More explicitly the
+ambient two-stock universe U is the tagged hierarchy interpreted in N with one new symbol per
+element of H. Its old-only objects are precisely those of N , by rank recursion translating the tags
+back. Write ah for the new labels externally to the inner model. On these labels use all permutations
+in U , fixing the old universe. Use as supports finite lists of points and of right translations Rk : ah 7→
+ahk , requiring permutations to fix the points and commute with the listed translations. To make
+the group/filter precise, use the group of permutations commuting modulo finitary permutations
+with every Rk . Conjugates of a listed translation then differ from it only on finitely many points,
+so these stabilizers generate a normal filter. Take the hereditary permutation model, then its new-
+only part M (objects with only new atoms in their closures). This last restriction satisfies ZFA by
+relativization, Separation and Collection; its kernel remains W .
+    For a fixed support let K be the finite subgroup generated by its listed k’s. Finiteness follows
+from the finite coordinate supports and finiteness of A5 . Discard the finitely many right-K orbits
+meeting the supported points (these orbits are left cosets hK). The stabilizer contains finite swaps
+of any two remaining cosets by equivariant bijections and equivariant permutations of any one
+such coset. All these act on finitely many points. The remaining labels form one orbit, so A is
+amorphous. It admits a partition into pairs by any right translation of order two.
+    If u is a supported permutation of A, these same moves force u to preserve each unexceptional
+coset: moves fixing a given point can move every point in any other unexceptional coset, and
+injectivity and equivariance exclude the finite exceptional region as image of an infinite orbit. In
+coordinates on a coset the equivariant moves include every left multiplication of K. Commutation
+therefore makes u right multiplication by a fixed element of K there, and coset swaps make that
+element independent of the coset. Conversely each Rk is supported. Thus internally definable
+permutations modulo finitary ones give a group externally isomorphic to H op . Its minimal nontrivial
+normal subgroups are precisely the coordinate factors. Indeed commuting a nonidentity element
+of a normal subgroup with a suitable element of one nontrivial coordinate produces a nonidentity
+element supported on that coordinate; simplicity yields the factor. Let B ′ be the internally defined
+set of factors. The correspondence b 7→ Bb′ exists in U and is fixed pointwise on its values by the
+acting group, since conjugation changes translations only finitely.
+
+                                                    5
+    Interpret old atoms as tagged elements of B ′ and old sets by the recursive set constructor with
+a distinct tag. Write j for this encoding. For each old set X, the bounded restriction j ↾ X exists
+in U , and its values, as well as the collection of encoded elements, belong to M by hereditary
+symmetry. Crucially, if Z ∈ M is a subset of j ′′ X, its inverse image under this bounded restriction
+belongs to U and contains only old objects throughout its closure. It therefore belongs to N .
+Conversely every old subset has its encoded image in M . This proves exact power-set agreement
+at each rank of the tagged interpretation; induction identifies its entire interpreted hierarchy with
+N . In particular the rank-surjection test can be run in M on the interpreted atoms. It defines C
+                                                           M
+there without parameters, so HODM = W and HODWF = L as required.
+
+
+7    Relative consistency
+The constructions can be performed over countable models with externally chosen generics for their
+definable dense classes. Equivalently the forcing and interpretation arguments translate each finite
+fragment syntactically. They require no transitive-model hypothesis for the consistency implication.
+The starting constructible universe is available relative to ZF. Conversely the pure kernel of a model
+of ZFA satisfies ZF.
+
+
+
+
+                                                  6
+
