@@ -1,0 +1,111 @@
+import Period32.Finish
+
+/-! The residual comparisons for fifteen leaves. The enumeration in
+Fifteen checks that no unlisted comparisons remain. -/
+namespace Period32.Power.Fifteen
+open Q5Bounds LDTerm Fourteen
+
+def extra : Nat → List (LDTerm × LDTerm)
+  | 2 =>
+    [(comb 2, r ◇ (num 2 ◇ num 2)),
+     (comb 2, w ◇ num 2 ◇ gen ◇ (comb 2 ◇ gen)),
+     (comb 2, w ◇ gen ◇ gen ◇ gen ◇ (comb 2 ◇ gen)),
+     (comb 2, num 5 ◇ comb 3 ◇ comb 2),
+     (comb 2, num 5 ◇ (num 2 ◇ num 2) ◇ comb 2),
+     (comb 2, num 5 ◇ num 4 ◇ comb 2),
+     (comb 2, num 6 ◇ comb 2 ◇ comb 2),
+     (comb 2, r ◇ num 2 ◇ num 2),
+     (comb 2, num 5 ◇ comb 3 ◇ gen ◇ num 2),
+     (comb 2, num 5 ◇ (num 2 ◇ num 2) ◇ gen ◇ num 2),
+     (comb 2, s ◇ comb 2 ◇ gen ◇ num 2),
+     (comb 2, num 6 ◇ comb 2 ◇ gen ◇ num 2),
+     (comb 2, r ◇ gen ◇ gen ◇ num 2),
+     (comb 2, w ◇ gen ◇ gen ◇ (comb 2 ◇ gen) ◇ gen),
+     (comb 2, num 8 ◇ num 3 ◇ gen),
+     (comb 2, s ◇ gen ◇ gen ◇ num 2 ◇ gen ◇ gen),
+     (comb 2, num 8 ◇ num 2 ◇ gen ◇ gen),
+     (comb 2, num 4 ◇ num 3 ◇ gen ◇ gen ◇ gen ◇ gen ◇ gen),
+     (comb 2, s ◇ gen ◇ gen ◇ gen ◇ gen ◇ gen ◇ gen),
+     (comb 2, num 12)]
+  | 3 =>
+    [(comb 3, gen ◇ (num 5 ◇ num 2 ◇ comb 2)),
+     (comb 3, s ◇ gen ◇ (gen ◇ num 3)),
+     (comb 3, num 7 ◇ (gen ◇ num 3)),
+     (gen ◇ num 3, w ◇ gen ◇ gen ◇ gen ◇ gen ◇ gen ◇ gen),
+     (num 2 ◇ num 2, r ◇ comb 2),
+     (num 2 ◇ num 2, r ◇ gen ◇ num 2)]
+  | 4 =>
+    [(comb 4, gen ◇ (gen ◇ r)),
+     (comb 4, gen ◇ (gen ◇ (num 6 ◇ num 2))),
+     (comb 4, gen ◇ (gen ◇ (s ◇ gen ◇ gen))),
+     (comb 4, gen ◇ (gen ◇ num 8)),
+     (comb 4, gen ◇ (num 6 ◇ comb 2)),
+     (comb 4, gen ◇ (num 7 ◇ num 2)),
+     (comb 4, s ◇ (num 2 ◇ num 2)),
+     (comb 4, num 6 ◇ comb 3),
+     (comb 4, num 6 ◇ (num 2 ◇ num 2)),
+     (comb 4, s ◇ gen ◇ comb 2),
+     (comb 4, w ◇ gen ◇ gen ◇ comb 2),
+     (comb 4, num 7 ◇ comb 2),
+     (comb 4, num 4 ◇ (gen ◇ num 3 ◇ gen) ◇ gen),
+     (comb 4, gen ◇ (num 2 ◇ num 2 ◇ gen ◇ gen ◇ gen) ◇ gen ◇ gen),
+     (gen ◇ (gen ◇ num 3), num 5 ◇ num 2 ◇ comb 2),
+     (num 2 ◇ num 3, gen ◇ (w ◇ gen ◇ gen ◇ gen) ◇ gen)]
+  | 5 =>
+    [(comb 5, gen ◇ (gen ◇ (gen ◇ num 6))),
+     (comb 5, gen ◇ r),
+     (comb 5, num 5 ◇ (num 2 ◇ num 2)),
+     (comb 5, s ◇ comb 2),
+     (comb 5, num 6 ◇ comb 2),
+     (gen ◇ (gen ◇ (num 2 ◇ num 2)), num 5 ◇ (num 2 ◇ num 2)),
+     (gen ◇ (gen ◇ (num 2 ◇ num 2)), s ◇ comb 2),
+     (gen ◇ (gen ◇ (num 2 ◇ num 2)), num 6 ◇ comb 2),
+     (gen ◇ (gen ◇ num 4), gen ◇ r),
+     (gen ◇ (gen ◇ num 4), num 5 ◇ (num 2 ◇ num 2)),
+     (gen ◇ (gen ◇ num 4), s ◇ comb 2),
+     (gen ◇ (gen ◇ num 4), num 6 ◇ comb 2),
+     (gen ◇ (num 2 ◇ comb 2), num 2 ◇ (comb 2 ◇ gen ◇ gen ◇ gen ◇ gen)),
+     (gen ◇ (num 2 ◇ comb 2), num 5 ◇ comb 3),
+     (gen ◇ (num 2 ◇ comb 2), num 5 ◇ (num 2 ◇ num 2)),
+     (gen ◇ (num 2 ◇ comb 2), s ◇ comb 2),
+     (gen ◇ (num 2 ◇ comb 2), num 6 ◇ comb 2),
+     (gen ◇ (num 2 ◇ comb 2), gen ◇ (comb 2 ◇ gen ◇ gen ◇ gen) ◇ gen ◇ gen),
+     (gen ◇ (num 2 ◇ num 3), num 4 ◇ (comb 2 ◇ gen ◇ gen)),
+     (num 2 ◇ comb 3, num 5 ◇ (num 2 ◇ num 2)),
+     (num 2 ◇ comb 3, s ◇ comb 2),
+     (num 2 ◇ comb 3, num 6 ◇ comb 2),
+     (num 2 ◇ comb 3, gen ◇ (comb 2 ◇ gen ◇ gen ◇ gen) ◇ gen ◇ gen)]
+  | 6 =>
+    [(comb 6, r),
+     (gen ◇ (gen ◇ (gen ◇ (gen ◇ num 3))), r),
+     (gen ◇ (gen ◇ (gen ◇ (num 2 ◇ num 2))), r),
+     (gen ◇ (gen ◇ (gen ◇ num 4)), r),
+     (gen ◇ (gen ◇ (num 2 ◇ comb 2)), r),
+     (gen ◇ (gen ◇ w), r),
+     (gen ◇ (num 2 ◇ comb 3), r),
+     (gen ◇ (num 2 ◇ (num 2 ◇ num 2)), r),
+     (gen ◇ (num 2 ◇ (comb 2 ◇ gen)), gen ◇ (gen ◇ num 5 ◇ gen)),
+     (gen ◇ (num 2 ◇ num 4), r),
+     (gen ◇ (comb 2 ◇ comb 2), r),
+     (gen ◇ (num 3 ◇ comb 2), gen ◇ (comb 2 ◇ gen ◇ gen ◇ gen ◇ gen)),
+     (gen ◇ (num 3 ◇ comb 2), num 4 ◇ comb 3),
+     (gen ◇ (num 3 ◇ comb 2), r),
+     (gen ◇ (gen ◇ num 3 ◇ num 2), r),
+     (gen ◇ (comb 2 ◇ gen ◇ num 2), r),
+     (gen ◇ (num 2 ◇ num 3 ◇ gen), r),
+     (gen ◇ (gen ◇ num 3 ◇ gen ◇ gen), r),
+     (num 2 ◇ comb 4, r),
+     (num 2 ◇ (gen ◇ (num 2 ◇ num 2)), r),
+     (num 2 ◇ (gen ◇ num 4), r),
+     (num 2 ◇ (num 2 ◇ comb 2), r),
+     (comb 2 ◇ comb 3, r),
+     (comb 2 ◇ (gen ◇ num 3), q ◇ gen),
+     (p, gen ◇ (num 2 ◇ num 2 ◇ gen ◇ gen) ◇ gen),
+     (p, gen ◇ (comb 2 ◇ gen) ◇ num 2 ◇ gen),
+     (num 3 ◇ comb 3, r),
+     (comb 2 ◇ gen ◇ comb 2, r),
+     (gen ◇ (gen ◇ num 3 ◇ gen) ◇ gen, comb 2 ◇ (gen ◇ num 3 ◇ gen)),
+     (q, comb 2 ◇ (num 2 ◇ num 2 ◇ gen))]
+  | _ => []
+
+end Period32.Power.Fifteen
