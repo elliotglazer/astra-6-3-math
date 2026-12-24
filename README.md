@@ -6,7 +6,7 @@ Each project contains a manuscript and its verification record. The research gui
 
 These supplements accompany the existing releases under the [research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md#publish-the-cumulative-research-handoff). The original tags and release inventories are unchanged. Each guide identifies the available source material, edits and missing history. A reconstruction describes what the surviving evidence supports. The research archive does not confer a new mathematical review.
 
-The index covers **22 projects and 32 release tags**. The [coverage and omissions table](research/COVERAGE.md) identifies the recoveries, edits and missing history for each project.
+The index covers **23 projects and 33 release tags**. The [coverage and omissions table](research/COVERAGE.md) identifies the recoveries, edits and missing history for each project.
 
 | Paper | Research | Materials | Releases covered |
 | --- | --- | --- | --- |
@@ -22,6 +22,7 @@ The index covers **22 projects and 32 release tags**. The [coverage and omission
 | [Non-tightness of Kelley–Morse theory with Global Choice](km-nontightness/) | [Research guide](research/km-nontightness/RESEARCH.md) | Originals and one edited note | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/km-nontightness-v1.0.0/km-nontightness) |
 | [Tightness and Power Set over Kripke–Platek theory](kp-power-set/) | [Research guide](research/kp-power-set/RESEARCH.md) | Originals and one edited note | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/kp-power-set-v1.0.0/kp-power-set), [v1.0.1](https://github.com/elliotglazer/astra-6-3-math/tree/kp-power-set-v1.0.1/kp-power-set) |
 | [Lebesgue measurability and a charge on the integers](lm-charge/) | [Research guide](research/lm-charge/RESEARCH.md) | Originals, recoveries and an edited outline | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/lm-charge-v1.0.0/lm-charge), [v1.1.0](https://github.com/elliotglazer/astra-6-3-math/tree/lm-charge-v1.1.0/lm-charge) |
+| [Defining the power set from the first uncountable ordinal](power-set-omega-one/) | [Research guide](research/power-set-omega-one/RESEARCH.md) | [Manuscript](power-set-omega-one/manuscript/power-set-omega-one.pdf), notebook, drafts and mathematical notes | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/power-set-omega-one-v1.0.0/power-set-omega-one) |
 | [Prime gaps of at most 158](prime-gaps/) | [Research guide](research/prime-gaps/RESEARCH.md) | Edited mathematical extracts | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/prime-gaps-v1.0.0/prime-gaps), [v2.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/prime-gaps-v2.0.0/prime-gaps) |
 | [Dependent choice and Reinhardt embeddings](reinhardt-dc/) | [Research guide](research/reinhardt-dc/RESEARCH.md) | Original notes and guide | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/reinhardt-dc-v1.0.0/reinhardt-dc) |
 | [Scott’s problem](scotts-problem/) | [Research guide](research/scotts-problem/RESEARCH.md) | 61 documents and one empty placeholder | [v3.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/scott-v3.0.0/scotts-problem) |
