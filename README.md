@@ -6,10 +6,11 @@ Each project contains a manuscript and its verification record. The research gui
 
 These supplements accompany the existing releases under the [research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md#publish-the-cumulative-research-handoff). The original tags and release inventories are unchanged. Each guide identifies the available source material, edits and missing history. A reconstruction describes what the surviving evidence supports. The research archive does not confer a new mathematical review.
 
-The index covers **21 projects and 31 release tags**. The [coverage and omissions table](research/COVERAGE.md) identifies the recoveries, edits and missing history for each project.
+The index covers **22 projects and 32 release tags**. The [coverage and omissions table](research/COVERAGE.md) identifies the recoveries, edits and missing history for each project.
 
 | Paper | Research | Materials | Releases covered |
 | --- | --- | --- | --- |
+| [Amorphous atoms, HOD and weak Löwenheim–Skolem cardinals](amorphous-atoms/) | [Research guide](research/amorphous-atoms/RESEARCH.md) | [Manuscript](amorphous-atoms/manuscript/amorphous-atoms.pdf), mathematical notes, drafts and reviews | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/amorphous-atoms-v1.0.0/amorphous-atoms) |
 | [The Baire property and dependent choice of length ω₁](baire-dc/) | [Research guide](research/baire-dc/RESEARCH.md) | Originals and linked copies | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/baire-dc-v1.0.0/baire-dc) |
 | [Five pieces from a single free ultrafilter](banach-tarski/) | [Research guide](research/banach-tarski/RESEARCH.md) | Originals, recovered states and reconstruction | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/bt-v1.0.0/banach-tarski) |
 | [Counting complex structures on a fixed manifold](complex-structures/) | [Research guide](research/complex-structures/RESEARCH.md) | Original and verified recoveries | [v1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/complex-structures-v1.0.0/complex-structures) |
