@@ -1,3 +1,5 @@
+**Version 1.0.0 research notes.** These calculations use the earlier ground and bound. In 1.1.0 take $W=\mathrm{HOD}^C$ and $\eta=(a^+)^W$. [The new argument](ApF-sources.md) gives the pairs, the core agreement and the check on the range of the refinement step. The local covering and finite-test arguments apply with these substitutions.
+
 # Local indiscernibles and the trace of a measure
 
 These notes accompany ApG of [the paper](../manuscript/sequence-hod.pdf). The application is the finite test step of Theorem B in *Coding a rank into the Chang model*, December 14, §§6–7, especially Theorem 7.1 and the countable family in §7. The construction below uses local covering in the maximal core for coherent sequences of measures. It accommodates measurable limits of measurables.

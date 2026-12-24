@@ -1,3 +1,5 @@
+**Version 1.0.0 research notes.** These calculations use the earlier ground and bound. In 1.1.0 take $W=\mathrm{HOD}^C$ and $\eta=(a^+)^W$. [The new argument](ApF-sources.md) gives the pairs, the core agreement and the check on the range of the refinement step. The local covering and finite-test arguments apply with these substitutions.
+
 # Local sequences and finite tests
 
 These calculations accompany section ApE of [the paper](../manuscript/sequence-hod.pdf). The mathematical starting point is §7, pp. 16–20 of *Coding a rank into the Chang model*, December 14 draft. Its Definition 1.1 specifies the target. The proofs here use the ordinary Prikry order $Q$ of $F_E$ and write $Q_K$ for the family supplying the tests. The reduction from ApE:bridge is independent of how its local hypotheses are obtained.

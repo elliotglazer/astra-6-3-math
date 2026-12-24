@@ -1,6 +1,6 @@
 # Claim ledger for labeling and comparison
 
-[Manuscript section](../manuscript/sequence-hod.tex#L1445-L2683) · [Working derivations](B-notes.md) · [Forcing and power theorem inputs](A-ledger.md)
+[Manuscript section](../manuscript/sequence-hod.tex#L1459-L2697) · [Working derivations](B-notes.md) · [Forcing and power theorem inputs](A-ledger.md)
 
 Count the opening line of the linked manuscript section as line 1. The line locations below refer to that section with SHA-256 **11915cd639070494bfbd36192e63c42285a90f4ae2e1312b40d7b7240c46d4c2**. The theorem labels are independent of the section numbering. The proofs use set arguments and no numerical experiments or external computation.
 

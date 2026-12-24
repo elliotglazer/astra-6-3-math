@@ -1,39 +1,39 @@
 {
   "release.tex": {
-    "sha256": "2b55c58d3ae3740d1e0e872517433bc480d5d1e84c8c75e6badb37650a1c45a7",
+    "sha256": "d20c315c84e9d0445225a92277ee54522f2e0e8a676e105246bde449a6f5eb2d",
     "caption": "Complete release text",
     "file": "manuscript/sequence-hod.tex"
   },
   "release.pdf": {
-    "sha256": "eb4ac04153cdf7a39a104f6fb6489a7c7dc724d3803c3687d428a0f7f1c48580",
+    "sha256": "b6b02f22b9e400a021027d8b85b3e2f7a0950d0b02612fe984bedb2e5313a18f",
     "caption": "Distributed PDF",
     "file": "manuscript/sequence-hod.pdf"
   },
   "edition/preamble.tex": {
-    "sha256": "88630bb424c27e4e336de880b0797bdb60f604d2a26d9b116e816af5ce2cf69a",
+    "sha256": "28e01da3dcb744cb337d49aac9fabbecbc7469c39b6bbea62853da08ba9fa9f7",
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
       1,
-      100
+      84
     ]
   },
   "edition/Intro.tex": {
-    "sha256": "10280d2e800135fec61524566c90d5baa44cbcd1488d36a9966ecdf9ce95f3a4",
+    "sha256": "2ee83d49a201ba795848e57d3d1d8589b6d1a8641b06ae15c9ca6e25f6690d13",
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      102,
-      392
+      86,
+      409
     ]
   },
   "edition/A.tex": {
-    "sha256": "6ee2ca5fc625f4b027095627dc7b3b89eb8aa6f426274593a39bb27d727e2a49",
+    "sha256": "bc232136e4da38881a521ab54b98a7e34823b73eb4736002a4103b51ba75f9f7",
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      394,
-      1443
+      411,
+      1457
     ]
   },
   "edition/B.tex": {
@@ -41,8 +41,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      1445,
-      2683
+      1459,
+      2697
     ]
   },
   "edition/D.tex": {
@@ -50,8 +50,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      2685,
-      3860
+      2699,
+      3874
     ]
   },
   "edition/C.tex": {
@@ -59,17 +59,17 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      3862,
-      4813
+      3876,
+      4827
     ]
   },
   "edition/G.tex": {
-    "sha256": "17aa6dbe1aff6ff1e223403800c3d98ceaca793298af5121fcdebdf4625d6ec4",
+    "sha256": "b98f9bdf3a87382f24cbc798a7fefdab43b6b43f80445e85f745fbffbf1df5ad",
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      4815,
-      6842
+      4829,
+      6855
     ]
   },
   "edition/E.tex": {
@@ -77,26 +77,26 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      6844,
-      8207
+      6857,
+      8220
     ]
   },
   "edition/F.tex": {
-    "sha256": "25b92266de2bfed43ba082306557a30d583eb11df756cc1307a21aafebac744d",
+    "sha256": "5a34a2e3ae83a1becd9ee3a7de2a30f6f655e48e573d1535ad2108f130f144a7",
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      8209,
-      9144
+      8222,
+      9295
     ]
   },
   "edition/H.tex": {
-    "sha256": "9cdb64bc78386942cb57a2ceb5167fbd24a8084da34ec7134cc4aebe4b0a0194",
+    "sha256": "02fe894a34bf41825334edcaeaf829e7a9b826b7445016e5936cdc876ac87b84",
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      9146,
-      11160
+      9297,
+      11308
     ]
   },
   "edition/Assembly.tex": {
@@ -104,8 +104,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      11162,
-      11217
+      11310,
+      11365
     ]
   },
   "edition/J.tex": {
@@ -113,8 +113,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      11219,
-      12907
+      11367,
+      13055
     ]
   },
   "edition/Chang.tex": {
@@ -122,8 +122,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      12909,
-      13500
+      13057,
+      13648
     ]
   },
   "edition/Diagram.tex": {
@@ -131,8 +131,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      13502,
-      14006
+      13650,
+      14154
     ]
   },
   "edition/ChStart.tex": {
@@ -140,8 +140,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      14008,
-      14111
+      14156,
+      14259
     ]
   },
   "edition/ChA.tex": {
@@ -149,8 +149,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      14113,
-      14768
+      14261,
+      14916
     ]
   },
   "edition/ChB.tex": {
@@ -158,8 +158,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      14770,
-      15353
+      14918,
+      15501
     ]
   },
   "edition/ChF.tex": {
@@ -167,8 +167,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      15355,
-      15720
+      15503,
+      15868
     ]
   },
   "edition/ChQ.tex": {
@@ -176,8 +176,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      15722,
-      16165
+      15870,
+      16313
     ]
   },
   "edition/ChG.tex": {
@@ -185,8 +185,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      16167,
-      16538
+      16315,
+      16686
     ]
   },
   "edition/ChD.tex": {
@@ -194,8 +194,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      16540,
-      17143
+      16688,
+      17291
     ]
   },
   "edition/ChH.tex": {
@@ -203,8 +203,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      17145,
-      17625
+      17293,
+      17773
     ]
   },
   "edition/ChE.tex": {
@@ -212,8 +212,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      17627,
-      18031
+      17775,
+      18179
     ]
   },
   "edition/ChEnd.tex": {
@@ -221,8 +221,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      18033,
-      18156
+      18181,
+      18304
     ]
   },
   "edition/Lower.tex": {
@@ -230,8 +230,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      18158,
-      18406
+      18306,
+      18554
     ]
   },
   "edition/Limits.tex": {
@@ -239,17 +239,17 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      18408,
-      18570
+      18556,
+      18718
     ]
   },
   "edition/ApR.tex": {
-    "sha256": "30fbcb4ed5c95782209fe5d557a9c03f9ec1f6366cbdc041ecd9adc7a68e8c7f",
+    "sha256": "b16d89c1899689e02f4c1a611232ea84e90fccb7d86c82abf03343d8c7a3afa3",
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      18572,
-      18696
+      18720,
+      18846
     ]
   },
   "edition/ApA.tex": {
@@ -257,8 +257,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      18698,
-      19236
+      18848,
+      19386
     ]
   },
   "edition/ApB.tex": {
@@ -266,8 +266,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      19238,
-      19744
+      19388,
+      19894
     ]
   },
   "edition/ApC.tex": {
@@ -275,8 +275,8 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      19746,
-      20053
+      19896,
+      20203
     ]
   },
   "edition/ApD.tex": {
@@ -284,17 +284,17 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      20055,
-      20422
+      20205,
+      20572
     ]
   },
   "edition/ApE.tex": {
-    "sha256": "ebb15209da5095232411d765a52cd056c50dfa38a6a6ba2930d3a7aaaf443914",
+    "sha256": "6f87b681dbb62629437caa452a7a70c1d3f34b8e16b475fe051de643fe3ff98d",
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      20424,
-      20858
+      20574,
+      21046
     ]
   },
   "edition/ApP.tex": {
@@ -302,35 +302,35 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      20860,
-      20959
+      21048,
+      21147
     ]
   },
   "edition/ApG.tex": {
-    "sha256": "aa44d5f83dd9fff642b811ac84c2d4544866a97efd036308a0b30a030f4c2741",
+    "sha256": "ebff5255103bf52286b13fc7dce6f09f0b0dd25c032b9f0942b3dc696f7b0a31",
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      20961,
-      21109
+      21149,
+      21317
     ]
   },
   "edition/ApH.tex": {
-    "sha256": "8f945948f3f971ca8b4f82f735440f21407201c11ef9743f69b382e0773b6322",
+    "sha256": "06cd3705ceed075b8f4fe34a78d7ff80dc95a42a58151a1a452e7fee21fb541f",
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      21111,
-      21527
+      21319,
+      21734
     ]
   },
   "edition/ApZ.tex": {
-    "sha256": "3d426449ef97023796ff676047875a33161ea2de3ec74e51423d7ef0e357ca25",
+    "sha256": "cab2d0f37efd4bfea5cf8cd0c4dd9b67259d6cc60870d3d874c4479fae3e4e89",
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      21529,
-      21618
+      21736,
+      21826
     ]
   },
   "edition/ApT.tex": {
@@ -338,33 +338,59 @@
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      21620,
-      21759
+      21828,
+      21967
     ]
   },
   "edition/ApN.tex": {
-    "sha256": "129bca21400911b0267582cec5ade653b7e082612b858289e7cbebacd4763094",
+    "sha256": "e08f1254c305b8273bd2f7f670ce2fcd1b7f0531f1846d1ec42f8632be7ace1e",
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      21761,
-      22634
+      21969,
+      22871
     ]
   },
   "edition/References.tex": {
-    "sha256": "62840f07b8715ff5a259c85a5dac03193608bf943641ad224a52092dafb991de",
+    "sha256": "d661a0a274386857b7f0010b7e44da27dcaa578bc0cd6ef80a1236bdb7b1a85a",
     "caption": "Published component",
     "source": "release.tex",
     "lines": [
-      22636,
-      22726
+      22873,
+      22980
     ]
   },
   "joint/preamble.tex": {
     "sha256": "88630bb424c27e4e336de880b0797bdb60f604d2a26d9b116e816af5ce2cf69a",
     "caption": "Joined text reading",
     "source": "edition/preamble.tex",
-    "edits": []
+    "edits": [
+      [
+        0,
+        23,
+        "\\documentclass[11pt]{article}\n\\usepackage[a4paper,inner=23mm,outer=23mm,top=24mm,bottom=23mm,headheight=24pt,headsep=8mm,footskip=13mm]{geometry}\n\\usepackage{amsmath,amsthm,amssymb,mathtools,graphicx,booktabs,array,calc}\n\\usepackage{xcolor,fancyhdr,fontspec,unicode-math}\n\\usepackage{titlesec,enumitem,microtype,xurl}\n\\usepackage{hyperref,bookmark}\n\\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]\n\\setsansfont{texgyreheros-regular.otf}[Scale=MatchLowercase,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]\n\\setmathfont{texgyrepagella-math.otf}\n\\definecolor{ink}{HTML}{162741}\n\\definecolor{accent}{HTML}{863D2B}\n\\definecolor{muted}{HTML}{43656B}\n\\definecolor{rulegrey}{HTML}{D6DADC}\n\\hypersetup{pdftitle={Local arbitrariness of HOD with ordinal-sequence parameters},\n pdfsubject={Rank realization and consistency strength at measurable, Woodin and strong cardinals},\n pdfauthor={Astra 6.3},colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,\n"
+      ],
+      [
+        24,
+        30,
+        "\\setcounter{tocdepth}{1}\\setcounter{secnumdepth}{2}\n\\setlength{\\parindent}{0pt}\\setlength{\\parskip}{4pt plus .7pt minus .5pt}\n\\setlength{\\emergencystretch}{3em}\\tolerance=1700\n\\clubpenalty=9000\\widowpenalty=9000\\displaywidowpenalty=7500\n\\setlist{topsep=4pt,parsep=3pt,itemsep=3pt,leftmargin=1.8em}\n\\setlist[itemize]{label=\\textcolor{accent}{\\textbullet}}\n\\setlist[enumerate]{label=\\textcolor{accent}{\\sffamily\\bfseries\\arabic*.}}\n\\renewcommand{\\arraystretch}{1.15}\n\\titleformat{\\section}{\\sffamily\\bfseries\\fontsize{17}{20}\\selectfont\\color{ink}}{\\color{accent}\\thesection}{.7em}{}\n\\titleformat{\\subsection}{\\sffamily\\bfseries\\fontsize{12.3}{15}\\selectfont\\color{accent}}{\\thesubsection}{.6em}{}\n\\titlespacing*\\section{0pt}{10pt}{7pt}\n\\titlespacing*\\subsection{0pt}{10pt plus 1pt minus 2pt}{3pt}\n\\pagestyle{fancy}\n\\fancyhf{}\n\\fancyhead[L]{{\\sffamily\\bfseries\\fontsize{9.4}{11}\\selectfont\\color{accent}SEQUENCE HOD}}\n\\fancyhead[R]{{\\sffamily\\fontsize{9.5}{11}\\selectfont\\color{muted}\\nouppercase{\\rightmark}}}\n\\fancyfoot[L]{\\sffamily\\fontsize{9}{10.8}\\selectfont\\color{muted}Astra 6.3 mathematics}\n\\fancyfoot[R]{\\color{ink}\\sffamily\\bfseries\\thepage}\n\\renewcommand{\\headrule}{\\hbox to \\headwidth{\\color{rulegrey}\\leaders\\hrule height .6pt\\hfill}}\n\\renewcommand{\\sectionmark}[1]{\\markright{#1}}\n\\renewcommand{\\subsectionmark}[1]{}\n"
+      ],
+      [
+        31,
+        33,
+        "\\newcommand{\\headspace}[1]{\\par\\begingroup\\dimen0=#1\\baselineskip\\vskip0pt plus\\dimen0\\penalty-100\\vskip0pt plus-\\dimen0\\vskip\\dimen0\\penalty9999\\vskip-\\dimen0\\vskip0pt\\endgroup}\n\\newcommand{\\subsectionbreak}{\\headspace{4.7}}\n\\newcommand{\\partsec}[2]{%\n  \\ifnum\\value{section}=0\\clearpage\\else\n    \\headspace{11}\\addvspace{9pt}\n  \\fi\\section{#1}\\label{#2}}\n\\newcommand{\\lead}[1]{\\par\\smallskip{\\color{muted}\\sffamily\\bfseries #1}\\enspace}\n\\newcommand{\\detail}[1]{\\par{\\sffamily\\small\\color{muted}#1}\\par}\n"
+      ],
+      [
+        60,
+        60,
+        "\\newcommand{\\guide}[2]{\\hyperref[#1]{\\textbf{\\ref{#1}}}&\\hyperref[#1]{#2}&\\pageref{#1}\\\\}\n"
+      ],
+      [
+        76,
+        76,
+        "\\newcommand{\\smallref}[1]{\\textsf{\\small #1}}\n"
+      ]
+    ]
   },
   "primary/Intro.tex": {
     "sha256": "5358ba874ed7a8428a1fa675c9929aa05de58937b15e6595ffda6363124ace3f",
@@ -373,42 +399,67 @@
     "edits": [
       [
         1,
-        2,
-        "\\pdfbookmark[0]{Local arbitrariness of sequence HOD}{title}\n"
+        15,
+        "\\pdfbookmark[0]{Local arbitrariness of sequence HOD}{title}\n\\thispagestyle{empty}\n{\\sffamily\\small\\bfseries\\color{accent}ASTRA 6.3 MATHEMATICS\n\\hfill\\color{muted} SET THEORY}\n\\par\\vspace{6mm}\n{\\color{ink}\\hrule height 1pt}\n\\vspace{10mm}\n{\\fontsize{25}{29.5}\\selectfont\\sffamily\\bfseries\\color{ink}\nLocal arbitrariness of HOD with\\\\[1.5pt]ordinal-sequence parameters\\par}\n\\vspace{4mm}\n{\\sffamily\\color{muted}Version 1.0.0\\hfill 24 December 2026\\par}\n\\vspace{10mm}\n\\begingroup\n\\setlength{\\parskip}{5pt}\n{\\sffamily\\bfseries\\color{accent}Abstract}\\par\nAllow one countable sequence of ordinals as a parameter in each\ndefinition of a hereditarily ordinal-definable set. How much does this\nrequire of a rank segment of the resulting inner model \\(H\\)?\n"
       ],
       [
-        17,
-        19,
-        "definition of a hereditarily ordinal-definable set. How much does this\nrequire of a rank segment of the resulting inner model \\(H\\)?\n"
-      ],
-      [
-        20,
-        25,
-        "Fix a first-order sentence \\(\\sigma\\). In the presence of a proper\nclass of measurable cardinals, the assertion that some rank of \\(H\\)\nsatisfies \\(\\sigma\\) over \\(\\ZFC\\) has exactly the consistency strength\nof the assertion that some rank of the universe satisfies \\(\\sigma\\)\nover \\(\\ZF+\\DC\\) with the same large-cardinal hypothesis. We can impose\n"
-      ],
-      [
-        31,
-        32,
-        "of choice models with these large cardinals. The reversal carries a\n"
-      ],
-      [
-        35,
-        38,
-        "The forcing construction starts at a single prescribed measurable\n\\(\\lambda\\). For a witness \\(X\\) to small violations of choice, if\n\\(\\lambda\\) does not inject into \\(\\Pow(X)\\), we preserve the first\n"
-      ],
-      [
+        16,
         42,
-        66,
+        "Fix a first-order sentence \\(\\sigma\\). In the presence of a proper\nclass of measurable cardinals, the assertion that some rank of \\(H\\)\nsatisfies \\(\\sigma\\) over \\(\\ZFC\\) has exactly the consistency strength\nof the assertion that some rank of the universe satisfies \\(\\sigma\\)\nover \\(\\ZF+\\DC\\) with the same large-cardinal hypothesis. We can impose\n\\(\\GCH\\) outside \\(H\\), and small violations of choice and unbounded\nmeasurables inside it. The same strength suffices to realize the rank\nin a universe satisfying \\(V=\\EH\\).\n"
+      ],
+      [
+        43,
+        48,
+        "For a proper class of Woodin cardinals, or of strong cardinals, the\ncorresponding comparison is with ranks of set-symmetric extensions\nof choice models with these large cardinals. The reversal carries a\nbounded witness from ordinary \\(\\HOD\\) into a model built by comparison.\nThe height of this model can be selected above any prescribed bound.\n\nThe forcing construction starts at a single prescribed measurable\n\\(\\lambda\\). For a witness \\(X\\) to small violations of choice, if\n\\(\\lambda\\) does not inject into \\(\\Pow(X)\\), we preserve the first\n\\(\\lambda\\) power-set steps over \\(X\\) and obtain surjections in both\ndirections between the next power set and \\(\\lambda^\\omega\\). We also\nprove a realization theorem with a single existential projection for\nfamilies of sets of ordinals.\n\\endgroup\n\\vfill\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{3mm}\n{\\sffamily\\small\\color{muted}2020 Mathematics Subject Classification\n\\quad 03E25, 03E35, 03E45, 03E55\\par}\n\\clearpage\n\\pdfbookmark[0]{Contents}{contents}\n\\begingroup\n\\setlength{\\parskip}{0pt}\n"
+      ],
+      [
+        49,
+        49,
+        "\\endgroup\n"
+      ],
+      [
+        50,
+        51,
+        "\\partsec{Ranks and ordinal parameters}{map}\n"
+      ],
+      [
+        52,
+        70,
+        "A real belongs to the inner model studied here simply because it can\nsupply its own definition. So can a sequence cofinal in a large\nordinal of cofinality \\(\\omega\\). A prescribed structure of low rank\nmust survive the availability of \\emph{all} these parameters at once.\nOur way of arranging this is to let high sequences present the elements\nof a low set, while the symmetries of the presentation control its\nsubsets.\n"
+      ],
+      [
+        110,
+        111,
+        "\\subsection{The four comparisons}\n"
+      ],
+      [
+        136,
+        137,
         ""
       ],
       [
-        253,
-        255,
+        206,
+        214,
+        "\\subsection{How to follow the proofs}\n"
+      ],
+      [
+        215,
+        259,
+        "The questions, the four rank comparisons and the local transfer\nproblem come from \\emph{Under large cardinals, \\(\\EH\\) is locally\narbitrary} \\cite{sequence}. We give the arguments here, including the\nconstructions needed for the two reversals.\n"
+      ],
+      [
+        262,
+        264,
+        "by streams. One can follow the construction from the prescribed\nmeasure in \\here{seed} through the comparison of the labeled\nsequences in \\here{local}. For \\(E_1\\arr E_3\\) one fixes the rank\n"
+      ],
+      [
+        282,
+        284,
         "for \\(\\Psi_\\sigma\\). Section~\\ref{general} locates it in ordinary\n\\(\\HOD\\) and bounds the tests for its validity. Sections\n"
       ],
       [
-        259,
-        277,
+        288,
+        310,
         ""
       ]
     ]
@@ -419,38 +470,63 @@
     "source": "edition/Intro.tex",
     "edits": [
       [
-        17,
-        19,
-        "definition of a hereditarily ordinal-definable set. How much does this\nrequire of a rank segment of the resulting inner model \\(H\\)?\n"
+        1,
+        15,
+        "\\pdfbookmark[0]{Local arbitrariness of HOD with ordinal-sequence parameters}{title}\n\\thispagestyle{empty}\n{\\sffamily\\small\\bfseries\\color{accent}ASTRA 6.3 MATHEMATICS\n\\hfill\\color{muted} SET THEORY}\n\\par\\vspace{6mm}\n{\\color{ink}\\hrule height 1pt}\n\\vspace{10mm}\n{\\fontsize{25}{29.5}\\selectfont\\sffamily\\bfseries\\color{ink}\nLocal arbitrariness of HOD with\\\\[1.5pt]ordinal-sequence parameters\\par}\n\\vspace{4mm}\n{\\sffamily\\color{muted}Version 1.0.0\\hfill 24 December 2026\\par}\n\\vspace{10mm}\n\\begingroup\n\\setlength{\\parskip}{5pt}\n{\\sffamily\\bfseries\\color{accent}Abstract}\\par\nAllow one countable sequence of ordinals as a parameter in each\ndefinition of a hereditarily ordinal-definable set. How much does this\nrequire of a rank segment of the resulting inner model \\(H\\)?\n"
       ],
       [
-        20,
-        25,
-        "Fix a first-order sentence \\(\\sigma\\). In the presence of a proper\nclass of measurable cardinals, the assertion that some rank of \\(H\\)\nsatisfies \\(\\sigma\\) over \\(\\ZFC\\) has exactly the consistency strength\nof the assertion that some rank of the universe satisfies \\(\\sigma\\)\nover \\(\\ZF+\\DC\\) with the same large-cardinal hypothesis. We can impose\n"
-      ],
-      [
+        16,
         42,
+        "Fix a first-order sentence \\(\\sigma\\). In the presence of a proper\nclass of measurable cardinals, the assertion that some rank of \\(H\\)\nsatisfies \\(\\sigma\\) over \\(\\ZFC\\) has exactly the consistency strength\nof the assertion that some rank of the universe satisfies \\(\\sigma\\)\nover \\(\\ZF+\\DC\\) with the same large-cardinal hypothesis. We can impose\n\\(\\GCH\\) outside \\(H\\), and small violations of choice and unbounded\nmeasurables inside it. The same strength suffices to realize the rank\nin a universe satisfying \\(V=\\EH\\).\n"
+      ],
+      [
         43,
+        48,
+        "For a proper class of Woodin cardinals, or of strong cardinals, the\ncorresponding comparison is with ranks of set-symmetric extensions\nsatisfying \\(\\DC\\) over choice models with these large cardinals. The reversal carries a\nbounded witness from ordinary \\(\\HOD\\) into a model built by comparison.\nThe height of this model can be selected above any prescribed bound.\n\nWorking in \\(\\ZF+\\DC\\), start with a measurable \\(\\lambda\\) and a\nwitness \\(X\\) to small violations of choice. If \\(\\lambda\\) does not\ninject into \\(\\Pow(X)\\), we preserve the first\n\\(\\lambda\\) power-set steps over \\(X\\) and obtain surjections in both\ndirections between the next power set and \\(\\lambda^\\omega\\). We also\nprove a realization theorem with a single existential projection for\nfamilies of sets of ordinals.\n\\endgroup\n\\vspace{9mm}\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{4mm}\n{\\sffamily\\bfseries\\color{accent}Proof guide}\\par\n\\begingroup\n\\small\\sffamily\n\\setlength{\\tabcolsep}{0pt}\n\\renewcommand{\\arraystretch}{1.46}\n\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lll}\n\\color{ink}Measurables & \\hyperref[C:rank]{Preserve a rank}\\enspace\\pageref{C:rank}\n & \\hyperref[C:prep]{Prepare a choice ground}\\enspace\\pageref{C:prep}\\\\\n\\color{ink}Realization & \\hyperref[E:exact]{Recover the model}\\enspace\\pageref{E:exact}\n & \\hyperref[M:simultaneous]{Combine the two realizations}\\enspace\\pageref{M:simultaneous}\\\\\n\\color{ink}Woodin and strong cardinals & \\hyperref[Hmodel]{Build the model}\\enspace\\pageref{Hmodel}\n & \\hyperref[Hreversal]{Transfer the witness}\\enspace\\pageref{Hreversal}\\\\\n\\color{ink}Projection & \\hyperref[J:projection]{State the coding theorem}\\enspace\\pageref{J:projection}\n & \\hyperref[J:truth]{Test the record}\\enspace\\pageref{J:truth}\n\\end{tabular*}\n\\endgroup\n\\vfill\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{3mm}\n{\\sffamily\\small\\color{muted}2020 Mathematics Subject Classification\n\\quad 03E25, 03E35, 03E45, 03E55\\par}\n\\clearpage\n\\pdfbookmark[0]{Contents}{contents}\n\\begingroup\n\\setlength{\\parskip}{0pt}\n"
+      ],
+      [
+        49,
+        49,
+        "\\endgroup\n"
+      ],
+      [
+        50,
+        51,
+        "\\partsec{Ranks and ordinal parameters}{map}\n"
+      ],
+      [
+        52,
+        70,
+        "A real belongs to the inner model studied here simply because it can\nsupply its own definition. So can a sequence cofinal in a large\nordinal of cofinality \\(\\omega\\). A prescribed structure of low rank\nmust survive the availability of \\emph{all} these parameters at once.\nOur way of arranging this is to let high sequences present the elements\nof a low set, while the symmetries of the presentation control its\nsubsets.\n"
+      ],
+      [
+        110,
+        111,
+        "\\subsection{The four comparisons}\n"
+      ],
+      [
+        136,
+        137,
         ""
       ],
       [
-        44,
-        45,
-        "\\vspace{9mm}\n"
+        206,
+        214,
+        "\\subsection{How to follow the proofs}\n"
       ],
       [
-        57,
-        59,
-        "\\color{ink}Woodin and strong cardinals & \\hyperref[Hmodel]{Build the model}\\enspace\\pageref{Hmodel}\n & \\hyperref[Hreversal]{Transfer the witness}\\enspace\\pageref{Hreversal}\\\\\n"
+        215,
+        259,
+        "The questions, the four rank comparisons and the local transfer\nproblem come from \\emph{Under large cardinals, \\(\\EH\\) is locally\narbitrary} \\cite{sequence}. We give the arguments here, including the\nconstructions needed for the two reversals.\n"
       ],
       [
-        60,
-        65,
-        " & \\hyperref[J:truth]{Test the record}\\enspace\\pageref{J:truth}\n"
+        262,
+        264,
+        "by streams. One can follow the construction from the prescribed\nmeasure in \\here{seed} through the comparison of the labeled\nsequences in \\here{local}. For \\(E_1\\arr E_3\\) one fixes the rank\n"
       ],
       [
-        260,
-        278,
+        289,
+        311,
         ""
       ]
     ]
@@ -461,18 +537,33 @@
     "source": "edition/A.tex",
     "edits": [
       [
-        309,
-        313,
+        131,
+        132,
+        "composition, are those of S.~Grigorieff,\n\\emph{Intermediate submodels and generic extensions in set theory},\n\\S\\S2.1--2.11. For composition one restricts the first forcing to\n"
+      ],
+      [
+        281,
+        283,
+        "We use S.~Grigorieff, \\emph{Intermediate submodels and generic\nextensions in set theory}, Theorems B and C, pp.~447--448,\nand \\S2.13, Theorem~1 and \\S2.14, Corollary~4, pp.~457--458.\n"
+      ],
+      [
+        306,
+        310,
         "name in that convention, recursively replace its children and set\n"
       ],
       [
-        315,
-        316,
+        312,
+        313,
         "                    \\pi\\{(u^*,b):(u,b)\\in t\\}.\n"
       ],
       [
-        1050,
-        1050,
+        500,
+        502,
+        "Use T.~Usuba, \\emph{Geology of symmetric grounds},\nProposition~5.1, p.~94, and Corollary~5.2, pp.~95--96.\n"
+      ],
+      [
+        1047,
+        1047,
         "\n"
       ]
     ]
@@ -481,7 +572,23 @@
     "sha256": "6ee2ca5fc625f4b027095627dc7b3b89eb8aa6f426274593a39bb27d727e2a49",
     "caption": "Joined text reading",
     "source": "edition/A.tex",
-    "edits": []
+    "edits": [
+      [
+        131,
+        132,
+        "composition, are those of S.~Grigorieff,\n\\emph{Intermediate submodels and generic extensions in set theory},\n\\S\\S2.1--2.11. For composition one restricts the first forcing to\n"
+      ],
+      [
+        281,
+        283,
+        "We use S.~Grigorieff, \\emph{Intermediate submodels and generic\nextensions in set theory}, Theorems B and C, pp.~447--448,\nand \\S2.13, Theorem~1 and \\S2.14, Corollary~4, pp.~457--458.\n"
+      ],
+      [
+        500,
+        502,
+        "Use T.~Usuba, \\emph{Geology of symmetric grounds},\nProposition~5.1, p.~94, and Corollary~5.2, pp.~95--96.\n"
+      ]
+    ]
   },
   "primary/B.tex": {
     "sha256": "11915cd639070494bfbd36192e63c42285a90f4ae2e1312b40d7b7240c46d4c2",
@@ -541,13 +648,13 @@
     "source": "edition/G.tex",
     "edits": [
       [
-        61,
-        66,
-        "pp.~466--467. Theorem~5 gives the enumeration. The first forcing has the $\\Delta$-chain condition.\n"
+        58,
+        65,
+        "Use Gunter Fuchs, Joel David Hamkins and Jonas Reitz,\n\\emph{Set-theoretic geology}, Annals of Pure and Applied Logic\n166 (2015), 464--501, Theorems~5--6, Definition~7 and Lemma~8,\npp.~466--467. Theorem~5 gives the enumeration. The first forcing has the $\\Delta$-chain condition.\n"
       ],
       [
-        2028,
-        2028,
+        2027,
+        2027,
         "\n"
       ]
     ]
@@ -556,7 +663,13 @@
     "sha256": "17aa6dbe1aff6ff1e223403800c3d98ceaca793298af5121fcdebdf4625d6ec4",
     "caption": "Joined text reading",
     "source": "edition/G.tex",
-    "edits": []
+    "edits": [
+      [
+        58,
+        61,
+        "Use Gunter Fuchs, Joel David Hamkins and Jonas Reitz,\n\\emph{Set-theoretic geology}, Annals of Pure and Applied Logic\n166 (2015), 464--501, Theorems~5--6, Definition~7 and Lemma~8,\npp.~466--467, and Theorem~12(1)--(4), p.~468.\n"
+      ]
+    ]
   },
   "primary/E.tex": {
     "sha256": "e19df77606a1008efd2c4205b810cff4ff52016b3e208bcdb38f831ff2f796f0",
@@ -736,13 +849,25 @@
     "sha256": "25b92266de2bfed43ba082306557a30d583eb11df756cc1307a21aafebac744d",
     "caption": "Primary reading",
     "source": "edition/F.tex",
-    "edits": []
+    "edits": [
+      [
+        936,
+        1074,
+        ""
+      ]
+    ]
   },
   "joint/F.tex": {
     "sha256": "25b92266de2bfed43ba082306557a30d583eb11df756cc1307a21aafebac744d",
     "caption": "Joined text reading",
     "source": "edition/F.tex",
-    "edits": []
+    "edits": [
+      [
+        936,
+        1074,
+        ""
+      ]
+    ]
   },
   "primary/H.tex": {
     "sha256": "05aba91984e7b27f727446f39e94e09af10c1f64934bf910e3131cf870dfb4e9",
@@ -750,23 +875,28 @@
     "source": "edition/H.tex",
     "edits": [
       [
-        1267,
-        1273,
+        660,
+        661,
+        "Our reference is D.\\ A.\\ Martin and J.\\ R.\\ Steel,\n\\href{https://doi.org/10.1090/S0894-0347-1994-1224594-7}{\\emph{Iteration trees}},\nJ.\\ Amer.\\ Math.\\ Soc.\\ \\textbf{7} (1994), 1--73, Theorem~4.3,\np.~27. We use their extender convention on pp.~6--8,\n"
+      ],
+      [
+        1264,
+        1270,
         "its support and at the support ordinal itself. Every well-founded\n"
       ],
       [
-        1391,
-        1397,
+        1388,
+        1394,
         "using $M_j$. The same holds for the copied grounds. For any\n"
       ],
       [
-        1971,
-        1973,
+        1968,
+        1970,
         "the set $P$, the graphs of $f,g$ and a tagged singleton\n"
       ],
       [
-        1997,
-        2002,
+        1994,
+        1999,
         "$c$ reaching past $\\tau_1(\\beta)$ and the ranks of the required\ntagged data. These bounds are below $\\delta$. The tagged graph\n"
       ]
     ]
@@ -775,7 +905,13 @@
     "sha256": "9cdb64bc78386942cb57a2ceb5167fbd24a8084da34ec7134cc4aebe4b0a0194",
     "caption": "Joined text reading",
     "source": "edition/H.tex",
-    "edits": []
+    "edits": [
+      [
+        660,
+        661,
+        "Our reference is D.\\ A.\\ Martin and J.\\ R.\\ Steel,\n\\href{https://doi.org/10.1090/S0894-0347-1994-1224594-7}{\\emph{Iteration trees}},\nJ.\\ Amer.\\ Math.\\ Soc.\\ \\textbf{7} (1994), 1--73, Theorem~4.3,\np.~27. We use their extender convention on pp.~6--8,\n"
+      ]
+    ]
   },
   "primary/Assembly.tex": {
     "sha256": "b97b90494ee01331873912dab65349c826582d939d753273424a00ac6f699907",
@@ -891,21 +1027,21 @@
       [
         0,
         1,
-        "\\clearpage\n"
+        "\\clearpage\n\\phantomsection\n\\addcontentsline{toc}{section}{References}\n\\begin{thebibliography}{9}\n"
       ],
       [
-        3,
-        4,
-        "\\begin{thebibliography}{9}\n"
-      ],
-      [
-        24,
-        29,
+        5,
+        20,
         ""
       ],
       [
-        35,
-        89,
+        36,
+        41,
+        ""
+      ],
+      [
+        47,
+        106,
         ""
       ]
     ]
@@ -1256,28 +1392,63 @@
     "source": "edition/Intro.tex",
     "edits": [
       [
-        17,
-        19,
-        "definition of a hereditarily ordinal-definable set. How much does this\nrequire of a rank segment of the resulting inner model \\(H\\)?\n"
+        1,
+        15,
+        "\\pdfbookmark[0]{Local arbitrariness of HOD with ordinal-sequence parameters}{title}\n\\thispagestyle{empty}\n{\\sffamily\\small\\bfseries\\color{accent}ASTRA 6.3 MATHEMATICS\n\\hfill\\color{muted} SET THEORY}\n\\par\\vspace{6mm}\n{\\color{ink}\\hrule height 1pt}\n\\vspace{10mm}\n{\\fontsize{25}{29.5}\\selectfont\\sffamily\\bfseries\\color{ink}\nLocal arbitrariness of HOD with\\\\[1.5pt]ordinal-sequence parameters\\par}\n\\vspace{4mm}\n{\\sffamily\\color{muted}Version 1.0.0\\hfill 24 December 2026\\par}\n\\vspace{10mm}\n\\begingroup\n\\setlength{\\parskip}{5pt}\n{\\sffamily\\bfseries\\color{accent}Abstract}\\par\nAllow one countable sequence of ordinals as a parameter in each\ndefinition of a hereditarily ordinal-definable set. How much does this\nrequire of a rank segment of the resulting inner model \\(H\\)?\n"
       ],
       [
+        16,
         42,
+        "Fix a first-order sentence \\(\\sigma\\) and assume a proper class of\nmeasurable cardinals in each of two theories. The first adds to\n\\(\\ZFC\\) that some rank of \\(H\\) satisfies \\(\\sigma\\). The second\nadds to \\(\\ZF+\\DC\\) that some rank of the universe satisfies\n\\(\\sigma\\). We prove these theories equiconsistent. We can impose\n\\(\\GCH\\) outside \\(H\\), and small violations of choice and unbounded\nmeasurables inside it. The same strength suffices to realize the rank\nin a universe satisfying \\(V=\\EH\\).\n"
+      ],
+      [
         43,
+        48,
+        "For a proper class of Woodin cardinals, or of strong cardinals, the\ncorresponding comparison is with ranks of set-symmetric extensions\nsatisfying \\(\\DC\\) over choice models with these large cardinals. The reversal carries a\nbounded witness from ordinary \\(\\HOD\\) into a model built by comparison.\nThe height of this model can be selected above any prescribed bound.\n\nWorking in \\(\\ZF+\\DC\\), start with a measurable \\(\\lambda\\) and a\nwitness \\(X\\) to small violations of choice. If \\(\\lambda\\) does not\ninject into \\(\\Pow(X)\\), we preserve the first\n\\(\\lambda\\) power-set steps over \\(X\\) and obtain surjections in both\ndirections between the next power set and \\(\\lambda^\\omega\\). We also\nprove a realization theorem with a single existential projection for\nfamilies of sets of ordinals.\n\\endgroup\n\\vspace{9mm}\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{4mm}\n{\\sffamily\\bfseries\\color{accent}Proof guide}\\par\n\\begingroup\n\\small\\sffamily\n\\setlength{\\tabcolsep}{0pt}\n\\renewcommand{\\arraystretch}{1.46}\n\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lll}\n\\color{ink}Measurables & \\hyperref[C:rank]{Preserve a rank}\\enspace\\pageref{C:rank}\n & \\hyperref[C:prep]{Prepare a choice ground}\\enspace\\pageref{C:prep}\\\\\n\\color{ink}Realization & \\hyperref[E:exact]{Recover the model}\\enspace\\pageref{E:exact}\n & \\hyperref[M:simultaneous]{Combine the two realizations}\\enspace\\pageref{M:simultaneous}\\\\\n\\color{ink}Woodin and strong cardinals & \\hyperref[Hreversal]{Transfer the witness}\\enspace\\pageref{Hreversal}\n & \\hyperref[Hhierarchy]{Recover the hierarchy}\\enspace\\pageref{Hhierarchy}\\\\\n\\color{ink}Projection & \\hyperref[J:projection]{State the coding theorem}\\enspace\\pageref{J:projection}\n & \\hyperref[J:truth]{Test the record}\\enspace\\pageref{J:truth}\\\\\n\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Bound the first failure of selection}\\enspace\\pageref{K:selection}\n\\end{tabular*}\n\\endgroup\n\\vfill\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{3mm}\n{\\sffamily\\small\\color{muted}2020 Mathematics Subject Classification\n\\quad 03E25, 03E35, 03E45, 03E55\\par}\n\\clearpage\n\\pdfbookmark[0]{Contents}{contents}\n\\begingroup\n\\setlength{\\parskip}{0pt}\n"
+      ],
+      [
+        49,
+        49,
+        "\\endgroup\n"
+      ],
+      [
+        50,
+        51,
+        "\\partsec{Ranks and ordinal parameters}{map}\n"
+      ],
+      [
+        52,
+        70,
+        "A real belongs to the inner model studied here simply because it can\nsupply its own definition. So can a sequence cofinal in a large\nordinal of cofinality \\(\\omega\\). A prescribed structure of low rank\nmust survive the availability of \\emph{all} these parameters at once.\nOur way of arranging this is to let high sequences present the elements\nof a low set, while the symmetries of the presentation control its\nsubsets.\n"
+      ],
+      [
+        110,
+        111,
+        "\\subsection{The four comparisons}\n"
+      ],
+      [
+        136,
+        137,
         ""
       ],
       [
-        44,
-        45,
-        "\\vspace{9mm}\n"
+        206,
+        214,
+        "\\subsection{How to follow the proofs}\n"
       ],
       [
-        61,
-        65,
-        "\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Bound the first failure of selection}\\enspace\\pageref{K:selection}\n"
+        215,
+        259,
+        "The questions, the four rank comparisons and the local transfer\nproblem come from \\emph{Under large cardinals, \\(\\EH\\) is locally\narbitrary} \\cite{sequence}. We give the arguments here, including the\nconstructions needed for the two reversals.\n"
       ],
       [
-        267,
-        277,
+        262,
+        264,
+        "by streams. One can follow the construction from the prescribed\nmeasure in \\here{seed} through the comparison of the labeled\nsequences in \\here{local}. For \\(E_1\\arr E_3\\) one fixes the rank\n"
+      ],
+      [
+        296,
+        310,
         ""
       ]
     ]
@@ -1388,7 +1559,13 @@
     "sha256": "9cdb64bc78386942cb57a2ceb5167fbd24a8084da34ec7134cc4aebe4b0a0194",
     "caption": "Chang second reading",
     "source": "edition/H.tex",
-    "edits": []
+    "edits": [
+      [
+        660,
+        661,
+        "Our reference is D.\\ A.\\ Martin and J.\\ R.\\ Steel,\n\\href{https://doi.org/10.1090/S0894-0347-1994-1224594-7}{\\emph{Iteration trees}},\nJ.\\ Amer.\\ Math.\\ Soc.\\ \\textbf{7} (1994), 1--73, Theorem~4.3,\np.~27. We use their extender convention on pp.~6--8,\n"
+      ]
+    ]
   },
   "chang-second/Intro.tex": {
     "sha256": "b96c963ef78731af3f948c1b9ba27b9b5a6e1bc4a39bdeeaa376bcf5135f7a11",
@@ -1396,28 +1573,63 @@
     "source": "edition/Intro.tex",
     "edits": [
       [
-        17,
-        19,
-        "definition of a hereditarily ordinal-definable set. How much does this\nrequire of a rank segment of the resulting inner model \\(H\\)?\n"
+        1,
+        15,
+        "\\pdfbookmark[0]{Local arbitrariness of HOD with ordinal-sequence parameters}{title}\n\\thispagestyle{empty}\n{\\sffamily\\small\\bfseries\\color{accent}ASTRA 6.3 MATHEMATICS\n\\hfill\\color{muted} SET THEORY}\n\\par\\vspace{6mm}\n{\\color{ink}\\hrule height 1pt}\n\\vspace{10mm}\n{\\fontsize{25}{29.5}\\selectfont\\sffamily\\bfseries\\color{ink}\nLocal arbitrariness of HOD with\\\\[1.5pt]ordinal-sequence parameters\\par}\n\\vspace{4mm}\n{\\sffamily\\color{muted}Version 1.0.0\\hfill 24 December 2026\\par}\n\\vspace{10mm}\n\\begingroup\n\\setlength{\\parskip}{5pt}\n{\\sffamily\\bfseries\\color{accent}Abstract}\\par\nAllow one countable sequence of ordinals as a parameter in each\ndefinition of a hereditarily ordinal-definable set. How much does this\nrequire of a rank segment of the resulting inner model \\(H\\)?\n"
       ],
       [
+        16,
         42,
+        "Fix a first-order sentence \\(\\sigma\\) and assume a proper class of\nmeasurable cardinals in each of two theories. The first adds to\n\\(\\ZFC\\) that some rank of \\(H\\) satisfies \\(\\sigma\\). The second\nadds to \\(\\ZF+\\DC\\) that some rank of the universe satisfies\n\\(\\sigma\\). We prove these theories equiconsistent. We can impose\n\\(\\GCH\\) outside \\(H\\), and small violations of choice and unbounded\nmeasurables inside it. The same strength suffices to realize the rank\nin a universe satisfying \\(V=\\EH\\).\n"
+      ],
+      [
         43,
+        48,
+        "For a proper class of Woodin cardinals, or of strong cardinals, the\ncorresponding comparison is with ranks of set-symmetric extensions\nsatisfying \\(\\DC\\) over choice models with these large cardinals. The reversal carries a\nbounded witness from ordinary \\(\\HOD\\) into a model built by comparison.\nThe height of this model can be selected above any prescribed bound.\n\nWorking in \\(\\ZF+\\DC\\), start with a measurable \\(\\lambda\\) and a\nwitness \\(X\\) to small violations of choice. If \\(\\lambda\\) does not\ninject into \\(\\Pow(X)\\), we preserve the first\n\\(\\lambda\\) power-set steps over \\(X\\) and obtain surjections in both\ndirections between the next power set and \\(\\lambda^\\omega\\). We also\nprove a realization theorem with a single existential projection for\nfamilies of sets of ordinals.\n\\endgroup\n\\vspace{9mm}\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{4mm}\n{\\sffamily\\bfseries\\color{accent}Proof guide}\\par\n\\begingroup\n\\small\\sffamily\n\\setlength{\\tabcolsep}{0pt}\n\\renewcommand{\\arraystretch}{1.46}\n\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lll}\n\\color{ink}Measurables & \\hyperref[C:rank]{Preserve a rank}\\enspace\\pageref{C:rank}\n & \\hyperref[C:prep]{Prepare a choice ground}\\enspace\\pageref{C:prep}\\\\\n\\color{ink}Realization & \\hyperref[E:exact]{Recover the model}\\enspace\\pageref{E:exact}\n & \\hyperref[M:simultaneous]{Combine the two realizations}\\enspace\\pageref{M:simultaneous}\\\\\n\\color{ink}Woodin and strong cardinals & \\hyperref[Hreversal]{Transfer the witness}\\enspace\\pageref{Hreversal}\n & \\hyperref[Hhierarchy]{Recover the hierarchy}\\enspace\\pageref{Hhierarchy}\\\\\n\\color{ink}Projection & \\hyperref[J:projection]{State the coding theorem}\\enspace\\pageref{J:projection}\n & \\hyperref[J:truth]{Test the record}\\enspace\\pageref{J:truth}\\\\\n\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Bound the first failure of selection}\\enspace\\pageref{K:selection}\n\\end{tabular*}\n\\endgroup\n\\vfill\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{3mm}\n{\\sffamily\\small\\color{muted}2020 Mathematics Subject Classification\n\\quad 03E25, 03E35, 03E45, 03E55\\par}\n\\clearpage\n\\pdfbookmark[0]{Contents}{contents}\n\\begingroup\n\\setlength{\\parskip}{0pt}\n"
+      ],
+      [
+        49,
+        49,
+        "\\endgroup\n"
+      ],
+      [
+        50,
+        51,
+        "\\partsec{Ranks and ordinal parameters}{map}\n"
+      ],
+      [
+        52,
+        70,
+        "A real belongs to the inner model studied here simply because it can\nsupply its own definition. So can a sequence cofinal in a large\nordinal of cofinality \\(\\omega\\). A prescribed structure of low rank\nmust survive the availability of \\emph{all} these parameters at once.\nOur way of arranging this is to let high sequences present the elements\nof a low set, while the symmetries of the presentation control its\nsubsets.\n"
+      ],
+      [
+        110,
+        111,
+        "\\subsection{The four comparisons}\n"
+      ],
+      [
+        136,
+        137,
         ""
       ],
       [
-        44,
-        45,
-        "\\vspace{9mm}\n"
+        206,
+        214,
+        "\\subsection{How to follow the proofs}\n"
       ],
       [
-        61,
-        65,
-        "\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Bound the first failure of selection}\\enspace\\pageref{K:selection}\n"
+        215,
+        259,
+        "The questions, the four rank comparisons and the local transfer\nproblem come from \\emph{Under large cardinals, \\(\\EH\\) is locally\narbitrary} \\cite{sequence}. We give the arguments here, including the\nconstructions needed for the two reversals.\n"
       ],
       [
-        267,
-        277,
+        262,
+        264,
+        "by streams. One can follow the construction from the prescribed\nmeasure in \\here{seed} through the comparison of the labeled\nsequences in \\here{local}. For \\(E_1\\arr E_3\\) one fixes the rank\n"
+      ],
+      [
+        296,
+        310,
         ""
       ]
     ]
@@ -1470,18 +1682,68 @@
     "source": "edition/Intro.tex",
     "edits": [
       [
-        43,
-        43,
-        "For the Chang model \\(C=L(\\Ord^\\omega)\\), the first comparison\nfails for a fixed sentence, relative to an extender witnessing strength\nto the first inaccessible above its critical point. In any choice\nuniverse, no full rank of \\(C\\) satisfies \\(\\ZFC\\) with such an\nextender. We obtain the obstruction from a finite list of formulas\non a set of names for elements of \\(C\\).\n"
+        1,
+        15,
+        "\\pdfbookmark[0]{Local arbitrariness of HOD with ordinal-sequence parameters}{title}\n\\thispagestyle{empty}\n{\\sffamily\\small\\bfseries\\color{accent}ASTRA 6.3 MATHEMATICS\n\\hfill\\color{muted} SET THEORY}\n\\par\\vspace{6mm}\n{\\color{ink}\\hrule height 1pt}\n\\vspace{10mm}\n{\\fontsize{25}{29.5}\\selectfont\\sffamily\\bfseries\\color{ink}\nLocal arbitrariness of HOD with\\\\[1.5pt]ordinal-sequence parameters\\par}\n\\vspace{4mm}\n{\\sffamily\\color{muted}Version 1.0.0\\hfill 24 December 2026\\par}\n\\vspace{10mm}\n\\begingroup\n\\setlength{\\parskip}{5pt}\n{\\sffamily\\bfseries\\color{accent}Abstract}\\par\nAllow one countable sequence of ordinals as a parameter in each\ndefinition of a hereditarily ordinal-definable set. Which sentences\ncan hold in a rank of the resulting inner model \\(H\\)?\n"
       ],
       [
-        61,
-        65,
-        "\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Test selection}\\enspace\\pageref{K:selection}\\\\\n\\color{ink}Rank separation & \\hyperref[L:main]{Use a finite diagram}\\enspace\\pageref{L:main}\n & \\hyperref[ChStart:main]{Exclude full ranks}\\enspace\\pageref{ChStart:main}\n"
+        16,
+        42,
+        "Fix a first-order sentence \\(\\sigma\\) and assume a proper class of\nmeasurable cardinals in each of two theories. The first adds to\n\\(\\ZFC\\) that some rank of \\(H\\) satisfies \\(\\sigma\\). The second\nadds to \\(\\ZF+\\DC\\) that some rank of the universe satisfies\n\\(\\sigma\\). We prove these theories equiconsistent. We can impose\n\\(\\GCH\\) outside \\(H\\), and small violations of choice and unbounded\nmeasurables inside it. The same strength suffices to realize the rank\nin a universe satisfying \\(V=\\EH\\).\n"
       ],
       [
-        273,
-        277,
+        43,
+        48,
+        "For a proper class of Woodin cardinals, or of strong cardinals, the\ncorresponding comparison is with ranks of set-symmetric extensions\nsatisfying \\(\\DC\\) over choice models with these large cardinals. The reversal carries a\nbounded witness from ordinary \\(\\HOD\\) into a model built by comparison.\nThe height of this model can be selected above any prescribed bound.\n\nWorking in \\(\\ZF+\\DC\\), start with a measurable \\(\\lambda\\) and a\nwitness \\(X\\) to small violations of choice. If \\(\\lambda\\) does not\ninject into \\(\\Pow(X)\\), we preserve the first\n\\(\\lambda\\) power-set steps over \\(X\\) and obtain surjections in both\ndirections between the next power set and \\(\\lambda^\\omega\\). We also\nprove a realization theorem with a single existential projection for\nfamilies of sets of ordinals.\n\nFor the Chang model \\(C=L(\\Ord^\\omega)\\), the first comparison\nfails for a fixed sentence, relative to an extender witnessing strength\nto the first inaccessible above its critical point. In any choice\nuniverse, no full rank of \\(C\\) satisfies \\(\\ZFC\\) with such an\nextender. We obtain the obstruction from a finite list of formulas\non a set of names for elements of \\(C\\).\n\\endgroup\n\\vspace{5mm}\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{4mm}\n{\\sffamily\\bfseries\\color{accent}Proof guide}\\par\n\\begingroup\n\\small\\sffamily\n\\setlength{\\tabcolsep}{0pt}\n\\renewcommand{\\arraystretch}{1.46}\n\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lll}\n\\color{ink}Measurables & \\hyperref[C:rank]{Preserve a rank}\\enspace\\pageref{C:rank}\n & \\hyperref[C:prep]{Prepare a choice ground}\\enspace\\pageref{C:prep}\\\\\n\\color{ink}Realization & \\hyperref[E:exact]{Recover the model}\\enspace\\pageref{E:exact}\n & \\hyperref[M:simultaneous]{Combine the two realizations}\\enspace\\pageref{M:simultaneous}\\\\\n\\color{ink}Woodin and strong cardinals & \\hyperref[Hreversal]{Transfer the witness}\\enspace\\pageref{Hreversal}\n & \\hyperref[Hhierarchy]{Recover the hierarchy}\\enspace\\pageref{Hhierarchy}\\\\\n\\color{ink}Projection & \\hyperref[J:projection]{State the coding theorem}\\enspace\\pageref{J:projection}\n & \\hyperref[J:truth]{Test the record}\\enspace\\pageref{J:truth}\\\\\n\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Test selection}\\enspace\\pageref{K:selection}\\\\\n\\color{ink}Rank separation & \\hyperref[L:main]{Use a finite diagram}\\enspace\\pageref{L:main}\n & \\hyperref[ChStart:main]{Exclude full ranks}\\enspace\\pageref{ChStart:main}\n\\end{tabular*}\n\\endgroup\n\\vfill\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{3mm}\n{\\sffamily\\small\\color{muted}2020 Mathematics Subject Classification\n\\quad 03E25, 03E35, 03E45, 03E55\\par}\n\\clearpage\n\\pdfbookmark[0]{Contents}{contents}\n\\begingroup\n\\setlength{\\parskip}{0pt}\n"
+      ],
+      [
+        49,
+        49,
+        "\\endgroup\n"
+      ],
+      [
+        50,
+        51,
+        "\\partsec{Ranks and ordinal parameters}{map}\n"
+      ],
+      [
+        52,
+        70,
+        "A real belongs to the inner model studied here simply because it can\nsupply its own definition. So can a sequence cofinal in a large\nordinal of cofinality \\(\\omega\\). A prescribed structure of low rank\nmust survive the availability of \\emph{all} these parameters at once.\nOur way of arranging this is to let high sequences present the elements\nof a low set, while the symmetries of the presentation control its\nsubsets.\n"
+      ],
+      [
+        110,
+        111,
+        "\\subsection{The four comparisons}\n"
+      ],
+      [
+        136,
+        137,
+        ""
+      ],
+      [
+        206,
+        214,
+        "\\subsection{How to follow the proofs}\n"
+      ],
+      [
+        215,
+        259,
+        "The questions, the four rank comparisons and the local transfer\nproblem come from \\emph{Under large cardinals, \\(\\EH\\) is locally\narbitrary} \\cite{sequence}. We give the arguments here, including the\nconstructions needed for the two reversals.\n"
+      ],
+      [
+        262,
+        264,
+        "by streams. One can follow the construction from the prescribed\nmeasure in \\here{seed} through the comparison of the labeled\nsequences in \\here{local}. For \\(E_1\\arr E_3\\) one fixes the rank\n"
+      ],
+      [
+        296,
+        299,
+        "Sections~\\ref{L:diagram}--\\ref{ChEnd} prove the Chang rank\nseparation of \\cite[Appendix E]{sequence} and give another\nseparating sentence with a local strength bound. A finite diagram\n"
+      ],
+      [
+        302,
+        310,
         ""
       ]
     ]
@@ -1560,7 +1822,33 @@
     "sha256": "88630bb424c27e4e336de880b0797bdb60f604d2a26d9b116e816af5ce2cf69a",
     "caption": "First 35 sections",
     "source": "edition/preamble.tex",
-    "edits": []
+    "edits": [
+      [
+        0,
+        23,
+        "\\documentclass[11pt]{article}\n\\usepackage[a4paper,inner=23mm,outer=23mm,top=24mm,bottom=23mm,headheight=24pt,headsep=8mm,footskip=13mm]{geometry}\n\\usepackage{amsmath,amsthm,amssymb,mathtools,graphicx,booktabs,array,calc}\n\\usepackage{xcolor,fancyhdr,fontspec,unicode-math}\n\\usepackage{titlesec,enumitem,microtype,xurl}\n\\usepackage{hyperref,bookmark}\n\\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]\n\\setsansfont{texgyreheros-regular.otf}[Scale=MatchLowercase,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]\n\\setmathfont{texgyrepagella-math.otf}\n\\definecolor{ink}{HTML}{162741}\n\\definecolor{accent}{HTML}{863D2B}\n\\definecolor{muted}{HTML}{43656B}\n\\definecolor{rulegrey}{HTML}{D6DADC}\n\\hypersetup{pdftitle={Local arbitrariness of HOD with ordinal-sequence parameters},\n pdfsubject={Rank realization and consistency strength at measurable, Woodin and strong cardinals},\n pdfauthor={Astra 6.3},colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,\n"
+      ],
+      [
+        24,
+        30,
+        "\\setcounter{tocdepth}{1}\\setcounter{secnumdepth}{2}\n\\setlength{\\parindent}{0pt}\\setlength{\\parskip}{4pt plus .7pt minus .5pt}\n\\setlength{\\emergencystretch}{3em}\\tolerance=1700\n\\clubpenalty=9000\\widowpenalty=9000\\displaywidowpenalty=7500\n\\setlist{topsep=4pt,parsep=3pt,itemsep=3pt,leftmargin=1.8em}\n\\setlist[itemize]{label=\\textcolor{accent}{\\textbullet}}\n\\setlist[enumerate]{label=\\textcolor{accent}{\\sffamily\\bfseries\\arabic*.}}\n\\renewcommand{\\arraystretch}{1.15}\n\\titleformat{\\section}{\\sffamily\\bfseries\\fontsize{17}{20}\\selectfont\\color{ink}}{\\color{accent}\\thesection}{.7em}{}\n\\titleformat{\\subsection}{\\sffamily\\bfseries\\fontsize{12.3}{15}\\selectfont\\color{accent}}{\\thesubsection}{.6em}{}\n\\titlespacing*\\section{0pt}{10pt}{7pt}\n\\titlespacing*\\subsection{0pt}{10pt plus 1pt minus 2pt}{3pt}\n\\pagestyle{fancy}\n\\fancyhf{}\n\\fancyhead[L]{{\\sffamily\\bfseries\\fontsize{9.4}{11}\\selectfont\\color{accent}SEQUENCE HOD}}\n\\fancyhead[R]{{\\sffamily\\fontsize{9.5}{11}\\selectfont\\color{muted}\\nouppercase{\\rightmark}}}\n\\fancyfoot[L]{\\sffamily\\fontsize{9}{10.8}\\selectfont\\color{muted}Astra 6.3 mathematics}\n\\fancyfoot[R]{\\color{ink}\\sffamily\\bfseries\\thepage}\n\\renewcommand{\\headrule}{\\hbox to \\headwidth{\\color{rulegrey}\\leaders\\hrule height .6pt\\hfill}}\n\\renewcommand{\\sectionmark}[1]{\\markright{#1}}\n\\renewcommand{\\subsectionmark}[1]{}\n"
+      ],
+      [
+        31,
+        33,
+        "\\newcommand{\\headspace}[1]{\\par\\begingroup\\dimen0=#1\\baselineskip\\vskip0pt plus\\dimen0\\penalty-100\\vskip0pt plus-\\dimen0\\vskip\\dimen0\\penalty9999\\vskip-\\dimen0\\vskip0pt\\endgroup}\n\\newcommand{\\subsectionbreak}{\\headspace{4.7}}\n\\newcommand{\\partsec}[2]{%\n  \\ifnum\\value{section}=0\\clearpage\\else\n    \\headspace{11}\\addvspace{9pt}\n  \\fi\\section{#1}\\label{#2}}\n\\newcommand{\\lead}[1]{\\par\\smallskip{\\color{muted}\\sffamily\\bfseries #1}\\enspace}\n\\newcommand{\\detail}[1]{\\par{\\sffamily\\small\\color{muted}#1}\\par}\n"
+      ],
+      [
+        60,
+        60,
+        "\\newcommand{\\guide}[2]{\\hyperref[#1]{\\textbf{\\ref{#1}}}&\\hyperref[#1]{#2}&\\pageref{#1}\\\\}\n"
+      ],
+      [
+        76,
+        76,
+        "\\newcommand{\\smallref}[1]{\\textsf{\\small #1}}\n"
+      ]
+    ]
   },
   "before-lower/Intro.tex": {
     "sha256": "914b5226079bfc3e4bcfbb109879e48fba9b8f3a21613f103da193127db3e8b9",
@@ -1568,18 +1856,68 @@
     "source": "edition/Intro.tex",
     "edits": [
       [
-        43,
-        43,
-        "For the Chang model \\(C=L(\\Ord^\\omega)\\), the first comparison\nfails for a fixed sentence, relative to an extender witnessing strength\nto the first inaccessible above its critical point. In any choice\nuniverse, no full rank of \\(C\\) satisfies \\(\\ZFC\\) with such an\nextender. We obtain the obstruction from a finite list of formulas\non a set of names for elements of \\(C\\).\n"
+        1,
+        15,
+        "\\pdfbookmark[0]{Local arbitrariness of HOD with ordinal-sequence parameters}{title}\n\\thispagestyle{empty}\n{\\sffamily\\small\\bfseries\\color{accent}ASTRA 6.3 MATHEMATICS\n\\hfill\\color{muted} SET THEORY}\n\\par\\vspace{6mm}\n{\\color{ink}\\hrule height 1pt}\n\\vspace{10mm}\n{\\fontsize{25}{29.5}\\selectfont\\sffamily\\bfseries\\color{ink}\nLocal arbitrariness of HOD with\\\\[1.5pt]ordinal-sequence parameters\\par}\n\\vspace{4mm}\n{\\sffamily\\color{muted}Version 1.0.0\\hfill 24 December 2026\\par}\n\\vspace{10mm}\n\\begingroup\n\\setlength{\\parskip}{5pt}\n{\\sffamily\\bfseries\\color{accent}Abstract}\\par\nAllow one countable sequence of ordinals as a parameter in each\ndefinition of a hereditarily ordinal-definable set. Which sentences\ncan hold in a rank of the resulting inner model \\(H\\)?\n"
       ],
       [
-        61,
-        65,
-        "\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Test selection}\\enspace\\pageref{K:selection}\\\\\n\\color{ink}Rank separation & \\hyperref[L:main]{Use a finite diagram}\\enspace\\pageref{L:main}\n & \\hyperref[ChStart:main]{Exclude full ranks}\\enspace\\pageref{ChStart:main}\n"
+        16,
+        42,
+        "Fix a first-order sentence \\(\\sigma\\) and assume a proper class of\nmeasurable cardinals in each of two theories. The first adds to\n\\(\\ZFC\\) that some rank of \\(H\\) satisfies \\(\\sigma\\). The second\nadds to \\(\\ZF+\\DC\\) that some rank of the universe satisfies\n\\(\\sigma\\). We prove these theories equiconsistent. We can impose\n\\(\\GCH\\) outside \\(H\\), and small violations of choice and unbounded\nmeasurables inside it. The same strength suffices to realize the rank\nin a universe satisfying \\(V=\\EH\\).\n"
       ],
       [
-        273,
-        277,
+        43,
+        48,
+        "For a proper class of Woodin cardinals, or of strong cardinals, the\ncorresponding comparison is with ranks of set-symmetric extensions\nsatisfying \\(\\DC\\) over choice models with these large cardinals. The reversal carries a\nbounded witness from ordinary \\(\\HOD\\) into a model built by comparison.\nThe height of this model can be selected above any prescribed bound.\n\nWorking in \\(\\ZF+\\DC\\), start with a measurable \\(\\lambda\\) and a\nwitness \\(X\\) to small violations of choice. If \\(\\lambda\\) does not\ninject into \\(\\Pow(X)\\), we preserve the first\n\\(\\lambda\\) power-set steps over \\(X\\) and obtain surjections in both\ndirections between the next power set and \\(\\lambda^\\omega\\). We also\nprove a realization theorem with a single existential projection for\nfamilies of sets of ordinals.\n\nFor the Chang model \\(C=L(\\Ord^\\omega)\\), the first comparison\nfails for a fixed sentence, relative to an extender witnessing strength\nto the first inaccessible above its critical point. In any choice\nuniverse, no full rank of \\(C\\) satisfies \\(\\ZFC\\) with such an\nextender. We obtain the obstruction from a finite list of formulas\non a set of names for elements of \\(C\\).\n\\endgroup\n\\vspace{5mm}\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{4mm}\n{\\sffamily\\bfseries\\color{accent}Proof guide}\\par\n\\begingroup\n\\small\\sffamily\n\\setlength{\\tabcolsep}{0pt}\n\\renewcommand{\\arraystretch}{1.46}\n\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lll}\n\\color{ink}Measurables & \\hyperref[C:rank]{Preserve a rank}\\enspace\\pageref{C:rank}\n & \\hyperref[C:prep]{Prepare a choice ground}\\enspace\\pageref{C:prep}\\\\\n\\color{ink}Realization & \\hyperref[E:exact]{Recover the model}\\enspace\\pageref{E:exact}\n & \\hyperref[M:simultaneous]{Combine the two realizations}\\enspace\\pageref{M:simultaneous}\\\\\n\\color{ink}Woodin and strong cardinals & \\hyperref[Hreversal]{Transfer the witness}\\enspace\\pageref{Hreversal}\n & \\hyperref[Hhierarchy]{Recover the hierarchy}\\enspace\\pageref{Hhierarchy}\\\\\n\\color{ink}Projection & \\hyperref[J:projection]{State the coding theorem}\\enspace\\pageref{J:projection}\n & \\hyperref[J:truth]{Test the record}\\enspace\\pageref{J:truth}\\\\\n\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Test selection}\\enspace\\pageref{K:selection}\\\\\n\\color{ink}Rank separation & \\hyperref[L:main]{Use a finite diagram}\\enspace\\pageref{L:main}\n & \\hyperref[ChStart:main]{Exclude full ranks}\\enspace\\pageref{ChStart:main}\n\\end{tabular*}\n\\endgroup\n\\vfill\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{3mm}\n{\\sffamily\\small\\color{muted}2020 Mathematics Subject Classification\n\\quad 03E25, 03E35, 03E45, 03E55\\par}\n\\clearpage\n\\pdfbookmark[0]{Contents}{contents}\n\\begingroup\n\\setlength{\\parskip}{0pt}\n"
+      ],
+      [
+        49,
+        49,
+        "\\endgroup\n"
+      ],
+      [
+        50,
+        51,
+        "\\partsec{Ranks and ordinal parameters}{map}\n"
+      ],
+      [
+        52,
+        70,
+        "A real belongs to the inner model studied here simply because it can\nsupply its own definition. So can a sequence cofinal in a large\nordinal of cofinality \\(\\omega\\). A prescribed structure of low rank\nmust survive the availability of \\emph{all} these parameters at once.\nOur way of arranging this is to let high sequences present the elements\nof a low set, while the symmetries of the presentation control its\nsubsets.\n"
+      ],
+      [
+        110,
+        111,
+        "\\subsection{The four comparisons}\n"
+      ],
+      [
+        136,
+        137,
+        ""
+      ],
+      [
+        206,
+        214,
+        "\\subsection{How to follow the proofs}\n"
+      ],
+      [
+        215,
+        259,
+        "The questions, the four rank comparisons and the local transfer\nproblem come from \\emph{Under large cardinals, \\(\\EH\\) is locally\narbitrary} \\cite{sequence}. We give the arguments here, including the\nconstructions needed for the two reversals.\n"
+      ],
+      [
+        262,
+        264,
+        "by streams. One can follow the construction from the prescribed\nmeasure in \\here{seed} through the comparison of the labeled\nsequences in \\here{local}. For \\(E_1\\arr E_3\\) one fixes the rank\n"
+      ],
+      [
+        296,
+        299,
+        "Sections~\\ref{L:diagram}--\\ref{ChEnd} prove the Chang rank\nseparation of \\cite[Appendix E]{sequence} and give another\nseparating sentence with a local strength bound. A finite diagram\n"
+      ],
+      [
+        302,
+        310,
         ""
       ]
     ]
@@ -1588,7 +1926,23 @@
     "sha256": "6ee2ca5fc625f4b027095627dc7b3b89eb8aa6f426274593a39bb27d727e2a49",
     "caption": "First 35 sections",
     "source": "edition/A.tex",
-    "edits": []
+    "edits": [
+      [
+        131,
+        132,
+        "composition, are those of S.~Grigorieff,\n\\emph{Intermediate submodels and generic extensions in set theory},\n\\S\\S2.1--2.11. For composition one restricts the first forcing to\n"
+      ],
+      [
+        281,
+        283,
+        "We use S.~Grigorieff, \\emph{Intermediate submodels and generic\nextensions in set theory}, Theorems B and C, pp.~447--448,\nand \\S2.13, Theorem~1 and \\S2.14, Corollary~4, pp.~457--458.\n"
+      ],
+      [
+        500,
+        502,
+        "Use T.~Usuba, \\emph{Geology of symmetric grounds},\nProposition~5.1, p.~94, and Corollary~5.2, pp.~95--96.\n"
+      ]
+    ]
   },
   "before-lower/B.tex": {
     "sha256": "11915cd639070494bfbd36192e63c42285a90f4ae2e1312b40d7b7240c46d4c2",
@@ -1612,7 +1966,13 @@
     "sha256": "17aa6dbe1aff6ff1e223403800c3d98ceaca793298af5121fcdebdf4625d6ec4",
     "caption": "First 35 sections",
     "source": "edition/G.tex",
-    "edits": []
+    "edits": [
+      [
+        58,
+        61,
+        "Use Gunter Fuchs, Joel David Hamkins and Jonas Reitz,\n\\emph{Set-theoretic geology}, Annals of Pure and Applied Logic\n166 (2015), 464--501, Theorems~5--6, Definition~7 and Lemma~8,\npp.~466--467, and Theorem~12(1)--(4), p.~468.\n"
+      ]
+    ]
   },
   "before-lower/E.tex": {
     "sha256": "3b9ddb54347031b5aa18197f2c3893eb60d65c4f9cb40949fd758c3536826012",
@@ -1624,13 +1984,25 @@
     "sha256": "25b92266de2bfed43ba082306557a30d583eb11df756cc1307a21aafebac744d",
     "caption": "First 35 sections",
     "source": "edition/F.tex",
-    "edits": []
+    "edits": [
+      [
+        936,
+        1074,
+        ""
+      ]
+    ]
   },
   "before-lower/H.tex": {
     "sha256": "9cdb64bc78386942cb57a2ceb5167fbd24a8084da34ec7134cc4aebe4b0a0194",
     "caption": "First 35 sections",
     "source": "edition/H.tex",
-    "edits": []
+    "edits": [
+      [
+        660,
+        661,
+        "Our reference is D.\\ A.\\ Martin and J.\\ R.\\ Steel,\n\\href{https://doi.org/10.1090/S0894-0347-1994-1224594-7}{\\emph{Iteration trees}},\nJ.\\ Amer.\\ Math.\\ Soc.\\ \\textbf{7} (1994), 1--73, Theorem~4.3,\np.~27. We use their extender convention on pp.~6--8,\n"
+      ]
+    ]
   },
   "before-lower/Assembly.tex": {
     "sha256": "b97b90494ee01331873912dab65349c826582d939d753273424a00ac6f699907",
@@ -1736,16 +2108,16 @@
       [
         0,
         1,
-        "\\clearpage\n"
+        "\\clearpage\n\\phantomsection\n\\addcontentsline{toc}{section}{References}\n\\begin{thebibliography}{9}\n"
       ],
       [
-        3,
-        4,
-        "\\begin{thebibliography}{9}\n"
+        5,
+        20,
+        ""
       ],
       [
-        35,
-        89,
+        47,
+        106,
         ""
       ]
     ]
@@ -1785,7 +2157,33 @@
     "sha256": "88630bb424c27e4e336de880b0797bdb60f604d2a26d9b116e816af5ce2cf69a",
     "caption": "First 24 sections",
     "source": "edition/preamble.tex",
-    "edits": []
+    "edits": [
+      [
+        0,
+        23,
+        "\\documentclass[11pt]{article}\n\\usepackage[a4paper,inner=23mm,outer=23mm,top=24mm,bottom=23mm,headheight=24pt,headsep=8mm,footskip=13mm]{geometry}\n\\usepackage{amsmath,amsthm,amssymb,mathtools,graphicx,booktabs,array,calc}\n\\usepackage{xcolor,fancyhdr,fontspec,unicode-math}\n\\usepackage{titlesec,enumitem,microtype,xurl}\n\\usepackage{hyperref,bookmark}\n\\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]\n\\setsansfont{texgyreheros-regular.otf}[Scale=MatchLowercase,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]\n\\setmathfont{texgyrepagella-math.otf}\n\\definecolor{ink}{HTML}{162741}\n\\definecolor{accent}{HTML}{863D2B}\n\\definecolor{muted}{HTML}{43656B}\n\\definecolor{rulegrey}{HTML}{D6DADC}\n\\hypersetup{pdftitle={Local arbitrariness of HOD with ordinal-sequence parameters},\n pdfsubject={Rank realization and consistency strength at measurable, Woodin and strong cardinals},\n pdfauthor={Astra 6.3},colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,\n"
+      ],
+      [
+        24,
+        30,
+        "\\setcounter{tocdepth}{1}\\setcounter{secnumdepth}{2}\n\\setlength{\\parindent}{0pt}\\setlength{\\parskip}{4pt plus .7pt minus .5pt}\n\\setlength{\\emergencystretch}{3em}\\tolerance=1700\n\\clubpenalty=9000\\widowpenalty=9000\\displaywidowpenalty=7500\n\\setlist{topsep=4pt,parsep=3pt,itemsep=3pt,leftmargin=1.8em}\n\\setlist[itemize]{label=\\textcolor{accent}{\\textbullet}}\n\\setlist[enumerate]{label=\\textcolor{accent}{\\sffamily\\bfseries\\arabic*.}}\n\\renewcommand{\\arraystretch}{1.15}\n\\titleformat{\\section}{\\sffamily\\bfseries\\fontsize{17}{20}\\selectfont\\color{ink}}{\\color{accent}\\thesection}{.7em}{}\n\\titleformat{\\subsection}{\\sffamily\\bfseries\\fontsize{12.3}{15}\\selectfont\\color{accent}}{\\thesubsection}{.6em}{}\n\\titlespacing*\\section{0pt}{10pt}{7pt}\n\\titlespacing*\\subsection{0pt}{10pt plus 1pt minus 2pt}{3pt}\n\\pagestyle{fancy}\n\\fancyhf{}\n\\fancyhead[L]{{\\sffamily\\bfseries\\fontsize{9.4}{11}\\selectfont\\color{accent}SEQUENCE HOD}}\n\\fancyhead[R]{{\\sffamily\\fontsize{9.5}{11}\\selectfont\\color{muted}\\nouppercase{\\rightmark}}}\n\\fancyfoot[L]{\\sffamily\\fontsize{9}{10.8}\\selectfont\\color{muted}Astra 6.3 mathematics}\n\\fancyfoot[R]{\\color{ink}\\sffamily\\bfseries\\thepage}\n\\renewcommand{\\headrule}{\\hbox to \\headwidth{\\color{rulegrey}\\leaders\\hrule height .6pt\\hfill}}\n\\renewcommand{\\sectionmark}[1]{\\markright{#1}}\n\\renewcommand{\\subsectionmark}[1]{}\n"
+      ],
+      [
+        31,
+        33,
+        "\\newcommand{\\headspace}[1]{\\par\\begingroup\\dimen0=#1\\baselineskip\\vskip0pt plus\\dimen0\\penalty-100\\vskip0pt plus-\\dimen0\\vskip\\dimen0\\penalty9999\\vskip-\\dimen0\\vskip0pt\\endgroup}\n\\newcommand{\\subsectionbreak}{\\headspace{4.7}}\n\\newcommand{\\partsec}[2]{%\n  \\ifnum\\value{section}=0\\clearpage\\else\n    \\headspace{11}\\addvspace{9pt}\n  \\fi\\section{#1}\\label{#2}}\n\\newcommand{\\lead}[1]{\\par\\smallskip{\\color{muted}\\sffamily\\bfseries #1}\\enspace}\n\\newcommand{\\detail}[1]{\\par{\\sffamily\\small\\color{muted}#1}\\par}\n"
+      ],
+      [
+        60,
+        60,
+        "\\newcommand{\\guide}[2]{\\hyperref[#1]{\\textbf{\\ref{#1}}}&\\hyperref[#1]{#2}&\\pageref{#1}\\\\}\n"
+      ],
+      [
+        76,
+        76,
+        "\\newcommand{\\smallref}[1]{\\textsf{\\small #1}}\n"
+      ]
+    ]
   },
   "sequence-24/Intro.tex": {
     "sha256": "b96c963ef78731af3f948c1b9ba27b9b5a6e1bc4a39bdeeaa376bcf5135f7a11",
@@ -1793,28 +2191,63 @@
     "source": "edition/Intro.tex",
     "edits": [
       [
-        17,
-        19,
-        "definition of a hereditarily ordinal-definable set. How much does this\nrequire of a rank segment of the resulting inner model \\(H\\)?\n"
+        1,
+        15,
+        "\\pdfbookmark[0]{Local arbitrariness of HOD with ordinal-sequence parameters}{title}\n\\thispagestyle{empty}\n{\\sffamily\\small\\bfseries\\color{accent}ASTRA 6.3 MATHEMATICS\n\\hfill\\color{muted} SET THEORY}\n\\par\\vspace{6mm}\n{\\color{ink}\\hrule height 1pt}\n\\vspace{10mm}\n{\\fontsize{25}{29.5}\\selectfont\\sffamily\\bfseries\\color{ink}\nLocal arbitrariness of HOD with\\\\[1.5pt]ordinal-sequence parameters\\par}\n\\vspace{4mm}\n{\\sffamily\\color{muted}Version 1.0.0\\hfill 24 December 2026\\par}\n\\vspace{10mm}\n\\begingroup\n\\setlength{\\parskip}{5pt}\n{\\sffamily\\bfseries\\color{accent}Abstract}\\par\nAllow one countable sequence of ordinals as a parameter in each\ndefinition of a hereditarily ordinal-definable set. How much does this\nrequire of a rank segment of the resulting inner model \\(H\\)?\n"
       ],
       [
+        16,
         42,
+        "Fix a first-order sentence \\(\\sigma\\) and assume a proper class of\nmeasurable cardinals in each of two theories. The first adds to\n\\(\\ZFC\\) that some rank of \\(H\\) satisfies \\(\\sigma\\). The second\nadds to \\(\\ZF+\\DC\\) that some rank of the universe satisfies\n\\(\\sigma\\). We prove these theories equiconsistent. We can impose\n\\(\\GCH\\) outside \\(H\\), and small violations of choice and unbounded\nmeasurables inside it. The same strength suffices to realize the rank\nin a universe satisfying \\(V=\\EH\\).\n"
+      ],
+      [
         43,
+        48,
+        "For a proper class of Woodin cardinals, or of strong cardinals, the\ncorresponding comparison is with ranks of set-symmetric extensions\nsatisfying \\(\\DC\\) over choice models with these large cardinals. The reversal carries a\nbounded witness from ordinary \\(\\HOD\\) into a model built by comparison.\nThe height of this model can be selected above any prescribed bound.\n\nWorking in \\(\\ZF+\\DC\\), start with a measurable \\(\\lambda\\) and a\nwitness \\(X\\) to small violations of choice. If \\(\\lambda\\) does not\ninject into \\(\\Pow(X)\\), we preserve the first\n\\(\\lambda\\) power-set steps over \\(X\\) and obtain surjections in both\ndirections between the next power set and \\(\\lambda^\\omega\\). We also\nprove a realization theorem with a single existential projection for\nfamilies of sets of ordinals.\n\\endgroup\n\\vspace{9mm}\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{4mm}\n{\\sffamily\\bfseries\\color{accent}Proof guide}\\par\n\\begingroup\n\\small\\sffamily\n\\setlength{\\tabcolsep}{0pt}\n\\renewcommand{\\arraystretch}{1.46}\n\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lll}\n\\color{ink}Measurables & \\hyperref[C:rank]{Preserve a rank}\\enspace\\pageref{C:rank}\n & \\hyperref[C:prep]{Prepare a choice ground}\\enspace\\pageref{C:prep}\\\\\n\\color{ink}Realization & \\hyperref[E:exact]{Recover the model}\\enspace\\pageref{E:exact}\n & \\hyperref[M:simultaneous]{Combine the two realizations}\\enspace\\pageref{M:simultaneous}\\\\\n\\color{ink}Woodin and strong cardinals & \\hyperref[Hreversal]{Transfer the witness}\\enspace\\pageref{Hreversal}\n & \\hyperref[Hhierarchy]{Recover the hierarchy}\\enspace\\pageref{Hhierarchy}\\\\\n\\color{ink}Projection & \\hyperref[J:projection]{State the coding theorem}\\enspace\\pageref{J:projection}\n & \\hyperref[J:truth]{Test the record}\\enspace\\pageref{J:truth}\\\\\n\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Bound the first failure of selection}\\enspace\\pageref{K:selection}\n\\end{tabular*}\n\\endgroup\n\\vfill\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{3mm}\n{\\sffamily\\small\\color{muted}2020 Mathematics Subject Classification\n\\quad 03E25, 03E35, 03E45, 03E55\\par}\n\\clearpage\n\\pdfbookmark[0]{Contents}{contents}\n\\begingroup\n\\setlength{\\parskip}{0pt}\n"
+      ],
+      [
+        49,
+        49,
+        "\\endgroup\n"
+      ],
+      [
+        50,
+        51,
+        "\\partsec{Ranks and ordinal parameters}{map}\n"
+      ],
+      [
+        52,
+        70,
+        "A real belongs to the inner model studied here simply because it can\nsupply its own definition. So can a sequence cofinal in a large\nordinal of cofinality \\(\\omega\\). A prescribed structure of low rank\nmust survive the availability of \\emph{all} these parameters at once.\nOur way of arranging this is to let high sequences present the elements\nof a low set, while the symmetries of the presentation control its\nsubsets.\n"
+      ],
+      [
+        110,
+        111,
+        "\\subsection{The four comparisons}\n"
+      ],
+      [
+        136,
+        137,
         ""
       ],
       [
-        44,
-        45,
-        "\\vspace{9mm}\n"
+        206,
+        214,
+        "\\subsection{How to follow the proofs}\n"
       ],
       [
-        61,
-        65,
-        "\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Bound the first failure of selection}\\enspace\\pageref{K:selection}\n"
+        215,
+        259,
+        "The questions, the four rank comparisons and the local transfer\nproblem come from \\emph{Under large cardinals, \\(\\EH\\) is locally\narbitrary} \\cite{sequence}. We give the arguments here, including the\nconstructions needed for the two reversals.\n"
       ],
       [
-        267,
-        277,
+        262,
+        264,
+        "by streams. One can follow the construction from the prescribed\nmeasure in \\here{seed} through the comparison of the labeled\nsequences in \\here{local}. For \\(E_1\\arr E_3\\) one fixes the rank\n"
+      ],
+      [
+        296,
+        310,
         ""
       ]
     ]
@@ -1823,7 +2256,23 @@
     "sha256": "6ee2ca5fc625f4b027095627dc7b3b89eb8aa6f426274593a39bb27d727e2a49",
     "caption": "First 24 sections",
     "source": "edition/A.tex",
-    "edits": []
+    "edits": [
+      [
+        131,
+        132,
+        "composition, are those of S.~Grigorieff,\n\\emph{Intermediate submodels and generic extensions in set theory},\n\\S\\S2.1--2.11. For composition one restricts the first forcing to\n"
+      ],
+      [
+        281,
+        283,
+        "We use S.~Grigorieff, \\emph{Intermediate submodels and generic\nextensions in set theory}, Theorems B and C, pp.~447--448,\nand \\S2.13, Theorem~1 and \\S2.14, Corollary~4, pp.~457--458.\n"
+      ],
+      [
+        500,
+        502,
+        "Use T.~Usuba, \\emph{Geology of symmetric grounds},\nProposition~5.1, p.~94, and Corollary~5.2, pp.~95--96.\n"
+      ]
+    ]
   },
   "sequence-24/B.tex": {
     "sha256": "11915cd639070494bfbd36192e63c42285a90f4ae2e1312b40d7b7240c46d4c2",
@@ -1847,7 +2296,13 @@
     "sha256": "17aa6dbe1aff6ff1e223403800c3d98ceaca793298af5121fcdebdf4625d6ec4",
     "caption": "First 24 sections",
     "source": "edition/G.tex",
-    "edits": []
+    "edits": [
+      [
+        58,
+        61,
+        "Use Gunter Fuchs, Joel David Hamkins and Jonas Reitz,\n\\emph{Set-theoretic geology}, Annals of Pure and Applied Logic\n166 (2015), 464--501, Theorems~5--6, Definition~7 and Lemma~8,\npp.~466--467, and Theorem~12(1)--(4), p.~468.\n"
+      ]
+    ]
   },
   "sequence-24/E.tex": {
     "sha256": "3b9ddb54347031b5aa18197f2c3893eb60d65c4f9cb40949fd758c3536826012",
@@ -1859,13 +2314,25 @@
     "sha256": "25b92266de2bfed43ba082306557a30d583eb11df756cc1307a21aafebac744d",
     "caption": "First 24 sections",
     "source": "edition/F.tex",
-    "edits": []
+    "edits": [
+      [
+        936,
+        1074,
+        ""
+      ]
+    ]
   },
   "sequence-24/H.tex": {
     "sha256": "9cdb64bc78386942cb57a2ceb5167fbd24a8084da34ec7134cc4aebe4b0a0194",
     "caption": "First 24 sections",
     "source": "edition/H.tex",
-    "edits": []
+    "edits": [
+      [
+        660,
+        661,
+        "Our reference is D.\\ A.\\ Martin and J.\\ R.\\ Steel,\n\\href{https://doi.org/10.1090/S0894-0347-1994-1224594-7}{\\emph{Iteration trees}},\nJ.\\ Amer.\\ Math.\\ Soc.\\ \\textbf{7} (1994), 1--73, Theorem~4.3,\np.~27. We use their extender convention on pp.~6--8,\n"
+      ]
+    ]
   },
   "sequence-24/Assembly.tex": {
     "sha256": "b97b90494ee01331873912dab65349c826582d939d753273424a00ac6f699907",
@@ -1893,21 +2360,21 @@
       [
         0,
         1,
-        "\\clearpage\n"
+        "\\clearpage\n\\phantomsection\n\\addcontentsline{toc}{section}{References}\n\\begin{thebibliography}{9}\n"
       ],
       [
-        3,
-        4,
-        "\\begin{thebibliography}{9}\n"
-      ],
-      [
-        24,
-        29,
+        5,
+        20,
         ""
       ],
       [
-        35,
-        89,
+        36,
+        41,
+        ""
+      ],
+      [
+        47,
+        106,
         ""
       ]
     ]
@@ -1936,7 +2403,33 @@
     "sha256": "88630bb424c27e4e336de880b0797bdb60f604d2a26d9b116e816af5ce2cf69a",
     "caption": "36 sections",
     "source": "edition/preamble.tex",
-    "edits": []
+    "edits": [
+      [
+        0,
+        23,
+        "\\documentclass[11pt]{article}\n\\usepackage[a4paper,inner=23mm,outer=23mm,top=24mm,bottom=23mm,headheight=24pt,headsep=8mm,footskip=13mm]{geometry}\n\\usepackage{amsmath,amsthm,amssymb,mathtools,graphicx,booktabs,array,calc}\n\\usepackage{xcolor,fancyhdr,fontspec,unicode-math}\n\\usepackage{titlesec,enumitem,microtype,xurl}\n\\usepackage{hyperref,bookmark}\n\\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]\n\\setsansfont{texgyreheros-regular.otf}[Scale=MatchLowercase,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]\n\\setmathfont{texgyrepagella-math.otf}\n\\definecolor{ink}{HTML}{162741}\n\\definecolor{accent}{HTML}{863D2B}\n\\definecolor{muted}{HTML}{43656B}\n\\definecolor{rulegrey}{HTML}{D6DADC}\n\\hypersetup{pdftitle={Local arbitrariness of HOD with ordinal-sequence parameters},\n pdfsubject={Rank realization and consistency strength at measurable, Woodin and strong cardinals},\n pdfauthor={Astra 6.3},colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,\n"
+      ],
+      [
+        24,
+        30,
+        "\\setcounter{tocdepth}{1}\\setcounter{secnumdepth}{2}\n\\setlength{\\parindent}{0pt}\\setlength{\\parskip}{4pt plus .7pt minus .5pt}\n\\setlength{\\emergencystretch}{3em}\\tolerance=1700\n\\clubpenalty=9000\\widowpenalty=9000\\displaywidowpenalty=7500\n\\setlist{topsep=4pt,parsep=3pt,itemsep=3pt,leftmargin=1.8em}\n\\setlist[itemize]{label=\\textcolor{accent}{\\textbullet}}\n\\setlist[enumerate]{label=\\textcolor{accent}{\\sffamily\\bfseries\\arabic*.}}\n\\renewcommand{\\arraystretch}{1.15}\n\\titleformat{\\section}{\\sffamily\\bfseries\\fontsize{17}{20}\\selectfont\\color{ink}}{\\color{accent}\\thesection}{.7em}{}\n\\titleformat{\\subsection}{\\sffamily\\bfseries\\fontsize{12.3}{15}\\selectfont\\color{accent}}{\\thesubsection}{.6em}{}\n\\titlespacing*\\section{0pt}{10pt}{7pt}\n\\titlespacing*\\subsection{0pt}{10pt plus 1pt minus 2pt}{3pt}\n\\pagestyle{fancy}\n\\fancyhf{}\n\\fancyhead[L]{{\\sffamily\\bfseries\\fontsize{9.4}{11}\\selectfont\\color{accent}SEQUENCE HOD}}\n\\fancyhead[R]{{\\sffamily\\fontsize{9.5}{11}\\selectfont\\color{muted}\\nouppercase{\\rightmark}}}\n\\fancyfoot[L]{\\sffamily\\fontsize{9}{10.8}\\selectfont\\color{muted}Astra 6.3 mathematics}\n\\fancyfoot[R]{\\color{ink}\\sffamily\\bfseries\\thepage}\n\\renewcommand{\\headrule}{\\hbox to \\headwidth{\\color{rulegrey}\\leaders\\hrule height .6pt\\hfill}}\n\\renewcommand{\\sectionmark}[1]{\\markright{#1}}\n\\renewcommand{\\subsectionmark}[1]{}\n"
+      ],
+      [
+        31,
+        33,
+        "\\newcommand{\\headspace}[1]{\\par\\begingroup\\dimen0=#1\\baselineskip\\vskip0pt plus\\dimen0\\penalty-100\\vskip0pt plus-\\dimen0\\vskip\\dimen0\\penalty9999\\vskip-\\dimen0\\vskip0pt\\endgroup}\n\\newcommand{\\subsectionbreak}{\\headspace{4.7}}\n\\newcommand{\\partsec}[2]{%\n  \\ifnum\\value{section}=0\\clearpage\\else\n    \\headspace{11}\\addvspace{9pt}\n  \\fi\\section{#1}\\label{#2}}\n\\newcommand{\\lead}[1]{\\par\\smallskip{\\color{muted}\\sffamily\\bfseries #1}\\enspace}\n\\newcommand{\\detail}[1]{\\par{\\sffamily\\small\\color{muted}#1}\\par}\n"
+      ],
+      [
+        60,
+        60,
+        "\\newcommand{\\guide}[2]{\\hyperref[#1]{\\textbf{\\ref{#1}}}&\\hyperref[#1]{#2}&\\pageref{#1}\\\\}\n"
+      ],
+      [
+        76,
+        76,
+        "\\newcommand{\\smallref}[1]{\\textsf{\\small #1}}\n"
+      ]
+    ]
   },
   "sequence-36/Intro.tex": {
     "sha256": "f72a02151288ad4b65ba2e2fcdad446c6d162569e080b06debb9ce6f369a1695",
@@ -1944,18 +2437,68 @@
     "source": "edition/Intro.tex",
     "edits": [
       [
-        43,
-        43,
-        "For the Chang model \\(C=L(\\Ord^\\omega)\\), the first comparison\nfails for a fixed sentence, relative to an extender witnessing strength\nto the first inaccessible above its critical point. In any choice\nuniverse, no full rank of \\(C\\) satisfies \\(\\ZFC\\) with such an\nextender. We obtain the obstruction from a finite list of formulas\non a set of names for elements of \\(C\\).\n"
+        1,
+        15,
+        "\\pdfbookmark[0]{Local arbitrariness of HOD with ordinal-sequence parameters}{title}\n\\thispagestyle{empty}\n{\\sffamily\\small\\bfseries\\color{accent}ASTRA 6.3 MATHEMATICS\n\\hfill\\color{muted} SET THEORY}\n\\par\\vspace{6mm}\n{\\color{ink}\\hrule height 1pt}\n\\vspace{10mm}\n{\\fontsize{25}{29.5}\\selectfont\\sffamily\\bfseries\\color{ink}\nLocal arbitrariness of HOD with\\\\[1.5pt]ordinal-sequence parameters\\par}\n\\vspace{4mm}\n{\\sffamily\\color{muted}Version 1.0.0\\hfill 24 December 2026\\par}\n\\vspace{10mm}\n\\begingroup\n\\setlength{\\parskip}{5pt}\n{\\sffamily\\bfseries\\color{accent}Abstract}\\par\nAllow one countable sequence of ordinals as a parameter in each\ndefinition of a hereditarily ordinal-definable set. Which sentences\ncan hold in a rank of the resulting inner model \\(H\\)?\n"
       ],
       [
-        61,
-        65,
-        "\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Test selection}\\enspace\\pageref{K:selection}\\\\\n\\color{ink}Rank separation & \\hyperref[L:main]{Use a finite diagram}\\enspace\\pageref{L:main}\n & \\hyperref[ChStart:main]{Exclude full ranks}\\enspace\\pageref{ChStart:main}\n"
+        16,
+        42,
+        "Fix a first-order sentence \\(\\sigma\\) and assume a proper class of\nmeasurable cardinals in each of two theories. The first adds to\n\\(\\ZFC\\) that some rank of \\(H\\) satisfies \\(\\sigma\\). The second\nadds to \\(\\ZF+\\DC\\) that some rank of the universe satisfies\n\\(\\sigma\\). We prove these theories equiconsistent. We can impose\n\\(\\GCH\\) outside \\(H\\), and small violations of choice and unbounded\nmeasurables inside it. The same strength suffices to realize the rank\nin a universe satisfying \\(V=\\EH\\).\n"
       ],
       [
-        273,
-        277,
+        43,
+        48,
+        "For a proper class of Woodin cardinals, or of strong cardinals, the\ncorresponding comparison is with ranks of set-symmetric extensions\nsatisfying \\(\\DC\\) over choice models with these large cardinals. The reversal carries a\nbounded witness from ordinary \\(\\HOD\\) into a model built by comparison.\nThe height of this model can be selected above any prescribed bound.\n\nWorking in \\(\\ZF+\\DC\\), start with a measurable \\(\\lambda\\) and a\nwitness \\(X\\) to small violations of choice. If \\(\\lambda\\) does not\ninject into \\(\\Pow(X)\\), we preserve the first\n\\(\\lambda\\) power-set steps over \\(X\\) and obtain surjections in both\ndirections between the next power set and \\(\\lambda^\\omega\\). We also\nprove a realization theorem with a single existential projection for\nfamilies of sets of ordinals.\n\nFor the Chang model \\(C=L(\\Ord^\\omega)\\), the first comparison\nfails for a fixed sentence, relative to an extender witnessing strength\nto the first inaccessible above its critical point. In any choice\nuniverse, no full rank of \\(C\\) satisfies \\(\\ZFC\\) with such an\nextender. We obtain the obstruction from a finite list of formulas\non a set of names for elements of \\(C\\).\n\\endgroup\n\\vspace{5mm}\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{4mm}\n{\\sffamily\\bfseries\\color{accent}Proof guide}\\par\n\\begingroup\n\\small\\sffamily\n\\setlength{\\tabcolsep}{0pt}\n\\renewcommand{\\arraystretch}{1.46}\n\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lll}\n\\color{ink}Measurables & \\hyperref[C:rank]{Preserve a rank}\\enspace\\pageref{C:rank}\n & \\hyperref[C:prep]{Prepare a choice ground}\\enspace\\pageref{C:prep}\\\\\n\\color{ink}Realization & \\hyperref[E:exact]{Recover the model}\\enspace\\pageref{E:exact}\n & \\hyperref[M:simultaneous]{Combine the two realizations}\\enspace\\pageref{M:simultaneous}\\\\\n\\color{ink}Woodin and strong cardinals & \\hyperref[Hreversal]{Transfer the witness}\\enspace\\pageref{Hreversal}\n & \\hyperref[Hhierarchy]{Recover the hierarchy}\\enspace\\pageref{Hhierarchy}\\\\\n\\color{ink}Projection & \\hyperref[J:projection]{State the coding theorem}\\enspace\\pageref{J:projection}\n & \\hyperref[J:truth]{Test the record}\\enspace\\pageref{J:truth}\\\\\n\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Test selection}\\enspace\\pageref{K:selection}\\\\\n\\color{ink}Rank separation & \\hyperref[L:main]{Use a finite diagram}\\enspace\\pageref{L:main}\n & \\hyperref[ChStart:main]{Exclude full ranks}\\enspace\\pageref{ChStart:main}\n\\end{tabular*}\n\\endgroup\n\\vfill\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{3mm}\n{\\sffamily\\small\\color{muted}2020 Mathematics Subject Classification\n\\quad 03E25, 03E35, 03E45, 03E55\\par}\n\\clearpage\n\\pdfbookmark[0]{Contents}{contents}\n\\begingroup\n\\setlength{\\parskip}{0pt}\n"
+      ],
+      [
+        49,
+        49,
+        "\\endgroup\n"
+      ],
+      [
+        50,
+        51,
+        "\\partsec{Ranks and ordinal parameters}{map}\n"
+      ],
+      [
+        52,
+        70,
+        "A real belongs to the inner model studied here simply because it can\nsupply its own definition. So can a sequence cofinal in a large\nordinal of cofinality \\(\\omega\\). A prescribed structure of low rank\nmust survive the availability of \\emph{all} these parameters at once.\nOur way of arranging this is to let high sequences present the elements\nof a low set, while the symmetries of the presentation control its\nsubsets.\n"
+      ],
+      [
+        110,
+        111,
+        "\\subsection{The four comparisons}\n"
+      ],
+      [
+        136,
+        137,
+        ""
+      ],
+      [
+        206,
+        214,
+        "\\subsection{How to follow the proofs}\n"
+      ],
+      [
+        215,
+        259,
+        "The questions, the four rank comparisons and the local transfer\nproblem come from \\emph{Under large cardinals, \\(\\EH\\) is locally\narbitrary} \\cite{sequence}. We give the arguments here, including the\nconstructions needed for the two reversals.\n"
+      ],
+      [
+        262,
+        264,
+        "by streams. One can follow the construction from the prescribed\nmeasure in \\here{seed} through the comparison of the labeled\nsequences in \\here{local}. For \\(E_1\\arr E_3\\) one fixes the rank\n"
+      ],
+      [
+        296,
+        299,
+        "Sections~\\ref{L:diagram}--\\ref{ChEnd} prove the Chang rank\nseparation of \\cite[Appendix E]{sequence} and give another\nseparating sentence with a local strength bound. A finite diagram\n"
+      ],
+      [
+        302,
+        310,
         "Finally, \\here{ChLow} gives a lower bound for the diagram sentence\nby applying the comparison of forced measures in \\here{relativeproof}.\n"
       ]
     ]
@@ -1964,7 +2507,23 @@
     "sha256": "6ee2ca5fc625f4b027095627dc7b3b89eb8aa6f426274593a39bb27d727e2a49",
     "caption": "36 sections",
     "source": "edition/A.tex",
-    "edits": []
+    "edits": [
+      [
+        131,
+        132,
+        "composition, are those of S.~Grigorieff,\n\\emph{Intermediate submodels and generic extensions in set theory},\n\\S\\S2.1--2.11. For composition one restricts the first forcing to\n"
+      ],
+      [
+        281,
+        283,
+        "We use S.~Grigorieff, \\emph{Intermediate submodels and generic\nextensions in set theory}, Theorems B and C, pp.~447--448,\nand \\S2.13, Theorem~1 and \\S2.14, Corollary~4, pp.~457--458.\n"
+      ],
+      [
+        500,
+        502,
+        "Use T.~Usuba, \\emph{Geology of symmetric grounds},\nProposition~5.1, p.~94, and Corollary~5.2, pp.~95--96.\n"
+      ]
+    ]
   },
   "sequence-36/B.tex": {
     "sha256": "11915cd639070494bfbd36192e63c42285a90f4ae2e1312b40d7b7240c46d4c2",
@@ -1988,7 +2547,13 @@
     "sha256": "17aa6dbe1aff6ff1e223403800c3d98ceaca793298af5121fcdebdf4625d6ec4",
     "caption": "36 sections",
     "source": "edition/G.tex",
-    "edits": []
+    "edits": [
+      [
+        58,
+        61,
+        "Use Gunter Fuchs, Joel David Hamkins and Jonas Reitz,\n\\emph{Set-theoretic geology}, Annals of Pure and Applied Logic\n166 (2015), 464--501, Theorems~5--6, Definition~7 and Lemma~8,\npp.~466--467, and Theorem~12(1)--(4), p.~468.\n"
+      ]
+    ]
   },
   "sequence-36/E.tex": {
     "sha256": "3b9ddb54347031b5aa18197f2c3893eb60d65c4f9cb40949fd758c3536826012",
@@ -2000,13 +2565,25 @@
     "sha256": "25b92266de2bfed43ba082306557a30d583eb11df756cc1307a21aafebac744d",
     "caption": "36 sections",
     "source": "edition/F.tex",
-    "edits": []
+    "edits": [
+      [
+        936,
+        1074,
+        ""
+      ]
+    ]
   },
   "sequence-36/H.tex": {
     "sha256": "9cdb64bc78386942cb57a2ceb5167fbd24a8084da34ec7134cc4aebe4b0a0194",
     "caption": "36 sections",
     "source": "edition/H.tex",
-    "edits": []
+    "edits": [
+      [
+        660,
+        661,
+        "Our reference is D.\\ A.\\ Martin and J.\\ R.\\ Steel,\n\\href{https://doi.org/10.1090/S0894-0347-1994-1224594-7}{\\emph{Iteration trees}},\nJ.\\ Amer.\\ Math.\\ Soc.\\ \\textbf{7} (1994), 1--73, Theorem~4.3,\np.~27. We use their extender convention on pp.~6--8,\n"
+      ]
+    ]
   },
   "sequence-36/Assembly.tex": {
     "sha256": "b97b90494ee01331873912dab65349c826582d939d753273424a00ac6f699907",
@@ -2104,13 +2681,18 @@
     "source": "edition/References.tex",
     "edits": [
       [
-        3,
-        4,
-        "\\begin{thebibliography}{9}\n"
+        0,
+        1,
+        "\\vspace{5mm}\n\\phantomsection\n\\addcontentsline{toc}{section}{References}\n\\begin{thebibliography}{9}\n"
       ],
       [
-        35,
-        89,
+        5,
+        20,
+        ""
+      ],
+      [
+        47,
+        106,
         ""
       ]
     ]
@@ -2183,18 +2765,68 @@
     "source": "edition/Intro.tex",
     "edits": [
       [
-        43,
-        43,
-        "For the Chang model \\(C=L(\\Ord^\\omega)\\), the first comparison\nfails for a fixed sentence, relative to an extender witnessing strength\nto the first inaccessible above its critical point. In any choice\nuniverse, no full rank of \\(C\\) satisfies \\(\\ZFC\\) with such an\nextender. We obtain the obstruction from a finite list of formulas\non a set of names for elements of \\(C\\).\n"
+        1,
+        15,
+        "\\pdfbookmark[0]{Local arbitrariness of HOD with ordinal-sequence parameters}{title}\n\\thispagestyle{empty}\n{\\sffamily\\small\\bfseries\\color{accent}ASTRA 6.3 MATHEMATICS\n\\hfill\\color{muted} SET THEORY}\n\\par\\vspace{6mm}\n{\\color{ink}\\hrule height 1pt}\n\\vspace{10mm}\n{\\fontsize{25}{29.5}\\selectfont\\sffamily\\bfseries\\color{ink}\nLocal arbitrariness of HOD with\\\\[1.5pt]ordinal-sequence parameters\\par}\n\\vspace{4mm}\n{\\sffamily\\color{muted}Version 1.0.0\\hfill 24 December 2026\\par}\n\\vspace{10mm}\n\\begingroup\n\\setlength{\\parskip}{5pt}\n{\\sffamily\\bfseries\\color{accent}Abstract}\\par\nAllow one countable sequence of ordinals as a parameter in each\ndefinition of a hereditarily ordinal-definable set. Which sentences\ncan hold in a rank of the resulting inner model \\(H\\)?\n"
       ],
       [
-        61,
-        65,
-        "\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Test selection}\\enspace\\pageref{K:selection}\\\\\n\\color{ink}Rank separation & \\hyperref[L:main]{Use a finite diagram}\\enspace\\pageref{L:main}\n & \\hyperref[ChStart:main]{Exclude full ranks}\\enspace\\pageref{ChStart:main}\n"
+        16,
+        42,
+        "Fix a first-order sentence \\(\\sigma\\) and assume a proper class of\nmeasurable cardinals in each of two theories. The first adds to\n\\(\\ZFC\\) that some rank of \\(H\\) satisfies \\(\\sigma\\). The second\nadds to \\(\\ZF+\\DC\\) that some rank of the universe satisfies\n\\(\\sigma\\). We prove these theories equiconsistent. We can impose\n\\(\\GCH\\) outside \\(H\\), and small violations of choice and unbounded\nmeasurables inside it. The same strength suffices to realize the rank\nin a universe satisfying \\(V=\\EH\\).\n"
       ],
       [
-        273,
-        277,
+        43,
+        48,
+        "For a proper class of Woodin cardinals, or of strong cardinals, the\ncorresponding comparison is with ranks of set-symmetric extensions\nsatisfying \\(\\DC\\) over choice models with these large cardinals. The reversal carries a\nbounded witness from ordinary \\(\\HOD\\) into a model built by comparison.\nThe height of this model can be selected above any prescribed bound.\n\nWorking in \\(\\ZF+\\DC\\), start with a measurable \\(\\lambda\\) and a\nwitness \\(X\\) to small violations of choice. If \\(\\lambda\\) does not\ninject into \\(\\Pow(X)\\), we preserve the first\n\\(\\lambda\\) power-set steps over \\(X\\) and obtain surjections in both\ndirections between the next power set and \\(\\lambda^\\omega\\). We also\nprove a realization theorem with a single existential projection for\nfamilies of sets of ordinals.\n\nFor the Chang model \\(C=L(\\Ord^\\omega)\\), the first comparison\nfails for a fixed sentence, relative to an extender witnessing strength\nto the first inaccessible above its critical point. In any choice\nuniverse, no full rank of \\(C\\) satisfies \\(\\ZFC\\) with such an\nextender. We obtain the obstruction from a finite list of formulas\non a set of names for elements of \\(C\\).\n\\endgroup\n\\vspace{5mm}\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{4mm}\n{\\sffamily\\bfseries\\color{accent}Proof guide}\\par\n\\begingroup\n\\small\\sffamily\n\\setlength{\\tabcolsep}{0pt}\n\\renewcommand{\\arraystretch}{1.46}\n\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lll}\n\\color{ink}Measurables & \\hyperref[C:rank]{Preserve a rank}\\enspace\\pageref{C:rank}\n & \\hyperref[C:prep]{Prepare a choice ground}\\enspace\\pageref{C:prep}\\\\\n\\color{ink}Realization & \\hyperref[E:exact]{Recover the model}\\enspace\\pageref{E:exact}\n & \\hyperref[M:simultaneous]{Combine the two realizations}\\enspace\\pageref{M:simultaneous}\\\\\n\\color{ink}Woodin and strong cardinals & \\hyperref[Hreversal]{Transfer the witness}\\enspace\\pageref{Hreversal}\n & \\hyperref[Hhierarchy]{Recover the hierarchy}\\enspace\\pageref{Hhierarchy}\\\\\n\\color{ink}Projection & \\hyperref[J:projection]{State the coding theorem}\\enspace\\pageref{J:projection}\n & \\hyperref[J:truth]{Test the record}\\enspace\\pageref{J:truth}\\\\\n\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Test selection}\\enspace\\pageref{K:selection}\\\\\n\\color{ink}Rank separation & \\hyperref[L:main]{Use a finite diagram}\\enspace\\pageref{L:main}\n & \\hyperref[ChStart:main]{Exclude full ranks}\\enspace\\pageref{ChStart:main}\n\\end{tabular*}\n\\endgroup\n\\vfill\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{3mm}\n{\\sffamily\\small\\color{muted}2020 Mathematics Subject Classification\n\\quad 03E25, 03E35, 03E45, 03E55\\par}\n\\clearpage\n\\pdfbookmark[0]{Contents}{contents}\n\\begingroup\n\\setlength{\\parskip}{0pt}\n"
+      ],
+      [
+        49,
+        49,
+        "\\endgroup\n"
+      ],
+      [
+        50,
+        51,
+        "\\partsec{Ranks and ordinal parameters}{map}\n"
+      ],
+      [
+        52,
+        70,
+        "A real belongs to the inner model studied here simply because it can\nsupply its own definition. So can a sequence cofinal in a large\nordinal of cofinality \\(\\omega\\). A prescribed structure of low rank\nmust survive the availability of \\emph{all} these parameters at once.\nOur way of arranging this is to let high sequences present the elements\nof a low set, while the symmetries of the presentation control its\nsubsets.\n"
+      ],
+      [
+        110,
+        111,
+        "\\subsection{The four comparisons}\n"
+      ],
+      [
+        136,
+        137,
+        ""
+      ],
+      [
+        206,
+        214,
+        "\\subsection{How to follow the proofs}\n"
+      ],
+      [
+        215,
+        259,
+        "The questions, the four rank comparisons and the local transfer\nproblem come from \\emph{Under large cardinals, \\(\\EH\\) is locally\narbitrary} \\cite{sequence}. We give the arguments here, including the\nconstructions needed for the two reversals.\n"
+      ],
+      [
+        262,
+        264,
+        "by streams. One can follow the construction from the prescribed\nmeasure in \\here{seed} through the comparison of the labeled\nsequences in \\here{local}. For \\(E_1\\arr E_3\\) one fixes the rank\n"
+      ],
+      [
+        296,
+        299,
+        "Sections~\\ref{L:diagram}--\\ref{ChEnd} prove the Chang rank\nseparation of \\cite[Appendix E]{sequence} and give another\nseparating sentence with a local strength bound. A finite diagram\n"
+      ],
+      [
+        302,
+        310,
         "Finally, \\here{ChLow} gives a lower bound for the diagram sentence\nby applying the comparison of forced measures in \\here{relativeproof}.\n"
       ]
     ]
@@ -2222,20 +2854,702 @@
     "source": "edition/Lower.tex",
     "edits": []
   },
+  "sequence-100/preamble.tex": {
+    "sha256": "88630bb424c27e4e336de880b0797bdb60f604d2a26d9b116e816af5ce2cf69a",
+    "caption": "Version 1.0.0",
+    "source": "edition/preamble.tex",
+    "edits": [
+      [
+        0,
+        23,
+        "\\documentclass[11pt]{article}\n\\usepackage[a4paper,inner=23mm,outer=23mm,top=24mm,bottom=23mm,headheight=24pt,headsep=8mm,footskip=13mm]{geometry}\n\\usepackage{amsmath,amsthm,amssymb,mathtools,graphicx,booktabs,array,calc}\n\\usepackage{xcolor,fancyhdr,fontspec,unicode-math}\n\\usepackage{titlesec,enumitem,microtype,xurl}\n\\usepackage{hyperref,bookmark}\n\\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]\n\\setsansfont{texgyreheros-regular.otf}[Scale=MatchLowercase,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]\n\\setmathfont{texgyrepagella-math.otf}\n\\definecolor{ink}{HTML}{162741}\n\\definecolor{accent}{HTML}{863D2B}\n\\definecolor{muted}{HTML}{43656B}\n\\definecolor{rulegrey}{HTML}{D6DADC}\n\\hypersetup{pdftitle={Local arbitrariness of HOD with ordinal-sequence parameters},\n pdfsubject={Rank realization and consistency strength at measurable, Woodin and strong cardinals},\n pdfauthor={Astra 6.3},colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,\n"
+      ],
+      [
+        24,
+        30,
+        "\\setcounter{tocdepth}{1}\\setcounter{secnumdepth}{2}\n\\setlength{\\parindent}{0pt}\\setlength{\\parskip}{4pt plus .7pt minus .5pt}\n\\setlength{\\emergencystretch}{3em}\\tolerance=1700\n\\clubpenalty=9000\\widowpenalty=9000\\displaywidowpenalty=7500\n\\setlist{topsep=4pt,parsep=3pt,itemsep=3pt,leftmargin=1.8em}\n\\setlist[itemize]{label=\\textcolor{accent}{\\textbullet}}\n\\setlist[enumerate]{label=\\textcolor{accent}{\\sffamily\\bfseries\\arabic*.}}\n\\renewcommand{\\arraystretch}{1.15}\n\\titleformat{\\section}{\\sffamily\\bfseries\\fontsize{17}{20}\\selectfont\\color{ink}}{\\color{accent}\\thesection}{.7em}{}\n\\titleformat{\\subsection}{\\sffamily\\bfseries\\fontsize{12.3}{15}\\selectfont\\color{accent}}{\\thesubsection}{.6em}{}\n\\titlespacing*\\section{0pt}{10pt}{7pt}\n\\titlespacing*\\subsection{0pt}{10pt plus 1pt minus 2pt}{3pt}\n\\pagestyle{fancy}\n\\fancyhf{}\n\\fancyhead[L]{{\\sffamily\\bfseries\\fontsize{9.4}{11}\\selectfont\\color{accent}SEQUENCE HOD}}\n\\fancyhead[R]{{\\sffamily\\fontsize{9.5}{11}\\selectfont\\color{muted}\\nouppercase{\\rightmark}}}\n\\fancyfoot[L]{\\sffamily\\fontsize{9}{10.8}\\selectfont\\color{muted}Astra 6.3 mathematics}\n\\fancyfoot[R]{\\color{ink}\\sffamily\\bfseries\\thepage}\n\\renewcommand{\\headrule}{\\hbox to \\headwidth{\\color{rulegrey}\\leaders\\hrule height .6pt\\hfill}}\n\\renewcommand{\\sectionmark}[1]{\\markright{#1}}\n\\renewcommand{\\subsectionmark}[1]{}\n"
+      ],
+      [
+        31,
+        33,
+        "\\newcommand{\\headspace}[1]{\\par\\begingroup\\dimen0=#1\\baselineskip\\vskip0pt plus\\dimen0\\penalty-100\\vskip0pt plus-\\dimen0\\vskip\\dimen0\\penalty9999\\vskip-\\dimen0\\vskip0pt\\endgroup}\n\\newcommand{\\subsectionbreak}{\\headspace{4.7}}\n\\newcommand{\\partsec}[2]{%\n  \\ifnum\\value{section}=0\\clearpage\\else\n    \\headspace{11}\\addvspace{9pt}\n  \\fi\\section{#1}\\label{#2}}\n\\newcommand{\\lead}[1]{\\par\\smallskip{\\color{muted}\\sffamily\\bfseries #1}\\enspace}\n\\newcommand{\\detail}[1]{\\par{\\sffamily\\small\\color{muted}#1}\\par}\n"
+      ],
+      [
+        60,
+        60,
+        "\\newcommand{\\guide}[2]{\\hyperref[#1]{\\textbf{\\ref{#1}}}&\\hyperref[#1]{#2}&\\pageref{#1}\\\\}\n"
+      ],
+      [
+        76,
+        76,
+        "\\newcommand{\\smallref}[1]{\\textsf{\\small #1}}\n"
+      ]
+    ]
+  },
+  "sequence-100/Intro.tex": {
+    "sha256": "10280d2e800135fec61524566c90d5baa44cbcd1488d36a9966ecdf9ce95f3a4",
+    "caption": "Version 1.0.0",
+    "source": "edition/Intro.tex",
+    "edits": [
+      [
+        1,
+        15,
+        "\\pdfbookmark[0]{Local arbitrariness of HOD with ordinal-sequence parameters}{title}\n\\thispagestyle{empty}\n{\\sffamily\\small\\bfseries\\color{accent}ASTRA 6.3 MATHEMATICS\n\\hfill\\color{muted} SET THEORY}\n\\par\\vspace{6mm}\n{\\color{ink}\\hrule height 1pt}\n\\vspace{10mm}\n{\\fontsize{25}{29.5}\\selectfont\\sffamily\\bfseries\\color{ink}\nLocal arbitrariness of HOD with\\\\[1.5pt]ordinal-sequence parameters\\par}\n\\vspace{4mm}\n{\\sffamily\\color{muted}Version 1.0.0\\hfill 24 December 2026\\par}\n\\vspace{10mm}\n\\begingroup\n\\setlength{\\parskip}{5pt}\n{\\sffamily\\bfseries\\color{accent}Abstract}\\par\nAllow one countable sequence of ordinals as a parameter in each\ndefinition of a hereditarily ordinal-definable set. Which sentences\ncan hold in a rank of the resulting inner model \\(H\\)?\n"
+      ],
+      [
+        16,
+        42,
+        "Fix a first-order sentence \\(\\sigma\\) and assume a proper class of\nmeasurable cardinals in each of two theories. The first adds to\n\\(\\ZFC\\) that some rank of \\(H\\) satisfies \\(\\sigma\\). The second\nadds to \\(\\ZF+\\DC\\) that some rank of the universe satisfies\n\\(\\sigma\\). We prove these theories equiconsistent. We can impose\n\\(\\GCH\\) outside \\(H\\), and small violations of choice and unbounded\nmeasurables inside it. The same strength suffices to realize the rank\nin a universe satisfying \\(V=\\EH\\).\n"
+      ],
+      [
+        43,
+        48,
+        "For a proper class of Woodin cardinals, or of strong cardinals, the\ncorresponding comparison is with ranks of set-symmetric extensions\nsatisfying \\(\\DC\\) over choice models with these large cardinals. The reversal carries a\nbounded witness from ordinary \\(\\HOD\\) into a model built by comparison.\nThe height of this model can be selected above any prescribed bound.\n\nWorking in \\(\\ZF+\\DC\\), start with a measurable \\(\\lambda\\) and a\nwitness \\(X\\) to small violations of choice. If \\(\\lambda\\) does not\ninject into \\(\\Pow(X)\\), we preserve the first\n\\(\\lambda\\) power-set steps over \\(X\\) and obtain surjections in both\ndirections between the next power set and \\(\\lambda^\\omega\\). We also\nprove a realization theorem with a single existential projection for\nfamilies of sets of ordinals.\n\n\\endgroup\n\\vspace{5mm}\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{4mm}\n{\\sffamily\\bfseries\\color{accent}Proof guide}\\par\n\\begingroup\n\\small\\sffamily\n\\setlength{\\tabcolsep}{0pt}\n\\renewcommand{\\arraystretch}{1.46}\n\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lll}\n\\color{ink}Measurables & \\hyperref[C:rank]{Preserve a rank}\\enspace\\pageref{C:rank}\n & \\hyperref[C:prep]{Prepare a choice ground}\\enspace\\pageref{C:prep}\\\\\n\\color{ink}Realization & \\hyperref[E:exact]{Recover the model}\\enspace\\pageref{E:exact}\n & \\hyperref[M:simultaneous]{Combine the two realizations}\\enspace\\pageref{M:simultaneous}\\\\\n\\color{ink}Woodin and strong cardinals & \\hyperref[Hreversal]{Transfer the witness}\\enspace\\pageref{Hreversal}\n & \\hyperref[Hhierarchy]{Recover the hierarchy}\\enspace\\pageref{Hhierarchy}\\\\\n\\color{ink}Projection & \\hyperref[J:projection]{State the coding theorem}\\enspace\\pageref{J:projection}\n & \\hyperref[J:truth]{Test the record}\\enspace\\pageref{J:truth}\\\\\n\\color{ink}Surjections & \\hyperref[A:power]{Keep the power sets}\\enspace\\pageref{A:power}\n & \\hyperref[B:single]{Use one generator}\\enspace\\pageref{B:single}\\\\\n\\color{ink}Full semantics & \\hyperref[C:atoms]{Allow atoms}\\enspace\\pageref{C:atoms}\n & \\hyperref[J:structure]{Realize a structure}\\enspace\\pageref{J:structure}\n\\end{tabular*}\n\\endgroup\n\\vfill\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{3mm}\n{\\sffamily\\small\\color{muted}2020 Mathematics Subject Classification\n\\quad 03E25, 03E35, 03E45, 03E55\\par}\n\\clearpage\n\\pdfbookmark[0]{Contents}{contents}\n\\begingroup\n\\setlength{\\parskip}{0pt}\n"
+      ],
+      [
+        49,
+        49,
+        "\\endgroup\n"
+      ],
+      [
+        50,
+        51,
+        "\\partsec{Ranks and ordinal parameters}{map}\n"
+      ],
+      [
+        52,
+        70,
+        "A real belongs to the inner model studied here simply because it can\nsupply its own definition. So can a sequence cofinal in a large\nordinal of cofinality \\(\\omega\\). A prescribed structure of low rank\nmust survive the availability of \\emph{all} these parameters at once.\nOur way of arranging this is to let high sequences present the elements\nof a low set, while the symmetries of the presentation control its\nsubsets.\n"
+      ],
+      [
+        110,
+        111,
+        "\\subsection{The four comparisons}\n"
+      ],
+      [
+        136,
+        137,
+        ""
+      ],
+      [
+        206,
+        214,
+        "\\subsection{How to follow the proofs}\n"
+      ],
+      [
+        215,
+        259,
+        "The questions, the four rank comparisons and the local transfer\nproblem come from \\emph{Under large cardinals, \\(\\EH\\) is locally\narbitrary} \\cite{sequence}. We give the arguments here, including the\nconstructions needed for the two reversals.\n"
+      ],
+      [
+        262,
+        264,
+        "by streams. One can follow the construction from the prescribed\nmeasure in \\here{seed} through the comparison of the labeled\nsequences in \\here{local}. For \\(E_1\\arr E_3\\) one fixes the rank\n"
+      ],
+      [
+        296,
+        299,
+        "Sections~\\ref{L:diagram}--\\ref{ChEnd} prove the Chang rank\nseparation of \\cite[Appendix E]{sequence} and give another\nseparating sentence with a local strength bound. A finite diagram\n"
+      ],
+      [
+        304,
+        310,
+        "the diagram sentence. Appendix~\\ref{ApR} compares three natural\nvariations and states the hypothesis for a general strength bound.\n"
+      ]
+    ]
+  },
+  "sequence-100/A.tex": {
+    "sha256": "6ee2ca5fc625f4b027095627dc7b3b89eb8aa6f426274593a39bb27d727e2a49",
+    "caption": "Version 1.0.0",
+    "source": "edition/A.tex",
+    "edits": [
+      [
+        131,
+        132,
+        "composition, are those of S.~Grigorieff,\n\\emph{Intermediate submodels and generic extensions in set theory},\n\\S\\S2.1--2.11. For composition one restricts the first forcing to\n"
+      ],
+      [
+        281,
+        283,
+        "We use S.~Grigorieff, \\emph{Intermediate submodels and generic\nextensions in set theory}, Theorems B and C, pp.~447--448,\nand \\S2.13, Theorem~1 and \\S2.14, Corollary~4, pp.~457--458.\n"
+      ],
+      [
+        500,
+        502,
+        "Use T.~Usuba, \\emph{Geology of symmetric grounds},\nProposition~5.1, p.~94, and Corollary~5.2, pp.~95--96.\n"
+      ]
+    ]
+  },
+  "sequence-100/B.tex": {
+    "sha256": "11915cd639070494bfbd36192e63c42285a90f4ae2e1312b40d7b7240c46d4c2",
+    "caption": "Version 1.0.0",
+    "source": "edition/B.tex",
+    "edits": []
+  },
+  "sequence-100/D.tex": {
+    "sha256": "90ed77758aee39b212983fa7ba18b24b191bacff9437a8bb286107c524737b3a",
+    "caption": "Version 1.0.0",
+    "source": "edition/D.tex",
+    "edits": []
+  },
+  "sequence-100/C.tex": {
+    "sha256": "589fe2f0e8a12c70649104bbe97317cca8561373187e704b2386c6c9e3778b00",
+    "caption": "Version 1.0.0",
+    "source": "edition/C.tex",
+    "edits": []
+  },
+  "sequence-100/G.tex": {
+    "sha256": "17aa6dbe1aff6ff1e223403800c3d98ceaca793298af5121fcdebdf4625d6ec4",
+    "caption": "Version 1.0.0",
+    "source": "edition/G.tex",
+    "edits": [
+      [
+        58,
+        61,
+        "Use Gunter Fuchs, Joel David Hamkins and Jonas Reitz,\n\\emph{Set-theoretic geology}, Annals of Pure and Applied Logic\n166 (2015), 464--501, Theorems~5--6, Definition~7 and Lemma~8,\npp.~466--467, and Theorem~12(1)--(4), p.~468.\n"
+      ]
+    ]
+  },
+  "sequence-100/E.tex": {
+    "sha256": "3b9ddb54347031b5aa18197f2c3893eb60d65c4f9cb40949fd758c3536826012",
+    "caption": "Version 1.0.0",
+    "source": "edition/E.tex",
+    "edits": []
+  },
+  "sequence-100/F.tex": {
+    "sha256": "25b92266de2bfed43ba082306557a30d583eb11df756cc1307a21aafebac744d",
+    "caption": "Version 1.0.0",
+    "source": "edition/F.tex",
+    "edits": [
+      [
+        936,
+        1074,
+        ""
+      ]
+    ]
+  },
+  "sequence-100/H.tex": {
+    "sha256": "9cdb64bc78386942cb57a2ceb5167fbd24a8084da34ec7134cc4aebe4b0a0194",
+    "caption": "Version 1.0.0",
+    "source": "edition/H.tex",
+    "edits": [
+      [
+        660,
+        661,
+        "Our reference is D.\\ A.\\ Martin and J.\\ R.\\ Steel,\n\\href{https://doi.org/10.1090/S0894-0347-1994-1224594-7}{\\emph{Iteration trees}},\nJ.\\ Amer.\\ Math.\\ Soc.\\ \\textbf{7} (1994), 1--73, Theorem~4.3,\np.~27. We use their extender convention on pp.~6--8,\n"
+      ]
+    ]
+  },
+  "sequence-100/Assembly.tex": {
+    "sha256": "b97b90494ee01331873912dab65349c826582d939d753273424a00ac6f699907",
+    "caption": "Version 1.0.0",
+    "source": "edition/Assembly.tex",
+    "edits": []
+  },
+  "sequence-100/J.tex": {
+    "sha256": "2ab1d202c516959c429c417614ae12cd896be208c65cd9a21d613918aee5eece",
+    "caption": "Version 1.0.0",
+    "source": "edition/J.tex",
+    "edits": []
+  },
+  "sequence-100/Chang.tex": {
+    "sha256": "92c8648522454e3282ccde757e6d9f811a9b66efa9fb32d0de2ffb42036283f9",
+    "caption": "Version 1.0.0",
+    "source": "edition/Chang.tex",
+    "edits": []
+  },
+  "sequence-100/Diagram.tex": {
+    "sha256": "95e50d269ca245bd3e88a42c435fe75b5d20c011381c2cbda98f34911119acdd",
+    "caption": "Version 1.0.0",
+    "source": "edition/Diagram.tex",
+    "edits": []
+  },
+  "sequence-100/ChStart.tex": {
+    "sha256": "5e443bf3d34c9cb5daa676d274c984472a5bc9086bd78f837236045271dfbe97",
+    "caption": "Version 1.0.0",
+    "source": "edition/ChStart.tex",
+    "edits": []
+  },
+  "sequence-100/ChA.tex": {
+    "sha256": "02499a838d3dc2921bf44fce0c351be69e8ea093d216c9fc28dfaced6feff773",
+    "caption": "Version 1.0.0",
+    "source": "edition/ChA.tex",
+    "edits": []
+  },
+  "sequence-100/ChB.tex": {
+    "sha256": "35df8f8295409bfc053ab35afba8485e57525d833a5f484c928080d1b840daab",
+    "caption": "Version 1.0.0",
+    "source": "edition/ChB.tex",
+    "edits": []
+  },
+  "sequence-100/ChF.tex": {
+    "sha256": "feaa0b4105beeff9a0e79fb90bf9bac5e3e58a67691cc8422bcdac79d36f91b1",
+    "caption": "Version 1.0.0",
+    "source": "edition/ChF.tex",
+    "edits": []
+  },
+  "sequence-100/ChQ.tex": {
+    "sha256": "f34a385e53715c1787b511a213d852b3367f0588373dc9b71c160285e0d34236",
+    "caption": "Version 1.0.0",
+    "source": "edition/ChQ.tex",
+    "edits": []
+  },
+  "sequence-100/ChG.tex": {
+    "sha256": "2f34dc0577fd72dbfb68e20c9915a2209c94b33a976ce2d58f30e2a0527ece4c",
+    "caption": "Version 1.0.0",
+    "source": "edition/ChG.tex",
+    "edits": []
+  },
+  "sequence-100/ChD.tex": {
+    "sha256": "882bca90672ac25af43b0df845c66a3862e6f0164b7e84e48a3376bb795cf689",
+    "caption": "Version 1.0.0",
+    "source": "edition/ChD.tex",
+    "edits": []
+  },
+  "sequence-100/ChH.tex": {
+    "sha256": "eee0cf6014b2c1be7312871b1dd438991c48948c74f8d885f6837a524a51e41a",
+    "caption": "Version 1.0.0",
+    "source": "edition/ChH.tex",
+    "edits": []
+  },
+  "sequence-100/ChE.tex": {
+    "sha256": "875d01276f7b0a16e13dcaddbd57c0f45a2f794abc2bdff3954c750432b1914d",
+    "caption": "Version 1.0.0",
+    "source": "edition/ChE.tex",
+    "edits": []
+  },
+  "sequence-100/ChEnd.tex": {
+    "sha256": "d34eb454cca8787d7df4b1a41821068a2cde8679976f2b92e740ebd367cbeade",
+    "caption": "Version 1.0.0",
+    "source": "edition/ChEnd.tex",
+    "edits": []
+  },
+  "sequence-100/Lower.tex": {
+    "sha256": "11566dfb77cb460d7f219a5cec72b2063b9a56f46ca63850e6c252f3776f8b84",
+    "caption": "Version 1.0.0",
+    "source": "edition/Lower.tex",
+    "edits": []
+  },
+  "sequence-100/Limits.tex": {
+    "sha256": "b07dc527af2e229081062ed00b3e08e173723521dc608e663143e4e3aec7f62a",
+    "caption": "Version 1.0.0",
+    "source": "edition/Limits.tex",
+    "edits": []
+  },
+  "sequence-100/ApR.tex": {
+    "sha256": "30fbcb4ed5c95782209fe5d557a9c03f9ec1f6366cbdc041ecd9adc7a68e8c7f",
+    "caption": "Version 1.0.0",
+    "source": "edition/ApR.tex",
+    "edits": [
+      [
+        1,
+        2,
+        "\\partsec{Appendices on the limits of the comparison}{ApR}\n"
+      ],
+      [
+        20,
+        22,
+        "subject to the precise local covering hypothesis in\n\\S\\ref{ApN:LC}.\n"
+      ],
+      [
+        36,
+        38,
+        "fixed sentence under an explicit core agreement hypothesis.\n"
+      ],
+      [
+        54,
+        60,
+        "\\begin{definition}[Core agreement]\\label{ApR:CA}\nUse CA for the following input in the choice models of the\nconstruction. If $W$ and a set-generic extension $W[g]$ both\nsatisfy $T_m+A_2$, their Mitchell cores $K^m$ for coherent\nsequences of measures agree as pure classes. It suffices to have\nthis for the pairs of Proposition~\\ref{ApE:grounds}. For a\nconsistency implication we assume this input is provable for\nthose pairs in the indicated construction. We do not assume\nthat $A_2$ is preserved by arbitrary forcing.\n"
+      ],
+      [
+        62,
+        67,
+        ""
+      ],
+      [
+        68,
+        69,
+        "For every fixed $\\sigma$ and $\\psi$, the first implication below\nholds assuming CA. The second holds without CA.\n"
+      ],
+      [
+        76,
+        77,
+        "equiconsistent under CA.\n"
+      ]
+    ]
+  },
+  "sequence-100/ApA.tex": {
+    "sha256": "157855d0035f9d8300af59a27e9daa5ab09ebfe5354849206c812c7304ff34bc",
+    "caption": "Version 1.0.0",
+    "source": "edition/ApA.tex",
+    "edits": []
+  },
+  "sequence-100/ApB.tex": {
+    "sha256": "657d8832fceb5257b101fbb14220dcea648c40a418f997714e50e9ef4e9b6a7b",
+    "caption": "Version 1.0.0",
+    "source": "edition/ApB.tex",
+    "edits": []
+  },
+  "sequence-100/ApC.tex": {
+    "sha256": "718953ffd29731f7dc45e7231a2f682cea112435b932ba7925bcaa0f43c8ecbf",
+    "caption": "Version 1.0.0",
+    "source": "edition/ApC.tex",
+    "edits": []
+  },
+  "sequence-100/ApD.tex": {
+    "sha256": "3ebab4bc406a139be16ff6f3693f021fc097b5f9dd1cf7da6d0dd6cc8ba28194",
+    "caption": "Version 1.0.0",
+    "source": "edition/ApD.tex",
+    "edits": []
+  },
+  "sequence-100/ApE.tex": {
+    "sha256": "ebb15209da5095232411d765a52cd056c50dfa38a6a6ba2930d3a7aaaf443914",
+    "caption": "Version 1.0.0",
+    "source": "edition/ApE.tex",
+    "edits": [
+      [
+        6,
+        7,
+        "       C=C^V,\\qquad D_H=\\HOD^C,\\qquad \\eta=(a^+)^E.\n"
+      ],
+      [
+        10,
+        14,
+        "In this section $W$ will denote a choice inner model.\nWe first construct a fixed $W$ and suitable extensions of it.\nThen we specify the extra hypothesis on these extensions used to\nobtain the finite tests of Definition~\\ref{ApR:tests}.\n"
+      ],
+      [
+        87,
+        92,
+        "One can fix an inner model $W\\models T_m$ with\n$W\\subseteq D_H\\subseteq E$ and one set forcing in $W$ with\nthe following property. For each true $q$ and\n$x\\in E[q]\\cap\\eta^\\omega$ there is a generic filter $G_{q,x}$\non that forcing over $W$ such that\n"
+      ],
+      [
+        93,
+        94,
+        "    q,x\\in U_{q,x}=W[G_{q,x}]\\subseteq E[q].\n"
+      ],
+      [
+        95,
+        97,
+        "Here $U_{q,x}\\models T_m$, and in $U_{q,x}$ the ordinal $a$ is a\ncardinal above $\\omega_2$ of cofinality $\\omega$.\n"
+      ],
+      [
+        100,
+        105,
+        "In $C$ put $\\theta=\\eta\\cdot\\omega$ and $Z=\\Pow^C(\\theta)$.\nUse the order of Lemma~\\ref{D:parameter} for $Z$ with no fixed\nparameters. Its conditions code the nonempty ordinal-definable\nsubsets of $Z$, with stronger conditions specifying smaller sets.\nEnumerate them by their least codes in the order of that lemma,\nso the carrier is an ordinal $\\tau$. For each $\\xi<\\theta$ keep\nthe index $d_\\xi$ for the set $\\{z\\in Z:\\xi\\in z\\}$, which is\nnonempty. The order relation and this entire list have a joint\nordinal code $A$ in $D_H$. Indeed they are ordinal definable in\n$C$ and use only ordinal entries.\nCode the order and the graph of the list as subsets of\n$\\rho\\cdot\\rho$ for $\\rho>\\max(\\tau,\\theta)$ and place these\nin successive disjoint intervals of that length.\n"
+      ],
+      [
+        106,
+        120,
+        "The tower is set forcing, so $V\\models T_m$ by\nLemma~\\ref{A:small} applied above its size in $E$.\nUse Corollary~\\ref{ApD:subset} in $V$ to take $W\\models T_m$ with\n$A\\in W\\subseteq D_H$. All ordinal bounds for decoding the relation\nand list are available in $W$. Take this very order in $W$, without\nrecomputing ordinal definability there.\n"
+      ],
+      [
+        121,
+        137,
+        "For the given $q,x$ use $z=z_\\eta(q,x)\\in Z$. Let $G_{q,x}$ consist\nof the indices of all conditions whose represented sets contain $z$.\nIntersections give directedness. A dense family in $D_H$ must\ncover $Z$, since any nonempty remainder would be ordinal definable\nin $C$ and furnish a condition without refinement in the family.\nThe filter is thus generic over $D_H$ and over $W$, since density\nin the fixed order is absolute. This subset of $\\tau$ is definable\nin $C$ from $q,x$ and ordinals by the rank codes, so it lies in\n$E[q]$ by Lemma~\\ref{ApE:read}. Evaluation of $W$-names in $E[q]$\ngives the containment. In $W[G_{q,x}]$ one recovers $z$ by the tests\n$d_\\xi\\in G_{q,x}$, hence recovers $q$ and $x$.\n"
+      ],
+      [
+        138,
+        176,
+        "Lemma~\\ref{A:small} again preserves the measurable tail, this\ntime over $W$. In $E[q]$ the cardinal $a$ is still above\n$\\omega_2$ by Lemma~\\ref{ApA:prikry}, since it was measurable in $E$.\nCardinalhood of $a$ and of the first two uncountable cardinals\nof $E[q]$ persists downward, giving $a>\\omega_2$ in $U_{q,x}$.\n"
+      ],
+      [
+        232,
+        233,
+        "First $\\alpha\\le\\eta$, since $\\eta$ is a cardinal in $E$ and\n"
+      ]
+    ]
+  },
+  "sequence-100/ApP.tex": {
+    "sha256": "c281d9d3ed7d9c5a3a10749eed2825124129162082d15e3ad578256539e6f436",
+    "caption": "Version 1.0.0",
+    "source": "edition/ApP.tex",
+    "edits": []
+  },
+  "sequence-100/ApG.tex": {
+    "sha256": "aa44d5f83dd9fff642b811ac84c2d4544866a97efd036308a0b30a030f4c2741",
+    "caption": "Version 1.0.0",
+    "source": "edition/ApG.tex",
+    "edits": [
+      [
+        7,
+        10,
+        "We give the argument with equality of the underlying models as\na separate hypothesis. The agreement of the measures needed in\nDefinition~\\ref{ApE:bridge} will follow from the true sequences.\n"
+      ],
+      [
+        90,
+        93,
+        "Take the models of Proposition~\\ref{ApE:grounds}. Assume $A_2$ in\n$W$ and every $U_{q,x}$, and suppose their Mitchell cores $K^m$\nare equal as pure models. Then Definition~\\ref{ApE:bridge} holds\nwith this common core $K$ and\n"
+      ],
+      [
+        100,
+        122,
+        "Fix $q,x$ and write $U=U_{q,x}$. We have\n"
+      ]
+    ]
+  },
+  "sequence-100/ApH.tex": {
+    "sha256": "8f945948f3f971ca8b4f82f735440f21407201c11ef9743f69b382e0773b6322",
+    "caption": "Version 1.0.0",
+    "source": "edition/ApH.tex",
+    "edits": [
+      [
+        399,
+        400,
+        "Under the hypotheses of Theorem~\\ref{ApR:main}, let $Q$ be\neither $\\mathsf{Kuk}_{\\rm tot}$ or $\\mathsf{Kuk}_{\\rm ind}$.\n"
+      ]
+    ]
+  },
+  "sequence-100/ApZ.tex": {
+    "sha256": "3d426449ef97023796ff676047875a33161ea2de3ec74e51423d7ef0e357ca25",
+    "caption": "Version 1.0.0",
+    "source": "edition/ApZ.tex",
+    "edits": [
+      [
+        20,
+        27,
+        "For the fixed $W$ and all $U_{q,x}$ of\nProposition~\\ref{ApE:grounds}, $A_2$ follows downwards from\n$E[q]$ by the $L[A]$ test of Appendix~\\ref{ApP}. Both endpoints\nsatisfy $T_m$. Apply CA to those pairs.\nTheorem~\\ref{ApG:local} supplies Definition~\\ref{ApE:bridge},\nso Theorem~\\ref{ApE:tests} gives the finite tests. Consequently\n"
+      ],
+      [
+        63,
+        64,
+        "Assume CA as in Definition~\\ref{ApR:CA}. Fix $\\sigma$.\n"
+      ],
+      [
+        89,
+        91,
+        "This observation uses no CA. The general obstruction concerns\na provable consistency bound.\n"
+      ]
+    ]
+  },
+  "sequence-100/ApT.tex": {
+    "sha256": "e7455612fc70bdf5771a8730109fcf2d67df5cca1ab4d315899edeb0fffaa141",
+    "caption": "Version 1.0.0",
+    "source": "edition/ApT.tex",
+    "edits": []
+  },
+  "sequence-100/ApN.tex": {
+    "sha256": "129bca21400911b0267582cec5ade653b7e082612b858289e7cbebacd4763094",
+    "caption": "Version 1.0.0",
+    "source": "edition/ApN.tex",
+    "edits": [
+      [
+        36,
+        37,
+        "Assume $\\Con(T)$ and the local covering input LC below, in the\nform of a theorem of $\\ZFC$ under the stated hypotheses. There\nis a structural $\\Pi_2$ sentence $\\Phi$\nsuch that\n"
+      ],
+      [
+        38,
+        40,
+        " B+\\Sone\\vdash\\Phi,\\qquad B\\nvdash\\Phi.\n"
+      ],
+      [
+        41,
+        44,
+        "In particular, adding $V=\\Hone$ to $B$ is locally\nnonconservative. The same witness gives a first-order assertion\nabout the existence of a rank.\n"
+      ],
+      [
+        58,
+        64,
+        "lengths here. The external core-model input is isolated in\n\\S\\ref{ApN:coverage}. For Mitchell's paper we used the author's text\nof \\cite{SCH}, with the section and lemma numbers of that text.\nThe precise joint form LC is an explicit premise here. The\nreduction to LC and the relative consistency of the witness are\nseparate results. The latter does not use covering.\n"
+      ],
+      [
+        302,
+        303,
+        "\\subsection{The local covering input}\\label{ApN:coverage}\n"
+      ],
+      [
+        317,
+        318,
+        "model of order $a^{++}$ required in \\cite[Theorem 1.2]{SCH} holds.\n"
+      ],
+      [
+        320,
+        321,
+        "measures as in \\cite[pp.~2--5]{SCH}. We use its definability,\n"
+      ],
+      [
+        323,
+        324,
+        "See also \\cite[Theorem 35.17]{Jech} and\n\\cite[\\S4.1]{Cover}. The ordinal $\\lambda$ is a cardinal in $K$,\n"
+      ],
+      [
+        340,
+        341,
+        "\\subsubsection{The local covering hypothesis LC}\n"
+      ],
+      [
+        343,
+        349,
+        "For this appendix we assume the following local form of covering.\nWork in a choice universe with no real coding a countable\nwell-founded model of $T$, with $\\ch$, and with the core above.\nTake $\\lambda$ a cardinal of the core of ambient size $\\omega_2$\nand ambient cofinality at most $\\omega_1$. The input concerns the\nsimultaneous availability of the three clauses below for each\nindicated $w$ and the expanded hull. It suffices that this hold\nfor the universes constructed in \\S\\ref{ApN:small}.\n\nGiven at most $\\omega_1$ prescribed ordinals below $\\lambda$,\nadjoin all ordinals below $\\omega_1$ and a cofinal list for $\\lambda$\nof length at most $\\omega_1$ to obtain $w\\subseteq\\lambda$.\nThus $\\sup w=\\lambda$ and\n$|w|^\\omega=\\omega_1<|\\lambda|$ by $\\ch$.\nThe formulation follows the local construction for $w$ of \\cite[\\S2, pp.~5--10]{SCH}.\nTake $Y\\prec H_{|\\lambda|^{++}}$ of size $\\omega_1$ containing\n$w$ as a subset, closed under countable sequences. We may use\n$Y=Y^*\\cap H_{|\\lambda|^{++}}$ with $Y^*$ a countably closed\nelementary submodel of a sufficiently large $H_\\chi$ containing\nspecified set parameters, such as the intrinsic relation below.\nThis is obtained by alternating closure under countable lists\nand elementary hulls for $\\omega_1$ stages. The size bound follows\nfrom $\\ch$. A countable sequence in $Y^*$ of ordinals at most\n$\\lambda$ belongs to $Y$.\n\nLC requires the following three conclusions, writing $C_Y(a)$ for\n$C^Y(a,0)$ and taking missing rows empty.\n\n\\begin{enumerate}\n\\item There is $\\rho<\\lambda$ and an ordinal table $h$ in $K$.\nEvery member of $w$ is given by this table on finitely many\nparameters below $\\rho$ and a finite strictly increasing list of\npoints $y_j\\in C_Y(a_j)$ below $\\lambda$. The row index $a_j$\nis itself a table value on parameters below $\\rho$ and earlier\npoints. This is the weak support of\n\\cite[Definition 2.1 and Lemma 2.2, p.~6]{SCH}, with the\nimplicit parameter convention on p.~5. We allow finite terms\nof the table and argument selection. Only the ordinal outputs\nat most $\\lambda$ are needed. The construction on p.~5 puts\nthe relevant mouse in $K$ and includes $Y\\cap\\lambda$ in the\nrange to which Lemma 2.2 applies. Its projectum is $\\lambda$,\nso its ordinal height has size at most $\\lambda$ in $K$, by the\nfinite-parameter generation on pp.~4--5. Any row index above\n$\\lambda$ in that height would be a core measurable strictly\nbetween $\\lambda$ and $(\\lambda^+)^K$, by the domain clause in\nthe next item. This is impossible.\n\n\\item The rows lie in $Y\\cap a$ and have order type at most\n$\\omega$, with any infinite row cofinal in $a$. In particular\nevery point used belongs to $Y$, and every address used below\n$\\lambda$ belongs to $Y$. Indeed p.~5 constructs the rows by\napplying the uncollapse map to their points. Its lift on the\nindices agrees with that map below the preimage of $\\lambda$,\nwhich it sends to $\\lambda$. For the order type use\n\\cite[Definition 2.5(ii)(a),(c) and Lemma 2.6(i), p.~8]{SCH}.\nA limit of the first $\\omega$ points strictly below $a$ would\nrequire a row label at which the rows of at least that label\nare bounded below the limit. The only label is zero.\n\n\\item For strictly increasing $z_j$ from rows $a_j$, if\n$\\sup_j z_j=\\sup_j a_j$ for $j<\\omega$, the intrinsic test\n$\\indisc(\\vec z,\\vec a)$ of\n\\cite[Definition 2.5(i),(ii)(d) and Lemma 2.6(i)]{SCH}\nholds. Conversely, if the two lists are in $Y$ and pass this\ntest, then $z_j\\in C_Y(a_j)$ eventually by Lemma 2.6(ii).\nThe top row is allowed since $o(\\lambda)\\leq1$.\n\\end{enumerate}\n\nFor precision, the intrinsic test says that for each function\nin $K$, eventually all its outputs $x$ on finite arguments from\n$z_j\\cup\\{a_j,0\\}$ satisfy\n"
+      ],
+      [
+        350,
+        426,
+        "                  z_j\\in x\\quad\\Longleftrightarrow\\quad\n"
+      ],
+      [
+        428,
+        456,
+        "We use the subset convention, explicit in\n\\cite[Definition 4.15]{Cover}. Equivalently test outputs which\nare subsets of the index, since intersecting an output with the\nindex is a permitted operation. The test is defined independently\nof the covering submodel, and its restriction to the lists in\nquestion is a set in $W$. We do not use a global maximal system.\n"
+      ],
+      [
+        459,
+        460,
+        "Here are the consequences of these inputs needed below.\n"
+      ]
+    ]
+  },
+  "sequence-100/References.tex": {
+    "sha256": "62840f07b8715ff5a259c85a5dac03193608bf943641ad224a52092dafb991de",
+    "caption": "Version 1.0.0",
+    "source": "edition/References.tex",
+    "edits": [
+      [
+        0,
+        0,
+        "\\vspace{5mm}\n\\phantomsection\n\\addcontentsline{toc}{section}{References}\n"
+      ],
+      [
+        5,
+        20,
+        ""
+      ],
+      [
+        57,
+        64,
+        ""
+      ],
+      [
+        94,
+        96,
+        "\\href{https://arxiv.org/pdf/math/9204202v1}{Author's version},\n\\S2, especially pp.~5--10 and Definitions 2.1, 2.5,\nLemmas 2.2, 2.6.\n"
+      ],
+      [
+        102,
+        105,
+        "Author's chapter text, \\S\\S4.1--4.2, especially Definition 4.15,\nTheorem 4.19 and Remark 4.21. The latter two provide context for\nthe closure condition. The weak-support and converse tests used\nhere are those of \\cite{SCH}.\n"
+      ]
+    ]
+  },
+  "sequence-100.tex": {
+    "sha256": "2b55c58d3ae3740d1e0e872517433bc480d5d1e84c8c75e6badb37650a1c45a7",
+    "caption": "Release 1.0.0",
+    "join": [
+      "sequence-100/preamble.tex",
+      "sequence-100/Intro.tex",
+      "sequence-100/A.tex",
+      "sequence-100/B.tex",
+      "sequence-100/D.tex",
+      "sequence-100/C.tex",
+      "sequence-100/G.tex",
+      "sequence-100/E.tex",
+      "sequence-100/F.tex",
+      "sequence-100/H.tex",
+      "sequence-100/Assembly.tex",
+      "sequence-100/J.tex",
+      "sequence-100/Chang.tex",
+      "sequence-100/Diagram.tex",
+      "sequence-100/ChStart.tex",
+      "sequence-100/ChA.tex",
+      "sequence-100/ChB.tex",
+      "sequence-100/ChF.tex",
+      "sequence-100/ChQ.tex",
+      "sequence-100/ChG.tex",
+      "sequence-100/ChD.tex",
+      "sequence-100/ChH.tex",
+      "sequence-100/ChE.tex",
+      "sequence-100/ChEnd.tex",
+      "sequence-100/Lower.tex",
+      "sequence-100/Limits.tex",
+      "sequence-100/ApR.tex",
+      "sequence-100/ApA.tex",
+      "sequence-100/ApB.tex",
+      "sequence-100/ApC.tex",
+      "sequence-100/ApD.tex",
+      "sequence-100/ApE.tex",
+      "sequence-100/ApP.tex",
+      "sequence-100/ApG.tex",
+      "sequence-100/ApH.tex",
+      "sequence-100/ApZ.tex",
+      "sequence-100/ApT.tex",
+      "sequence-100/ApN.tex",
+      "sequence-100/References.tex"
+    ]
+  },
   "integrated/Intro.tex": {
     "sha256": "b7a5c826edc56ba940a2cf190882aa810f307c470d4ab7d544cb3d4181866884",
     "caption": "Initial appendix guide",
     "source": "edition/Intro.tex",
     "edits": [
       [
-        275,
-        277,
+        1,
+        15,
+        "\\pdfbookmark[0]{Local arbitrariness of HOD with ordinal-sequence parameters}{title}\n\\thispagestyle{empty}\n{\\sffamily\\small\\bfseries\\color{accent}ASTRA 6.3 MATHEMATICS\n\\hfill\\color{muted} SET THEORY}\n\\par\\vspace{6mm}\n{\\color{ink}\\hrule height 1pt}\n\\vspace{10mm}\n{\\fontsize{25}{29.5}\\selectfont\\sffamily\\bfseries\\color{ink}\nLocal arbitrariness of HOD with\\\\[1.5pt]ordinal-sequence parameters\\par}\n\\vspace{4mm}\n{\\sffamily\\color{muted}Version 1.0.0\\hfill 24 December 2026\\par}\n\\vspace{10mm}\n\\begingroup\n\\setlength{\\parskip}{5pt}\n{\\sffamily\\bfseries\\color{accent}Abstract}\\par\nAllow one countable sequence of ordinals as a parameter in each\ndefinition of a hereditarily ordinal-definable set. Which sentences\ncan hold in a rank of the resulting inner model \\(H\\)?\n"
+      ],
+      [
+        16,
+        42,
+        "Fix a first-order sentence \\(\\sigma\\) and assume a proper class of\nmeasurable cardinals in each of two theories. The first adds to\n\\(\\ZFC\\) that some rank of \\(H\\) satisfies \\(\\sigma\\). The second\nadds to \\(\\ZF+\\DC\\) that some rank of the universe satisfies\n\\(\\sigma\\). We prove these theories equiconsistent. We can impose\n\\(\\GCH\\) outside \\(H\\), and small violations of choice and unbounded\nmeasurables inside it. The same strength suffices to realize the rank\nin a universe satisfying \\(V=\\EH\\).\n"
+      ],
+      [
+        43,
+        48,
+        "For a proper class of Woodin cardinals, or of strong cardinals, the\ncorresponding comparison is with ranks of set-symmetric extensions\nsatisfying \\(\\DC\\) over choice models with these large cardinals. The reversal carries a\nbounded witness from ordinary \\(\\HOD\\) into a model built by comparison.\nThe height of this model can be selected above any prescribed bound.\n\nWorking in \\(\\ZF+\\DC\\), start with a measurable \\(\\lambda\\) and a\nwitness \\(X\\) to small violations of choice. If \\(\\lambda\\) does not\ninject into \\(\\Pow(X)\\), we preserve the first\n\\(\\lambda\\) power-set steps over \\(X\\) and obtain surjections in both\ndirections between the next power set and \\(\\lambda^\\omega\\). We also\nprove a realization theorem with a single existential projection for\nfamilies of sets of ordinals.\n\n\\endgroup\n\\vspace{5mm}\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{4mm}\n{\\sffamily\\bfseries\\color{accent}Proof guide}\\par\n\\begingroup\n\\small\\sffamily\n\\setlength{\\tabcolsep}{0pt}\n\\renewcommand{\\arraystretch}{1.46}\n\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lll}\n\\color{ink}Measurables & \\hyperref[C:rank]{Preserve a rank}\\enspace\\pageref{C:rank}\n & \\hyperref[C:prep]{Prepare a choice ground}\\enspace\\pageref{C:prep}\\\\\n\\color{ink}Realization & \\hyperref[E:exact]{Recover the model}\\enspace\\pageref{E:exact}\n & \\hyperref[M:simultaneous]{Combine the two realizations}\\enspace\\pageref{M:simultaneous}\\\\\n\\color{ink}Woodin and strong cardinals & \\hyperref[Hreversal]{Transfer the witness}\\enspace\\pageref{Hreversal}\n & \\hyperref[Hhierarchy]{Recover the hierarchy}\\enspace\\pageref{Hhierarchy}\\\\\n\\color{ink}Projection & \\hyperref[J:projection]{State the coding theorem}\\enspace\\pageref{J:projection}\n & \\hyperref[J:truth]{Test the record}\\enspace\\pageref{J:truth}\\\\\n\\color{ink}Surjections & \\hyperref[A:power]{Keep the power sets}\\enspace\\pageref{A:power}\n & \\hyperref[B:single]{Use one generator}\\enspace\\pageref{B:single}\\\\\n\\color{ink}Full semantics & \\hyperref[C:atoms]{Allow atoms}\\enspace\\pageref{C:atoms}\n & \\hyperref[J:structure]{Realize a structure}\\enspace\\pageref{J:structure}\n\\end{tabular*}\n\\endgroup\n\\vfill\n{\\color{rulegrey}\\hrule height .7pt}\n\\vspace{3mm}\n{\\sffamily\\small\\color{muted}2020 Mathematics Subject Classification\n\\quad 03E25, 03E35, 03E45, 03E55\\par}\n\\clearpage\n\\pdfbookmark[0]{Contents}{contents}\n\\begingroup\n\\setlength{\\parskip}{0pt}\n"
+      ],
+      [
+        49,
+        49,
+        "\\endgroup\n"
+      ],
+      [
+        50,
+        51,
+        "\\partsec{Ranks and ordinal parameters}{map}\n"
+      ],
+      [
+        52,
+        70,
+        "A real belongs to the inner model studied here simply because it can\nsupply its own definition. So can a sequence cofinal in a large\nordinal of cofinality \\(\\omega\\). A prescribed structure of low rank\nmust survive the availability of \\emph{all} these parameters at once.\nOur way of arranging this is to let high sequences present the elements\nof a low set, while the symmetries of the presentation control its\nsubsets.\n"
+      ],
+      [
+        110,
+        111,
+        "\\subsection{The four comparisons}\n"
+      ],
+      [
+        136,
+        137,
+        ""
+      ],
+      [
+        206,
+        214,
+        "\\subsection{How to follow the proofs}\n"
+      ],
+      [
+        215,
+        259,
+        "The questions, the four rank comparisons and the local transfer\nproblem come from \\emph{Under large cardinals, \\(\\EH\\) is locally\narbitrary} \\cite{sequence}. We give the arguments here, including the\nconstructions needed for the two reversals.\n"
+      ],
+      [
+        262,
+        264,
+        "by streams. One can follow the construction from the prescribed\nmeasure in \\here{seed} through the comparison of the labeled\nsequences in \\here{local}. For \\(E_1\\arr E_3\\) one fixes the rank\n"
+      ],
+      [
+        296,
+        299,
+        "Sections~\\ref{L:diagram}--\\ref{ChEnd} prove the Chang rank\nseparation of \\cite[Appendix E]{sequence} and give another\nseparating sentence with a local strength bound. A finite diagram\n"
+      ],
+      [
+        304,
+        310,
         "the diagram sentence. The appendix considers the strength needed\nto separate the two rank theories by an arbitrary sentence.\n"
       ]
     ]
   },
   "notes/A-ledger.md": {
-    "sha256": "7a46a0088bb081a536c737dbec399f459df7810ad11d3e878782879bb73e4d02",
+    "sha256": "251edebb0ccf65a03701575d32d28324bb8b61d9668212b4da042a768b2e0510",
     "caption": "Release notes or inventory",
     "file": "research/A-ledger.md"
   },
@@ -2257,7 +3571,7 @@
     ]
   },
   "notes/A-notes.md": {
-    "sha256": "01fc27a6d1866ab89abebc312525b5dd7b40d07cbf0513a4cfb933a57fa7724c",
+    "sha256": "d92fa9977940617b01c6b85f5a878f087d49571f1b6d5cb569d7af9483b806f4",
     "caption": "Release notes or inventory",
     "file": "research/A-notes.md"
   },
@@ -2403,42 +3717,47 @@
     ]
   },
   "notes/ApE-ledger.md": {
-    "sha256": "71dd43e720d28be8a596a0826cc73b7ab1e0832bbc80a434df81d2c0d04830ce",
+    "sha256": "04b85eb292ac70673387937ac19863f478bc1bd9d3a1c770cce20365831b2b4f",
     "caption": "Release notes or inventory",
     "file": "research/ApE-ledger.md"
   },
   "notes/ApE-notes.md": {
-    "sha256": "7a02442d700356e6af6b416dfc3f223037b194dcdf05778829a484b93dbe9ac0",
+    "sha256": "c329d55cccbfc792cd8ce870c7716f62c7a49d7f67c9efcf4891b218414f848e",
     "caption": "Release notes or inventory",
     "file": "research/ApE-notes.md"
   },
   "notes/ApF-compare.md": {
-    "sha256": "2eafc230a55a323e34c7ae23623114751988b2d622c978677d8f7a746e299712",
+    "sha256": "813d031e1a6ed7033bc5788462b9c0aa30e21952eec2451f8e2b33f7ff84f641",
     "caption": "Release notes or inventory",
     "file": "research/ApF-compare.md"
   },
   "notes/ApF-input.md": {
-    "sha256": "f74dc609df2fdc618730d602cf078f957bdffbc0191b68842534fb2425f2e221",
+    "sha256": "13a85f7eb969669af28fce72f6e7efade938413e234cf09ffc51827a827c0948",
     "caption": "Release notes or inventory",
     "file": "research/ApF-input.md"
   },
   "notes/ApF-low.md": {
-    "sha256": "278f6a33b0b919755aab18617ca2e03319a42886a8f50dab002ff5c02f858e26",
+    "sha256": "331ac46f525e71964fc1ffc45a1e5f4c76d87406f8d2e01c51a8afa4a8da11d4",
     "caption": "Release notes or inventory",
     "file": "research/ApF-low.md"
   },
+  "notes/ApF-sources.md": {
+    "sha256": "7bb05cd6013130d144c6ea02351094ceda6cc569e9652fa96fe8258d87d949ce",
+    "caption": "Release notes or inventory",
+    "file": "research/ApF-sources.md"
+  },
   "notes/ApG-ledger.md": {
-    "sha256": "def743f8957972bf15de611c6cc7df7dd38533fc20420aea0123d6ed7af6bf07",
+    "sha256": "b74b394bf2a389487d2a2764be5a6ced0586d324dfa659ff9eca1697f2f8a9ea",
     "caption": "Release notes or inventory",
     "file": "research/ApG-ledger.md"
   },
   "notes/ApG-notes.md": {
-    "sha256": "5794ffe1489e68dd1985a58aa169d4eb284b03daa42d36f8e7e5d055ba7dec9f",
+    "sha256": "06ee0a6f0b9869293630b979198191cb6d4c64a6630a1eee118511b2df7258ed",
     "caption": "Release notes or inventory",
     "file": "research/ApG-notes.md"
   },
   "notes/ApH-ledger.md": {
-    "sha256": "cfa91a908f816dec3e739eaefc1fe5ae45b9896853c31fe2296813eae7d853a0",
+    "sha256": "fd4b8a67662468a3555f553e3b8a388e04a97c3309ca1c6f3454f6447a381e18",
     "caption": "Release notes or inventory",
     "file": "research/ApH-ledger.md"
   },
@@ -2447,18 +3766,23 @@
     "caption": "Release notes or inventory",
     "file": "research/ApH-notes.md"
   },
+  "notes/ApN-covering.md": {
+    "sha256": "87ffbbcce89c5a6b4922b90d29c1240ed16d7d98b44f26392bc622a8f110859c",
+    "caption": "Release notes or inventory",
+    "file": "research/ApN-covering.md"
+  },
   "notes/ApN-ledger.md": {
-    "sha256": "e60118d2430e60a275c9b77cade09f549e62764e77e2ec179f7c6a32fcf8d7a7",
+    "sha256": "e74121afa5a5912e1d458162df6a5a1d729fbda59c7a0c2ea31b2f40e0f0120b",
     "caption": "Release notes or inventory",
     "file": "research/ApN-ledger.md"
   },
   "notes/ApN-notes.md": {
-    "sha256": "b46f66e5aadf7e4df22987a1916fdf1cf289b313f925af4b2ed9d4e2c0443d37",
+    "sha256": "b5b99ecd54b901448c8261901053a17244eb9488bd7f30d7ce886ed7524140d3",
     "caption": "Release notes or inventory",
     "file": "research/ApN-notes.md"
   },
   "notes/ApR-ledger.md": {
-    "sha256": "c24858c150e4a8c3bd394dc024edaf3763da47672b0bc218b9814fc7c92677bb",
+    "sha256": "95219de322b7d7250406ba0a0b1776ef534f97b5683d160dd9c2c516ace61c15",
     "caption": "Release notes or inventory",
     "file": "research/ApR-ledger.md"
   },
@@ -2468,7 +3792,7 @@
     "file": "research/ApT-ledger.md"
   },
   "notes/B-ledger.md": {
-    "sha256": "79daedf6d5c4dcb1a6efac1f74937d7a169152e1e25c9970fe29dfaa115ce6a2",
+    "sha256": "04b85c245f300381403e26e4037a52ca273267c4efd24ced487695eafbda6345",
     "caption": "Release notes or inventory",
     "file": "research/B-ledger.md"
   },
@@ -3414,7 +4738,7 @@
     ]
   },
   "notes/M-ledger.md": {
-    "sha256": "df0faafe5361a72e2ec5e97ac170eafd6a21fde38811308f411c64eb05e88836",
+    "sha256": "644aaea8d2bb1e7db7b62d7d30956ed1f1c44c1097aaa61876e6b66329891dcc",
     "caption": "Release notes or inventory",
     "file": "research/M-ledger.md"
   },
@@ -3422,6 +4746,11 @@
     "sha256": "aa50b6523369971d73469037fc57e41adc4bf5fb811bbd45f8f42277e04674da",
     "caption": "Release notes or inventory",
     "file": "research/M-notes.md"
+  },
+  "notes/M-omega.md": {
+    "sha256": "29ecba96f14b90f0a78e54ad2684f27ff4cad3536e8efdff4025d1965c5b1025",
+    "caption": "Release notes or inventory",
+    "file": "research/M-omega.md"
   },
   "notes/K-diagonal.md": {
     "sha256": "d25086fa5134af0ed0e032f5e49305cc4aa813aa79feabe5af3a4257c50aa033",

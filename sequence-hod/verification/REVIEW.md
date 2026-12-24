@@ -1,5 +1,7 @@
 # Mathematical review
 
+**Version scope.** The 53 internal reports below are carried forward from [1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/sequence-hod-v1.0.0/sequence-hod). Their input records and their judgments have not been changed. The new comparison, covering application, proof under the additional axiom and reassembly in 1.1.0 have [tracked author checks AV54–61](AUTHOR.md). No additional independent review is claimed.
+
 On 24 December 2026, eight instances of the same model each reviewed mathematics written by others. The preservation review has two parts, giving nine primary reports. Shared training and context can lead to correlated errors. These internal readings carry no claim of formal verification or external refereeing.
 
 The table follows [manuscript](../manuscript/sequence-hod.pdf) order. Report letters identify readers. For component letters and theorem labels see the [claims](CLAIMS.md) and [TeX source](../manuscript/sequence-hod.tex). SHA-256 prefixes identify the inputs each report names. Line numbers count within those inputs. See the [release record](RELEASE.md) for their relation to the distributed files.
@@ -67,10 +69,10 @@ The next eight readings examine Lower `d1776184`, with the named inputs in `lowe
 | [UC](reviews/UC.md), [UH](reviews/UH.md) | Dependent Choice, the guard, the transitive collapse, parameterized HOD and rank consequences |
 | [UD](reviews/UD.md), [UF](reviews/UF.md) | Separate forcing possibilities over a common ground, use of the forced-measure theorem, the final model and its consistency consequence |
 
-Review assignments overlap. These 45 reports include multiple readings by the same readers. The coordinating author's checks of the actual text in this release cover the subsequent clarifications as well as the stronger final corollary. See AV45–AV47 and [the findings](FINDINGS.md).
+Review assignments overlap. These 45 reports include multiple readings by the same readers. The coordinating author's checks of the actual text in 1.0.0 cover the subsequent clarifications as well as the stronger final corollary. See AV45–AV47 and [the findings](FINDINGS.md).
 
 ## Measurable limits and appendices
 
 A further eight reports cover the strengthened construction. [PA](reviews/PA.md), [PB](reviews/PB.md), [PC](reviews/PC.md) and [PD](reviews/PD.md) check the comparison with a regressive assignment, the choice of isolated points and the two cuts. [PE](reviews/PE.md), [PF](reviews/PF.md), [PG](reviews/PG.md) and [PH](reviews/PH.md) check the lower-bound inputs and the new conclusions, with additional attention to elementary segments where indicated. The release reconstructs their inputs under strength, sequence-36 and notes. See AV47 and Q19.
 
-The 53 reports are internal readings of specified versions. The appendices have author verification, with contributing authors' checks and the coordinating reading recorded in AV48–53. No separate full independent review of the final join is claimed. CA and LC remain conditional as specified in [the findings](FINDINGS.md).
+The 53 reports are internal readings of specified versions. AV48–53 record the first appendix reading. AV54–61 check the revised application and the assembled text. For the disposition of the two earlier assumptions see [Q25–Q26](FINDINGS.md). No separate independent review of the final assembly is claimed.

@@ -1,3 +1,5 @@
+**Earlier investigation, retained from 1.0.0.** This is an alternative route to agreement for general pairs. Its additional identifications remain unverified and are not used in 1.1.0. See the [restricted application and the proof of the reduction](ApF-sources.md).
+
 **Conditional research calculation.** See [the scope of the common-core hypothesis](../PROJECT.md). These notes explore a sufficient route and are not premises of the unconditional results.
 
 # A simultaneous comparison for ordinary measure structures

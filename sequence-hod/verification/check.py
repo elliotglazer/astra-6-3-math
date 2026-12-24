@@ -11,8 +11,8 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 SUMS = 'SHA256SUMS'
 EXTERNAL = {'0ad98b0e500efe612e36ced89217f4e0f4aeddef09e7171ae32c79bbfd4bfcc9'}
-COUNTS = dict(zip('ABDCGEFHJKM', [17, 19, 18, 23, 23, 24, 16, 22, 33, 12, 15]))
-COUNTS.update(L=12, ChA=14, ChB=14, ChF=16, ChQ=13, ChG=17, ChD=17, ChH=15, ChE=16, ChS=9, ChU=12, ChML=7, ApA=20, ApB=14, ApC=10, ApD=19, ApE=13, ApG=7, ApH=12,
+COUNTS = dict(zip('ABDCGEFHJKM', [17, 19, 18, 23, 23, 24, 16, 22, 33, 12, 18]))
+COUNTS.update(L=12, ChA=14, ChB=14, ChF=16, ChQ=13, ChG=17, ChD=17, ChH=15, ChE=16, ChS=9, ChU=12, ChML=7, ApA=20, ApB=14, ApC=10, ApD=19, ApE=13, ApG=8, ApH=12,
               ApR=6, ApT=5, ApN=13)
 
 
@@ -96,11 +96,17 @@ def references(files, texts):
     sections = rows(files, 'verification/SECTIONS.tsv')
     next(sections)
     parts = []
+    claim_text = files['verification/CLAIMS.md'].decode()
+    links = re.findall(r'manuscript/sequence-hod[.]tex#L(\d+)-L(\d+)\)', claim_text)
+    component_ranges = []
     for label, start, end, code in sections:
+        component_ranges.append((start, end))
         chunk = interval(texts['release.tex'], int(start), int(end))
         require(chunk == texts['edition/' + label + '.tex'] and digest(chunk) == code,
                 f'Section bounds for {label}')
         parts.append(chunk)
+    require(sorted(links) == sorted(component_ranges),
+            'Manuscript links do not cover the component intervals once each')
     require(b''.join(part + b'\n' for part in parts) == texts['release.tex'],
             'Incomplete manuscript coverage')
     research = rows(files, 'research/ORIGINS.tsv')
@@ -167,6 +173,12 @@ if __name__ == '__main__':
     print(f'{len(files)} files match SHA256SUMS.')
     inputs = recover(files)
     print(f'{len(inputs)} records match their individual digests.')
+    require(digest(inputs['sequence-100.tex']) ==
+            '2b55c58d3ae3740d1e0e872517433bc480d5d1e84c8c75e6badb37650a1c45a7',
+            'Wrong predecessor manuscript')
+    for key in ('sequence-100.tex', 'release.tex', 'release.pdf'):
+        require(digest(inputs[key]).encode() in files['verification/AUTHOR.md'],
+                f'Missing author record for {key}')
     references(files, inputs)
     content(files)
     check_links(files)

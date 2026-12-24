@@ -1,4 +1,4 @@
-**Development record.** The first calculation isolates a question answered in the second by assigning finite ranks to the addresses themselves. The combined proof in [the paper](../manuscript/sequence-hod.pdf) is conditional on the specified form LC of local covering.
+**Development record.** The first calculation isolates a question answered in the second by assigning finite ranks to the addresses themselves. The [published-source check](ApN-covering.md) supplies the construction used in §L.4 of [the paper](../manuscript/sequence-hod.pdf).
 
 # Direct attack on local conservation for length ω₁
 

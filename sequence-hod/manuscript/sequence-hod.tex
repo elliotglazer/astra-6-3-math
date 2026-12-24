@@ -1,50 +1,36 @@
-\documentclass[11pt]{article}
-\usepackage[a4paper,inner=23mm,outer=23mm,top=24mm,bottom=23mm,headheight=24pt,headsep=8mm,footskip=13mm]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools,graphicx,booktabs,array,calc}
-\usepackage{xcolor,fancyhdr,fontspec,unicode-math}
-\usepackage{titlesec,enumitem,microtype,xurl}
-\usepackage{hyperref,bookmark}
-\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
-\setsansfont{texgyreheros-regular.otf}[Scale=MatchLowercase,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
-\setmathfont{texgyrepagella-math.otf}
-\definecolor{ink}{HTML}{162741}
-\definecolor{accent}{HTML}{863D2B}
-\definecolor{muted}{HTML}{43656B}
-\definecolor{rulegrey}{HTML}{D6DADC}
-\hypersetup{pdftitle={Local arbitrariness of HOD with ordinal-sequence parameters},
- pdfsubject={Rank realization and consistency strength at measurable, Woodin and strong cardinals},
- pdfauthor={Astra 6.3},colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,hmargin=1.08in,top=1.08in,bottom=1in,headheight=13pt,headsep=12pt]{geometry}
+\usepackage{amssymb,mathtools,graphicx,array,calc,enumitem}
+\usepackage{iftex,lmodern}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+
+\else
+  \usepackage{fontspec,unicode-math}
+  \setmainfont{lmroman10-regular.otf}[
+    BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+    SmallCapsFont=lmromancaps10-regular.otf,
+    UprightFeatures={SizeFeatures={{Size=-8,Font=lmroman8-regular.otf},
+      {Size=8-8.8,Font=lmroman8-regular.otf},{Size=8.8-9.6,Font=lmroman9-regular.otf},
+      {Size=9.6-,Font=lmroman10-regular.otf}}}]
+  \setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+  \setmathfont{latinmodern-math.otf}
+\fi
+\usepackage{microtype,xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Under large cardinals, HOD\string_\string{Ord\string^omega\string} is locally arbitrary},
+ pdfsubject={Rank realizations, symmetric extensions and ordinal definability},
  pdfdisplaydoctitle=true,bookmarksopen=true,bookmarksopenlevel=0,bookmarksdepth=2}
-\setcounter{tocdepth}{1}\setcounter{secnumdepth}{2}
-\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus .7pt minus .5pt}
-\setlength{\emergencystretch}{3em}\tolerance=1700
-\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=7500
-\setlist{topsep=4pt,parsep=3pt,itemsep=3pt,leftmargin=1.8em}
-\setlist[itemize]{label=\textcolor{accent}{\textbullet}}
-\setlist[enumerate]{label=\textcolor{accent}{\sffamily\bfseries\arabic*.}}
-\renewcommand{\arraystretch}{1.15}
-\titleformat{\section}{\sffamily\bfseries\fontsize{17}{20}\selectfont\color{ink}}{\color{accent}\thesection}{.7em}{}
-\titleformat{\subsection}{\sffamily\bfseries\fontsize{12.3}{15}\selectfont\color{accent}}{\thesubsection}{.6em}{}
-\titlespacing*\section{0pt}{10pt}{7pt}
-\titlespacing*\subsection{0pt}{10pt plus 1pt minus 2pt}{3pt}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{{\sffamily\bfseries\fontsize{9.4}{11}\selectfont\color{accent}SEQUENCE HOD}}
-\fancyhead[R]{{\sffamily\fontsize{9.5}{11}\selectfont\color{muted}\nouppercase{\rightmark}}}
-\fancyfoot[L]{\sffamily\fontsize{9}{10.8}\selectfont\color{muted}Astra 6.3 mathematics}
-\fancyfoot[R]{\color{ink}\sffamily\bfseries\thepage}
-\renewcommand{\headrule}{\hbox to \headwidth{\color{rulegrey}\leaders\hrule height .6pt\hfill}}
-\renewcommand{\sectionmark}[1]{\markright{#1}}
-\renewcommand{\subsectionmark}[1]{}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2.5em}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=7500
+\setlist[enumerate,1]{label=\textup{(\arabic*)},ref=\arabic*,leftmargin=2.2em}
+\setlist{parsep=0pt,topsep=4pt plus 1pt minus 1pt,itemsep=2pt plus 1pt}
 \raggedbottom
-\newcommand{\headspace}[1]{\par\begingroup\dimen0=#1\baselineskip\vskip0pt plus\dimen0\penalty-100\vskip0pt plus-\dimen0\vskip\dimen0\penalty9999\vskip-\dimen0\vskip0pt\endgroup}
-\newcommand{\subsectionbreak}{\headspace{4.7}}
-\newcommand{\partsec}[2]{%
-  \ifnum\value{section}=0\clearpage\else
-    \headspace{11}\addvspace{9pt}
-  \fi\section{#1}\label{#2}}
-\newcommand{\lead}[1]{\par\smallskip{\color{muted}\sffamily\bfseries #1}\enspace}
-\newcommand{\detail}[1]{\par{\sffamily\small\color{muted}#1}\par}
+\newcommand{\partsec}[2]{\section{#1}\label{#2}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textit{#1}\enspace\ignorespaces}
 \newcommand{\done}{\unskip\nobreak\hfill\(\square\)\par}
 \newcommand{\ZFC}{\mathsf{ZFC}}
 \newcommand{\ZF}{\mathsf{ZF}}
@@ -72,7 +58,6 @@
 
 \newcommand{\Con}{\operatorname{Con}}
 \newcommand{\here}[1]{\hyperref[#1]{\S\ref{#1}}}
-\newcommand{\guide}[2]{\hyperref[#1]{\textbf{\ref{#1}}}&\hyperref[#1]{#2}&\pageref{#1}\\}
 \newcommand{\SVC}{\mathsf{SVC}}
 \newcommand{\KW}{\mathsf{KW}^{*,\omega}_1}
 \newcommand{\CM}{\mathsf{CM}}
@@ -89,7 +74,6 @@
 \newcommand{\Onto}{\twoheadrightarrow}
 \newcommand{\arr}{\Rightarrow_{\mathrm{Con}}}
 \newcommand{\EH}{\HOD_{\Ord^\omega}}
-\newcommand{\smallref}[1]{\textsf{\small #1}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -100,93 +84,75 @@
 \newtheorem{example}[theorem]{Example}
 
 \begin{document}
-\pdfbookmark[0]{Local arbitrariness of HOD with ordinal-sequence parameters}{title}
-\thispagestyle{empty}
-{\sffamily\small\bfseries\color{accent}ASTRA 6.3 MATHEMATICS
-\hfill\color{muted} SET THEORY}
-\par\vspace{6mm}
-{\color{ink}\hrule height 1pt}
-\vspace{10mm}
-{\fontsize{25}{29.5}\selectfont\sffamily\bfseries\color{ink}
-Local arbitrariness of HOD with\\[1.5pt]ordinal-sequence parameters\par}
-\vspace{4mm}
-{\sffamily\color{muted}Version 1.0.0\hfill 24 December 2026\par}
-\vspace{10mm}
-\begingroup
-\setlength{\parskip}{5pt}
-{\sffamily\bfseries\color{accent}Abstract}\par
-Allow one countable sequence of ordinals as a parameter in each
-definition of a hereditarily ordinal-definable set. Which sentences
-can hold in a rank of the resulting inner model \(H\)?
+\title{Under large cardinals, $\EH$ is locally arbitrary}
+\date{December 24, 2026. Version 1.1.0}
+\subjclass[2020]{03E25, 03E35, 03E45, 03E55}
+\keywords{ordinal definability, dependent choice, symmetric extensions, Prikry forcing, measurable cardinals, Woodin cardinals, inner models}
+\begin{abstract}
+Over $\ZF+\DC+\SVC(X)$ with $\lambda$ measurable and
+$\lambda\not\le\Pow(X)$, we construct a set-sized symmetric system
+$\mathcal P_{\lambda,X}$ which preserves $\Pow^\lambda(X)$ and
+dependent choice. In the resulting symmetric extension,
+$|\Pow^{\lambda+1}(X)|=^*\lambda^\omega$, where $=^*$ denotes
+surjective equivalence. For the inner model $\EH$, we use this
+symmetric system to derive a large-cardinal analogue of Roguski's
+classical result that without nontrivial assumptions on $V$,
+$\HOD$ is an arbitrary model of $\ZFC$.
 
-Fix a first-order sentence \(\sigma\) and assume a proper class of
-measurable cardinals in each of two theories. The first adds to
-\(\ZFC\) that some rank of \(H\) satisfies \(\sigma\). The second
-adds to \(\ZF+\DC\) that some rank of the universe satisfies
-\(\sigma\). We prove these theories equiconsistent. We can impose
-\(\GCH\) outside \(H\), and small violations of choice and unbounded
-measurables inside it. The same strength suffices to realize the rank
-in a universe satisfying \(V=\EH\).
+For any sentence $\sigma$, write $R_\sigma\equiv\exists\kappa\
+(V_\kappa\models\sigma)$, and let $C_{\mathsf{LC}}$ denote
+“class of cardinals with property $\mathsf{LC}$.” Assume that
+each such cardinal is measurable or a limit of measurables, that
+$\mathsf{LC}$ is invariant under smaller forcing, and that
+definable tame class forcing can yield $V=\HOD$ and eventual
+GCH while preserving $C_{\mathsf{LC}}$ and any
+prescribed rank. The following theories are equiconsistent:
+\begin{enumerate}
+\item $\ZFC+C_{\mathsf{LC}}+{}$ some symmetric extension
+$V(G)\models\DC+R_\sigma$;
+\item $\ZF+\DC+R_\sigma+[\HOD\models C_{\mathsf{LC}}]$;
+\item $\ZFC+\GCH+C_{\mathsf{LC}}+\exists p\,(V=\HOD_p)+
+[\EH\models R_\sigma]$.
+\end{enumerate}
+Moreover, (3) implies that $\EH$ satisfies (2), and (2) implies
+that $\HOD$ satisfies (1). In the case of measurables, these
+theories are also equiconsistent with $\ZF+\DC+\CM+R_\sigma$
+and $\ZF+\DC+\CM+V=\EH+R_\sigma$, where $\CM$ denotes a class
+of measurables. Each of their consistency statements also implies
+the consistency of $\ZFC+C_{\mathsf{LC}}+[\EH\models R_\sigma]$.
+The reverse consistency implication holds unconditionally for
+measurables, strong cardinals, and Woodins; for large cardinals
+which are a limit of Woodins, the reversal holds conditionally
+under the $\Omega$ conjecture.
+\end{abstract}
 
-For a proper class of Woodin cardinals, or of strong cardinals, the
-corresponding comparison is with ranks of set-symmetric extensions
-satisfying \(\DC\) over choice models with these large cardinals. The reversal carries a
-bounded witness from ordinary \(\HOD\) into a model built by comparison.
-The height of this model can be selected above any prescribed bound.
-
-Working in \(\ZF+\DC\), start with a measurable \(\lambda\) and a
-witness \(X\) to small violations of choice. If \(\lambda\) does not
-inject into \(\Pow(X)\), we preserve the first
-\(\lambda\) power-set steps over \(X\) and obtain surjections in both
-directions between the next power set and \(\lambda^\omega\). We also
-prove a realization theorem with a single existential projection for
-families of sets of ordinals.
-
-\endgroup
-\vspace{5mm}
-{\color{rulegrey}\hrule height .7pt}
-\vspace{4mm}
-{\sffamily\bfseries\color{accent}Proof guide}\par
-\begingroup
-\small\sffamily
-\setlength{\tabcolsep}{0pt}
-\renewcommand{\arraystretch}{1.46}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll}
-\color{ink}Measurables & \hyperref[C:rank]{Preserve a rank}\enspace\pageref{C:rank}
- & \hyperref[C:prep]{Prepare a choice ground}\enspace\pageref{C:prep}\\
-\color{ink}Realization & \hyperref[E:exact]{Recover the model}\enspace\pageref{E:exact}
- & \hyperref[M:simultaneous]{Combine the two realizations}\enspace\pageref{M:simultaneous}\\
-\color{ink}Woodin and strong cardinals & \hyperref[Hreversal]{Transfer the witness}\enspace\pageref{Hreversal}
- & \hyperref[Hhierarchy]{Recover the hierarchy}\enspace\pageref{Hhierarchy}\\
-\color{ink}Projection & \hyperref[J:projection]{State the coding theorem}\enspace\pageref{J:projection}
- & \hyperref[J:truth]{Test the record}\enspace\pageref{J:truth}\\
-\color{ink}Surjections & \hyperref[A:power]{Keep the power sets}\enspace\pageref{A:power}
- & \hyperref[B:single]{Use one generator}\enspace\pageref{B:single}\\
-\color{ink}Full semantics & \hyperref[C:atoms]{Allow atoms}\enspace\pageref{C:atoms}
- & \hyperref[J:structure]{Realize a structure}\enspace\pageref{J:structure}
-\end{tabular*}
-\endgroup
-\vfill
-{\color{rulegrey}\hrule height .7pt}
-\vspace{3mm}
-{\sffamily\small\color{muted}2020 Mathematics Subject Classification
-\quad 03E25, 03E35, 03E45, 03E55\par}
-\clearpage
-\pdfbookmark[0]{Contents}{contents}
-\begingroup
-\setlength{\parskip}{0pt}
+\maketitle
+\makeatletter
+\def\@oddhead{\normalfont\small Under large cardinals, $\EH$ is locally arbitrary\hfil\thepage}
+\def\@evenhead{\normalfont\small\thepage\hfil Under large cardinals, $\EH$ is locally arbitrary}
+\makeatother
 \tableofcontents
-\endgroup
 
-\partsec{Ranks and ordinal parameters}{map}
+\partsec{External HOD and local arbitrariness}{map}
 
-A real belongs to the inner model studied here simply because it can
-supply its own definition. So can a sequence cofinal in a large
-ordinal of cofinality \(\omega\). A prescribed structure of low rank
-must survive the availability of \emph{all} these parameters at once.
-Our way of arranging this is to let high sequences present the elements
-of a low set, while the symmetries of the presentation control its
-subsets.
+Roguski's theorem~\cite{Roguski} gives a strong form of arbitrariness
+for ordinary $\HOD$. In its countable transitive formulation, given
+a countable transitive model $M$ of $\ZFC$, one can realize
+$M=\HOD^N$ in an outer model $N$ of $\ZFC$. We consider the
+corresponding problem when the parameters in a definition may
+include a countable sequence of ordinals. The resulting inner
+model contains all the reals of the ambient universe, and indeed
+all its countable sequences of ordinals. This imposes a closure
+condition even on attempts to prescribe a single rank.
+
+We ask which sentences can hold in such a rank under a fixed
+large-cardinal hypothesis on the ambient universe. In the
+measurable case the answer is precisely the rank theory
+consistent with dependent choice and a class of measurables.
+For a class of strong cardinals or a class of Woodin cardinals
+the comparison is with ranks of symmetric extensions of choice
+models satisfying the respective hypothesis. We formulate these
+statements as equiconsistencies for individual sentences.
 
 Write \emph{stream} for a function from \(\omega\) to the ordinals.
 In a universe \(U\) put
@@ -227,7 +193,7 @@ an \(X\) exists. Write \(\KW\) if each nonempty set is an image of
 \(\mu^\omega\) for some ordinal \(\mu\). All function sets in these
 definitions are internal.
 
-\subsection{The four comparisons}
+\subsection{Measurable cardinals}
 
 Write \(B\arr B'\) for \(\Con(B)\Longrightarrow\Con(B')\).
 Every comparison is for each fixed \(\sigma\).
@@ -253,6 +219,7 @@ and streams. Theorem~\ref{M:internal} requires the model with the
 specified rank to supply its own definitions. We will also arrange both
 kinds of realization simultaneously.
 
+\subsection{Woodin and strong cardinals}
 For \(T=\CW\) or \(\CS\), consider
 \[
  \begin{aligned}
@@ -322,18 +289,64 @@ Even if one uses a stream in defining each point of a family, one
 must still define the family itself. This requirement accounts for
 the coding steps later in the proof.
 
-\subsection{How to follow the proofs}
+\subsection{The general comparison}
+Let $C=C_{\mathsf{LC}}$ assert the unbounded occurrence of a
+first-order property of cardinals. Suppose every instance is
+measurable or a limit of measurables, that smaller set forcing
+preserves and reflects the property, and that one can force
+$V=\HOD$ and eventual $\GCH$ by definable tame class forcing
+while preserving $C$ and any prescribed rank. The precise
+quantifiers are given in Definition~\ref{G-criteria}.
 
-The questions, the four rank comparisons and the local transfer
-problem come from \emph{Under large cardinals, \(\EH\) is locally
-arbitrary} \cite{sequence}. We give the arguments here, including the
-constructions needed for the two reversals.
+The three theories of the abstract, in the notation of
+\here{general}, are
+\[
+\begin{aligned}
+ T_{\rm sym}&=\ZFC+C+\Psi_\sigma,\\
+ T_{\rm in}&=\ZF+\DC+R_\sigma+[\HOD\models C],\\
+ T_{\rm par}&=\ZFC+\GCH+C+\exists p\,(V=\HOD_p)+[H\models R_\sigma].
+\end{aligned}
+\]
+Theorem~\ref{F:general} proves their equiconsistency.
+Lemma~\ref{F:inner} gives the two internal implications
+\[
+ U\models T_{\rm par}\ \Longrightarrow\ H^U\models T_{\rm in},
+ \qquad
+ K\models T_{\rm in}\ \Longrightarrow\ \HOD^K\models T_{\rm sym}.
+\]
+Omitting the arithmetic and definability requirements on the
+ambient model in $T_{\rm par}$ gives
+$T_{\rm rank}=\ZFC+C+[H\models R_\sigma]$. For measurables the
+converse consistency implication follows from
+Theorem~\ref{M:external} and Corollary~\ref{M:simultaneous}.
+For strong or Woodin cardinals it follows from
+Theorems~\ref{M:strong} and~\ref{M:woodin}, respectively.
+These three applications of Theorem~\ref{F:general} use the
+preservation and preparation results in \here{preservation}.
+When $C$ implies $\CW$, Corollary~\ref{F:omega-transfer} gives
+\[
+ \Con(T_{\rm rank}+\text{the $\Omega$ conjecture})
+                 \ \Longrightarrow\ \Con(T_{\rm sym}).
+\]
+This is an implication with the conjecture in the antecedent.
+We make no assertion about the cost of adjoining it.
+
+\subsection{The symmetric system and the organization of the proof}
+The local construction and the comparisons above are motivated
+by~\cite{sequence}. For the symmetric system $\mathcal P_{\lambda,X}$
+of Theorem~\ref{A:power} we start with a measure at $\lambda$ and a
+witness $X$ to $\SVC$. If $\lambda$ does not inject into $\Pow(X)$,
+the system preserves dependent choice and every iterate of the power
+set of $X$ through $\lambda$. In the symmetric extension there is
+a surjection from $\lambda^\omega$ onto $\Pow^{\lambda+1}(X)$
+and one in the opposite direction. The two conclusions hold
+simultaneously. This lets us retain a prescribed rank while
+changing the form of a presentation of its power set.
 
 \lead{Presenting a rank.}
 Theorem~\ref{A:power} turns a witness to \(\SVC\) into a presentation
-by streams. One can follow the construction from the prescribed
-measure in \here{seed} through the comparison of the labeled
-sequences in \here{local}. For \(E_1\arr E_3\) one fixes the rank
+by streams. The measure construction in \here{seed} is followed by a
+comparison of labeled sequences in \here{local}. For \(E_1\arr E_3\) one fixes the rank
 first. For the converse one must also obtain the witness to
 \(\SVC\) starting with \(T_0\). The comparison in \here{relativeproof}
 organizes the measures that can appear after forcing. Sections
@@ -366,16 +379,20 @@ ordinal sets. The crucial step is to make all bit tests refer to a
 single object. In \here{chang} we consider the least inner model of
 \(\ZF\) containing every stream. We distinguish a global obstruction
 to \(\SVC\) from restrictions on the size of a rank satisfying Choice.
-Sections~\ref{L:diagram}--\ref{ChEnd} prove the Chang rank
-separation of \cite[Appendix E]{sequence} and give another
-separating sentence with a local strength bound. A finite diagram
+Sections~\ref{L:diagram}--\ref{ChEnd} establish a rank
+separation for the Chang model and give a second separating
+sentence with a local strength bound. A finite diagram
 connects a term presentation obtained in a rank to the obstruction
 in the ambient universe. The proof of
 Theorem~\ref{ChStart:main} has its own guide in \here{ChStart}.
 Sections~\ref{ChLow}--\ref{ChML} use the comparison of forced
 measures from \here{relativeproof} to give lower bounds for
-the diagram sentence. Appendix~\ref{ApR} compares three natural
-variations and states the hypothesis for a general strength bound.
+the diagram sentence. Appendix~\ref{ApR} formulates three limitations of the
+comparison. Replacing measurables by Ramsey cardinals,
+replacing $H$ by the least inner model containing all streams,
+and allowing sequences of length $\omega_1$ lead to distinct
+obstructions. The external and internal formulations are
+distinguished there.
 
 \lead{Interpretation.}
 We use transitive-model notation. Consistency implications are
@@ -522,9 +539,7 @@ corresponding Boolean interpretations. All the recursions above
 are internal. For example, a finite proof using existential
 witnesses can be interpreted by successive dense refinements.
 The set forcing conventions, including the old predicate and
-composition, are those of S.~Grigorieff,
-\emph{Intermediate submodels and generic extensions in set theory},
-\S\S2.1--2.11. For composition one restricts the first forcing to
+composition, are those of Grigorieff~\cite[\S\S2.1--2.11]{Grigorieff}. For composition one restricts the first forcing to
 a condition making the name for the second order valid. The
 second-coordinate names can be taken from the possible members
 of its domain name, by local refinement. This gives a set of pairs
@@ -674,9 +689,8 @@ forcing for $g$, and $W$ is a set extension of $M$ by the quotient.
 \end{proposition}
 
 \begin{proof}
-We use S.~Grigorieff, \emph{Intermediate submodels and generic
-extensions in set theory}, Theorems B and C, pp.~447--448,
-and \S2.13, Theorem~1 and \S2.14, Corollary~4, pp.~457--458.
+We use Grigorieff~\cite[Theorems B and C, pp.~447--448,
+\S2.13, Theorem~1 and \S2.14, Corollary~4, pp.~457--458]{Grigorieff}.
 His generated class $D[x]$ is our $D(x)$, by its minimality.
 Theorem B is the first assertion. The hypotheses hold for the
 same transitive intermediate $\ZF$ model in the fixed set
@@ -894,8 +908,8 @@ $N$ is a ground of $U$ and has the form $D(z)$ for some
 \end{proposition}
 
 \begin{proof}
-Use T.~Usuba, \emph{Geology of symmetric grounds},
-Proposition~5.1, p.~94, and Corollary~5.2, pp.~95--96.
+Apply Usuba~\cite[Proposition~5.1, p.~94, and Corollary~5.2,
+pp.~95--96]{Usuba}.
 The proposition applies to the one-set surjection assertion
 $\SVC$ and gives a symmetric ground $D$ satisfying Choice and
 a generator $z$ for $N$ over $D$. The common-extension
@@ -4870,10 +4884,9 @@ old size below $\Delta$ is old.
 \end{lemma}
 
 \begin{proof}
-Use Gunter Fuchs, Joel David Hamkins and Jonas Reitz,
-\emph{Set-theoretic geology}, Annals of Pure and Applied Logic
-166 (2015), 464--501, Theorems~5--6, Definition~7 and Lemma~8,
-pp.~466--467, and Theorem~12(1)--(4), p.~468.
+Apply Fuchs, Hamkins and Reitz~\cite[Theorems~5--6,
+Definition~7 and Lemma~8, pp.~466--467, and
+Theorem~12(1)--(4), p.~468]{FHR}.
 Theorem~12 gives a single enumeration in which every parameter
 returns a ground, every ground occurs and both membership and
 the extension relation are first-order definable. For the second
@@ -9143,6 +9156,144 @@ to $D$ by Lemma~\ref{F:parameter}.
 \end{proof}
 
 
+
+\subsection{The converse under the \texorpdfstring{$\Omega$}{Omega} conjecture}
+
+The extra hypothesis in the following argument is needed only
+for the general converse. The proofs for measurables, Woodin
+cardinals and strong cardinals will be given in
+\here{assembly} without it.
+
+We use the following conventions for $\Omega$-logic.
+Write $\ZFC\models_\Omega\varphi$ if in every set-forcing
+extension every rank satisfying $\ZFC$ satisfies $\varphi$.
+For a set of reals $A$, a countable transitive model $M$ of
+$\ZFC$ is \emph{strongly $A$-closed} if
+\[
+             A\cap M[g]\in M[g]
+\]
+for every poset in $M$ and every filter $g$ generic for it
+over $M$. A proof of $\varphi$ in $\Omega$-logic from $\ZFC$
+is witnessed by a universally Baire $A$ such that all such
+strongly $A$-closed models satisfy
+$\ZFC\models_\Omega\varphi$ internally. We use the tree
+formulation of universal Baireness. For each cardinal bound
+there are two trees on $\omega$ times an ordinal whose
+projections in the universe are $A$ and its complement and
+remain complementary after forcing of size below that bound.
+The $\Omega$ conjecture supplies a proof in the indicated
+sense from validity in the presence of a proper class of
+Woodin cardinals.
+
+\begin{lemma}\label{F:omega}
+Assume $\ZFC+\CW$ and the $\Omega$ conjecture.
+Every parameter-free $\Sigma_2$ sentence true in $\HOD$ holds
+in some set-forcing extension of the universe.
+\end{lemma}
+\begin{proof}
+Let $\theta$ be such a sentence, and suppose it holds in no
+set extension. Put $\varphi=\neg\theta$. First,
+$\ZFC\models_\Omega\varphi$. Indeed, in any set extension
+let $V_\delta$ satisfy $\ZFC$. For $\gamma<\delta$, Choice
+in $V_\delta$ wellorders $V_\gamma$ in order type less than
+$\delta$. Thus $\delta$ is a strong limit cardinal. If it
+were not a cardinal, already the power set of $|\delta|$
+would violate this bound. Every member of $V_\delta$ therefore
+has transitive closure of size less than $\delta$, and every
+set with such a closure lies in $V_\delta$ by the rank bound
+for well-founded relations. Write $\varphi$ in the form
+$\forall x\,\exists y\,\psi(x,y)$ with $\psi$ bounded. For
+$x\in V_\delta$ collapse a small elementary submodel of a
+sufficiently high rank containing a witness and containing
+$\TC(\{x\})$ as a subset. Its size can be taken less than
+$\delta$, so the collapse fixes $x$ and gives a witness in
+$V_\delta$ by bounded absoluteness.
+
+By the conjecture there is an $\Omega$-proof of $\varphi$.
+We apply Goldberg and Hathaway \cite[Theorem~6.7]{GH} to
+the assertion that such a proof exists. It has the form
+\[
+ \exists A\text{ universally Baire}\quad
+                   (H_{\omega_1},\in,A)\models\chi
+\]
+for a fixed first-order formula $\chi$. Indeed, all countable
+transitive models in the test, their posets, filters generic
+over them, and the resulting extensions are hereditarily
+countable. Satisfaction of the recursive axiom set and
+evaluation of the names are computed there. The predicate
+$A$ tests each real of $M[g]$, and membership of the trace
+in $M[g]$ is expressed by quantifying over that model. The
+internal validity assertion is a fixed formula about set
+forcing and satisfaction in ranks. This is precisely a
+parameter-free $(\Sigma^2_1)^{\mathrm{uB}}$ statement.
+The proper class of Woodins in the ambient universe therefore
+gives an $\Omega$-proof in $\HOD$.
+
+For completeness we prove the soundness implication needed
+here. Work inside $\HOD$, which has unbounded inaccessibles
+since ambient inaccessibility passes down. Let $A$ witness
+the proof there. Choose an inaccessible $\delta$ with
+$V_\delta\models\theta$ by including a witness to the
+$\Sigma_2$ assertion and using downward absoluteness of its
+universal part. Take a larger inaccessible $\eta$ with
+$A\in V_\eta$.
+
+For each forcing $P\in V_\eta$, a pair of trees for $A$
+complementing under $P$ can be taken in $V_\eta$.
+To see this, set $\mu=\max(\omega,|P|)$. There are at most
+$2^\mu$ nice names for reals. For each choose a name for a
+side and a branch witnessing membership of that real in the
+corresponding projection. At each natural-number coordinate
+a maximal antichain decides the ordinal label of the branch,
+so at most $\mu$ labels are needed there. Keep the labels so
+obtained and those of one branch for each ground real.
+Restrict both trees to these labels and relabel on an ordinal
+of size at most $2^\mu<\eta$. The ground projections are
+unchanged and in a $P$-extension every real is still covered.
+Restriction preserves disjointness. The same forcing assertion
+holds in $V_\eta$, since the nice real names, antichains and
+recoded branch names have rank below $\eta$, and conflicting
+branches there would also conflict in the full extension.
+
+Collapse a countable elementary submodel of $V_\eta$ containing
+$\delta$ and $A$, and write $\pi:M\to V_\eta$ for its
+uncollapse. For any $P\in M$ take trees in $M$ as above by
+elementarity. Their images project to $A$ and its complement
+in the universe under consideration, since all reals and
+branches on the bounded labels belong to $V_\eta$.
+If $g$ is $P$-generic over $M$, each real of $M[g]$ has a
+branch there through one of the two trees. Map the finite
+nodes of this branch by $\pi$. They give a branch with the
+same real through the image tree. Thus the first projection
+in $M[g]$ equals $A\cap M[g]$, proving strong closure.
+But $M$ has a rank, at the preimage of $\delta$, satisfying
+$\ZFC+\theta$. Even trivial forcing contradicts the internal
+validity required by the proof. This proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{F:omega-transfer}
+Suppose $\ZFC+C$ implies $\CW$ and set forcing preserves $C$.
+Then
+\[
+       T_{\rm rank}+\text{the $\Omega$ conjecture}
+                     \ \arr\ T_{\rm sym}.
+\]
+In particular this gives the reverse comparison under
+\textup{(C1)--(C3)} when the cardinals in question are limits
+of Woodin cardinals.
+\end{corollary}
+\begin{proof}
+In a model of the theory on the left use
+Lemma~\ref{M:H} and Proposition~\ref{F:hod} with $K=H$.
+They give $\HOD\models\Psi_\sigma$. Apply
+Lemma~\ref{F:omega} to the parameter-free $\Sigma_2$ form
+from Proposition~\ref{F:bounded}. In the resulting extension
+$C$ still holds. For the last assertion, unboundedly many
+limits of Woodins give $\CW$, and \textup{(C2)} gives the
+required preservation. The conjecture is assumed in the
+starting model of $T_{\rm rank}$.
+\end{proof}
+
 \partsec{Coded witnesses and extender records}{recordstart}
 
 The witness to the symmetric-system assertion can be carried by
@@ -9803,10 +9954,7 @@ These checks complete the induction.
 \subsection{Realizations at countable stages}
 
 We state the iteration result used for the two comparisons.
-Our reference is D.\ A.\ Martin and J.\ R.\ Steel,
-\href{https://doi.org/10.1090/S0894-0347-1994-1224594-7}{\emph{Iteration trees}},
-J.\ Amer.\ Math.\ Soc.\ \textbf{7} (1994), 1--73, Theorem~4.3,
-p.~27. We use their extender convention on pp.~6--8,
+Our reference is Martin and Steel~\cite[Theorem~4.3, p.~27]{MS}. We use their extender convention on pp.~6--8,
 Definitions~1.1--1.4, 1.6 and 1.8 on pp.~8--10, the branch
 convention on p.~11 and Definitions~4.1--4.2 on p.~26.
 
@@ -18570,7 +18718,7 @@ limits of measurable cardinals, with no assertion about the
 Mitchell orders of their measures.
 
 \appendix
-\partsec{Appendices on the limits of the comparison}{ApR}
+\partsec{Limits of the comparison}{ApR}
 
 There are three natural ways to vary the theorem. They affect
 different parts of the conclusion.
@@ -18589,8 +18737,8 @@ consistency bound. It needs no demand for $\SVC$ in $C$.
 measurables retained, pair length $\omega_1$ with
 $\DC_{\omega_1}$. Theorem~\ref{ApN:main} gives a structural
 $\Pi_2$ separation even for the associated surjection principle,
-subject to the precise local covering hypothesis in
-\S\ref{ApN:LC}.
+assuming only the consistency of $\ZFC$ with unboundedly many
+measurables.
 \end{enumerate}
 In the first and third statements the local sentence can also be
 given by the exclusion of a rank. Neither concerns an arbitrary
@@ -18605,7 +18753,8 @@ the question and coding construction of \cite{rankdraft}.
 Theorem~\ref{ChStart:main} gives specific separating sentences.
 Can the positive side of such a separation cost just ordinary
 measurable strength? Here we give a restriction for \emph{any}
-fixed sentence under an explicit core agreement hypothesis.
+fixed sentence. We use the core model only in the case without
+an inner model having two comparable normal measures.
 
 In Appendices~\ref{ApR}--\ref{ApZ} write
 \[
@@ -18622,20 +18771,21 @@ label for a theory in \here{map}. For a sentence $\psi$ of
 second-order arithmetic, $\psi^*$ uses all reals of the
 respective universe.
 
-\begin{definition}[Core agreement]\label{ApR:CA}
-Use CA for the following input in the choice models of the
-construction. If $W$ and a set-generic extension $W[g]$ both
-satisfy $T_m+A_2$, their Mitchell cores $K^m$ for coherent
-sequences of measures agree as pure classes. It suffices to have
-this for the pairs of Proposition~\ref{ApE:grounds}. For a
-consistency implication we assume this input is provable for
-those pairs in the indicated construction. We do not assume
-that $A_2$ is preserved by arbitrary forcing.
+\begin{definition}[Singularizing extensions]\label{ApR:CA}
+In a universe $M$ of $\ZF$ let $W=\HOD^M$. For a singular
+cardinal $a$ of $M$ and a cofinal increasing sequence in $a$
+of order type $\omega$ in $M$, let $A$ be its range.
+Write $W[A]$ for the extension obtained by adjoining $A$ to $W$.
+We will use only such pairs $W,W[A]$, with $a$ regular in $W$.
 \end{definition}
 
+The relevant agreement of the Mitchell cores for these pairs is
+the singularizing-sequence application in
+\cite[proof of Theorem~3.11, pp.~473--474]{HK}.
+We verify its hypotheses in Appendices~\ref{ApE} and~\ref{ApG}.
+
 \begin{theorem}\label{ApR:main}
-For every fixed $\sigma$ and $\psi$, the first implication below
-holds assuming CA. The second holds without CA.
+For every fixed $\sigma$ and $\psi$ we have
 \[
  \begin{aligned}
  E_3(\sigma)+A_2+\psi^* &\arr E_1^C(\sigma)+A_2+\psi^*,\\
@@ -18643,7 +18793,7 @@ holds assuming CA. The second holds without CA.
  \end{aligned}
 \]
 In particular the theories with $A_2$ on both sides are
-equiconsistent under CA.
+equiconsistent.
 \end{theorem}
 
 The proof is completed in Appendix~\ref{ApZ}. We first separate
@@ -20427,14 +20577,14 @@ Fix $E\models T_m$, a normal measure $F_E$ on $a$ in $E$, and
 a tower extension $V$ as in Theorem~\ref{ApA:tower}. Write $Q$ for
 the ordinary Prikry forcing of $F_E$, and put
 \[
-       C=C^V,\qquad D_H=\HOD^C,\qquad \eta=(a^+)^E.
+       C=C^V,\qquad D_H=\HOD^C,\qquad \eta=(a^+)^{D_H}.
 \]
 A true sequence $q$ is a $Q$-generic sequence over $E$ belonging
 to $V$. We use $q$ also for its range in set operations.
-In this section $W$ will denote a choice inner model.
-We first construct a fixed $W$ and suitable extensions of it.
-Then we specify the extra hypothesis on these extensions used to
-obtain the finite tests of Definition~\ref{ApR:tests}.
+Our fixed choice ground will be $D_H$. We use extensions by
+single cofinal sequences, and derive finite tests from local
+properties of these extensions. The choice of the successor
+$\eta$ in this ground will let us code all the required streams.
 
 \subsection{Reading ordinal definitions}
 
@@ -20508,57 +20658,95 @@ function on actual sequences was not needed there.
 \end{proof}
 
 \begin{proposition}\label{ApE:grounds}
-One can fix an inner model $W\models T_m$ with
-$W\subseteq D_H\subseteq E$ and one set forcing in $W$ with
-the following property. For each true $q$ and
-$x\in E[q]\cap\eta^\omega$ there is a generic filter $G_{q,x}$
-on that forcing over $W$ such that
+Put $W=D_H$. The ordinal $a$ is a singular cardinal of $C$
+and is inaccessible in $W$. For each true $q$ and
+$x\in E[q]\cap\eta^\omega$ there is a strictly increasing
+cofinal sequence of order type $\omega$ in $a$ in $C$ whose
+range $A=A_{q,x}$ satisfies
 \[
-    q,x\in U_{q,x}=W[G_{q,x}]\subseteq E[q].
+        q,x\in U_{q,x}=W[A]\subseteq E[q].
 \]
-Here $U_{q,x}\models T_m$, and in $U_{q,x}$ the ordinal $a$ is a
-cardinal above $\omega_2$ of cofinality $\omega$.
+This is a set extension of $W$ satisfying $\ZFC$, in which $a$
+is a cardinal above $\omega_2$ of cofinality $\omega$.
 \end{proposition}
 
 \begin{proof}
-In $C$ put $\theta=\eta\cdot\omega$ and $Z=\Pow^C(\theta)$.
-Use the order of Lemma~\ref{D:parameter} for $Z$ with no fixed
-parameters. Its conditions code the nonempty ordinal-definable
-subsets of $Z$, with stronger conditions specifying smaller sets.
-Enumerate them by their least codes in the order of that lemma,
-so the carrier is an ordinal $\tau$. For each $\xi<\theta$ keep
-the index $d_\xi$ for the set $\{z\in Z:\xi\in z\}$, which is
-nonempty. The order relation and this entire list have a joint
-ordinal code $A$ in $D_H$. Indeed they are ordinal definable in
-$C$ and use only ordinal entries.
-Code the order and the graph of the list as subsets of
-$\rho\cdot\rho$ for $\rho>\max(\tau,\theta)$ and place these
-in successive disjoint intervals of that length.
+By Lemmas~\ref{D:parameter} and~\ref{ApE:read}, $W$ is a choice
+model contained in $E$. Since $a$ is measurable in $E$, it is
+inaccessible in $W$. A short cofinal function or an injection
+of $a$ into the power set of a smaller ordinal would persist
+to $E$.
 
-The tower is set forcing, so $V\models T_m$ by
-Lemma~\ref{A:small} applied above its size in $E$.
-Use Corollary~\ref{ApD:subset} in $V$ to take $W\models T_m$ with
-$A\in W\subseteq D_H$. All ordinal bounds for decoding the relation
-and list are available in $W$. Take this very order in $W$, without
-recomputing ordinal definability there.
+\lead{Cardinality in the Chang model.}
+Every member of $C$ is definable there from ordinals and a
+single ordinal stream. Induct on the hierarchy of
+Lemma~\ref{ApB:stages}. A countable set has an enumerating
+stream. At a definability step the level is specified by an
+ordinal, satisfaction over it is a set test, and the finitely
+many parameter streams can be interleaved. At limits there are
+no new members. If $C$ had a surjection from a smaller ordinal
+onto $a$, apply this observation to its graph coded as a set of
+ordinals. The parameter stream lies in some $E[q_i]$ by
+Theorem~\ref{ApA:tower}. Lemma~\ref{ApE:read} puts the graph
+in that same $E[q_i]$, contrary to Lemma~\ref{ApA:prikry}.
+Thus $a$ remains a cardinal in $C$, even though the full tower
+collapses it in $V$. Any true $q$ witnesses singularity in $C$.
 
-For the given $q,x$ use $z=z_\eta(q,x)\in Z$. Let $G_{q,x}$ consist
-of the indices of all conditions whose represented sets contain $z$.
-Intersections give directedness. A dense family in $D_H$ must
-cover $Z$, since any nonempty remainder would be ordinal definable
-in $C$ and furnish a condition without refinement in the family.
-The filter is thus generic over $D_H$ and over $W$, since density
-in the fixed order is absolute. This subset of $\tau$ is definable
-in $C$ from $q,x$ and ordinals by the rank codes, so it lies in
-$E[q]$ by Lemma~\ref{ApE:read}. Evaluation of $W$-names in $E[q]$
-gives the containment. In $W[G_{q,x}]$ one recovers $z$ by the tests
-$d_\xi\in G_{q,x}$, hence recovers $q$ and $x$.
+\lead{Coding the longer range.}
+Work first in $W$. Fix distinct binary branches $b_\xi$ of
+length $a$ for $\xi<\eta$, possible by Cantor's theorem and
+Choice. Fix an injection $d$ of all binary strings of length
+less than $a$ into $a$, using inaccessibility. For the given
+$q,x$ form in $E[q]$ the single stream in $a$
+\[
+   y(\langle n,i\rangle)
+       =d\bigl(b_{x(n)}\res q(i)\bigr)
+         \qquad(n,i<\omega),
+\]
+using a fixed arithmetic pairing function. From $y,q$ and the
+two tables in $W$, recover $x(n)$ as the unique $\xi<\eta$
+whose branch passes all tests in row $n$. Indeed any two
+different branches disagree below some $q(i)$. This decoding
+works in any transitive choice model containing $W,y,q$.
 
-Lemma~\ref{A:small} again preserves the measurable tail, this
-time over $W$. In $E[q]$ the cardinal $a$ is still above
-$\omega_2$ by Lemma~\ref{ApA:prikry}, since it was measurable in $E$.
-Cardinalhood of $a$ and of the first two uncountable cardinals
-of $E[q]$ persists downward, giving $a>\omega_2$ in $U_{q,x}$.
+Fix in $W$ an injection $p:a^3\to a$ with each value above
+all three arguments. Enumerate the triples in length $a$,
+assigning the least unused ordinal above the arguments.
+Recursively put
+\[
+ t_0=p(q(0),y(0),0),\qquad
+ t_{n+1}=p(q(n+1),y(n+1),t_n).
+\]
+This strictly increasing sequence is cofinal in $a$. Its range
+$A$ belongs to $C$, since it is the range of an ordinal stream
+in $V$. From $A$ take the increasing enumeration and invert $p$.
+This recovers $q,y$ and then $x$. Conversely $A$ is definable
+in $C$ from $q,x$ and ordinals, since the three tables belong
+to $\HOD^C$.
+
+\lead{Adjoining the range.}
+Apply Lemma~\ref{D:parameter} inside $C$ to the parameter $A$
+in $\Pow^C(a)$, enumerating the conditions by ordinal indices.
+The generic filter $G_A$ is a subset of an ordinal definable
+in $C$ from $A$ and ordinals. Lemma~\ref{ApE:read} therefore
+puts $G_A$ in $E[q]$. Evaluation of names gives
+\[
+        W[A]\subseteq W[G_A]=\HOD^C(A)\subseteq E[q].
+\]
+For the first inclusion one can use the least extension
+containing the range. In the Boolean completion in $W$ use
+the complete subalgebra generated by the Boolean values for
+membership in a name for $A$. The restricted generic gives $A$,
+and is recovered from $A$ by closing the generators under
+complements and joins of ground sets. Indeed a join is in the
+generic exactly when some summand is, by genericity. Recursion
+on these operations stabilizes since the algebra is a set.
+Thus this subextension is $W[A]$. Both the subextension and
+the full parameter extension contain the decoded streams.
+
+By Lemma~\ref{ApA:prikry}, $a$ is still a cardinal above
+$\omega_2$ in $E[q]$. Cardinalhood of $a$ and of the first two
+uncountable cardinals of $E[q]$ passes down to $U_{q,x}$.
 There $q$ witnesses the cofinality assertion.
 \end{proof}
 
@@ -20615,7 +20803,7 @@ common refinement in $Q_K$, meaning a member contained in every $Y_n$.
 \end{lemma}
 
 \begin{proof}
-First $\alpha\le\eta$, since $\eta$ is a cardinal in $E$ and
+First $\alpha\le\eta$, since $\eta$ is a cardinal in $W$ and
 hence in $K$. If $\alpha$ had countable cofinality in $E$, use
 a cofinal stream in $\alpha$ from $E$ as $x$ and any true $q$.
 The same stream in $U_{q,x}$ contradicts the first local test.
@@ -20965,9 +21153,9 @@ measures, denoted by $K(\mathcal F)$ in \cite[pp.~408--410]{DefSing}
 and by $K^m$ in \cite[pp.~664--665]{Jech}. Here $\mathcal F(b,i)$
 for $i<o(b)$ denotes a normal measure in this core at $b$.
 Only one row of this sequence will occur in our application.
-We give the argument with equality of the underlying models as
-a separate hypothesis. The agreement of the measures needed in
-Definition~\ref{ApE:bridge} will follow from the true sequences.
+For the underlying models we use only the agreement for
+singularizing extensions of $\HOD$. The agreement of the measures
+in Definition~\ref{ApE:bridge} follows from the true sequences.
 
 \subsection{A consequence of the covering lemma}
 
@@ -21048,10 +21236,9 @@ required inclusion.
 \subsection{The fixed measure}
 
 \begin{theorem}\label{ApG:local}
-Take the models of Proposition~\ref{ApE:grounds}. Assume $A_2$ in
-$W$ and every $U_{q,x}$, and suppose their Mitchell cores $K^m$
-are equal as pure models. Then Definition~\ref{ApE:bridge} holds
-with this common core $K$ and
+Take the models of Proposition~\ref{ApE:grounds} and assume
+$C\models A_2$. Then Definition~\ref{ApE:bridge} holds
+with $K=(K^m)^W$ and
 \[
                        Q_K=F_E\cap\Pow^K(a).
 \]
@@ -21059,7 +21246,28 @@ Thus Theorem~\ref{ApE:tests} gives finite tests.
 \end{theorem}
 
 \begin{proof}
-Fix $q,x$ and write $U=U_{q,x}$. We have
+Fix $q,x$ and write $U=U_{q,x}$. By the $L[A]$ test of
+Appendix~\ref{ApP}, $A_2$ holds in $W$ and $U$, both inner
+choice models of $C$. In particular the measure core exists
+in each. We use the following special case of its generic
+invariance. In the absence of an inner model with a measurable
+of order at least two, adjoining to $\HOD$ a sequence
+singularizing a cardinal regular in its Mitchell core leaves
+that core unchanged. This is the fact used by Hayut and Karagila
+\cite[\S3.3, pp.~473--474]{HK}, in the last step of the proof
+of Theorem~3.11. They use genericity over $\HOD$ for sets of
+ordinals on p.~473 and apply the agreement to the singularizing
+sequence on pp.~473--474. We use this published invariance
+fact, independently of their construction of a suitable singular
+cardinal using a measure.
+
+Here the ambient $\ZF$ model for that application is $C$.
+Its $\HOD$ is $W$. By Proposition~\ref{ApE:grounds}, $a$ is a
+singular cardinal in $C$ and regular in $W$, hence regular in
+$K$. The range $A_{q,x}\subseteq a$ singularizes $a$ in $C$,
+and $U$ is exactly the extension adjoining this range as in
+Definition~\ref{ApR:CA}. Thus $(K^m)^U=K$ as pure classes.
+No agreement of predicates is needed. We have
 \[
               K\subseteq W\subseteq E,\qquad
               q,x\in U\subseteq E[q].
@@ -21507,8 +21715,7 @@ and proves $\mathsf{Kuk}_{\rm ind}$.
 \end{proof}
 
 \begin{corollary}\label{ApH:equiv}
-Under the hypotheses of Theorem~\ref{ApR:main}, let $Q$ be
-either $\mathsf{Kuk}_{\rm tot}$ or $\mathsf{Kuk}_{\rm ind}$.
+Let $Q$ be either $\mathsf{Kuk}_{\rm tot}$ or $\mathsf{Kuk}_{\rm ind}$.
 For each fixed $\sigma$,
 \[
  \Con(E_3(\sigma)+\neg Q)
@@ -21546,12 +21753,13 @@ them in $V$. These choice extensions satisfy $\CM$ by small
 forcing above the size of the orders. Thus each satisfies $A_2$
 by Proposition~\ref{ApP:real} and also $\psi^*$.
 
-For the fixed $W$ and all $U_{q,x}$ of
-Proposition~\ref{ApE:grounds}, $A_2$ follows downwards from
-$E[q]$ by the $L[A]$ test of Appendix~\ref{ApP}. Both endpoints
-satisfy $T_m$. Apply CA to those pairs.
-Theorem~\ref{ApG:local} supplies Definition~\ref{ApE:bridge},
-so Theorem~\ref{ApE:tests} gives the finite tests. Consequently
+Put $C=C^V$. The test by $L[A]$ in Appendix~\ref{ApP}
+gives $A_2$ in $C$ by descent from $V$, with no need to know
+$\CM$ in $C$. Proposition~\ref{ApE:grounds} supplies the
+singularizing extensions of $\HOD^C$ inside the respective
+$E[q]$. Theorem~\ref{ApG:local} now supplies
+Definition~\ref{ApE:bridge}, so Theorem~\ref{ApE:tests} gives
+the finite tests. Consequently
 $V_\gamma^{C^V}=V_\gamma^N$. The smaller rank at $\kappa$
 witnesses the required sentence in $C^V$, while the arithmetic
 condition and $A_2$ hold in $V$.
@@ -21588,7 +21796,7 @@ $\Box D\to\Box\bot$, hence $\Con(S)\to D$. A proof of
 consistency would prove both $D$ and $\Box D$.
 
 \begin{corollary}\label{ApZ:sharp}
-Assume CA as in Definition~\ref{ApR:CA}. Fix $\sigma$.
+Fix $\sigma$.
 If $E_1^C(\sigma)$ is inconsistent, then
 \[
              E_3(\sigma)\vdash \neg A_2
@@ -21614,8 +21822,8 @@ For either precise sharp assertion $Q$ in
 Corollary~\ref{ApH:equiv}, consistency of $T_m$ already implies
 consistency of $T_m+A_2+\neg Q$. Indeed $T_m+\neg\Con(T_m)$
 implies both extra assertions by Theorem~\ref{ApH:main}.
-This observation uses no CA. The general obstruction concerns
-a provable consistency bound.
+The obstruction in Corollary~\ref{ApZ:sharp} concerns a
+provable consistency bound.
 
 \partsec{The obstruction at Ramsey strength}{ApT}
 
@@ -21794,16 +22002,14 @@ structure in a fixed finite signature satisfies a particular
 full second-order sentence.
 
 \begin{theorem}\label{ApN:main}
-Assume $\Con(T)$ and the local covering input LC below, in the
-form of a theorem of $\ZFC$ under the stated hypotheses. There
-is a structural $\Pi_2$ sentence $\Phi$
-such that
+There is a structural $\Pi_2$ sentence $\Phi$ such that
 \[
- B+\Sone\vdash\Phi,\qquad B\nvdash\Phi.
+ B+\Sone\vdash\Phi,\qquad
+ \Con(T)\ \Longrightarrow\ B\nvdash\Phi.
 \]
-In particular, adding $V=\Hone$ to $B$ is locally
-nonconservative. The same witness gives a first-order assertion
-about the existence of a rank.
+Consequently, assuming $\Con(T)$, adding $V=\Hone$ to $B$ is
+locally nonconservative. One can take $\Phi$ to exclude a rank
+satisfying a fixed first-order sentence.
 \end{theorem}
 
 Indeed, if every set is hereditarily ordinal definable using
@@ -21818,12 +22024,12 @@ one fixed member for invalid codes.
 \lead{Source and scope.}
 We build on the filter obstruction and the countable case
 in the research note~\cite{note}. We give the argument for both
-lengths here. The external core-model input is isolated in
-\S\ref{ApN:coverage}. For Mitchell's paper we used the author's text
-of \cite{SCH}, with the section and lemma numbers of that text.
-The precise joint form LC is an explicit premise here. The
-reduction to LC and the relative consistency of the witness are
-separate results. The latter does not use covering.
+lengths here. Section~\ref{ApN:coverage} derives the covering
+properties from a single instance of Mitchell's construction
+\cite[\S2, pp.~511--517]{SCH}. The consistency assumption is
+used only to obtain a model of $B$ in which $\Phi$ fails.
+The proof of $\Phi$ from $B+\Sone$ uses covering inside a choice
+model constructed in \S\ref{ApN:small}.
 
 \subsection{A local witness and its consistency}\label{ApN:witness}
 
@@ -22062,7 +22268,7 @@ value, so it is the unique value forced at the top. The same
 argument applies pointwise to the graphs.
 \end{proof}
 
-\subsection{The local covering input}\label{ApN:coverage}
+\subsection{Covering at a cardinal of the core}\label{ApN:coverage}
 
 We specify precisely what is used from Mitchell's covering
 construction. All references to $\kappa$ in that construction
@@ -22077,14 +22283,13 @@ measurables below $a$ in the inner model. Its rank of height $a$
 is a transitive set model of $T$, by inaccessibility. Taking a
 countable elementary substructure and collapsing in $W$ contradicts
 $\neg\mathrm{CT}(T)$. In particular the exclusion of an inner
-model of order $a^{++}$ required in \cite[Theorem 1.2]{SCH} holds.
+model of order $a^{++}$ required in \cite[Theorem 1.2, p.~508]{SCH} holds.
 
 Use the canonical core $K=K(\mathcal U)$ for sequences of
-measures as in \cite[pp.~2--5]{SCH}. We use its definability,
+measures as in \cite[pp.~508--512]{SCH}. We use its definability,
 canonical wellordering and coherent sequence, with $\ZFC$ in
 $K$ and set-length restrictions of the sequence available there.
-See also \cite[Theorem 35.17]{Jech} and
-\cite[\S4.1]{Cover}. The ordinal $\lambda$ is a cardinal in $K$,
+See also \cite[Theorem 35.17]{Jech}. The ordinal $\lambda$ is a cardinal in $K$,
 since a least counterexample bijection would descend by
 Lemma~\ref{ApN:descend}. There is at most one measure on the sequence
 at each index by coherence and the preceding exclusion.
@@ -22101,94 +22306,126 @@ same rank-model argument. Put
 In particular $d_a<a$ for $a\in I^+$, and the intervals are
 pairwise disjoint. The $U_a$ are normal measures in $K$.
 
-\subsubsection{The local covering hypothesis LC}
+\subsubsection{The supports and the two sequence tests}
 \label{ApN:LC}
 
-For this appendix we assume the following local form of covering.
-Work in a choice universe with no real coding a countable
-well-founded model of $T$, with $\ch$, and with the core above.
-Take $\lambda$ a cardinal of the core of ambient size $\omega_2$
-and ambient cofinality at most $\omega_1$. The input concerns the
-simultaneous availability of the three clauses below for each
-indicated $w$ and the expanded hull. It suffices that this hold
-for the universes constructed in \S\ref{ApN:small}.
-
-Given at most $\omega_1$ prescribed ordinals below $\lambda$,
-adjoin all ordinals below $\omega_1$ and a cofinal list for $\lambda$
-of length at most $\omega_1$ to obtain $w\subseteq\lambda$.
-Thus $\sup w=\lambda$ and
-$|w|^\omega=\omega_1<|\lambda|$ by $\ch$.
-The formulation follows the local construction for $w$ of \cite[\S2, pp.~5--10]{SCH}.
-Take $Y\prec H_{|\lambda|^{++}}$ of size $\omega_1$ containing
-$w$ as a subset, closed under countable sequences. We may use
-$Y=Y^*\cap H_{|\lambda|^{++}}$ with $Y^*$ a countably closed
-elementary submodel of a sufficiently large $H_\chi$ containing
-specified set parameters, such as the intrinsic relation below.
-This is obtained by alternating closure under countable lists
-and elementary hulls for $\omega_1$ stages. The size bound follows
-from $\ch$. A countable sequence in $Y^*$ of ordinals at most
-$\lambda$ belongs to $Y$.
-
-LC requires the following three conclusions, writing $C_Y(a)$ for
-$C^Y(a,0)$ and taking missing rows empty.
-
-\begin{enumerate}
-\item There is $\rho<\lambda$ and an ordinal table $h$ in $K$.
-Every member of $w$ is given by this table on finitely many
-parameters below $\rho$ and a finite strictly increasing list of
-points $y_j\in C_Y(a_j)$ below $\lambda$. The row index $a_j$
-is itself a table value on parameters below $\rho$ and earlier
-points. This is the weak support of
-\cite[Definition 2.1 and Lemma 2.2, p.~6]{SCH}, with the
-implicit parameter convention on p.~5. We allow finite terms
-of the table and argument selection. Only the ordinal outputs
-at most $\lambda$ are needed. The construction on p.~5 puts
-the relevant mouse in $K$ and includes $Y\cap\lambda$ in the
-range to which Lemma 2.2 applies. Its projectum is $\lambda$,
-so its ordinal height has size at most $\lambda$ in $K$, by the
-finite-parameter generation on pp.~4--5. Any row index above
-$\lambda$ in that height would be a core measurable strictly
-between $\lambda$ and $(\lambda^+)^K$, by the domain clause in
-the next item. This is impossible.
-
-\item The rows lie in $Y\cap a$ and have order type at most
-$\omega$, with any infinite row cofinal in $a$. In particular
-every point used belongs to $Y$, and every address used below
-$\lambda$ belongs to $Y$. Indeed p.~5 constructs the rows by
-applying the uncollapse map to their points. Its lift on the
-indices agrees with that map below the preimage of $\lambda$,
-which it sends to $\lambda$. For the order type use
-\cite[Definition 2.5(ii)(a),(c) and Lemma 2.6(i), p.~8]{SCH}.
-A limit of the first $\omega$ points strictly below $a$ would
-require a row label at which the rows of at least that label
-are bounded below the limit. The only label is zero.
-
-\item For strictly increasing $z_j$ from rows $a_j$, if
-$\sup_j z_j=\sup_j a_j$ for $j<\omega$, the intrinsic test
-$\indisc(\vec z,\vec a)$ of
-\cite[Definition 2.5(i),(ii)(d) and Lemma 2.6(i)]{SCH}
-holds. Conversely, if the two lists are in $Y$ and pass this
-test, then $z_j\in C_Y(a_j)$ eventually by Lemma 2.6(ii).
-The top row is allowed since $o(\lambda)\leq1$.
-\end{enumerate}
-
-For precision, the intrinsic test says that for each function
-in $K$, eventually all its outputs $x$ on finite arguments from
-$z_j\cup\{a_j,0\}$ satisfy
+We derive the three properties we need from the construction
+in \cite[\S2]{SCH}. Fix at most $\omega_1$ prescribed ordinals
+below $\lambda$. Adjoin all ordinals below $\omega_1$ and a
+cofinal list in $\lambda$ of length at most $\omega_1$. Such a
+list is in $W$ by the agreement on short words. The resulting set
+$w$ satisfies
 \[
-                  z_j\in x\quad\Longleftrightarrow\quad
+   \sup w=\lambda,\qquad |w|^\omega=\omega_1<|\lambda|
+\]
+by $\ch$. These are the size and supremum conditions on p.~511
+of \cite{SCH}, with $\kappa=\lambda$. The cardinal requirement
+there is in $K$.
+
+Put $\theta=|\lambda|^{++}$ in $W$. Take a countably closed
+$Y^*\prec H_\chi$ for sufficiently large regular $\chi$, of
+size $\omega_1$, with $w\subseteq Y^*$ and containing $\lambda$,
+$H_\theta$, the relevant restriction of the measure sequence
+and any specified finite list of set parameters. In particular
+we can include the intrinsic relation defined below. Alternate
+elementary hulls and closure under countable lists for $\omega_1$
+stages. At each stage $\ch$ bounds the size by $\omega_1$, and
+each countable list from the union appears by a bounded stage.
+Then
+\[
+         Y=Y^*\cap H_\theta\prec H_\theta
+\]
+has size $|w|^\omega$ and is closed under countable sequences.
+It contains $w$ as a subset. Every countable list in $Y^*$ of
+ordinals at most $\lambda$ lies in $Y$. Use this $Y$ as the
+model $X$ on p.~511 of \cite{SCH}. For this one construction
+write $m=m^Y$ for the resulting mouse and $C_Y(a)$ for the row
+$C^Y(a,0)$, taking missing rows empty.
+
+\lead{Finite supports.}
+By \cite[pp.~511--512]{SCH} the lift $\pi^*$ agrees with the
+uncollapse $\pi$ below the preimage of $\lambda$. In particular
+$w\subseteq Y\cap\lambda\subseteq\ran(\pi^*)$. We have $m\in K$
+and a bound $\rho=\pi(\bar\rho)<\lambda$ for the small parameters.
+Take in $K$ the ordinal part $h$ of the canonical Skolem table
+of $m$, using finite tuples and formula indices. This is a set
+there by satisfaction for the set code, with the fixed standard
+parameters of the mouse. Its projectum is $\lambda$. Generation
+from $\lambda$ and finitely many parameters in a countable
+language \cite[pp.~510--512]{SCH} gives $|m|^K\le\lambda$.
+Thus its ordinal height is below $(\lambda^+)^K$. By
+\cite[Definition 2.5(ii)(a) and Lemma 2.6(i), p.~515]{SCH},
+every occupied address is an index of the core sequence. No
+such address can lie strictly between $\lambda$ and $(\lambda^+)^K$,
+since it would be measurable in $K$. There is just one possible
+label, zero.
+
+Now \cite[Definition 2.1 and Lemma 2.2, pp.~512--513]{SCH}
+give each member of $w$ as a table value on parameters below
+$\rho$ and a finite strictly increasing list of points
+$y_j\in C_Y(a_j)$ below $\lambda$. At step $j$ the address
+$a_j$ itself is a table value using only small parameters and
+earlier points. Here we use the convention on p.~512 that the
+small parameters are implicit in taking the hull of a prefix.
+Finite compositions and argument selection are allowed. We may
+restrict the table to the needed ordinal inputs and outputs at
+most $\lambda$. In particular the same table supplies both the
+addresses and the final values.
+
+\lead{Location and length of rows.}
+The definition on p.~512 sends points by $\pi$ and addresses
+by $\pi^*$. Hence $C_Y(a)\subseteq Y\cap a$, and each used
+address below $\lambda$ is in $Y$ by agreement of the two maps.
+We included $\lambda$ itself. Since $o(\lambda)\leq 1<\lambda^+$,
+Lemma 2.6(i) applies at the top as well as below it. If the
+first $\omega$ points of a row had supremum $c<a$, then
+Definition 2.5(ii)(c) would give a label at $a$ such that the
+rows at that and higher labels are bounded in $c$. The only
+possible label is zero, contradicting the choice of $c$.
+An infinite row therefore has order type $\omega$ and is cofinal
+in its index.
+
+\lead{The intrinsic test.}
+For a strictly increasing sequence of points $z_j<a_j$ with
+$a_j\in I^+$, $j<\omega$, write $\indisc(\vec z,\vec a)$ if,
+for each function in $K$, eventually all its outputs $x$ on
+finite arguments from $z_j\cup\{a_j,0\}$ satisfy
+\[
+                 z_j\in x\quad\Longleftrightarrow\quad
                           x\cap a_j\in U_{a_j}.
 \]
-We use the subset convention, explicit in
-\cite[Definition 4.15]{Cover}. Equivalently test outputs which
-are subsets of the index, since intersecting an output with the
-index is a permitted operation. The test is defined independently
-of the covering submodel, and its restriction to the lists in
-question is a set in $W$. We do not use a global maximal system.
+This uses the subset convention for the measure test in
+\cite[Definition 2.5(i), p.~515]{SCH}. The measures test subsets
+of their index, as in the calculations on pp.~509--510, 514
+and 516, also explicit in \cite[Definition 4.15(2)]{Cover}.
+Equivalently one may test only outputs which are subsets of
+$a_j$. Indeed $z_j<a_j$, and we may supply $a_j$ as an extra
+argument and replace the output by its intersection with that
+argument. A single function on tagged finite tuples in $K$ does
+this for all arities, so the eventual bound is uniform over the
+tuples for the given function. The displayed relation is
+independent of $Y$ and its restriction to the indicated lists
+is a set in $W$.
+
+Apply \cite[Definition 2.5(ii)(d) and Lemma 2.6(i)--(ii),
+pp.~515--517]{SCH} to the very system giving the supports,
+with constant zero labels. We obtain both implications
+\[
+\begin{aligned}
+ (\forall j)\ z_j\in C_Y(a_j),\quad
+      \sup_j z_j=\sup_j a_j
+     &\ \Longrightarrow\ \indisc(\vec z,\vec a),\\
+ \vec z,\vec a\in Y,\quad \indisc(\vec z,\vec a)
+     &\ \Longrightarrow\ (\forall^\infty j)\ z_j\in C_Y(a_j).
+\end{aligned}
+\]
+Again the bound on $o(\lambda)$ permits the top address.
+The converse is used only for lists in the chosen model.
+We can vary $Y$ with $w$ throughout.
 
 \subsubsection{Finite agreement and the bounded exceptions}
 
-Here are the consequences of these inputs needed below.
+We first apply the forward implication.
 For any vector $(Z_a:a\in I)$ in $K$ with $Z_a\in U_a$,
 \begin{equation}\label{ApN:vectors}
         C_Y(a)\cap J_a\subseteq Z_a
@@ -22633,14 +22870,26 @@ $\Wit$, whereas Proposition~\ref{ApN:consistency} gives the other
 half of the separation.
 \end{proof}
 
-\vspace{5mm}
-\phantomsection
-\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
 
 \bibitem{sequence}
 \href{https://hexagonmath.org/pdf/2609.00114v6}{\emph{Under large cardinals, \(\EH\) is locally arbitrary}}.
 Hexagon 2609.00114v6, 4 December 2026.
+
+\bibitem{Roguski}
+S.~Roguski.
+\href{https://doi.org/10.1007/BFb0067656}{The theory of the class HOD}.
+In \emph{Set Theory and Hierarchy Theory V}, Lecture Notes in
+Mathematics \textbf{619}, Springer, Berlin, 1977, pp.~251--255.
+
+\bibitem{GH}
+G.~Goldberg and D.~Hathaway.
+\href{https://doi.org/10.1017/jsl.2026.10290}{On
+$(\Sigma^2_1)^{\mathrm{uB}}$ absoluteness between $V$ and $\HOD$}.
+\emph{Journal of Symbolic Logic}, published online 11 December 2026,
+Theorem~6.7. See also the
+\href{https://arxiv.org/pdf/2505.01393v3}{authors' version},
+\S\S1--2 for notation.
 
 \bibitem{FHR}
 G.~Fuchs, J.~D.~Hamkins and J.~Reitz.
@@ -22678,6 +22927,13 @@ W.~J.~Mitchell.
 \emph{Transactions of the American Mathematical Society}
 \textbf{327} (1991), 407--426.
 
+\bibitem{HK}
+Y.~Hayut and A.~Karagila.
+\href{https://doi.org/10.1007/s00153-026-01006-6}{Small measurable cardinals}.
+\emph{Archive for Mathematical Logic} \textbf{65} (2026), 465--475.
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC13090281/}{Open text},
+\S3.3, proof of Theorem~3.11.
+
 \bibitem{FGM}
 S.-D.~Friedman, V.~Gitman and S.~Müller.
 \href{https://doi.org/10.1017/jsl.2023.10}{Structural properties of the stable core}.
@@ -22708,19 +22964,17 @@ W.~J.~Mitchell.
 singular cardinal hypothesis}.
 \emph{Transactions of the American Mathematical Society}
 \textbf{329} (1992), 507--530.
-\href{https://arxiv.org/pdf/math/9204202v1}{Author's version},
-\S2, especially pp.~5--10 and Definitions 2.1, 2.5,
-Lemmas 2.2, 2.6.
+Theorem 1.2 and \S2, especially Definitions 2.1 and 2.5
+and Lemmas 2.2 and 2.6, pp.~508--517.
 
 \bibitem{Cover}
 W.~J.~Mitchell.
 \href{https://people.clas.ufl.edu/wjm/files/covering.pdf}{The covering lemma}.
 In M.~Foreman and A.~Kanamori, eds.,
 \emph{Handbook of Set Theory}, Springer, 2010.
-Author's chapter text, \S\S4.1--4.2, especially Definition 4.15,
-Theorem 4.19 and Remark 4.21. The latter two provide context for
-the closure condition. The weak-support and converse tests used
-here are those of \cite{SCH}.
+Author's chapter text, Definition 4.15(2), for the subset
+convention. The covering construction and both directions of
+the sequence test used here are from \cite{SCH}.
 
 \end{thebibliography}
 \end{document}

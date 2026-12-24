@@ -1,3 +1,5 @@
+**Earlier investigation, retained from 1.0.0.** This is an alternative route to agreement for general pairs. Its additional identifications remain unverified and are not used in 1.1.0. See the [restricted application and the proof of the reduction](ApF-sources.md).
+
 **Conditional research calculation.** See [the scope of the common-core hypothesis](../PROJECT.md). These notes explore a sufficient route and are not premises of the unconditional results.
 
 # Preserving the small power sets of a fixed relative core
@@ -45,4 +47,3 @@ The first low-set calculation compares the subsets of every $\lambda<\gamma$. Th
 For external iterability now use Lemma D:iteration of [the manuscript](../manuscript/sequence-hod.pdf) in the relative choice model on either side, with trivial forcing records for its internal normal measures. Ambient inaccessibles are inaccessible in the inner choice model. Inaccessible cuts above the vector therefore have every set-length linear diagram well founded in the external universe. A proposed bad class iteration would require only a set of original data. Resolve its used measures and the terms of an alleged descending list to representing functions at predecessors and to representatives at earlier stages of limits. The recursion goes back through strictly decreasing stages. A high enough original inaccessible rank contains the set of original data. Its ultrapowers give exactly the ranks at the transported heights, since a function on a smaller domain into such a rank has bounded range in rank there. At a limit push a representative to a common stage with the height term. The same descending list would therefore already occur on that set rank. This proves iterability and hence strength on both sides.
 
 Now use the second low-set calculation to obtain equality for this vector's full relative models. The same second calculation applies directly to the common earlier vector of a first difference, since it is already strong on both sides. This is exactly the transfer needed by the first-difference argument.
-

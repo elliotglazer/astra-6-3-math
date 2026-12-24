@@ -1,6 +1,6 @@
 # Forcing and local powers · Claim ledger
 
-The proof is in [Forcing and generated models and Power sets at a prescribed measurable](../manuscript/sequence-hod.tex#L394-L1443), continued in [the labeling construction](../manuscript/sequence-hod.tex#L1445-L2683). The [working derivations](A-notes.md) use the same claim identifiers. The theorem labels locate the proofs independently of section numbering. The models are transitive with all the ordinals in the given ambient universe. Class predicates allow Separation and Replacement with those predicates. In consistency arguments the assertions stand for the corresponding interpretations one formula at a time.
+The proof is in [Forcing and generated models and Power sets at a prescribed measurable](../manuscript/sequence-hod.tex#L411-L1457), continued in [the labeling construction](../manuscript/sequence-hod.tex#L1459-L2697). The [working derivations](A-notes.md) use the same claim identifiers. The theorem labels locate the proofs independently of section numbering. The models are transitive with all the ordinals in the given ambient universe. Class predicates allow Separation and Replacement with those predicates. In consistency arguments the assertions stand for the corresponding interpretations one formula at a time.
 
 ## Forcing foundations
 
