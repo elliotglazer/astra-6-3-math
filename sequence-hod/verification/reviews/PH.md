@@ -1,0 +1,64 @@
+# PH. Realizing a set of measurable limits and the separate rank-segment result
+
+I find both conclusions of ChML:main valid on the indicated inputs. The auxiliary ChUS:main also follows, independently of ChML:compare. I have previously reviewed the underlying lower bound and wrote the separate section on inserting blocks of positions. No block insertion result is used in these deductions.
+
+I take as inputs the diagram construction through ChLow:stages, the conclusion of ChLow:measure for every admissible choice of indices, and the record, iteration, parameter and uniform choice results of §5. I check the change to the comparison, its use for a single inner model, the passage from classes to set satisfaction, and all six parts of the supplementary result. I do not reprove the general well-foundedness theorem for record diagrams or the extraction of the diagram from the guarded rank.
+
+## 1. What the comparison requires
+
+In ChML:compare choose in $B$ the set $F$ of all least-rank records for the points of $d$. For this set selection only membership of the specified ordinals in $T^B$ is needed, even though the selection in D.tex 823–835 is introduced under an unboundedness assumption. The family at one point is a subset of a set rank. Replacement on $d$ and union suffice. Include $f$ in the initial inaccessible rank, along with $d,F$ and the recursion and satisfaction data for any level under test.
+
+I tried to retain the disputed position $\delta$ on a moving side by making the earlier domain cofinal in $\delta$. Cofinality alone does not make it measure one. In the current model the image $e$ of the entire domain has the image labeling on its whole extent, including members that are not images of individual old slots. For a subdomain cut by an ordinal use the restriction. Regressiveness and the bounds on earlier members in any one fiber are ordinal and membership tests on old sets. They remain true in the extension by the selected record. If the normal measure there contains $e\cap\delta$, some fiber $s\subseteq e\cap\delta$ is positive. The map
+$$
+                       \xi\longmapsto\sup(s\cap\xi)
+$$
+is regressive on $s$. A positive constant fiber is unbounded in $\delta$, whereas among points strictly above the constant it could have at most one member. Hence the normal measure omits $e\cap\delta$. The seed is $\delta$ and $p(\delta)>\delta$, so D:R3 gives $\delta\notin p(e)$. This reasoning is internal to the forced extension for the individual step. It requires no stationarity preservation by the external collapse.
+
+This replaces exactly the spacing argument in D.tex 595–602. The iteration theorem allows arbitrary sets of available records. On the padding side the smaller slot was absent. At smaller positions the subsets are fixed, with the possible signs carried by elementarity even for high-rank records. At limits one transports a representative into the part of the diagram fixing the rank in question. This proves strict increase of the discrepancies. The external argument at $\omega_1$ then uses fixed earlier representatives for the disagreement ordinal on each side and, in the two-sided case, for the distinguishing subset. At two stages of the thinned stationary set the ordinal cannot be carried simultaneously by a moving and a padding side. In a two-sided move the subset images have opposite membership at the old seed, and the subsequent maps fix that seed. No new restriction on the domains enters this argument.
+
+In D:unanimity orient the terminal copies so $i(d)$ is initial in $j(d)$. After lifting both to a sufficiently high rank, the lower targets remain actual rank cuts with the same power sets and sign tests at the listed positions. Even if the first omitted position is the supremum of the preceding positions, the cut
+$$
+                        j(d)\cap\sup_{\xi\in i(d)}(\xi+1)
+$$
+is exactly $i(d)$. The right recursion can reach the left test level. The two labelings may differ because only the domain and the sign predicate enter this hierarchy with empty base and empty real. When one takes a union of two families on the original domain, that domain is still $d$, with the original $f$. This verifies both uses of comparison in D.tex 680–732.
+
+The result is one definable $N=L[d,P_F]$ inside $B$. The argument of D:hierarchy constructs the vector on the entire set of slots by tracing the incidence predicate on the carrier of internal subsets. For any one slot, unanimity gives simultaneous forced agreement on that checked carrier, since a name for a counterexample could be decided to be one specific member after strengthening. Completeness and normality restrict to internal tests. This gives all the claimed measurabilities in the same $N$, without any joint generic filter. The empty starting level gives Choice via least definitions. No extension of the separate argument excluding additional measures is required.
+
+## 2. Simultaneous choice of positions
+
+The needed consequence of Lower.tex 228–236 applies to definable classes in $B=\operatorname{HOD}^C$ with parameters in $B$. In $U$ relativize the defining formula to $B$ and interleave least higher members with the distinguished ordinals. There is room for the interval length requirement at every step. The resulting supremum belongs to $T^B$ and is a limit of the specified class. This last condition quantifies only over smaller ordinals with the same relativized definition. In particular a closed unbounded class so defined in $B$ contains arbitrarily high members of $T^B$. No sequence witnessing countable cofinality is asserted to be in $B$.
+
+For fixed $X$, membership in $X_\alpha$ at $\xi$ is computed by the recursion on $X\cap(\xi+1)$ of length $\alpha+1$. Restricting a computation to a smaller ordinal interval commutes with every successor and intersection step. Thus $T_\alpha$ is a uniformly definable family, so a least failing $\alpha$ and the binary function of least higher witnesses before it are legitimate first-order objects or definitions. Closure under this function above $\alpha$ forces cofinality at the closure point for every earlier test simultaneously. The closure class is unbounded by the successive square bounds and closed by putting any given two arguments below an earlier closure point. Intersecting with $T$ as above refutes the first failure. Applying the unrestricted binary function next puts arbitrarily high $\xi\in T$ into all $T_\beta$ for $\beta<\xi$, hence into $T_\xi$. At a member $\Lambda$ of $T$ which is a limit of $T_*$, for each $\beta<\Lambda$ the points of $T_*$ between $\beta$ and $\Lambda$ are cofinal there and lie in $T_\beta$. Induction gives $\Lambda\in T_*$.
+
+The possible failure at limit indices in the first part of $d$ is excluded by intersection. The first loss occurs at some $\beta+1$ with $\beta<\xi$, and points with the same label below $\xi$ lie in the bounded set $T_\beta\cap\xi$. Right addition of two is strictly increasing and stays below the limit ordinal $\xi$. The isolated points of $T_*$ form a spaced fiber and are cofinal below $\Lambda$ by taking the first above each bound. Including $\Lambda$ in a separate fiber preserves the hypothesis of ChML:compare.
+
+Write $M$ for measurability relativized to the single $N$ just obtained. At a successor step of the claimed induction for $\xi\in d\cap T_{\beta+1}$ with $\beta+1\le\xi$, the first $T_\beta$ point $\zeta$ above the chosen bound and above $\beta$, below $\xi$, has bounded predecessors in $T_\beta$. It is lost at $\beta+1\le\zeta$, hence is in the first part of $d$. This strict choice above $\beta$ permits induction at $\zeta$ as well as at $\xi$. Extra measurables of $N$ do not interfere. The resulting unboundedness statements quantify over the same ordinals and require no external set of witnesses in $N$.
+
+## 3. Both cuts and satisfaction
+
+Take the two cuts of that same $N$ at $\Lambda$ and at any $\Theta>\Lambda$ in $T$. The first is measurable in $N$. The second is inaccessible in $B$ and therefore in $N$, since any short cofinal map or injection into the power set of a smaller ordinal in $N$ would persist in $B$. At either cut $\chi$, for $\xi<\chi$ all subsets of $\xi$, candidates for measures, and the ordinal-length sequences, functions and relations testing them have ranks bounded below $\xi+\omega$ for infinite $\xi$. The test through derivative index $\xi$ on positions through $\xi$ also uses only a sequence of subsets of $\xi+1$ of length $\xi+1$. The same rank bound suffices. Thus all the required smaller measurability and diagonal derivative tests agree in $N$ and $V_\chi^N$.
+
+The inaccessible-rank theorem in $\mathsf{ZFC}$ is a single assertion about satisfaction of the recursive axiom list by a set. For example for Replacement one uses the satisfaction table at that rank, the cardinality bound on each domain, and regularity to bound the ranks of the values uniformly for any formula code. Its proof requires only finitely many instances in the ambient interpretation of $N$. This yields the full set satisfaction assertion in $N$, absolute to $U$. The lower cut sees unboundedly many members of $M_*$ and the higher sees $\Lambda$ itself as a measurable limit of such members. This gives no simultaneous realization of all of $T$, and no information about Mitchell orders.
+
+## 4. Independent supplementary argument
+
+In ChU-segments.md the model is the $W$ of ChLow:main, with the canonical choice of $D$. In D.tex 824–850 the rule of taking the entire least-rank family, the default least initial point and the empty real eliminates the need for a chosen measure vector or ordinal parameter. Relativize this fixed construction to $B$ inside $C$. Thus the specification of $W$ and its satisfaction table $S$ uses only $\lambda$ over $C$.
+
+Uniform definability of the shifts on set arguments follows from existence of representing names, set collapse and independence of the representation. The closure bound on all $j_n(\xi_i)$ is a set bound. The finite reflection argument of Chang.tex 48–54 can include it at each step. The stream of these increasing stages belongs to $C$, and preservation of evaluation and supremum in a sufficiently high transitive stage gives continuity there for each $j_n$. This gives one common fixed reflecting height. In this stage existence and uniqueness for the specification at $\lambda$ now fix $W$ and $S$ as objects. The finite tests in Diagram.tex 124–176 include exact pairing and the free history test. Even for false instances the assignment codes exist in the collapsed class. Preservation and reflection of membership in $S$ therefore give $k_n:W\to W$ elementary for all codes, without simultaneous reflection of all formulas about $C$.
+
+The interval shift range misses $I_n$, where alone $e_n,e_{n+1}$ differ. Composition on the list of one name yields $k_{n+1}k_n=k_n^2$. Since $k_{n+1}$ fixes through $z(n)$ and $k_n$ moves $z(n)$, the critical points satisfy $c_n\le z(n)<c_{n+1}$. The identity forces $k_n(c_n)$ to be moved by $k_{n+1}$, hence $k_n(c_n)\ge c_{n+1}$. Its subsequent orbit dominates the corresponding tail of $z$ and is cofinal in $\lambda$. No fixed ordinal at or above $c_n$ remains below $\lambda$.
+
+For $c=c_n$, elementarity rules out in $W$ a short cofinal map into $c$ and a surjection from any $\mathcal P^W(\beta)$ for $\beta<c$ onto $c$. In the latter test the domain is fixed as a set and every subset in it is fixed by its individual bits. This gives strong inaccessibility in $W$. Rank induction fixes $V_c^W$ pointwise. The least witness rank in $W$ for parameters there is a fixed ordinal, hence below $c$. The set satisfaction table and uniform syntactic operation adjoining the least-rank test justify the witness criterion for all codes. This proves $V_c^W\prec W$ and transfers the unbounded measurables in the smaller rank to measurables of $W$ cofinal in $c$.
+
+Finally $X=k_n(\vec A)(c)$ belongs to $W$, and $k_n(X)\cap c=X$. The image agreement set contains $c$, as does the image of every club in $W$ by closure. Reflect the intersection separately for each club. The stationarity assertion is internal to $W$. The maps and cofinal sequence are external, since even one such map in $D$ would yield a countable orbit cofinal in its inaccessible $\lambda$. This argument gives no measurability conclusion for the critical points themselves.
+
+## Checked texts
+
+| Text | SHA-256 |
+| --- | --- |
+| Chang.tex | 92c8648522454e3282ccde757e6d9f811a9b66efa9fb32d0de2ffb42036283f9 |
+| D.tex | 90ed77758aee39b212983fa7ba18b24b191bacff9437a8bb286107c524737b3a |
+| Diagram.tex | 95e50d269ca245bd3e88a42c435fe75b5d20c011381c2cbda98f34911119acdd |
+| Limits.tex | 7f4f335be20c552615788ac75cdc762799d1477fe9b5c48f2210d100255e8ccc |
+| Lower.tex | 11566dfb77cb460d7f219a5cec72b2063b9a56f46ca63850e6c252f3776f8b84 |
+| ChU-segments.md | e4646330c93d7fe157eb86a0990290ce9faa75c377d4196c477854bfc2150392 |

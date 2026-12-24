@@ -1,0 +1,88 @@
+# YV · Varying domains and the full rank of the normal ultraproduct
+
+Additional same-family non-author mathematical review of KV1–KV6, started 24 December 2026 at 04:31:37 UTC. This reading checks the complete argument in *Varying the domains of a normal ultraproduct* at the version below, including the use of K:stages and K:selection. Those two manuscript results are inputs. There is no further external theorem needed for this argument. The local line numbers refer to the following texts.
+
+| Text | Lines | SHA-256 |
+|---|---|---|
+| KV, *The Chang model · Varying the domains of a normal ultraproduct* | 1–132 | 34f13ade44a5931d591bdcab3b64593fa96cb7d3e8383a7cace6fe7001b9f55c |
+| K, *The Chang model* | 1–592 | 92c8648522454e3282ccde757e6d9f811a9b66efa9fb32d0de2ffb42036283f9 |
+
+## YV01 · Domains and quantifiers, KV1, lines 5–34
+
+Work in $U\models\mathrm{ZFC}$, with $C=L(\mathrm{Ord}^\omega)^U$, $W=V_\lambda^C\models\mathrm{ZFC}$ and $\mu$ a normal measure on $\kappa$ in $W$. Three structures enter the argument.
+
+* $W$ is a transitive set with the full ranks of $C$ below $\lambda$. Its height is a limit and $\alpha+\omega<\lambda$ for each $\alpha<\lambda$ by ordinal arithmetic in $W$.
+* $M$ uses precisely the functions with domain $\kappa$ belonging to $W$, in the ordinary ultrapower of $W$ by $\mu$.
+* $T$ will be the transitive collapse of an expanded ultraproduct using functions in $C$ landing in the varying domains $A_i$. It is constructed for a given ordinal stream $s$ and an arbitrary ordinal bound $\gamma$ on definability steps. The conclusion needs the indicated low part of $T$ to be independent of these choices.
+
+K:selection, lines 418–459, applies to exactly this full rank and measure. It gives a first failing alphabet $\beta\ge\lambda$, an uncountable initial ordinal in $C$ with cofinality there either $\omega$ or $\kappa$. In particular $P(\mu,\alpha)$ holds in $C$ for each $\alpha<\beta$. No uniform selection procedure as $\alpha$ varies is assumed. In KV1 the bound $\beta+e$ is on the base index $\eta$. The definability hierarchy above that base can have arbitrary ordinal length. Each hierarchy starts at the transitive closure of the set of the displayed bases, including each base as an individual.
+
+## YV02 · The measure and two independent bounds, KV2, lines 36–51
+
+The functions comparing smaller ordinal cardinalities with $\kappa$, all $C$-subsets of $\kappa$, lists of such subsets of length at most $\kappa$, and regressive tests have rank below $\lambda$. Thus the measure of $W$ has precisely the required normality and completeness for the tests in $C$. The external countable completeness used for well-foundedness follows separately. K:stages places any countable list of members of $\mu$ made in $U$ in $C$, and the rank bound places it in $W$, where its intersection is large. Nonprincipality and completeness make every final segment large.
+
+For the rank bound, let $a_i<\zeta_i$ be given in $C$ on a large set. If the constant height $\lambda$ has cofinality greater than $\kappa$ in $C$, the whole range there has a strict bound below $\lambda$. At smaller cofinality the least upper-bound indices on a fixed cofinal sequence have a large constant fiber by completeness. At cofinality $\kappa$, the continuous increasing sequence of limit heights is available by taking limits at limit indices and passing the entries of a given cofinal sequence at successors. All proper initial segments are bounded in $\lambda$. Successor indices are null by normality applied to the predecessor, and zero is null. At a remaining limit index continuity gives a least $j<i$ with $a_i<\zeta_j$. Pressing down gives one such strict bound on a large set. Only the ranks $V_{\zeta_i}^C$ and their transitivity will be used. The proof does not require these smaller ranks to satisfy ZFC.
+
+For the alphabet bound with $e=1$, the indices of countable cofinality form the same subset of $\kappa$ in $W,C,U$, by K:stages. If this set were large, use Choice in $W$ to assign a cofinal list to each index in it. Each coordinate is regressive and the intersection of the countably many constant-fiber large sets is large. The common list on that intersection would determine its index by its supremum, contradicting nonprincipality. Thus on a large set the limit index $i$ has uncountable cofinality. A countable cofinal list in $b_i$ would give one in $i$ by taking the least larger indices in the continuous sequence. In particular every stream into $b_i$ there has all entries below some $b_j$ with $j<i$. This is a pointwise existence statement. YV04 checks the simultaneous use. The two choices $\zeta_i$ and $b_i$ depend on the cofinalities of different ordinals, so either can be constant while the other varies.
+
+## YV03 · Prescribing the actual stream, KV3, lines 53–61
+
+Choose $\xi$ strictly above every entry of $s$. The quotient of the $C$-functions from $\kappa$ to $\xi$ is linear by the ultrafilter law. An external countable descent would admit a list of representatives in $U$ with decreasing comparisons on one common index by YV02. This is impossible. The constants embed $\xi$ in this wellorder. In $U$ choose a representative $f_n$ at each desired order position $s(n)$. By K:stages the countable list of these functions is in $C$, so the whole family $s_i(n)=f_n(i)$ is in $C$.
+
+Every domain contains $\xi$ and its elements. Below its constant term each representative can be made a function into $\xi$ by changing it to zero off a large set. The resulting order is exactly the quotient just used. Thus after collapse the term for the $n$th coordinate gives the ordinal $s(n)$ itself, even if the constant term for that ordinal would collapse to a different ordinal. Since $\omega$ is fixed, the stream term is $s$. The no-stream case uses $\xi=\omega$ and drops these terms. The arbitrary size of $\xi$ has not entered the selection bound.
+
+## YV04 · Descriptions and a single selector, KV4, lines 63–85
+
+The graphs and satisfaction predicates are relations on $A_i$. Their indices lie in $A_i$ by the ordinal bounds and transitivity. The values of the graphs are explicitly included, and closure under finite sets supplies every finite tuple of arguments. The whole array of structures is available in $C$ by set recursions on the named bounds. These are set satisfaction relations, including for the definability levels with parameters.
+
+The following checks justify the two kinds of leaves in the witness descriptions.
+
+* A rank graph value is $W_i$ or a lower rank in $W_i$. A Chang graph value is a tagged level and each of its members is in $C_{b_i+e}$. For $\alpha<b_i+e$ the stream space $\alpha^\omega$ occurs as an element of $C_{\alpha+1}$, so its members and their constituents are also covered.
+* Each initial transitive base has its whole named objects, individual members of $W_i$ or of the indicated Chang level, and the hereditary entries of $s_i$ when used. A graph pair of $s_i$ and its constituents require only finite set operations and ordinal labels. The entire $s_i$ is available at its tag. An element defined at a successor uses finitely many individual parameters at an earlier level. Induction gives a finite tree for a single description, including when the level itself is used as an argument later. At a limit one uses an earlier appearance. The two hierarchies and the additional rounds of finite set formation preserve this description scheme.
+* All labels for these set constructions can be bounded at once by an ordinal. Ordering finite ordinal lists by length and then lexicographically gives a wellorder, also when the numbers of leaves vary. Validity, evaluation and success on a specified subset of the domain are tests in $C$.
+
+Given the family of nonempty witness sets in $C$, first take the **least rank bound allowing some successful description** at each index. Finitely many $W_i$ leaves suffice, and $\zeta_i$ is a limit. The empty leaf list needs no positive bound. YV02 supplies a common bound $a<\lambda$ on a large set. A single wellorder of $V_a^C$ in $W$ now gives ordinal indices for these leaves. Enforcing membership in $W_i$ during decoding keeps the interpretation correct even if $a$ exceeds a particular $\zeta_i$.
+
+For $e=0$ take the least possible earlier Chang level containing all the remaining leaves of a successful description with that first bound. The level exists by the limit union at $\beta$ and finiteness. A common level $v_*<\beta$ on a large set follows by completeness and countable cofinality. The alphabet $v_*+\omega$ works by K:stages and is below the initial ordinal $\beta$ in $C$. Finite interleaving handles all the leaves at a given index.
+
+For $e=1$ the indicated finite list can be coded by a stream into $b_i+1+\omega$ and hence into $b_i$. The extra countably many addresses and the old natural numbers can be assigned disjoint natural-number addresses, leaving the other entries below $b_i$ in place. The inverse decoding may use the index's own $b_i$, part of the given array. An empty list uses the zero stream. By YV02 some earlier $b_j$ with $j<i$ bounds the entries of a successful code. Taking the least $j$ for which **some** such code and ordinal data exist gives a regressive function in $C$. This avoids selecting a list of streams at this step. Normality makes $j$ constant on a large set. Thus the fixed alphabet $b_j<\beta$ suffices even with the entire space of streams into $b_i$ included at the variable successor stage.
+
+In either case keep both bounds and use the least finite ordinal data admitting a successful stream at each remaining index. The sets of compatible streams are now nonempty subsets of one $\alpha^\omega$, $\omega\le\alpha<\beta$. Insert the entire space at all unused indices. One application of $P(\mu,\alpha)$ and intersection with the retained large sets gives a simultaneous selector where needed. The argument still works when the original witness sets were nonempty only on a large set. No choice on the first failing alphabet or simultaneous enumeration of its fibers is invoked.
+
+## YV05 · Łoś and the initial ordinal comparisons, KV5, lines 87–91
+
+For every fixed formula and tuple of representatives in $C$ the set of successful indices is in $C$ by satisfaction for the given structures. The ultrafilter laws give the Boolean steps. At a large existential truth set, the witness subsets of $A_i$ are one family to which YV04 applies. The selected witnesses, with a default element elsewhere, give one term in the product. In reverse a witness term yields a large pointwise truth set by induction. This proves Łoś also for formulas involving the named graphs and predicates.
+
+Transitivity of the domains gives extensionality, which transfers. YV02 rules out any descending chain of membership terms in $U$ by taking representatives and their countably many large tests. The quotient thus has a transitive collapse $T$. Its natural numbers are standard by completeness, and its finite tuples are genuine by transferred finite set formation. Each ordinal below $\gamma$ gives a distinct increasing term below the constant $\gamma$. For each $\alpha<\beta$ use $\alpha$ wherever $\alpha<b_i$ and zero elsewhere. This is a valid term, with the intended value on a final segment. These terms increase strictly in the product. Hence the two transferred bounds satisfy $\bar\gamma\ge\gamma$ and $B\ge\beta$, with the successor bound $B+1$ when $e=1$. The argument works for $\gamma=0$ as well.
+
+## YV06 · The exact full rank, KV5, lines 93–103
+
+Write $w$ for the collapse of the term $i\mapsto W_i$. It is transitive by transfer. A function in $W$ on $\kappa$ has range in one bounded rank of $W$, so it lands in $W_i$ eventually, whether $\zeta_i$ is constant or cofinal. Replace exceptional values by the empty set to obtain a legal product representative in $C$. Equality and membership are unchanged modulo $\mu$. Conversely a term belonging to $w$ lands in $W_i$ on a large set. Its pointwise ranks there are a family in $C$ with values below $\zeta_i$. YV02 bounds them below some $a<\lambda$ on a large set. Modifying elsewhere to the empty set gives a function in $C$ of rank at most $\max(a,\kappa)+\omega<\lambda$, hence in $W$. This identifies the membership structure on $w$ with the ordinary ultrapower, so its transitive version is exactly $M$.
+
+To verify $M\subseteq W$ one must control individual collapses as well as the ordinal terms. For a given representative in $W$, choose there a transitive set covering its range and a default. The quotient of the $W$-functions into that set is computed in $W$ and is downward closed in the full quotient, since a predecessor can be changed to the default off a large set. Thus the subrelation is extensional and well-founded. Its collapse in $W$ agrees with the restriction of the exterior collapse by uniqueness. This puts the given value in $W$. Consequently $M$ has height at most $\lambda$, and the constant ordinal terms from $W$ give height at least $\lambda$.
+
+The height of $W_i$ is expressed by equality of its ordinal part with $\zeta_i$ in each source, so the term of the $\zeta_i$ collapses to $\lambda$. The rank graph has final value $w=M$. At a successor, its defining test ranges over all subsets of the preceding level in the **domain**. It holds in $A_i$ because $A_i\subseteq C$ is transitive and contains the full rank through $\zeta_i$. Inductively in $T$, membership at a successor is therefore equivalent for $x\in T$ to all its actual members lying in the preceding rank. This uses transitivity of $T$. At a limit all earlier indices are present, so the union is correct. These identities give
+
+$$
+                         T\cap V_\lambda^U=M .
+$$
+
+This step excludes any extra low sets that might otherwise have come from the additional constants or the higher graph values.
+
+## YV07 · The transferred hierarchies, KV5, lines 105–109
+
+For $0<\rho<B+e$ take a representative of $\rho$ and representatives of the entries of one ambient stream into $\rho$. The countable choice here takes place in $U$. The list of representatives belongs to $C$ by K:stages. On one large set all the entry representatives are below the representative $h(i)$ of $\rho$, and $h(i)<b_i+e$. At these indices the pointwise list belongs to $h(i)^\omega$, which lies in the domain as a graph value. Elsewhere use a default. Evaluation at each natural number shows that this term collapses to the required stream. Conversely any stream in the transferred graph is an actual stream, by transitivity and standard natural numbers. The zero alphabet has no streams. This verifies each stream space individually, including the space at $B$ in the $e=1$ case.
+
+Truth clauses transfer for the level predicates. Induction on formulas is legitimate because all formula codes are standard and all finite assignments from a level are available. At the empty level the only possible definable subset is empty. In the definability clause at a successor, each formula and tuple has the corresponding subset and every such subset is supplied by a formula and tuple. The hereditary base and the initial transitive closures are exact by finite membership chains, using transitivity and finite tuple closure. Limit unions run over the actual smaller ordinals. Thus induction identifies the Chang stages through $B+e$ and then the two hierarchies at every base index through $B+e$ and every construction index through $\bar\gamma$.
+
+The transferred constants give precisely $M$ by YV06 and the prescribed $s$ by YV03. For each desired $\eta\le\beta+e$ the actual index $\eta$ occurs in the transferred graphs. The same holds for the actual $\gamma$. There is no need to fix either by an ordinal map. If a low object is in one of the two claimed hierarchies, choose an appearance step for it and use that step as $\gamma$. The level is in $T$, so its element belongs to $M$ by YV06. Conversely every member of $M$ is in $W$ and is already in the transitive base of the hierarchy with $M$ named. This gives equality in the first assertion and the indicated inclusion in the second. Omitting the stream from the construction gives the same conclusions with the corresponding smaller bases.
+
+## YV08 · The diagonal and outcome, KV6, lines 111–132
+
+If $\mu$ were in $M$, let $f\in W$ represent that very element. For $X\subseteq\kappa$ in $W$ the function $i\mapsto X\cap i$ is in $W$. Its predecessors modulo $\mu$ must be constant on a large set by normality, since they take values below their index there. The constants below $\kappa$ collapse to themselves by completeness and ordinal induction. Each such constant $\zeta$ belongs to this term exactly when $\zeta\in X$, since the final segment above $\zeta$ is large. The term therefore gives the actual $X$.
+
+Define $X$ in $W$ by $i\in X$ exactly when $X\cap i\notin f(i)$. This is recursion on the ordinal $\kappa$ with a parameter in $W$. Testing the term just computed against $f$ would give $X\in\mu$ exactly when $\kappa\setminus X\in\mu$, a contradiction. Consequently $\mu\notin M$, and its rank below $\lambda$ excludes it from all the indicated hierarchies.
+
+I found no unresolved objection to KV1–KV6 at the stated digests. The result covers an arbitrary individual ordinal stream and arbitrary lengths of definability over the specified bases. It yields the successor base $C_{\beta+1}$ when $\mathrm{cf}^C(\beta)=\kappa$. At countable cofinality the established endpoint is $C_\beta$. The argument leaves the unrestricted existence question for a full choice rank with unbounded strong cardinals open.
+
+Review completed 24 December 2026 at 04:35:19 UTC.

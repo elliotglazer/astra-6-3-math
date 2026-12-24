@@ -1,0 +1,12 @@
+# Rank coding, the arithmetic test and the consistency comparison
+
+[The manuscript](../manuscript/sequence-hod.pdf) · [Claim inventory](../verification/CLAIMS.md) · [Author checks](../verification/AUTHOR.md)
+
+| Claim | Location and assertion | Hypotheses, application and consumers |
+| --- | --- | --- |
+| ApR01 | ApR:coding | A nonempty protected rank is covered in the intermediate model, with $J>0$. ApA:setup, ApA:tower and ApA:capture supply the interpretations and protect bounded lists. ApB:upper handles the entire ambient domain. ApC:recover gives the reverse containment under ApR:tests. Used in ApR:main. |
+| ApR02 | ApP:real, set coding | A code for the full rank through the two measures gives all subsets and short sequences. Normality represents each subset by its initial segments. The equivalent relative-constructibility test for failure persists to all-ordinal outer models. Used in ApG and ApZ. |
+| ApR03 | ApP:real, template | DC supplies representatives in normalization and a descent for an ill-founded set. Ambient completeness gives inaccessibility in the coded choice model. Finite truth tests and their diagonal homogenization give a coherent real code. Equal low values for separated tuples suffice for arbitrary later substitutions. The two schemes bound the predecessor sets in the converse. The wellorder test gives the stated projective bound. Used for common reals in ApZ. |
+| ApR04 | ApR:main, forward | Use C:prep above the witness and the reals. The prepared model satisfies KW and the presentation over a choice ground with CM. ApR01 and ApR03 preserve the arithmetic hypotheses. ApE:grounds gives the actual pairs. ApR02 gives $A_2$ at both endpoints. CA is an explicit premise. ApG:local and ApE:tests give the remaining rank inclusion. |
+| ApR05 | ApR:main, reverse | ApD:reverse protects the whole relevant rank and the reals. Include the projective sentence from ApR03 in the common condition to get the equivalence under CA. No CA is needed in the reverse implication or in the comparison of the two real codes in ApH:main. |
+| ApR06 | ApZ:sharp and consistency bookkeeping | For each fixed sentence, the forward implication yields inconsistency of the ambient theory with $A_2$ if the Chang theory is inconsistent. ApH:main then gives consistency of the base. Proof concatenation, proof verification and diagonal substitution give second incompleteness for the stated recursive theories, also used in ApT and ApN. CA is required for the general forward implication, including its proof-theoretic consequence. |

@@ -1,0 +1,11 @@
+# Structural separation at Ramsey strength
+
+[The manuscript](../manuscript/sequence-hod.pdf) · [Claim inventory](../verification/CLAIMS.md) · [Author checks](../verification/AUTHOR.md)
+
+| Claim | Location and assertion | Hypotheses, application and consumers |
+| --- | --- | --- |
+| ApT01 | ApT:main, witness | Arithmetic and two wellorders tested by comparisons on all their initial segments present the first two uncountable ordinals. Full graph quantification captures every stream into the latter. The remaining sort is arbitrary. Use the fixed-rank translation in ApN:witness. This gives a structural sentence without a third-order complexity claim. |
+| ApT02 | Eliminating an inner measurable | In the choice model from D:parameter a measurable in an inner choice model gives a normal measure there. The homogeneous set construction of ApP and agreement on subsets at the critical point reflect Ramseys unboundedly below it. Collapse a countable hull in the choice model. The rank certificate contradicts the guard in the ambient universe. |
+| ApT03 | ApT:main, cover | S07, Jech 35.11–12 and 35.14. Raise the presentation cardinal by pairing with an ordinal above the forcing size. The chain condition gives old clubs inside new ones, so the relative levels agree. Only containment is used. Apply covering in the choice extension to the range enlarged by its first uncountable ordinal. The resulting order type is below the ambient second uncountable ordinal. Least old covers and lists of positions wellorder each stream space. KW now contradicts the witness. |
+| ApT04 | ApT:main, symmetric model | ApZ bookkeeping supplies the arithmetic guard. Use A:forcing and the support calculation in ApN:consistency at the regular third uncountable cardinal. Closure preserves all streams into the second uncountable ordinal and its ground wellorder. The column swaps leave an unwellorderable sort. No LC or CA is involved. |
+| ApT05 | Persistence of Ramseys | The support subforcing decides each value by compatibility after a fresh permutation. Its Boolean algebra embeds in the full completion. Compare equal colors on separated blocks in every arity simultaneously to handle the smaller palette. Counting possible values of a short enumeration preserves the cardinal. The ground homogeneous set returns to the symmetric model. |

@@ -1,0 +1,3607 @@
+{
+  "release.tex": {
+    "sha256": "2b55c58d3ae3740d1e0e872517433bc480d5d1e84c8c75e6badb37650a1c45a7",
+    "caption": "Complete release text",
+    "file": "manuscript/sequence-hod.tex"
+  },
+  "release.pdf": {
+    "sha256": "eb4ac04153cdf7a39a104f6fb6489a7c7dc724d3803c3687d428a0f7f1c48580",
+    "caption": "Distributed PDF",
+    "file": "manuscript/sequence-hod.pdf"
+  },
+  "edition/preamble.tex": {
+    "sha256": "88630bb424c27e4e336de880b0797bdb60f604d2a26d9b116e816af5ce2cf69a",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      1,
+      100
+    ]
+  },
+  "edition/Intro.tex": {
+    "sha256": "10280d2e800135fec61524566c90d5baa44cbcd1488d36a9966ecdf9ce95f3a4",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      102,
+      392
+    ]
+  },
+  "edition/A.tex": {
+    "sha256": "6ee2ca5fc625f4b027095627dc7b3b89eb8aa6f426274593a39bb27d727e2a49",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      394,
+      1443
+    ]
+  },
+  "edition/B.tex": {
+    "sha256": "11915cd639070494bfbd36192e63c42285a90f4ae2e1312b40d7b7240c46d4c2",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      1445,
+      2683
+    ]
+  },
+  "edition/D.tex": {
+    "sha256": "90ed77758aee39b212983fa7ba18b24b191bacff9437a8bb286107c524737b3a",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      2685,
+      3860
+    ]
+  },
+  "edition/C.tex": {
+    "sha256": "589fe2f0e8a12c70649104bbe97317cca8561373187e704b2386c6c9e3778b00",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      3862,
+      4813
+    ]
+  },
+  "edition/G.tex": {
+    "sha256": "17aa6dbe1aff6ff1e223403800c3d98ceaca793298af5121fcdebdf4625d6ec4",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      4815,
+      6842
+    ]
+  },
+  "edition/E.tex": {
+    "sha256": "3b9ddb54347031b5aa18197f2c3893eb60d65c4f9cb40949fd758c3536826012",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      6844,
+      8207
+    ]
+  },
+  "edition/F.tex": {
+    "sha256": "25b92266de2bfed43ba082306557a30d583eb11df756cc1307a21aafebac744d",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      8209,
+      9144
+    ]
+  },
+  "edition/H.tex": {
+    "sha256": "9cdb64bc78386942cb57a2ceb5167fbd24a8084da34ec7134cc4aebe4b0a0194",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      9146,
+      11160
+    ]
+  },
+  "edition/Assembly.tex": {
+    "sha256": "b97b90494ee01331873912dab65349c826582d939d753273424a00ac6f699907",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      11162,
+      11217
+    ]
+  },
+  "edition/J.tex": {
+    "sha256": "2ab1d202c516959c429c417614ae12cd896be208c65cd9a21d613918aee5eece",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      11219,
+      12907
+    ]
+  },
+  "edition/Chang.tex": {
+    "sha256": "92c8648522454e3282ccde757e6d9f811a9b66efa9fb32d0de2ffb42036283f9",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      12909,
+      13500
+    ]
+  },
+  "edition/Diagram.tex": {
+    "sha256": "95e50d269ca245bd3e88a42c435fe75b5d20c011381c2cbda98f34911119acdd",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      13502,
+      14006
+    ]
+  },
+  "edition/ChStart.tex": {
+    "sha256": "5e443bf3d34c9cb5daa676d274c984472a5bc9086bd78f837236045271dfbe97",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      14008,
+      14111
+    ]
+  },
+  "edition/ChA.tex": {
+    "sha256": "02499a838d3dc2921bf44fce0c351be69e8ea093d216c9fc28dfaced6feff773",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      14113,
+      14768
+    ]
+  },
+  "edition/ChB.tex": {
+    "sha256": "35df8f8295409bfc053ab35afba8485e57525d833a5f484c928080d1b840daab",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      14770,
+      15353
+    ]
+  },
+  "edition/ChF.tex": {
+    "sha256": "feaa0b4105beeff9a0e79fb90bf9bac5e3e58a67691cc8422bcdac79d36f91b1",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      15355,
+      15720
+    ]
+  },
+  "edition/ChQ.tex": {
+    "sha256": "f34a385e53715c1787b511a213d852b3367f0588373dc9b71c160285e0d34236",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      15722,
+      16165
+    ]
+  },
+  "edition/ChG.tex": {
+    "sha256": "2f34dc0577fd72dbfb68e20c9915a2209c94b33a976ce2d58f30e2a0527ece4c",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      16167,
+      16538
+    ]
+  },
+  "edition/ChD.tex": {
+    "sha256": "882bca90672ac25af43b0df845c66a3862e6f0164b7e84e48a3376bb795cf689",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      16540,
+      17143
+    ]
+  },
+  "edition/ChH.tex": {
+    "sha256": "eee0cf6014b2c1be7312871b1dd438991c48948c74f8d885f6837a524a51e41a",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      17145,
+      17625
+    ]
+  },
+  "edition/ChE.tex": {
+    "sha256": "875d01276f7b0a16e13dcaddbd57c0f45a2f794abc2bdff3954c750432b1914d",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      17627,
+      18031
+    ]
+  },
+  "edition/ChEnd.tex": {
+    "sha256": "d34eb454cca8787d7df4b1a41821068a2cde8679976f2b92e740ebd367cbeade",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      18033,
+      18156
+    ]
+  },
+  "edition/Lower.tex": {
+    "sha256": "11566dfb77cb460d7f219a5cec72b2063b9a56f46ca63850e6c252f3776f8b84",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      18158,
+      18406
+    ]
+  },
+  "edition/Limits.tex": {
+    "sha256": "b07dc527af2e229081062ed00b3e08e173723521dc608e663143e4e3aec7f62a",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      18408,
+      18570
+    ]
+  },
+  "edition/ApR.tex": {
+    "sha256": "30fbcb4ed5c95782209fe5d557a9c03f9ec1f6366cbdc041ecd9adc7a68e8c7f",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      18572,
+      18696
+    ]
+  },
+  "edition/ApA.tex": {
+    "sha256": "157855d0035f9d8300af59a27e9daa5ab09ebfe5354849206c812c7304ff34bc",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      18698,
+      19236
+    ]
+  },
+  "edition/ApB.tex": {
+    "sha256": "657d8832fceb5257b101fbb14220dcea648c40a418f997714e50e9ef4e9b6a7b",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      19238,
+      19744
+    ]
+  },
+  "edition/ApC.tex": {
+    "sha256": "718953ffd29731f7dc45e7231a2f682cea112435b932ba7925bcaa0f43c8ecbf",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      19746,
+      20053
+    ]
+  },
+  "edition/ApD.tex": {
+    "sha256": "3ebab4bc406a139be16ff6f3693f021fc097b5f9dd1cf7da6d0dd6cc8ba28194",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      20055,
+      20422
+    ]
+  },
+  "edition/ApE.tex": {
+    "sha256": "ebb15209da5095232411d765a52cd056c50dfa38a6a6ba2930d3a7aaaf443914",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      20424,
+      20858
+    ]
+  },
+  "edition/ApP.tex": {
+    "sha256": "c281d9d3ed7d9c5a3a10749eed2825124129162082d15e3ad578256539e6f436",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      20860,
+      20959
+    ]
+  },
+  "edition/ApG.tex": {
+    "sha256": "aa44d5f83dd9fff642b811ac84c2d4544866a97efd036308a0b30a030f4c2741",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      20961,
+      21109
+    ]
+  },
+  "edition/ApH.tex": {
+    "sha256": "8f945948f3f971ca8b4f82f735440f21407201c11ef9743f69b382e0773b6322",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      21111,
+      21527
+    ]
+  },
+  "edition/ApZ.tex": {
+    "sha256": "3d426449ef97023796ff676047875a33161ea2de3ec74e51423d7ef0e357ca25",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      21529,
+      21618
+    ]
+  },
+  "edition/ApT.tex": {
+    "sha256": "e7455612fc70bdf5771a8730109fcf2d67df5cca1ab4d315899edeb0fffaa141",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      21620,
+      21759
+    ]
+  },
+  "edition/ApN.tex": {
+    "sha256": "129bca21400911b0267582cec5ade653b7e082612b858289e7cbebacd4763094",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      21761,
+      22634
+    ]
+  },
+  "edition/References.tex": {
+    "sha256": "62840f07b8715ff5a259c85a5dac03193608bf943641ad224a52092dafb991de",
+    "caption": "Published component",
+    "source": "release.tex",
+    "lines": [
+      22636,
+      22726
+    ]
+  },
+  "joint/preamble.tex": {
+    "sha256": "88630bb424c27e4e336de880b0797bdb60f604d2a26d9b116e816af5ce2cf69a",
+    "caption": "Joined text reading",
+    "source": "edition/preamble.tex",
+    "edits": []
+  },
+  "primary/Intro.tex": {
+    "sha256": "5358ba874ed7a8428a1fa675c9929aa05de58937b15e6595ffda6363124ace3f",
+    "caption": "Primary reading",
+    "source": "edition/Intro.tex",
+    "edits": [
+      [
+        1,
+        2,
+        "\\pdfbookmark[0]{Local arbitrariness of sequence HOD}{title}\n"
+      ],
+      [
+        17,
+        19,
+        "definition of a hereditarily ordinal-definable set. How much does this\nrequire of a rank segment of the resulting inner model \\(H\\)?\n"
+      ],
+      [
+        20,
+        25,
+        "Fix a first-order sentence \\(\\sigma\\). In the presence of a proper\nclass of measurable cardinals, the assertion that some rank of \\(H\\)\nsatisfies \\(\\sigma\\) over \\(\\ZFC\\) has exactly the consistency strength\nof the assertion that some rank of the universe satisfies \\(\\sigma\\)\nover \\(\\ZF+\\DC\\) with the same large-cardinal hypothesis. We can impose\n"
+      ],
+      [
+        31,
+        32,
+        "of choice models with these large cardinals. The reversal carries a\n"
+      ],
+      [
+        35,
+        38,
+        "The forcing construction starts at a single prescribed measurable\n\\(\\lambda\\). For a witness \\(X\\) to small violations of choice, if\n\\(\\lambda\\) does not inject into \\(\\Pow(X)\\), we preserve the first\n"
+      ],
+      [
+        42,
+        66,
+        ""
+      ],
+      [
+        253,
+        255,
+        "for \\(\\Psi_\\sigma\\). Section~\\ref{general} locates it in ordinary\n\\(\\HOD\\) and bounds the tests for its validity. Sections\n"
+      ],
+      [
+        259,
+        277,
+        ""
+      ]
+    ]
+  },
+  "joint/Intro.tex": {
+    "sha256": "b87b12f7d227c25e7af606315cb0edd9937c5ba85dffa199d1be609ab62e4fa5",
+    "caption": "Joined text reading",
+    "source": "edition/Intro.tex",
+    "edits": [
+      [
+        17,
+        19,
+        "definition of a hereditarily ordinal-definable set. How much does this\nrequire of a rank segment of the resulting inner model \\(H\\)?\n"
+      ],
+      [
+        20,
+        25,
+        "Fix a first-order sentence \\(\\sigma\\). In the presence of a proper\nclass of measurable cardinals, the assertion that some rank of \\(H\\)\nsatisfies \\(\\sigma\\) over \\(\\ZFC\\) has exactly the consistency strength\nof the assertion that some rank of the universe satisfies \\(\\sigma\\)\nover \\(\\ZF+\\DC\\) with the same large-cardinal hypothesis. We can impose\n"
+      ],
+      [
+        42,
+        43,
+        ""
+      ],
+      [
+        44,
+        45,
+        "\\vspace{9mm}\n"
+      ],
+      [
+        57,
+        59,
+        "\\color{ink}Woodin and strong cardinals & \\hyperref[Hmodel]{Build the model}\\enspace\\pageref{Hmodel}\n & \\hyperref[Hreversal]{Transfer the witness}\\enspace\\pageref{Hreversal}\\\\\n"
+      ],
+      [
+        60,
+        65,
+        " & \\hyperref[J:truth]{Test the record}\\enspace\\pageref{J:truth}\n"
+      ],
+      [
+        260,
+        278,
+        ""
+      ]
+    ]
+  },
+  "primary/A.tex": {
+    "sha256": "e873156a891e1ba08a43b3338236e4f90c63dc996b80ed3c4f07c21089774ae1",
+    "caption": "Primary reading",
+    "source": "edition/A.tex",
+    "edits": [
+      [
+        309,
+        313,
+        "name in that convention, recursively replace its children and set\n"
+      ],
+      [
+        315,
+        316,
+        "                    \\pi\\{(u^*,b):(u,b)\\in t\\}.\n"
+      ],
+      [
+        1050,
+        1050,
+        "\n"
+      ]
+    ]
+  },
+  "joint/A.tex": {
+    "sha256": "6ee2ca5fc625f4b027095627dc7b3b89eb8aa6f426274593a39bb27d727e2a49",
+    "caption": "Joined text reading",
+    "source": "edition/A.tex",
+    "edits": []
+  },
+  "primary/B.tex": {
+    "sha256": "11915cd639070494bfbd36192e63c42285a90f4ae2e1312b40d7b7240c46d4c2",
+    "caption": "Primary reading",
+    "source": "edition/B.tex",
+    "edits": []
+  },
+  "joint/B.tex": {
+    "sha256": "11915cd639070494bfbd36192e63c42285a90f4ae2e1312b40d7b7240c46d4c2",
+    "caption": "Joined text reading",
+    "source": "edition/B.tex",
+    "edits": []
+  },
+  "primary/D.tex": {
+    "sha256": "90ed77758aee39b212983fa7ba18b24b191bacff9437a8bb286107c524737b3a",
+    "caption": "Primary reading",
+    "source": "edition/D.tex",
+    "edits": []
+  },
+  "joint/D.tex": {
+    "sha256": "90ed77758aee39b212983fa7ba18b24b191bacff9437a8bb286107c524737b3a",
+    "caption": "Joined text reading",
+    "source": "edition/D.tex",
+    "edits": []
+  },
+  "primary/C.tex": {
+    "sha256": "11fa5fe35d9c61710c494dbf8f4c0ec731846845548a7391c9472ae2b066bec4",
+    "caption": "Primary reading",
+    "source": "edition/C.tex",
+    "edits": [
+      [
+        441,
+        442,
+        "is a definable inner model of $V$ with\n"
+      ],
+      [
+        507,
+        509,
+        "definable inner models $D\\subseteq N\\subseteq V$ such that\n"
+      ],
+      [
+        748,
+        750,
+        "In a universe of $T^-$ suppose a full counterstructure is\ngiven. Make a many-sorted presentation with the domain sort,\n"
+      ]
+    ]
+  },
+  "joint/C.tex": {
+    "sha256": "589fe2f0e8a12c70649104bbe97317cca8561373187e704b2386c6c9e3778b00",
+    "caption": "Joined text reading",
+    "source": "edition/C.tex",
+    "edits": []
+  },
+  "primary/G.tex": {
+    "sha256": "234e701ebc8e53a4785769c84e5021583477c95ebe217f30a07130a4d493ccc2",
+    "caption": "Primary reading",
+    "source": "edition/G.tex",
+    "edits": [
+      [
+        61,
+        66,
+        "pp.~466--467. Theorem~5 gives the enumeration. The first forcing has the $\\Delta$-chain condition.\n"
+      ],
+      [
+        2028,
+        2028,
+        "\n"
+      ]
+    ]
+  },
+  "joint/G.tex": {
+    "sha256": "17aa6dbe1aff6ff1e223403800c3d98ceaca793298af5121fcdebdf4625d6ec4",
+    "caption": "Joined text reading",
+    "source": "edition/G.tex",
+    "edits": []
+  },
+  "primary/E.tex": {
+    "sha256": "e19df77606a1008efd2c4205b810cff4ff52016b3e208bcdb38f831ff2f796f0",
+    "caption": "Primary reading",
+    "source": "edition/E.tex",
+    "edits": [
+      [
+        297,
+        298,
+        "\\lead{Closure and symmetry}\n"
+      ],
+      [
+        314,
+        315,
+        "\\lead{Separating the lower product}\n"
+      ],
+      [
+        332,
+        333,
+        "\\lead{Localizing an arbitrary first witness}\n"
+      ],
+      [
+        355,
+        356,
+        "\\lead{The quotient over $E=B[h]$}\n"
+      ],
+      [
+        390,
+        391,
+        "\\lead{The missing rows}\n"
+      ],
+      [
+        442,
+        443,
+        "\\lead{Arithmetic}\n"
+      ],
+      [
+        870,
+        871,
+        "\\lead{Density tests}\n"
+      ],
+      [
+        907,
+        908,
+        "\\lead{Almost bounds}\n"
+      ],
+      [
+        962,
+        963,
+        "\\lead{Recovering the generator}\n"
+      ],
+      [
+        986,
+        987,
+        "\\lead{Choice of chains and a single ideal}\n"
+      ],
+      [
+        1083,
+        1084,
+        "\\lead{Direct decision}\n"
+      ],
+      [
+        1125,
+        1126,
+        "\\lead{Agreement in the same extension}\n"
+      ],
+      [
+        1217,
+        1218,
+        "\\lead{The retained enumerations}\n"
+      ],
+      [
+        1236,
+        1237,
+        "\\lead{Dependent choice}\n"
+      ],
+      [
+        1263,
+        1264,
+        "\\lead{The finite-change test}\n"
+      ],
+      [
+        1294,
+        1295,
+        "\\lead{Internal definitions}\n"
+      ]
+    ]
+  },
+  "joint/E.tex": {
+    "sha256": "e19df77606a1008efd2c4205b810cff4ff52016b3e208bcdb38f831ff2f796f0",
+    "caption": "Joined text reading",
+    "source": "edition/E.tex",
+    "edits": [
+      [
+        297,
+        298,
+        "\\lead{Closure and symmetry}\n"
+      ],
+      [
+        314,
+        315,
+        "\\lead{Separating the lower product}\n"
+      ],
+      [
+        332,
+        333,
+        "\\lead{Localizing an arbitrary first witness}\n"
+      ],
+      [
+        355,
+        356,
+        "\\lead{The quotient over $E=B[h]$}\n"
+      ],
+      [
+        390,
+        391,
+        "\\lead{The missing rows}\n"
+      ],
+      [
+        442,
+        443,
+        "\\lead{Arithmetic}\n"
+      ],
+      [
+        870,
+        871,
+        "\\lead{Density tests}\n"
+      ],
+      [
+        907,
+        908,
+        "\\lead{Almost bounds}\n"
+      ],
+      [
+        962,
+        963,
+        "\\lead{Recovering the generator}\n"
+      ],
+      [
+        986,
+        987,
+        "\\lead{Choice of chains and a single ideal}\n"
+      ],
+      [
+        1083,
+        1084,
+        "\\lead{Direct decision}\n"
+      ],
+      [
+        1125,
+        1126,
+        "\\lead{Agreement in the same extension}\n"
+      ],
+      [
+        1217,
+        1218,
+        "\\lead{The retained enumerations}\n"
+      ],
+      [
+        1236,
+        1237,
+        "\\lead{Dependent choice}\n"
+      ],
+      [
+        1263,
+        1264,
+        "\\lead{The finite-change test}\n"
+      ],
+      [
+        1294,
+        1295,
+        "\\lead{Internal definitions}\n"
+      ]
+    ]
+  },
+  "primary/F.tex": {
+    "sha256": "25b92266de2bfed43ba082306557a30d583eb11df756cc1307a21aafebac744d",
+    "caption": "Primary reading",
+    "source": "edition/F.tex",
+    "edits": []
+  },
+  "joint/F.tex": {
+    "sha256": "25b92266de2bfed43ba082306557a30d583eb11df756cc1307a21aafebac744d",
+    "caption": "Joined text reading",
+    "source": "edition/F.tex",
+    "edits": []
+  },
+  "primary/H.tex": {
+    "sha256": "05aba91984e7b27f727446f39e94e09af10c1f64934bf910e3131cf870dfb4e9",
+    "caption": "Primary reading",
+    "source": "edition/H.tex",
+    "edits": [
+      [
+        1267,
+        1273,
+        "its support and at the support ordinal itself. Every well-founded\n"
+      ],
+      [
+        1391,
+        1397,
+        "using $M_j$. The same holds for the copied grounds. For any\n"
+      ],
+      [
+        1971,
+        1973,
+        "the set $P$, the graphs of $f,g$ and a tagged singleton\n"
+      ],
+      [
+        1997,
+        2002,
+        "$c$ reaching past $\\tau_1(\\beta)$ and the ranks of the required\ntagged data. These bounds are below $\\delta$. The tagged graph\n"
+      ]
+    ]
+  },
+  "joint/H.tex": {
+    "sha256": "9cdb64bc78386942cb57a2ceb5167fbd24a8084da34ec7134cc4aebe4b0a0194",
+    "caption": "Joined text reading",
+    "source": "edition/H.tex",
+    "edits": []
+  },
+  "primary/Assembly.tex": {
+    "sha256": "b97b90494ee01331873912dab65349c826582d939d753273424a00ac6f699907",
+    "caption": "Primary reading",
+    "source": "edition/Assembly.tex",
+    "edits": []
+  },
+  "joint/Assembly.tex": {
+    "sha256": "b97b90494ee01331873912dab65349c826582d939d753273424a00ac6f699907",
+    "caption": "Joined text reading",
+    "source": "edition/Assembly.tex",
+    "edits": []
+  },
+  "primary/J.tex": {
+    "sha256": "30a0475a6258d825c8e17778729ec77403412556d92455c4abe6a13c885971eb",
+    "caption": "Primary reading",
+    "source": "edition/J.tex",
+    "edits": [
+      [
+        15,
+        16,
+        "There is no uniform bound on \\(\\tau\\). Inputs, witnesses and evaluation\n"
+      ],
+      [
+        617,
+        618,
+        "A direct refinement reaches a given open dense set at a front of bounded finite depth\nof bounded depth, and no bounded subsets of $\\mu$ are added.\n"
+      ],
+      [
+        813,
+        814,
+        "chain in $N$. Density below the initial condition gives $\\mathrm{DC}$ in\n"
+      ],
+      [
+        962,
+        963,
+        "a serial relation in $K$ proves $\\mathrm{DC}$ in $K$.\n"
+      ],
+      [
+        1008,
+        1009,
+        "finite lists of its physical addresses *by their ground index descriptions*,\n"
+      ],
+      [
+        1140,
+        1141,
+        "row. These are Boolean tests with well-ordered catalogues. The actual\n"
+      ],
+      [
+        1347,
+        1350,
+        "Include $(j,i)$ exactly if there exist an array $\\mathbf s\\in\\mathcal I$ and\n"
+      ],
+      [
+        1569,
+        1570,
+        "In particular a zero bit complements the entire well-ordered union for this\n"
+      ],
+      [
+        1596,
+        1597,
+        "no choice of a certificate for each separate bit. This proves $\\mathrm{An}$\n"
+      ],
+      [
+        1616,
+        1617,
+        "sides of (J3). The ground tables are OD by hypothesis. Interleaving the\n"
+      ]
+    ]
+  },
+  "joint/J.tex": {
+    "sha256": "e64f5aa1937a97e26f0902f8e906ffc166f7375f57cdfd9cd00df46da2c92416",
+    "caption": "Joined text reading",
+    "source": "edition/J.tex",
+    "edits": [
+      [
+        813,
+        814,
+        "chain in $N$. Density below the initial condition gives $\\mathrm{DC}$ in\n"
+      ],
+      [
+        962,
+        963,
+        "a serial relation in $K$ proves $\\mathrm{DC}$ in $K$.\n"
+      ],
+      [
+        1140,
+        1141,
+        "row. These are Boolean tests with well-ordered catalogues. The actual\n"
+      ],
+      [
+        1569,
+        1570,
+        "In particular a zero bit complements the entire well-ordered union for this\n"
+      ],
+      [
+        1596,
+        1597,
+        "no choice of a certificate for each separate bit. This proves $\\mathrm{An}$\n"
+      ],
+      [
+        1616,
+        1617,
+        "sides of (J3). The ground tables are OD by hypothesis. Interleaving the\n"
+      ]
+    ]
+  },
+  "joint/References.tex": {
+    "sha256": "0db8b47657bdfceb6f75ca7fd834ebcf74b86da02edc3cf3ef0636cc809012cf",
+    "caption": "Joined text reading",
+    "source": "edition/References.tex",
+    "edits": [
+      [
+        0,
+        1,
+        "\\clearpage\n"
+      ],
+      [
+        3,
+        4,
+        "\\begin{thebibliography}{9}\n"
+      ],
+      [
+        24,
+        29,
+        ""
+      ],
+      [
+        35,
+        89,
+        ""
+      ]
+    ]
+  },
+  "interim/J.tex": {
+    "sha256": "9655e690089bfe65598474c1d8ec8a453f6f01482bb9de197625049331cce3ff",
+    "caption": "RG07 wording check",
+    "source": "edition/J.tex",
+    "edits": [
+      [
+        15,
+        16,
+        "There is no uniform bound on \\(\\tau\\). Inputs, witnesses and evaluation\n"
+      ],
+      [
+        813,
+        814,
+        "chain in $N$. Density below the initial condition gives $\\mathrm{DC}$ in\n"
+      ],
+      [
+        962,
+        963,
+        "a serial relation in $K$ proves $\\mathrm{DC}$ in $K$.\n"
+      ],
+      [
+        1008,
+        1009,
+        "finite lists of its physical addresses *by their ground index descriptions*,\n"
+      ],
+      [
+        1140,
+        1141,
+        "row. These are Boolean tests with well-ordered catalogues. The actual\n"
+      ],
+      [
+        1347,
+        1350,
+        "Include $(j,i)$ exactly if there exist an array $\\mathbf s\\in\\mathcal I$ and\n"
+      ],
+      [
+        1569,
+        1570,
+        "In particular a zero bit complements the entire well-ordered union for this\n"
+      ],
+      [
+        1596,
+        1597,
+        "no choice of a certificate for each separate bit. This proves $\\mathrm{An}$\n"
+      ],
+      [
+        1616,
+        1617,
+        "sides of (J3). The ground tables are OD by hypothesis. Interleaving the\n"
+      ]
+    ]
+  },
+  "joint.tex": {
+    "sha256": "c7ff38a0c323096f64a244a2386e46c0b41befa38d83290711dead23d325e9c4",
+    "caption": "Joined text used for XD",
+    "join": [
+      "joint/preamble.tex",
+      "joint/Intro.tex",
+      "joint/A.tex",
+      "joint/B.tex",
+      "joint/D.tex",
+      "joint/C.tex",
+      "joint/G.tex",
+      "joint/E.tex",
+      "joint/F.tex",
+      "joint/H.tex",
+      "joint/Assembly.tex",
+      "joint/J.tex",
+      "joint/References.tex"
+    ]
+  },
+  "interval/G-main.tex": {
+    "sha256": "4ce80568d8b5b42fd197a23bba929ebd4d09160aa7fccb6c0ed3a4d66d62a2a3",
+    "caption": "Review interval",
+    "source": "primary/G.tex",
+    "lines": [
+      1,
+      1275
+    ]
+  },
+  "interval/G-higher.tex": {
+    "sha256": "055b6086333f944d40dd96b3d9425942ad848531afc3debd208574e1ad40852f",
+    "caption": "Review interval",
+    "source": "primary/G.tex",
+    "lines": [
+      1276,
+      2025
+    ]
+  },
+  "interval/G-higher-body.tex": {
+    "sha256": "f638aed974268e7c1174d1b139fdef72e17ba01f810b771082148ed18506b29f",
+    "caption": "Review interval",
+    "source": "primary/G.tex",
+    "lines": [
+      1276,
+      2024
+    ]
+  },
+  "interval/G-opening.tex": {
+    "sha256": "7a91a451c2702e4571990bf3c3f5261ae25d5fc67641b99a246b78e703967e37",
+    "caption": "Review interval",
+    "source": "joint/G.tex",
+    "lines": [
+      1,
+      1279
+    ]
+  },
+  "interval/G-statement.tex": {
+    "sha256": "70f61b2dbfed9742693cfe9cfdd0c265068350e63d978d96875c049f72c74554",
+    "caption": "Review interval",
+    "source": "joint/G.tex",
+    "lines": [
+      58,
+      78
+    ]
+  },
+  "interval/J-low.tex": {
+    "sha256": "70f3c36ecb309ea413ad428e5e790724ea022c8b22223092a5c90c59e56a1229",
+    "caption": "Review interval",
+    "source": "joint/J.tex",
+    "lines": [
+      1,
+      393
+    ]
+  },
+  "interval/H-begin.tex": {
+    "sha256": "a22a012da135029f341ddfe072beac338011411edbedc3f308ef42817c89d0c5",
+    "caption": "Review interval",
+    "source": "primary/H.tex",
+    "lines": [
+      1,
+      1090
+    ]
+  },
+  "interval/H-end.tex": {
+    "sha256": "d06ba792b450840716a4e29b10aef214791cf94d4d4b1a7aa4ce008d9b6bf66c",
+    "caption": "Review interval",
+    "source": "primary/H.tex",
+    "lines": [
+      1091,
+      2001
+    ]
+  },
+  "chang-first/ChA.tex": {
+    "sha256": "ed4efe6102ab30215711b2bdd101900be31c3fee75af5b88f126b115e63c96e4",
+    "caption": "Chang first reading",
+    "source": "edition/ChA.tex",
+    "edits": [
+      [
+        2,
+        5,
+        "Work in a universe $W$ of $\\ZFC+\\CS$. We build a transitive set\nmodel $M$ and a list of restrictions of one extender in $M$.\n"
+      ],
+      [
+        7,
+        10,
+        "while retaining its tests on earlier data. We prove the iteration\nand term calculations in $W$.\n"
+      ],
+      [
+        13,
+        20,
+        "Fix a strong $\\kappa$ and take $\\rho$ to be the first inaccessible\nabove $\\kappa$. Take an elementary $j:W\\to Q$ with transitive target,\ncritical point $\\kappa$, $j(\\kappa)>\\rho$ and $V_{\\rho+\\omega}^W\n\\subseteq Q$. We use a set extender witnessing this strength, so\nthe restrictions used below are sets in $W$. In particular $\\kappa$\nis measurable by the derived normal measure. This measure belongs\n"
+      ],
+      [
+        28,
+        29,
+        "tuple. For $\\kappa<d\\le\\rho$ write $E(d)$ for the extender derived\n"
+      ],
+      [
+        136,
+        142,
+        "There is a transitive set $M\\models\\ZFC$ of size $\\rho$, closed\nunder countable lists in $W$, containing $V_\\rho^W$ and all the\ndata $E(\\rho),U,T$, the cuts and the corresponding lists of\nextenders and bounds. It has the true $H_d$ at every chosen cut,\nand the preceding calculations hold in $M$.\n"
+      ],
+      [
+        145,
+        156,
+        "Take an inaccessible $\\Psi>\\rho$. Form $X\\prec V_\\Psi^W$ of size\n$\\rho$ containing $V_\\rho^W$ pointwise and containing that set,\n$\\rho,E(\\rho),U,T$ as elements. Close under countable lists by\nalternating Skolem closure with adjoining all lists from the\npreceding set for $\\omega_1$ steps. This preserves size since\n$\\rho^\\omega=\\rho$, and every countable list of members of the\nunion has its entries together at a bounded step.\n\nLet $M$ be the transitive collapse. Closure passes to $M$ by\npulling the entries back and collapsing the list. The collapse\nfixes every member of $V_\\rho^W$, and also the named sets since\ntheir individual entries are fixed. The lists of support lengths,\nextenders and bounds belong to $V_\\rho^W$. All size computations\nstrictly below $\\rho$ have their witnesses there. The expanded\nset structures are the same and their satisfactions are absolute.\nThus the stated properties transfer. In particular $M$ sees\n$\\kappa$ measurable and a limit of measurables, and sees no\nmeasurable between $\\kappa$ and any chosen cut.\n"
+      ],
+      [
+        197,
+        198,
+        "For each chosen $d$, or for $d=\\rho$, let $i$ be the ultrapower\n"
+      ],
+      [
+        252,
+        327,
+        ""
+      ],
+      [
+        431,
+        443,
+        ""
+      ],
+      [
+        530,
+        531,
+        "Start from Lemma~\\ref{ChA:model}. Given closure at step $m$,\n"
+      ]
+    ]
+  },
+  "chang-first/ChB.tex": {
+    "sha256": "2f6539cb6d3b3c6d74a242d46f608bf186d71cd865a4cc9032c22884aad560d7",
+    "caption": "Chang first reading",
+    "source": "edition/ChB.tex",
+    "edits": [
+      [
+        44,
+        50,
+        "$\\Lambda_\\nu$. The strong embedding sees $\\kappa$ measurable, so by\nreflection $\\kappa$ is a limit of measurables. The cuts are below the\nnext measurable and the factor calculation there supplies the tables\nand hereditary-size agreement. The same definitions work over any\nprofile and any interval, with the low columns retained as specified\nbelow.\n"
+      ]
+    ]
+  },
+  "chang-first/ChD.tex": {
+    "sha256": "882bca90672ac25af43b0df845c66a3862e6f0164b7e84e48a3376bb795cf689",
+    "caption": "Chang first reading",
+    "source": "edition/ChD.tex",
+    "edits": []
+  },
+  "chang-first/ChE.tex": {
+    "sha256": "5e9fae306d2c4843e61a0cd71be2ef7598eb849484cf99efa3539dbe511214f5",
+    "caption": "Chang first reading",
+    "source": "edition/ChE.tex",
+    "edits": [
+      [
+        2,
+        4,
+        "Work in the choice universe $W$ of \\here{ChA}, with the full extender\n"
+      ],
+      [
+        69,
+        70,
+        "projecting each insertion to $b_d$. By the expansion result\n\\ref{ChH:expansion},\n"
+      ],
+      [
+        130,
+        131,
+        "unchanged terms in \\ref{ChH:expansion} gives fixation of their\n"
+      ]
+    ]
+  },
+  "chang-first/ChF.tex": {
+    "sha256": "feaa0b4105beeff9a0e79fb90bf9bac5e3e58a67691cc8422bcdac79d36f91b1",
+    "caption": "Chang first reading",
+    "source": "edition/ChF.tex",
+    "edits": []
+  },
+  "chang-first/ChG.tex": {
+    "sha256": "4fd8841d1044cf574428ba280be0e08357f82d3f6e34324a17ec87fe03d5434a",
+    "caption": "Chang first reading",
+    "source": "edition/ChG.tex",
+    "edits": [
+      [
+        44,
+        45,
+        "ambient countable lists by Lemma~\\ref{ChA:model}, using an old\n"
+      ]
+    ]
+  },
+  "chang-first/ChH.tex": {
+    "sha256": "21bba50d63acc8b0f2efe4eef708561740119813e5a842329c61ad74fa860d45",
+    "caption": "Chang first reading",
+    "source": "edition/ChH.tex",
+    "edits": [
+      [
+        186,
+        187,
+        "By the elementary relabelling maps of \\here{ChA},\n"
+      ],
+      [
+        207,
+        210,
+        "$\\theta_*+\\omega$. As $\\rho$ was the first inaccessible\nabove $\\kappa$, this rank is below the next inaccessible\n"
+      ],
+      [
+        217,
+        218,
+        "$U_s$ and the subsequent maps fix it. The retention\ncalculation of \\here{ChA} also gives $U_s\\in D[\\{s\\}]$.\n"
+      ],
+      [
+        232,
+        234,
+        "By the ordinary finite tests in \\here{ChA}, all these\n"
+      ],
+      [
+        253,
+        254,
+        "\\here{ChA} in the expanded order. At short positions\n"
+      ],
+      [
+        368,
+        370,
+        "short arguments, with default zero when undefined or\noutside $\\kappa$. In $D_0$ this gives precisely $h$ on\n"
+      ],
+      [
+        395,
+        397,
+        "sublist of $B$. Equivalently, by the traversal\ncriterion (\\ref{ChD:cuts}), the projected supports are\n"
+      ]
+    ]
+  },
+  "chang-first/ChQ.tex": {
+    "sha256": "69b21ecf81009bd2e7dde1ef866e2be0e107df598e0b6502699e60b930126b65",
+    "caption": "Chang first reading",
+    "source": "edition/ChQ.tex",
+    "edits": [
+      [
+        97,
+        99,
+        "where it is admitted. Indeed the seed tests agree by the factor\ncalculation in \\here{ChA}. At a successor step, any code of the\n"
+      ]
+    ]
+  },
+  "chang-first/Chang.tex": {
+    "sha256": "92c8648522454e3282ccde757e6d9f811a9b66efa9fb32d0de2ffb42036283f9",
+    "caption": "Chang first reading",
+    "source": "edition/Chang.tex",
+    "edits": []
+  },
+  "chang-first/Diagram.tex": {
+    "sha256": "2ff624f04611f95c050154c3c67806d3d4ec7c14029e299fc42c9197715d1f72",
+    "caption": "Chang first reading",
+    "source": "edition/Diagram.tex",
+    "edits": [
+      [
+        5,
+        7,
+        "hypothesis. As in \\here{chang}, $U$ is a universe of $\\ZFC$ and\n"
+      ],
+      [
+        138,
+        151,
+        "ordinal for $\\omega$. In the last assertion test the truth clauses\non all formula codes and finite assignments, require exactly the\n"
+      ],
+      [
+        153,
+        169,
+        "membership by finite membership paths. These are first-order\ntests on sets.\n"
+      ]
+    ]
+  },
+  "chang-first/Intro.tex": {
+    "sha256": "b96c963ef78731af3f948c1b9ba27b9b5a6e1bc4a39bdeeaa376bcf5135f7a11",
+    "caption": "Chang first reading",
+    "source": "edition/Intro.tex",
+    "edits": [
+      [
+        17,
+        19,
+        "definition of a hereditarily ordinal-definable set. How much does this\nrequire of a rank segment of the resulting inner model \\(H\\)?\n"
+      ],
+      [
+        42,
+        43,
+        ""
+      ],
+      [
+        44,
+        45,
+        "\\vspace{9mm}\n"
+      ],
+      [
+        61,
+        65,
+        "\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Bound the first failure of selection}\\enspace\\pageref{K:selection}\n"
+      ],
+      [
+        267,
+        277,
+        ""
+      ]
+    ]
+  },
+  "chang-second/ChA.tex": {
+    "sha256": "e866ab5a40597ae8f20f18f7623be709054a86c278b14c16074bab735d9f98d2",
+    "caption": "Chang second reading",
+    "source": "edition/ChA.tex",
+    "edits": [
+      [
+        287,
+        289,
+        "lengths. They suffice as starting data for the rest of this section\n"
+      ]
+    ]
+  },
+  "chang-second/ChB.tex": {
+    "sha256": "35df8f8295409bfc053ab35afba8485e57525d833a5f484c928080d1b840daab",
+    "caption": "Chang second reading",
+    "source": "edition/ChB.tex",
+    "edits": []
+  },
+  "chang-second/ChD.tex": {
+    "sha256": "882bca90672ac25af43b0df845c66a3862e6f0164b7e84e48a3376bb795cf689",
+    "caption": "Chang second reading",
+    "source": "edition/ChD.tex",
+    "edits": []
+  },
+  "chang-second/ChE.tex": {
+    "sha256": "875d01276f7b0a16e13dcaddbd57c0f45a2f794abc2bdff3954c750432b1914d",
+    "caption": "Chang second reading",
+    "source": "edition/ChE.tex",
+    "edits": []
+  },
+  "chang-second/ChEnd.tex": {
+    "sha256": "464fa39f9c220af72c314b66152f76c0110bbb0ab55144429e367d56e37f4898",
+    "caption": "Chang second reading",
+    "source": "edition/ChEnd.tex",
+    "edits": [
+      [
+        123,
+        124,
+        "inner model. The argument does not give the same separation from\nthe consistency of \\(\\ZFC+\\CM\\) alone.\n"
+      ]
+    ]
+  },
+  "chang-second/ChF.tex": {
+    "sha256": "feaa0b4105beeff9a0e79fb90bf9bac5e3e58a67691cc8422bcdac79d36f91b1",
+    "caption": "Chang second reading",
+    "source": "edition/ChF.tex",
+    "edits": []
+  },
+  "chang-second/ChG.tex": {
+    "sha256": "4fd8841d1044cf574428ba280be0e08357f82d3f6e34324a17ec87fe03d5434a",
+    "caption": "Chang second reading",
+    "source": "edition/ChG.tex",
+    "edits": [
+      [
+        44,
+        45,
+        "ambient countable lists by Lemma~\\ref{ChA:model}, using an old\n"
+      ]
+    ]
+  },
+  "chang-second/ChH.tex": {
+    "sha256": "eee0cf6014b2c1be7312871b1dd438991c48948c74f8d885f6837a524a51e41a",
+    "caption": "Chang second reading",
+    "source": "edition/ChH.tex",
+    "edits": []
+  },
+  "chang-second/ChQ.tex": {
+    "sha256": "69b21ecf81009bd2e7dde1ef866e2be0e107df598e0b6502699e60b930126b65",
+    "caption": "Chang second reading",
+    "source": "edition/ChQ.tex",
+    "edits": [
+      [
+        97,
+        99,
+        "where it is admitted. Indeed the seed tests agree by the factor\ncalculation in \\here{ChA}. At a successor step, any code of the\n"
+      ]
+    ]
+  },
+  "chang-second/ChStart.tex": {
+    "sha256": "5e443bf3d34c9cb5daa676d274c984472a5bc9086bd78f837236045271dfbe97",
+    "caption": "Chang second reading",
+    "source": "edition/ChStart.tex",
+    "edits": []
+  },
+  "chang-second/Chang.tex": {
+    "sha256": "92c8648522454e3282ccde757e6d9f811a9b66efa9fb32d0de2ffb42036283f9",
+    "caption": "Chang second reading",
+    "source": "edition/Chang.tex",
+    "edits": []
+  },
+  "chang-second/Diagram.tex": {
+    "sha256": "69894341aff1da5888eec60897873040489f8497f69162091cb6222ffff2f936",
+    "caption": "Chang second reading",
+    "source": "edition/Diagram.tex",
+    "edits": [
+      [
+        138,
+        151,
+        "ordinal for $\\omega$. In the last assertion test the truth clauses\non all formula codes and finite assignments, require exactly the\n"
+      ]
+    ]
+  },
+  "chang-second/H.tex": {
+    "sha256": "9cdb64bc78386942cb57a2ceb5167fbd24a8084da34ec7134cc4aebe4b0a0194",
+    "caption": "Chang second reading",
+    "source": "edition/H.tex",
+    "edits": []
+  },
+  "chang-second/Intro.tex": {
+    "sha256": "b96c963ef78731af3f948c1b9ba27b9b5a6e1bc4a39bdeeaa376bcf5135f7a11",
+    "caption": "Chang second reading",
+    "source": "edition/Intro.tex",
+    "edits": [
+      [
+        17,
+        19,
+        "definition of a hereditarily ordinal-definable set. How much does this\nrequire of a rank segment of the resulting inner model \\(H\\)?\n"
+      ],
+      [
+        42,
+        43,
+        ""
+      ],
+      [
+        44,
+        45,
+        "\\vspace{9mm}\n"
+      ],
+      [
+        61,
+        65,
+        "\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Bound the first failure of selection}\\enspace\\pageref{K:selection}\n"
+      ],
+      [
+        267,
+        277,
+        ""
+      ]
+    ]
+  },
+  "lower/ChEnd.tex": {
+    "sha256": "464fa39f9c220af72c314b66152f76c0110bbb0ab55144429e367d56e37f4898",
+    "caption": "Lower bound reading",
+    "source": "edition/ChEnd.tex",
+    "edits": [
+      [
+        123,
+        124,
+        "inner model. The argument does not give the same separation from\nthe consistency of \\(\\ZFC+\\CM\\) alone.\n"
+      ]
+    ]
+  },
+  "lower/ChStart.tex": {
+    "sha256": "5e443bf3d34c9cb5daa676d274c984472a5bc9086bd78f837236045271dfbe97",
+    "caption": "Lower bound reading",
+    "source": "edition/ChStart.tex",
+    "edits": []
+  },
+  "lower/Chang.tex": {
+    "sha256": "92c8648522454e3282ccde757e6d9f811a9b66efa9fb32d0de2ffb42036283f9",
+    "caption": "Lower bound reading",
+    "source": "edition/Chang.tex",
+    "edits": []
+  },
+  "lower/D.tex": {
+    "sha256": "90ed77758aee39b212983fa7ba18b24b191bacff9437a8bb286107c524737b3a",
+    "caption": "Lower bound reading",
+    "source": "edition/D.tex",
+    "edits": []
+  },
+  "lower/Diagram.tex": {
+    "sha256": "69894341aff1da5888eec60897873040489f8497f69162091cb6222ffff2f936",
+    "caption": "Lower bound reading",
+    "source": "edition/Diagram.tex",
+    "edits": [
+      [
+        138,
+        151,
+        "ordinal for $\\omega$. In the last assertion test the truth clauses\non all formula codes and finite assignments, require exactly the\n"
+      ]
+    ]
+  },
+  "lower/Intro.tex": {
+    "sha256": "914b5226079bfc3e4bcfbb109879e48fba9b8f3a21613f103da193127db3e8b9",
+    "caption": "Lower bound reading",
+    "source": "edition/Intro.tex",
+    "edits": [
+      [
+        43,
+        43,
+        "For the Chang model \\(C=L(\\Ord^\\omega)\\), the first comparison\nfails for a fixed sentence, relative to an extender witnessing strength\nto the first inaccessible above its critical point. In any choice\nuniverse, no full rank of \\(C\\) satisfies \\(\\ZFC\\) with such an\nextender. We obtain the obstruction from a finite list of formulas\non a set of names for elements of \\(C\\).\n"
+      ],
+      [
+        61,
+        65,
+        "\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Test selection}\\enspace\\pageref{K:selection}\\\\\n\\color{ink}Rank separation & \\hyperref[L:main]{Use a finite diagram}\\enspace\\pageref{L:main}\n & \\hyperref[ChStart:main]{Exclude full ranks}\\enspace\\pageref{ChStart:main}\n"
+      ],
+      [
+        273,
+        277,
+        ""
+      ]
+    ]
+  },
+  "lower/Lower.tex": {
+    "sha256": "d17761840418686512081807e72e2a17c5174efbbf10d5ed29850064825adb73",
+    "caption": "Lower bound reading",
+    "source": "edition/Lower.tex",
+    "edits": [
+      [
+        44,
+        49,
+        "and taking successors to successors. It carries lists to lists.\n"
+      ],
+      [
+        73,
+        76,
+        "The same holds for finite assignments. Formula numbers are fixed\n"
+      ],
+      [
+        147,
+        151,
+        "Take a definition of $x$ over $C$ from $r$ and ordinal parameters.\nReflect the definition and its uniqueness to some stage $C_\\xi$\n"
+      ],
+      [
+        171,
+        173,
+        "it is above $\\omega$ and no injection into a smaller ordinal is\npossible.\n"
+      ],
+      [
+        185,
+        189,
+        "or to a final default index if it is never omitted. The eventual\nvalue must be the default. This proves completeness in $B_r$.\n"
+      ],
+      [
+        202,
+        204,
+        "Least choices suffice. Now $\\lambda$ for this sequence is a limit\n"
+      ],
+      [
+        210,
+        213,
+        "It follows that $V_\\lambda^D$ satisfies $\\ZFC$. The measures in\n"
+      ],
+      [
+        216,
+        243,
+        ""
+      ]
+    ]
+  },
+  "limits/Diagram.tex": {
+    "sha256": "95e50d269ca245bd3e88a42c435fe75b5d20c011381c2cbda98f34911119acdd",
+    "caption": "Limit points and table coding",
+    "source": "edition/Diagram.tex",
+    "edits": []
+  },
+  "limits/Lower.tex": {
+    "sha256": "27b054b8197bb04bd91119c67a41a3cf60352fcb0fde4d8da1fa67a99f6352a9",
+    "caption": "Limit points and table coding",
+    "source": "edition/Lower.tex",
+    "edits": [
+      [
+        73,
+        76,
+        "The same holds for finite assignments. Formula numbers are fixed\n"
+      ],
+      [
+        223,
+        225,
+        "Unconditionally there is a transitive set model of $\\ZFC$ with\n"
+      ]
+    ]
+  },
+  "before-lower/preamble.tex": {
+    "sha256": "88630bb424c27e4e336de880b0797bdb60f604d2a26d9b116e816af5ce2cf69a",
+    "caption": "First 35 sections",
+    "source": "edition/preamble.tex",
+    "edits": []
+  },
+  "before-lower/Intro.tex": {
+    "sha256": "914b5226079bfc3e4bcfbb109879e48fba9b8f3a21613f103da193127db3e8b9",
+    "caption": "First 35 sections",
+    "source": "edition/Intro.tex",
+    "edits": [
+      [
+        43,
+        43,
+        "For the Chang model \\(C=L(\\Ord^\\omega)\\), the first comparison\nfails for a fixed sentence, relative to an extender witnessing strength\nto the first inaccessible above its critical point. In any choice\nuniverse, no full rank of \\(C\\) satisfies \\(\\ZFC\\) with such an\nextender. We obtain the obstruction from a finite list of formulas\non a set of names for elements of \\(C\\).\n"
+      ],
+      [
+        61,
+        65,
+        "\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Test selection}\\enspace\\pageref{K:selection}\\\\\n\\color{ink}Rank separation & \\hyperref[L:main]{Use a finite diagram}\\enspace\\pageref{L:main}\n & \\hyperref[ChStart:main]{Exclude full ranks}\\enspace\\pageref{ChStart:main}\n"
+      ],
+      [
+        273,
+        277,
+        ""
+      ]
+    ]
+  },
+  "before-lower/A.tex": {
+    "sha256": "6ee2ca5fc625f4b027095627dc7b3b89eb8aa6f426274593a39bb27d727e2a49",
+    "caption": "First 35 sections",
+    "source": "edition/A.tex",
+    "edits": []
+  },
+  "before-lower/B.tex": {
+    "sha256": "11915cd639070494bfbd36192e63c42285a90f4ae2e1312b40d7b7240c46d4c2",
+    "caption": "First 35 sections",
+    "source": "edition/B.tex",
+    "edits": []
+  },
+  "before-lower/D.tex": {
+    "sha256": "90ed77758aee39b212983fa7ba18b24b191bacff9437a8bb286107c524737b3a",
+    "caption": "First 35 sections",
+    "source": "edition/D.tex",
+    "edits": []
+  },
+  "before-lower/C.tex": {
+    "sha256": "589fe2f0e8a12c70649104bbe97317cca8561373187e704b2386c6c9e3778b00",
+    "caption": "First 35 sections",
+    "source": "edition/C.tex",
+    "edits": []
+  },
+  "before-lower/G.tex": {
+    "sha256": "17aa6dbe1aff6ff1e223403800c3d98ceaca793298af5121fcdebdf4625d6ec4",
+    "caption": "First 35 sections",
+    "source": "edition/G.tex",
+    "edits": []
+  },
+  "before-lower/E.tex": {
+    "sha256": "3b9ddb54347031b5aa18197f2c3893eb60d65c4f9cb40949fd758c3536826012",
+    "caption": "First 35 sections",
+    "source": "edition/E.tex",
+    "edits": []
+  },
+  "before-lower/F.tex": {
+    "sha256": "25b92266de2bfed43ba082306557a30d583eb11df756cc1307a21aafebac744d",
+    "caption": "First 35 sections",
+    "source": "edition/F.tex",
+    "edits": []
+  },
+  "before-lower/H.tex": {
+    "sha256": "9cdb64bc78386942cb57a2ceb5167fbd24a8084da34ec7134cc4aebe4b0a0194",
+    "caption": "First 35 sections",
+    "source": "edition/H.tex",
+    "edits": []
+  },
+  "before-lower/Assembly.tex": {
+    "sha256": "b97b90494ee01331873912dab65349c826582d939d753273424a00ac6f699907",
+    "caption": "First 35 sections",
+    "source": "edition/Assembly.tex",
+    "edits": []
+  },
+  "before-lower/J.tex": {
+    "sha256": "2ab1d202c516959c429c417614ae12cd896be208c65cd9a21d613918aee5eece",
+    "caption": "First 35 sections",
+    "source": "edition/J.tex",
+    "edits": []
+  },
+  "before-lower/Chang.tex": {
+    "sha256": "92c8648522454e3282ccde757e6d9f811a9b66efa9fb32d0de2ffb42036283f9",
+    "caption": "First 35 sections",
+    "source": "edition/Chang.tex",
+    "edits": []
+  },
+  "before-lower/Diagram.tex": {
+    "sha256": "69894341aff1da5888eec60897873040489f8497f69162091cb6222ffff2f936",
+    "caption": "First 35 sections",
+    "source": "edition/Diagram.tex",
+    "edits": [
+      [
+        138,
+        151,
+        "ordinal for $\\omega$. In the last assertion test the truth clauses\non all formula codes and finite assignments, require exactly the\n"
+      ]
+    ]
+  },
+  "before-lower/ChStart.tex": {
+    "sha256": "5e443bf3d34c9cb5daa676d274c984472a5bc9086bd78f837236045271dfbe97",
+    "caption": "First 35 sections",
+    "source": "edition/ChStart.tex",
+    "edits": []
+  },
+  "before-lower/ChA.tex": {
+    "sha256": "02499a838d3dc2921bf44fce0c351be69e8ea093d216c9fc28dfaced6feff773",
+    "caption": "First 35 sections",
+    "source": "edition/ChA.tex",
+    "edits": []
+  },
+  "before-lower/ChB.tex": {
+    "sha256": "35df8f8295409bfc053ab35afba8485e57525d833a5f484c928080d1b840daab",
+    "caption": "First 35 sections",
+    "source": "edition/ChB.tex",
+    "edits": []
+  },
+  "before-lower/ChF.tex": {
+    "sha256": "feaa0b4105beeff9a0e79fb90bf9bac5e3e58a67691cc8422bcdac79d36f91b1",
+    "caption": "First 35 sections",
+    "source": "edition/ChF.tex",
+    "edits": []
+  },
+  "before-lower/ChQ.tex": {
+    "sha256": "f34a385e53715c1787b511a213d852b3367f0588373dc9b71c160285e0d34236",
+    "caption": "First 35 sections",
+    "source": "edition/ChQ.tex",
+    "edits": []
+  },
+  "before-lower/ChG.tex": {
+    "sha256": "2f34dc0577fd72dbfb68e20c9915a2209c94b33a976ce2d58f30e2a0527ece4c",
+    "caption": "First 35 sections",
+    "source": "edition/ChG.tex",
+    "edits": []
+  },
+  "before-lower/ChD.tex": {
+    "sha256": "882bca90672ac25af43b0df845c66a3862e6f0164b7e84e48a3376bb795cf689",
+    "caption": "First 35 sections",
+    "source": "edition/ChD.tex",
+    "edits": []
+  },
+  "before-lower/ChH.tex": {
+    "sha256": "eee0cf6014b2c1be7312871b1dd438991c48948c74f8d885f6837a524a51e41a",
+    "caption": "First 35 sections",
+    "source": "edition/ChH.tex",
+    "edits": []
+  },
+  "before-lower/ChE.tex": {
+    "sha256": "875d01276f7b0a16e13dcaddbd57c0f45a2f794abc2bdff3954c750432b1914d",
+    "caption": "First 35 sections",
+    "source": "edition/ChE.tex",
+    "edits": []
+  },
+  "before-lower/ChEnd.tex": {
+    "sha256": "464fa39f9c220af72c314b66152f76c0110bbb0ab55144429e367d56e37f4898",
+    "caption": "First 35 sections",
+    "source": "edition/ChEnd.tex",
+    "edits": [
+      [
+        123,
+        124,
+        "inner model. The argument does not give the same separation from\nthe consistency of \\(\\ZFC+\\CM\\) alone.\n"
+      ]
+    ]
+  },
+  "before-lower/References.tex": {
+    "sha256": "d20b79cece9b52fc439794ed7b7d8dc22a969d90dd2a345a4647483c71b2c2ea",
+    "caption": "First 35 sections",
+    "source": "edition/References.tex",
+    "edits": [
+      [
+        0,
+        1,
+        "\\clearpage\n"
+      ],
+      [
+        3,
+        4,
+        "\\begin{thebibliography}{9}\n"
+      ],
+      [
+        35,
+        89,
+        ""
+      ]
+    ]
+  },
+  "before-lower.tex": {
+    "sha256": "3a071c3f74135323b0c056352bcdf80c1f8452332d7464ba7bcff71b083c9b0c",
+    "caption": "First 35 sections joined",
+    "join": [
+      "before-lower/preamble.tex",
+      "before-lower/Intro.tex",
+      "before-lower/A.tex",
+      "before-lower/B.tex",
+      "before-lower/D.tex",
+      "before-lower/C.tex",
+      "before-lower/G.tex",
+      "before-lower/E.tex",
+      "before-lower/F.tex",
+      "before-lower/H.tex",
+      "before-lower/Assembly.tex",
+      "before-lower/J.tex",
+      "before-lower/Chang.tex",
+      "before-lower/Diagram.tex",
+      "before-lower/ChStart.tex",
+      "before-lower/ChA.tex",
+      "before-lower/ChB.tex",
+      "before-lower/ChF.tex",
+      "before-lower/ChQ.tex",
+      "before-lower/ChG.tex",
+      "before-lower/ChD.tex",
+      "before-lower/ChH.tex",
+      "before-lower/ChE.tex",
+      "before-lower/ChEnd.tex",
+      "before-lower/References.tex"
+    ]
+  },
+  "sequence-24/preamble.tex": {
+    "sha256": "88630bb424c27e4e336de880b0797bdb60f604d2a26d9b116e816af5ce2cf69a",
+    "caption": "First 24 sections",
+    "source": "edition/preamble.tex",
+    "edits": []
+  },
+  "sequence-24/Intro.tex": {
+    "sha256": "b96c963ef78731af3f948c1b9ba27b9b5a6e1bc4a39bdeeaa376bcf5135f7a11",
+    "caption": "First 24 sections",
+    "source": "edition/Intro.tex",
+    "edits": [
+      [
+        17,
+        19,
+        "definition of a hereditarily ordinal-definable set. How much does this\nrequire of a rank segment of the resulting inner model \\(H\\)?\n"
+      ],
+      [
+        42,
+        43,
+        ""
+      ],
+      [
+        44,
+        45,
+        "\\vspace{9mm}\n"
+      ],
+      [
+        61,
+        65,
+        "\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Bound the first failure of selection}\\enspace\\pageref{K:selection}\n"
+      ],
+      [
+        267,
+        277,
+        ""
+      ]
+    ]
+  },
+  "sequence-24/A.tex": {
+    "sha256": "6ee2ca5fc625f4b027095627dc7b3b89eb8aa6f426274593a39bb27d727e2a49",
+    "caption": "First 24 sections",
+    "source": "edition/A.tex",
+    "edits": []
+  },
+  "sequence-24/B.tex": {
+    "sha256": "11915cd639070494bfbd36192e63c42285a90f4ae2e1312b40d7b7240c46d4c2",
+    "caption": "First 24 sections",
+    "source": "edition/B.tex",
+    "edits": []
+  },
+  "sequence-24/D.tex": {
+    "sha256": "90ed77758aee39b212983fa7ba18b24b191bacff9437a8bb286107c524737b3a",
+    "caption": "First 24 sections",
+    "source": "edition/D.tex",
+    "edits": []
+  },
+  "sequence-24/C.tex": {
+    "sha256": "589fe2f0e8a12c70649104bbe97317cca8561373187e704b2386c6c9e3778b00",
+    "caption": "First 24 sections",
+    "source": "edition/C.tex",
+    "edits": []
+  },
+  "sequence-24/G.tex": {
+    "sha256": "17aa6dbe1aff6ff1e223403800c3d98ceaca793298af5121fcdebdf4625d6ec4",
+    "caption": "First 24 sections",
+    "source": "edition/G.tex",
+    "edits": []
+  },
+  "sequence-24/E.tex": {
+    "sha256": "3b9ddb54347031b5aa18197f2c3893eb60d65c4f9cb40949fd758c3536826012",
+    "caption": "First 24 sections",
+    "source": "edition/E.tex",
+    "edits": []
+  },
+  "sequence-24/F.tex": {
+    "sha256": "25b92266de2bfed43ba082306557a30d583eb11df756cc1307a21aafebac744d",
+    "caption": "First 24 sections",
+    "source": "edition/F.tex",
+    "edits": []
+  },
+  "sequence-24/H.tex": {
+    "sha256": "9cdb64bc78386942cb57a2ceb5167fbd24a8084da34ec7134cc4aebe4b0a0194",
+    "caption": "First 24 sections",
+    "source": "edition/H.tex",
+    "edits": []
+  },
+  "sequence-24/Assembly.tex": {
+    "sha256": "b97b90494ee01331873912dab65349c826582d939d753273424a00ac6f699907",
+    "caption": "First 24 sections",
+    "source": "edition/Assembly.tex",
+    "edits": []
+  },
+  "sequence-24/J.tex": {
+    "sha256": "2ab1d202c516959c429c417614ae12cd896be208c65cd9a21d613918aee5eece",
+    "caption": "First 24 sections",
+    "source": "edition/J.tex",
+    "edits": []
+  },
+  "sequence-24/Chang.tex": {
+    "sha256": "92c8648522454e3282ccde757e6d9f811a9b66efa9fb32d0de2ffb42036283f9",
+    "caption": "First 24 sections",
+    "source": "edition/Chang.tex",
+    "edits": []
+  },
+  "sequence-24/References.tex": {
+    "sha256": "0db8b47657bdfceb6f75ca7fd834ebcf74b86da02edc3cf3ef0636cc809012cf",
+    "caption": "First 24 sections",
+    "source": "edition/References.tex",
+    "edits": [
+      [
+        0,
+        1,
+        "\\clearpage\n"
+      ],
+      [
+        3,
+        4,
+        "\\begin{thebibliography}{9}\n"
+      ],
+      [
+        24,
+        29,
+        ""
+      ],
+      [
+        35,
+        89,
+        ""
+      ]
+    ]
+  },
+  "sequence-24.tex": {
+    "sha256": "27ba1e5d22ac99c1d2a4f4c0bf12ee8524cfcfcddd82fffb8017bca9a46f95e9",
+    "caption": "First 24 sections joined",
+    "join": [
+      "sequence-24/preamble.tex",
+      "sequence-24/Intro.tex",
+      "sequence-24/A.tex",
+      "sequence-24/B.tex",
+      "sequence-24/D.tex",
+      "sequence-24/C.tex",
+      "sequence-24/G.tex",
+      "sequence-24/E.tex",
+      "sequence-24/F.tex",
+      "sequence-24/H.tex",
+      "sequence-24/Assembly.tex",
+      "sequence-24/J.tex",
+      "sequence-24/Chang.tex",
+      "sequence-24/References.tex"
+    ]
+  },
+  "sequence-36/preamble.tex": {
+    "sha256": "88630bb424c27e4e336de880b0797bdb60f604d2a26d9b116e816af5ce2cf69a",
+    "caption": "36 sections",
+    "source": "edition/preamble.tex",
+    "edits": []
+  },
+  "sequence-36/Intro.tex": {
+    "sha256": "f72a02151288ad4b65ba2e2fcdad446c6d162569e080b06debb9ce6f369a1695",
+    "caption": "36 sections",
+    "source": "edition/Intro.tex",
+    "edits": [
+      [
+        43,
+        43,
+        "For the Chang model \\(C=L(\\Ord^\\omega)\\), the first comparison\nfails for a fixed sentence, relative to an extender witnessing strength\nto the first inaccessible above its critical point. In any choice\nuniverse, no full rank of \\(C\\) satisfies \\(\\ZFC\\) with such an\nextender. We obtain the obstruction from a finite list of formulas\non a set of names for elements of \\(C\\).\n"
+      ],
+      [
+        61,
+        65,
+        "\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Test selection}\\enspace\\pageref{K:selection}\\\\\n\\color{ink}Rank separation & \\hyperref[L:main]{Use a finite diagram}\\enspace\\pageref{L:main}\n & \\hyperref[ChStart:main]{Exclude full ranks}\\enspace\\pageref{ChStart:main}\n"
+      ],
+      [
+        273,
+        277,
+        "Finally, \\here{ChLow} gives a lower bound for the diagram sentence\nby applying the comparison of forced measures in \\here{relativeproof}.\n"
+      ]
+    ]
+  },
+  "sequence-36/A.tex": {
+    "sha256": "6ee2ca5fc625f4b027095627dc7b3b89eb8aa6f426274593a39bb27d727e2a49",
+    "caption": "36 sections",
+    "source": "edition/A.tex",
+    "edits": []
+  },
+  "sequence-36/B.tex": {
+    "sha256": "11915cd639070494bfbd36192e63c42285a90f4ae2e1312b40d7b7240c46d4c2",
+    "caption": "36 sections",
+    "source": "edition/B.tex",
+    "edits": []
+  },
+  "sequence-36/D.tex": {
+    "sha256": "90ed77758aee39b212983fa7ba18b24b191bacff9437a8bb286107c524737b3a",
+    "caption": "36 sections",
+    "source": "edition/D.tex",
+    "edits": []
+  },
+  "sequence-36/C.tex": {
+    "sha256": "589fe2f0e8a12c70649104bbe97317cca8561373187e704b2386c6c9e3778b00",
+    "caption": "36 sections",
+    "source": "edition/C.tex",
+    "edits": []
+  },
+  "sequence-36/G.tex": {
+    "sha256": "17aa6dbe1aff6ff1e223403800c3d98ceaca793298af5121fcdebdf4625d6ec4",
+    "caption": "36 sections",
+    "source": "edition/G.tex",
+    "edits": []
+  },
+  "sequence-36/E.tex": {
+    "sha256": "3b9ddb54347031b5aa18197f2c3893eb60d65c4f9cb40949fd758c3536826012",
+    "caption": "36 sections",
+    "source": "edition/E.tex",
+    "edits": []
+  },
+  "sequence-36/F.tex": {
+    "sha256": "25b92266de2bfed43ba082306557a30d583eb11df756cc1307a21aafebac744d",
+    "caption": "36 sections",
+    "source": "edition/F.tex",
+    "edits": []
+  },
+  "sequence-36/H.tex": {
+    "sha256": "9cdb64bc78386942cb57a2ceb5167fbd24a8084da34ec7134cc4aebe4b0a0194",
+    "caption": "36 sections",
+    "source": "edition/H.tex",
+    "edits": []
+  },
+  "sequence-36/Assembly.tex": {
+    "sha256": "b97b90494ee01331873912dab65349c826582d939d753273424a00ac6f699907",
+    "caption": "36 sections",
+    "source": "edition/Assembly.tex",
+    "edits": []
+  },
+  "sequence-36/J.tex": {
+    "sha256": "2ab1d202c516959c429c417614ae12cd896be208c65cd9a21d613918aee5eece",
+    "caption": "36 sections",
+    "source": "edition/J.tex",
+    "edits": []
+  },
+  "sequence-36/Chang.tex": {
+    "sha256": "92c8648522454e3282ccde757e6d9f811a9b66efa9fb32d0de2ffb42036283f9",
+    "caption": "36 sections",
+    "source": "edition/Chang.tex",
+    "edits": []
+  },
+  "sequence-36/Diagram.tex": {
+    "sha256": "95e50d269ca245bd3e88a42c435fe75b5d20c011381c2cbda98f34911119acdd",
+    "caption": "36 sections",
+    "source": "edition/Diagram.tex",
+    "edits": []
+  },
+  "sequence-36/ChStart.tex": {
+    "sha256": "5e443bf3d34c9cb5daa676d274c984472a5bc9086bd78f837236045271dfbe97",
+    "caption": "36 sections",
+    "source": "edition/ChStart.tex",
+    "edits": []
+  },
+  "sequence-36/ChA.tex": {
+    "sha256": "02499a838d3dc2921bf44fce0c351be69e8ea093d216c9fc28dfaced6feff773",
+    "caption": "36 sections",
+    "source": "edition/ChA.tex",
+    "edits": []
+  },
+  "sequence-36/ChB.tex": {
+    "sha256": "35df8f8295409bfc053ab35afba8485e57525d833a5f484c928080d1b840daab",
+    "caption": "36 sections",
+    "source": "edition/ChB.tex",
+    "edits": []
+  },
+  "sequence-36/ChF.tex": {
+    "sha256": "feaa0b4105beeff9a0e79fb90bf9bac5e3e58a67691cc8422bcdac79d36f91b1",
+    "caption": "36 sections",
+    "source": "edition/ChF.tex",
+    "edits": []
+  },
+  "sequence-36/ChQ.tex": {
+    "sha256": "f34a385e53715c1787b511a213d852b3367f0588373dc9b71c160285e0d34236",
+    "caption": "36 sections",
+    "source": "edition/ChQ.tex",
+    "edits": []
+  },
+  "sequence-36/ChG.tex": {
+    "sha256": "2f34dc0577fd72dbfb68e20c9915a2209c94b33a976ce2d58f30e2a0527ece4c",
+    "caption": "36 sections",
+    "source": "edition/ChG.tex",
+    "edits": []
+  },
+  "sequence-36/ChD.tex": {
+    "sha256": "882bca90672ac25af43b0df845c66a3862e6f0164b7e84e48a3376bb795cf689",
+    "caption": "36 sections",
+    "source": "edition/ChD.tex",
+    "edits": []
+  },
+  "sequence-36/ChH.tex": {
+    "sha256": "eee0cf6014b2c1be7312871b1dd438991c48948c74f8d885f6837a524a51e41a",
+    "caption": "36 sections",
+    "source": "edition/ChH.tex",
+    "edits": []
+  },
+  "sequence-36/ChE.tex": {
+    "sha256": "875d01276f7b0a16e13dcaddbd57c0f45a2f794abc2bdff3954c750432b1914d",
+    "caption": "36 sections",
+    "source": "edition/ChE.tex",
+    "edits": []
+  },
+  "sequence-36/ChEnd.tex": {
+    "sha256": "d34eb454cca8787d7df4b1a41821068a2cde8679976f2b92e740ebd367cbeade",
+    "caption": "36 sections",
+    "source": "edition/ChEnd.tex",
+    "edits": []
+  },
+  "sequence-36/Lower.tex": {
+    "sha256": "11566dfb77cb460d7f219a5cec72b2063b9a56f46ca63850e6c252f3776f8b84",
+    "caption": "36 sections",
+    "source": "edition/Lower.tex",
+    "edits": []
+  },
+  "sequence-36/References.tex": {
+    "sha256": "1053c0fe5c5ab227000fff1faf66663eccd2ba24d801e8ffec5c9780900eb08b",
+    "caption": "36 sections",
+    "source": "edition/References.tex",
+    "edits": [
+      [
+        3,
+        4,
+        "\\begin{thebibliography}{9}\n"
+      ],
+      [
+        35,
+        89,
+        ""
+      ]
+    ]
+  },
+  "sequence-36.tex": {
+    "sha256": "29ae2c17cef38ff753d05b37143dcc779492df9f07e5475b938450e03c894208",
+    "caption": "First 36 sections joined",
+    "join": [
+      "sequence-36/preamble.tex",
+      "sequence-36/Intro.tex",
+      "sequence-36/A.tex",
+      "sequence-36/B.tex",
+      "sequence-36/D.tex",
+      "sequence-36/C.tex",
+      "sequence-36/G.tex",
+      "sequence-36/E.tex",
+      "sequence-36/F.tex",
+      "sequence-36/H.tex",
+      "sequence-36/Assembly.tex",
+      "sequence-36/J.tex",
+      "sequence-36/Chang.tex",
+      "sequence-36/Diagram.tex",
+      "sequence-36/ChStart.tex",
+      "sequence-36/ChA.tex",
+      "sequence-36/ChB.tex",
+      "sequence-36/ChF.tex",
+      "sequence-36/ChQ.tex",
+      "sequence-36/ChG.tex",
+      "sequence-36/ChD.tex",
+      "sequence-36/ChH.tex",
+      "sequence-36/ChE.tex",
+      "sequence-36/ChEnd.tex",
+      "sequence-36/Lower.tex",
+      "sequence-36/References.tex"
+    ]
+  },
+  "strength/ChEnd.tex": {
+    "sha256": "d34eb454cca8787d7df4b1a41821068a2cde8679976f2b92e740ebd367cbeade",
+    "caption": "Measurable limit reading",
+    "source": "edition/ChEnd.tex",
+    "edits": []
+  },
+  "strength/ChStart.tex": {
+    "sha256": "5e443bf3d34c9cb5daa676d274c984472a5bc9086bd78f837236045271dfbe97",
+    "caption": "Measurable limit reading",
+    "source": "edition/ChStart.tex",
+    "edits": []
+  },
+  "strength/Chang.tex": {
+    "sha256": "92c8648522454e3282ccde757e6d9f811a9b66efa9fb32d0de2ffb42036283f9",
+    "caption": "Measurable limit reading",
+    "source": "edition/Chang.tex",
+    "edits": []
+  },
+  "strength/D.tex": {
+    "sha256": "90ed77758aee39b212983fa7ba18b24b191bacff9437a8bb286107c524737b3a",
+    "caption": "Measurable limit reading",
+    "source": "edition/D.tex",
+    "edits": []
+  },
+  "strength/Diagram.tex": {
+    "sha256": "95e50d269ca245bd3e88a42c435fe75b5d20c011381c2cbda98f34911119acdd",
+    "caption": "Measurable limit reading",
+    "source": "edition/Diagram.tex",
+    "edits": []
+  },
+  "strength/Intro.tex": {
+    "sha256": "f72a02151288ad4b65ba2e2fcdad446c6d162569e080b06debb9ce6f369a1695",
+    "caption": "Measurable limit reading",
+    "source": "edition/Intro.tex",
+    "edits": [
+      [
+        43,
+        43,
+        "For the Chang model \\(C=L(\\Ord^\\omega)\\), the first comparison\nfails for a fixed sentence, relative to an extender witnessing strength\nto the first inaccessible above its critical point. In any choice\nuniverse, no full rank of \\(C\\) satisfies \\(\\ZFC\\) with such an\nextender. We obtain the obstruction from a finite list of formulas\non a set of names for elements of \\(C\\).\n"
+      ],
+      [
+        61,
+        65,
+        "\\color{ink}Chang model & \\hyperref[K:global]{Rule out SVC}\\enspace\\pageref{K:global}\n & \\hyperref[K:selection]{Test selection}\\enspace\\pageref{K:selection}\\\\\n\\color{ink}Rank separation & \\hyperref[L:main]{Use a finite diagram}\\enspace\\pageref{L:main}\n & \\hyperref[ChStart:main]{Exclude full ranks}\\enspace\\pageref{ChStart:main}\n"
+      ],
+      [
+        273,
+        277,
+        "Finally, \\here{ChLow} gives a lower bound for the diagram sentence\nby applying the comparison of forced measures in \\here{relativeproof}.\n"
+      ]
+    ]
+  },
+  "strength/Limits.tex": {
+    "sha256": "7f4f335be20c552615788ac75cdc762799d1477fe9b5c48f2210d100255e8ccc",
+    "caption": "Measurable limit reading",
+    "source": "edition/Limits.tex",
+    "edits": [
+      [
+        117,
+        118,
+        "$\\xi\\in T_\\beta\\setminus T_{\\beta+1}$. This $\\beta$ exists and\n"
+      ],
+      [
+        139,
+        140,
+        "$\\zeta\\in T_\\beta\\setminus T_{\\beta+1}$ and $\\beta<\\zeta$.\n"
+      ]
+    ]
+  },
+  "strength/Lower.tex": {
+    "sha256": "11566dfb77cb460d7f219a5cec72b2063b9a56f46ca63850e6c252f3776f8b84",
+    "caption": "Measurable limit reading",
+    "source": "edition/Lower.tex",
+    "edits": []
+  },
+  "integrated/Intro.tex": {
+    "sha256": "b7a5c826edc56ba940a2cf190882aa810f307c470d4ab7d544cb3d4181866884",
+    "caption": "Initial appendix guide",
+    "source": "edition/Intro.tex",
+    "edits": [
+      [
+        275,
+        277,
+        "the diagram sentence. The appendix considers the strength needed\nto separate the two rank theories by an arbitrary sentence.\n"
+      ]
+    ]
+  },
+  "notes/A-ledger.md": {
+    "sha256": "7a46a0088bb081a536c737dbec399f459df7810ad11d3e878782879bb73e4d02",
+    "caption": "Release notes or inventory",
+    "file": "research/A-ledger.md"
+  },
+  "initial/A-ledger.md": {
+    "sha256": "efc6642d31f558856840528a5d657fbbbdbe4cf2648013d4206e4fd7266b46e1",
+    "caption": "Research copy before publication edits",
+    "source": "notes/A-ledger.md",
+    "edits": [
+      [
+        2,
+        3,
+        "The proof is in [Forcing and generated models and Power sets at a prescribed measurable](A.tex), continued in [the labeling construction](B.tex). The [working derivations](A-notes.md) use the same claim identifiers. The theorem labels locate the proofs independently of section numbering. The models are transitive with all the ordinals in the given ambient universe. Class predicates allow Separation and Replacement with those predicates. In consistency arguments the assertions stand for the corresponding interpretations one formula at a time.\n"
+      ],
+      [
+        34,
+        35,
+        "| A15 | A:oldproduct, prescribed order in a lower ground. | A08, A10, A13–A14. Take $X=V_\\alpha^N$ in A10 with $\\alpha>\\omega_1^{E_0}+\\omega$. Use the Prikry order of $D$ and strings of $N$, generic over $E_0$. The strings belong to $X$, so the order is small in $E_0$. The successive lifts have the old base. Any list of old elements has string decisions forming an old list. Reconstruct it in the Prikry coordinate and cover its range using least deciding pairs under the ground wellordering of that order. |\n"
+      ]
+    ]
+  },
+  "notes/A-notes.md": {
+    "sha256": "01fc27a6d1866ab89abebc312525b5dd7b40d07cbf0513a4cfb933a57fa7724c",
+    "caption": "Release notes or inventory",
+    "file": "research/A-notes.md"
+  },
+  "initial/A-notes.md": {
+    "sha256": "68b60266ad41604997df0250043eb2cafeeb2ddd208f6ca9a354dd74bb9999f1",
+    "caption": "Research copy before publication edits",
+    "source": "notes/A-notes.md",
+    "edits": [
+      [
+        4,
+        5,
+        "These notes expand the intermediate constructions used in [the forcing and seed sections](A.tex). The notation $D(a)$ denotes transitive generation, while $D[g]$ denotes a forcing extension. Use $\\mathcal P^\\alpha(X)$ for the iteration starting with $X$ and taking unions at nonzero limits. References to claims are to the [verification ledger](A-ledger.md).\n"
+      ],
+      [
+        9,
+        12,
+        "\\[\n C=\\{b\\in\\mathbb B:\\exists t\\in\\mathcal L\\\n"
+      ],
+      [
+        13,
+        15,
+        "\\]\n"
+      ],
+      [
+        18,
+        20,
+        "\\[\n"
+      ],
+      [
+        21,
+        23,
+        "\\]\n"
+      ],
+      [
+        29,
+        30,
+        "1. The definitions over one stage use that entire set as their range of quantification. Each defined element needs at most a finite tuple of parameters from that set. Successor substitution of their descriptions produces a single finite tree, by induction on production stage. A limit element has an earlier production stage. This operation gives uniform bounds for a whole target set $T$ by first taking a single $J_\\xi(B_\\theta)$ containing $T$ as a member. For $a=(Q,F)$, new leaves of the descriptions apart from $Q,F$ themselves reduce to individual $q\\in Q$. For instance, a Kuratowski pair coding an entry of $F$ and either of its two members can be formed by finite operations once the input $q$ and the old value $F(q)$ are supplied. Members of a sequence $q$ are ordinal pairs, hence old. An arbitrary old parameter set need not admit an enumeration. Use the set of **all** its finite tuples in the domain, reserving wellordered codes just for tree shapes, stages and ordinary symbols. This gives the map used in the countable cover argument in [the labeling section](B.tex).\n"
+      ],
+      [
+        41,
+        42,
+        "For a prescribed $M=D(x)$ between $D,W$, Theorem B supplies a forcing $R$ in $M$ with generic $L$ producing $W$. Choose a rank of $M$ containing $R$ and its conditions. The string projection onto $R$ accepts a string entry just when it extends the current condition. The quotient over the actual $L$ realizes a larger set extension of $D$, which is simultaneously a weakly homogeneous collapse extension of $M$. Thus every object with hereditary definitions from individuals of $M$ belongs to $M$ by the rank descent. This identifies $M$ as the model to which C(ii) is applied in that extension. The smaller choice cover in the power theorem's countable-list assertion remains the specified product extension $W$. The invariant localization in [the labeling section](B.tex) retains this distinction by naming the product filter.\n"
+      ],
+      [
+        85,
+        86,
+        "In the atom case keep the whole set of atoms at the base. The next rank consists of all atoms together with the subsets of the preceding rank. For transitive generation retain atoms at every successor together with the new definable sets. In the forcing recursion distinguish a constant atom name from every set name. Every membership test in an atom is false, and the equality of atoms is tested on the two ground individuals. This yields forcing for all formulas with those individuals and the atom predicate. At the choice-cover step use a sufficiently high **given normal** measure. Its Hartogs bound over $\\mathcal P(\\mathbb C)$ suffices by the Boolean-fiber calculation of A08. The supply of the measure does not require an ultrapower of the atom universe. Since the old witness $X$ includes all atoms as elements, their size in $E$ is at most $\\nu$. Thus the rank induction for small size begins at the atom set. The rest of the construction is the retained-object calculation in [the labeling section](B.tex), through the wellorderable covering and measure conclusions. No symmetric ground assertion for atom universes is used.\n"
+      ]
+    ]
+  },
+  "notes/ApA-ledger.md": {
+    "sha256": "6535ddb486e827f9dac90e24bacb7c24bd115487a96938d94737cd7cb4470aeb",
+    "caption": "Release notes or inventory",
+    "file": "research/ApA-ledger.md"
+  },
+  "notes/ApA-notes.md": {
+    "sha256": "551de6c5dad8c69231434ec5052c8dcfe8809e0e18647153f4ed84507d1c0b04",
+    "caption": "Release notes or inventory",
+    "file": "research/ApA-notes.md"
+  },
+  "notes/ApB-ledger.md": {
+    "sha256": "51a1fbca6122e5409c844944beaf20cf1331bf36ca4e8285f4d1427a40431a05",
+    "caption": "Release notes or inventory",
+    "file": "research/ApB-ledger.md"
+  },
+  "notes/ApB-notes.md": {
+    "sha256": "8852825985b26994893617ed6e84230a68094f1b1be3c4ea0e2844ee0f2067b7",
+    "caption": "Release notes or inventory",
+    "file": "research/ApB-notes.md"
+  },
+  "notes/ApC-ledger.md": {
+    "sha256": "063557aeaa5240004c31e7fe55bd1f3e6c9d69d96604525135ae679a39ece613",
+    "caption": "Release notes or inventory",
+    "file": "research/ApC-ledger.md"
+  },
+  "notes/ApC-notes.md": {
+    "sha256": "43938ed51f44cc420b3bef0936986285637ab089b890058a1ced9e9a1f26ced5",
+    "caption": "Release notes or inventory",
+    "file": "research/ApC-notes.md"
+  },
+  "notes/ApD-ledger.md": {
+    "sha256": "f46b64724a5a84d16e03d61b9ce599c373da4b96a61d5c2cb68592d7658b1dfd",
+    "caption": "Release notes or inventory",
+    "file": "research/ApD-ledger.md"
+  },
+  "initial/ApD-ledger.md": {
+    "sha256": "a105ce96cd2e1ea1a6966f66d91d328aa5896bc3257f8d72a7d4b28d1f7e7b27",
+    "caption": "Research copy before publication edits",
+    "source": "notes/ApD-ledger.md",
+    "edits": [
+      [
+        2,
+        3,
+        "Locations refer to [the paper](../manuscript/sequence-hod.pdf) and the [mathematical notes](ApD-notes.md). The target and motivation come from *Coding a rank into the Chang model*, December 14, 2026 draft, Theorem 9.1, Corollary 9.5 and the finite shift arguments of ``9–10. All needed claims are proved here or in the labeled sections of the paper. There is no additional external theorem or computational premise. The checks below are author checks.\n"
+      ],
+      [
+        8,
+        10,
+        "| ApD01 | Ordered products and their transitive ultrapowers | ApD:shifts, notes `2 | K:finite, ultrapower calculation in its proof | In a choice universe take one full normal measure on $\\kappa$. On increasing tuples, tails are full. The last-coordinate test preserves complements and intersections of length below $\\kappa$. Start at the empty tuple. Countable completeness gives well-foundedness on each set of representatives, and bounding predecessor terms by the transitive closure of a range gives the set collapses. Łoś uses Choice in the source. The ordinal images dominate their arguments, giving all ordinals in each target. Used in ApD02–04. |\n| ApD02 | Projection and action on future critical points | ApD:shifts, notes `2 | ApD01, K:finite for the seed argument | The internal next measure is $J_n(u)$, with identity seed $\\kappa_n=J_n(\\kappa)$. Flatten function-valued terms by last-coordinate evaluation. Currying with defaults is inverse modulo the measures, and product tests preserve equality and membership. This gives $j_nJ_n=J_{n+1}$. Splitting at $n$ works also with a block of length $m$ by induction on that length. The internal ordered quotient on the block has order type $\\kappa_{n+m}$, including $m=0$. Applying $j_n$ to this fixed set calculation moves it to $\\kappa_{n+1+m}$. Used in ApD03–06. |\n"
+      ],
+      [
+        12,
+        16,
+        "| ApD05 | Lifting the shifts through a common set forcing | ApD:possible, notes `3 | ApD03, A:forcing, D:record | For any proposed bound and any $p\\in Y=C[H]$ choose the initial measurable in $V$ above that bound and the ranks of the order and a name in $C$ for $p$. Normalize in $V$. The self-maps of $C$ fix the order, its conditions and this name by rank induction. The same filter witnesses the transported forcing formulas, including equality and negations. A condition forcing failure over $C$ could be included in a $V$-generic. Thus the argument gives the forcing assertion over $C$, including trivial forcing. Used in ApD06–07. |\n| ApD06 | A measurable in the enlarged parameter model | ApD:possible, notes `3 | ApD03–05, D:parameter, measurable convention in the introduction | In $Y$ take the single set $b$ of finite variants of the range of $s$, with $\\rho=\\sup s$. Each lift fixes $p,b$ while deleting one entry of $s$. Rank codes have finitely many ordinal parameters, giving eventual fixation of each member of $B'=\\operatorname{HOD}^Y(p,b)$. Functions to any $\\alpha<\\rho$ are constant on a tail, excluding short injections. The tail test uses $b$ as a whole, hence its filter on the internal power set belongs to $B'$. Characteristic functions decide and least omitted indices with a final default prove completeness for every internal list of length below $\\rho$. For the extra normality check in the notes, regressive outputs at $\\kappa_n$ are fixed below $\\kappa_n$. Used in ApD07. |\n| ApD07 | Unbounded possible measurables for one choice background | ApD:possible, notes ``1 and 3 | ApD06, D:parameter, A:forcing, definition preceding D:choice | $Y$ satisfies ZF. With initial tuple $(p)$ and added parameter $b$, D:parameter makes $B'$ a set forcing extension of $B=\\operatorname{HOD}^Y(p)$, both choice models. The truth lemma provides a condition in that order forcing measurability of the old ordinal $\\rho$, hence $\\rho\\in T^B$. The initial bound was arbitrary and $B$ is unchanged. Taking the individual set of ordinals $S$ instead gives the contrasting countable cofinal sequence in the notes. Used in ApD11, ApD14 and ApD15. |\n| ApD08 | Prefix construction over an arbitrary nonempty transitive base | ApD:base, notes `4 | D:record, D:unanimity, D:hierarchy, construction of C:rank | Given $B\\models\\mathsf{ZFC}$ with unbounded $T^B$, use the least possible positions above the base rank plus $\\omega$ and strictly above the supremum of earlier successors. They are spaced and inaccessible in $B$, supplying all needed higher ranks. Power Set and Replacement collect the least-rank record families over any set of positions. Empty predicate for the real, fixed transitive base, identical earlier records and truncation of the internal vector give increasing ZF models with the same earlier answers. Used in ApD09–10. |\n"
+      ],
+      [
+        20,
+        21,
+        "| ApD13 | DC, both rank equalities and the reverse consistency implication | ApD:reverse, final paragraph, notes `6 | ApD11–12, C:dc, K:stages, definition of $R_\\sigma$ | Ambient Choice gives DC in $V$. Any countable list from $X$ in $V$ is in $C$ and has graph below $\\lambda$ by the chosen cofinality. Thus C:dc applies with the same base $X$. Since $X\\in N\\subseteq C$, the full ranks through $\\lambda$ coincide, including the power set requested at $\\beta$. A witnessing nonempty rank has identical satisfaction. All reals of $V$ occur in $X$, so an extra fixed sentence of second-order arithmetic has the same truth value. Relativization gives the announced reverse implication. |\n"
+      ],
+      [
+        29,
+        34,
+        "| ApD15 | A uniform choice cover containing the enumeration | Notes `5, coding and invariance | ApD07, D:choice, D:small, D:minimal | Increase $\\lambda$ above $\\omega_1^V$ and use the same enumeration as in ApD11. Take $p=r$ the tagged equality and membership table on the indices. The real belongs to its hereditary model $B$. D:choice with no prescribed start gives $E$, its ground $D=\\operatorname{HOD}^E$, and $E=D[h]$ with unbounded measurables in both. The quotient relation on indices is actually well founded and extensional, so its collapse in $E$ gives $X,e$. Permuting finitely many indices gives mutually computable reals in the same $B$, ensuring the same $E$. Used in ApD16–19. |\n| ApD16 | Descent of the hereditary class with base parameters | Notes `5, application of C:descend | ApD15, C:descend, K:stages | $C$ has DC by ambient closure under countable lists, and the common ordinal streams give the true $\\omega_1$ and uncountable cofinality of $\\lambda$ in $C$. The forcing assertion of ApD07 holds over $C$, including the fixed definition for the output on each enumeration. The pure case of C:descend therefore gives $N'=\\operatorname{HOD}^E_{X\\cup\\{X\\}}$ in $C$ with DC, $\\mathsf{SVC}(X)$ and the required full rank. The invariant test for $D\\subseteq N'$ gives its definition there too. Used in ApD17–19. |\n| ApD17 | Full measures on intermediate subsets | Notes `5, trace formula | ApD15, D:minimal | In $D\\subseteq L\\subseteq E$ with $L$ transitive satisfying ZF, a generating trace in $D$ defines exactly the restriction of the normal measure of $E$ to the $L$ power set by upward closure. Every internal list and regressive function has the same intersection or fibers as in $E$. This proves $\\mathsf{CM}$ in $N'$ of ApD16 and in $W'$ of ApD19. |\n| ApD18 | Identification $N'=D(X)$ and $E=N'[e]$ | Notes `5, ground presentation | ApD15–16, A:generated, A:forcing, D:minimal | Compute $J=D(X)$ in $E$, giving $J\\subseteq N'$. The enumeration order and all finite conditions are unchanged, hence $e$ is generic over $J$. The inner model $J[e]\\subseteq E$ contains $D,r$ and is definable with the construction data in $B$. D:minimal gives equality. Weak homogeneity over $J$ now puts all hereditary definitions from the old individual parameters into $J$. The bounded construction of $D(X)$ is absolute to $C$ with the same ground ranks and $X$. This provides the stated additional presentation of the second model. |\n| ApD19 | Second proof for an ordinal-coded parameter | Notes `5, final paragraph | ApD15–17, D:parameter, A:forcing | Choose $\\lambda$ with $A\\in X$ and form $W'=\\operatorname{HOD}^E(A)$. This is a choice model containing $A$ between $D$ and $N'$, so the trace calculation applies. The invariant code of each member has top decisions on old sets, and every member lies in $C$. The rank bound and the ordinal definition of $A$ give individual ordinal definitions in $C$ and the same symmetry gives the class definition. This proves the subset conclusion by the second route. |\n"
+      ],
+      [
+        41,
+        43,
+        "| ApD manuscript | `3ebab4bc406a139be16ff6f3693f021fc097b5f9dd1cf7da6d0dd6cc8ba28194` |\n| ApD mathematical notes | `4b4edad2e598013d95e0ee98e57067d8d9c4a64cf3dd882a7727664899029140` |\n"
+      ],
+      [
+        44,
+        48,
+        "| Forcing and generated models, A | `6ee2ca5fc625f4b027095627dc7b3b89eb8aa6f426274593a39bb27d727e2a49` |\n| Forced-measure comparison, D | `90ed77758aee39b212983fa7ba18b24b191bacff9437a8bb286107c524737b3a` |\n| Prescribed ranks, C | `589fe2f0e8a12c70649104bbe97317cca8561373187e704b2386c6c9e3778b00` |\n| Chang stages and finite movement, K | `92c8648522454e3282ccde757e6d9f811a9b66efa9fb32d0de2ffb42036283f9` |\n"
+      ]
+    ]
+  },
+  "notes/ApD-notes.md": {
+    "sha256": "b8ce3b851399dc3585f04afe9787a305b5f959424eb49091c2366844e5ef7e10",
+    "caption": "Release notes or inventory",
+    "file": "research/ApD-notes.md"
+  },
+  "initial/ApD-notes.md": {
+    "sha256": "4b4edad2e598013d95e0ee98e57067d8d9c4a64cf3dd882a7727664899029140",
+    "caption": "Research copy before publication edits",
+    "source": "notes/ApD-notes.md",
+    "edits": [
+      [
+        2,
+        3,
+        "These are the mathematical notes for the reverse transfer in [the paper](../manuscript/sequence-hod.pdf), ApD:reverse and ApD:subset. The target statements are those of *Coding a rank into the Chang model*, December 14, 2026 draft, `9, Theorem 9.1 and Corollary 9.5. The finite products in `9.2 and the movement and tail calculations in `10, especially Lemma 10.2, motivate the construction. The derivations below use no theorem from that draft as a premise.\n"
+      ]
+    ]
+  },
+  "notes/ApE-ledger.md": {
+    "sha256": "71dd43e720d28be8a596a0826cc73b7ab1e0832bbc80a434df81d2c0d04830ce",
+    "caption": "Release notes or inventory",
+    "file": "research/ApE-ledger.md"
+  },
+  "notes/ApE-notes.md": {
+    "sha256": "7a02442d700356e6af6b416dfc3f223037b194dcdf05778829a484b93dbe9ac0",
+    "caption": "Release notes or inventory",
+    "file": "research/ApE-notes.md"
+  },
+  "notes/ApF-compare.md": {
+    "sha256": "2eafc230a55a323e34c7ae23623114751988b2d622c978677d8f7a746e299712",
+    "caption": "Release notes or inventory",
+    "file": "research/ApF-compare.md"
+  },
+  "notes/ApF-input.md": {
+    "sha256": "f74dc609df2fdc618730d602cf078f957bdffbc0191b68842534fb2425f2e221",
+    "caption": "Release notes or inventory",
+    "file": "research/ApF-input.md"
+  },
+  "notes/ApF-low.md": {
+    "sha256": "278f6a33b0b919755aab18617ca2e03319a42886a8f50dab002ff5c02f858e26",
+    "caption": "Release notes or inventory",
+    "file": "research/ApF-low.md"
+  },
+  "notes/ApG-ledger.md": {
+    "sha256": "def743f8957972bf15de611c6cc7df7dd38533fc20420aea0123d6ed7af6bf07",
+    "caption": "Release notes or inventory",
+    "file": "research/ApG-ledger.md"
+  },
+  "notes/ApG-notes.md": {
+    "sha256": "5794ffe1489e68dd1985a58aa169d4eb284b03daa42d36f8e7e5d055ba7dec9f",
+    "caption": "Release notes or inventory",
+    "file": "research/ApG-notes.md"
+  },
+  "notes/ApH-ledger.md": {
+    "sha256": "cfa91a908f816dec3e739eaefc1fe5ae45b9896853c31fe2296813eae7d853a0",
+    "caption": "Release notes or inventory",
+    "file": "research/ApH-ledger.md"
+  },
+  "notes/ApH-notes.md": {
+    "sha256": "2fc3b9280733b44eb65c4d4695f640c51dbf407334488b74dd81cf20c8c999fd",
+    "caption": "Release notes or inventory",
+    "file": "research/ApH-notes.md"
+  },
+  "notes/ApN-ledger.md": {
+    "sha256": "e60118d2430e60a275c9b77cade09f549e62764e77e2ec179f7c6a32fcf8d7a7",
+    "caption": "Release notes or inventory",
+    "file": "research/ApN-ledger.md"
+  },
+  "notes/ApN-notes.md": {
+    "sha256": "b46f66e5aadf7e4df22987a1916fdf1cf289b313f925af4b2ed9d4e2c0443d37",
+    "caption": "Release notes or inventory",
+    "file": "research/ApN-notes.md"
+  },
+  "notes/ApR-ledger.md": {
+    "sha256": "c24858c150e4a8c3bd394dc024edaf3763da47672b0bc218b9814fc7c92677bb",
+    "caption": "Release notes or inventory",
+    "file": "research/ApR-ledger.md"
+  },
+  "notes/ApT-ledger.md": {
+    "sha256": "240fb0649c7fa999f918836d9037244aca67b80bf9a63fd2171e0240d41193e5",
+    "caption": "Release notes or inventory",
+    "file": "research/ApT-ledger.md"
+  },
+  "notes/B-ledger.md": {
+    "sha256": "79daedf6d5c4dcb1a6efac1f74937d7a169152e1e25c9970fe29dfaa115ce6a2",
+    "caption": "Release notes or inventory",
+    "file": "research/B-ledger.md"
+  },
+  "initial/B-ledger.md": {
+    "sha256": "969617418ac8851ea0a949ee8a4ae076c1c7486a6eff31177161cef9cf4cb44c",
+    "caption": "Research copy before publication edits",
+    "source": "notes/B-ledger.md",
+    "edits": [
+      [
+        2,
+        3,
+        "[Manuscript section](B.tex) · [Working derivations](B-notes.md) · [Forcing and power theorem inputs](A-ledger.md)\n"
+      ],
+      [
+        4,
+        5,
+        "The line locations below refer to the section file with SHA-256 **11915cd639070494bfbd36192e63c42285a90f4ae2e1312b40d7b7240c46d4c2**. The theorem labels are independent of the section numbering. The proofs use set arguments and no numerical experiments or external computation.\n"
+      ]
+    ]
+  },
+  "notes/B-notes.md": {
+    "sha256": "dd3d76c56f3201125d6ad7ca5ab4cec09e3c748d977b1271302952120b4901f1",
+    "caption": "Release notes or inventory",
+    "file": "research/B-notes.md"
+  },
+  "initial/B-notes.md": {
+    "sha256": "15fbee839908158cee4453fc53dc3125176c527193044627b7c96b9e1d03aa23",
+    "caption": "Research copy before publication edits",
+    "source": "notes/B-notes.md",
+    "edits": [
+      [
+        7,
+        8,
+        ""
+      ],
+      [
+        14,
+        15,
+        ""
+      ],
+      [
+        27,
+        28,
+        ""
+      ],
+      [
+        32,
+        33,
+        ""
+      ],
+      [
+        36,
+        37,
+        ""
+      ],
+      [
+        40,
+        41,
+        ""
+      ],
+      [
+        52,
+        53,
+        ""
+      ],
+      [
+        56,
+        57,
+        ""
+      ],
+      [
+        73,
+        74,
+        ""
+      ],
+      [
+        77,
+        78,
+        ""
+      ],
+      [
+        95,
+        96,
+        ""
+      ],
+      [
+        100,
+        101,
+        ""
+      ],
+      [
+        102,
+        103,
+        ""
+      ],
+      [
+        106,
+        107,
+        ""
+      ],
+      [
+        119,
+        121,
+        "For a stronger reading criterion put $v=c\\upharpoonright b$. It can be recovered from $b$ and the increasing sequence $c_b$ on this carrier. In $N(c_b)$ use the test\n"
+      ],
+      [
+        123,
+        126,
+        " \\forall n\\ \\exists d\\ge n\\ \\exists u\\in\\lambda^d\\\n \\bigl[u\\text{ increasing},\\ s\\subseteq u,\\\n       u[d\\setminus |s|]\\subseteq A,\\\n"
+      ],
+      [
+        128,
+        129,
+        ""
+      ],
+      [
+        130,
+        131,
+        ""
+      ],
+      [
+        134,
+        135,
+        ""
+      ],
+      [
+        141,
+        142,
+        "For a list from $Q$ in $W$, take a decreasing sequence of supporting conditions in $g$, and choose one $Y$-code per condition. The list of codes is old, so the list of conditions is old. In the old order the set of extensions of every member of this list, together with the conditions incompatible with some member, is dense. Indeed if no refinement witnesses incompatibility, use dependent choice in $N$ to refine successively through the list and take the union. The second alternative is excluded in $g$. Hence a single further cap $b$ almost contains each of the supporting carriers. The masks of terms on $q^*=c_b$ form an old real. All increasing enumerations of their finite ordinal changes are indexed by a wellorderable set and include the original terms.\n"
+      ],
+      [
+        145,
+        146,
+        "For $M_0=N(Q)$ the one-subsequence argument gives equality of $M_0$- and $M$-subsets of all old sets. Given a list in $M$ of elements of $M_0$, bound their presentation stages, old parameters and ordinal codes by Collection, and choose presentations by dependent choice in $M$. The arrays of finite tuples from $Q$ are coded by subsets of $\\omega^3\\times\\lambda$ recording term, slot, position and ordinal entry. Together with old leaves and bounded codes they form a subset of a fixed old tagged union. This record belongs to $M_0$. Evaluating with the whole $Q$ recovers the list in $M_0$. The same closure holds for $M_0(S)$ when $S\\in M$ and $S\\subseteq Z\\in M_0$. The additional fixed parameter $S$ has all its varying leaves in $M_0$, and their entire array is in $M_0$ by this closure. This applies, for example, to a relation specifying the members of an ordinal list of subideals of the ideal generated by the ranges of $Q$ and the finite sets.\n"
+      ],
+      [
+        156,
+        157,
+        ""
+      ],
+      [
+        161,
+        163,
+        "with $H$ the Boolean generic. Both class definitions here use the old-universe predicate, with equality expressed pointwise for sets. The original product filter is a witness. Truth supplies a nonzero Boolean $d$ forcing this assertion. The set of old hereditary symmetric names is interpreted as a class invariant under the acting group. Quantifying $k$ makes the assertion invariant, so the join of the orbit of $d$ forces it. Restrict to that join. The normal filter downstairs is defined by inverse images under group restriction. Equivariant restriction of names and viewing restricted names upstairs preserve hereditary symmetry and give equality of interpretations.\n"
+      ]
+    ]
+  },
+  "notes/C-ledger.md": {
+    "sha256": "e3353850cba0b39f0a4d09967e3fbdb4a78edef85116d41b87753f5470e33bb7",
+    "caption": "Release notes or inventory",
+    "file": "research/C-ledger.md"
+  },
+  "initial/C-ledger.md": {
+    "sha256": "588aa56be2edd18862e89375a16dd0ad7767ef3a08718d13d08d1b5e20d873be",
+    "caption": "Research copy before publication edits",
+    "source": "notes/C-ledger.md",
+    "edits": [
+      [
+        50,
+        51,
+        "* [G. Fuchs, J. D. Hamkins and J. Reitz, *Set-theoretic geology*](https://doi.org/10.1016/j.apal.2014.11.004), Annals of Pure and Applied Logic **166** (2015), 464–501, Theorem 5, pp. 466–467. Used through the first assertion of G-ground at the end of C09 for definability of the choice ground in the choice set extension. This application requires no rank agreement between those two models.\n"
+      ]
+    ]
+  },
+  "notes/C-notes.md": {
+    "sha256": "46a21f773889bc4974c4f5080598b8cbd0f18078bf139940d2c9dc343112790b",
+    "caption": "Release notes or inventory",
+    "file": "research/C-notes.md"
+  },
+  "initial/C-notes.md": {
+    "sha256": "b72f728b4c509ae27ea79eadf9268e08869da5167d55fc4cfe2333f21a57f5b2",
+    "caption": "Research copy before publication edits",
+    "source": "notes/C-notes.md",
+    "edits": [
+      [
+        11,
+        13,
+        "\\[\n"
+      ],
+      [
+        14,
+        16,
+        "\\]\n"
+      ],
+      [
+        43,
+        45,
+        "\\[\n"
+      ],
+      [
+        47,
+        49,
+        "\\]\n"
+      ]
+    ]
+  },
+  "notes/ChA-ledger.md": {
+    "sha256": "1a9e5220e5b00e67ce267fd3af2b1d443bac4de96c150f6c07e4402e9c6b6ba0",
+    "caption": "Release notes or inventory",
+    "file": "research/ChA-ledger.md"
+  },
+  "notes/ChA-notes.md": {
+    "sha256": "4d6a903f0d2eda0f79657cc2b6e04ea737ec664a73ecad7cd3db8dd1c3847d2e",
+    "caption": "Release notes or inventory",
+    "file": "research/ChA-notes.md"
+  },
+  "notes/ChB-ledger.md": {
+    "sha256": "7a44ee0a9041aa9c4d2af843067968c9d69c93d962a040fb37b72e47029b809c",
+    "caption": "Release notes or inventory",
+    "file": "research/ChB-ledger.md"
+  },
+  "notes/ChB-notes.md": {
+    "sha256": "e92ee9282ece8cc6180411b2c4c1caf7a5f41fa5d0a93fcaa7b4f2db45f29d18",
+    "caption": "Release notes or inventory",
+    "file": "research/ChB-notes.md"
+  },
+  "notes/ChD-ledger.md": {
+    "sha256": "b6663fadf284a9e22dc04f0a29d1e92975f9ba6c5dec2a249ad210289c464e86",
+    "caption": "Release notes or inventory",
+    "file": "research/ChD-ledger.md"
+  },
+  "initial/ChD-ledger.md": {
+    "sha256": "a3454fc1fa5390cfbf1c7cb688cd5422b34fdedd5671ccbb5227be34bd542413",
+    "caption": "Research copy before publication edits",
+    "source": "notes/ChD-ledger.md",
+    "edits": [
+      [
+        11,
+        12,
+        "| ChD06 | [ChD:streams, parameters](ChD-notes.md#3-recognition-in-the-generic-extension). The array test is first order in the extension. | ChA:model, ChQ:projection, ChG:guides. Marks are a countable subset of $\\zeta+1$ fixed by $j$. The array set and support map are ground images. The auxiliary collapse leaves the given stream spaces and term computations unchanged. |\n"
+      ]
+    ]
+  },
+  "notes/ChD-notes.md": {
+    "sha256": "3e6c27e9dee0dd24d997387e913dc3def9b616054caf99e2c5b244e997c2e91f",
+    "caption": "Release notes or inventory",
+    "file": "research/ChD-notes.md"
+  },
+  "notes/ChE-ledger.md": {
+    "sha256": "0326ba48b1a4fe8c7aefe164356bc97d18f07803a4fc9a04a2965f3bedbc9af4",
+    "caption": "Release notes or inventory",
+    "file": "research/ChE-ledger.md"
+  },
+  "notes/ChE-notes.md": {
+    "sha256": "5215db6fd882b0a301a3af0a9ef4efba2dc6252802ec58cd57ea9c1dc18a76aa",
+    "caption": "Release notes or inventory",
+    "file": "research/ChE-notes.md"
+  },
+  "notes/ChF-ledger.md": {
+    "sha256": "461cf110cd18a2b5317498a9d4c720cae19173ad0bd51eea96686e089913448a",
+    "caption": "Release notes or inventory",
+    "file": "research/ChF-ledger.md"
+  },
+  "notes/ChF-notes.md": {
+    "sha256": "2d2710cf231901906fe8d904e9eee752f50297580cf4d5eb70e7431c92afaffa",
+    "caption": "Release notes or inventory",
+    "file": "research/ChF-notes.md"
+  },
+  "notes/ChG-ledger.md": {
+    "sha256": "cb30253c824d2a3796f6a873c8c8e36586f997d5a31dc8bcff613a191076d2b2",
+    "caption": "Release notes or inventory",
+    "file": "research/ChG-ledger.md"
+  },
+  "initial/ChG-ledger.md": {
+    "sha256": "b712eab613305b05570c868d935123fd9ce2c9d19738c9adc3f1944bb9150f0e",
+    "caption": "Research copy before publication edits",
+    "source": "notes/ChG-ledger.md",
+    "edits": [
+      [
+        7,
+        8,
+        "| ChG02 | ChG:guides. A countably closed ambient collapse allows the construction of $M$-generics for $R$ through prescribed guides. | ChA:model and ChQ:guides. Countable partial maps from $\\omega_1$ onto the set $M$ in the limit supply the external enumeration. Unions give closure, and deciding one entry at a time preserves countable lists. Thus every countable limit in the construction is handled by closure inside $M$. |\n"
+      ]
+    ]
+  },
+  "notes/ChG-notes.md": {
+    "sha256": "aba69f8593b2217cb81056e4d8d784c3384f7d5e37a4e0a551a712f8f9193c1f",
+    "caption": "Release notes or inventory",
+    "file": "research/ChG-notes.md"
+  },
+  "notes/ChH-ledger.md": {
+    "sha256": "b90df5bb33b37174a336634d3d4fa049e75ce108874a8f22cf553693e1a0fbd6",
+    "caption": "Release notes or inventory",
+    "file": "research/ChH-ledger.md"
+  },
+  "notes/ChH-notes.md": {
+    "sha256": "9cb777ce3e31eedf9b42ae00c118f318ea0b909182ec3ad9935f4642f732aca2",
+    "caption": "Release notes or inventory",
+    "file": "research/ChH-notes.md"
+  },
+  "initial/ChH-notes.md": {
+    "sha256": "71c6ee4a2250ecd1dad62620cb9e188b66e23d9c47bca09287546e720905240a",
+    "caption": "Research copy before publication edits",
+    "source": "notes/ChH-notes.md",
+    "edits": [
+      [
+        89,
+        90,
+        "These are literal earlier values. For example, $F$ has hereditary size at most $\\theta_*$ in $M$, since its component tests use subsets of finite powers of $\\kappa$, and $2^\\kappa<\\theta_*$. All countable component data and assignments for these tests lie in $H_\\Theta^M$, as do the requisite tests of completeness. Witnesses to failure of inaccessibility through $\\theta_*+\\omega$ have hereditary size below $\\Theta$ since $\\rho$ was the first inaccessible above $\\kappa$ and $\\Theta<\\rho$ is strong limit. The rank and completeness assumptions of the product proof therefore hold already for $F$ in the first full target.\n"
+      ]
+    ]
+  },
+  "notes/ChML-ledger.md": {
+    "sha256": "e2b73b5304e96d4d52141c3bc90533969b7cfc66135427e705b2b4eab4bc1c9e",
+    "caption": "Release notes or inventory",
+    "file": "research/ChML-ledger.md"
+  },
+  "notes/ChQ-ledger.md": {
+    "sha256": "6895a06ee5cf385b7483f6a6c298d9710735ae0605bd473724640fc5f7feb4f4",
+    "caption": "Release notes or inventory",
+    "file": "research/ChQ-ledger.md"
+  },
+  "notes/ChQ-notes.md": {
+    "sha256": "7a8ae8d24020e1786b438e3c59b0318b239bf618ceb4bc4979b4d684c4a5299d",
+    "caption": "Release notes or inventory",
+    "file": "research/ChQ-notes.md"
+  },
+  "notes/ChS-ledger.md": {
+    "sha256": "ddf9ac06b0123ebf41683dc9126547c6d00fd18cfc9a2444fb91d9e04e532429",
+    "caption": "Release notes or inventory",
+    "file": "research/ChS-ledger.md"
+  },
+  "notes/ChS-localization.md": {
+    "sha256": "7371c040dd800a0ab8e728763a3b6936acf21a1d578543c7480ca81a0c02ff40",
+    "caption": "Release notes or inventory",
+    "file": "research/ChS-localization.md"
+  },
+  "notes/ChS-notes.md": {
+    "sha256": "cc898dd54787512e8314145549ed70658dbc82495f2257a4c0ee5dc1660708a4",
+    "caption": "Release notes or inventory",
+    "file": "research/ChS-notes.md"
+  },
+  "notes/ChU-ledger.md": {
+    "sha256": "70d72d473e7106176bdc1ce97e78887efe66195020905f156b4231145898ca2b",
+    "caption": "Release notes or inventory",
+    "file": "research/ChU-ledger.md"
+  },
+  "notes/ChU-notes.md": {
+    "sha256": "9014f4eefe8c70ea9ab578c0c82d3afdca4dfe65c74a59970af96ffa0cd4d95c",
+    "caption": "Release notes or inventory",
+    "file": "research/ChU-notes.md"
+  },
+  "notes/ChU-segments.md": {
+    "sha256": "e4646330c93d7fe157eb86a0990290ce9faa75c377d4196c477854bfc2150392",
+    "caption": "Release notes or inventory",
+    "file": "research/ChU-segments.md"
+  },
+  "notes/D-ledger.md": {
+    "sha256": "dc89e8c1d96ac41e850c887a69f675ede40ee8f6a195b3ac3c0affaa52bd9ea9",
+    "caption": "Release notes or inventory",
+    "file": "research/D-ledger.md"
+  },
+  "notes/D-notes.md": {
+    "sha256": "a1c972caac5a2e86348de803ad40ea071bcaa1ed0f6117434d1cb7758f0b30cc",
+    "caption": "Release notes or inventory",
+    "file": "research/D-notes.md"
+  },
+  "initial/D-notes.md": {
+    "sha256": "112b072a60381f0a20a3f866666d740120883ed31f2b30b0281ee6a8cd619d8d",
+    "caption": "Research copy before publication edits",
+    "source": "notes/D-notes.md",
+    "edits": [
+      [
+        9,
+        11,
+        "\\[\n"
+      ],
+      [
+        12,
+        14,
+        "\\]\n"
+      ],
+      [
+        15,
+        17,
+        "\\[\n"
+      ],
+      [
+        18,
+        20,
+        "\\]\n"
+      ],
+      [
+        23,
+        25,
+        "\\[\n"
+      ],
+      [
+        26,
+        28,
+        "\\]\n"
+      ],
+      [
+        31,
+        33,
+        "\\[\n"
+      ],
+      [
+        35,
+        37,
+        "\\]\n"
+      ],
+      [
+        47,
+        49,
+        "\\[\n"
+      ],
+      [
+        51,
+        53,
+        "\\]\n"
+      ],
+      [
+        58,
+        60,
+        "\\[\n"
+      ],
+      [
+        63,
+        65,
+        "\\]\n"
+      ],
+      [
+        84,
+        86,
+        "\\[\n"
+      ],
+      [
+        87,
+        89,
+        "\\]\n"
+      ],
+      [
+        92,
+        94,
+        "\\[\n"
+      ],
+      [
+        96,
+        98,
+        "\\]\n"
+      ],
+      [
+        105,
+        107,
+        "\\[\n"
+      ],
+      [
+        109,
+        111,
+        "\\]\n"
+      ],
+      [
+        115,
+        116,
+        "In an outer choice universe with countable starts, compare the transported record families. Use their actual current domains. At the first unequal pair of entries move the smaller side and pad the larger. At shared entries look for opposite signs on the same subset belonging to both models. At the first such disagreement move both with the respective witnessing records and filters through the witnessing conditions. Stop on exhaustion of a domain once all aligned entries have passed.\n"
+      ],
+      [
+        118,
+        120,
+        "\\[\n"
+      ],
+      [
+        121,
+        123,
+        "\\]\n"
+      ],
+      [
+        125,
+        126,
+        "If no stop occurs below the outer $\\omega_1$, one move type occurs on a stationary set of limit stages. The disagreement ordinal is present on both sides. For a double move the distinguishing subset is also common. Take a single earlier comparison index with representatives on both sides for these finitely many objects. A regressive map is constant on a stationary subset by diagonal intersection of clubs. The two structures at the resulting earlier index are countable, so we can keep all representatives constant on a stationary subset by closure of the club filter under countable intersections. For any two selected stages the maps between them transport both copies of the ordinal and, if present, both copies of the distinguishing subset to the same later objects. At a single move only one side transports the ordinal strictly above itself. At a double move the two subset images disagree at the old seed, which all subsequent maps fix. This proves termination.\n"
+      ],
+      [
+        144,
+        146,
+        "\\[\n"
+      ],
+      [
+        147,
+        149,
+        "\\]\n"
+      ],
+      [
+        160,
+        162,
+        "\\[\n"
+      ],
+      [
+        164,
+        166,
+        "\\]\n"
+      ],
+      [
+        167,
+        169,
+        "\\[\n"
+      ],
+      [
+        170,
+        172,
+        "\\]\n"
+      ],
+      [
+        181,
+        183,
+        "\\[\n"
+      ],
+      [
+        185,
+        187,
+        "\\]\n"
+      ]
+    ]
+  },
+  "notes/E-ledger.md": {
+    "sha256": "2dba023824c183bcfaeee610d5fe1e68447efc37557091cfd8c16ea0ff4829a7",
+    "caption": "Release notes or inventory",
+    "file": "research/E-ledger.md"
+  },
+  "initial/E-ledger.md": {
+    "sha256": "313c81c3346643bbc805341f510682a1529dd12f7b57ea186d24c92610ee58bd",
+    "caption": "Research copy before publication edits",
+    "source": "notes/E-ledger.md",
+    "edits": [
+      [
+        18,
+        19,
+        "| E06 | E:sparse. Preservation of cardinals and of GCH at and above the first regular site. | E05. Strictly increasing sites with total count smaller than the first site. Full earlier products have size below their next site. Local factors are short closed, successor-cc, of size at most the successor. For regular cuts and cofinality at least the first site use the head chain condition and name count. For smaller cofinality use old vectors of range bounds and of least name indices. At switched sites E04 applies to the earlier product put last, then the tail preserves all subset codes. Used in E09 and F:code. |\n"
+      ],
+      [
+        29,
+        30,
+        "| E12 | E:fresh and E:arith. Choice covers and arithmetic normalization. | ZF with DC and SVC for the first cover. Countable partial maps onto a witness give Choice, weak homogeneity and no countable lists of ground elements. In reverse, a fixed cone forcing Choice is an SVC witness. For normalization only ZF in the lower model and a weakly homogeneous choice cover with the same streams are needed, with an inaccessible above all GCH exceptions in the cover. Countable ordinal graphs agree literally. Pressing down and counting restrictions give the chain bound. Used in E15, E16, E22 and F:common. |\n"
+      ],
+      [
+        39,
+        40,
+        "| E17 | E:ideal, “Density tests” and “Almost bounds”. | A:generated, A:small, A:power, A:product, B:tops, B:retained and B:cover. For $N=D(A)$ intermediate in a choice set extension with $N\\models\\mathsf{ZF}+\\mathsf{DC}$, recode nonempty and empty finite tuples to obtain SVC for the tagged colors. Choose the measurable above the rank and the Hartogs bound. A tested sequence in a particular translated cloud agrees through its first $m$ entries up to $o(m)$ insertions and deletions with the translated row enumeration. A designated top and old real arrays reduce all restrictions to countably many old density tests. Include the off-image complement for each trace bound, and trim to successive finite intersections. Outside rows have density-zero hits by the joint diagram. |\n"
+      ],
+      [
+        44,
+        45,
+        "| E22 | E:recover, order, rank and DC. | For a P-ideal $I$ in $N=D(I)$ with DC, secure $D$ as in E15, take the E12 choice cover before spacing the measures above all bounds. The finite-domain case is trivial. A:intermediate and A:small give a small forcing presentation and old measure bases. Intersect chosen old witnesses on maximal antichains to obtain a single refining old vector. E20 and fixed-product intersection return the rank. Enumerations are coded by old real masks and finite decorations. Old carrier arrays admit a P-bound, giving the wellorderable cover for new entries. Old leaves use the old SVC witness. The E18 tree test gives DC. |\n"
+      ],
+      [
+        52,
+        53,
+        "* **G-ground.** Gunter Fuchs, Joel David Hamkins and Jonas Reitz, [Set-theoretic geology](https://doi.org/10.1016/j.apal.2014.11.004), *Annals of Pure and Applied Logic* **166** (2015), 464–501, Theorem 5, pp. 466–467, and Theorem 12(1)–(4), p. 468. E13 requires a uniform first-order enumeration of choice grounds in a choice universe. It applies both to the final choice universe and to the auxiliary choice extension obtained by finite enumeration. The recognition step only takes the intersection over these grounds.\n"
+      ]
+    ]
+  },
+  "notes/E-notes.md": {
+    "sha256": "87766dc92d0e11acb30a2334dff8386604c9863e8d6b4693bb49a1729251433c",
+    "caption": "Release notes or inventory",
+    "file": "research/E-notes.md"
+  },
+  "initial/E-notes.md": {
+    "sha256": "b0d593c1f387d7a0dd4de4f54a8333ec38628ea44ed944dfd846a51680bc4b99",
+    "caption": "Research copy before publication edits",
+    "source": "notes/E-notes.md",
+    "edits": [
+      [
+        19,
+        21,
+        "\\[\n"
+      ],
+      [
+        23,
+        25,
+        "\\]\n"
+      ],
+      [
+        27,
+        28,
+        "At a sparse site $\\lambda$ the head through that site has size at most $\\lambda^+$ and is $\\lambda^+$-cc by constant earlier coordinate. For a regular $\\mu$ off the sites above the first site, the factors through $\\mu$ have sizes at most $\\mu$. Their product has size at most $\\mu$ by the small number of factors and bounded ranges. The same estimate applies at cofinality at least the first site. At a singular $\\mu$ of smaller cofinality $\\epsilon$, fix regular cuts $\\mu_j$ cofinal in $\\mu$. For a proposed cofinal map $\\mu\\to(\\mu^+)^B$ use at cut $j$ its actual least strict range bound below $(\\mu^+)^B$. This exists by the head's possible-value estimate. The list of $\\epsilon$ ordinals is old, giving a common bound below the old successor. For a subset of $\\mu$ replace range bounds by least successful name indices. Again the list is old. The inequality $\\mu^\\epsilon\\le(2^\\mu)^\\epsilon=2^\\mu$ in the ground is enough to count these lists.\n"
+      ],
+      [
+        57,
+        58,
+        "Suppose $N=D(Y)$ is an intermediate ZF model in a choice set extension $D[g]$. In $N$ take the finite enumeration forcing for $V_\\eta^N$ with $\\eta>\\mathrm{rank}(Y)$. Take a filter also generic over $D[g]$. In the resulting $N[k]$ the set of all finite tuples of hereditary members of $Y$ is wellorderable. Each old set is a surjective image of those tuples times an ordinal, and subnames give the same conclusion for new sets. Thus $N[k]$ is a choice intermediate in $D[g][k]$, hence set generic over $D$. For each $x\\in N$ the top of this homogeneous collapse decides whether $x$ lies in the intersection of choice grounds. The answer in the chosen extension is membership in $D$. Quantifying over sufficiently large $\\eta$ gives a definition without parameters in $N$. Since the trivial extension gives $D=\\mathrm{HOD}^D$, each $D$-parameter is ordinal definable in $N$.\n"
+      ],
+      [
+        70,
+        72,
+        "\\[\n"
+      ],
+      [
+        73,
+        76,
+        "\\]\nThe head distributivity estimate preserves short lists and the protected rank of $B$. For $M'=D[J](A)$, each bounded presentation is evaluated at a stage where the required rank of $D[J]$ has stabilized. Therefore each member of $M'$ lies in some $M[J_\\xi]$. Mutual genericity of the two fixed set orders gives $M[J_\\xi]\\cap M[K]=M$. Consequently $M'\\cap B=M$, which turns the ambient rank agreement into agreement for $M,M'$. Also $K$ remains generic over $M'$ by the same bounded-stage argument. We have $M'[K]=B'$ because the former contains $D[J]$ and $b$. The same reasoning applies in the second prepared ground.\n"
+      ],
+      [
+        84,
+        86,
+        "\\[\n"
+      ],
+      [
+        87,
+        89,
+        "\\]\n"
+      ],
+      [
+        91,
+        94,
+        "For each restricted supported row and translate put $t(m)=f(m)+j$ on its natural domain. The trace of $T_n$ under $t$ has density zero because the enumeration of $c[A_f+j]$ is a valid test. For a countable family of zero-density sets $S_i$, choose $k_i$ so the first $i$ sets together have proportion at most $1/i$ at every length at least $k_i$. The union of the $i$th tails almost contains them and has density zero by testing lengths in $[k_i,k_{i+1})$. For a resulting bound $S$ on the inverse traces use\n\\[\n"
+      ],
+      [
+        95,
+        97,
+        "\\]\n"
+      ],
+      [
+        121,
+        122,
+        "Start with $N=D(I)$ where $I$ is a P-ideal of countable subsets of $\\theta$. First take the countably closed choice cover $E=N[K_0]$ over the actual full extension containing $N$ and present it as $D[b]$. In $D$ choose the spaced measurables above the size of the order for $b$, the rank to protect, $\\theta$ and the rank of an SVC witness plus $\\omega$. The lifted normal measures are generated by the original large sets. To refine one reservoir vector in $E$, take a single condition forcing the availability of old witnesses at all coordinates. For each coordinate a maximal antichain below it decides an old witness. Intersect over that antichain in $D$ and collect the results there. This gives one old vector refining the new vector at every coordinate. Thus the original order is dense in the recomputed forcing.\n"
+      ],
+      [
+        131,
+        132,
+        "A partial function on a countable $C$ is tested against every old reservoir vector, with finitely many exceptions per vector allowed. In $W$ complete a successful function by $c$ off its domain. Uniform old refinement makes it pass the tests for $E$. The agreement lemma identifies the completed diagonal modulo finite change with $c$, returning $h[C]$ to $K$ if the tested function was there. Conversely an admitted carrier has its image in $K$, and the intervals recover the function. Hence existence of such a function defines $I$. For an injective ordinal stream ask whether its range agrees modulo finite with the range of one such function. This defines $Q_I$. All fixed testing data are old $D$-sets and are ordinal definable in $K$ by secure recognition. Presentations over $D$ therefore use just the now definable generators, plus finitely many countably enumerable ordinal sets, streams and ordinal data. This gives $K=H^K$.\n"
+      ]
+    ]
+  },
+  "notes/F-ledger.md": {
+    "sha256": "85cb8ec0fbe995e34f890da3283f76dfcfbad122412d04394e69cb736acda4cf",
+    "caption": "Release notes or inventory",
+    "file": "research/F-ledger.md"
+  },
+  "notes/F-notes.md": {
+    "sha256": "8770abfb7dd8118fbc6a15b7f815b2431a284d8ab3b9685d3efd95b6fca580e1",
+    "caption": "Release notes or inventory",
+    "file": "research/F-notes.md"
+  },
+  "initial/F-notes.md": {
+    "sha256": "9ca99bf10de415e5f872466daf8692c248aace1b20ad712adca6822884b0164c",
+    "caption": "Research copy before publication edits",
+    "source": "notes/F-notes.md",
+    "edits": [
+      [
+        9,
+        11,
+        "\\[\n"
+      ],
+      [
+        12,
+        14,
+        "\\]\n"
+      ],
+      [
+        28,
+        30,
+        "   \\[\n"
+      ],
+      [
+        31,
+        33,
+        "   \\]\n"
+      ],
+      [
+        37,
+        40,
+        "   \\[\n     \\forall u\\ \\forall\\xi<\\theta\\\n"
+      ],
+      [
+        41,
+        43,
+        "   \\]\n"
+      ],
+      [
+        68,
+        70,
+        "\\[\n"
+      ],
+      [
+        71,
+        73,
+        "\\]\n"
+      ],
+      [
+        79,
+        81,
+        "\\[\n"
+      ],
+      [
+        82,
+        84,
+        "\\]\n"
+      ],
+      [
+        93,
+        95,
+        "\\[\n"
+      ],
+      [
+        96,
+        98,
+        "\\]\n"
+      ]
+    ]
+  },
+  "notes/G-ledger.md": {
+    "sha256": "1f39a3a758ac24c08b0938dc7b7db4bd65522edc727ac046dc87fe3c6c0a92bc",
+    "caption": "Release notes or inventory",
+    "file": "research/G-ledger.md"
+  },
+  "initial/G-ledger.md": {
+    "sha256": "06755c70439658a89c289dae8eb031cbf39b2f01533806711cd21e38e2109980",
+    "caption": "Research copy before publication edits",
+    "source": "notes/G-ledger.md",
+    "edits": [
+      [
+        2,
+        3,
+        "This inventory covers the sections beginning at preservation and G-higher. Locations below are local line ranges in the 2028-line source, SHA-256 17aa6dbe1aff6ff1e223403800c3d98ceaca793298af5121fcdebdf4625d6ec4. Labels are stable across citation edits. [Research notes](G-notes.md) give working derivations. All forcing grounds here have Choice. G22 also treats a transitive inner class satisfying ZF.\n"
+      ],
+      [
+        9,
+        10,
+        "**G02 · Ground parameters, lines 38–89.** Published input Gunter Fuchs, Joel David Hamkins and Jonas Reitz, [Set-theoretic geology](https://doi.org/10.1016/j.apal.2014.11.004), *Annals of Pure and Applied Logic* **166** (2015), 464–501, [journal text](https://www.sciencedirect.com/science/article/pii/S0168007214001225/pdf#page=3) pp. 466–468. Theorem 5 gives a parameter for each ground. Theorem 12(1)–(4), p. 468, gives the uniform parameterization with a ground at every parameter. Hence $\\forall r\\, W_r(x)$ defines membership in their intersection, also the consequence used from Corollary 13. Theorem 6 with Definition 7 gives the specific parameter $({}^{<\\Delta}2)^W$ under approximation, cover and successor agreement. Lemma 8 gives the two properties after a nontrivial stem of infinite size $m$ followed by a tail strategically closed through $m$. Our atomless stem and closure through $\\Delta=(m^+)^W$ meet these hypotheses. Both factors keep $\\Delta,\\Delta^+$ by G01 and the chain condition at $\\Delta$. This is the form used for the long coding tail in F. Single proper set extensions admit a nontrivial stem by restricting away from the atoms. This covers ground recovery in G05 and the uses of G-ground in C, E, F and J. The equality case is the universe ground. Direct small-forcing proofs of approximation and cover are included. The journal statement comparison for the indicated definability and two-step results identified no applicable correction.\n"
+      ]
+    ]
+  },
+  "notes/G-notes.md": {
+    "sha256": "1c41e71a3c57e985e56762edf40bd19ce6a994bc12b6fe909850f52273f0d687",
+    "caption": "Release notes or inventory",
+    "file": "research/G-notes.md"
+  },
+  "initial/G-notes.md": {
+    "sha256": "9d899f92f6504240b41a5ec953dddf51749d5e689987b30871f7e6400f77c6d7",
+    "caption": "Research copy before publication edits",
+    "source": "notes/G-notes.md",
+    "edits": [
+      [
+        59,
+        60,
+        "Finally the $I_0$ code uses two different boundedness facts. The seed $s=j\\restriction V_\\lambda$ lies in $B=V_{\\lambda+1}$. For $x\\in B$ the inverse-image operation on graphs with parameter $x$, evaluated after applying $j$ at $s$, recovers $x$. Finite tuples of such operations thus represent every possible tuple at the seed. This proves the selector test. Conversely, at each argument take the least ordinal construction code admitting some tuple for the desired witness, and use the selector only for the finite tuples. The existential step in the quotient then follows by decoding. For the collapse, a predecessor of a function into a rank can be changed off a large set to be valued in that rank. The bounded quotients are therefore downward closed and their collapses agree. A forbidden descent could use functions of arbitrary range, but one constructible level contains all entries of any given countable list. This is the second boundedness fact, giving the universal exclusion of descents in the complexity calculation. The code used after the lift is derived anew over the actual new base.\n"
+      ]
+    ]
+  },
+  "notes/H-countable.md": {
+    "sha256": "a22dfa786f94700c32e30416a667de83fe184f1e6fb50ef7edce32c827d1ee6a",
+    "caption": "Release notes or inventory",
+    "file": "research/H-countable.md"
+  },
+  "notes/H-ledger.md": {
+    "sha256": "4970faec1969e95e152765f1880822214cceaea941f8f539b1383f2a11a2758c",
+    "caption": "Release notes or inventory",
+    "file": "research/H-ledger.md"
+  },
+  "notes/H-notes.md": {
+    "sha256": "90f12aa36653ddc744fb0729b42725b2d584986218d14d0e84b45f66c10ebf55",
+    "caption": "Release notes or inventory",
+    "file": "research/H-notes.md"
+  },
+  "initial/H-notes.md": {
+    "sha256": "b7b37de833d0033816c7ed6d85d7db50fed462521077b4a6039b6c3f7bbf51d8",
+    "caption": "Research copy before publication edits",
+    "source": "notes/H-notes.md",
+    "edits": [
+      [
+        9,
+        10,
+        ""
+      ],
+      [
+        13,
+        14,
+        ""
+      ],
+      [
+        16,
+        17,
+        "The symmetric-system application uses precisely this transfer. In $U$ the sequence version $H^U$ is closed under countable lists of its elements. For each entry choose a definition in a rank, collecting formula numbers, rank indices, ordinal parameters and ordinal sequences. All the required choices can be made from sets by bounding the least suitable ranks of codes first. Interleave the codes. Reconstruction defines the list, and all its entries are already hereditary. This supplies dependent choice. Thus the result on symmetric systems over ordinary HOD applies with $K=H^U$. The bounded form of the system assertion supplies $t$. The class assertion $J$ belongs to the choice ground constructed with this witness.\n"
+      ],
+      [
+        23,
+        24,
+        ""
+      ],
+      [
+        27,
+        28,
+        ""
+      ],
+      [
+        29,
+        30,
+        ""
+      ],
+      [
+        33,
+        34,
+        ""
+      ],
+      [
+        45,
+        46,
+        ""
+      ],
+      [
+        50,
+        51,
+        ""
+      ],
+      [
+        54,
+        55,
+        ""
+      ],
+      [
+        58,
+        59,
+        ""
+      ],
+      [
+        64,
+        65,
+        ""
+      ],
+      [
+        69,
+        70,
+        ""
+      ]
+    ]
+  },
+  "notes/J-ledger.md": {
+    "sha256": "5c001fd9e220550c4cf9321cce7d70206839980d9ceeac3d056a368d48a5abf0",
+    "caption": "Release notes or inventory",
+    "file": "research/J-ledger.md"
+  },
+  "initial/J-ledger.md": {
+    "sha256": "ccd2a77150eb7b52b46b955086a3d565542b376f5ef6620e517bf099622f249c",
+    "caption": "Research copy before publication edits",
+    "source": "notes/J-ledger.md",
+    "edits": [
+      [
+        2,
+        3,
+        "This inventory accompanies the [mathematical notes](J-notes.md). The four manuscript labels are projection, readers, J:generate and J:traces. Local line numbers refer to the 1,689-line section file with SHA-256 **e64f5aa1937a97e26f0902f8e906ffc166f7375f57cdfd9cd00df46da2c92416**. The parenthesized tags (J1)–(J3) refer to displays in the paper.\n"
+      ]
+    ]
+  },
+  "notes/J-notes.md": {
+    "sha256": "1b7135dd41a2de10eeeac3c567aec66b11f4911125c71463f6040b417572518c",
+    "caption": "Release notes or inventory",
+    "file": "research/J-notes.md"
+  },
+  "notes/K-ledger.md": {
+    "sha256": "04546f2cff6ff3b6ae3f3ac2842f328254342c2f24284c322abcec5ff3c7d9c5",
+    "caption": "Release notes or inventory",
+    "file": "research/K-ledger.md"
+  },
+  "notes/K-movement.md": {
+    "sha256": "83633e11f0b6dbbde5512133f4a5b8be4d9911bde58dec3ac7b0c7f8b69769dc",
+    "caption": "Release notes or inventory",
+    "file": "research/K-movement.md"
+  },
+  "notes/K-notes.md": {
+    "sha256": "606911637c16503fa5a7ad330316437da977e7decccced3b0264374e1a652efe",
+    "caption": "Release notes or inventory",
+    "file": "research/K-notes.md"
+  },
+  "initial/K-notes.md": {
+    "sha256": "2be5a5404bccedf480e8f27dd2b54a0388575c9c3b28f9f7dd11b4735f821710",
+    "caption": "Research copy before publication edits",
+    "source": "notes/K-notes.md",
+    "edits": [
+      [
+        23,
+        24,
+        "\\[\n"
+      ],
+      [
+        25,
+        26,
+        "\\]\n"
+      ],
+      [
+        35,
+        36,
+        "\\[\n"
+      ],
+      [
+        37,
+        38,
+        "\\]\n"
+      ]
+    ]
+  },
+  "notes/K-size.md": {
+    "sha256": "3e15a0d6ad565c2b2f96aa59d0944aeb3a35349d11231b3fdef9ce4137439447",
+    "caption": "Release notes or inventory",
+    "file": "research/K-size.md"
+  },
+  "notes/K-varying.md": {
+    "sha256": "34f13ade44a5931d591bdcab3b64593fa96cb7d3e8383a7cace6fe7001b9f55c",
+    "caption": "Release notes or inventory",
+    "file": "research/K-varying.md"
+  },
+  "notes/L-ledger.md": {
+    "sha256": "77eef6653627e87d9df06c7fee37b34d1261428b6bedbef80ebd2de65d6ee785",
+    "caption": "Release notes or inventory",
+    "file": "research/L-ledger.md"
+  },
+  "initial/L-ledger.md": {
+    "sha256": "a2a70ca3fdd71bbfcb172029c0fd746b5862a8b066e9653b9e3a0228255017cc",
+    "caption": "Research copy before publication edits",
+    "source": "notes/L-ledger.md",
+    "edits": [
+      [
+        9,
+        10,
+        "| L02 | L:formula. Fixed value and distinguishing formulas and a finite family of tests. | L01. Jointly compress pairs for the atomic comparisons. Use the set of names below the last position value plus $\\omega_1$ for the collapse test. Define the fresh coordinate by the least bound of a name for the parameter. The defining formulas refer only to the format of the data. The Chang recursion test uses K01 and set satisfaction. |\n"
+      ],
+      [
+        31,
+        32,
+        "All proof inputs are given in the manuscript. L:input is a stated hypothesis on terms and indiscernibles. The consistency strength of that hypothesis is outside these implications.\n"
+      ]
+    ]
+  },
+  "notes/L-notes.md": {
+    "sha256": "7465982409efb7fabb204f84bbe221e569b05acab654e25c5ea6047f39343028",
+    "caption": "Release notes or inventory",
+    "file": "research/L-notes.md"
+  },
+  "initial/L-notes.md": {
+    "sha256": "cfff1a643d103a05c6b8f8b7316e1b7544bb6a0ffe19dd25e005187043261807",
+    "caption": "Research copy before publication edits",
+    "source": "notes/L-notes.md",
+    "edits": [
+      [
+        57,
+        58,
+        "For the height calculation, use the projection names at successors $\\xi+1$ for $\\xi<\\gamma$ for any ordinal $\\gamma$. These values form a set by the bounded calculations. They are strictly increasing ordinals by the comparisons and the transferred ordinal test. Thus the transitive image contains every ordinal. It contains all streams by the countable closure calculation. Empty Set, Pairing and Union give finite tuples and finite assignments, including all finite paths testing transitive closure. A stage history asserted by $N$ has the actual successor bases since it has every stream into each indicated ordinal. The satisfaction clauses are correct by induction on formula codes, including the empty assignment, and limits include all earlier stages. The stage test therefore yields every genuine stage in $N$. This proves $C\\subseteq N$ for any ambient witness.\n"
+      ],
+      [
+        83,
+        84,
+        "The switch to the outer $U$ uses only $W\\models G$ and the full-rank calculation L08. In particular the term presentation is only requested for $C^W$ in this conditional application. For $\\sigma_{\\rm str}$ the additional requirement remains the presentation hypothesis at each candidate full rank satisfying $\\mathsf{ZFC}+\\mathsf{CS}$.\n"
+      ]
+    ]
+  },
+  "notes/M-ledger.md": {
+    "sha256": "df0faafe5361a72e2ec5e97ac170eafd6a21fde38811308f411c64eb05e88836",
+    "caption": "Release notes or inventory",
+    "file": "research/M-ledger.md"
+  },
+  "notes/M-notes.md": {
+    "sha256": "aa50b6523369971d73469037fc57e41adc4bf5fb811bbd45f8f42277e04674da",
+    "caption": "Release notes or inventory",
+    "file": "research/M-notes.md"
+  },
+  "notes/K-diagonal.md": {
+    "sha256": "d25086fa5134af0ed0e032f5e49305cc4aa813aa79feabe5af3a4257c50aa033",
+    "caption": "Supplementary mathematical derivation",
+    "file": "research/K-diagonal.md"
+  },
+  "notes/K-selection.md": {
+    "sha256": "d18f67d1c3a0d012a235470f0b0c65f00d9c4aa3078470c95c7802fc10ccdd6e",
+    "caption": "Supplementary mathematical derivation",
+    "file": "research/K-selection.md"
+  },
+  "interval/KB.md": {
+    "sha256": "19aa31ff8c18f47cb076055475ee02bc13f0c488c1767c6bf25013256b06acce",
+    "caption": "Review interval",
+    "source": "notes/K-diagonal.md",
+    "lines": [
+      1,
+      85
+    ]
+  },
+  "initial/H-countable.md": {
+    "sha256": "48949f8f53b9e8a427df6199bdc4db30e9e5e33c10adf855b36f9de3be3506ea",
+    "caption": "Input of YE and YG",
+    "source": "notes/H-countable.md",
+    "edits": [
+      [
+        0,
+        1,
+        "# Countable realization for the two trees in H\n"
+      ],
+      [
+        2,
+        3,
+        "Local supplementary check, begun 24 December 2026 at 03:59:48 UTC. The version of H reviewed has SHA-256 9cdb64bc78386942cb57a2ceb5167fbd24a8084da34ec7134cc4aebe4b0a0194.\n"
+      ],
+      [
+        4,
+        5,
+        "## SH01. Source and scope\n"
+      ],
+      [
+        6,
+        7,
+        "I checked D. A. Martin and J. R. Steel, [*Iteration trees*](https://doi.org/10.1090/S0894-0347-1994-1224594-7), JAMS 7 (1994), 1–73. I inspected the [paginated journal transcription](https://www.academia.edu/88536074/Iteration_trees), especially pp. 6–11, 15–22 and 26–46. Publisher PDF access was unavailable. The transcription loses symbols in displays. I used the explicit definitions, connected arguments and page numbers, with independent calculations below where abbreviated or ambiguous. For a secondary check I read D. A. Martin's [UCLA book text](https://www.math.ucla.edu/~dam/booketc/D.A._Martin,_Determinacy_of_Infinitely_Long_Games.pdf#page=376), §§7.1–7.4, especially the internal iterations on pp. 375–378 and discussion on p. 404. For the jump I keep the stricter margin of journal Theorem 4.3(b), p. 27, even where the book discussion of related well-foundedness results uses a weaker inequality.\n"
+      ],
+      [
+        8,
+        13,
+        "The journal theorem has the two conclusions stated at HMS. The forbidden branch is **maximal and bounded** and realization requires commutation on the root. Realization does not require prescribed maps at all the intermediate nodes. Theorem 4.3 does not give an uncountable last branch. Its proof uses a larger copied tree, ordinal ranks from a search for realizations, the scheduling device of 4.7–4.10 and the two enlargement constructions of 4.11–4.13. I reconstruct a version below. It uses extra rank room actually available in H, bypasses the preliminary reduction via continuously ill-founded trees and uses inaccessible ranks to simplify the model axioms. It is not a derivation of the maximal generality of the journal theorem.\n"
+      ],
+      [
+        16,
+        17,
+        "Work in a choice universe with unbounded inaccessibles. Use a countable tree of full transitive ZFC models $M_i$ and full elementary maps $i_{ab}$ with root realization $\\pi:M_0\\to V_\\Omega$ at an inaccessible $\\Omega$. The distinguished ordinal, if named, is carried by the maps. Assume the branch and tree conventions of HMS. Each used extender $E_i$ at exit $i$ has an inaccessible support $\\tau_i$, covers $V_{\\tau_i}$ and has internal critical image strictly larger than $\\tau_i$. Suppose that there are limit ordinals $l_i>\\omega+\\omega$ satisfying\n"
+      ],
+      [
+        23,
+        24,
+        "The specializations at Hstep and Hhistory are literal. Take $l_i=p_i+\\omega\\cdot(m_i+1)$ with $m_i$ the number of earlier occurrences of the current position on this side. Distinct positions exceed the preceding supports, repeated moves use the same support, and a jump crosses only larger positions than its critical point. The same applies to the upper tree by Hcopy, including its lifted extenders and the preserved images of the supports. If only a prefix has been built, the currently proposed jump is subject to the same bounds. The case of a current-node step also has the direct proof at Hstep. For Hstep the background $B$ has unbounded inaccessibles. For this reconstruction at Hhistory choose the freely available $\\Theta$ in Hclub to be a measurable above $\\Delta$, hence a limit of inaccessibles. Elementarity then gives unbounded inaccessibles in $K$ and small forcing preserves a tail of them in $K[g]$. The published input itself does not require this additional choice.\n"
+      ],
+      [
+        27,
+        28,
+        "If two models agree through $V_{c+1}$ for the critical point $c$, then all critical truth sets coincide when the parameters are common. In particular all functions on finite critical powers into $V_c$ are common, their graphs being subsets of $V_c$. Terms with such functions compute exactly the rank below the critical image. Thus, whenever the mixed ultrapower is well-founded, it agrees with the exit's internal ultrapower up to this image. The corresponding shift sends $[a,f]$ to $[\\sigma_{\\rm exit}(a),\\sigma_{\\rm pred}(f)]$. Agreement of the maps on the critical truth sets proves elementarity. On the small terms this is precisely the exit map on the collapsed value, by elementarity applied to the set collapse. This proves the agreement on the label, all its finite increments and the corresponding ranks, without continuity of the map at the label. This is the part of journal Lemmas 1.5, 1.7 and 3.5 needed here.\n"
+      ],
+      [
+        31,
+        32,
+        "Assume a counterexample. Copy into a true $V_L$ at an inaccessible $L>\\Omega$, carrying $V_\\Omega$ as an element. At successors use the mixed shift and at limits use representatives. Stop before the first ill-founded result, including the proposed last jump if present. A well-founded copy of that last jump would give realization. Indeed the copy map embeds the countable source answer into the image of $V_\\Omega$, commuting with the image of $\\pi$ on the root. The root iteration into this copied last model fixes every hereditarily countable object, including the source description. The map need not belong to the copied model. Inside that model take the tree of finite approximations to an elementary map with these root values, using an enumeration of the countable domain and set satisfaction. An external map rules out an internal ordinal ranking. There is therefore such a map internally, and elementarity gives one in $V_L$. A putatively ill-founded source answer can be coded before collapsing by its countable quotient, whose equality and membership are fixed relations. A well-founded copy forces that quotient to be well-founded. The same argument applies to a well-founded copied branch. A copied current-node successor is well-founded by the internal calculation. Hence we are left with one of the following.\n"
+      ],
+      [
+        36,
+        37,
+        "At successor length no maximal branch of the source prefix is realizable. In both cases we only consider branches without last member. The labels of the copied exits are their images under the corresponding copy maps. The rank agreement just proved gives the two margins of SH02 for these labels.\n"
+      ],
+      [
+        54,
+        55,
+        "strict if the interval is not preserved. In $V_L$ form the search tree of finite chains of nodes separated by unpreserved intervals, carrying potential values of a realization in $V_\\Omega$. In the exceptional case require the first node off $b$. Enumerate all pairs $(u,z)$ with $z\\in M_u$ infinitely often. At the $e$-th selected node $x_e$ assign a value to the $e$-th pair if $u\\le_T x_e$ and to the empty set otherwise. At length $n+1$ the values must have precisely the theory in $V_\\Omega$ of the corresponding tuple in $M_{x_n}$, moving each active entry by $i_{u,x_n}$. Force root entries to have their $\\pi$ values. An infinite path gives a realization by repetition and finite satisfaction. The search tree is well-founded by the alternatives in SH03.\n"
+      ],
+      [
+        58,
+        59,
+        "With the exception, choose $D$ above the whole search rank in $V_L$. On $b$ use $I_{0y}(D)$ plus a decreasing allowance from the ill-founded limit. More explicitly, on cofinal successive checkpoints $d_m$ choose ordinals $\\epsilon_m$ with $I_{d_m,d_{m+1}}(\\epsilon_m)>\\epsilon_{m+1}$ by representing a descent. Start at the root by domination, since each iteration map is cofinal on ordinals by bounding the ranges of representing functions. From $d_m$ up to but excluding $d_{m+1}$ take allowance $\\omega\\cdot I_{d_m,y}(\\epsilon_m)$ plus the finite number of unpreserved edges still to occur before that next checkpoint. These allowances have the required strict drops. Off $b$ before the first selected edge, carry the allowance and base from the last common point by the iteration map. This point exists by closedness of the two chains. At the first selected edge the search rank is strictly below the moved base. This supplies the inequalities even when divergence occurs at a preserved edge.\n"
+      ],
+      [
+        64,
+        65,
+        "An internal linear iteration on a transitive ZFC model $P$ containing all reals has a well-founded limit in the following bounded situation. Its length is countable and all successive extenders belong to the current model below the carried image of an inaccessible $v\\in P$. For otherwise an external descending sequence could be confined to the iteration of an initial rank $V_\\gamma^P$ with $\\gamma>v+\\omega$. Choose $\\gamma$ a limit above an initial ordinal dominating the first entry, using cofinality as in SH04. The restricted ultrapowers give precisely the images of that rank, by changing functions off their large truth sets. The restricted limit is obtained by representatives. Collapse a countable hull of this restricted iteration, with its descent. Its countable transitive models, maps, extenders and descent all belong to $P$ with enumerations, since a real codes the entire countable well-founded data. The uncollapse of the initial small model into $V_\\gamma^P$ exists externally. The search tree for such an embedding with the marked bound has a branch internally in $P$. In $P$ realize this countable linear iteration coherently into that rank. At each step the image extender below $v$ has all the countable tests there, and the tests of the countable source have one simultaneous assignment. Evaluation on that assignment extends the realization. At limits use representatives. This contradicts the explicit descent. This argument uses satisfaction in a set rank at the first step, so requires no assumption about external cofinality of the height of $P$.\n"
+      ],
+      [
+        66,
+        73,
+        "A second detail concerns an extender $F$ in a transitive model $R\\in P$ where $P$ and $R$ agree through $V_{\\kappa+\\omega}$ and $\\kappa=\\operatorname{crit}(F)$. Suppose $R$ sees $F$ as an extender. In $P$, projection, normality and completeness of each entry use the common small sets. For simultaneous tests $(a_n,X_n)$ in $P$, the sequence of critical subsets and the order pattern of all the seed coordinates are in $R$. The actual seed list might be missing there. In the well-founded internal ultrapower of $R$, seek an ordered assignment for that pattern meeting the image sets. The actual seeds give an external branch through this search tree. An internal branch exists by absoluteness, so elementarity gives the assignment in $R$. Its low rank puts it in $P$. Thus $P$ itself recognizes the extender.\n"
+      ],
+      [
+        80,
+        81,
+        "These heights strictly increase in $j$. They decrease by one when a later update recuts column $j$. This finite reserve uses the extra room in SH02. Agreement through $h$ for two maps means that their domains have the same $V_h$, they agree on its elements and on $h$, and the two targets have the same rank up to the common image of $h$. The named ordinal can throughout be included by carrying its image as one additional parameter, since the root commutation already prescribes its value in any final realization.\n"
+      ],
+      [
+        88,
+        89,
+        "For the next lemma we require no elementarity of a map between entire rows. In particular later recuts can lose earlier pairwise agreements away from the last column. Here are two structural facts about these rules.\n"
+      ],
+      [
+        96,
+        97,
+        "Second, if $d$ survives to the next tree successor $a+1$, the new edge is internal to $P_d$ below $v_d$. Only $d<a$ needs checking. Here $h=d$. Inside $P_a$, the small recut $P'_a$ has a membership code on $V_r$, hence coded by a subset of $V_r$. For a limit base one uses ordinary pairing. For finitely many successor steps above a limit, recursively code two subsets by tagging their entries with one of two disjoint tags of the preceding rank. These give uniform injections of pairs into the same rank, including codes with distinguished points. The preceding inclusion puts the code in $P_d$. Decoding gives $P'_a\\in P_d$ and size there below $v_d$, since $r<v_d$ and $v_d$ is inaccessible. Its extender has rank below $v_d$ and is recognized there by SH05. With all reals present, SH05 thus handles the preserved direct limits. An ordinary single internal ultrapower is well-founded even without all reals. Each bounded piece has its ranking internally.\n"
+      ],
+      [
+        104,
+        105,
+        "Take a countable elementary hull of this configuration, including an explicit descending list, and collapse. The source data are fixed and the root rank embedding composes with uncollapse. We can assume the whole configuration countable. This reduction does not require all reals in the collapsed models.\n"
+      ],
+      [
+        110,
+        111,
+        "Use as its marked cut and source map $s_j^a(v_j^a)$ and $s_j^a\\pi_j^a$. Require agreement of $s_j^a$ and $s_a$ through $\\pi_a(h_j(a))$ for $j<a$. Each $u$ is inaccessible in the corresponding $Q$. The diagonal $s_a$ belongs to $Q_a$, and all these new models contain all reals. Start by embedding the countable initial $P_0$ into a true inaccessible rank, in a still higher inaccessible rank $Q_0$.\n"
+      ],
+      [
+        112,
+        113,
+        "At a successor $a+1$ keep the same columns. If the old exit was recut, take in $Q_a$ a hull in $V_{u_a}^{Q_a}$ generated by the whole $V_{s_a(r)}$, its height, $s_a(\\eta)$ and $s_a\\restriction V_\\eta^{P_a}$. Include the countable uncollapse $u$ from the old recut as well. The restriction is in this rank since its range is bounded by $s_a(\\eta)$ and the old configuration is countable. With hull uncollapse $w$ take\n"
+      ],
+      [
+        116,
+        117,
+        "This is internal to the new exit. The graph of the restricted $s_a$ was included as an element and its countable domain is fixed. The new uncollapse has the required size and identity properties. The new source map composes under $w$ to the old one. For recut intermediate $j$, apply $s'_a$ to $R_j$ and its inaccessible list. Take the new column at the image of $\\eta_j^1$, with $u_j$ the image of $\\eta_j^0$, and $s_j$ the restriction of $s'_a$ to $P_j^{a+1}$. The shifted infinite list gives the required array. Agreement follows by applying $s'_a$ to the equality of the two relevant ranks. Earlier frozen agreements hold because $w$ fixes the whole rank at $s_a(r)$. All such models contain all reals by the agreement.\n"
+      ],
+      [
+        120,
+        121,
+        "The mixed shift on the $s$ maps now gives a tentative new diagonal into the cut at the image of $u_d^{a+1}$. It agrees with the exit through the required height by SH03. Replace this map by one internal to the new diagonal model, using the search tree of partial elementary maps. Preserve its low restriction, its value at the low height and the value on $v_{a+1}$, and impose the finite commitments described below. The low restriction belongs to the target. The exit map $s'_a$ was internal and its graph on this countable domain, with values below the image height, has rank bounded by that height plus finitely many steps. Agreement extends past this bound by the spare $\\omega$ at the exit. Thus the external shift is a branch through a tree in the target. The internal branch keeps the required row equalities.\n"
+      ],
+      [
+        124,
+        125,
+        "For the limit replacement preserve agreement through the last frozen column's height, again its endpoint, the value of $v$, and the finite commitments. Indeed the settled lower column maps agree with every sufficiently late diagonal on that domain. The two sets of branch maps eventually fix these ranks, by the critical point argument in SH06 on both sides. The low restriction is in the new model since it comes from a sufficiently late internal diagonal below the fixed critical bound. For the recut columns apply the resulting internal $s$ to the array in the old limit exactly as at successors. This gives the second array through $t$.\n"
+      ],
+      [
+        126,
+        127,
+        "Finally in $Q_t$ the map $s_t$ and the countable source test sequence of the failed ultrapower are available. The latter is hereditarily countable. For descending terms take the critical truth sets for each consecutive descent on the union of its two seeds. Their images by $s_t$ are the same as by $s_j^t$ on the predecessor, by agreement. In $Q_t$ choose one assignment meeting every image test for $s_t(F)$. Evaluating the images of the original functions under $s_j^t$ on that assignment gives an actual infinite descent in the well-founded predecessor target. This contradiction proves the claim.\n"
+      ],
+      [
+        143,
+        144,
+        "among those above the marked cut. Collapse an elementary hull of that rank generated by the entire $V_z$, its height, the source map and the marked cut. It fixes $V_z$ and $z$. The collapsed model $R_j$ has an internal map from $M_j$, agrees with the current exit through the required new height, and retains at least\n"
+      ],
+      [
+        149,
+        150,
+        "These separate witnesses can be chosen as a package in $P_a$. The domain is countable there, and the tests are set satisfaction, actual rank agreement with the internal $\\pi_a$ and the indicated bounds. Each test has a witness there, so Choice suffices. Within each package model retain a segment at the inaccessible with index $\\omega^2\\cdot\\pi'_j(\\theta_j)+\\omega\\cdot c(j,t)+1$, and record the next countably many cuts. This yields the required column and the array of SH06. All calculations on the countable source, including the finite numbers $c(j,t)$, use hereditarily countable data.\n"
+      ],
+      [
+        151,
+        152,
+        "If $h<a$ cut the exit itself at the inaccessible with index $\\omega^2\\cdot\\pi_a(\\theta_a)+\\omega\\cdot c(a,a)$ above $v_a$. Take the hull there generated by the full $V_r$ of SH06, the height $r$, the internal exit map, its mark and the package. The package lies in that rank since the candidates have ranks below $v_a$ and the list is countable. Collapse everything together. This fixes the smaller frozen agreements and transfers all the new internal agreements by elementarity. The exit now has the required off-diagonal reserve since $c(a,t)=c(a,a)-1$. If $h=a$ just retain the old exit.\n"
+      ],
+      [
+        153,
+        154,
+        "Form the diagonal ultrapower. As in SH07, use the current model for an internal step or for a predecessor present in the exit as a set. For an earlier frozen predecessor use SH07 through the preceding row and, when recutting, the seed uncollapse fixing the critical tests. This proves well-foundedness. The tentative shift of the source maps is elementary by SH03. Obtain an internal replacement as in SH07, preserving the agreement through $h_a(t)$, the endpoint, the finite commitments now for the $M_j$, and the value on $i_{dt}(\\theta_d)$. The low agreement suffices since every earlier required height is smaller. For the reserve, when the edge is preserved the predecessor still has its full diagonal block and carries it by the ultrapower. Otherwise $\\theta_t<i_{dt}(\\theta_d)$, giving the entire $\\omega^2$ block at the smaller ordinal even from the off-diagonal bound. Nonincrease on a preserved edge suffices for the first case.\n"
+      ],
+      [
+        155,
+        156,
+        "At a limit $t$, the diagonal is the well-founded direct limit on the preserved tail by SH05–06. The marked cut and the indicated inaccessible bounds transfer along it. The tentative map is defined by eventual commutation as in SH07. Its value on $\\theta_t$ is at most the image of a sufficiently late diagonal value on $\\theta_j$ by the inequalities in SH04. Require its exact value in the internal replacement.\n"
+      ],
+      [
+        157,
+        158,
+        "For each $j<t$, after column $j$ has settled strictly before $t$, its previous required height is $h_j(t)$ for $j\\le h$ and $h_j(t)+1$ otherwise, where $h=p(t)-1$. All sufficiently late diagonal models and maps agree there with the settled column. Late edges fix those ranks. Thus the tentative map has these agreements as well, and its restriction for the last frozen column is available internally as in SH07. For $j>h$ perform the same individual hull calculation on the settled column as at successors. The spare height again transfers the code to the limit. The tentative diagonal map itself may be external. Use **one** search tree in the limit model for both its replacement and the candidate package. Enumerate the countable source and the recut indices. At finite steps specify finitely many map values and whole individual candidates in the rank below the new marked cut. Check elementarity on each specified tuple by set satisfaction, test each assigned candidate's internal assertions and compare its required height, corresponding rank and all relevant assigned low values with the proposed map as they appear. Include the frozen restriction, finite commitments and value on $\\theta_t$. These are tests on a set. The external witnesses give a branch. An internal branch supplies the whole row, with the intermediate segments chosen as before. This proves the row construction at every index.\n"
+      ],
+      [
+        169,
+        170,
+        "I found no missing Martin–Steel hypothesis for Hstep or Hhistory. The extra room used above comes from inaccessible supports, strict jumps and finite repetitions. It makes recutting explicit without extracting delicate successor subscripts from the transcription. The existence of unboundedly many inaccessibles in the auxiliary forcing universe can be arranged as in SH02. No uniqueness of well-founded branches, general strategy for arbitrary trees or uncountable extension of Theorem 4.3 was used. This local reconstruction is an additional mathematical check and leaves the literature citation in the manuscript unchanged.\n\nCheck completed on 24 December 2026 at 04:12:15 UTC.\n"
+      ]
+    ]
+  }
+}

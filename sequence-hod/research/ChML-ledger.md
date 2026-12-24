@@ -1,0 +1,13 @@
+# Measurable limits and elementary ranks
+
+[The manuscript](../manuscript/sequence-hod.pdf) · [Claim inventory](../verification/CLAIMS.md) · [Author checks](../verification/AUTHOR.md)
+
+| Claim | Location and assertion | Hypotheses, application and consumers |
+| --- | --- | --- |
+| ChML01 | ChML:compare, disappearance | D:record and D:iteration give normal measures in the indicated extensions. A transported regressive labeling followed by the supremum within one spaced fiber would make two distinct points have the same predecessor bound above it. Thus the lower part of the domain is null. This replaces the spacing test of D:compare. |
+| ChML02 | ChML:compare, single model | D:compare uses only that disappearance, agreement below the critical point and growth of disagreement ordinals. Use the same domain for a union of record families in D:unanimity. Restrict labels on initial segments and include them in the high ranks. D:hierarchy consumes signs, not labels. Used for the domain in ChML:main. |
+| ChML03 | ChML:main, abundance | ChLow:measure and ChLow:limits apply with a fixed class formula relativized to the common ground, including its set parameters. Iterating set bounds for a definable family gives club many closure points. Use diagonal closure for the derivative family. This supplies the chosen limit point. |
+| ChML04 | ChML:main, simultaneous domain | First failure of derivative membership is a successor. Each exit label is regressive and the fiber is spaced. Shift by two, reserving two labels for isolated diagonal points and the final point. Apply ChML02 once. |
+| ChML05 | ChML:main, cuts | In the induction take the first eligible higher point above both the bound and the derivative index. This forces its first exit, so the domain contains it. The isolated diagonal points are cofinal. Cut at the chosen measurable and at a larger inaccessible. All normality and derivative tests below each cut are absolute. No Mitchell order conclusion follows. |
+| ChML06 | ChUS:stage and ChUS:critical in [the supplementary note](ChU-segments.md) | ChLow:stages, L:code and the deletion maps supply simultaneous fixed stages by reflecting the fixed finite list and taking closure points for the prescribed maps. The elementary cuts concern satisfaction for sets, with the shifts taken outside the choice rank. |
+| ChML07 | ChUS:segments and ChUS:lists | Use the fixed stages and critical points from ChML06 to restrict elementarity. Test lists and clubs in the indicated set model. The external cofinal sequence is not required to be internal. These conclusions are supplementary and are not used for ChML:main. |
