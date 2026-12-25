@@ -1,0 +1,18 @@
+# Findings and changes · 0.1.0
+
+Author checks through 19 December 2026. No independent referee or external objection is recorded for this project. The historical [A1–A5 and F1 records](HISTORY.md) remain available. Current consumers use [C01–C14](CLAIMS.md) and [S0–S7](SOURCES.md). A missing formal proof, an outstanding source check and a demonstrated flaw are distinct statuses.
+
+| ID | Affected version and issue | Disposition and consequences |
+| --- | --- | --- |
+| F01 | The [18 December draft](../research/before-transfer.tex) states the whole realization. Its last section describes an assembly with stronger premises. | Resolved for reporting. Version 0.1.0 keeps Theorem 1 as a proposal and states Theorem 13 separately. The title concerns both. The abstract, introduction, §7 and project brief identify the scope. Only C13 and its dependencies receive the completion claim. |
+| F02 | The formal thinness conclusion in E4 and E17 is on tuple codes. The original chart paragraph in C03 was brief. | Expanded Proposition 3. Disjoint neighborhoods give a product chart and the Cantor construction stays inside it. Checked on paper for PP2. No formal Vietoris assertion. |
+| F03 | A5 asked whether analytic separation, category and nonuniform choices in the refinement count had supporting arguments. | C10 uses the Baire property and explicit Cantor avoidance. The current §5 supplies the category proof, and E15–E16 prove it in Lean. C13 uses orbit choices only for cardinality. The distinction between a joint diagonal record and individual coordinate orbits is explicit. |
+| F04 | A2, G1–G3. The grid alone has a recognized crossing locus. This does not recover the grid from X. | Open for PP1. Check seam endpoints, apex branch numbers, accumulation, the components off the grid and directional labels. Complete the dimension and local connectedness applications in S2 and S6. |
+| F05 | A3–A4, G4. Null disks need not lie in a null family of rectangles. | The uniformity argument in C08 treats a recurring long gap separately. E14 checks the exterior extension under star control. Still open for PP1 are the cell hypotheses, ambient corrections, planar source applications and endpoint conditions in C07–C09. |
+| F06 | Historical F1b. Matching stopped cuts in isolation loses comparison with a continuing path. | The later drafts retain the actual child prefixes beyond every stopping and splitting node. This addresses the missing datum. The Borel case split, completion and incidence conversion in C11 still need verification. |
+| F07 | Historical F1 and F1a. Separate extensions of individual paths need not agree on ancestors. | Lemma 12 makes a single finite extension. E18–E20 prove the one-request step under explicit assumptions at `a77f5ea`. The actual tree hypotheses, initial match, inverse and limiting automorphism remain open for PP1. |
+| F08 | C14 uses finite motions followed by a correction fixing selected circles and ordinary points. | Open for PP1. Verify countable refinement over every joint record orbit with the same ambient stabilizer, including empty grid data and repeated entries. PP2 takes the refinement as a premise. |
+
+## Assembly check
+
+The review of the 0.1.0 text follows C02, C03, C04 and C10 into C13. The hypotheses are quantified at a fixed positive k. They supply the two estimates for the same tuple action and the same equivalence of complements. The tuple upper bound applies to injective tuples because taking the range of a tuple is equivariant. No part uses the unqualified geometric or configuration inputs in S2–S7. The remaining open rows affect PP1. No earlier review is being attributed to the new theorem.

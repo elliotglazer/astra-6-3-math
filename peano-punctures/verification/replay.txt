@@ -1,0 +1,32 @@
+Building local Lean modules from source.
+64 declarations matched the axiom report.
+Kernel replay passed for PeanoPunctures.Analytic
+Kernel replay passed for PeanoPunctures.Assembly
+Kernel replay passed for PeanoPunctures.Attachments
+Kernel replay passed for PeanoPunctures.Avoidance
+Kernel replay passed for PeanoPunctures.BackForth
+Kernel replay passed for PeanoPunctures.Boundary
+Kernel replay passed for PeanoPunctures.Branches
+Kernel replay passed for PeanoPunctures.CantorAxis
+Kernel replay passed for PeanoPunctures.Category
+Kernel replay passed for PeanoPunctures.Colors
+Kernel replay passed for PeanoPunctures.Configurations
+Kernel replay passed for PeanoPunctures.Cut
+Kernel replay passed for PeanoPunctures.Descent
+Kernel replay passed for PeanoPunctures.Embedding
+Kernel replay passed for PeanoPunctures.Enlargement
+Kernel replay passed for PeanoPunctures.Extension
+Kernel replay passed for PeanoPunctures.Gaps
+Kernel replay passed for PeanoPunctures.Orbits
+Kernel replay passed for PeanoPunctures.Paths
+Kernel replay passed for PeanoPunctures.Recognition
+Kernel replay passed for PeanoPunctures.Records
+Kernel replay passed for PeanoPunctures.Rectangles
+Kernel replay passed for PeanoPunctures.Refinement
+Kernel replay passed for PeanoPunctures.Segments
+Kernel replay passed for PeanoPunctures.Simultaneous
+Kernel replay passed for PeanoPunctures.Spectrum
+Kernel replay passed for PeanoPunctures.Split
+Kernel replay passed for PeanoPunctures.Square
+Kernel replay passed for PeanoPunctures.Stabilized
+Kernel replay passed for PeanoPunctures.Survivors
