@@ -1,0 +1,1189 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage[expansion=false]{microtype}
+\usepackage{graphicx,booktabs,tabularx}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\date{December 20, 2026. Version 0.3.0}
+\thanks{AI-assisted research draft prepared from a supplied manuscript.
+The research guide records dependencies and the limits of the checks.}
+\usepackage[letterpaper,textwidth=6in,textheight=9.15in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\THuge}{T_{\rm H}}
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\A}{\mathcal A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\lb}{\operatorname{lb}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\RFN}{\mathsf{RFN}}
+\newcommand{\rep}{\operatorname{Rep}}
+\begin{document}
+\title[Indecomposable generators in Laver tables]{Indecomposable generators in Laver tables}
+\begin{abstract}
+Circle each nonconstant row in a Laver table whose image is
+maximal among proper singly generated subalgebras.
+Even $33$ consecutive circles, anywhere in the table, force its
+level to exceed the first level where row one has period $32$.
+Can we find arbitrarily long strings of circles? Over Peano
+arithmetic this is equivalent to the Laver table principle.
+Assuming Hu's comparison, it says that $\ZFC$ with a separate $n$-huge
+cardinal axiom for each standard $n\ge1$ proves no false
+$\Sigma^0_1$ sentence.
+
+Positive density on arbitrarily long intervals already suffices.
+A single pass through the row periods finds the circled labels
+and gives a canonical factorization of nonconstant endomorphisms.
+We also verify the dyadic twin conjecture for targets below $2^{32}$.
+\end{abstract}
+\maketitle
+\noindent\emph{Reading order.} Sections 1--2 give the algebraic
+criterion and its applications to intervals. Section 3 supplies
+the shifted bound for the diagonal paper. Later sections use
+the companion on dyadic twins. The bounds in this paper precede
+the extension to targets below $2^{64}$ in the paper on column fifteen.
+
+\section{Which generators are indecomposable?}
+
+Use residues $0,\ldots,2^m-1$ in the Laver table $A_m$, ordering
+zero last. Thus $a*1=a+1$ modulo $2^m$ and
+$a*(b*c)=(a*b)*(a*c)$. Put $L_a(x)=a*x$ and let $R_m(a)$
+be the base two logarithm of the period of row $a$.
+Every endomorphism is some $L_a$, since $1$ generates and
+$L_a(1)=a+1$. Its image is $\langle a+1\rangle$.
+
+Restrict attention to $1\le a\le 2^m-2$. We call $a$ an
+\emph{atom} if the generator $a+1$ does not occur in any row
+$u$ with $0<u<a$. Equivalently $\langle a+1\rangle$ is maximal
+among the proper singly generated subalgebras. Indeed $a+1$
+is the least element of its image, and inclusion is tested by
+membership of the generator. We exclude the identity and the
+constant map.
+
+\begin{theorem}[Classification]\label{class}
+For $m\ge2$ start at $u=1$. After listing $u$, take as the next
+atom the first $a>u$ in the label range with
+\[
+                         R_m(a)>v_2(u).
+\]
+Stop if there is none. The labels from $u$ up to but excluding
+the next atom correspond exactly to the initial consecutive entries
+$u+1,u+2,\ldots$ in row $u$, stopping before zero.
+\end{theorem}
+
+Thus a question about the inclusion order of row images requires
+just one comparison per row. In $A_4$ the atoms are $1,2,3,4,8$.
+Row $4$ starts with $5,6,7,8$ and accounts for the interval
+$[4,8)$. Row $8$ accounts for all the remaining labels.
+
+\subsection{Finite identities}
+We recall the facts used below \cite[\S\S2--3]{B},
+\cite[\S\S3--4]{DJ}. A period increases strictly from $a+1$
+to zero. Its length is a power of two. Reduction is a homomorphism
+and on lifting one level the period stays constant or doubles.
+In $A_m$ let $v$ be the valuation at two, with $v(0)=m$, and put
+\[
+ J_a(i)=v(a*2^i)=\max\{h\le m:R_h(a)\le i\}.
+\]
+The last equality follows by reduction. We allow $A_0$.
+A value $h<m$ of $J_a$ is called a hit. These are exactly the
+levels $h$ at which $R_{h+1}(a)>R_h(a)$. The map $J_a$ is
+strictly increasing up to saturation, fixes the indices below
+$v(a)$ and moves each subsequent index below $m$ strictly up.
+Indeed only row zero has full period at a positive level.
+In particular $R_m(a)\ge v(a)$.
+We use
+\begin{align}
+ a\circ b&=a*(b+1)-1,\quad L_{a\circ b}=L_aL_b,\quad
+ R_m(a\circ b)=R_{R_m(a)}(b),\label{comp}\\
+ v(a*b)&=J_a(v(b)),\qquad J_{a*b}J_a=J_aJ_b,\qquad
+ J_{a\circ b}=J_aJ_b.\label{ld}
+\end{align}
+The endomorphisms agree on $1$, and $L_a$ identifies inputs
+exactly modulo $2^{R_m(a)}$. This gives \eqref{comp}.
+Reduction and left distributivity give \eqref{ld}.
+In particular $J_{a+1}J_a=J_aJ_1$.
+
+\begin{proof}[Proof of Theorem~\ref{class}]
+Let $d(a)$ be the largest $v(u)$ over $0<u\le a$ whose row
+contains $a+1$. For $a>1$ we claim
+\begin{equation}\label{rec}
+ \begin{aligned}
+ a\text{ is an atom}&\ \Longleftrightarrow\ R_m(a)>d(a-1),\\
+ d(a)&=
+ \begin{cases}
+ v(a)&\text{if $a$ is an atom},\\
+ d(a-1)&\text{otherwise}.
+ \end{cases}
+ \end{aligned}
+\end{equation}
+Suppose $a+1=u*z$ with $0<u<a$, taking $z$ in the first
+period. The preceding entry $x=u*(z-1)$ satisfies
+\[
+                   u<x\le a,\qquad x*(u+1)=a+1.
+\]
+Choosing $u$ largest forces $x=a$. Since $a*(u+1)=a*1$,
+we have $R_m(a)\le v(u)\le d(a-1)$.
+
+Conversely, if $R_m(a)\le d(a-1)$, choose $w$ attaining $d(a-1)$.
+The entry after $a$ in row $w$ is $a*(w+1)=a+1$. This proves
+the equivalence and gives $d(a)\ge d(a-1)$ in the nonatom case.
+For the opposite inequality, $v(a)\le R_m(a)\le d(a-1)$.
+If some witness $u<a$ has $s=v(u)>d(a-1)$, take its preceding
+entry $x$ as above. Since $a=x\circ u$,
+\[
+                    R_{R_m(x)}(u)=R_m(a)<s.
+\]
+But $R_s(u)=s$, so $R_m(x)<s$. Hence $x*(u+1)=x+1$ and
+$x=a$, contradicting the definition of $d(a-1)$.
+
+Now $d(1)=0$, and after an atom $u$ the value stays $v(u)$
+until the next atom. In row $u$ the successor of an entry $y$
+is $y+1$ precisely when $R_m(y)\le v(u)$, within the stated
+range. This proves the last assertion as well.
+\end{proof}
+
+\begin{corollary}[Binary prefixes and factorization]\label{prefix}
+A label $a$ is an atom if and only if for each proper positive
+binary prefix $u$ of $a$ one has
+\[
+                     \max_{u<j\le a} R_m(j)>v(u).
+\]
+Here a prefix deletes zero or more low set bits without shifting
+the remaining bits. All powers of two in range are atoms.
+Every nonconstant, nonidentity $L_a$ has a canonical expression
+as a product of at most $\wt(a)$ atomic maps, where $\wt$ counts
+set bits. Their valuations strictly decrease.
+\end{corollary}
+\begin{proof}
+A failed test puts $a+1$ in row $u$ by the consecutive run.
+Conversely let $u$ be the last atom at or before $a$ and put
+$b=a-u$. Then $a=u\circ b$ and $0\le b<2^{v(u)}$.
+For the inequality put $s=v(u)$. A run of $2^s+1$ entries
+would give $u*(2^s+1)=u+2^s+1$, impossible modulo $2^{s+1}$
+since row $2^s$ there has period $2^s$. Thus if $u<a$ it is
+a proper prefix failing the test. Recurse on $b$ when positive.
+Each step removes an initial group of set bits and all remaining
+ones lie below $s$.
+\end{proof}
+
+The expression is canonical by the choice of the last atom at
+each step. General products need not be unique. For example
+$1\circ1=2\circ1=11$ in $A_4$. Our definition of indecomposability
+excludes a factorization with a strictly larger proper image on
+the left. Redundant right factors are always possible.
+
+\section{How long can a run of atoms be?}
+
+Write $\mathcal I_m$ for the set of atoms. Membership persists
+on increasing $m$, by reduction. In formulas involving all levels
+we let $J_a(i)$ denote the supremum of its truncated values,
+possibly infinite. Corollary~\ref{prefix} gives a birth time
+formula. Once $a+1<2^m$,
+\[
+ a\in\mathcal I_m\quad\Longleftrightarrow\quad
+ m>\max_{u}\ \min_{u<j\le a}J_j(v(u)),
+\]
+where $u$ runs over the proper positive prefixes and the empty
+maximum is zero. In particular $2^s+1$ becomes an atom precisely
+when $R_m(2^s+1)>s$. The row responsible for the birth of a
+general atom can be an earlier one.
+
+Let $Q(s)$ denote the least level at which $R_m(1)\ge s$,
+or infinity if there is none. Write $\LT$ for the unboundedness
+of the first-row periods. The following argument uses Hu's
+insertion formula \cite[Lemma~10.2]{H}, proved in \cite[\S2]{T}. For a power of two $s$
+dividing $t$, $0\le t\le m$, $2^t\mid V$ and $C=V+2^t-1$,
+\begin{equation}\label{ins}
+ R_m(C)\le s\ \Longrightarrow\
+ \begin{cases}
+ V*z=V+z & (1\le z\le 2^t),\\
+ J_V(t+i)=J_C(i)&(i\ge0),\\
+ R_m(V)=t+R_m(C).
+ \end{cases}
+\end{equation}
+In the second line use the block formula of that lemma on
+multiples of $2^t$, extending by periodicity.
+
+\begin{lemma}[A missing digit]\label{miss}
+Suppose $s\ge2$ is a power of two, $D=2^s$ and $m<Q(s)$.
+In base $D$, no atom can have digit $1$ strictly above its
+lowest nonzero digit. Also the only possible atom congruent to
+$1$ modulo $D$ is $1$ itself.
+\end{lemma}
+\begin{proof}
+Let $s\mid t$, $0\le t<m$, and put $V=H+2^t$ with
+$2^{t+s}\mid H$, $0\le H<2^m$. We claim $R_m(C)<s$ for
+$C=V+2^t-1$. Otherwise take the first level $e\le m$ with
+$R_e(C)=s$. We have $e>t$ since $C$ has $t$ low ones.
+By \eqref{ins}, $R_e(V)=t+s$ and $V*2^t=V+2^t$.
+Writing $U=V-1$, in $A_e$ we obtain
+\[
+             U*2=V*V=V*2^t=C+1,\qquad C=U\circ1.
+\]
+By \eqref{comp}, $s=R_e(C)\le R_e(1)$, impossible.
+If $0<l<2^t$, insertion at $m$ now gives $V+l=V\circ l$.
+For $t=0$ and $H>0$, $R_m(H+1)<s\le v(H)$ gives
+$H*2=H+2$. Both are proper witnesses.
+\end{proof}
+
+In fact the digit test has a stronger form. If an atom has
+a digit $u>0$ strictly above the lowest nonzero digit in base
+$2^s$, where $s$ is a power of two, then
+\[
+                             R_s(u-1)\le R_m(1).
+\]
+Indeed put $V=H+u2^t$ in the same proof. If $R_m(C)<s$
+insertion rules the label out. At the first level $e$ with
+$R_e(C)=s$ the full block formula gives
+$V*V=V*(u2^t)=C*u$. Thus $(V-1)\circ1=C\circ(u-1)$ at
+that level, and taking ranks proves the assertion.
+
+\begin{theorem}[Intervals and reflection]\label{reflection}
+The following are equivalent over $\PA$.
+\begin{enumerate}
+\item $\LT$.
+\item Every initial interval $[1,L]$ consists of atoms at some level.
+\item There are arbitrarily long intervals consisting of atoms.
+\item For some positive rational $\delta$, arbitrarily long
+intervals $I$ satisfy $|I\cap\mathcal I_m|\ge\delta |I|$
+at some level $m$.
+\item For every integer $d\ge2$, arbitrarily long intervals $I$
+satisfy $|I\cap\mathcal I_m|^d\ge |I|^{d-1}$ at some level.
+\end{enumerate}
+Assuming Hu's comparison theorem, each is equivalent to uniform arithmetical $\Sigma^0_1$ reflection
+for $\THuge$, the theory $\ZFC$ with a separate axiom asserting
+the existence of an $n$-huge cardinal for each $n\ge1$.
+\end{theorem}
+
+\begin{proof}
+Assuming $\LT$, all fixed positive labels have unbounded ranks.
+Indeed if $R_m(a)\ge Q(k)$, then
+\[
+ J_{a+1}(k-1)\le J_{a+1}(J_a(k-1))=J_a(J_1(k-1))<m
+\]
+since $J_1(k-1)=Q(k)-1$. Induct on $a$, taking $m$ sufficiently
+large. Taking all the ranks through $L$ larger than $\log_2 L$
+gives (2) by Theorem~\ref{class}. The implications down to (5)
+are immediate.
+
+If $\LT$ fails, fix $s,D$ as in Lemma~\ref{miss} with
+$Q(s)=\infty$. In an aligned interval of length $D^k$ the
+bottom $k$ digits give at most
+\begin{equation}\label{count}
+                  1+\sum_{j=1}^k (D-1)^j
+\end{equation}
+possibilities for an atom. Choose the lowest nonzero digit,
+if any. It has $D-1$ choices, and each higher digit in the
+variable part also has at most $D-1$ choices.
+Every interval of length $D^{k-1}<L\le D^k$ meets at most two
+such blocks. Thus, uniformly in $m$ and the location,
+\[
+                |I\cap\mathcal I_m|\ll_s L^{\log_D(D-1)}.
+\]
+For the integer version choose $d$ with $(D-1)^d<D^{d-1}$.
+The two-block estimate contradicts (5) for all sufficiently
+large $k$ by a geometric progression. This proof uses only
+finite inductions and integer comparisons. For the last assertion
+apply Hu's Theorem~A \cite{H}.
+\end{proof}
+
+\begin{corollary}[Least levels]\label{least}
+Let $B(L)$ be the least level with $L$ consecutive atoms anywhere.
+For every integer $s\ge2$ we have $B(2^s+1)\ge Q(s)+1$.
+Assuming $\LT$ and Hu's domination theorem, $B(L)$ eventually
+exceeds every $\THuge$-provably
+total function of $L$.
+\end{corollary}
+\begin{proof}
+Every such interval contains some $H+1>1$ with $2^s\mid H$.
+Atomicity forces $R_m(H+1)>v(H)\ge s$, since otherwise
+$H*2=H+2$. At the first level $e<m$ with $R_e(H+1)=s$
+we have $H*2=(H+1)*(H+1)=H+2$, hence
+$H+1=H\circ1$. Thus $R_e(1)\ge s$. For the second assertion
+choose the largest integer $s$ with $2^s<L$. Then $L\le2^{2s}$.
+Apply \cite[Theorem~B and Corollary~18.3]{H} to the program
+$s\mapsto\max_{i\le 2^{2s}}g(i)$ for the given program $g$.
+\end{proof}
+
+For example, even a run of $33$ indecomposable generators
+forces the level to exceed $Q(5)$, the first level at which
+row $1$ has period $32$. The universal twin
+conjecture below is $\Pi^0_1$. The reflection assertion concerns
+the existence of arbitrarily large finite configurations.
+
+\section{A longer interval of bounded rank}
+
+The usual square estimate at a square scale $p=2^{2^j}$
+controls an adjusted mixed digit through $p^2$ levels
+\cite[Theorem~7.2]{D}, \cite[Lemma~11.1]{H}.
+We give a longer bound with one exception. The unshifted case
+$p=256$ is closely related to the estimate in Appendix E of
+\cite{Q}. We use the growth argument of its Appendix A, and
+give the proof with finite tables, arbitrary shifts, and a
+non-strict endpoint throughout.
+
+\begin{theorem}\label{long}
+Let $p=256$. Suppose $p\mid t$ and
+\[
+ C\equiv 2^t x+2^t-1\pmod {2^{t+p}},\qquad 1\le x\le 2^p-3.
+\]
+Then
+\[
+                         J_C(p)\ge t+p^p .
+\]
+Equivalently $R_{t+p^p}(C)\le p$, with arbitrary higher bits.
+The exclusion of $2^p-2$ is necessary even at $t=0$.
+\end{theorem}
+
+We detail the proof since the endpoint, and the distinction
+between $t$ and $t+1$, matter in the application. We may start
+in an arbitrarily large finite table and truncate. All lower
+bounds below are capped at the working level, and an argument
+at a saturated input gives saturation.
+
+\subsection{Triples}
+A triple $(\alpha,\beta,d)$ is witnessed by a row $w$ with
+$v(w)=\alpha$, $J_w(\alpha)=\beta$, $J_w(\beta)=d$.
+Application by $L_z$ carries the triple to the triple of its
+three images under $J_z$, by \eqref{ld}. Write $E_t=2^t-1$.
+For $p\mid t$ we have $J_{E_t}(i)=t+i$ for $0\le i\le p$
+by \cite[Lemma~10.1]{H}, also with $t=0$. For the finite
+proofs of translation, the zero-bit rule, the square bound and the
+chain of triples below see \cite[\S3]{G}.
+Thus any required row $w$ on the initial indices can be translated
+by taking $E_t*w$, with action $t+i\mapsto t+J_w(i)$ whenever
+$i,J_w(i)\le p$.
+
+We need triples whose intervals $[\alpha,\beta]$ cover
+$[4,p-1]$, with $\alpha\ge4$ and $d\le p$. On
+$[\sqrt p,p-1]$ take Hu's chain ending at $p$
+\cite[(11.1) and proof of Lemma~11.1]{H}, omitting the initial
+edge $[1,16]$. Adjoin $(4,16,256)$ from row $65520$.
+We also need $(1,4,16)$ from row $14$ and
+\[
+ J_1(0,1,2)=(1,2,4),\quad J_3(0,1,2)=(2,3,4),\quad
+ J_{13}(0,1,4)=(1,4,256),
+\]
+where we list several arguments together. These small data are
+included in the check at level $65536$ below.
+
+\subsection{Growth}
+For an unshifted row with $J_z(0)=t+1$ and $J_z(1)=t+b$,
+$b\ge2$, we have
+\begin{equation}\label{power}
+                      J_z(p)\ge t+\min(b,p)^p .
+\end{equation}
+The proof gives the same inequality through any number of steps
+$k\le p$, with exponent $k$ and argument $k$. It also holds with inputs $t,t+1,t+p$ in place of
+$0,1,p$. To see this, let $D$ be any row with $J_D(t)=t$.
+The gaps from $J_D(t+i)$ to $J_D(t+i+1)$, $0\le i<p$,
+are at least $J_D(t+1)-t$ up to truncation. Indeed translate
+the row $E_i$ by $t$ and apply $L_D$ to it. The resulting
+action sends $t,J_D(t+1)$ to those two endpoints, by
+\eqref{ld}. Strict increase proves the assertion. Consequently
+\[
+ J_D(t+j)\ge t+j(J_D(t+1)-t)\qquad (0\le j\le p).
+\]
+Now apply $L_z$ to $E_i$, or to its translate in the shifted
+case. The resulting row $D$ has valuation at least $t+1$, fixes $t$,
+and sends $t+1,t+b$ to the $i$th and $(i+1)$st outputs in the
+given list starting at $0$ or $t$. The linear inequality with
+$j=\min(b,p)$ multiplies the distance above $t$ by at least
+$j$ at each step. This proves \eqref{power}.
+
+\begin{lemma}\label{jump}
+Let $2\le r<p$, $v(K)=t+r$ and $J_K(t+r)\ge t+p$.
+Then $J_K(t+p)\ge t+p^p$.
+\end{lemma}
+\begin{proof}
+For $r=2,4$ use respectively row $1,13$ translated by $t$.
+Apply $L_K$ to this translated row. Its first two outputs at
+$t,t+1$ are $t+1,J_K(t+r)$. Its output at $J_K(t+r)$ is
+$J_K(t+4)$ or $J_K(t+256)$, respectively. Apply the shifted
+form of \eqref{power}.
+
+For $r=3$ take $Z=K*(E_t*3)$. Then
+$J_Z(t)=t+2$, $J_Z(t+1)=J_K(t+3)\ge t+p$ and
+$J_Z(t+2)=J_K(t+4)$. Put $Y=Z*(E_t*1)$. We have
+$v(Y)=t+2$ and $J_Y(t+2)=J_Z(t+1)$. The case $r=2$
+gives $J_K(t+4)=J_Y(J_Z(t+1))\ge t+p^p$.
+
+For $r>4$ choose a triple from the cover with
+$4\le\alpha<r\le\beta$, using consecutive edges of the chain.
+Translate by $t$ and apply $L_K$. The new row has valuation
+$t+\alpha$ and sends it to $J_K(t+\beta)\ge t+p$.
+Induction on $r$ gives the required bound at its next image
+$J_K(t+d)$, where $d\le p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{long}]
+Write $A=J_C$. Hits are zero bits of the label, by projecting
+to the level just above a hit, where the output is exactly the
+corresponding power of two. The first two hits are the first
+two zero bits \cite[Corollary~10.3]{H}. Therefore
+$A(0)<t+p\le A(p-1)$, and $A(1)\ge t+p$ implies $A(0)>t$
+by the exclusion of $2^p-2$.
+
+If $A(4)<t+p$, take an edge $\alpha,\beta$ crossing $t+p$
+in the cover, so $A(\alpha)<t+p\le A(\beta)$.
+The row $C*w$ of the corresponding triple has valuation
+$A(\alpha)\ge t+4$ and sends it to $A(\beta)$. Lemma~\ref{jump}
+gives $A(p)\ge A(d)=J_{C*w}(A(\beta))\ge t+p^p$.
+
+If $A(1)<t+p\le A(4)$ and $A(1)>t+1$, the same argument
+uses $(1,4,16)$. If $A(1)=t+1$, the first two outputs of
+$C*13$ at $A(0)=t,A(1)=t+1$ are $t+1,A(4)$. Hence
+$A(p)=J_{C*13}(A(4))\ge t+p^p$ by \eqref{power}.
+
+Finally suppose $A(1)\ge t+p$. For $A(0)>t+1$ use
+$(0,1,2)$ as above. If $A(0)=t+1$, use \eqref{power} directly.
+The exception is genuine since $J_{2^p-2}(p)=p^2$ by
+\cite[Lemma~6]{T} at scale $p$.
+\end{proof}
+
+\begin{corollary}[A numerical sparsity bound]\label{sparse}
+Let $p=256$, $M=2^p$. At any level $m\le 2^{2048}$ each
+base-$M$ digit of an atom strictly above its lowest nonzero
+digit belongs to $\{0,M-2,M-1\}$. An aligned block of length
+$M^k$ contains at most
+\[
+                    1+(M-1)(3^k-1)/2
+\]
+atoms. Thus for intervals of length $L$ the count is
+$O(L^{(\log_2 3)/256})$, with an absolute constant.
+\end{corollary}
+\begin{proof}
+A forbidden digit at position $t/p$ gives a label $V+l$,
+$2^t\mid V$, $0<l<2^t$. Theorem~\ref{long} applies to
+$V+2^t-1$, so $V+l=V\circ l$ by \eqref{ins}. Count as in
+\eqref{count} and cover an arbitrary interval by two blocks.
+\end{proof}
+
+\section{Dyadic twins through \texorpdfstring{$2^{32}-1$}{4294967295}}
+
+For a positive integer $h$ write $\lb(h)$ for its largest
+power-of-two divisor and $h^-=h-\lb(h)$. The dyadic twin
+conjecture \cite{R} asks whether a hit at $h$ forces a hit at
+$h^-$ when $h^->0$ and the label is smaller than $2^{h^-}$.
+For odd $h$ this is Jech's Twin Hypothesis \cite[\S5.7]{J}.
+
+\begin{theorem}[Computer-assisted]\label{main}
+If $0<h<2^{32}$, $h^->0$, and $0<a<2^{h^-}$, then
+\[
+                 R_{h+1}(a)>R_h(a)
+       \quad\Longrightarrow\quad
+                 R_{h^-+1}(a)>R_{h^-}(a).
+\]
+\end{theorem}
+
+For the remainder put
+\[
+ q=16,\quad p=q^2=256,\quad n=p^2=65536,\quad m=n^2=2^{32},
+ \qquad D=2^q,\quad M=2^p.
+\]
+The strategy is to exclude all labels with a mixed digit above
+the units place, to prove that repetition of bits still works
+on a precise initial segment, and to compute the few remaining
+actions by left distributivity. The largest level used in the
+numerical part is $n$. Computations in $A_m$ below are symbolic.
+
+\subsection{Earlier results used}
+We specify the dependence on the companion note \cite{T}.
+Theorem~11 there gives the assertion below $n$. Its Theorem~2
+at scale $p$ and Corollary~8 show that if $h$ is the first
+failing target in $[n,m)$, its least witness $a$ satisfies
+\begin{equation}\label{need}
+              1\le a\le M-2,\quad
+              a\in\mathcal I_{h+1}\subseteq\mathcal I_m,\quad
+              R_m(a)>R_n(a).
+\end{equation}
+In particular $h^-\ge n$. We use the crossing rule
+\cite[Lemma~3]{T}. If a row hits $h$ and $h^-$ at inputs
+$i$ and $i'$ respectively, then $i'$ is a binary prefix of $i$,
+allowing zero.
+
+Let $F_b$ repeat each bit $b$ times and put $F=F_q$,
+$W=D-2$, $G=L_W$. Theorem~5 and Lemmas~6--7 of \cite{T}
+at scale $q$ give the following facts in $A_n$.
+\begin{enumerate}
+\item $G(x)=F(x)$ for $0\le x\le D-2$.
+For $1\le k\le D-2$ we have
+\begin{equation}\label{rep}
+ R_n(F(k))=q R_p(k),\qquad
+ J_{F(k)}(qi+j)=q J_k(i)+j\quad(0\le j<q)
+\end{equation}
+when $J_k(i)<p$ in $A_p$, and the answer is $n$ otherwise.
+\item Suppose $0\le s<p$, $q\mid s$, $2^{s+q}\mid H$,
+$0\le H<M$ and $s+H>0$. Set
+\[
+ K=H+2^s-1,\qquad C_y=H+2^s y+2^s-1\quad(1\le y\le D-2).
+\]
+Then $R_n(C_y)\le q$ and $C_y=K\circ y$ in $A_n$,
+except for $C_y=M-2$. Equivalently the product formula here
+is $K*(y+1)=H+2^s(y+1)$. It holds also for $y=0$.
+\end{enumerate}
+We also use Lemma~6 at scale $p$, and the ordinary square
+formula at scale $n$. With $P=M-2$, $B=2^n-2$, in $A_m$ these give
+\begin{align}
+ J_P(i)&=pi\quad(i<n),\quad J_P(n)=m,
+ &P*x&\equiv F_p(x\bmod 2^n)\pmod {2^{p^3}},\label{p}\\
+ J_B(i)&=ni\quad(i<n),\quad J_B(n)=m,
+ & B*x&=F_n(x\bmod 2^n).\label{b}
+\end{align}
+The full equality $P*x=F_p(x)$ holds for $0\le x\le M-2$.
+Finally, Theorem~\ref{long} and the computed hits of $W$ at $n$
+give
+\begin{equation}\label{W}
+               J_W(i)=qi\ (i<p),\qquad J_W(p)=m .
+\end{equation}
+
+\subsection{Upper bounds valid for every lift}
+For a residue $Y$ in $A_n$ we bound $R_m(X)$ simultaneously
+for all $X$ projecting to $Y$. We write $U(Y)$ for any such
+bound. This uniformity is essential when transporting a product
+computed at the lower level.
+
+\begin{lemma}\label{ub}
+Suppose $r=R_n(Y)>0$. The following are valid bounds.
+\begin{enumerate}
+\item If $Y$ is odd or $r$ is not a power of two, use
+$r+\lb(r)$.
+\item If $J_Y(1)<n$ and $d>r$ is a square scale at least $4$,
+use $d$.
+\item If $Y*w=Z$ in $A_n$, $J_w(i)=j<n$ there, and
+$J_Y(i)\ge U(Z)$ there, use $j$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the first case there is a triple
+$(r-b,r,r+b)$ for $b=\lb(r)$, obtained by translating
+$(0,b,2b)$ from row $E_b$ by $r-b$. We have
+$0<J_X(r-b)<n\le J_X(r)$.
+For the second case use the triples ending in $d$ whose
+intervals cover $[1,d-1]$ as above, with first index at least
+one. Choose a crossing
+$0<J_X(\alpha)<n\le J_X(\beta)$. In both cases the transported
+row has valuation strictly between $0$ and $n$. Its low $n$
+bits are mixed, so its rank at $m$ is at most $n$ by the ordinary
+square estimate at scale $n$. Transport gives the bound.
+For the last case,
+$J_X(j)=J_{X*w}(J_X(i))=m$ since $X*w$ projects to $Z$.
+\end{proof}
+
+\subsection{The finite certificate}\label{cert}
+Run \texttt{python3 Laver\_atom\_checks.py} with assertions
+enabled. The program requires only Python 3.10 or later.
+It checks the finite inputs and the final counts. The proof
+lifting the inputs to $m$ is mathematical.
+Its product routines through \texttt{quart} are those of
+\cite[\S6]{T}, with the level-$p$ rows also returned.
+The lower-level data consist of the first periods of rows
+$1,\ldots,D-2$ at $p$, and their hit lists at $n$.
+The level-$n$ calculation uses the three long rows from
+\cite[\S6]{T}. The implementation checks each needed
+dependency in the descending construction. No extrapolation
+from samples is used.
+
+Here are precise instructions for reproducing the two lists of
+upper bounds. Write $T_y$ for the increasing hit list of row $y$
+at $p$, $V_y$ for its list at $n$. A missing entry means saturation.
+Indices start at zero.
+\begin{enumerate}
+\item For the short labels $Y=y$, $1\le y\le D-2$, use $V_y$.
+For the second list put $H=M-D=F(D-2)$ and $Y=H+y$.
+Except at $y=D-2$ use the list obtained from $T_y$ by sending
+\[
+           h\longmapsto qT_{D-2}(\lfloor h/q\rfloor)+(h\bmod q).
+\]
+This follows from $Y=H\circ y$ and \eqref{rep}.
+At the exception $Y=P$ use the bound $n$ by the square estimate
+for every lift, with no updates.
+\item In descending order of $y$ start with the bound in
+Lemma~\ref{ub}(1) when applicable, otherwise the least of
+$4,16,256,n$ strictly above the list length. In the latter case
+the list has at least two entries.
+\item For a short label use $z=y*w$ at $n$ for
+$1\le w<2^{R_q(y)}$. For the second list use $z=y*w$ at $p$
+for $1\le w<2^{R_p(y)}$. In each case stop at the first
+zero or $z\ge D-1$. For the second list
+$(H+y)*w=H+z$ at $n$, since $R_n(H)=p$ and $H*z=H+z$.
+For each such edge take the minimum with every bound given
+by Lemma~\ref{ub}(3), reading $j$ from $V_w$ or $T_w$
+respectively. All retained $z$ are larger than $y$.
+\end{enumerate}
+
+For the short list the labels with $U(y)>R_n(y)$ are exactly
+\begin{equation}\label{short}
+ 1,\ldots,7,\quad 9,\ldots,14,\quad
+ 65295,\ 65504,\ 65519,\ 65533,\ 65534 .
+\end{equation}
+Starting at the left and skipping the consecutive runs certified
+by the bounds removes $65519$ from consideration as an atom.
+This is valid even if the row starting a run is itself covered
+by an earlier row. In particular
+\[
+ U(13)=U(65295)=16,\qquad U(65504)=8 .
+\]
+For the second list the bounds needed are
+\begin{equation}\label{tail}
+ U(M-D+y)\le16\ (1\le y< D-16),\qquad
+ U(M-j)\le4\ (3\le j\le15).
+\end{equation}
+As a check on the distinction between ranks and atoms, here are
+the numbers of atoms in $[1,65534]$ from the exact lists $V_y$.
+\[
+\begin{array}{c|rrrrrrrrr}
+ e&16&17&20&24&48&128&256&257&65536\\ \hline
+ |\mathcal I_e\cap[1,65534]|&28&31&33&34&35&36&36&45&45
+\end{array}
+\]
+Label $65312$ becomes an atom at level $257$ although it misses
+$256$. The program also checks Theorem~\ref{class} directly
+against row membership through level $16$.
+
+\section{Repetition on the required initial segments}
+
+First note a useful way to prove a sequence of products. Suppose
+$2^{s+b}\mid H$, $b$ a power of two dividing $s$, and
+$K=H+2^s-1$. To show $K*u=H+2^s u$ through a given column,
+it suffices, for each preceding column $y\ge1$, to have
+\[
+                 R_m(H+2^s y+2^s-1)\le b.
+\]
+Indeed for $V=H+2^s y$, \eqref{ins} gives
+$V*(H+2^s)=V*2^s=V+2^s$. We will also use this argument
+with $2^{s+b}\mid H$ replaced by $H=0$.
+
+\begin{lemma}\label{four}
+In $A_m$ one has $14*x=F_4(x)$ through $x=14$, and
+$65295*14=65504$.
+\end{lemma}
+\begin{proof}
+The short list of bounds verifies the preceding test with $b=4$
+for $1\le y\le14$ in the following cases. For $s=4,8,12$
+take all $0\le H<D$ divisible by $2^{s+4}$. For $s=0$ take
+the positive multiples of $16$ below $65520$. Thus at a carry
+from $x$ to $x+1\le14$, writing
+$F_4(x)=H+2^s-1$ with $s=4v(x+1)$, the next entry is
+$F_4(x)*15=H+15\cdot2^s=F_4(x+1)$. The case $x=0$ is
+the first entry. For the last product use $s=4$, $H=65280$.
+\end{proof}
+
+For $b=q$ we will apply the same argument to
+$K=H+2^s-1=F(k)$ with $1\le k\le D-2$, $q\mid s$, $s<p$,
+$2^{s+q}\mid H$. The digits of $H$ in base $D$ are all zero
+or $D-1$. Put $C_y=H+2^s y+2^s-1$ as above. Call a digit
+$y\in[1,D-2]$ full rank if $R_p(y)=q$.
+The square estimate gives $R_p(y)\le q$.
+
+\begin{lemma}\label{adjust}
+In $A_m$ the following statements hold.
+\begin{enumerate}
+\item For $s>0$, $R_m(C_y)\le q$, except possibly when
+$k=15,255$. In these two cases $R_m(C_y)\le 2q$,
+$2q\mid s$ and $H=0$.
+\item For $s=0$ and $k\ne D-2$,
+$H*u=H+u$ for $1\le u\le D-1$.
+\item For $s=0$ and $k=D-2$, $H*u=H+u$ through $u=D-16$.
+\end{enumerate}
+Consequently $K*u=H+2^s u$ through $u=D-1$ apart from
+the shorter range in (3).
+\end{lemma}
+
+\begin{proof}
+We first prove $R_m(X)\le q$ for every lift $X$ of $C_y$
+from $A_n$ when $R_p(k)<q$ or $k=14$. In these cases
+$C_y\ne M-2$, and $J_{C_y}(1)<n$ since $C_y<M$.
+If the desired bound fails, Lemma~\ref{ub}(2) and the level-$n$
+bound imply $R_n(C_y)=q$. Since $C_y=K\circ y$ at $n$,
+\[
+                 q=R_{qR_p(k)}(y)\le R_p(y)\le q .
+\]
+When $R_p(k)<q$, the terminal digit $y=D-2$ is impossible
+as $J_{D-2}(q-1)=p-q\ge qR_p(k)$.
+For $k=14$ that terminal label is $2^{64}-2$. Then
+$J_X(1)=64$ and the linear inequality in the proof of
+\eqref{power} gives $J_X(4)\ge256$. Thus $X*14$ has
+valuation $64$ and sends $64$ to $J_X(4)$. Lemma~\ref{jump}
+at $t=0$ gives $J_X(16)=J_{X*14}(J_X(4))\ge m$.
+
+For all other full-rank digits the following finite table gives
+$w,\beta$ with $J_w(\beta)=q$, $J_y(\beta)\ge q$ and
+$y*w=z$ exactly at level $p$, with $y<z\le D-2$.
+Each group of entries in a row is read in order.
+\[
+\begin{array}{rrll}
+\toprule
+w&\beta& y & z\\ \midrule
+14 &4&14,\ 65520&65520,\ 65534\\
+240 &8&15,\ 240,\ 255,\ 65280&65280,\ 65280,\ 61440,\ 65520\\
+3840 &12&3840,\ 61440&61440,\ 65280\\
+12288 &14&8192,\ 12288,\ 49152&61440,\ 49152,\ 61440\\
+16384 &15&16384,\ 32768&32768,\ 49152\\
+\bottomrule
+\end{array}
+\]
+Descend on $y$. At level $n$ we have
+\[
+          X*w=K*(y*w)=K*z=H+2^s z,
+\]
+since $R_n(K)\le p$. Therefore $(X*w)+2^s-1$ lifts $C_z$.
+Its rank at $m$ is at most $q$ by induction. By \eqref{ins}
+we have $R_m(X*w)\le s+q$. On the other hand
+$J_X(\beta)\ge s+q$ by composition at $n$ and $J_K(0)=s$.
+Thus $J_X(q)=J_{X*w}(J_X(\beta))=m$. This proves the bound.
+
+If $s>0$, $k$ is odd. The only odd full-rank digits are
+$15,255$, giving $s=64,128$ and $H=0$. As $C_y$ is odd
+and $R_n(C_y)\le q$, Lemma~\ref{ub}(1) gives $2q$.
+The product test applies at $b=2q$ here, and at $b=q$ in the
+other cases of (1).
+
+If $s=0$, $k$ is even. Among even full-rank digits only $14$
+and $D-2$ have valuation one. For $v(k)>1$ put $d=v(H)>q$.
+Suppose there is a first level $e\le m$ where one of
+$H+j$, $1\le j\le D-2$, has rank above $d$. At level $e-1$
+all the consecutive steps hold and the offending label has
+rank exactly $d$. Consequently, at that level $H+j=H\circ j$
+and
+\[
+                   d=R_{R_{e-1}(H)}(j)\le R_p(j)\le q,
+\]
+by Theorem~\ref{long} for $H$. This contradiction proves (2)
+in the remaining cases. For (3) use \eqref{tail}.
+\end{proof}
+
+\begin{corollary}\label{exactG}
+In $A_m$, $G(k)=F(k)$ for $0\le k\le D-2$. For
+$1\le k\le D-2$ one has $R_m(F(k))=R_n(F(k))$.
+\end{corollary}
+\begin{proof}
+For the carry $k\mapsto k+1\le D-2$, use Lemma~\ref{adjust}
+with $s=qv(k+1)$. The exceptional carry from $D-2$ is never
+used. For the rank put $r=R_p(k)\le q$. By \eqref{W},
+\[
+              J_{G(k)}(qr)=J_W(J_k(r))=m .
+\]
+The lower bound $qr$ already holds at $n$ by \eqref{rep}.
+\end{proof}
+
+\begin{proposition}\label{reduce}
+A least witness as in \eqref{need} belongs to \eqref{short}
+with $65519$ removed, or equals $M-16$.
+\end{proposition}
+\begin{proof}
+The pure labels $F(k)$ are excluded by Corollary~\ref{exactG}.
+Otherwise take the highest mixed base-$D$ digit, writing
+$a=H+2^s y+l$ with $0\le l<2^s$. When $s=H=0$ the short
+list applies. When $s=0<H$, Lemma~\ref{adjust} excludes
+$k\ne D-2$ by atomicity. In the exceptional block (3) excludes
+$y<D-16$ and \eqref{tail} makes $M-16$ consecutive through
+column $14$, excluding $M-15$ through $M-3$. Row $M-2$
+satisfies the assertion by \eqref{p}.
+
+For $s>0$ Lemma~\ref{adjust} and \eqref{ins} show $l=0$ by
+atomicity. Thus
+\[
+                  J_a(s+i)=J_{C_y}(i)=J_K(J_y(i))
+\]
+at $m$. Put $t=h^-$. Since $h\ge n>s$, $K$ hits $h$,
+say at $j=J_y(i)$. As $0<K<a$, it hits $t$ as well, at
+$j'<j$. The first $q$ outputs of $J_K$ are $s,\ldots,s+q-1$
+by \eqref{rep}, so $j'\ge q$. By crossing $j'$ is a binary
+prefix of $j$, and $j<h$ since $v(K)=0$. Minimality of $h$
+forces row $y<2^{j'}$ to hit $j'$ by successive deletions.
+This gives the missing hit $t$ in row $a$, a contradiction.
+\end{proof}
+
+\section{The remaining actions}
+
+All products in this section are in $A_m$ unless otherwise
+specified. Put
+\[
+ H=M-D,\quad a_*=M-16,\quad A=J_{a_*},\quad g=M-3.
+\]
+We will use only the following two elementary observations about
+initial blocks. For $b$ a power of two and $b\mid s$,
+$J_{E_s}(i)=s+i$ for $0\le i\le b$ by translation.
+Moreover if a word has $s$ low ones followed by $b$ zeros,
+its first $b$ hits are $s,\ldots,s+b-1$ by projection.
+This applies in particular to a repeated word whose first zero
+lies at the start of a complete block.
+
+\begin{lemma}[Products]\label{products}
+In $A_m$,
+\begin{align*}
+ 13*2&=65520,&13*3&=W,&13*12&=H,&13*13&=H+14,\\
+ 13*14&=a_*,&13*15&=P,&14*W&=a_*,&a_* *W&=B .
+\end{align*}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{four}, $13*2=14*14=65520$.
+Since $65533*2=W*W=G(W)=H$ and $J_{65533}(2)=p$,
+\[
+              J_{65533}(4)=J_H(p)=m
+\]
+by Theorem~\ref{long}. Thus row $65533$ has no new hits.
+Row $65520$ is consecutive through column $14$, since the
+intervening labels $65521,\ldots,65532$ have ranks at most
+four by the short list (their ranks at $n$ are at most four),
+and we have just handled $65533$. Consequently
+$13*3=65520*14=W$.
+
+Since $R_m(13)\le16$, application by $L_{13}$ respects
+equalities in $A_{16}$. There $3*3=12$, $12*2=14$, so
+\[
+         13*12=W*W=H,\qquad 13*14=H*65520=a_*
+\]
+by Lemma~\ref{adjust}(3). Row recursion gives $13*13=H*14=H+14$.
+By \eqref{tail} row $a_*$ is consecutive through column $14$,
+so $13*15=a_* *14=P$. Also
+\[
+          14*W=(13*1)*(13*3)=13*(1*3)=13*14
+\]
+since $1*3=14$ in $A_{16}$.
+
+The first two zero bits of $g$ are $1,p$, whence $J_g(4)\ge p^4=m$
+by the proof of \eqref{power} through four steps. Thus $L_g$
+respects equalities in $A_4$. We have
+\[
+       g*2=P*P=2^n-M,\qquad g*3=(2^n-M)*P=B
+\]
+by \eqref{p} and the initial segment formula of \cite[Lemma~6]{T}
+at scale $p$ with high part $2^n-M$ and shift zero. Finally
+\[
+              a_* *W=(a_* *13)*(a_* *3)=g*(M-13)=g*3=B.
+\]
+\end{proof}
+
+\begin{lemma}[Two digit formulas]\label{digits}
+For $0\le d_i<4$ and $0\le j,u<16$ we have
+\begin{align}
+ A(d_0+4d_1+16d_2+64d_3)
+       &=d_0+p d_1+n d_2+p^3d_3,\label{adig}\\
+ J_{14}(16j+u)&=p A(j)+4u.\label{fourteen}
+\end{align}
+Both maps saturate at input $256$.
+\end{lemma}
+\begin{proof}
+Theorem~\ref{long} gives saturation. At level $n$ the first
+sixteen values are known. In fact
+$a_*=H\circ65520$ there, and \eqref{rep} together with the
+first sixteen hits $16i+j'$ of $65520$ ($0\le i,j'<4$)
+gives $A(4i+j')=pi+j'$. Also $J_{14}(u)=4u$ for $u<16$.
+
+For $0\le j<16$ we have $E_{16j}=W*E_j$ by
+Corollary~\ref{exactG}. Hence
+\[
+           a_* *E_{16j}=B*(a_* *E_j).
+\]
+By \eqref{b} the right side is repeated in blocks of $n$ bits.
+Its first zero is $nA(j)$ by \eqref{ld}, since $A(0)=0$.
+As $A(u)<n$, transport of the translation by $16j$ yields
+\[
+           A(16j+u)=J_{a_* *E_{16j}}(A(u))=nA(j)+A(u).
+\]
+This proves \eqref{adig}.
+
+Similarly,
+\[
+ 14*E_{16j}=a_* *(14*E_j)=P*(a_* *E_j),
+\]
+where $a_* *14=P$ was proved above. The first zero is $pA(j)$.
+The complete block of $p$ zeros lies below $p^3$, since
+$A(j)\le 3p+3$. Now \eqref{p} gives
+$J_{14}(16j+u)=pA(j)+J_{14}(u)$ as required.
+\end{proof}
+
+\begin{lemma}[Row thirteen]\label{thirteen}
+We have $J_{13}(i)=4^i$ for $0\le i<16$, and $J_{13}(16)=m$.
+\end{lemma}
+\begin{proof}
+The first eight values are the list at $n$. For $0\le i<8$,
+$J_{15}(i)=4+i$, so
+\[
+               J_{13}(4+i)=J_P(J_{13}(i))=p J_{13}(i).
+\]
+This gives the formula through $11$. The last four values
+require a different product. Since $E_{12}=14*7$,
+\[
+ 13*E_{12}=a_* *(13*7)=g*(a_* *7)=g*7 .
+\]
+Here $a_* *7=M-9\equiv7\bmod16$. In $A_4$, $4*3=7$.
+Thus $g*7=(g*4)*(g*3)=Z*B$, with $Z=B*P$.
+We have $v(Z)=n$, and for $0\le i<p$,
+\[
+            J_{Z*B}(i)=J_Z(ni)=J_B(J_P(i))=p^3 i .
+\]
+The first equality uses $J_Z(i)=i$. Transport of $E_{12}$
+now gives $J_{13}(12+i)=p^3 J_{13}(i)$ for $0\le i<4$.
+Saturation follows from the bound $U(13)=16$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Proposition~\ref{reduce} we have only the indicated rows
+to check. Both digit formulas in Lemma~\ref{digits} give sets
+of hits closed under deleting the lowest set bit, since each
+formula places disjoint groups of bits in fixed positions.
+For row $13$ all hits are powers of two. Rows $65533$ and $W$
+have no new hits by Lemma~\ref{products} and \eqref{W}.
+
+For row $12$ the useful equality is $12*12=a_*$. Indeed
+$R_m(12)\le p$ by Theorem~\ref{long}, and $1*2=12$ at
+level $p$. Thus
+\[
+ 12*12=12*(1*2)=13*(12*2)=13*(13*13)=13*(H+14)=a_*,
+\]
+where $H$ is divisible by $D$. Consequently $12*13=g$ and
+$12*14=g*13$. Since $J_{14}(4)=16$, $J_{12}(4)=p=J_g(1)$,
+\[
+ J_{12}(16)=J_{g*13}(p)=J_g(J_{13}(1))=J_g(4)=m .
+\]
+This is the old rank.
+
+For $Y=65295=14*13$ we have $Y*E_{12}=14*(13*7)=Z'$.
+The row $Z'$ has valuation $J_{14}(1)=4$ since $13*7$ has
+valuation one. Furthermore
+\[
+            Z'*15=14*((13*7)*1)=14*E_{64}.
+\]
+To check the last equality, start from $13*4=G(14)=F(14)$ and
+write $V=F(14)=2^{64}-D$. The next three entries are
+$V+14,V+65520,V+65534$ by Lemma~\ref{adjust}(2) and
+$14*14=65520$, $65520*14=65534$, using
+$(V+j)*14=V*(j*14)$ when $V+j=V\circ j$.
+In particular $13*7=2^{64}-2$, proving the displayed identity.
+For $0\le u<4$, $J_Y(u)=4+u=J_{15}(u)$ and $J_{Z'}(u)=u$.
+The calculation in \eqref{fourteen} showed that $14*E_{64}$
+has a complete block of $p$ zeros starting at $pA(4)=n$.
+We obtain
+\[
+ J_Y(12+u)=J_{Z'}(4+u)=J_{14*E_{64}}(u)=n+u .
+\]
+These are all the new hits by $U(Y)=16$, and they satisfy the
+required implication. For $65504=Y*14$ there is just one new
+hit, $J_{65504}(7)=J_Y(12)=n$, since $J_Y(3)=7$ and
+$U(65504)=8$.
+
+It remains to check the labels at most $11$ in \eqref{short}.
+For $x=7,11$ the first three outputs of $J_x$ are
+$(3,4,p)$ and $(2,4,p)$ respectively. Thus $x*3$ has
+valuation $J_x(0)$ and sends it to $p$. The cases $r=3,2$
+of Lemma~\ref{jump} proved the bound already at input $4$,
+so $J_x(3)=J_{x*3}(4)=m$.
+For $x=9,10$ the products $x*3$ in $A_n$ are
+$2^n-M-2,2^n-M-1$, respectively. The latter is odd of rank
+one, so all its lifts have rank at most two by Lemma~\ref{ub}.
+For every lift $Z$ of the former, $J_Z(1)=p$ and
+$J_Z(2)=J_{Z+1}(p)=m$. Thus $J_x(3)=J_{x*3}(2)=m$ in
+both cases. Finally transport by the successor gives
+\[
+ \begin{aligned}
+ J_6(2)&=J_7(3)=m,& J_5(2)&=J_6(3)=m,\\
+ J_1(4)&=J_2(4)=J_3(4)=J_4(4)=J_5(3)=m .
+ \end{aligned}
+\]
+Here the equalities use the lower-level hits
+$J_5(1)=J_6(1)=J_4(2)=3$ and $J_i(2)=4$ for $1\le i\le3$.
+All candidate rows have now been dealt with.
+\end{proof}
+
+\section{Exactly eight growing subalgebras}
+
+\begin{theorem}\label{eight}
+Take all the generators $2\le x<2^{256}$. From level
+$n=65536$ to level $m=2^{32}$, exactly eight of the generated
+subalgebras increase in size. The complete list is as follows.
+We list the label $a=x-1$. The last column is the increase in
+the base two logarithm of the size.
+\[
+\begin{array}{rllr}
+\toprule
+a& x &\text{hits in }[n,m)&\text{increase}\\
+\midrule
+13&14& 4^i,\quad 8\le i<16&8\\
+14&15& pA(j)+4u,\quad 4\le j<16,\ 0\le u<16&192\\
+65295&65296& n,\ldots,n+3&4\\
+65504&65505& n&1\\
+65519&65520& n&1\\
+M-16&M-15& A(i),\quad16\le i<256&240\\
+M-3&M-2& n,\ p^3&2\\
+M-2&M-1& pi,\quad p\le i<n&65280\\
+\bottomrule
+\end{array}
+\]
+Here $p=256$, $M=2^p$ and $A$ replaces the base four digits by
+the same digits in base $p$, as in \eqref{adig}.
+There are exactly $65{,}691$ levels $h$ in this interval at
+which at least one of the subalgebras grows from $h$ to $h+1$.
+The unique smallest set detecting all these levels consists of
+the four generators
+\[
+                       14,\quad15,\quad M-15,\quad M-1 .
+\]
+Generator $14$ alone grows at the last such level $h=2^{30}$.
+\end{theorem}
+
+\begin{proof}
+We check that no rows were lost in passing to a least atomic
+witness. A repeated label is stable by Corollary~\ref{exactG}.
+For a highest mixed digit at $s>0$ use the notation of
+Proposition~\ref{reduce}. With $V=H+2^s y$, insertion gives
+$a=V\circ l$ and the hits of $V$ above the cut are hits of
+$K\circ y$. Thus every hit of $a$ above the cut is a hit of
+the stable repeated label $K$. The same containment is immediate
+when $s=0<H$ and $H$ is consecutive through column $y+1$.
+
+This leaves the short labels and the final sixteen positions.
+For the short labels use \eqref{short} and the proof of
+Theorem~\ref{main}. The one deletion in the scan was
+$65519=65504\circ15$, since row $65504$ is consecutive through
+column $16$ by the bounds. Its new hit $n$ survives since
+$J_{15}(3)=7$.
+For $1\le j\le13$ we have $M-16+j=a_*\circ j$.
+A new hit requires $16\le J_j(i)<256$ by \eqref{adig}.
+The lists at level $p$ give only $j=13$, with values $16,64$.
+This proves the table.
+
+The four sets for labels $P,a_*,14,13$ contain all other
+contributions. Start with the $65280$ hits of $P$. The set for
+$a_*$ adds $240-12$ hits, since only its multiples of $p$
+can overlap, and those below $p^3$ have low digit zero and
+digit in the $n$ place in $\{1,2,3\}$. More explicitly the
+overlap is $3\cdot4=12$ hits from the $n$ and $p$ places.
+The set for $14$ overlaps the preceding union exactly at its
+$12$ points with $u=0$. Row $13$ adds its last three powers
+of four. Thus the count is
+\[
+               65280+(240-12)+(192-12)+3=65691.
+\]
+Each of the four rows has a hit exclusive to it, for example
+$n+4p$, $n+p+1$, $n+4$, $2^{30}$ respectively.
+\end{proof}
+
+\begin{theorem}[One new indecomposable generator]\label{641}
+Among $2\le x<M$, exactly $641$ generators are indecomposable
+at level $65536$. At every level from $65537$ through $2^{32}$
+there are exactly $642$. The sole addition is $M-15$.
+\end{theorem}
+\begin{proof}
+We give the counting algorithm at level $n$. Traverse the $q$
+base-$D$ digits in decreasing order of significance, maintaining
+a prefix made of zero and $D-1$ digits. At a leaf $F(k)$, skip
+$k=0,D-1$ and otherwise use rank $qR_p(k)$ and valuation
+$qv(k)$. At a digit starting at $s$, with high part $H$ fixed,
+first recurse on zero. Then process
+\[
+                 H+2^s y,\qquad 1\le y\le D-2,
+\]
+in order, and finally recurse on $D-1$. All omitted labels
+inside a mixed block are nonatoms by insertion at $s>0$.
+There is no need to update the running valuation on them by
+\eqref{rec}.
+
+For a mixed block put $F(k)=H+2^s-1$ and $e=qR_p(k)$ for
+$k>0$, with $e=n$ when $k=0$. By \eqref{ins} and composition
+the rank and valuation for each displayed label are
+\[
+                         s+R_e(y),\qquad s+v(y).
+\]
+The single exceptional label $P$ has rank $p$ at $n$.
+Each block scan thus needs only $s,e$, the incoming valuation
+and a flag for the last block. It returns the number of atoms
+and the outgoing valuation. Memoizing these scans gives $327$
+distinct calls and $641$ atoms. The program checks the same
+algorithm at width four against a direct scan of all $65534$
+ranks at level $256$.
+
+To see why the count changes just once, apply Theorem~\ref{eight}.
+The first four labels there are already atoms at $n$ by the
+short scan. Their increased ranks leave the outgoing valuations
+unchanged. Label $65519$ stays covered by $65504$. The labels
+$H=M-D$ and $P$ are atoms already at $n$, as both have rank
+$p$ and every smaller positive label has valuation less than $p$.
+After $H$ the cutoff is $16$. Through $M-17$ the ranks are at
+most $16$ by \eqref{tail}. At $M-16$ the rank rises from $16$
+to $17$ at level $n+1$. The new cutoff is four, and every
+subsequent rank before $P$ is at most four by \eqref{tail}.
+This exhausts all changes to the scan.
+\end{proof}
+
+
+\begin{corollary}[The single-row congruence]\label{cong}
+For any power of two $d<2^{32}$, there is no solution of
+\[
+   a*2^i\equiv 2^{d+i}\pmod {2^{d+i+1}},
+   \qquad 0<a<2^d-1,\qquad 0\le i<d .
+\]
+\end{corollary}
+\begin{proof}
+The congruence says $J_a(i)=d+i$. Here $d+i<2^{32}$, and all
+positive binary prefixes are at least $d$. Theorem~\ref{main}
+forces every one of them to be a hit. The inputs are distinct
+positive prefixes of $i$ by crossing and $J_a(0)<d$.
+But there are $\wt(i)+1$ such outputs and only $\wt(i)$
+possible inputs.
+\end{proof}
+
+The all-width congruence and the universal twin conjecture
+remain open in this argument. The reflection result uses neither
+conjecture nor the numerical certificate.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{B}
+P.~Biane, \href{https://www.mat.univie.ac.at/~slc/wpapers/s80biane.pdf}
+{\emph{Laver tables and combinatorics}}, S\'em. Lothar. Combin.
+\textbf{80} (2019), Art.~B80c.
+\bibitem{D}
+R.~Dougherty, \href{https://arxiv.org/abs/math/9503204}
+{\emph{Critical points in an algebra of elementary embeddings, II}},
+arXiv:math/9503204, 1995.
+\bibitem{DJ}
+R.~Dougherty and T.~Jech, \href{https://arxiv.org/abs/math/9209202}
+{\emph{Finite left-distributive algebras and embedding algebras}},
+Adv. Math. \textbf{130} (1997), 201--241.
+\bibitem{G}
+\emph{Random endomorphisms of Laver tables and the geometry of their images},
+companion manuscript, \S3, \texttt{laver-geometry.pdf}.
+\bibitem{H}
+B.~Hu, \href{https://hexagonmath.org/pdf/2612.03816v1}
+{\emph{Classical Laver tables and the Wholeness Axiom}},
+Hexagon 2612.03816v1, 18 December 2026.
+\bibitem{J}
+T.~Jech, \href{https://personal.science.psu.edu/txj1/preprints/large.pdf}{\emph{Large ordinals}},
+\S5.7.
+\bibitem{Q} hzyhhzy,
+\href{https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/exact-values/j11-gamma3/proof.md}
+{\emph{The exact value of $J_{11}(\gamma_3)$}},
+\texttt{laver-table-results}, Appendices A, B and E.
+\bibitem{T}
+\emph{Dyadic twins and gaps in the rows of Laver tables},
+companion manuscript, \texttt{laver-twins.pdf}.
+\bibitem{R}
+\emph{Distinct entries, eight-element subalgebras and returns in Laver tables},
+unpublished working note cited in the supplied source (unavailable).
+\end{thebibliography}
+\end{document}
