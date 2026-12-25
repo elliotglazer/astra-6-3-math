@@ -1,0 +1,265 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.25in,textheight=9.24in,headheight=14pt,headsep=18pt,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\LT}{\mathsf{LT}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\date{December 20, 2026. Version 0.2.0}
+\thanks{AI-assisted research draft. The accompanying Lean files check
+the finite game and threshold transfer. The proof interpretation is an
+explicit hypothesis.}
+\begin{document}
+\title[How many witness bounds?]{How many final bounds does a witness strategy need?}
+\begin{abstract}
+Under the adaptive interpretation in Section~3, a pattern of $33$
+rows in a finite Laver table gives a witness bound for finite-order
+proofs as long as a tower of $250$ twos.
+The row labels must form an arithmetic progression of odd step
+and their images must be maximal among proper singly generated
+subalgebras.
+
+Write $L$ for the tower and $X=2^{L^2}$. For a fixed menu of
+requests, either one table of replies works up to a common cutoff
+or every winning strategy for $X$ rounds has at least $2^X$
+distinct final bounds. The finite game theorem is unconditional
+and sharp even with two replies per request.
+\end{abstract}
+\maketitle
+
+\section{The cost of postponing the tests}
+
+A witness passes every test we have run so far. A later reply
+raises the bound and exposes a test it fails. How many different
+final bounds must a strategy allow for?
+
+Fix an initial bound $b$ and a finite ceiling $U\ge b$. Allow any
+nonempty menu $Q$ of requests. For each request $q$ and answer $a$,
+specify a cost $c(q,a)\in\N$ and a predicate $D(q,a,z)$. In an
+$r$-round game the questioner may choose any member of $Q$ in each
+round, with repetitions, after seeing all earlier replies. The
+respondent replies immediately. The final maximum is
+\[
+ B=\max\bigl(\{b\}\cup\{c(q_i,a_i):1\le i\le r\}\bigr).
+\]
+A play succeeds if $B\le U$ and every reply passes its tests
+for all $z\le B$. The same definition works for tuple tests, with
+each coordinate bounded by $B$. All requests in the menu are
+available from the start.
+
+Call $C\in[b,U]$ a \emph{common cutoff} if
+\begin{equation}\label{eq:common}
+ \forall q\in Q\ \exists a\quad
+ c(q,a)\le C\quad\text{and}\quad
+ \forall z\le C\ D(q,a,z).
+\end{equation}
+For finite $Q$ this gives a single table of replies for arbitrarily
+many rounds. The actual maximum in a play can be smaller than $C$.
+
+\begin{theorem}\label{thm:bounds}
+Let $S$ be the set of final maxima of the full plays of any one
+winning strategy for $r$ rounds. Either some $C\in S$ is a common
+cutoff or $|S|\ge 2^r$.
+\end{theorem}
+\begin{proof}
+Order the elements of $S$ by size. For a fixed request and reply,
+the compatible elements form an interval in this ordering. Cost
+gives a lower bound, and a failed test excludes all larger cutoffs.
+
+Suppose no element is common. At any history with $j>0$ questions
+left, take a median $C$ of the still possible terminal maxima.
+Choose a request witnessing the failure of \eqref{eq:common} at $C$.
+Whatever the answer, its interval omits $C$. All the terminal
+maxima possible after that answer therefore lie strictly on one
+side of the median. At most half the previous number remain.
+At the end at least one remains, proving the claim.
+\end{proof}
+
+The median argument applies to an arbitrary sorted list covering the
+possible maxima. The gaps between successive entries cost nothing.
+In particular, if $U-b+1<2^r$, a winning strategy implies a fixed
+reply table for any finite menu. More generally one may count just
+$b$ and the possible costs between $b$ and $U$.
+
+\begin{theorem}\label{thm:sharp}
+For each $r\ge0$ there is a game with no common cutoff and a winning
+strategy for $r$ rounds with exactly $2^r$ possible final maxima.
+\end{theorem}
+\begin{proof}
+Take $b=0$, $U=2^r-1$ and one request for each $i\in[0,U]$.
+Its two replies are
+\[
+\begin{array}{ccl}
+\toprule
+\text{reply}&\text{cost}&\text{test at } z\\
+\midrule
+\text{left}&0&z<i\\
+\text{right}&i+1&\text{always true}\\
+\bottomrule
+\end{array}
+\]
+Request $i$ rules out cutoff $i$. Maintain an interval whose
+left endpoint is the current maximum and whose right endpoint
+respects all left replies. Initially this is $[0,U]$. Delete the
+requested point and keep a larger of the two sides by giving the
+corresponding reply. If the point is outside the interval, keep
+the whole interval. From $2^j$ or more candidates this preserves
+at least $2^{j-1}$ for $j>0$. A right reply raises the maximum
+to the new left endpoint whenever that endpoint moves. Thus the
+actual final maximum lies in the surviving interval. Theorem
+\ref{thm:bounds} forces all $2^r$ values to occur.
+\end{proof}
+
+For example, with three rounds and eight candidates, an opening
+request at $3$ can be answered on the right. The maximum rises
+to $4$ and the possibilities are $4,5,6,7$. A request at $6$
+can then be answered on the left. The last question leaves $4$
+or $5$. The first reply fixed a minimum cost of $4$ while
+leaving both outcomes possible.
+
+\section{A finite certificate from a maximal image}
+
+In the classical Laver table $A_m$ on the residues modulo $2^m$
+use $a*1=a+1$ modulo $2^m$ and left distributivity.
+Let $L_a(x)=a*x$. Write $2^{R_m(a)}$ for the period of row $a$.
+It is the cardinality of $L_a(A_m)$, the subalgebra generated by
+$a+1$. Row inputs give equal outputs exactly when congruent
+modulo the period. Each period stays fixed or doubles on lifting
+one level. We use the finite row identities as in \cite{At,Hu}.
+
+Set $q(k)=\min\{e:R_e(1)\ge k\}$ when this set is nonempty.
+An atom is a row label $0<a<2^m-1$ whose image is maximal among
+proper singly generated subalgebras. We recall the particular
+part of the interval argument in \cite[\S2]{At} that gives an
+individual certificate.
+
+\begin{lemma}\label{lem:atom}
+If $H>0$, $2^k\mid H$ and $H+1$ is an atom in $A_m$, then
+$q(k)$ exists and $q(k)<m$.
+\end{lemma}
+\begin{proof}
+If $R_m(H+1)\le k$, then
+$H*2=(H+1)*(H+1)=H+2$. The generator of the proposed atom
+would occur in the earlier positive row $H$. Thus $R_m(H+1)>k$.
+At some earlier level $e$ its rank was exactly $k$, since it
+starts at zero. There $H*2=H+2$ modulo $2^e$, so
+$L_{H+1}=L_H L_1$ by agreement on the generator.
+Counting images gives $R_e(1)\ge k$.
+\end{proof}
+
+\begin{corollary}\label{cor:stride}
+It suffices to have $2^k+1$ atoms in arithmetic progression
+with odd positive difference. More generally, in a progression of
+$N$ positive labels with odd difference, fewer than
+$\lfloor N/2^k\rfloor$ missing atoms suffice if the first label
+exceeds one.
+\end{corollary}
+\begin{proof}
+Each block of $2^k$ terms contains exactly one term congruent
+to $1$ modulo $2^k$. If the progression starts at $1$, discard
+the first term in the first assertion. In the second assertion use
+disjoint complete blocks. At least one required term survives.
+\end{proof}
+
+This observation uses no global assumption of unbounded first-row
+periods. Even the first assertion allows the progression to start
+anywhere. Conversely under $\LT$ every fixed initial interval of
+positive labels eventually consists of atoms \cite{At}.
+
+\section{An application to finite-order proofs}
+
+We specify the external implication so that the logical content
+of the application can be separated from the finite game.
+Use hzyhhzy's proof calculus \cite[\S1.2]{R} for
+$\mathcal T=Z_\omega+\Th_{\Pi^0_1}(\N)$, including the lengths of
+the true universal arithmetic premises. The adaptive bound used here
+is Theorem 1 of \cite{W}, with its row and interpretation hypotheses
+R and H1. In particular we do not infer the adaptive statement from
+a lower bound on the length of a single proof.
+
+For $k\ge5$ let $4^{j+1}<k\le4^{j+2}$, and put
+\[
+\begin{aligned}
+ t_0&=1,&t_{i+1}&=2^{t_i},&
+ f(d)&=d2^d,& g(d)&=f^{\circ 2^d}(d),\\
+ d_0&=1,& d_{i+1}&=g(d_i),&
+ h&=2^{f(f(d_j))}-6,& L&=t_h,\qquad X=2^{L^2}.
+\end{aligned}
+\]
+
+\paragraph{Adaptive input.}
+If $q(k)$ exists, each finite list of sentences
+\[
+ \forall\vec u\ \exists\vec v\ \forall\vec z\
+             D(\vec u,\vec v,\vec z)
+\]
+with bounded matrices and proofs of length at most $L$ in the
+specified calculus admits $X$ successive requests. Initially
+the bound is $X$. The questioner chooses a sentence and inputs
+at most the current bound, the respondent supplies coordinates
+strictly below $q(k)-1$, and all tests must hold through the final
+bound. The bound is updated by taking the maximum with each reply.
+Also $X<q(k)-1$. We assume this entire implication.
+
+\begin{theorem}[Conditional transfer]\label{thm:transfer}
+Suppose the adaptive input holds and the atom of
+Lemma~\ref{lem:atom} is present at level $m$ for $k\ge5$.
+Fix a nonempty finite menu of instances as above, including their
+input tuples bounded by $X$. Then the $X$-round game can be won
+with all maxima at most $m-3$. Moreover, either
+\begin{enumerate}
+\item there is a single table of replies and a common cutoff
+$X\le C\le q(k)-2$ passing all tests through $C$, or
+\item every winning strategy with ceiling $q(k)-2$ realizes at
+least $2^X$ distinct final maxima.
+\end{enumerate}
+In the second case $m\ge X+2^X+2$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:atom} gives $q(k)\le m-1$. Restrict the adaptive
+strategy to the fixed menu and take the cost of a tuple to be the
+maximum of its coordinates, or zero for the empty tuple. Then
+$U=q(k)-2\le m-3$. Apply Theorem~\ref{thm:bounds}. The number
+of integers in $[X,m-3]$ is $m-2-X$.
+\end{proof}
+
+For $k=5$ the proof length is $t_{250}$ and a progression of
+$33$ atoms with odd difference suffices. The second alternative
+refers to outcomes of a strategy over many possible plays.
+It does not assert that any one play uses $2^X$ replies.
+The fixed menu restriction matters, since a request with larger
+inputs might become legal only after the adversary has already
+committed to other questions. Theorem~\ref{thm:sharp} establishes
+sharpness for the finite game alone. We do not claim its example
+occurs among short proofs at these parameters.
+
+\paragraph{Scope.}
+The single-table result of \cite[Proposition 15]{W} assumes a
+different theory and an eventual bound. Here the conclusion is a
+dichotomy at a specified finite level. The median argument uses
+only interval convexity. Lean checks the actual final maxima of reply trees, sharpness,
+both progression tests and the restriction to an initially legal
+menu. The adaptive proof interpretation remains a hypothesis.
+
+\begin{thebibliography}{9}
+\bibitem{At} \emph{Indecomposable generators in Laver tables},
+\href{https://github.com/cameronfreer/astra-6-3-math/blob/1f0570b4a2d4704665455907ad4381223b838b2d/laver-dynamics/manuscript/laver-atoms.pdf}{research draft},
+\S\S1--2. See also the Lean proof of the interval criterion.
+\bibitem{Hu} B.~Hu, \emph{Classical Laver tables and the Wholeness Axiom},
+\href{https://hexagonmath.org/pdf/2612.03816v1}{Hexagon 2612.03816v1}.
+\bibitem{R} hzyhhzy, \href{https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/finite-order/proof-length/README.md}{\emph{Proof lengths for fixed Laver table thresholds}},
+\S\S1.2, 5--9.
+\bibitem{W} \href{https://github.com/cameronfreer/astra-6-3-math/blob/28fb2899d7319355eabecc0ec7b86c9b25a619db/laver-consequences/manuscript/laver-consequences.pdf}{\emph{Making ineffective theorems effective with Laver tables}},
+research draft, Theorem 1 and Proposition 15.
+\end{thebibliography}
+\end{document}
