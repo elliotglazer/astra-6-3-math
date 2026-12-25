@@ -1,0 +1,531 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9.15in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\Ar}{\operatorname{Ar}}
+\newcommand{\ev}{\forall^{\!*}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\lex}{\mathrm{lex}}
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\Ord}{\operatorname{Ord}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\AC}{\mathsf{AC}}
+\title[One label without delay]{The exact strength of one label without delay}
+\begin{abstract}
+For the six-vertex rule with one label per face and three
+consecutive samples, the arithmetic theory drops to that of
+set theory without Power Set. The proof allows arbitrary
+entries on pairs of new points in each matrix space. All
+extension requests at the next step then depend on just one
+new point at a time. We reserve two places for each unbounded
+class and fill them after the next size is known. The
+construction needs sets of finite subsets only.
+\end{abstract}
+\maketitle
+
+\section{The threshold}
+
+Write $\ZFC^-$ for the axioms of $\ZFC$ without Power Set,
+using Separation, Collection and the well-ordering principle
+as in \cite{GHJ}. Write $T^-$ for set theory without Power Set
+with a set-like global well-order and Separation and Replacement
+in the expanded language, as in \cite{O}. Set-like means that
+all proper initial segments cut off by a point are sets.
+Least witnesses give Collection in this language.
+
+We recall the uniform one-label problem. Given
+$0<n_0<\cdots<n_d$, put $N=2n_d$. Choose
+$P(t)\subseteq[1,t)$ for each label $1\le t\le N$.
+Take the symmetric matrix $M$ with diagonal $2N$ and
+$M_{xt}=[x\notin P(t)]$ for $x<t$. Choose nested samples
+$D_i$ of the first $n_i$ lower labels and any $n_i$ upper
+labels including $n_d+1$. Choose rational vector spaces
+$\W_i$ of matrices on $D_i^2$ containing constants, the
+two strict order bits and $M$. Require
+\[
+     A,B\in\W_{i+1}\quad\Longrightarrow\quad
+     \left(\min_{z\in D_{i+1}}(A(x,z)+B(z,y))\right)_{x,y\in D_i}
+                     \in\W_i .
+\]
+For consecutive $F=D_i,G=D_{i+1},H=D_{i+2}$ put $c=\max F$,
+$K=H\cap[1,c]$. A face $X$ consists of all maximizers in $H$
+of $A(x,a)$ for $a\in F$ and $A\in\W_{i+2}$. Include the
+empty face. For every such $X$ require
+\begin{enumerate}
+\item[(i)] if nonempty, $\min X\in G$,
+\item[(a)] if $X\subseteq K$, then $P(t)\cap H=X$ for some
+$t\in G$ above $c$,
+\item[(b)] if $X$ lies above $c$ and the rows
+$(1,\one_{P(t)\cap K})$ for $t\in X\cap G$ have a unique
+relation up to scaling, with three positive and three negative
+coefficients and any number of zeros, then $X$ is bounded
+by $\max G$.
+\end{enumerate}
+Let $U(n_0,\ldots,n_d)$ mean that such data exist.
+Thus in \cite{O} we use $L=H$ at every stage.
+
+\begin{theorem}\label{main}
+Each of the following schemes over $\PA$ has deductive closure
+$\Ar(T^-)=\Ar(\ZFC^-)$, where $\Ar$ takes first-order arithmetic
+consequences. The length parameter $d$ ranges over the standard
+nonnegative integers.
+\begin{enumerate}
+\item Every unbounded arithmetically definable class of positive
+integers, allowing parameters, contains an increasing list of
+length $d+1$ passing $U$.
+\item $\forall n_0>0\ \ev n_1\cdots\ev n_d\ U(n_0,\ldots,n_d)$,
+where $\ev$ denotes eventual universal quantification.
+\end{enumerate}
+If $\ZFC^-$ is consistent, this is strictly less arithmetic
+than $\Ar(\ZFC)$.
+\end{theorem}
+
+The lower bound is the undelayed interpretation in
+\cite[Theorem 2]{O}. The missing-pair argument there uses only
+(i) and (a). For Replacement, unbounded outputs would give
+rows in a fixed parameter-free family containing arbitrarily
+large members. Take the first such row containing a member
+above $\max G$. It is already a first copy above $c$, and (i)
+at $\max G$ places it in $H$. Thus Replacement needs no extra
+sample. We prove the upper bound and identify the resulting
+arithmetic theory.
+
+\section{Only pairs with an old endpoint matter}
+
+Work in $T^-$. Give every ordinal $v$ a row $P(v)\subseteq v$
+so that each set of ordinals occurs arbitrarily late. In the
+global order process all pairs $(A,\xi)$ of a set of ordinals
+and an ordinal. Assign $A$ the least ordinal strictly above
+$\xi$, every element of $A$ and all earlier assigned indices.
+Each earlier history is a set by recursion on the corresponding
+initial segment. Histories agree by uniqueness. Use the empty
+row at unused indices.
+
+Use $\Ord$ as ambient labels. The lower part of $D_i$ will be
+$[0,n_i)$, the upper part $n_i$ ordinals at least $\omega$
+including $\omega$. Renumber $D_d$ increasingly at the end,
+restricting rows to the chosen points.
+
+Fix $d$. Let $\tau_0(x,y)$ record order and incidence of the
+two labels. For $r<d$ set
+\[
+   \tau_{r+1}(x,y)=
+   \left(\tau_0(x,y),
+    \left\{(\tau_r(x,z),\tau_r(z,y)):z\in\Ord\right\}\right).
+\]
+At each depth the types come from a fixed finite set $I_r$.
+Indeed one can take $I_{r+1}=I_0\times\mathcal P(I_r^2)$.
+Separation on the finite set of possible pairs of types
+forms the displayed set. Only the fixed standard depths
+through $d$ are needed.
+
+At stage $i$ call a pair relevant if at least one endpoint
+belongs to $D_{i-1}$, with all pairs relevant at stage zero.
+Take $\W_i$ to consist of the tables constant on relevant
+pairs of each type $\tau_{d-i}$. Entries on all other pairs
+are unrestricted. These spaces contain the prescribed tables.
+
+\begin{lemma}\label{mixed}
+For every relevant pair $(x,y)$ in $D_i$, $i<d$, request in
+$D_{i+1}$ the least $z$ realizing each attainable pair
+$(\tau_{d-i-1}(x,z),\tau_{d-i-1}(z,y))$.
+Meeting these requests suffices for all the matrix products.
+\end{lemma}
+\begin{proof}
+Both child pairs have an endpoint in $D_i$. Thus both
+entries in a path cost are determined by their types.
+For relevant $(x,y)$ the set of attainable type pairs in
+the sample agrees with the ambient one, hence is determined
+by $\tau_{d-i}(x,y)$. So is the minimum. There is no condition
+on the other output entries.
+\end{proof}
+
+\section{Requests for three samples}
+
+Whenever $i+2\le d$, consider for every $a\in F$ and
+$B\subseteq I_{d-i-2}$ the class
+\[
+          X(a,B)=\{x\in\Ord:\tau_{d-i-2}(x,a)\in B\}.
+\]
+Every face on $H$ at $a$ is the trace of such a class,
+since every $(x,a)$ is relevant there. Use all these
+indices $(a,B)$, allowing repetitions of a class. In addition
+to Lemma~\ref{mixed} make the following requests in $G$.
+\begin{enumerate}
+\item Take the first point of each nonempty class.
+\item For each bounded class $X$ take a label $t>c$ with
+$P(t)=X$. Such an $X$ is a set by Separation.
+\item For each unbounded class $X$ reserve two distinct points
+$u,v\in X$ above $c$ for which
+\[
+                        P(u)\cap K=P(v)\cap K.             \tag{1}
+\]
+\end{enumerate}
+The third request depends on $H$. The distinction between
+$K$ and the whole ordinal interval $[0,c]$ is essential.
+
+\begin{lemma}\label{requests}
+These requests imply (i), (a) and (b).
+\end{lemma}
+\begin{proof}
+The first requests give (i). A bounded class gives its
+requested row for (a), and its representative strictly bounds
+every member, giving (b) as well. The reserved points of an
+unbounded class exclude the antecedent of (a) and produce a
+two-term relation in (b), excluding that antecedent too.
+\end{proof}
+
+Call the requests from Lemma~\ref{mixed} and those for first
+points the ordinary requests. For the last edge there are only
+the requests from Lemma~\ref{mixed}. Everything else added
+at a step, including padding of the upper part, can be taken
+strictly above the preceding maximum.
+
+Choose $T\ge1$ bounding $|I_r|$ at all depths used. From
+a sample of half-size $s$ an upper part of size
+\[
+                b(s)=s+4s^2 T^2+6s\,2^T
+\]
+always has space for all requests and old upper points.
+Indeed there are at most $4s^2$ ordered pairs and $2s\,2^T$
+class indices. Each index uses at most three places.
+The ordinary requests for natural numbers also have to
+fit the prescribed initial segment. They may impose a larger
+threshold.
+
+\section{Choosing the two points}
+
+Fix $F$, with all earlier samples settled, and choose $n_{i+1}$
+large enough for the size bound and the ordinary natural
+requests from $F$. In $G$ put all lower points prescribed
+by $n_{i+1}$, all old points, the ordinary requests and the
+bounded-class representatives. Reserve two separate upper
+places for each unbounded index. Pad the remaining upper
+places with distinct ordinals above $c$. Denote this partially
+filled sample by $G_0$. At the last edge there are no places
+reserved and the construction ends.
+
+Suppose $i+2\le d$. For a prospective label $t$ of $G$ let
+$R(t)$ be the following finite set, defined before the reserved
+places are filled.
+\begin{enumerate}
+\item Include the extension witnesses from Lemma~\ref{mixed}
+at stage $i+1$ for $(t,a)$ and $(a,t)$ with $a\in F$.
+\item If $i+3\le d$, include the first points for stage
+$i+1$ with anchor $t$ and every possible type subset there.
+\end{enumerate}
+For every completion of $G$ the ordinary requests for $H$
+are exactly $\bigcup_{t\in G}R(t)$. In particular no part of
+$R(t)$ depends on another new point of $G$.
+
+\begin{lemma}\label{reserve}
+There is a threshold for $n_{i+2}$ such that for each larger
+size one can fill $G$ meeting all its requests, with every
+ordinary natural request from $G$ below $n_{i+2}$. Equation
+\textup{(1)} then holds for any $H$ formed by the same
+construction at that size, however its own reservations
+are filled.
+\end{lemma}
+\begin{proof}
+Color each candidate $t$ by
+\[
+                       C(t)=R(t)\cap[0,c].
+\]
+The colors belong to a set. Indeed finite subsets of $c+1$
+are ranges of finite sequences, formed by finite products,
+Replacement on $\omega$ and Union. For each unbounded index
+$X$ choose a color $C_X$ whose fiber in $X$ is unbounded.
+If every fiber were bounded, Replacement on the set of
+colors would collect their least strict bounds and give a
+bound for $X$. The global order makes the choices uniform.
+
+Form the finite set
+\[
+     C=(G_0\cap[0,c])\ \cup             \bigcup_{t\in G_0} C(t)\ \cup\
+             \bigcup_{X\ \mathrm{unbounded}} C_X ,
+\]
+where the last union runs over the finite list of indices.
+Require $n_{i+2}\ge b(n_{i+1})$ and $n_{i+2}$ above every
+natural in $C$. This covers all ordinary natural requests
+for every completion using the chosen fibers, since $c\ge\omega$.
+
+Now that $n_{i+2}$ is given, thin each chosen fiber once
+more, by the pattern of $P(t)$ on
+\[
+                      E=C\cup[0,n_{i+2}).
+\]
+The set $E$ is finite. Some pattern still has unboundedly
+many realizations. Choose two distinct such labels above
+$c$ for each index, avoiding $G_0$ and previous choices.
+This is a finite recursion on the list of indices, valid
+also for internally finite lists. It completes $G$.
+
+Every point of $H$ through $c$ lies in $E$. The natural
+points do by construction. An upper point there was either
+already in $G_0$ or was an ordinary request from $G$. All
+other new upper points at the next step exceed $\max G$.
+Thus (1) holds simultaneously for all reserved pairs.
+\end{proof}
+
+The order of choices proves successive eventuality.
+Start with any $n_0>0$ and any allowed $D_0$. After $n_1$
+is given sufficiently large, plan $D_1$ with its reserved
+places. Lemma~\ref{reserve} gives a threshold for $n_2$
+before any actual choice of the reserved points. For each
+admissible $n_2$, complete $D_1$ and plan $D_2$ at that size.
+The lemma guarantees room and the next step cannot spoil
+the preceding agreements. Continue to $D_d$, with the
+immediate cases $d=0,1$ understood. The finite witness may
+depend on the entire list. No uniform choice of $D_1$ for
+all $n_2$ is required by the scheme.
+
+After renumbering, Lemmas~\ref{mixed} and~\ref{requests}
+prove the second scheme in $T^-$. The first follows by
+choosing successively in the given unbounded class.
+Together with \cite{O} this proves the equality with
+$\Ar(T^-)$.
+
+\section{The set theory}
+
+The choice of axioms matters here. Without Power Set the
+usual equivalences between Replacement and Collection may
+fail \cite{GHJ}. Let $S$ consist of Extensionality, Foundation,
+Pairing, Union, Infinity, Separation and Replacement, with no
+choice principle. We show directly that
+\[
+                 \Ar(S)=\Ar(\ZFC^-)=\Ar(T^-).
+\]
+
+\begin{lemma}\label{construct}
+For each axiom of $T^-$, the theory $S$ proves its relativization
+to the constructible universe with its canonical well-order.
+\end{lemma}
+\begin{proof}
+The elementary constructions needed here are available in $S$.
+Products are obtained by Replacement and Union. Finite powers
+and their union give the finite sequences on any set. Recursion
+on a well-ordered set uses the uniqueness of initial histories.
+At a first failure, Replacement on the preceding segment would
+collect the earlier unique values and allow the next step.
+
+Thus truth in a set structure can be constructed without
+Power Set. At each finite depth take the appropriate subset
+of formula codes and finite assignments by Separation using
+the preceding truth table. Replacement and Union collect the
+tables. Consequently $\Def(A)$ is a set by Replacement on
+formula codes and finite parameter tuples from $A$. The usual
+recursion with successor $L_{\alpha+1}=\Def(L_\alpha)$ and
+unions at limits gives the constructible levels. They are
+increasing and transitive by induction, since each member of
+a transitive level defines itself as a subset there. The
+ordinals in $L_\alpha$ form $\alpha$, again by induction.
+
+For clarity, reflect only a fixed finite list of formulas
+of $L$, closed under subformulas. Given $\alpha$, for each
+existential formula on the list and tuple in $L_\alpha$,
+take the least ordinal $\beta$ such that there is a witness
+in $L_\beta$ making the matrix true in $L$. Use zero when
+the existential is false in $L$. These are definitions in
+$S$ by relativizing each fixed formula. Replacement on the
+tuples bounds all these ordinals. Take the least such strict
+bound above $\alpha$, iterate this definable function through
+$\omega$, and take the supremum $\gamma$. The witness criterion
+and induction on the list give agreement of $L_\gamma$ and
+$L$ for these formulas on parameters in $L_\gamma$.
+
+For Separation in $L$, start above the parameters and form
+the defined subset over $L_\gamma$. For Replacement reflect
+also the existential giving each value. All values occur
+in $L_\gamma$, and the range is definable there. Both sets
+therefore occur in $L_{\gamma+1}$. Pairing and Union follow
+by defining the required subsets over a sufficiently large
+transitive level. The other axioms of $S$ follow by transitivity
+and the presence of the ordinals.
+
+Now $L$ itself has the preceding recursion and satisfaction
+constructions. Its finite sequences from each of its sets
+are the same as in the ambient universe, by induction on the
+length. Truth in a given set structure agrees by induction
+on depth. Thus $\Def$ is absolute on these sets and the
+internal constructible levels agree stage by stage. In
+particular $L$ satisfies $V=L$.
+
+Internally order each level extending all earlier levels as
+initial segments. Order the new objects by their least defining
+code, ordering first by formula number and then lexicographically
+on the fixed finite number of parameters in the previous
+well-order. At limits take unions. Every nonempty subset
+has elements at a least stage of appearance, so the order
+is a well-order there too. This recursion defines a single
+class relation. Predecessors of a point are cut out by
+Separation in a level already containing it. The relation
+is definable, so the expanded schemes follow by substitution.
+\end{proof}
+
+This argument reflects formulas of a definable hierarchy with
+set levels. It uses no reflection principle for the whole
+ambient universe without Power Set, a distinction discussed
+in \cite{GM}. Since $L$ has the same arithmetic, the lemma
+gives $\Ar(T^-)\subseteq\Ar(S)$. The other inclusions follow
+from the axioms. Finally $\ZFC$ proves that $H_{\omega_1}$,
+the hereditarily countable sets, satisfies $\ZFC^-$.
+Indeed a set of parameters there has countably many members,
+so collecting one witness per member still gives a hereditarily
+countable set. This works uniformly using satisfaction for
+the set structure. The other axioms, including well-orderability,
+follow by the same countability bound and transitivity.
+Thus $\ZFC$ proves $\operatorname{Con}(\ZFC^-)$, which
+$\ZFC^-$ cannot prove if consistent, by the second incompleteness
+theorem. This completes Theorem~\ref{main}.
+
+\section{Comparison with second-order arithmetic}
+
+Let $\mathsf{SOA}$ denote two-sorted arithmetic with full
+comprehension and induction, with the additional scheme
+\[
+        \forall n\,\exists Y\,\varphi(n,Y)
+             \ \longrightarrow\ 
+        \exists W\,\forall n\,\varphi(n,W_n),
+                  \qquad W_n=\{k:\langle n,k\rangle\in W\}.
+\]
+All formulas and parameters of the two-sorted language
+are allowed. This is a recursively axiomatized theory with
+countable choice. The following comparison is classical.
+See Krapf \cite[\S5.1, Theorem 5.1.5]{K} for the tree
+interpretation. We give the argument to specify the
+arithmetic preserved and the use of choice.
+
+\begin{corollary}
+The arithmetic theory in Theorem~\ref{main} equals
+$\Ar(\mathsf{SOA})$.
+\end{corollary}
+\begin{proof}
+In $T^-$ take numbers to be the finite ordinals and set
+variables to range over the sets contained in $\omega$.
+Separation gives comprehension and induction. Choose the
+least witness in the global order for each $n$ in the
+displayed scheme. Replacement and Separation give the
+coded sequence. This proves one inclusion.
+
+Conversely, in $\mathsf{SOA}$ interpret $S$ by nonempty
+trees of finite sequences of numbers, closed under initial
+segments. Require that every nonempty set of nodes has a
+node with no immediate child in that set. All nodes and
+pairs of nodes are coded by numbers. A node represents a
+set whose members are represented by its immediate children.
+A subtree at a node is recoded with the common prefix
+removed. The empty sequence is the root.
+
+Two nodes represent equal sets if some relation matching them
+also matches the children of every related pair in both
+directions. Here matching means each child on either side has
+a related child on the other. The largest such relation between
+two trees exists by comprehension, taking pairs belonging to
+some such relation. It still has the matching property.
+Equality is an equivalence by the identity relation, reversal
+and composition. It is unchanged by restriction to the two
+subtrees at the matched nodes, since all further matches
+stay below them. A pair whose children match under equality
+can itself be added to the largest relation. Thus Extensionality
+holds. Membership, defined as equality with some immediate
+child, respects equality in both arguments. This gives a
+translation of each set formula, with set quantifiers ranging
+over tree codes.
+
+For Foundation in a nonempty represented set take the set of
+all nodes of its tree equal to some immediate child of the
+root. A node with no child in this collection represents a
+member disjoint from the given set. The single root represents
+the empty set. A coded sequence of trees on any set of
+number indices can be joined below a fresh root by prefixing
+each tree with its index. The result is well-founded, since
+a nonempty set of nodes meeting any component has a terminal
+member there, and otherwise contains only the root. This
+gives Pairing. Joining the subtrees at the grandchildren,
+indexed by pairs of numbers, gives Union. Retaining the
+children satisfying a translated formula and their subtrees
+gives Separation by comprehension.
+
+For Replacement take each child index of the domain root
+and ask for a tree representing its required value by the
+translated formula. At missing indices use the single root.
+Countable choice gives one coded sequence of witnesses.
+Join just the trees at actual indices under a fresh root.
+Uniqueness up to equality ensures that repeated representatives
+do not affect the range. This proves each Replacement instance.
+
+Finally the tree of all finite strictly decreasing sequences
+represents $\omega$. It is well-founded by taking a smallest
+last entry whenever a nonempty sequence occurs. Its child
+at $n$ represents the tree of decreasing sequences below $n$.
+By induction these represent pairwise distinct ordinals with
+exactly the preceding ordinals as members. The whole tree
+therefore gives Infinity and is the least inductive set,
+by induction on the child index for each inductive set.
+The resulting bijection preserves addition and multiplication
+by their recursions. Thus the translation preserves arithmetic,
+giving $\Ar(S)\subseteq\Ar(\mathsf{SOA})$ as required.
+\end{proof}
+
+\section{Three sizes}
+
+\begin{proposition}
+For $0<a<b<e$ the exact criterion for $U(a,b,e)$ is $b-a\ge4a+1$.
+\end{proposition}
+\begin{proof}
+Each anchor $u\in F$ demands the prefixes $x<u$ and $x\le u$,
+and the singleton $u$. On $F$ plus one new lower point the
+prefixes give all $2a+2$ initial segments. Only the first
+singleton is among them. Thus $4a+1$ different upper places
+are needed in $G$.
+
+Take initial segments in both halves and assign one new upper
+point in $G$ to each required row, expanding the extra lower
+point to the entire new lower block. Leave all other rows empty.
+Take just the prescribed span at $H$ and full spaces earlier.
+New lower labels agree against $F$, and later upper labels
+agree with the new empty row, giving (i). At $u$ all labels
+below it agree, and those above it through $c$ agree with
+the new empty row. This gives (a).
+
+Above $c$ a face selects whole groups by the bit at $u$.
+Rows containing $u$ form a prefix chain together with the
+singleton. They are affinely independent by successive
+differences and the first coordinate, which separates the
+singleton if extra. For $u<c$ the other group is excluded
+by the label $c$. For $u=c$ this group contains the empty row,
+the first two singletons and their union if $a\ge2$.
+Their four-term relation excludes (b)'s antecedent. For $a=1$
+there are only five distinct rows, and repetitions already
+give a two-term relation.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{GHJ} V.~Gitman, J.~D.~Hamkins and T.~A.~Johnstone,
+\href{https://doi.org/10.1002/malq.201500019}{What is the
+theory $\mathsf{ZFC}$ without power set?}
+\emph{Math. Logic Quart.} \textbf{62} (2016), 391--406.
+\bibitem{GM} V.~Gitman and R.~Matthews,
+\href{https://doi.org/10.4064/fm206-11-2023}{ZFC without
+power set II: reflection strikes back},
+\emph{Fund. Math.} \textbf{264} (2024), 149--178.
+\bibitem{K} R.~Krapf,
+\href{https://jdh.hamkins.org/wp-content/uploads/2017/01/Regula-Krapf-dissertation-Bonn-2017.pdf}{\emph{Class forcing and second-order arithmetic}},
+doctoral dissertation, University of Bonn, 2016.
+\bibitem{O} \emph{One label and omitted pairs}, companion paper.
+\end{thebibliography}
+\end{document}

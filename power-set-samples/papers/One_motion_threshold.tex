@@ -1,0 +1,364 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9.15in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\Ar}{\operatorname{Ar}}
+\newcommand{\ev}{\forall^{\!*}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\lex}{\mathrm{lex}}
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\title[One label and one motion]{One label and one motion}
+\begin{abstract}
+The three-sample and four-sample theories remain distinct
+if the two edge costs must be the same. We give a proof
+using one old label per face and one repeated motion of
+order three. With a turn at the origin available, one square
+computes relational products between prescribed classes
+unless all three classes coincide. A second copy of an
+anchor lets us use this observation at the last possible
+stage of the Power Set proof.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Use the one-label rule of \cite[\S1]{D}, with its projection
+domain $K_s$. Adjoin $0$ to each sample for purposes of table
+calculations only. Write $E_i=D_i\cup\{0\}$ and extend the
+Gram table by zero at the new row and column. Require the
+constant, order and Gram tables on $E_i^2$. In place of mixed
+products require only
+\[
+   S(A)(x,y)=\min_{z\in E_{i+1}}\big(A(x,z)+A(z,y)\big)
+                         \quad(x,y\in E_i)
+\]
+to be visible at $i$ whenever $A$ is visible at $i+1$.
+Again use the least rational spaces, which are closed under
+transpose. The face tests (i), (a), (b) still use positive
+labels only. In particular $0$ cannot be the old label.
+
+\begin{theorem}\label{main}
+The selection and eventual schemes of \cite{D} for this rule
+both have arithmetic theory
+\[
+   \begin{cases}
+       \Ar(\ZFC^-)&s=0,\\
+       \Ar(\ZFC)&s\ge1
+   \end{cases}
+\]
+for each fixed standard $s$. Here $\ZFC^-$ omits Power Set
+and uses Collection and well-orderability. In both lines
+one may limit (b) to the anchor $c=\max D_i$.
+\end{theorem}
+
+Equivalently take the simplex with this Gram table in
+$\mathbb R^{3N+2}$. Test the shortest broken path from $u_x$
+to $T^2u_y$ through $Tu_z$ whenever the table of distances
+$\|u_x-Tu_y\|$ is visible. It suffices to do so for isometries
+of order three. This finite equivalence is \cite[Lemma 2]{M}.
+The projection in (b) is onto the span of the $u_z$ with
+$z\in K_s$. Taking inner products with those vectors, then
+subtracting from one, gives the incidence coordinates used
+in \cite{D}.
+
+\subsection*{Upper bounds}
+Adjoin a new least symbol $\bot$ to the ordinal construction
+of \cite{U}. It is present at every stage. The ordinal zero
+still becomes the first positive label. Record $\bot$ in
+each slot of the initial type, and use all turns including
+$\bot$ in the type recursion. Relevant pairs at stage $i>0$
+now have an endpoint in $E_{i-1}$. Bound the new type counts by a fresh constant. In the size estimate replace
+$4m^2$ by $(2m+1)^2$ for half-size $m$. Requests for $\bot$
+are free. Ordinary extension requests for the next sample
+from a label $t$ of $G$ include the partner $\bot$, and the
+fixed part includes the requests from $\bot$ itself. The
+face requests do not change. The proof then works word for
+word, since requests through $c$ still involve at most one
+new label. It gives even mixed products. For $s\ge1$ the
+full upper bound of \cite{D} applies with the same added
+symbol, as in \cite[\S2]{M}.
+
+\section{A product in one round}
+
+Use a passing list of nonstandard depth in a model of $\PA$,
+and write $U$ for the union at standard stages. For a table
+on positive labels visibility means visibility with zero
+boundary. Availability means visibility on every standard
+sample. We quote two calculations of \cite[Lemma 3]{M}.
+\begin{enumerate}
+\item The available bits form a Boolean algebra containing
+positive order, equality, row membership and the first-point
+indicators in either slot, where $p=1$ is the first point.
+\item From one visible table $A$ at $i+1$ we can obtain
+\emph{any} interpolation of its positive square $S_+(A)$
+at $i$, with turns in $D_{i+1}$ alone. Indeed a turn at
+zero clips the result at an arbitrary height. Linear
+combinations interpolate on the internally finite range.
+\end{enumerate}
+These facts need only strict growth of maxima from (a).
+By (i) any nonempty section of an available relation at a
+point of $D_i$ has its least point in $D_{i+1}$, by descent
+as in \cite[\S2]{O}.
+
+Partition $U$ into finitely many blocks with available unary
+indicators in both positions. Use relational composition
+from left to right.
+
+\begin{lemma}\label{block}
+Let $A,B,C$ be blocks, not all equal. If the relations
+$R\subseteq A\times B$ and $T\subseteq B\times C$ are
+visible bits at $i+1$, their composition with turns in
+$D_{i+1}$ is visible as a bit at $i$, zero off $A\times C$.
+\end{lemma}
+\begin{proof}
+The rectangles supporting the two bits are disjoint. Start
+with positive cost $1-R-T$. On $A\times C$ the zero paths
+are exactly the required ones. If $A\ne C$, add the potential
+$h(x)-h(y)$ to the cost, assigning distinct powers of ten to
+the blocks starting at ten. This adds $h(x)-h(y)$ to the
+square. Every ordered difference of distinct block values
+is unique by decimal expansion, and the separations are
+at least ten. Select the value $h(A)-h(C)$ by interpolation.
+
+If $A=C\ne B$, subtract ten from the diagonal outside $A$.
+A path with an endpoint outside $A$ now has a negative
+minimum, by turning at that endpoint. Paths with both
+endpoints in $A$ never use a changed entry. Select zero.
+\end{proof}
+
+Two uses will be important. A visible bit on $A\times C$,
+$A\ne C$, restricts in one step by composition with the
+identity on $A$. Also a nonnegative integral cost supported
+on that rectangle can be converted in one step into its
+zero indicator \emph{on the rectangle}, zero elsewhere.
+In the proof use the cost on $A\times C$, the cost of
+inequality on $A^2$, and one elsewhere, increasing the
+potential gaps beyond twice the maximum cost. The zero
+test before shifting then forces an identity step followed
+by a zero. More generally one can test a zero sum of two
+nonnegative integral costs on the indicated rectangles.
+Use one off the rectangles and the same separation argument,
+increasing the diagonal discount if needed.
+
+\section{Recovering the algebra}
+
+Put $Y=\{t>p:p\in P(t)\}$, $X=U\setminus(Y\cup\{p\})$.
+These blocks are available. Start with $\{p\}$ and its
+complement, compose incidence to $p$ with the full relation
+from $p$ to each block, and transpose. Both $X$ and $Y$
+occur by (a) on the empty face and on $\{p\}$.
+
+For distinct $A,B$ among $X,Y$, let $\lambda_A$ on $B$
+select the first row member in $A$ when present. This is
+available. For restricted incidence $R\subseteq B\times A$
+its graph is $R\setminus R{<}_A$, where the product
+tests for a smaller member. The least member suffices
+as a witness, so Lemma~\ref{block} computes the true product.
+Every $a\in A\cap D_i$ has a preimage in $B\cap D_{i+1}$.
+For $B=X$ request $\{a\}$ at $a$, and for $B=Y$ request
+$\{p,a\}$ at $a$. The true least member in $A$ belongs
+to $D_{i+2}$ by (i), so the request determines it.
+
+\begin{lemma}\label{bounded}
+For available relations $R,T$ suppose that for endpoints
+in $D_i$ every nonempty set of intermediate points for
+$RT$ meets $D_{i+r}$, for a fixed standard $r\ge1$ and
+all sufficiently large standard $i$. Then $RT$ is available.
+\end{lemma}
+\begin{proof}
+For distinct endpoint blocks take the product at $i+r$,
+splitting the middle block in all possible ways and taking
+the union after restriction. Lemma~\ref{block} allows every
+step. For coincident endpoint blocks $A=X,Y$ use the other
+block $B$ and the map $L=\lambda_A$ on $B$. The product
+$LR$ is available by the distinct-endpoint argument on
+target blocks different from $B$. On target $B$ it is a
+single product through $A$ by Lemma~\ref{block}, since the
+selected value lies one stage later. Now $(LR)T$ from $B$
+to $A$ has the required bound with $r+1$ in place of $r$,
+so is available. Precompose with $L^\top$ through $B$.
+One step suffices since a preimage exists in the next sample
+and every preimage gives the same answer. On $\{p\}^2$
+the answer is a constant times the singleton bit.
+For smaller output stages in the distinct-endpoint argument
+start sufficiently late and continue the restrictions.
+\end{proof}
+
+Thus first-member selection and substitution of a partial
+function in either slot are available. Put $f,g$ for the first
+two members of a row, deleting the first to find the second.
+
+\subsection*{Exposing a pair from one anchor}
+Let $A\ne B$ be blocks. On $D_{k+1}$ let $C(y,t)$ be a visible
+nonnegative integral cost on $A\times B$, zero outside.
+At $t\in B\cap D_{k-2}$ suppose its first zero in $A$ is
+$\beta$. Then $\beta\in D_k$ by (i), penalizing points
+off $A$. On $D_k$ form
+\[
+ [y\in A,\ C(y,t)=0]-
+ [y\in A,\ \exists z\in A\cap D_{k+1}\ (z<y,\ C(z,t)=0)].
+                                                               \tag{1}
+\]
+Both bits are visible by the cost version of
+Lemma~\ref{block}, using identity or reverse order for
+the first leg. The unique maximum is one at $\beta$.
+For $u>\beta$ given by an available function of $t$, add
+$[y=u]$ if $u\notin A$ and $2[y=u]$ otherwise.
+The face becomes $\{\beta,u\}$. If $u\le\max D_{k-2}$,
+(a) produces a row in $D_{k-1}$ with these first two members.
+Indeed its actual first two are in $D_k$ by descent.
+
+\begin{lemma}\label{pairs}
+Each $a<b$ in $D_i$ in different blocks $X,Y$ has a code
+$f(v)=a,\ g(v)=b$ in $D_{i+4}$.
+\end{lemma}
+\begin{proof}
+Let $A,B$ be their respective blocks. On $D_{i+3}$ one
+square computes the bit $T(y,t)$ on $A\times B$ for
+\[
+          \exists v\in X\cap D_{i+4}\ (f(v)=y,\ g(v)=t)
+\]
+by Lemma~\ref{block}. On that rectangle put
+$C(y,t)=T(y,t)+[y\ge t]$. If the code is missing at $(a,b)$,
+apply (1) with $k=i+2$ and $u=t=b$. Its first zero
+$\beta$ satisfies $\beta\le a<b$. The resulting row is in
+$X$, since $p\in D_k$ and neither prescribed member is $p$.
+It contradicts $T(\beta,b)=0$.
+\end{proof}
+
+To code an ordered pair in $D_i$, give its entries representatives
+in $X$ and $Y$, respectively, in $D_{i+1}$. For $x>p$ request
+$\{x\}$ or $\{p,x\}$ as appropriate, and for $p$ request the
+empty set or $\{p\}$. Decode by the first member other than
+$p$, defaulting to $p$ if absent. Existence of such a member
+is available by Lemma~\ref{bounded}, since a nonempty section
+has a first point. Descent makes the requests correct.
+Use Lemma~\ref{pairs}, reading the two representatives in
+block order from $f,g$. This gives available partial projections
+and ordered pair codes within five stages.
+
+A common witness for two sections at old points is now a
+witness to one section at a code. Thus six stages suffice.
+Lemma~\ref{bounded} gives unrestricted composition. Tuple
+coding and the interpretation through Replacement in
+\cite[\S\S3--4]{O} apply. Parameter-free binary definitions
+are available, bounded definable classes occur as rows, and
+the identification of arithmetic in \cite[\S5]{O} works
+with the same or smaller bounds. This proves the lower bound
+at $s=0$.
+
+\section{Saving the last round}
+
+The six-stage bound is too late for $K_1$. We need the
+following special case of two-stage descent.
+
+\begin{lemma}\label{fast}
+Suppose $R,T$ are available relations from $Y$ to $X$.
+If $a,b\in D_j\cap Y$ have a common witness
+$R(a,z)\land T(b,z)$ in $U$, they have one in
+$D_{j+2}$, for standard $j\ge4$.
+\end{lemma}
+\begin{proof}
+Equality of the parameters is immediate by (i), so assume
+$a<b$ after interchanging them and the relations if needed.
+On $D_{j+1}$ take the difference $B(y,x)$ between
+the true bit for a common witness and the bit obtained by
+allowing only witnesses in $D_{j+2}$. The true bit is
+available by the algebra just proved. The second is visible
+in one step by Lemma~\ref{block} with blocks $Y,X,Y$.
+The difference is a bit on $Y^2$.
+
+Suppose $B(a,b)=1$. On $D_j$ form, in the column at $p$,
+the bit
+\[
+  [x\in Y,\ \exists y\in D_{j+1}\cap Y\
+                 (y<x,\ B(y,x)=1)] .
+\]
+Use first-leg cost $A(x,y)=1-B(y,x)+[y\ge x]$ on $Y^2$, with a zero
+second leg from $Y$ to $\{p\}$. By Lemma~\ref{block}
+this is visible with support on $Y\times\{p\}$. Hence it
+restricts all the way down. By repeated (i) the same column
+has a one at some $u\in D_1\cap Y$. We keep the original
+horizon $D_{j+2}$ throughout.
+
+Take $t\in X\cap D_2$ with $L(t)=u$ for $L=\lambda_Y$
+on $X$. Recompute the difference on $D_{j+1}$ with the
+second argument replaced by $L(t)$, now using blocks
+$Y,X,X$. Specifically the first leg is $R$, the second
+leg is the transpose of $T(L(t),z)$, and the true bit is
+also precomposed with $L$. Both substitutions are made
+on the available inputs, before computing the finite product.
+Thus on the column at $t$ this gives exactly $B(y,u)$,
+with no loss of a stage. Subtract the new difference from
+one on $Y\times X$ and add the available penalty $[y\ge L(t)]$
+there, declaring the penalty one for an undefined value.
+
+Apply (1) with $k=j$ and $A=Y$. The chosen anchor $t$
+belongs to $D_{j-2}$. We obtain $\beta<u$ with
+$B(\beta,u)=1$ and a code $v\in D_{j-1}$ for $\beta,u$.
+The nonempty single section
+$R(f(v),z)\land T(g(v),z)$ has a witness in $D_j$ by (i).
+This contradicts the difference bit.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Assume $s\ge1$ and that Power Set fails. Use the least
+ordinal $\alpha$ and the proper-prefix set $D_*$ from
+\cite[\S3]{D}. We arrange that the cut coordinates are
+in $X$ and the tested indices in $Y$.
+
+Send $d\in D_*$ to the first $x_d>p$ with row $\{d\}$
+if $d>p$, and with empty row if $d=p$. This is a definable
+injection into $X$. The image is bounded in $U$. Indeed
+the Replacement argument of \cite[\S4]{O} works for a
+definable function from a set into \emph{arbitrary labels}
+up to the conclusion of boundedness. If its range were
+unbounded, use rows $\{d,x_d\}$ with outputs above six
+reserved points beyond the domain bound. The private first
+members in $H$ force boundedness by the cycle argument.
+No requirement on the second member was used there.
+
+Choose a parameter-free bound on the image and use the next
+six labels as cycle points. For each subset $v$ of $\alpha$
+indexed above them prescribe the row
+\[
+          \{p,v\}\ \cup\ \{x_d:d\in C_v\},
+\]
+where $C_v$ is its cut. Every copy has index in $Y$.
+On the definable set of coordinates $\{x_d:d\in D_*\}$,
+two distinct such rows differ by a strict inclusion. Take
+$F=D_i$ sufficiently late. For any two of their first copies
+above $c$ in $G$, apply Lemma~\ref{fast} at $j=i+1$ to
+membership and nonmembership restricted to these coordinates,
+orienting the difference correctly. The separating coordinate
+is in $D_{i+3}$ and below $c$, hence in $K_s$.
+
+Consequently the traces of the cuts still form a strict
+chain. The triangular minor, six-cycle argument and bound
+on all subset labels in \cite[\S3]{D} now apply without
+change. This gives Power Set, a contradiction, and proves
+the remaining lower bound.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{M} \emph{One Euclidean motion and the six-vertex rule},
+preceding paper.
+\bibitem{D} \emph{One more sample for Power Set}, companion paper.
+\bibitem{O} \emph{One label and omitted pairs}, companion paper.
+\bibitem{U} \emph{The exact strength of one label without delay},
+companion paper.
+\end{thebibliography}
+\end{document}

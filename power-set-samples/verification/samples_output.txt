@@ -1,0 +1,6 @@
+Two-point scores checked 7181
+Entries of block products checked 86400
+Prefix and singleton families checked for a through 15
+Triangular projection minors checked 336
+Lifted binary parallelograms of rank seven checked 113
+Block diagonal discounts checked 9442
