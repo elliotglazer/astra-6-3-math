@@ -60,6 +60,7 @@
 \newcommand{\bd}{<_{\rm bd}}
 \newcommand{\ZFC}{\mathsf{ZFC}}
 \newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\Col}{\operatorname{Col}}
 \newcommand{\good}{\mathsf{D}}
 \newcommand{\Win}{\mathsf{Rows}}
 \newcommand{\E}{\mathbb E}
@@ -78,7 +79,7 @@
 \newcommand{\Gu}{G^{\mathrm{un}}}
 \numberwithin{equation}{section}
 \title[Hat guessing and strong compactness]{Hat guessing, strong compactness\\ and the axiom of choice}
-\date{December 26, 2026. Version 1.0.0}
+\date{December 26, 2026. Version 1.1.0}
 \subjclass[2020]{03E55, 03E35, 03E25, 03E04, 05D10}
 \keywords{Hat guessing, strong compactness, free families, singular cardinals,
 Radin forcing, axiom of choice}
@@ -90,9 +91,9 @@ of hats. Each must predict the colors at distinct positions of their
 own choosing. At a strongly compact cardinal $\kappa$, four players
 can ensure one completely correct prediction on $\kappa$-stacks
 for any prescribed nonzero number of positions below $\kappa$.
-In the other direction, relative to a strong cardinal with the
-generalized continuum hypothesis, there is a model of $\ZFC$ in
-which the best guarantee for $n$ players naming $m$ positions each
+In the other direction, relative to a strong cardinal, there is a
+model of $\ZFC$ in which the best guarantee for $n$ players
+naming $m$ positions each
 is $\lfloor n/2^m\rfloor$ simultaneously at every stack size and
 all positive finite $n,m$. We also prove the sharp $\ZF$ upper
 bound $\lfloor(n-2)/2\rfloor$ for $n,m\ge2$ when each prediction
@@ -158,7 +159,7 @@ stacks. The list is internal. The sizes of its initial segments
 are bounded externally.
 
 \begin{theorem}[Simultaneous fairness]\label{c:negative}
-Assume the consistency of $\ZFC+\GCH$ with a
+Assume the consistency of $\ZFC$ with a
 $(\kappa+\omega+3)$-strong cardinal $\kappa$, where addition
 in the strength parameter is ordinal. Then it is consistent
 with $\ZFC$ that for every set $K$ and all positive integers
@@ -244,7 +245,8 @@ Theorems~\ref{c:strong} and~\ref{c:zf}.
 Part~III gives the game argument for Theorem~\ref{c:negative},
 isolating the properties needed from forcing.
 Part~IV constructs the required cardinals, maps and scales.
-The appendix records the set forcing facts used in these arguments.
+Appendix~\ref{forc:section} records the set forcing facts used here.
+Appendix~\ref{c:prep} proves the preservation lemma for the preliminary forcing.
 
 \tableofcontents
 
@@ -1524,7 +1526,7 @@ exhibits how each block size affects the amount that can be won.
 
 \subsection{The model and its symmetries}\label{c:blockmodel}
 
-Work over $\ZFC$ with set forcing as in the appendix.
+Work over $\ZFC$ with set forcing as in Appendix~\ref{forc:section}.
 Use the countable row set
 \[
  I=\{(a,j,i,\nu):1\le a<\omega,\ j,\nu<\omega,\ i<a\}
@@ -1868,7 +1870,7 @@ The forcing has the countable chain condition, abbreviated ccc,
 by thinning any uncountable family of finite domains to a
 $\Delta$-system and then to agreement on its root. It preserves
 cardinals and cofinalities. The set forcing facts we use here
-are proved in the appendix. For a function $\nu_i\to\Theta_i$
+are proved in Appendix~\ref{forc:section}. For a function $\nu_i\to\Theta_i$
 in the extension, ground names can be coded by countable deciding
 antichains with value labels at each input. There are at most
 \[
@@ -2229,15 +2231,18 @@ argument and the calculation of the scales.
 
 \subsection{The objective}\label{c:objective}
 
-Start in $\ZFC+\GCH$ with a $(\kappa+\omega+3)$-strong cardinal
-$\kappa$. We use the usual set-extender interpretation of strength.
-We have a set-derived elementary embedding $J:V\to N$ with
+Start in $\ZFC$ with a $(\kappa+\omega+3)$-strong cardinal
+$\kappa$. By Lemma~\ref{l:prep} we may first force $\GCH$ from
+each inaccessible $\mu\le\kappa$ through $\mu^{+(\omega+1)}$,
+preserving this degree of strength. Use the resulting universe
+as the ground $V$ throughout Part~IV. In the usual set-extender
+interpretation of strength we have an embedding $J:V\to N$ with
 transitive target, critical point $\kappa$, $J(\kappa)>\kappa+\omega+3$
 and $V_{\kappa+\omega+3}\subseteq N$. In particular we can use
 the restrictions of $J$ to sets in the following constructions.
 
 Write $T=\omega$ and $a=\aleph_{\omega+2}$. For inaccessible
-$\mu>a$ and all finite $e\ge2$ put
+$a<\mu\le\kappa$ and all finite $e\ge2$ put
 \[
   \tau_e(\mu)=\mu^{+e},\qquad
   \Delta_\mu=\mu^{+\omega},\qquad
@@ -2287,7 +2292,7 @@ these objects from the ground up.
 \checkpt{Rank coding}
 The critical point argument of Section~\ref{c:ultra} gives
 inaccessibility of $\kappa$. Hence $|V_\kappa|=\kappa$ and by
-$\GCH$,
+the prepared arithmetic at $\kappa$,
 \[
               |V_{\kappa+\omega}|=\Delta_\kappa,\qquad
               |V_{\kappa+\omega+2}|=Z_\kappa .
@@ -2492,7 +2497,7 @@ $t^+$ tagged copies, with possibly different row sets, uses
 at most $\Delta_t$ tagged rows and cells per condition.
 Indeed a single tag at exponent $e$ uses at most $t^{+(e-1)}$
 rows and columns. These products are $Z_t$-Knaster by the $\Delta$-system
-argument at $(2^{\Delta_t})^+=Z_t$ in the appendix.
+argument at $(2^{\Delta_t})^+=Z_t$ in Appendix~\ref{forc:section}.
 After obtaining a common root, match the lengths, even when
 there are no root rows, and the root assignments. These give
 at most $2^{\Delta_t}$ patterns. Compatible pairs with matching
@@ -3230,7 +3235,7 @@ restricted to the tested boundary and cutoff.
 Choose a large regular $\chi$ and $N\prec H_\chi$ of size $\mu$,
 closed under sequences of length below $\mu$, containing $\mu+1$
 as a subset and all parameters. Such hulls are constructed
-in the appendix using $\mu^{<\mu}=\mu$. Meet all the dense requirements
+in Appendix~\ref{forc:section} using $\mu^{<\mu}=\mu$. Meet all the dense requirements
 in $N$ by a direct chain $(p_\beta:\beta<\mu)$ with successors
 in $N$ and all proper initial segments in $N$. Include the dense
 sets adding each designated row in $N$. The union domain is
@@ -4090,8 +4095,7 @@ $t$ the enumeration identifies final segments of $t$ with final
 segments of $C\cap\nu_t$. Thus the scales have the required
 order. The transfer theorem and Corollary~\ref{c:unequal}
 now give all the conclusions in $V_\delta$ after one more set
-forcing. The consistency interpretation is detailed in the
-appendix.
+forcing. The consistency interpretation is detailed in Appendix~\ref{forc:section}.
 \end{proof}
 
 In particular the simultaneous bound is asserted inside the
@@ -4573,8 +4577,198 @@ In a definable transitive class satisfying the required axioms,
 relativize any proposed contradiction to that class, using
 only the finitely many instances of the schemes in the proof.
 The same applies to the rank cut. This justifies both the
-choice-free model of Section~\ref{c:blockmodel} and the two
-successive forcings and rank model of Section~\ref{c:complete}.
+choice-free model of Section~\ref{c:blockmodel} and, after the preliminary forcing of Appendix~\ref{c:prep},
+the two successive forcings and rank model of Section~\ref{c:complete}.
+
+\section{Preparing the arithmetic}\label{c:prep}
+
+\begin{lemma}\label{l:prep}
+If $\kappa$ is $(\kappa+\omega+3)$-strong, there is a set forcing
+preserving this strength which makes $2^\lambda=\lambda^+$ whenever
+$\mu\le\lambda\le\mu^{+(\omega+1)}$ for some inaccessible
+$\mu\le\kappa$ and $\lambda$ is a cardinal.
+\end{lemma}
+
+\begin{proof}
+We work here in the original universe. The point of using separate
+intervals is that the tail in the image of the forcing starts
+at an inaccessible above the entire set of generators.
+
+\checkpt{One interval}
+For inaccessible $\mu$ put $b_i=\beth_i(\mu)$ for $i\le\omega+2$,
+starting with $b_0=\mu$. Write
+\[
+            d=b_\omega,\qquad B=2^d,\qquad L=2^B .
+\]
+Write $\Col(\rho,\sigma)$ for the partial functions from $\rho$
+to $\sigma$ of size $<\rho$ ordered by extension, where $\rho$
+is regular and $\rho\le\sigma$. This order is $<\rho$-closed
+and the union is a surjection by density. Use the full product
+\[
+             D=\prod_{n<\omega}\Col(b_n^+,b_{n+1}).
+\]
+It has size at most $d^\omega\le B$ and is closed under descending
+sequences of length at most $\mu$. Through the factor at $n$,
+the product has size $b_{n+1}$ since $b_{n+1}^{b_n}=b_{n+1}$.
+
+To compute at $b_n$, force first with the factors from $n$ on.
+They preserve $b_n^+$ and add no subsets of $b_n$, and the $n$th
+collapses $b_{n+1}$ to $b_n^+$. The earlier factors together have
+size at most $b_n$, hence preserve $b_n^+$ and allow at most
+$2^{b_n}=b_n^+$ names for subsets of $b_n$ using a deciding
+antichain per entry. Here the count is made after the tail.
+Also $b_n$ has final size $\mu$ for $n=0$ and $(b_{n-1}^+)^V$
+otherwise, by the preceding collapse and preservation. It follows
+that the ground $b_n^+$ are the first $\omega$ successive cardinals
+above $\mu$, with $\GCH$ at their predecessors.
+
+Thus $d=\mu^{+\omega}$ is still a strong limit in the extension
+by $D$. There $2^d=d^\omega=|B|$. The first equality follows by
+coding the bounded pieces of a subset of $d$, and the second
+by the same equality in the ground and the absence of new
+countable ordinal sequences. In this extension use
+$E=\Col(d^+,B)$, with $d^+$ computed \emph{there}. This preserves
+subsets of $d$ and gives $2^d=d^+$. Since $|B|^d=|B|$ before this
+collapse, $D*\dot E$ has a dense presentation of size at most $B$.
+Indeed fix a name for an enumeration of $E$ indexed by $B$ and
+strengthen to decide one index.
+
+The whole block is the ground product
+\[
+          Q_\mu=(D*\dot E)\times\Col(B^+,L).
+\]
+Take the last factor first. It preserves $B^+$ and all subsets
+of $B$, and collapses $L$ to $B^+$. The calculation of $D*\dot E$
+and its dense presentation still apply. This smaller forcing
+preserves $B^+$, gives $|B|=d^+$ and permits at most $B^+$ names
+for subsets of $B$, just as in the finite steps. Hence $2^{d^+}$
+is the old $B^+$, as desired.
+
+We specify the presentation for use in ultrapowers. In $D*\dot E$
+use names for graphs on $B\times B$ given by one antichain in $D$
+for each possible pair. This suffices by the bound on $d^+$ after
+$D$. Such names are coded by subsets of a fixed set of size at most
+$B$. The tests for being a condition and for extension agree in
+transitive models with the same $H_{L^+}$. Indeed all subsets and
+functions on $B$ in the $D$-extension have names of this kind.
+They suffice to determine $d^+$ and the size tests on graphs.
+The order $Q_\mu$ so presented has hereditary size at most $L$,
+is defined from $\mu$ and is closed under descending sequences
+of length at most $\mu$. For the two-step order take a lower
+bound in $D$, then a name of the specified form for a lower
+bound in $E$, using the empty function off that cone.
+
+\checkpt{The product}
+Take the product of these blocks at all ground inaccessibles
+$\mu\le\kappa$, writing conditions on their supports and requiring
+the support to meet each inaccessible $\xi\le\kappa$ in a bounded
+subset of $\xi$. Write it as $P\times Q_\kappa$.
+Below each such $\mu$ the product has size at most $\mu$,
+since its individual conditions belong to $V_\mu$. Above $\mu$
+the product is closed under descending sequences of length at
+most $L=\beth_{\omega+2}(\mu)$, since every higher inaccessible
+exceeds $L$. Force in the order above $\mu$, at $\mu$, then
+below $\mu$. The first factor leaves the calculation unchanged.
+The last preserves all cardinals above $\mu$ and the asserted
+powers if $\mu$ remains inaccessible, by the same antichain count.
+Every final inaccessible was inaccessible originally, since a
+witness to failure of cardinality, regularity or the strong limit
+property persists.
+
+\checkpt{The embedding}
+Put $\eta=\kappa+\omega+3$, $A=V_\eta$ and now
+$L=\beth_{\omega+2}(\kappa)$. Start with the given embedding
+$J$ and factor it through the hull of values $J(f)(a)$,
+$f:V_\kappa\to V$, $a\in A$, collapsing to obtain
+$j:V\to M$. More explicitly the hull is elementary by taking
+witness functions pointwise and coding finite tuples of parameters
+by one parameter. It contains $A$ pointwise by the identity
+function, so the collapse fixes its members.
+For the tuple coding use $A=\Pow(V_{\kappa+\omega+2})$.
+Tag an entry $z\in V_{\kappa+\omega+2}$ with its index $i<\kappa$
+by the rule of Section~\ref{c:measures}, starting with ordinary
+ordered pairs in $V_{\kappa+\omega}$ and lifting the tag twice
+through power sets. The union of the tagged copies of the
+parameters lies in $A$. Decoding a given finite place uses a
+fixed rule on $V_\kappa$, with a default for malformed inputs.
+The same rank coding works for relations on a set of size
+$L=|V_{\kappa+\omega+2}|$. Thus $M$ contains $H_{L^+}$ and is correct about
+$L$ and $L^+$. It contains all $\kappa$-lists of elements of $A$
+by tagging entries with their indices and decoding with length $\kappa$. Hence \({}^\kappa M\subseteq M\),
+since for a list of representatives $j(f_i)(a_i)$ one may evaluate
+$j(\langle f_i:i<\kappa\rangle)\res\kappa$ on the parameter list.
+The critical point is $\kappa$ and $j(\kappa)>\eta$, since
+$\kappa$ itself is in the hull below $J(\kappa)$ and $j(\kappa)$
+is inaccessible in $M$.
+
+Now $j(P)=P\times Q_\kappa\times R$ in $M$, using the common
+presentation at $\kappa$ and splitting the supports there.
+The tail $R$ in $M$ is closed under descending sequences of
+length at most $|A|^M$, since its first possible coordinate
+is inaccessible above $\kappa$ in $M$.
+
+Let $H$ be generic over $V$ for $Q_\kappa$. In $V[H]$ construct
+an $M$-generic filter $T$ on $R$. Each open dense set of $R$
+in $M$ has the form $j(f)(a)$ for $a\in A$ with
+$f:V_\kappa\to\Pow(V_\kappa)$, since the individual conditions
+are in $V_{j(\kappa)}^M$. For each $f$, inside $M$, intersect all
+the open dense sets of this form as $a$ varies. The intersection
+is dense by the closure of $R$ in $M$. There were $2^\kappa$
+such functions in $V$, now just $\kappa^+$ in $V[H]$. Meet the
+intersections by a descending recursion of this length. Every
+proper initial sequence of conditions belongs to $M$, since
+$Q_\kappa$ adds no $\kappa$-sequences of ground objects and $M$
+was closed under such sequences. Thus lower bounds exist at
+each required limit. This gives $T$.
+
+In $M$, $R$ adds no subsets of $Q_\kappa$ by closure, so $H$
+is generic over $M[T]$. Now take $G$ generic for $P$ over $V[H]$.
+Then $G\times H\times T$ is $j(P)$-generic over $M$ and includes
+$j''G$, since each member of $P$ is fixed. We obtain
+\[
+              j^*:V[G]\to M[G,H,T]
+\]
+by evaluating $j$-images of names at this generic. It is elementary
+by the forcing theorem applied to a condition in $G$ deciding a
+given formula.
+
+\checkpt{Strength in the product extension}
+Put $W=V[G,H]$.
+The filter generated by $j^*\img H$ is generic over $M[G,H,T]$
+for $j^*(Q_\kappa)$. Indeed, any open dense set in question has
+the form $j^*(g)(a)$ with $a\in A$ and $g$ in $V[G]$ on the
+ground set $V_\kappa^V$. Represent a name for the dense set
+by $j(f)(a)$ and evaluate the $P$-names $f(x)$ at $G$ to
+define $g(x)$, using a default for nonnames. Replace all values
+that are not open dense sets by the whole order. This leaves the
+indicated evaluation unchanged.
+
+One $h\in H$ belongs to every $g(x)$. To see this, take names
+forced to be open dense, using defaults off a condition in $G$.
+In $V$ enumerate the $\kappa$ pairs $(x,p)$ with $p\in P$.
+Starting below any condition of $Q_\kappa$, descend in this
+order, at each pair choosing a stronger condition forced by some
+extension of $p$ to belong to the named set at $x$. Take a final
+lower bound by closure. For each $x$ densely many conditions in
+$P$ force this bound to be in the named set, so it works for
+all $x$. Such bounds are dense, giving the desired $h$.
+Then $j^*(h)\in j^*(g)(a)$ as required.
+
+Evaluating names again lifts $j^*$ to an embedding of $W$
+into $M[G,H,T][H']\subseteq W$, where $H'$ is the indicated
+filter. Its critical point is $\kappa$, so $\kappa$ is
+inaccessible in $W$. This completes the interval calculation.
+In particular $|V_{\kappa+\omega+2}^W|\le |L|^W$.
+Every member of $V_\eta^W$ can therefore be coded by a pointed
+relation on a subset of $L$. A name for such a code using deciding
+antichains for $P\times Q_\kappa$ belongs to $H_{L^+}^V\subseteq M$.
+Consequently $V_\eta^W\subseteq M[G,H]$, by decoding the same
+well-founded relations. This proves the required strength.
+All lifts used evaluations of names from set forcings, so their
+restrictions to sets are available in $W$. Equivalently, derive
+the set extender with parameters in $V_\eta^W$ as in the hull
+argument above. Its collapse fixes every member of this rank.
+\end{proof}
 
 \begin{thebibliography}{99}
 

@@ -1,0 +1,1427 @@
+% Superseded draft of a direct alternative, 26 December 2026.
+% These six component replacements were developed together, before
+% the decision to keep the old parameters and add a forcing preparation.
+% They are unassembled and were not used to certify a theorem.
+% Read against the original v1.0.0 source, with the role of Acode
+% played by the tagged transitive coding set. The working draft uses
+% a local notation that would have to be disambiguated in a full paper.
+\newcommand{\Acode}{\mathcal A}
+
+% Working replacement for systems.tex
+\part{A model for the simultaneous bound}
+
+\section{Systems and seeds}\label{c:systems}
+
+We now construct the cardinals, maps and scales in
+Theorem~\ref{c:transfer}. Our use of finite trees and the proof of
+regularity at the top follow the approach to extender based
+Magidor--Radin forcing in \cite[Sections 4--5]{MR}. Compare also
+the use of overlapping extenders, projections and integration
+in \cite[Section 3]{BJ}. We give the construction and its proofs
+since the additional coordinates affect the order, the decision
+argument and the calculation of the scales.
+
+\subsection{The objective}\label{c:objective}
+
+Start in $\ZFC$ with a $(\kappa+\omega+3)$-strong cardinal
+$\kappa$. We use the usual set-extender interpretation of strength.
+We have a set-derived elementary embedding $J:V\to N$ with
+transitive target, critical point $\kappa$, $J(\kappa)>\kappa+\omega+3$
+and $V_{\kappa+\omega+3}\subseteq N$. In particular we can use
+the restrictions of $J$ to sets in the following constructions.
+
+Write $T=\omega$ and $a=\beth_{\omega+2}$. At each inaccessible
+$\mu>a$ let $x_0(\mu)=\mu$ and $x_{i+1}(\mu)=2^{x_i(\mu)}$
+for $i<\omega$. Put
+\[
+  \tau_e(\mu)=x_{e-1}(\mu)^+\quad(2\le e<\omega),\qquad
+  \Delta_\mu=\sup_{i<\omega}x_i(\mu),\qquad
+  Z_\mu=(2^{\Delta_\mu})^+,\qquad I_\mu=[\mu,Z_\mu).
+\]
+All these ordinals are computed in the ground. Thus the $\tau_e(\mu)$
+are strictly increasing regular cardinals below $\Delta_\mu$.
+For $Z=Z_\mu$ and $\Delta=\Delta_\mu$ we have $Z^\Delta=Z$.
+Indeed each function $\Delta\to Z$ is bounded by regularity of
+$Z$, and each bound allows at most $(2^\Delta)^\Delta=2^\Delta$
+functions. This is the power estimate we will need for row labels.
+
+\checkpt{Codes with ordinal labels}
+Write $H_\lambda$ for the sets of hereditary size less than $\lambda$.
+We will use a transitive set $\Acode_\mu$ intermediate between
+$H_{\Delta^+}$ and $H_Z$. Admit $y$ to $\Acode_\mu$ if in the
+transitive closure of $\{y\}$ all ordinals are below $Z$ and
+there are at most $\Delta$ nonordinals, each of size at most
+$\Delta$. The containment in $H_Z$ follows by bounding all ordinal
+entries in the nonordinals together with the root. The set is
+closed under lists of at most $\Delta$ members indexed by an
+ordinal below $\Delta^+$. Indeed only $\Delta$ additional nodes
+are needed for the indices, pairs and graph. More generally every
+set of at most $\Delta$ members is admitted by the same count.
+
+We have $|\Acode_\mu|=Z$. Number the nonordinal nodes by indices
+below $\Delta$ and record their outgoing edges, treating ordinal
+entries as labels below $Z$. The resulting pointed codes use at
+most $\Delta$ triples, so there are at most $Z^\Delta=Z$ codes.
+Well-founded recursion recovers the root, and all ordinals below
+$Z$ occur. This avoids any requirement on the size of $H_Z$.
+Fix a sequence $h$ on the inaccessibles $a<\mu<\kappa$ such that
+$h_\mu:Z_\mu\to\Acode_\mu$ enumerates every element $Z_\mu$ times
+already on $I_\mu$.
+
+\begin{theorem}\label{c:cardinals}
+There is a set forcing extension with $\kappa$ regular and a
+club $C\subseteq\kappa$ of cardinals, all inaccessible above $a$
+in the ground, such that
+\begin{enumerate}
+\item for each $\mu\in C$, $Z_\mu$ is a cardinal,
+$Z_\mu^\mu=Z_\mu$ and $\tau_e(\mu)$ is regular for every $e$,
+\item for consecutive $\mu<\nu$ in $C$, there is a sequence
+of maps from $Z_\nu$ to $\tau_e(\mu)$ indexed by $\tau_e(\mu)$
+eventually separating each pair of arguments, for every $e$,
+\item at each limit point $\mu\in C$, $2^\mu=Z_\mu$ and for
+every $e$ there is a scale of length $\tau_e(\mu)$ in
+$\prod_{\lambda\in C\cap\mu}\tau_e(\lambda)$, in the order of
+eventual strict inequality.
+\end{enumerate}
+\end{theorem}
+
+An inserted point, called a \emph{marker}, will have a cardinal
+$\mu$ and a sequence of extenders. The order between adjacent
+markers provides the maps in (2) by rectangular arrays with
+eventually different rows. In order to obtain (3) we must also
+track rows through insertions. Every interval carries both an
+address function for this transport and forcing conditions
+prescribing the arrays after future insertions. We describe
+these objects from the ground up.
+
+\subsection{Deriving the measures}\label{c:measures}
+
+\checkpt{Rank coding}
+The critical point argument of Section~\ref{c:ultra} gives
+inaccessibility of $\kappa$. Hence $|V_\kappa|=\kappa$ and
+\[
+  |V_{\kappa+\omega}|=\Delta_\kappa,\qquad
+  |V_{\kappa+\omega+2}|=2^{2^{\Delta_\kappa}}\ge Z_\kappa.
+\]
+Tagged finite tuples of elements of $V_{\kappa+\omega}$ can be
+coded in this same rank, since adding a finite amount to any
+smaller rank stays below $\kappa+\omega$. If $A$ has such
+coding, $\Pow(A)$ has one by using disjoint tagged copies of
+the entries and a reserved arity marker. Thus a single subset of
+$V_{\kappa+\omega+2}$ can code a domain in that rank, a binary
+relation on the domain and a distinguished point. By collapse
+of well-founded extensional relations this gives
+$H_{Z_\kappa^+}\subseteq N$. The decoding uses only the common
+ranks and the fixed tagging rule. Thus $N$ computes the cardinals
+through $Z_\kappa$ and the power sets through $\Delta_\kappa$
+correctly. It also computes $\Acode_\kappa$ correctly, since its
+members and the witnesses for their size bounds belong to
+$H_{Z_\kappa^+}$. In particular $J(\kappa)>Z_\kappa$ by
+inaccessibility in $N$. Set
+$h_\kappa=J(h)(\kappa)$.
+
+\chk{Normal data}
+A datum $w$ consists of an inaccessible $t>a$ and a sequence
+$\langle E_\xi:\xi<o(w)\rangle$ of length $o(w)\le t^+$.
+Write $t(w)=t$. We use the following precise variant of short
+extenders. At a fixed ceiling $\mu$ let $w_\xi$ denote the datum
+with first entry $\mu$ and extender sequence the prefix of length
+$\xi$. Each $E_\xi$ has a distinguished argument in $V_\mu$ in
+addition to finite ordinal supports $b\subset Z_\mu$. Its measures
+are on $V_\mu\times[\mu]^{|b|}$, coherent under restriction of the
+ordinal coordinates, $\mu$-complete, and countably complete as a
+family. The last condition says that countably many measure-one
+tests on finite supports can be realized by a common distinguished
+argument and one increasing assignment to the union of the supports.
+
+For the ultrapower take representatives $(f,b)$ with
+$f:V_\mu\times[\mu]^{|b|}\to V$, testing any finite list by
+passing to the union of the supports and projecting the increasing
+enumerations. Coherence makes the tests independent of enlarging
+this union. The formula induction and set-like collapse of
+Section~\ref{c:ultra} apply verbatim with these common supports.
+In the existential step the union support itself suffices.
+Write $j_\xi:V\to M_\xi$ for the collapsed embedding.
+For each $\alpha<Z_\mu$ use the unique ordinal of the singleton
+argument on support $\{\alpha\}$ as the generator labelled
+$\alpha$. Require
+the identity on the distinguished coordinate to represent $w_\xi$,
+the ordinal generators to be their actual ordinals, and
+\[
+  j_\xi(\mu)>Z_\mu,\qquad \Acode_\mu\subseteq M_\xi,\qquad
+  j_\xi(h\res\mu)(\mu)=h_\mu.
+\]
+Require also that $M_\xi$ compute $x_i(\mu)$, $\tau_e(\mu)$,
+$\Delta_\mu$, $2^{\Delta_\mu}$ and $Z_\mu$ correctly.
+Here $h_\mu$ at the original top is $J(h)(\kappa)$. At smaller
+ceilings it is the prescribed value of $h$. These tests on a datum
+are set tests. Take the collapsed ultrapower of $(\Acode_\mu,\in)$.
+The result is $j_\xi(\Acode_\mu)$, since representatives landing
+there can be taken to have values in $\Acode_\mu$. Its ordinal
+height is $j_\xi(Z_\mu)$. Once $j_\xi(\mu)>Z_\mu$ has been checked,
+it contains $H_{j_\xi(\mu)}^{M_\xi}$. This suffices for the displayed
+tests and numerical computations, since $j_\xi(\mu)$ is internally
+inaccessible. In particular the seeds and the values tested for
+equality have internal hereditary size below $j_\xi(\mu)$. Countable completeness
+gives well-foundedness by realizing the comparisons of a hypothetical
+descending sequence. The ordinal generator test and completeness
+give critical point $\mu$. A list of $\mu$ many finite supports
+belongs to $\Acode_\mu$, so $M_\xi$ is closed under $\mu$-sequences
+by evaluating the list of image functions at these supports and
+the single distinguished argument. Explicitly, for a sequence of
+representatives $(f_i,b_i)$ of length $\mu$, restrict the image
+of the function list to $\mu$. Its entries are $j_\xi(f_i)$.
+Evaluate them at $w_\xi$ and the \emph{original} $b_i$.
+This recovers the sequence inside $M_\xi$.
+
+\begin{lemma}\label{l:system}
+There is a top datum of length $\kappa^+$. Within any such system,
+$M_\xi$ computes all earlier set ultrapowers, seed tests and
+$j_\zeta(Z_\mu)$ for $\zeta<\xi$ correctly. It sees $w_\xi$ as a
+datum satisfying the requirements.
+\end{lemma}
+\begin{proof}
+Put $Z=Z_\kappa$. Recursively derive $E_\xi$ from $J$ for
+$\xi<\kappa^+$, putting, for each finite $b\subset Z$,
+\[
+ X\in(E_\xi)_b\quad\Longleftrightarrow\quad
+ (w_\xi,b)\in J(X),\qquad X\subseteq V_\kappa\times[\kappa]^{|b|}.
+\]
+There are $Z$ supports and each measure has at most $2^\kappa$
+members. Thus $w_\xi$ has hereditary size at most $Z$, so belongs
+to $N$ and to $V_{J(\kappa)}^N$ by inaccessibility there. This
+makes the recursion legitimate. Projection coherence and
+$\kappa$-completeness follow directly. For a countable list of
+tests $(b_n,X_n)$, the original sequence of supports is in $N$.
+In $N$ match the increasing enumerations of $J(b_n)$ with those
+of $b_n$. The resulting assignment $J(\alpha)\mapsto\alpha$ on
+the union works with $w_\xi$ for every image test. Elementarity
+gives the required realization of the original tests in $V$.
+
+The evaluation factor $k:M_\xi\to N$ given by
+$(f,b)\mapsto J(f)(w_\xi,b)$ is elementary by the definition
+of the measures. Its range contains every ordinal below $Z$
+by the singleton generators. Induction on these ordinals shows
+they are fixed. Since $Z$ is correctly defined from $\kappa$ in
+$N$, it too is in the range and fixed. Hence $j_\xi(\kappa)>Z$.
+
+The factor fixes every set of \emph{internal} hereditary size
+at most $Z$. Enumerate the transitive closure in $M_\xi$ by
+at most $Z$ ordinals. The image enumeration has precisely the
+images of the old entries, so induction on membership gives
+pointwise equality. An element of the range with this size bound
+in $N$ has a preimage with the internal bound by elementarity.
+Apply this to the distinguished identity class mapping to $w_\xi$
+and to $j_\xi(h)(\kappa)$ mapping to $h_\kappa$. Both are the
+actual intended values. In particular the range of the latter
+enumeration gives all of $\Acode_\kappa$ in $M_\xi$. The numerical
+parameters defined at $\kappa$ in $M_\xi$ map to their true
+values in $N$. Since the factor fixes all ordinals through $Z$,
+these parameters themselves have the required values.
+
+At any admitted ceiling $\mu$, $M_\xi$ and $V$ thus agree on
+$\Acode_\mu$. Indeed, the lists witnessing the size bounds on
+each true member belong to $\Acode_\mu$ and hence to $M_\xi$.
+Conversely all internal witnesses suffice externally, since the
+two bounds $\Delta_\mu,Z_\mu$ are the same. The earlier extenders
+are in the distinguished argument $w_\xi$. Every finite-support
+representative with values in $\Acode_\mu$ belongs to $\Acode_\mu$,
+since it has only $\mu$ input arguments, all in $H_{\Delta_\mu^+}$.
+Thus the set of representatives, comparisons
+and collapses for the earlier set ultrapowers agree, including
+their ordinal heights $j_\zeta(Z_\mu)$. All countable lists of
+tests for the earlier measures are present. This also checks
+the earlier images of $h\res\mu$, since the smaller enumeration
+function is unchanged below $\mu$. We will need only these
+set calculations.
+\end{proof}
+
+At each ceiling we have $|j_\xi(Z_\mu)|\le Z_\mu$ externally,
+by counting finite supports and representatives into $Z_\mu$.
+In particular at a smaller inaccessible $t<\mu$ the corresponding
+heights lie below $Z_t^+<\mu$.
+
+\subsection{Objects and common codes}\label{c:objects}
+
+Fix a datum with ceiling $\mu$ and length $\ell$. A domain $d$ is
+a subset of $I_\mu$ of size at most $\mu$ containing $\mu$.
+We call the data just defined \emph{normal data}. An object $u$
+on $d$ consists of a normal datum $w(u)$ with
+$a<t_u=t(w(u))<\mu$ and $o_u=o(w(u))<\ell$, and an increasing
+injection, also denoted $u$, from a subset of $d$ of size at most
+$t_u$ into $I_{t_u}$, with $u(\mu)=t_u$. With the datum understood
+throughout, put
+\[
+   m_\xi(d)=\bigl(w_\xi,\ j_\xi(\alpha)\mapsto\alpha
+                                \text{ for }\alpha\in d\bigr).
+\]
+This belongs to $M_\xi$ by closure and is an object on $j_\xi(d)$
+there, for $\xi<\ell$. In this assertion $\xi<j_\xi(\ell)$ even
+when $\ell\ge\mu$. We require $o_u<t_u^+$ throughout. This holds at every seed,
+since $M_\xi$ computes $\mu^+$ correctly and $\xi<\mu^+$. Write $E_\xi(d)$
+for the measure given by this seed and
+$[F]_\xi=j_\xi(F)(m_\xi(d))$. These measures project by restriction.
+Call a set full if it belongs to each of them.
+
+There are at most $\mu$ objects on one domain, since
+$\mu^{<\mu}=\mu$ by regularity and the strong limit property.
+Indeed each shorter function has bounded range and for each
+bound there are fewer than $\mu$ such functions of a given length. Thin a full set,
+using an enumeration $a_d:\mu\to d$, so that
+$\dom u=a_d[t_u]$. This holds at every seed since
+$j_\xi(a_d)[\mu]=j_\xi''d$. Under a row change by $u$ the
+enumeration of its range may be transported as
+$u\circ(a_d\res t_u)$. The thinning does not prescribe an
+unrelated enumeration on that range. For each fixed
+normal datum $w$ with $t=t(w)$ there are now at most
+$Z_t^t=Z_t$ objects above it. Requiring an object to cover any
+prescribed set of fewer than $\mu$ rows is also full. An object
+set is always thinned as needed in these ways.
+
+\chk{Uniform coding}
+Any list of length at most $\mu^+$ of members of $\Acode_\mu$ is
+itself in $\Acode_\mu$. One new row $\beta\in I_\mu$ can therefore
+carry the whole list at all seeds. Choose $\beta$ coding the list under $h_\mu$, fresh
+if desired by our repetitions. At $u$, read
+$h_{t_u}(u(\beta))$ and use entry $o_u$. At $m_\xi$ the resulting
+entry is exactly the one prescribed at $\xi$. Off the
+successful decoding set we may use a default and then thin. This observation
+applies equally to any single common code. It will only be used
+for data in $\Acode_\mu$ or for data with the explicit codes below.
+It makes no assertion that $j_\xi$ of an arbitrary coded function
+can be recovered from that function inside $M_\xi$.
+
+
+% Working replacement for blocks.tex
+\section{Blocks, guides and insertion}\label{c:blocksforce}
+
+\subsection{Rectangles}\label{c:rectangles}
+
+For regular $\tau$ and a set $L$, an $\ED_\tau(L)$ condition
+has rows $S\in[L]^{<\tau}$, a length $\gamma<\tau$ and an array
+$S\times\gamma\to\tau$. Extend by retaining old values and making
+the old rows pairwise distinct on each new column. Thus both
+the row set and the length can increase, and there is no
+distinctness test within columns already present. This order
+is $<\tau$-closed. In a union of a short chain each required cell
+appears at some stage, with separation from any earlier stage
+preserved. Restriction to a subset of rows, retaining length,
+is a complete projection, since a new column can always be filled
+on the omitted old rows, avoiding the fewer than $\tau$ values
+already used. In particular compatibility is absolute on enlarged
+row sets. Put
+\[
+                  \DD_t(L)=\prod_e\ED_{\tau_e(t)}(L).
+\]
+All products here have full support. A product of at most
+$t^+$ tagged copies, with possibly different row sets, uses
+at most $\Delta_t$ tagged rows and cells per condition.
+Indeed a single tag at exponent $e$ uses at most $x_{e-1}(t)$
+rows and columns. These products are $Z_t$-Knaster by the $\Delta$-system
+argument at $(2^{\Delta_t})^+=Z_t$ in the appendix.
+After obtaining a common root, match the lengths, even when
+there are no root rows, and the root assignments. These give
+at most $2^{\Delta_t}$ patterns. Compatible pairs with matching
+lengths and common values can be united.
+
+\subsection{The permanent vector}\label{c:permanent}
+At the top of a block of ceiling $\mu$ put
+\[
+               U\in\prod_{\xi<\ell}\DD_\mu(j_\xi(I_\mu)).
+\]
+This product is taken in the ground, externally to the
+$M_\xi$. Each tag $\xi$ gives a permanent guide $U_\xi$ for
+the rectangles at the corresponding seed. We will repeatedly
+use the following comparison.
+
+\begin{lemma}\label{c:antichain}
+An internal maximal antichain on \emph{any} internal subset of
+the rows $j_\xi(I_\mu)$ in $M_\xi$ is predense on the full
+external row set. This holds also on a cone, for selected
+exponents and jointly with any internal choice of earlier tagged
+factors. On a cone the external test condition must extend its
+base, or first be made to do so.
+\end{lemma}
+
+\begin{proof} Indeed the internal antichain uses at most
+$2^{\Delta_\mu}<Z_\mu$ rows by the same chain condition. Enumerate
+them internally, including the support of the cone base. The
+restriction of any external vector to these rows has a code in
+$\Acode_\mu$ by the indices of the rows, lengths and cell values.
+Thus the restriction belongs to $M_\xi$. Use internal maximality
+followed by complete row projection. Compatibility of internal
+conditions is absolute by the same coding of a common extension
+restricted to their combined supports. The earlier row sets
+agree by Lemma~\ref{l:system}.
+\end{proof}
+
+Each earlier row ordinal below $j_\zeta(Z_\mu)$ has a representative
+with values in $Z_\mu$ and a finite support below $Z_\mu$. There are
+at most $Z_\mu$ possibilities. A tagged list of at most $\Delta_\mu$
+such ordinals has a code in $\Acode_\mu$ using the representative
+functions and supports. Thus $U\res\xi$ is in $M_\xi$ and can be
+decoded there from one short code using the extenders in $w_\xi$.
+The decoder uses the earlier set ultrapowers of
+Lemma~\ref{l:system}. Thus we may represent all earlier vectors
+at all seeds simultaneously by the coding row of
+Section~\ref{c:objects}. This argument makes no internality
+assumption on the current external component $U_\xi$.
+
+\subsection{The data of a block}\label{c:oneblock}
+A block has a fixed ceiling datum of length $\ell$ and a bottom
+$t<\mu$, normally the inaccessible cardinal of the preceding
+marker, with $a<t$. Its
+boundary carries an address
+$g:\operatorname{dom}g\to I_t$ of size at most $Z_t$ on rows of
+$d$, with $g(\mu)=t$, and a rectangle
+$r\in\DD_t(\dom g)$. We use also a boundary omitting $r$, or
+omitting both $g,r$. The original bottom may instead carry
+an address into $T$, of size at most $T$, with no rectangle
+and value $0$ at $\mu$. In that case use the lower
+bound $a$ for the next point. At a block of length zero there
+is just the boundary on the rows $I_\mu$, with no ambient
+domain requirement other than containing its rows.
+
+At positive length take a domain $d$ containing the boundary
+rows, a full set $A$ of objects on $d$,
+and a permanent vector $U$ as above. All objects have $t_u>t$
+and cover $\dom g$ when the boundary is present. The other terms are
+\begin{enumerate}
+\item a partial address $C(w):d\longrightarrow I_{t(w)}$ of size
+at most $Z_{t(w)}$, one per normal datum occurring in $A$,
+\item $R(u)\in\DD_{t_u}(D_u)$ for $u\in A$, where
+$D_u=\dom C(w(u))\cup\dom u$,
+\item a prospective vector $V(u)$ of the form in
+Section~\ref{c:permanent} for the ceiling datum $w(u)$, hence
+with $o_u$ tags.
+\end{enumerate}
+Here $C(w)$ is shared by all objects with the same normal
+datum, even though their row maps may differ. The address at $u$ will be $C(w(u))\op u$, with $u$ overwriting
+the value on its domain. Regard rectangle conditions also as
+conditions on any larger row set. Write $\le$ for strengthening, also for these coordinate
+products. The seed inequalities are
+\begin{equation}\label{c:seedorder}
+ U_\xi\le[R]_\xi,\quad U\res\xi\le[V]_\xi,\qquad
+ ([V]_\xi)_\zeta\le[R]_\zeta,\quad
+ [V]_\xi\res\zeta\le[V]_\zeta
+ \quad(\zeta<\xi<\ell),
+\end{equation}
+where the first two apply to every $\xi<\ell$, including zero.
+The last two will be needed in a lower block before strengthening
+its top vector. We can strengthen the external components by
+themselves. All terms local to a smaller ceiling $t<\mu$ have
+rank below $\mu$ after removing the outer row labels, by the
+height bound following Lemma~\ref{l:system}.
+
+For two objects $v,u$ in a block write $v\prec u$ when
+\[
+ \begin{gathered}
+ t_v<t_u,\qquad o_v<o_u,\qquad D_v\subseteq\dom u,\\
+ \alpha\in\dom v,\quad u(\alpha)\ge o_u
+                   \quad\Longrightarrow\quad v(\alpha)>o_v .
+ \end{gathered}
+\]
+This relation is transitive. In the last clause apply the implication
+first to the larger two objects, then to the smaller two.
+
+\subsection{Insertion and direct extension}\label{c:insertion}
+To insert $u\in A$ split the block into the following two.
+\begin{itemize}
+\item Above $u$, retain $d,U$ and the ordinary terms on the
+objects $z$ with $t_z>t_u$ and $D_u\subseteq\dom z$. The new
+boundary is $g_u=C(w(u))\op u$ and $r_u=R(u)$.
+\item Below $u$, use ceiling $w(u)$, vector $V(u)$ and domain
+$\ran u$. Transport the old boundary by $u$ on its rows.
+For every $v\prec u$ retain its normal datum and relabel its
+row map as $v\circ u^{-1}$ on $u[\dom v]$. Transport its
+address and rectangle rows by $u$, leaving the output vector
+$V(v)$ unchanged. Use just this image set of objects. At zero
+length keep just the transported boundary.
+\end{itemize}
+Require hereditary addability, namely that the lower part of
+each insertion be a valid block. This is a recursion on the
+ceiling. The upper part meets the same tests by restriction.
+For instance in testing a later $z$ its lower objects are the
+old lower objects above the new bottom and covering the new
+boundary. We give the details of the validity argument next.
+
+A general condition is a finite sequence of consecutive blocks
+obtained by insertions and direct extensions from the original
+block. Start at $\kappa$ with the datum of Lemma~\ref{l:system},
+domain $\{\kappa\}$, the initial address $\kappa\mapsto 0$
+into $T$, all objects on this domain, and empty address,
+rectangle and guide terms. Apply the assembly lemma below.
+A direct extension extends each boundary address by inclusion
+and each boundary rectangle in the rectangle order, enlarges
+each positive-length domain, strengthens $U$,
+and projects the new objects into the old set. Here projection
+from $d'$ to $d\subseteq d'$ keeps the normal datum and restricts
+the map to \emph{exactly} the intersection of its domain with
+$d$. Write $p'\dir p$ for a direct extension and $p+u$ for a
+point insertion. On surviving objects all three terms extend their old values,
+with the normal address shared as above. Ordinary extension is
+generated by these two operations. Stronger conditions are smaller.
+The order is a set. All the data, including the finite products
+of blocks below the original top, range over sets fixed by the
+chosen datum. When discussing a block by itself we use its
+cone with these same operations. Omitting a boundary component
+always refers to the original bottom of that block. Insertions
+still introduce full boundaries at new markers.
+
+
+% Working replacement for operations.tex
+\section{Operations on conditions}\label{c:operations}
+
+We give the order checks because the ability to insert two points in
+either order is restricted here. A block with an active bottom may
+be discussed on its own. All the arguments apply on cones.
+
+\begin{lemma}[Assembly]\label{l:assemble}
+Given the data of a block before the hereditary test, satisfying the
+seed inequalities, one can attain hereditary addability by thinning.
+This applies also after restriction to a full subset.
+Boundaries may be replaced by any allowed boundaries if one restricts
+to points above the new bottom covering its rows. The old boundary
+itself is immaterial to the seed inequalities.
+\end{lemma}
+\begin{proof}
+For an index $\xi<\ell$, form the following prefix at the same
+ceiling $\mu$ with length $\xi$. Keep the ordinary data on the
+objects $v$ satisfying
+\begin{equation}\label{eq:prefix}
+  o_v<\xi,\qquad
+  \alpha\in\dom v,\ \alpha\ge\xi\quad\Longrightarrow\quad v(\alpha)>o_v.
+\end{equation}
+Each earlier measure $E_\zeta(d)$ sees this set as full at its
+own seed, since $\zeta<\xi$. The comparison at an earlier seed
+uses $j_\zeta(\xi)$ for the ordinal bound and the actual ordinal
+$\alpha$ for a row value. In particular $j_\zeta(\alpha)\ge j_\zeta(\xi)$ forces
+$\alpha\ge\xi>\zeta$. The restriction is downward closed
+under $\prec$, by applying its last implication on every row of
+the predecessor.
+
+At $m_\xi(d)$ the projected lower part of the image block is
+exactly this prefix with vector $[V]_\xi$. Indeed ordinary rows
+on the seed domain are the $j_\xi(\alpha)$'s and are relabelled
+back to $\alpha$. Every candidate below the seed has a smaller
+normal datum of rank below $\mu$ and a map of size less than $\mu$
+on these image rows. It is the image of its relabelled object.
+Membership in the original object set now follows by
+elementarity. The row sets of its terms have size below $\mu$ as
+well. Thus its entries, including any address rows outside its
+map and the unchanged prospective vector, are recovered. Conversely,
+for any retained old candidate satisfying \eqref{eq:prefix}, its
+entire $D_v$ has size below $\mu$ and so its image is contained
+in the seed domain.
+The two rank comparisons in $\prec$ give exactly
+\eqref{eq:prefix}. We will call the prefix with the possibly
+stronger vector $U\res\xi$ the actual prefix $p^\xi$. At $\xi=0$
+both versions simply retain the old boundary.
+
+Thin by retaining $u$ precisely if its proposed lower part, computed
+on the previously retained $v\prec u$, is valid. This definition
+proceeds in increasing order of $t_u$. To show that the retained
+set is full use induction on $\xi$. At the seed $m_\xi$ the
+retained lower objects form a full set for every $\zeta<\xi$ by
+induction and \eqref{eq:prefix}. Here the seed test for the recursively retained set uses
+the fact that membership of $j_\xi(v)$ in the image of that set
+is equivalent to membership of $v$ in the set. Each candidate's
+own test has already been made with the same earlier objects,
+by downward closure, transitivity and invariance of $\prec$
+under simultaneous row change. Indeed $D_v$ becomes $u[D_v]$
+and the output values in its comparisons stay the same.
+The prefix guide is valid by the seed inequalities, so the
+seed passes. All the smaller-ceiling calculations agree by
+Lemma~\ref{l:system} and the row codes. This proves the induction.
+
+For restriction or boundary substitution argue by induction on
+the ceiling. A candidate $u$ in the new set still has a full
+projected lower set in the restriction case whenever that
+restriction is full also below $u$. For an arbitrary full subset
+this last assertion need not hold at every single $u$. In that
+case apply the preceding thinning procedure, which retains a
+full subset. For a pure change of boundary and the associated
+restriction all smaller projected sets have just the same
+boundary change on transported rows. They are full since the
+new boundary has size below $t_u$. This proves validity by the
+induction on the ceiling. In detail, a new boundary with row set $G$
+requires below a surviving point $u$ precisely the transported
+coverage of $u[G]$ and the same lower cutoff. Its size is below
+$t_u$, since $Z_t<t_u$ at a normal bottom and $T<t_u$ at the
+initial one. Taking $D_u$ as the new row set and $t_u$ as bottom
+in the upper block verifies the upper part of an insertion.
+\end{proof}
+
+In what follows thinning a full set includes the hereditary
+thinning of this lemma. No loss occurs in any of the measures.
+
+\begin{lemma}[Normal form]\label{l:normal}
+Insertion commutes with direct strengthening in the following
+sense. Insert an allowed point after a direct strengthening. The
+result directly strengthens the old insertion at the restriction
+of that point. Within an original block any extension is a
+direct strengthening of finitely many successive point insertions
+in increasing order of their normal cardinals. In particular a
+cone with a fixed finite stem is a product of its block cones.
+\end{lemma}
+\begin{proof}
+The enlarged map agrees on all old rows that it covers, and the
+restriction of its domain to the old domain is exactly the old
+object domain. Thus an overwrite cannot change an old address
+entry unless it was already overwritten. Coverage and the
+inequalities defining $\prec$ project to the old requirements.
+Indeed, with primes for the strengthened data and
+$v'\prec u'$, after taking projections we have $v\prec u$ and
+\[
+ u'[\dom v']\cap\ran u=u[\dom v]
+\]
+by injectivity and exact restriction. Thus even the lower
+projections after relabelling are exact. All transported terms
+directly extend the old terms, and prospective vectors are
+compared unchanged. This proves the
+direct comparison.
+
+If a point is inserted below a newly inserted $u$, its object is
+the relabelled image of some $v\prec u$. Insert $v$ first, then
+$u$. The bottom boundary after the second insertion is the same
+transport of the old one, since the two relabellings compose.
+The middle boundary is $u_*(C(w(v))\op v,R(v))$ in either order.
+The top boundary is unchanged. The middle candidates in both
+cases are those below $u$ above $t_v$ and covering $D_v$,
+transported by $u$. The bottom candidates are precisely those
+below $v$, by transitivity. Their vectors have not moved.
+Thus these insertions commute whenever $v\prec u$. The converse
+interchange is only used under that condition. First move all direct steps to the end using the direct
+comparison. Adjacent inversions among the pure insertions are
+either in independent blocks, or precisely of the form just
+treated. Each interchange reduces the number of inversions,
+proving the normal form. For example, two points of order zero
+can be inserted in increasing order using $E_0$ twice, but
+cannot be reversed since inserting the upper one first leaves
+a block of length zero below it.
+Once present, each boundary separates independent systems,
+which gives the product assertion.
+\end{proof}
+
+\subsection{Transport}\label{c:transport}
+For a boundary with address retained, every extension induces an
+injection from its old address domain into its new address domain.
+In a pure sequence of insertions this maps onto the resulting
+domain. Read the new higher markers in decreasing order and apply
+their boundary addresses to the running label. The required entries
+were overwritten on the covered domains. By the normal form this is
+the same as following the actual relabellings. To see the reading explicitly, for an increasing sequence
+$u_1,\ldots,u_k$ one has
+$D_{u_j}\subseteq\dom u_{j+1}\subseteq D_{u_{j+1}}$.
+On the required labels the last address acts by $u_k$.
+The preceding address, transported by $u_k$, then acts by
+$u_{k-1}$ on the original label, and so on. A final direct
+step preserves these values. This proves the reading independent
+of derivation, so the injections compose. The entire address
+need not be injective. In particular omitting the boundary rectangle is a
+projection. A stronger upper condition can be lifted by inserting
+the transported old rectangle. This imposes no extra row constraint
+on the object sets. With additional direct changes, to compare
+a later rectangle to an old one, first restrict to the transported
+old rows, keeping lengths, and pull back along the injection.
+A common extension on these rows lifts to the enlarged rows by
+complete row projection.
+
+\subsection{Direct bounds}\label{c:direct}
+With no boundary the direct order is $<\mu$-closed. On a chain of
+length $\gamma<\mu$, take the union domain, intersect the projected
+sets, and retain normal cardinals above $\gamma$. Take unions of all
+terms and guides and thin for assembly. Seed evaluations commute
+with these unions. With boundary present this works also, subject
+to the boundary closures. A full boundary allows lengths below
+$\tau_2(t)=(2^t)^+$, the least rectangle closure. An address alone allows
+lengths of cardinality at most $Z_t$ by taking unions of partial
+functions. At the initial small boundary the corresponding bound
+is $T$. New rows can be added
+to the ambient domain by pullback and thinning. In a boundary
+address every prescribed row can be added at the price of
+restricting the objects to cover it.
+
+For a chain $p_\beta$, $\beta<\mu$, without boundary, there is a
+diagonal version. Take the union domain, the union of the permanent
+guides, and at a normal cardinal $\nu$ require just the projected
+conditions and use the term unions at stages $\beta<\nu$. These
+are legitimate unions, also for the address of the whole normal
+datum. At every seed the resulting requirements run over precisely
+the $\mu$ standard stages, so the set is full and the guide
+inequalities hold. Apply assembly. The local unions have length $\nu<\tau_2(\nu)$ and one normal
+datum uses exactly the same stages at every occurrence. At the
+seed each projected stage has precisely its old seed on the old
+domain. The result need not directly strengthen each $p_\beta$
+on its earliest objects. Above a
+normal cutoff greater than $\beta$ it has all the required
+comparisons with $p_\beta$.
+
+\subsection{Representing seed data}\label{c:represent}
+We record two further operations. For $D_u=\dom C(w(u))\cup\dom u$
+choose uniformly an enumeration of $\dom C(w)$ by at most $Z_{t(w)}$
+indices. At $m_\xi$, rows of $[D]_\xi$ are either enumerated by
+indices $<Z_\mu$ via this enumeration or are $j_\xi(\alpha)$
+for $\alpha\in d$. In the second case store the ordinal $\alpha$,
+and read its inverse image under the object map. Therefore a
+rectangle $r_\xi$ in $M_\xi$ on $[D]_\xi$ has a code in
+$\Acode_\mu$, with the enumeration and domain fixed. Any list
+of such rectangles can be represented simultaneously by a term
+on a one-row enlargement using uniform coding. For a single
+object the term uses only the rows of the corresponding $D_u$.
+Use a tag to distinguish an enumeration index from a label
+read by inverse lookup. Only the indices of supported rows are
+needed in the code, even if the entire enumeration has length
+$Z_\mu$. If a representation uses an old domain, evaluate it
+on the projection to that domain. Pointwise extension or compatibility
+requirements holding at each seed can be imposed on a full set.
+The same argument represents a list of actual earlier guide
+vectors using the codes for tagged representatives.
+
+For one specified $\xi$, an arbitrary element of $M_\xi$ can
+also be represented on an enlarged domain by a function on
+objects. Use its distinguished argument and include the finite
+ordinal support. For ordinals below $\mu$ in that support use
+the corresponding constants at the seed. All other support
+points can be added as rows. Only membership in $E_\xi$ is
+claimed for such a single representation.
+
+\begin{lemma}[Integration]\label{l:integrate}
+Suppose at every index a new internal seed rectangle extending
+the old one has been selected on the old $[D]_\xi$, compatible
+with the external guide there. They can all be installed, making
+the prospective vectors represent the resulting actual earlier
+guides, by direct extension.
+
+Alternatively fix a single $\xi$. Suppose $t_*\dir p^\xi$ is a
+directly stronger prefix and $r_*$ is an internal extension of
+the seed rectangle on $[D]_\xi$ compatible with $U_\xi$. On an
+$E_\xi$-large set one can realize at insertion a lower block
+directly extending a prescribed representative of $t_*$ and
+a boundary rectangle extending a prescribed representative of
+$r_*$, with a direct extension of the original block as base.
+\end{lemma}
+\begin{proof}
+In the simultaneous case first take an external common
+strengthening of the permanent guide and the selected rectangle
+at each index. For this new vector $\widehat U$, encode the list
+of pairs consisting of the new rectangle and
+$\widehat U\res\xi$ at each $\xi<\ell$. Its codes form one list
+in $\Acode_\mu$. Use the preceding uniform representations.
+The predicate that the decoded terms have the required type
+and extend the old terms holds at each seed, so one full set
+suffices for these requirements. At the seeds the new vectors extend the
+earlier seed data, and assembly gives the required direct extension.
+
+In the single-index case, the actual prefix and any such
+$t_*$ are available in $M_\xi$. Their ordinary data are in
+$\Acode_\mu$, the ceiling datum is $w_\xi$, and their earlier
+vectors have the codes of Section~\ref{c:permanent}. Internal
+and external direct comparisons thus agree. Install the stronger
+boundary of $t_*$ at the original bottom. Enlarge the domain to include its domain
+and the representative parameters. Install its top vector below
+$\xi$ and strengthen $U_\xi$ to accommodate $r_*$. For the
+earlier indices use the terms of $t_*$ by projection. More
+explicitly, when $\xi\ge\mu$ include the row $\xi$ and require it
+in the object domains. On the side
+\[
+                       o_u<u(\xi)
+\]
+require the projection to the domain of $t_*$ to be a candidate
+of $t_*$. For $\xi<\mu$ use $o_u<\xi$ instead and require $t_u>\xi$. These requirements
+are full on the earlier measures. On the equality side, large
+for $E_\xi$, use the specified rectangle representative. On the
+greater side keep the old rectangle term. If a datum $w$ occurs
+in the prefix, use its stronger address from $t_*$ everywhere,
+otherwise retain the old address. Any datum in the prefix table of $t_*$ has an occurrence
+projecting to the old prefix. Thus its stronger shared address
+extends the old one even on other sides of the split. The new
+rectangles on the strict side use only rows covered by that
+address together with the object map. At zero length only the boundary
+has to be installed from the prefix.
+
+Represent the new actual earlier guides at every index as the
+prospective vectors. In the earlier part they extend the vectors
+of $t_*$ at the corresponding seeds, and elsewhere they extend
+the old ones. Accordingly require on the strict side pointwise
+extension of the projected prospective terms of $t_*$, as well
+as extension of all old terms everywhere. The new earlier rectangles have precisely the
+seed values of $t_*$. These comparisons allow pointwise thinning
+and assembly. The prefix at $\xi$ of the resulting block
+directly extends $t_*$, since every object of that prefix is on
+the strict smaller side of the split. For $\xi<\mu$ this is
+the first test of \eqref{eq:prefix}. For $\xi\ge\mu$ use the
+second test there on the covered row $\xi$ itself. Its
+prospective value at $\xi$ is the installed vector. Thus the
+desired comparisons hold at $m_\xi$ and hence on an $E_\xi$-large
+set. Any increase in a boundary address only strengthens its
+already tested values.
+\end{proof}
+
+% Working replacement for high.tex
+\section{The high projection and the scales}\label{c:high}
+
+The \emph{high} components at $e$ are the rectangle factors at
+exponents $f\ge e$ in the last permanent vector and in a possible
+independent rectangle factor at that same cardinal. A projection
+to them forgets every earlier block and every boundary.
+
+\begin{lemma}\label{l:cc}
+For the cone of a block with ceiling $\mu$, optionally multiplied
+by an independent $\DD_\mu(L)$, projection to all exponents at
+least $e$ in the permanent vector and the independent factor is
+$<\tau_e(\mu)$-closed on the projected side and has a
+$\tau_e(\mu)$-cc quotient. The full product is $Z_\mu$-Knaster.
+The conclusions also hold with fixed earlier blocks below the
+last block. At length zero the permanent vector is absent.
+\end{lemma}
+\begin{proof}
+Every extension strengthens the specified components.
+Conversely, substitute a stronger high part alone. All seed
+inequalities persist by transitivity, and the hereditary tests
+use unchanged prospective terms. This gives a direct lift with
+the prescribed projection. Coordinatewise unions give closure
+for lengths below $\tau_e(\mu)$.
+For the full product use the $\Delta$-system argument with row bound
+$\Delta_\mu$. For the quotient at $e$ use $x=x_{e-2}(\mu)$,
+so $\tau_e(\mu)=(2^x)^+$. High closure preserves $x$, $2^x$
+and the successor of $2^x$, since it adds no sequences of
+ordinals of length at most $2^x$.
+
+First fix the finite lower stem including every ordinary block
+strictly below the last upper block. This costs at most $\mu$
+choices. The stored data lie in $V_\mu$, including row labels
+in their transported coordinates. In the last block use the top ordinary domain and the
+tagged rows of the unprojected factors. Tag each kind of row separately, including the exponent
+and the index. At length zero use the actual address domain
+for the ordinary domain. These supports have size at most $x$. For the quotient at $e>2$ there are at most $\mu^+$ tags
+at each retained exponent and each such component uses at most
+$x_{e-2}(\mu)=x$ rows and columns, since $f<e$ gives
+$\tau_f(\mu)\le x^+$. Also $\mu^+\le x$ here. At $e=2$ we
+have $x=\mu$ and there are no low guides. The
+independent rows are counted in the same way. On the root match
+the boundary addresses and rectangle data,
+the retained guide and independent data, and the addresses
+$C(w)$ for every normal datum $w$. For the latter, there are at
+most $\mu$ possible data $w\in V_\mu$, and their address values
+are below $\mu$. Use a symbol for an absent entry. Match all
+lengths of retained arrays, even at tags with no root row.
+There are at most $x$ cells on the root for fixed lengths,
+with alphabet of size at most $x^+$. Hence at most $2^x$
+patterns occur.
+We have a family of the required size with all these agreements.
+
+For a pair take a common high condition in the projected generic
+and unite their low vectors. In the full-product case
+all vector coordinates have been matched on the root. The result is a ground vector $U$,
+since the common high condition is itself a ground condition.
+Unite the boundary data and addresses, and take the projected
+intersection of the object sets on the union domain. Use the
+unions of shared addresses at each surviving normal datum.
+The zero-length case needs only the boundary and independent
+unions. At each seed
+restrict $U_\xi$ to the union of the rows of the two old seed
+rectangles, separately for each exponent, retaining lengths.
+This is an internal common extension. The two supports are
+internal and the restrictions can be coded through their
+internal enumerations in $\Acode_\mu$. All these rows occur in
+the union of the two address domains with the object domains.
+The uniform representations in Section~\ref{c:represent} therefore give a
+common rectangle term after adding a coding row. Use also the
+uniform representation of $U\res\xi$ for the prospective
+vectors. Thin for the pointwise extensions and for assembly.
+We have constructed a common direct strengthening in the
+ground order with the chosen high part. This proves the lemma,
+including the quotient assertion for new families of conditions.
+\end{proof}
+
+In particular all $\tau_e(\mu)$ remain regular cardinals and
+$Z_\mu$ remains a cardinal. In this statement the input
+$\mu$ need not be assumed regular after forcing.
+
+\subsection{Short names across a cut}\label{c:short}
+
+\begin{lemma}[Short sequences over a cut]\label{l:short}
+Suppose the lowest boundary is at $b$ and write $B=b^+$ with
+a full boundary and $B=Z_b$ with just its address. At the initial
+small address put $B=T$. A finite product of successive blocks
+decides by direct extension each name for a sequence of length
+at most $B$ with values in a fixed ground set smaller than the
+lowest ceiling. The blocks above the lowest have full boundaries.
+Consequently the forcing above the cut adds no such sequences
+when the value set is smaller than every possible inserted ceiling.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be a fixed ground value set of cardinality smaller than the lowest fixed ceiling.
+Use sequences on a fixed ordinal $\eta\le B$.
+For variable ordinal lengths at most $B$ one may pad with a new symbol.
+
+Induct on the number of fixed blocks. For a single block use the direct decision theorem coordinatewise, retaining a direct bound at limits and at the end.
+The length-zero case uses the boundary closure directly.
+For the inductive step write $t<\mu$ for the last two fixed ceilings, $P$ for the system through $t$, and $Q$ for the last block with its bottom rectangle omitted.
+Here $B<t$ and $|P|\le Z_t<\mu$.
+The final address domain on the $Q$ side is still to be determined.
+
+\checkpt{Reducing to a fixed independent rectangle}
+
+For clarity, let $r_0$ be the starting rectangle at $t$.
+Each trial is below $r_0$ in $\DD_t(I_\mu)$ and incompatible with earlier recorded rectangles for the same coordinate and the same $l\in P$.
+Include the chosen trial rows in the address and restrict the upper objects to cover it.
+For this one test, project the dense deciding problem to the upper system while allowing a stronger lower choice and a stronger transported trial rectangle.
+It is dense by reinsertion and projection.
+
+Use a deciding tree in that upper system.
+On pure leaves, transport is onto the current address domain.
+Pull back the rectangle witnesses to the base of the tree, then homogenize the lower witness, the pulled-back rectangle and the decision together.
+The three sets of possibilities have size $<\mu$ since the lower product has size at most $Z_t$, the number of rectangles on at most $Z_t$ rows is at most $Z_t^{\Delta_t}=Z_t$, and $|X|<\mu$.
+The direct change making the leaves predense can enlarge the address again.
+Keep the earlier rectangle on its own support.
+Every further extension of the resulting condition can be refined along a leaf and the actual stronger rectangle transported there.
+Consequently the common lower choice $l'\le l$ and the improved rectangle $r'$ force the recorded decision upon reinsertion at the new upper base.
+At zero upper length use an ordinary decision in this product and retain the enlarged address.
+
+The recorded rectangles for one trial search form an antichain, since improvement preserves incompatibility.
+The full rectangle order is $Z_t$-Knaster on arbitrary ambient rows.
+Thus no one search can reach $Z_t$ different recorded rectangles, and all searches together require at most $Z_t$ steps in cardinality.
+At a limit use the union bound on the address and the direct closure with the address alone.
+The final address domain $S$ contains every recorded row and has size at most $Z_t$.
+
+For a fixed coordinate the resulting pairs are predense in
+\[
+              P\times(\DD_t(S)\mathbin{\downarrow} r_0).
+\]
+Indeed against a proposed lower condition $l$ use the search for that very $l$ and its maximal rectangle antichain.
+Compatibility in the ambient row order is equivalent to compatibility on the final row domain by complete restriction.
+The recorded lower part strengthens $l$.
+Compatible pairs have identical values, because a common pair can be reinserted at the common final upper base.
+
+Here and below the transfer of a decision has a useful stronger form.
+Suppose a lower condition and a rectangle force a statement about the recorded value.
+Given a further extension of the reinserted condition, restrict its current rectangle to the transported old rows and pull it back.
+This gives a stronger rectangle on the old domain.
+Apply predensity with the actual lower condition.
+A compatible recorded rectangle lifts back to the enlarged row domain by the complete row projection, and the lower parts also have a common refinement.
+The recorded value must satisfy the statement.
+This precludes a contrary decision, even after new points were inserted.
+This argument works equally for an equality and for a strict bound.
+It does not require the projection omitting the rectangle to be a product with one fixed row order throughout the cone.
+
+\checkpt{Eliminating the independent coordinate from the name}
+
+Write $R=\DD_t(S)\mathbin{\downarrow}r_0$ and project $P\times R$ by $(\pi_P,\mathrm{id}_R)$ at $e=2$.
+In the high extension with filter $(H_P,H_R)$ the quotient is equivalent to
+\[
+                 P/H_P=\{p\in P:\pi_P(p)\in H_P\}.
+\]
+The residual $R$-coordinate ranges over a fixed directed filter, so any two choices of it have a common strengthening there.
+In particular quotient decisions may be recorded using just $P$-conditions, even though the choice of those records may depend on both high generics.
+
+By the quotient chain condition choose deciding antichains with at most $2^t$ entries each.
+There are at most $B<t$ coordinates.
+Encode the entire sequence of tables, including the lengths, the entries and their values, using a fixed ground enumeration.
+Since the high order is $<(2^t)^+$-closed, a strengthening $(h_P,h_R)$ decides a single ground code for the whole sequence.
+Lift $h_P$ by a direct change of the last permanent vector to $p_0\in P$.
+
+The frozen tables are valid as $P$-tables on the cone of $p_0$.
+
+\begin{enumerate}
+\item For $p\le p_0$ take a high generic through $(\pi_P(p),h_R)$.
+Quotient predensity gives a listed entry compatible with $p$ in the quotient.
+The witnessing condition belongs to the ground set $P$.
+Thus the compatibility already holds in $P$.
+\item If two distinct decisions at the same coordinate had a common $P$-strengthening $p\le p_0$, the same high generic would place $p$ below both entries in the quotient.
+Their values would have to agree.
+\item In every full generic through $(p_0,h_R)$ the induced quotient generic reads the original value from this table.
+Thus the $P$-name just constructed, with defaults off the cone if necessary, agrees there with the original product name.
+
+\end{enumerate}
+The induction hypothesis now applies in $P$ alone to a sequence of the original length with the original small range.
+Its direct decision together with $h_R$ lifts by the reinsertion argument above.
+This completes the induction.
+The subsequent no-new-sequence assertion uses an additional quantifier.
+The range must be smaller than every possible inserted ceiling, so that the decision argument can be restarted below an arbitrary extension.
+This holds at the uses below.
+\end{proof}
+
+\subsection{The scales}\label{c:scales}
+
+\begin{lemma}\label{l:scale}
+At an upper block of positive length $\ell<\mu^+$, the generic
+normal cardinals $C$ are unbounded in $\mu$. For each exponent
+there is a strictly eventually increasing cofinal scale of
+length $\tau_e(\mu)$ in
+\[
+                   \prod_{\nu\in C}\tau_e(\nu).
+\]
+There is also a strictly eventually increasing family of
+length $Z_\mu$ in $\prod_{\nu\in C} Z_\nu$.
+This holds with a fixed finite earlier product of block cones,
+filling in any bounded initial segment by zeros.
+\end{lemma}
+\begin{proof}
+Suppose $0<\ell<\mu^+$.
+Write $C$ for the normal cardinals below this ceiling in the generic.
+Above every fixed stem, points can be inserted arbitrarily high because the cutoff test holds at every seed.
+For each $\alpha\in I_\mu$ choose a condition in the generic with that row covered throughout its highest block.
+This is a dense requirement.
+Call it the starting condition of the row.
+
+Here is the consistency check for the reading.
+If a chronological insertion sequence has objects $u_1,\ldots,u_n$, every later object covers the preceding boundary domain.
+At the last new boundary the label $\alpha$ is sent to $u_n(\alpha)$ by overwrite.
+The preceding boundary has been transported by $u_n$, so on that particular label it gives exactly its previous value.
+Descending through the new addresses consequently gives $u_j(\alpha)$ at the $j$-th point.
+A direct change extends all boundary entries by inclusion.
+Inserting a new point between old points transports the lower address on its entire old domain and overwrites on precisely the covered labels needed for this calculation.
+Thus subsequent extensions preserve the value at a point already read.
+Normal form and directedness give a single function above the starting stem.
+Two choices of starting condition agree above the stem of a common strengthening.
+Only the used labels need injective transport.
+
+For $\mu\le\alpha<\tau_e(\mu)$ use these readings with default zero on an irrelevant initial segment or outside $\tau_e(\nu)$.
+The seed equations imply that the two readings of any ordered pair of such rows are strictly ordered below $\tau_e(\nu)$ on a full set of future points.
+This can be imposed densely from any condition containing both starting requirements.
+Normal form gives eventual strict increase.
+The same argument with all rows and factors $Z_\nu$ gives a strictly eventually increasing family of length $Z_\mu$.
+These statements alone do not yet give cofinality at exponent $e$.
+
+
+\checkpt{Cofinality}
+For the remainder of this proof write $\tau_e=\tau_e(\mu)$,
+$\Delta=\Delta_\mu$ and $Z=Z_\mu$.
+Start below any condition forcing $\dot f$ to be a product member.
+Run the simultaneous value tests of Section~\ref{c:values} on $\dot f(t_u)$ at each candidate insertion.
+Denote the resulting direct strengthening by $q$.
+The table is indexed by the candidate and the chronological history before it, with the relevant projections back to the starting condition.
+All earlier fixed blocks are part of the lower choices.
+The table ranges over arbitrary lower extensions in each case.
+It need only give a name on the indicated cone, with the reinsertion property of Section~\ref{c:values}.
+
+Fix $\xi<\ell$ and evaluate this table at $m=m_\xi(d^q)$ in $M_\xi$.
+In the image of $q$, a chronological history $c$ before $m$ has all its normal cardinals below $\mu$.
+Successive coverage of $D_v$ includes coverage of $\operatorname{dom}v$ and propagates to the next point.
+Thus every object in $c$ has its map on the standard image rows $j_\xi[d^q]$ covered by $m$.
+Its graph has size less than $\mu$, its values are below $\mu$ and its normal datum is in $V_\mu$.
+Relabelling the rows back gives a ground object whose image is exactly this object.
+Finiteness and elementarity give $c=j_\xi(b)$ for a legal chronological history $b$ of $q$.
+
+Conversely, covering the final $D_v$ of any such nonempty $b$ is automatic at the seed.
+Its size is less than $\mu$ and so its image consists of standard image rows.
+The cutoff at $t_v$ also passes.
+The empty history is legal as well.
+Consequently this enumeration is exact and has at most $\mu$ members by the size of the object set.
+The test uses \emph{all} chronological histories.
+An earlier point in this argument need not have order below $\xi$.
+The condition $v\prec u$ appears when testing a lower insertion after $u$, a different operation.
+
+
+\checkpt{The cone after a history}
+For $b$ as above, let $L_{\xi,b}$ be the product of the fixed earlier blocks, the new lower blocks of $q+b$, and the prefix at $\xi$ of the \emph{remaining upper block of $q+b$}.
+The last component carries its current bottom boundary and the actual earlier guide vector $U\upharpoonright\xi$.
+This specification includes the cutoff and coverage induced by $b$.
+At $\xi=0$ this prefix has only its boundary.
+
+The seed calculation in the proof of Lemma~\ref{l:assemble}, applied after $b$, gives this lower starting system first with $[V^q]_\xi$ in the prefix.
+The ordinary lower rows and terms are recovered by inverse relabelling.
+Inserting $b$ retains the top prospective terms on surviving candidates.
+The vector $U\upharpoonright\xi$ extends $[V^q]_\xi$ and can be substituted alone.
+The resulting lower condition is internal by the earlier guide codes, and is below the evaluated starting lower choice in the table by the direct comparison lemma.
+The other factor of the table is
+\[
+ R_\xi=\mathcal D_\mu([D^q]_\xi)\mathbin{\downarrow}[R^q]_\xi.
+\]
+Its rows and initial rectangle are independent of $b$.
+This is where it matters that the boundary at $m$ is formed from its own address and map, regardless of earlier insertions.
+Restrict the evaluated name to this product.
+Denote it by $\dot y_{\xi,b}$, with values below $\tau_e$.
+
+This use of the table is internal by evaluation of the image of the original table and restriction to the actual cone.
+No code for the entire original name in $\Acode_\mu$ is required.
+The restriction may depend on $b$ in its low data.
+The two groups of high coordinates have the same labels for every $b$ at fixed $\xi$.
+They are the earlier guides indexed by $\zeta<\xi$ and the independent rectangle on $[D^q]_\xi$, at exponents $f\ge e$.
+
+
+\checkpt{An internal dense set}
+Work in $M_\xi$ on the cone just described.
+Below any high pair $a$, the high forcing is $<\tau_e$-closed and the quotient is $\tau_e$-cc by Lemma~\ref{l:cc}. Its proof applies to every
+admitted datum, with the arithmetic and codes verified by
+Lemma~\ref{l:system}.
+The computation of these parameters in the seed model agrees with the ground computation by the stated system hypotheses.
+In the high extension take a deciding maximal antichain in the quotient for the single value.
+If $v_i$ are its decisions, then
+\[
+                     \sup_i(v_i+1)<\tau_e.
+\]
+Regularity and the size of the antichain give this strict inequality.
+A high strengthening decides the ordinal on the left, say as $\beta_{\xi,b}$.
+The projection theorem now says that this stronger high pair with the original low data forces $\dot y_{\xi,b}<\beta_{\xi,b}$.
+Indeed every full generic through this pair induces a quotient generic to which the bound applies.
+This proves density in the high coordinates of the conditions giving a ground strict bound.
+In particular the bound works for \emph{all} lower choices in that cone.
+A bound proved after just one particular strengthening of a low choice would be insufficient.
+
+
+\checkpt{Joint predensity}
+Here is the joint predensity argument with the cones made explicit.
+Maintain an external vector $U^a$ extending the initial one.
+At stage $\xi$, also maintain an internal rectangle $r_\xi^a$ on $[D^q]_\xi$, initially $[R^q]_\xi$, extended by $U^a_\xi$.
+Keep the low parts of both fixed.
+The earlier external vector $U^a\upharpoonright\xi$ is recoded in $M_\xi$ from representatives.
+This holds even after it has been strengthened at previous stages.
+Use these current high parts as the base of the internal search for each successive history.
+
+Inside $M_\xi$, choose a maximal antichain in the dense set of bounding high pairs below this base.
+The high-only row products satisfy the same $Z$-Knaster estimate as the full rectangle product.
+Hence the antichain has at most $2^\Delta$ entries, using at most $2^\Delta$ tagged rows in total.
+Include the support of the base as well.
+Enumerate the rows internally.
+Restrict the external earlier components and the external component
+at $\xi$ to these rows, retaining lengths. Although the enumeration
+may have length $2^\Delta$, the restriction mentions at most
+$\Delta$ indices in it, all below $Z$. Together with the lengths
+and cells they give a joint code in $\Acode_\mu\subseteq M_\xi$.
+The resulting internal restriction is below the base.
+Thus an antichain entry is compatible with it inside $M_\xi$.
+Complete row projection lifts this compatibility back to the full external row sets.
+The earlier row alphabets agree in the two models.
+For the current component the independent row set $[D^q]_\xi$ is contained in the full external row set $j_\xi(I_\mu)$.
+
+Use a common external extension in the high coordinates of these tags, leaving all other coordinates unchanged.
+Keep as the new $r_\xi$ the \emph{internal} rectangle supplied by the chosen pair, with its fixed low part.
+The newly chosen external vector extends it.
+The earlier vector extends the earlier part of the pair as well.
+This procedure never needs $U^a_\xi$ itself to be internal.
+At the next history the new internal base is the actual strengthened earlier vector together with the retained internal rectangle.
+In particular every previous bound remains forced when restricted to the corresponding earlier history's cone.
+A later index may further strengthen the old external component at $\xi$, while preserving the already chosen internal rectangle there.
+
+Within one index the construction can enumerate the histories in order type at most $\mu$.
+At limits the internal unions exist by $\mu$-sequence closure of $M_\xi$.
+The external unions are legitimate by coordinatewise closure.
+Over all indices, the order type of the recursion has cardinality at most $\mu$ for $\ell<\mu^+$ and is thus within every closure used here.
+No $\mu^+$-sequence closure of one seed model is used.
+At entry to a later seed the whole earlier vector is again available by the representative coding argument.
+
+Write $U^*$ for the final vector and $r_\xi^*$ for each retained internal rectangle.
+For each $\xi$ put $\beta_\xi=\sup_b\beta_{\xi,b}<\tau_e$.
+The supremum over $\xi<\ell$ is still below $\tau_e$.
+The relevant inequalities hold for the actual earlier vectors of $U^*$ and the retained rectangles, by monotonicity on each cone.
+
+
+\checkpt{The universal history test}
+Apply the simultaneous case of Lemma~\ref{l:integrate} to install the rectangles and the final actual earlier vectors.
+Represent the list of bounds by a uniform coding row, and denote its value at $u$ by $\widehat\beta(u)$.
+Choose
+\[
+            \mu\le\alpha<\tau_e,\qquad
+            \alpha>\sup_{\xi<\ell}\beta_\xi.
+\]
+Include the row and require $\widehat\beta(u)<u(\alpha)<\tau_e(t_u)$.
+This is full by direct evaluation at each seed.
+
+For the history requirement, take the single set of candidates in this strengthened block for which the following statement holds.
+Write $s$ for this block before the thinning. For every finite
+history $b$ for which $b$ followed by $u$ is a legal pure
+chronological insertion from $s$, require that the entire
+resulting lower condition and the restriction of $R^s(u)$ to
+$D^q_{u\res d^q}$, with lengths retained, force the represented
+strict bound on the value table just described. Here $q$ is
+the base of the table. Legality includes full address coverage.
+This is a set predicate, for example by excluding compatibility with every table entry deciding a value at least the proposed bound.
+
+To see fullness, evaluate at $m_\xi$ on the enlarged domain.
+Every history there is again the image of a ground history of the strengthened block.
+Its projection is among the histories processed at $\xi$.
+Direct comparison after that projection shows that all preceding blocks and the new prefix extend the tested lower system with its final actual guides.
+The rectangle projected to the old rows extends $r_\xi^*$.
+Hence the bound holds for each history.
+This proves membership in each seed measure by \emph{one universal test}.
+It avoids any intersection argument for $\mu$ arbitrary measure-one sets in a merely $\mu$-complete measure.
+After hereditary thinning there are fewer eligible histories and the lower comparisons only strengthen, so the statement persists.
+
+Finally, for an actual new marker normalize the extension in the original highest block to a chronological history followed by the candidate and then any later insertions and direct changes.
+The represented strict bound applies to this history.
+The reinsertion argument of Section~\ref{c:values} transfers it to the original name, giving
+\[
+                 \dot f(t_u)<\widehat\beta(u)<u(\alpha).
+\]
+Beyond the stem of a common strengthening with the chosen starting condition for the row, the last term is exactly the scale reading.
+This establishes eventual strict domination densely for each name.
+The argument gives the assertion for each ground integer $e\ge2$ in the same forcing extension.
+It does not require simultaneously bounding all names or all exponents at one condition.
+
+\end{proof}
+
+
+% Working replacement for cut.tex
+\section{Regularity at the top}\label{c:top}
+
+\begin{lemma}\label{l:top}
+No single starting block of length $\kappa^+$, with bottom
+address at $t$ and no bottom rectangle, forces a cofinal map
+from $Z_t$ to $\kappa$.
+\end{lemma}
+\begin{proof}
+Fix a starting condition $p$ consisting of one block of length $\kappa^+$, with bottom address at $t$ and no bottom rectangle.
+Suppose $p$ forces that $\dot f$ maps $Z_t$ cofinally into $\kappa$.
+Here $Z_t<\kappa$ by ground inaccessibility.
+
+Set $p_0=p$.
+At stage $\gamma<Z_t$ apply the dense open form of Theorem~\ref{t:prikry} to $p_\gamma$ and the set of conditions deciding $\dot f(\gamma)$.
+Obtain $p_{\gamma+1}\le^*p_\gamma$ and a finite fat tree above $p_{\gamma+1}$ whose leaves decide that coordinate.
+No homogeneity of the ordinal labels is required.
+At each limit up through $Z_t$ take a direct lower bound by the address-only closure of Section~\ref{c:direct}.
+Put $q=p_{Z_t}$ and pull every tree back to $q$.
+A pulled-back leaf extends its old leaf by normal form and retains its old label.
+This recursion avoids any directedness assumption on arbitrary direct extensions.
+
+There are at most $\kappa$ finite histories on the resulting domain, so at most $\kappa$ successor indices across all these trees.
+Fix $0<\xi<\kappa^+$ above them all.
+Restrict a tree at an object $u$ to histories all of whose entries $v$ satisfy $v\prec u$.
+The test on $u$ asks that every retained label be $<t_u$ and that a single direct strengthening of the lower block after inserting $u$ make each of the transported leaf families predense.
+The latter means every extension of that strengthening is compatible with a leaf of each family.
+One does not need the leaves themselves to lie below the strengthening.
+
+Here is the calculation of the test at $m_\xi(d^q)$.
+
+\begin{itemize}
+\item The bottom cardinal $t$ and index set $Z_t$ of the
+trees are fixed by $j_\xi$. The old address is recovered
+after the inverse row change.
+In the image, an object below this seed has normal datum in $V_\kappa$ and a map of size $<\kappa$ on standard image rows.
+It is the image of a ground object.
+This applies entry by entry to a finite history.
+Its recorded leaf ordinal is fixed.
+Consequently every retained label is below the seed cardinal $\kappa$.
+\item On undoing the row change the lower block is the prefix with vector $[V]_\xi$.
+It has the stronger actual prefix $q^\xi$ with vector $U\res\xi$, by Lemma~\ref{l:assemble} and the coding of earlier vectors.
+At each retained nonterminal history the successors are the
+transport of the old successor set at the recovered ground
+history $b$, intersected with the prefix test. Use the ground
+index $\zeta_b<\xi$ for largeness. The function of histories
+giving these indices is in $\Acode_\kappa$ and hence available in $M_\xi$.
+The image ordinal $j_\xi(\zeta_b)$ need not be below $\xi$.
+At the $\zeta_b$ seed the order inequality holds because $\zeta_b<\xi\le j_{\zeta_b}(\xi)$, and the row implication reduces to $\alpha\ge\xi\Rightarrow\alpha>\zeta_b$.
+Thus the intersection remains large in the earlier measure as computed in $M_\xi$.
+The chronological cutoff and coverage requirements for successors agree after the row change.
+\item All the resulting trees are fat over the actual prefix in $M_\xi$.
+The stronger permanent vector leaves the ordinary node choices intact.
+It only strengthens the inherited leaf conditions.
+Lemma~\ref{l:predense} inside $M_\xi$ applies simultaneously to the $Z_t<\kappa$ trees.
+It gives the required witness.
+
+\end{itemize}
+
+The test uses the leaf labels and requires no computation of the forcing relation for the original name inside the seed model.
+Reflection gives an actual $u$ with this property.
+Strengthen the lower block of $q+u$ by the witness.
+Every retained branch can be followed by $u$ because $u$ covers each required domain.
+Every one of its entries can be interchanged past $u$ by the defining test $v\prec u$.
+Hence this longer branch factors as its transported lower leaf times the unchanged upper block.
+For each $\gamma$, every further condition is compatible with a branch forcing $\dot f(\gamma)<t_u$.
+The same condition therefore forces this inequality for every $\gamma<Z_t$, contradicting cofinality.
+
+\end{proof}
+
+\begin{proposition}\label{p:regular}
+The full construction preserves regularity of $\kappa$.
+\end{proposition}
+\begin{proof}
+Suppose a full condition forces a cofinal map from some ordinal $\rho<\kappa$.
+Strengthen by inserting a point of cardinal $t>\rho$ above its last stem.
+The resulting cone splits into a lower product through $t$, of ground size at most $Z_t$, and the top block.
+Project to the top block with the bottom rectangle omitted, retaining its address.
+The projection has a single starting block of the type just considered.
+
+Let $H$ be generic for that projection.
+Lemma~\ref{l:short} with $B=Z_t$ gives no new subsets of $Z_t$ in $V[H]$.
+In fact all the potential first inserted ceilings are ground inaccessibles above $t$ and hence above $Z_t$.
+Codes for well-orders on subsets of $Z_t$ give the same successor cardinal $Z_t^+$ in both models.
+The cardinals and arithmetic through $\Delta_t$ used for the rectangle estimate are unchanged as well.
+
+\checkpt{Row comparison in the quotient} Form the direct limit of the boundary domains along $H$ using the composable injective transports of Section~\ref{c:transport}.
+Each domain maps injectively into this limit.
+For two conditions, an equality of their row labels in the limit holds already at \emph{any} common projected extension in $H$.
+Indeed it holds at some common extension by the definition of the limit.
+Refine that condition and the proposed common extension together in $H$ and use injectivity back to the latter.
+This proves the assertion for all their row pairs at once.
+It requires no closure of $H$.
+
+Given $Z_t^+$ quotient conditions, first retain $Z_t^+$ with equal lower factor.
+Place their tagged rectangles on the limit row set.
+The $\Delta$-system estimate of Section~\ref{c:rectangles} applies there, since the row bound is $\Delta_t$ and the number of root patterns including lengths is at most $2^{\Delta_t}$.
+Choose a pair with matching lengths and equal assignments on common tagged rows.
+Transport the pair to any common projected extension in $H$.
+Their union there is a ground condition.
+Both transports use ground conditions and we unite just two ground arrays.
+The union makes no new columns, so no new distinctness test on old rows is due.
+Reinserting it with the common lower factor gives a common quotient extension.
+This proves the $Z_t^+$ chain condition.
+
+In $V[H]$ choose quotient antichains deciding the $\rho$ coordinates.
+Their combined set of possible values has size at most $|\rho|\cdot Z_t\le Z_t$.
+It is unbounded in $\kappa$, since a bound in $V[H]$ would also bound the forced map in the quotient.
+Thus the starting projected condition forces the existence of a cofinal map from $Z_t$ into $\kappa$.
+This contradicts Lemma~\ref{l:top}, by the maximum principle.
+In particular the full forcing preserves the regularity and cardinality of $\kappa$.
+
+\end{proof}
+
+
+% Working replacement for finish.tex
+\section{Neighboring markers and the rank cut}\label{c:neighbors}
+
+The marker cardinals form a club $C$ in $\kappa$.
+Unboundedness follows by insertion into the top block.
+For closedness, given $\beta<\kappa$, first arrange a marker above it.
+If $\beta$ is still absent, cut the candidates in the block straddling $\beta$ to those of cardinal $>\beta$.
+This is full at that block's ceiling, and normal form rules out any later insertion in the skipped interval.
+A zero-length block permits no insertions.
+Below a positive-order marker, inserting arbitrarily high points below its ceiling is dense.
+Thus the positive-order markers are exactly the accumulation points in $C$.
+
+For two consecutive generic markers $\mu<\nu$ choose a condition in the filter containing both.
+Normalize it from the original starting block and truncate the chronological insertion sequence just after $\nu$, dropping the final direct changes if necessary.
+The truncation is weaker and belongs to the filter.
+It retains both markers and has no higher marker.
+The order of $\nu$ must be zero.
+The first marker of $C$ also has order zero.
+
+Factor out the entire upper block with bottom $\nu$, including its rectangle, and call the resulting model $M$.
+Lemma~\ref{l:short} with $B=\nu^+$ gives no new sequences of length at most $\nu^+$ into $Z_\nu$.
+This time every possible first inserted ceiling is greater than $Z_\nu$.
+In particular $\nu$ remains inaccessible in $M$ and the relevant arithmetic below $\nu$ is unchanged.
+The argument does not require preserving arbitrary long sequences in $Z_\nu$.
+
+Over $M$ the remaining forcing on the specified cones is densely equivalent to
+\[
+A\times P\times R
+=\operatorname{Fn}_{<Z_\mu^+}(I_\nu,I_\mu)
+ \times\mathbb P_{\le\mu}\times\mathcal D_\mu(I_\nu).
+\]
+
+Here $P$ is the ground lower cone through $\mu$, of size at most $Z_\mu$.
+The zero-order block at $\nu$ contains only the address and rectangle at $\mu$.
+A prescribed initial address value is included in the cone.
+In the displayed product one can enlarge the address to contain all rectangle rows, since there are at most $\Delta_\mu$ of them and its capacity is $Z_\mu$.
+This gives the original coupled order densely.
+The address and rectangle conditions in $M$ are ground conditions by short coding into $Z_\nu$.
+For the first marker only the initial address forcing $\operatorname{Fn}_{<T^+}(I_\nu,T)$ on a cone remains.
+
+In $M$, $A$ is $<Z_\mu^+$-closed and $(2^{Z_\mu})^+$-Knaster.
+The latter follows by the $\Delta$-system estimate for domains of size at most $Z_\mu$.
+The other two factors together are $Z_\mu^+$-cc by the size of $P$ and the rectangle bound.
+Consequently the product is $(2^{Z_\mu})^+$-cc, with this threshold below $\nu$.
+At the first marker the analogous threshold is $(2^T)^+<\nu$.
+This preserves the regular cardinal $\nu$ in each case.
+Every limit marker is a cardinal in the full extension because it is a supremum of isolated markers, which are preserved cardinals.
+This last argument gives no regularity conclusion for limit markers.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{c:cardinals}]
+Fix a marker $\mu$ and its next marker $\nu$.
+Such a $\nu$ always exists by unboundedness of $C$.
+In the factorization of the preceding paragraph take the address factor $A$ next.
+Write $N=M[G_A]$.
+By closure over $M$ and the preceding short-sequence calculation, $N$ has no new sequences over $V$ of length at most $Z_\mu$ into the ordinal $Z_\nu$.
+
+\checkpt{Reusing the projection estimates} Every individual condition of $P\times R$ and of the high projection can be indexed in $V$ by an ordinal below $Z_\nu$.
+The lower factor has a ground enumeration of length at most $Z_\mu$ even if its row objects have large transitive closures.
+The independent rectangle has an enumeration of length at most $Z_\nu$ by $Z_\nu^{\Delta_\mu}=Z_\nu$ in $V$.
+Thus all high chains shorter than any $\tau_e(\mu)$ in $N$ are old and have lower bounds.
+The arithmetic through $Z_\mu$ used to select $\Delta$-systems agrees in $V$ and $N$.
+At exponent $e$ the high closure further preserves the arithmetic used below $\tau_e(\mu)$ in the quotient argument.
+The common-extension argument of Lemma~\ref{l:cc} uses two ground conditions and one ground high condition, so it still works for newly selected pairs.
+This is why there is no need to rederive the extender system over $N$.
+
+It follows from the full $Z_\mu$-Knaster estimate that $Z_\mu$ remains a cardinal.
+At each exponent, $<\tau_e(\mu)$-closure followed by the $\tau_e(\mu)$ chain condition keeps the ground $\tau_e(\mu)$ regular and a cardinal.
+This reasoning applies separately to all finite $e\ge2$ in the simultaneous case.
+
+\checkpt{The table calculation at $e=2$} Let $G_P,G_R$ be the remaining product generics.
+The high projection at $2$ has the form $(\pi_P,\mathrm{id}_R)$.
+Write its generic as $(H_P,H_R)$.
+In $N[H_P,H_R]$ the quotient is equivalent to $P/H_P$, because the remaining $R$-coordinates belong to the directed filter $H_R$.
+For any final function $f:\mu\to Z_\mu$, choose quotient antichains deciding the individual values of a name for $f$.
+One may work below a condition forcing its type, using defaults elsewhere.
+Put $\chi=x_1(\mu)=(2^\mu)^V$. This is still the power of $\mu$
+in the high extension. The quotient is $\chi^+$-cc, so the combined
+tables have at most $\chi$ entries before the quotient.
+
+Code an entry by its coordinate, a ground index for its $P$-condition, and its value.
+All are below $Z_\mu$.
+Include enough information to delimit the tables.
+High closure takes the resulting sequence of at most $\chi$ entries back to $N$, and the sequence bound for $N$ takes it back to $V$.
+In evaluating this code one only asks which listed $P$-conditions lie in $G_P$.
+There is a hit at each coordinate by quotient genericity, and two hits cannot give different values since $G_P$ is directed in the quotient.
+This proves
+\[
+({}^\mu Z_\mu)^{V[\text{full generic}]}
+   \subseteq V[G_P].
+\]
+
+The code itself may be chosen using both high generics.
+Only its evaluation needs the lower generic alone.
+No claim of a single uniform family of quotient antichains across all possible generics is needed.
+There are at most $Z_\mu^\chi=Z_\mu$ codes in the ground, since
+$\chi<\Delta_\mu$. The constant functions give the reverse inequality,
+so $Z_\mu^\mu=Z_\mu$ in the final model.
+
+\checkpt{Limit markers} If $\mu$ is a limit marker, its order is positive and strictly below the ground $\mu^+$ by the object definition.
+Lemma~\ref{l:scale} applies to its block with the fixed earlier blocks in the lower cone.
+The restriction $C\cap\mu$ belongs to $V[G_P]$, since only the lower product adds points below the fixed marker.
+On each earlier marker $\lambda<\mu$ we have $Z_\lambda<\mu$ already in $V$.
+Hence a final product member on $C\cap\mu$ is coded by a function $\mu\to\mu$, extending by zero off this set.
+Such a function belongs to $V[G_P]$ by the table calculation.
+Eventual comparison is absolute for these functions.
+The scales in the lower extension therefore stay cofinal, including in the presence of the independent rectangle.
+
+Lemma~\ref{l:scale} also gives a strictly eventually increasing family of length $Z_\mu$ in $\prod_{\lambda\in C\cap\mu} Z_\lambda$.
+It injects $Z_\mu$ into the set of functions from $\mu$ to itself.
+In the final extension $\mu$ is an infinite cardinal, whence
+\[
+Z_\mu\le\mu^\mu=2^\mu\le Z_\mu^\mu=Z_\mu.
+\]
+
+\checkpt{The local maps} In the generic for $R$ the dense requirements of adding a given row and extending to a given length give a total array on $I_\nu\times\tau_e(\mu)$ at each exponent.
+Once two rows are together in a condition they are distinct on every later column.
+For a final set of fewer than $\tau_e(\mu)$ rows the supremum of the thresholds for all its pairs is still below $\tau_e(\mu)$ by preserved regularity.
+This works even for sets of rows first appearing in the final extension.
+A ground bijection $Z_\nu\to I_\nu$ gives exactly the required maps on $Z_\nu$.
+
+\end{proof}
+
+\subsection{The simultaneous conclusion}\label{c:complete}
+
+\begin{proof}[Proof of Theorem~\ref{c:negative}]
+In the model given by Theorem~\ref{c:cardinals}, every
+accumulation point of $C$, including $\kappa$, is strong limit.
+Indeed at any earlier marker $\mu$, $2^\mu\le Z_\mu$, and this
+last ordinal is below the next marker by its ground inaccessibility.
+Take the least regular accumulation point $\delta$, allowing
+$\kappa$ itself by Proposition~\ref{p:regular}. Then $\delta$
+is strongly inaccessible and all earlier accumulation points
+are singular strong limits.
+
+The club $C\cap\delta$ has order type $\delta$ by regularity.
+Enumerate it increasingly as $(\nu_i:i<\delta)$. Set
+\[
+                   \Theta_i=Z_{\nu_i},\qquad T_{i,e}=\tau_e(\nu_i).
+\]
+These ground ordinals have precisely the properties of
+Theorem~\ref{c:transfer} in the current model. At a nonzero limit
+$t$ the enumeration identifies final segments of $t$ with final
+segments of $C\cap\nu_t$. Thus the scales have the required
+order. The transfer theorem and Corollary~\ref{c:unequal}
+now give all the conclusions in $V_\delta$ after one more set
+forcing. The consistency interpretation is detailed in the
+appendix.
+\end{proof}
+
+In particular the simultaneous bound is asserted inside the
+rank model. At its height we have left an inaccessible cardinal
+of the ambient extension. There is no assertion here of
+fairness for games at that height or above it in the ambient
+extension. The large cardinal assumption is sufficient, and the
+exact consistency strength remains open in this argument.

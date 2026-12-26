@@ -8,7 +8,7 @@ This ledger follows the [manuscript](../manuscript/compact-hats.pdf). The source
 
 ### P01
 
-[§1 (p. 1)](../manuscript/compact-hats.tex#L104) · [§1.1 (p. 2)](../manuscript/compact-hats.tex#L216)
+[§1 (p. 1)](../manuscript/compact-hats.tex#L105) · [§1.1 (p. 2)](../manuscript/compact-hats.tex#L217)
 
 Inputs include ZF.
 
@@ -18,7 +18,7 @@ Used in [P02](#p02), [T10](#t10), [Z01](#z01), [Z10](#z10), [Z12](#z12).
 
 ### P02
 
-[§2 (p. 3)](../manuscript/compact-hats.tex#L253) · [Eq. 2.1 (p. 4)](../manuscript/compact-hats.tex#L260) · [Result 2.1 (p. 4)](../manuscript/compact-hats.tex#L269)
+[§2 (p. 4)](../manuscript/compact-hats.tex#L255) · [Eq. 2.1 (p. 4)](../manuscript/compact-hats.tex#L262) · [Result 2.1 (p. 4)](../manuscript/compact-hats.tex#L271)
 
 Inputs include [P01](#p01).
 
@@ -28,7 +28,7 @@ Used in [P03](#p03), [P09](#p09), [P12](#p12).
 
 ### P03
 
-[Result 2.2 (p. 4)](../manuscript/compact-hats.tex#L296) · [Result 2.3 (p. 4)](../manuscript/compact-hats.tex#L313)
+[Result 2.2 (p. 4)](../manuscript/compact-hats.tex#L298) · [Result 2.3 (p. 4)](../manuscript/compact-hats.tex#L315)
 
 Inputs include [P02](#p02).
 
@@ -38,7 +38,7 @@ Used in [P08](#p08), [P11](#p11), [Z10](#z10).
 
 ### P04
 
-[§3 (p. 4)](../manuscript/compact-hats.tex#L327) · [Result 3.1 (p. 4)](../manuscript/compact-hats.tex#L338)
+[§3 (p. 4)](../manuscript/compact-hats.tex#L329) · [Result 3.1 (p. 5)](../manuscript/compact-hats.tex#L340)
 
 Inputs include ZFC.
 
@@ -48,7 +48,7 @@ Used in [P05](#p05).
 
 ### P05
 
-[Result 3.2 (p. 5)](../manuscript/compact-hats.tex#L399)
+[Result 3.2 (p. 5)](../manuscript/compact-hats.tex#L401)
 
 Inputs include [P04](#p04).
 
@@ -58,17 +58,17 @@ Used in [P07](#p07), [P11](#p11).
 
 ### P06
 
-[§4 (p. 6)](../manuscript/compact-hats.tex#L468) · [§4.1 (p. 6)](../manuscript/compact-hats.tex#L481)
+[§4 (p. 6)](../manuscript/compact-hats.tex#L470) · [§4.1 (p. 6)](../manuscript/compact-hats.tex#L483)
 
 Inputs include ZFC.
 
 Formula induction with rank-bounded witnesses, countable completeness and set-like collapse justify the embeddings. The identity seed covers the image. The internal size of this cover is at least the original domain cardinal as an ordinal. Completeness fixes smaller ordinals, gives closure by tuples of representatives and implies an inaccessible critical point by the cofinality and power-set tests.
 
-Used in [P07](#p07), [P09](#p09), [P10](#p10), [P11](#p11), [R01](#r01), [R02](#r02).
+Used in [B08](#b08), [P07](#p07), [P09](#p09), [P10](#p10), [P11](#p11), [R01](#r01), [R02](#r02).
 
 ### P07
 
-[§4.2 (p. 7)](../manuscript/compact-hats.tex#L528) · [Eq. 4.1 (p. 7)](../manuscript/compact-hats.tex#L534) · [Result 4.1 (p. 7)](../manuscript/compact-hats.tex#L542)
+[§4.2 (p. 7)](../manuscript/compact-hats.tex#L530) · [Eq. 4.1 (p. 7)](../manuscript/compact-hats.tex#L536) · [Result 4.1 (p. 7)](../manuscript/compact-hats.tex#L544)
 
 Inputs include [P05](#p05), [P06](#p06).
 
@@ -78,7 +78,7 @@ Used in [P08](#p08), [P09](#p09), [P10](#p10).
 
 ### P08
 
-[Result 4.1 (p. 7)](../manuscript/compact-hats.tex#L542)
+[Result 4.1 (p. 7)](../manuscript/compact-hats.tex#L544)
 
 Inputs include [P03](#p03), [P07](#p07).
 
@@ -88,7 +88,7 @@ Used in [P09](#p09), [P10](#p10).
 
 ### P09
 
-[Result 4.2 (p. 8)](../manuscript/compact-hats.tex#L618) · [Result 1.1 (p. 1)](../manuscript/compact-hats.tex#L141)
+[Result 4.2 (p. 8)](../manuscript/compact-hats.tex#L620) · [Result 1.1 (p. 1)](../manuscript/compact-hats.tex#L142)
 
 Inputs include [P06](#p06), [P07](#p07), [P08](#p08), [P02](#p02), [Z10](#z10).
 
@@ -98,7 +98,7 @@ This conclusion is recorded in its own right.
 
 ### P10
 
-[§5 (p. 8)](../manuscript/compact-hats.tex#L650) · [Result 5.1 (p. 8)](../manuscript/compact-hats.tex#L655)
+[§5 (p. 8)](../manuscript/compact-hats.tex#L652) · [Result 5.1 (p. 8)](../manuscript/compact-hats.tex#L657)
 
 Inputs include [P06](#p06), [P07](#p07), [P08](#p08).
 
@@ -108,7 +108,7 @@ Used in [P12](#p12).
 
 ### P11
 
-[Result 5.2 (p. 9)](../manuscript/compact-hats.tex#L738)
+[Result 5.2 (p. 9)](../manuscript/compact-hats.tex#L740)
 
 Inputs include [P03](#p03), [P05](#p05), [P06](#p06).
 
@@ -118,7 +118,7 @@ Used in [P12](#p12).
 
 ### P12
 
-[Result 5.3 (p. 9)](../manuscript/compact-hats.tex#L781)
+[Result 5.3 (p. 10)](../manuscript/compact-hats.tex#L783)
 
 Inputs include [P02](#p02), [P10](#p10), [P11](#p11).
 
@@ -132,7 +132,7 @@ This conclusion is recorded in its own right.
 
 ### Z01
 
-[§6 (p. 10)](../manuscript/compact-hats.tex#L829)
+[§6 (p. 10)](../manuscript/compact-hats.tex#L831)
 
 Inputs include [P01](#p01).
 
@@ -142,7 +142,7 @@ Used in [Z10](#z10).
 
 ### Z02
 
-[§7 (p. 11)](../manuscript/compact-hats.tex#L905) · [Eq. 7.1 (p. 12)](../manuscript/compact-hats.tex#L949)
+[§7 (p. 11)](../manuscript/compact-hats.tex#L907) · [Eq. 7.1 (p. 12)](../manuscript/compact-hats.tex#L951)
 
 Inputs include ZFC.
 
@@ -152,7 +152,7 @@ Used in [Z03](#z03), [Z05](#z05), [Z06](#z06), [Z07](#z07).
 
 ### Z03
 
-[§8 (p. 13)](../manuscript/compact-hats.tex#L1055) · [Result 8.1 (p. 13)](../manuscript/compact-hats.tex#L1057) · [Result 8.2 (p. 13)](../manuscript/compact-hats.tex#L1085)
+[§8 (p. 13)](../manuscript/compact-hats.tex#L1057) · [Result 8.1 (p. 13)](../manuscript/compact-hats.tex#L1059) · [Result 8.2 (p. 13)](../manuscript/compact-hats.tex#L1087)
 
 Inputs include [Z02](#z02).
 
@@ -162,7 +162,7 @@ Used in [Z04](#z04), [Z05](#z05), [Z06](#z06).
 
 ### Z04
 
-[Result 7.1 (p. 12)](../manuscript/compact-hats.tex#L963) · [§9 (p. 14)](../manuscript/compact-hats.tex#L1136)
+[Result 7.1 (p. 12)](../manuscript/compact-hats.tex#L965) · [§9 (p. 14)](../manuscript/compact-hats.tex#L1138)
 
 Inputs include [Z03](#z03).
 
@@ -172,7 +172,7 @@ Used in [Z05](#z05), [Z06](#z06).
 
 ### Z05
 
-[Eq. 9.1 (p. 15)](../manuscript/compact-hats.tex#L1206) · [Eq. 9.2 (p. 15)](../manuscript/compact-hats.tex#L1280)
+[Eq. 9.1 (p. 15)](../manuscript/compact-hats.tex#L1208) · [Eq. 9.2 (p. 15)](../manuscript/compact-hats.tex#L1282)
 
 Inputs include [Z02](#z02), [Z03](#z03), [Z04](#z04).
 
@@ -182,7 +182,7 @@ Used in [Z06](#z06).
 
 ### Z06
 
-[Eq. 9.3 (p. 16)](../manuscript/compact-hats.tex#L1312) · [Eq. 7.2 (p. 12)](../manuscript/compact-hats.tex#L976) · [§9 (p. 14)](../manuscript/compact-hats.tex#L1136)
+[Eq. 9.3 (p. 16)](../manuscript/compact-hats.tex#L1314) · [Eq. 7.2 (p. 12)](../manuscript/compact-hats.tex#L978) · [§9 (p. 14)](../manuscript/compact-hats.tex#L1138)
 
 Inputs include [Z02](#z02), [Z03](#z03), [Z04](#z04), [Z05](#z05).
 
@@ -192,7 +192,7 @@ Used in [Z07](#z07).
 
 ### Z07
 
-[Result 6.1 (p. 10)](../manuscript/compact-hats.tex#L855) · [Eq. 7.3 (p. 12)](../manuscript/compact-hats.tex#L999) · [Eq. 7.1 (p. 12)](../manuscript/compact-hats.tex#L949)
+[Result 6.1 (p. 10)](../manuscript/compact-hats.tex#L857) · [Eq. 7.3 (p. 12)](../manuscript/compact-hats.tex#L1001) · [Eq. 7.1 (p. 12)](../manuscript/compact-hats.tex#L951)
 
 Inputs include [Z02](#z02), [Z06](#z06).
 
@@ -202,7 +202,7 @@ Used in [Z08](#z08).
 
 ### Z08
 
-[§10.3 (p. 17)](../manuscript/compact-hats.tex#L1449) · [§6 (p. 10)](../manuscript/compact-hats.tex#L829) · [Result 6.1 (p. 10)](../manuscript/compact-hats.tex#L855)
+[§10.3 (p. 17)](../manuscript/compact-hats.tex#L1451) · [§6 (p. 10)](../manuscript/compact-hats.tex#L831) · [Result 6.1 (p. 10)](../manuscript/compact-hats.tex#L857)
 
 Inputs include [Z07](#z07).
 
@@ -212,7 +212,7 @@ Used in [Z10](#z10).
 
 ### Z09
 
-[§10 (p. 16)](../manuscript/compact-hats.tex#L1359) · [§10.1 (p. 16)](../manuscript/compact-hats.tex#L1365)
+[§10 (p. 16)](../manuscript/compact-hats.tex#L1361) · [§10.1 (p. 16)](../manuscript/compact-hats.tex#L1367)
 
 Inputs include ZF.
 
@@ -222,7 +222,7 @@ Used in [Z10](#z10), [Z11](#z11).
 
 ### Z10
 
-[§10.2 (p. 17)](../manuscript/compact-hats.tex#L1410) · [Result 1.3 (p. 2)](../manuscript/compact-hats.tex#L186) · [Result 10.1 (p. 17)](../manuscript/compact-hats.tex#L1451)
+[§10.2 (p. 17)](../manuscript/compact-hats.tex#L1412) · [Result 1.3 (p. 2)](../manuscript/compact-hats.tex#L187) · [Result 10.1 (p. 17)](../manuscript/compact-hats.tex#L1453)
 
 Inputs include [Z01](#z01), [Z08](#z08), [Z09](#z09), [P01](#p01), [P03](#p03).
 
@@ -232,7 +232,7 @@ Used in [P09](#p09), [Z12](#z12).
 
 ### Z11
 
-[§11 (p. 18)](../manuscript/compact-hats.tex#L1489) · [§11.1 (p. 18)](../manuscript/compact-hats.tex#L1525)
+[§11 (p. 18)](../manuscript/compact-hats.tex#L1491) · [§11.1 (p. 18)](../manuscript/compact-hats.tex#L1527)
 
 Inputs include [Z09](#z09), [B01](#b01).
 
@@ -242,7 +242,7 @@ Used in [Z12](#z12), [Z13](#z13), [Z14](#z14).
 
 ### Z12
 
-[§11.2 (p. 19)](../manuscript/compact-hats.tex#L1600) · [Result 1.3 (p. 2)](../manuscript/compact-hats.tex#L186)
+[§11.2 (p. 19)](../manuscript/compact-hats.tex#L1602) · [Result 1.3 (p. 2)](../manuscript/compact-hats.tex#L187)
 
 Inputs include [P01](#p01), [Z10](#z10), [Z11](#z11).
 
@@ -252,7 +252,7 @@ Used in [Z14](#z14).
 
 ### Z13
 
-[§11.3 (p. 20)](../manuscript/compact-hats.tex#L1628) · [§11.4 (p. 20)](../manuscript/compact-hats.tex#L1666)
+[§11.3 (p. 20)](../manuscript/compact-hats.tex#L1630) · [§11.4 (p. 20)](../manuscript/compact-hats.tex#L1668)
 
 Inputs include [Z11](#z11).
 
@@ -262,7 +262,7 @@ Used in [Z14](#z14).
 
 ### Z14
 
-[§11.5 (p. 21)](../manuscript/compact-hats.tex#L1718) · [Result 11.1 (p. 18)](../manuscript/compact-hats.tex#L1498)
+[§11.5 (p. 21)](../manuscript/compact-hats.tex#L1720) · [Result 11.1 (p. 18)](../manuscript/compact-hats.tex#L1500)
 
 Inputs include [Z11](#z11), [Z12](#z12), [Z13](#z13).
 
@@ -276,7 +276,7 @@ This conclusion is recorded in its own right.
 
 ### T01
 
-[§12 (p. 22)](../manuscript/compact-hats.tex#L1774) · [Result 12.1 (p. 22)](../manuscript/compact-hats.tex#L1781) · [Eq. 12.1 (p. 22)](../manuscript/compact-hats.tex#L1791) · [Result 12.2 (p. 22)](../manuscript/compact-hats.tex#L1806)
+[§12 (p. 22)](../manuscript/compact-hats.tex#L1776) · [Result 12.1 (p. 22)](../manuscript/compact-hats.tex#L1783) · [Eq. 12.1 (p. 22)](../manuscript/compact-hats.tex#L1793) · [Result 12.2 (p. 22)](../manuscript/compact-hats.tex#L1808)
 
 Inputs include ZFC.
 
@@ -286,7 +286,7 @@ Used in [T03](#t03), [T04](#t04), [T08](#t08), [T09](#t09), [T10](#t10).
 
 ### T02
 
-[Result 12.3 (p. 23)](../manuscript/compact-hats.tex#L1827) · [§12.1 (p. 23)](../manuscript/compact-hats.tex#L1865)
+[Result 12.3 (p. 23)](../manuscript/compact-hats.tex#L1829) · [§12.1 (p. 23)](../manuscript/compact-hats.tex#L1867)
 
 Inputs include [B02](#b02), [B04](#b04).
 
@@ -296,7 +296,7 @@ Used in [T03](#t03), [T05](#t05), [T09](#t09).
 
 ### T03
 
-[Result 12.4 (p. 23)](../manuscript/compact-hats.tex#L1896)
+[Result 12.4 (p. 23)](../manuscript/compact-hats.tex#L1898)
 
 Inputs include [T02](#t02), [T01](#t01).
 
@@ -306,7 +306,7 @@ Used in [T04](#t04), [T09](#t09).
 
 ### T04
 
-[§12.2 (p. 24)](../manuscript/compact-hats.tex#L1965) · [Eq. 12.2 (p. 24)](../manuscript/compact-hats.tex#L1969)
+[§12.2 (p. 24)](../manuscript/compact-hats.tex#L1967) · [Eq. 12.2 (p. 24)](../manuscript/compact-hats.tex#L1971)
 
 Inputs include [T03](#t03), [T01](#t01).
 
@@ -316,7 +316,7 @@ Used in [T06](#t06), [T09](#t09).
 
 ### T05
 
-[§13 (p. 24)](../manuscript/compact-hats.tex#L1994) · [§13.1 (p. 25)](../manuscript/compact-hats.tex#L2010)
+[§13 (p. 24)](../manuscript/compact-hats.tex#L1996) · [§13.1 (p. 25)](../manuscript/compact-hats.tex#L2012)
 
 Inputs include [T02](#t02).
 
@@ -326,7 +326,7 @@ Used in [T06](#t06), [T07](#t07), [T09](#t09).
 
 ### T06
 
-[§13.2 (p. 25)](../manuscript/compact-hats.tex#L2027)
+[§13.2 (p. 25)](../manuscript/compact-hats.tex#L2029)
 
 Inputs include [T04](#t04), [T05](#t05).
 
@@ -336,7 +336,7 @@ Used in [T07](#t07), [T08](#t08), [T09](#t09).
 
 ### T07
 
-[§13.3 (p. 26)](../manuscript/compact-hats.tex#L2069)
+[§13.3 (p. 26)](../manuscript/compact-hats.tex#L2071)
 
 Inputs include [T05](#t05), [T06](#t06).
 
@@ -346,7 +346,7 @@ Used in [T08](#t08), [T09](#t09).
 
 ### T08
 
-[§13.4 (p. 26)](../manuscript/compact-hats.tex#L2117)
+[§13.4 (p. 26)](../manuscript/compact-hats.tex#L2119)
 
 Inputs include [T01](#t01), [T06](#t06), [T07](#t07).
 
@@ -356,7 +356,7 @@ Used in [T09](#t09).
 
 ### T09
 
-[§13.5 (p. 27)](../manuscript/compact-hats.tex#L2146) · [Result 12.3 (p. 23)](../manuscript/compact-hats.tex#L1827)
+[§13.5 (p. 27)](../manuscript/compact-hats.tex#L2148) · [Result 12.3 (p. 23)](../manuscript/compact-hats.tex#L1829)
 
 Inputs include [T01](#t01), [T02](#t02), [T03](#t03), [T04](#t04), [T05](#t05), [T06](#t06), [T07](#t07), [T08](#t08).
 
@@ -366,7 +366,7 @@ Used in [R25](#r25), [T10](#t10).
 
 ### T10
 
-[Result 13.1 (p. 27)](../manuscript/compact-hats.tex#L2172) · [Result 1.2 (p. 2)](../manuscript/compact-hats.tex#L160)
+[Result 13.1 (p. 27)](../manuscript/compact-hats.tex#L2174) · [Result 1.2 (p. 2)](../manuscript/compact-hats.tex#L161)
 
 Inputs include [T01](#t01), [T09](#t09), [P01](#p01).
 
@@ -380,17 +380,17 @@ Used in [R25](#r25).
 
 ### R01
 
-[§14 (p. 28)](../manuscript/compact-hats.tex#L2219) · [§14.1 (p. 28)](../manuscript/compact-hats.tex#L2230) · [§14.2 (p. 28)](../manuscript/compact-hats.tex#L2285)
+[§14 (p. 28)](../manuscript/compact-hats.tex#L2221) · [§14.1 (p. 28)](../manuscript/compact-hats.tex#L2232) · [§14.2 (p. 28)](../manuscript/compact-hats.tex#L2290)
 
-Inputs include [P06](#p06), [B05](#b05), GCH and the stated strength.
+Inputs include [P06](#p06), [B05](#b05), [B09](#b09).
 
-The strong embedding has critical point kappa and the specified common rank. The ground rank at kappa plus omega plus two has size Z. Tagged finite tuples and pointed relations coded one rank further put the hereditary sets of size at most Z into the target. Hence the image of kappa exceeds Z and the enumeration at kappa is correct. No preliminary forcing is needed.
+Use the prepared universe throughout Part IV. For each inaccessible ceiling the specified arithmetic through the successor of the omega-th successor suffices for the row counts and enumerations. The rank at kappa plus omega plus two has size Z. The tagging argument, valid with the actual rank size even before preparation, puts the hereditary sets of size at most Z into the target. Thus the image of kappa exceeds Z and the enumeration at kappa is correct.
 
 Used in [R02](#r02).
 
 ### R02
 
-[§14.2 (p. 28)](../manuscript/compact-hats.tex#L2285) · [Result 14.2 (p. 29)](../manuscript/compact-hats.tex#L2357)
+[§14.2 (p. 28)](../manuscript/compact-hats.tex#L2290) · [Result 14.2 (p. 29)](../manuscript/compact-hats.tex#L2362)
 
 Inputs include [R01](#r01), [P06](#p06).
 
@@ -400,7 +400,7 @@ Used in [R03](#r03).
 
 ### R03
 
-[Result 14.2 (p. 29)](../manuscript/compact-hats.tex#L2357) · [§14.3 (p. 30)](../manuscript/compact-hats.tex#L2420)
+[Result 14.2 (p. 29)](../manuscript/compact-hats.tex#L2362) · [§14.3 (p. 30)](../manuscript/compact-hats.tex#L2425)
 
 Inputs include [R02](#r02).
 
@@ -410,7 +410,7 @@ Used in [R04](#r04), [R05](#r05), [R07](#r07), [R10](#r10), [R11](#r11), [R19](#
 
 ### R04
 
-[§14.3 (p. 30)](../manuscript/compact-hats.tex#L2420)
+[§14.3 (p. 30)](../manuscript/compact-hats.tex#L2425)
 
 Inputs include [R03](#r03).
 
@@ -420,7 +420,7 @@ Used in [R05](#r05), [R06](#r06), [R07](#r07), [R09](#r09), [R10](#r10), [R11](#
 
 ### R05
 
-[§15 (p. 30)](../manuscript/compact-hats.tex#L2470) · [§15.1 (p. 30)](../manuscript/compact-hats.tex#L2472) · [Result 15.1 (p. 31)](../manuscript/compact-hats.tex#L2511) · [§15.2 (p. 31)](../manuscript/compact-hats.tex#L2501)
+[§15 (p. 30)](../manuscript/compact-hats.tex#L2475) · [§15.1 (p. 30)](../manuscript/compact-hats.tex#L2477) · [Result 15.1 (p. 31)](../manuscript/compact-hats.tex#L2516) · [§15.2 (p. 31)](../manuscript/compact-hats.tex#L2506)
 
 Inputs include [B03](#b03), [B04](#b04), [R03](#r03), [R04](#r04).
 
@@ -430,7 +430,7 @@ Used in [R06](#r06), [R09](#r09), [R10](#r10), [R12](#r12), [R14](#r14), [R16](#
 
 ### R06
 
-[§15.3 (p. 31)](../manuscript/compact-hats.tex#L2544) · [Eq. 15.1 (p. 32)](../manuscript/compact-hats.tex#L2577) · [§15.4 (p. 32)](../manuscript/compact-hats.tex#L2601)
+[§15.3 (p. 31)](../manuscript/compact-hats.tex#L2549) · [Eq. 15.1 (p. 32)](../manuscript/compact-hats.tex#L2582) · [§15.4 (p. 32)](../manuscript/compact-hats.tex#L2606)
 
 Inputs include [R04](#r04), [R05](#r05).
 
@@ -440,7 +440,7 @@ Used in [R07](#r07), [R08](#r08).
 
 ### R07
 
-[Result 16.1 (p. 33)](../manuscript/compact-hats.tex#L2651) · [Eq. 16.1 (p. 33)](../manuscript/compact-hats.tex#L2663)
+[Result 16.1 (p. 33)](../manuscript/compact-hats.tex#L2656) · [Eq. 16.1 (p. 33)](../manuscript/compact-hats.tex#L2668)
 
 Inputs include [R03](#r03), [R04](#r04), [R06](#r06).
 
@@ -450,7 +450,7 @@ Used in [R08](#r08), [R09](#r09), [R10](#r10), [R11](#r11), [R12](#r12), [R16](#
 
 ### R08
 
-[§16 (p. 33)](../manuscript/compact-hats.tex#L2645) · [Result 16.2 (p. 34)](../manuscript/compact-hats.tex#L2730) · [§16.1 (p. 34)](../manuscript/compact-hats.tex#L2778)
+[§16 (p. 33)](../manuscript/compact-hats.tex#L2650) · [Result 16.2 (p. 34)](../manuscript/compact-hats.tex#L2735) · [§16.1 (p. 34)](../manuscript/compact-hats.tex#L2783)
 
 Inputs include [R06](#r06), [R07](#r07).
 
@@ -460,7 +460,7 @@ Used in [R09](#r09), [R11](#r11), [R12](#r12), [R14](#r14), [R15](#r15), [R16](#
 
 ### R09
 
-[§16.2 (p. 34)](../manuscript/compact-hats.tex#L2802) · [§16.3 (p. 35)](../manuscript/compact-hats.tex#L2832)
+[§16.2 (p. 34)](../manuscript/compact-hats.tex#L2807) · [§16.3 (p. 35)](../manuscript/compact-hats.tex#L2837)
 
 Inputs include [R04](#r04), [R05](#r05), [R07](#r07), [R08](#r08).
 
@@ -470,7 +470,7 @@ Used in [R10](#r10), [R12](#r12), [R13](#r13), [R16](#r16), [R17](#r17), [R20](#
 
 ### R10
 
-[Result 16.3 (p. 35)](../manuscript/compact-hats.tex#L2861)
+[Result 16.3 (p. 35)](../manuscript/compact-hats.tex#L2866)
 
 Inputs include [R03](#r03), [R04](#r04), [R05](#r05), [R07](#r07), [R09](#r09).
 
@@ -480,7 +480,7 @@ Used in [R14](#r14), [R20](#r20).
 
 ### R11
 
-[§17 (p. 36)](../manuscript/compact-hats.tex#L2933) · [Result 17.1 (p. 36)](../manuscript/compact-hats.tex#L2952)
+[§17 (p. 36)](../manuscript/compact-hats.tex#L2938) · [Result 17.1 (p. 36)](../manuscript/compact-hats.tex#L2957)
 
 Inputs include [R03](#r03), [R04](#r04), [R07](#r07), [R08](#r08).
 
@@ -490,7 +490,7 @@ Used in [R12](#r12), [R14](#r14), [R15](#r15), [R21](#r21).
 
 ### R12
 
-[§18 (p. 39)](../manuscript/compact-hats.tex#L3136) · [Result 18.1 (p. 39)](../manuscript/compact-hats.tex#L3174)
+[§18 (p. 39)](../manuscript/compact-hats.tex#L3141) · [Result 18.1 (p. 39)](../manuscript/compact-hats.tex#L3179)
 
 Inputs include [R05](#r05), [R07](#r07), [R08](#r08), [R09](#r09), [R11](#r11).
 
@@ -500,7 +500,7 @@ Used in [R13](#r13), [R14](#r14), [R15](#r15).
 
 ### R13
 
-[Result 18.1 (p. 39)](../manuscript/compact-hats.tex#L3174)
+[Result 18.1 (p. 39)](../manuscript/compact-hats.tex#L3179)
 
 Inputs include [R04](#r04), [R09](#r09), [R12](#r12), [B04](#b04).
 
@@ -510,7 +510,7 @@ Used in [R14](#r14), [R15](#r15).
 
 ### R14
 
-[Result 18.2 (p. 41)](../manuscript/compact-hats.tex#L3283)
+[Result 18.2 (p. 41)](../manuscript/compact-hats.tex#L3288)
 
 Inputs include [R05](#r05), [R08](#r08), [R10](#r10), [R11](#r11), [R12](#r12), [R13](#r13).
 
@@ -520,7 +520,7 @@ Used in [R15](#r15), [R17](#r17), [R21](#r21).
 
 ### R15
 
-[§18.1 (p. 42)](../manuscript/compact-hats.tex#L3370)
+[§18.1 (p. 42)](../manuscript/compact-hats.tex#L3375)
 
 Inputs include [R08](#r08), [R11](#r11), [R12](#r12), [R13](#r13), [R14](#r14).
 
@@ -530,7 +530,7 @@ Used in [R17](#r17), [R18](#r18), [R19](#r19), [R20](#r20).
 
 ### R16
 
-[§19 (p. 43)](../manuscript/compact-hats.tex#L3450) · [Result 19.1 (p. 43)](../manuscript/compact-hats.tex#L3457)
+[§19 (p. 43)](../manuscript/compact-hats.tex#L3455) · [Result 19.1 (p. 43)](../manuscript/compact-hats.tex#L3462)
 
 Inputs include [R05](#r05), [R07](#r07), [R08](#r08), [R09](#r09), [B02](#b02), [B03](#b03), [B04](#b04).
 
@@ -540,7 +540,7 @@ Used in [R17](#r17), [R19](#r19), [R23](#r23), [R24](#r24).
 
 ### R17
 
-[§19.1 (p. 44)](../manuscript/compact-hats.tex#L3528) · [Result 19.2 (p. 44)](../manuscript/compact-hats.tex#L3530)
+[§19.1 (p. 44)](../manuscript/compact-hats.tex#L3533) · [Result 19.2 (p. 44)](../manuscript/compact-hats.tex#L3535)
 
 Inputs include [R08](#r08), [R09](#r09), [R14](#r14), [R15](#r15), [R16](#r16), [B02](#b02), [B03](#b03).
 
@@ -550,7 +550,7 @@ Used in [R22](#r22), [R23](#r23), [R24](#r24).
 
 ### R18
 
-[§19.2 (p. 45)](../manuscript/compact-hats.tex#L3633) · [Result 19.3 (p. 45)](../manuscript/compact-hats.tex#L3635)
+[§19.2 (p. 45)](../manuscript/compact-hats.tex#L3638) · [Result 19.3 (p. 45)](../manuscript/compact-hats.tex#L3640)
 
 Inputs include [R04](#r04), [R08](#r08), [R15](#r15).
 
@@ -560,7 +560,7 @@ Used in [R19](#r19), [R20](#r20), [R24](#r24).
 
 ### R19
 
-[§19.2 (p. 45)](../manuscript/compact-hats.tex#L3633) · [Result 19.3 (p. 45)](../manuscript/compact-hats.tex#L3635)
+[§19.2 (p. 45)](../manuscript/compact-hats.tex#L3638) · [Result 19.3 (p. 45)](../manuscript/compact-hats.tex#L3640)
 
 Inputs include [R03](#r03), [R05](#r05), [R07](#r07), [R08](#r08), [R15](#r15), [R16](#r16), [R18](#r18).
 
@@ -570,7 +570,7 @@ Used in [R20](#r20).
 
 ### R20
 
-[§19.2 (p. 45)](../manuscript/compact-hats.tex#L3633) · [Result 19.3 (p. 45)](../manuscript/compact-hats.tex#L3635)
+[§19.2 (p. 45)](../manuscript/compact-hats.tex#L3638) · [Result 19.3 (p. 45)](../manuscript/compact-hats.tex#L3640)
 
 Inputs include [R04](#r04), [R09](#r09), [R10](#r10), [R15](#r15), [R18](#r18), [R19](#r19).
 
@@ -580,7 +580,7 @@ Used in [R24](#r24).
 
 ### R21
 
-[§20 (p. 49)](../manuscript/compact-hats.tex#L3840) · [Result 20.1 (p. 49)](../manuscript/compact-hats.tex#L3842)
+[§20 (p. 49)](../manuscript/compact-hats.tex#L3845) · [Result 20.1 (p. 49)](../manuscript/compact-hats.tex#L3847)
 
 Inputs include [R07](#r07), [R08](#r08), [R09](#r09), [R11](#r11), [R14](#r14).
 
@@ -590,7 +590,7 @@ Used in [R22](#r22).
 
 ### R22
 
-[Result 20.2 (p. 50)](../manuscript/compact-hats.tex#L3909)
+[Result 20.2 (p. 50)](../manuscript/compact-hats.tex#L3914)
 
 Inputs include [R05](#r05), [R08](#r08), [R17](#r17), [R21](#r21), [B02](#b02), [B03](#b03).
 
@@ -600,7 +600,7 @@ Used in [R23](#r23), [R25](#r25).
 
 ### R23
 
-[§21 (p. 50)](../manuscript/compact-hats.tex#L3953)
+[§21 (p. 50)](../manuscript/compact-hats.tex#L3958)
 
 Inputs include [R08](#r08), [R16](#r16), [R17](#r17), [R22](#r22), [B02](#b02), [B03](#b03), [B04](#b04).
 
@@ -610,7 +610,7 @@ Used in [R24](#r24), [R25](#r25).
 
 ### R24
 
-[§21 (p. 50)](../manuscript/compact-hats.tex#L3953) · [Result 14.1 (p. 28)](../manuscript/compact-hats.tex#L2259)
+[§21 (p. 50)](../manuscript/compact-hats.tex#L3958) · [Result 14.1 (p. 28)](../manuscript/compact-hats.tex#L2264)
 
 Inputs include [R16](#r16), [R17](#r17), [R18](#r18), [R20](#r20), [R23](#r23), [B02](#b02), [B03](#b03).
 
@@ -620,7 +620,7 @@ Used in [R25](#r25).
 
 ### R25
 
-[§21.1 (p. 52)](../manuscript/compact-hats.tex#L4070) · [Result 1.2 (p. 2)](../manuscript/compact-hats.tex#L160)
+[§21.1 (p. 52)](../manuscript/compact-hats.tex#L4075) · [Result 1.2 (p. 2)](../manuscript/compact-hats.tex#L161)
 
 Inputs include [R22](#r22), [R23](#r23), [R24](#r24), [T09](#t09), [T10](#t10), [B01](#b01).
 
@@ -630,41 +630,41 @@ This conclusion is recorded in its own right.
 
 ## Background calculations and forcing
 
-[B01](#b01) · [B02](#b02) · [B03](#b03) · [B04](#b04) · [B05](#b05)
+[B01](#b01) · [B02](#b02) · [B03](#b03) · [B04](#b04) · [B05](#b05) · [B06](#b06) · [B07](#b07) · [B08](#b08) · [B09](#b09)
 
 ### B01
 
-[No. A (p. 53)](../manuscript/compact-hats.tex#L4105) · [§A.1 (p. 53)](../manuscript/compact-hats.tex#L4117) · [Result A.1 (p. 54)](../manuscript/compact-hats.tex#L4184) · [Result A.2 (p. 54)](../manuscript/compact-hats.tex#L4206) · [§A.2 (p. 55)](../manuscript/compact-hats.tex#L4266)
+[No. A (p. 53)](../manuscript/compact-hats.tex#L4109) · [§A.1 (p. 53)](../manuscript/compact-hats.tex#L4121) · [Result A.1 (p. 54)](../manuscript/compact-hats.tex#L4188) · [Result A.2 (p. 54)](../manuscript/compact-hats.tex#L4210) · [§A.2 (p. 55)](../manuscript/compact-hats.tex#L4270)
 
 Inputs include ZFC.
 
 Double perpendicular closure realizes the Boolean algebra. Sorted ranks decrease in atomic recursion. Simultaneous substitution, argument tests and disjoint mixing give the witness theorem. Name constructions verify the axioms including collection and choice. The ground filter meets each fixed dense set, preserving bounded assertions, and row permutations act on names and truth values. Use the axiom calculations instance by instance for finite proofs.
 
-Used in [B02](#b02), [B03](#b03), [R25](#r25), [Z11](#z11).
+Used in [B02](#b02), [B03](#b03), [B06](#b06), [B09](#b09), [R25](#r25), [Z11](#z11).
 
 ### B02
 
-[§A.4 (p. 57)](../manuscript/compact-hats.tex#L4462)
+[§A.4 (p. 57)](../manuscript/compact-hats.tex#L4466)
 
 Inputs include [B01](#b01).
 
 Lower bounds of short descending chains decide sequences with small ground index, including ordinal-valued names by rank. Maximal deciding antichains give range covers below regular chain-condition thresholds and preserve cardinals and cofinalities at or above the threshold. Antichains with value labels suffice for name counts.
 
-Used in [R16](#r16), [R17](#r17), [R22](#r22), [R23](#r23), [R24](#r24), [T02](#t02).
+Used in [B06](#b06), [B07](#b07), [R16](#r16), [R17](#r17), [R22](#r22), [R23](#r23), [R24](#r24), [T02](#t02).
 
 ### B03
 
-[Result A.3 (p. 55)](../manuscript/compact-hats.tex#L4305) · [§A.3 (p. 56)](../manuscript/compact-hats.tex#L4360) · [Result A.4 (p. 56)](../manuscript/compact-hats.tex#L4362)
+[Result A.3 (p. 55)](../manuscript/compact-hats.tex#L4309) · [§A.3 (p. 56)](../manuscript/compact-hats.tex#L4364) · [Result A.4 (p. 56)](../manuscript/compact-hats.tex#L4366)
 
 Inputs include [B01](#b01).
 
 Inclusions and liftable projections induce complete Boolean embeddings. The checked-condition embedding is dense. Ground dense sets remain dense after restriction to the quotient. Boolean values lift by taking conditions whose projections force membership. Induction on names gives agreement for quantifiers as well. The residual filter in a product is directed.
 
-Used in [R05](#r05), [R16](#r16), [R17](#r17), [R22](#r22), [R23](#r23), [R24](#r24).
+Used in [B06](#b06), [B07](#b07), [B09](#b09), [R05](#r05), [R16](#r16), [R17](#r17), [R22](#r22), [R23](#r23), [R24](#r24).
 
 ### B04
 
-[§A.5 (p. 57)](../manuscript/compact-hats.tex#L4508)
+[§A.5 (p. 57)](../manuscript/compact-hats.tex#L4512)
 
 Inputs include ZFC.
 
@@ -674,10 +674,50 @@ Used in [R05](#r05), [R13](#r13), [R16](#r16), [R23](#r23), [T02](#t02).
 
 ### B05
 
-[§A.4 (p. 57)](../manuscript/compact-hats.tex#L4462) · [§A.5 (p. 57)](../manuscript/compact-hats.tex#L4508) · [§4.1 (p. 6)](../manuscript/compact-hats.tex#L481)
+[§A.4 (p. 57)](../manuscript/compact-hats.tex#L4466) · [§A.5 (p. 57)](../manuscript/compact-hats.tex#L4512) · [§4.1 (p. 6)](../manuscript/compact-hats.tex#L483)
 
 Inputs include ZFC.
 
 Background arithmetic for P03–P12, Z02–Z08, T02–T09 and Part IV uses well-ordered squares by induction, graph codes, regular cofinalities, successor regularity by unions, club closure and the direct collapse by recursion on well-founded predecessor sets. In ZF arguments only ordinal or explicitly finite choices are made except inside the proved inner ZFC model or the outer ZFC forcing calculation.
+
+Used in [B06](#b06), [B08](#b08), [R01](#r01).
+
+### B06
+
+[No. B (p. 58)](../manuscript/compact-hats.tex#L4583) · [Result B.1 (p. 58)](../manuscript/compact-hats.tex#L4585)
+
+Inputs include [B01](#b01), [B02](#b02), [B03](#b03), [B05](#b05).
+
+For a ground inaccessible mu put d equal to the supremum of its finite beth iterates. For each finite step take the tail of the full collapse product first. It adds no subsets of the current beth, preserves its successor and collapses the next beth to this successor. The earlier product has size at most the current beth. Its antichain count keeps precisely this new power. This gives the full initial list of successors and makes d their limit. The ground and the extension count subsets of d by countable sequences in d, unchanged by closure. Use the new successor of d to collapse the old power B of d. This two-step order has a dense subset of size at most B. The independent last ground collapse can be taken before both steps, preserving all subsets of B and its successor, so the same count applies once more.
+
+Used in [B07](#b07).
+
+### B07
+
+[No. B (p. 58)](../manuscript/compact-hats.tex#L4583) · [Result B.1 (p. 58)](../manuscript/compact-hats.tex#L4585)
+
+Inputs include [B06](#b06), [B02](#b02), [B03](#b03).
+
+The full two-step presentation uses antichain names for graphs on B. Its tests including cardinality use only subsets of a set of size B in the ground. With L the power of B, the block has hereditary size at most L and accepts descending chains through mu by a name for the second bound. Support is bounded at each inaccessible including kappa. Force the higher factors first by closure through L, then the block itself, then the product below of size at most mu. The latter preserves every required power whenever mu stays inaccessible. No inaccessible can first appear in the extension.
+
+Used in [B08](#b08), [B09](#b09).
+
+### B08
+
+[No. B (p. 58)](../manuscript/compact-hats.tex#L4583) · [Result B.1 (p. 58)](../manuscript/compact-hats.tex#L4585)
+
+Inputs include [B07](#b07), [P06](#p06), [B05](#b05), the stated strength.
+
+Collapse the elementary hull with parameters in the required rank. Uniform tags for finite tuples and indexed lists give closure under kappa-sequences. Rank codes supply the common block and its tests. Its generic is taken first. The image tail starts above the internal size of the generator set. For one function intersect all dense open sets obtained with these parameters inside the target. Functions into the power set of the critical rank suffice. The collapse leaves just kappa-plus many functions. Each proper initial chain of the recursion is in the target by closure and absence of new kappa-sequences. The resulting tail generic adds no dense subsets of the block. The lower product generic taken last therefore gives the first lift.
+
+Used in [B09](#b09).
+
+### B09
+
+[No. B (p. 58)](../manuscript/compact-hats.tex#L4583) · [Result B.1 (p. 58)](../manuscript/compact-hats.tex#L4585) · [Result 1.2 (p. 2)](../manuscript/compact-hats.tex#L161)
+
+Inputs include [B08](#b08), [B07](#b07), [B01](#b01), [B03](#b03).
+
+Represent each dense set for the second lift by evaluating a name on the original parameters. The argument set in the source still has size kappa. A ground descent through all pairs of an argument and a lower condition gives a final block condition belonging to every named dense set. It suffices to force inclusion on a dense set of lower conditions for each argument. The generic thus supplies the required hit. The second lift restores inaccessibility and gives common rank by antichain names on L. Its restrictions are sets, so the embedding witnesses the exact same ordinal degree of strength. Only the specified intervals of powers are needed.
 
 Used in [R01](#r01).

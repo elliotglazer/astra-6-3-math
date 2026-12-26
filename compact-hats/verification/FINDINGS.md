@@ -1,6 +1,6 @@
 # Findings and dispositions
 
-This is the register for version 1.0.0. The entries identify the affected text, evidence, response and consumers checked on the assembled text. An original reading remains a reading of its own version. A check of a repair on the current paper is an author check unless indicated otherwise.
+This is the cumulative register through version 1.1.0. The entries identify the affected text, evidence, response and consumers checked on the assembled text. An original reading remains a reading of its own version. A check of a repair on the current paper is an author check unless indicated otherwise.
 
 ## Versions
 
@@ -15,7 +15,9 @@ The [origin register](../research/ORIGINS.tsv) gives full original and archived 
 | F | [Fairness-across-cardinals.tex](../research/outputs/Fairness-across-cardinals.tex) | 6b3c6c187c62 |
 | R | [fair_improve.tex](../research/work/portfolio/fair_improve.tex) | 7a00026dfb28 |
 | V0 | [compactness.tex](../research/work/compact26/v0/compactness.tex) | ac66e34840f5 |
-| V1 | [Release text](../manuscript/compact-hats.tex) | c2247e9fa775 |
+| V1 | [First release](../research/work/compact26/v1/compactness.tex) | c2247e9fa775 |
+| B0 | [Preparation sent for reading](../research/work/compact26/v1/prep.tex) | 066983549f53 |
+| V2 | [Version 1.1.0](../manuscript/compact-hats.tex) | 21d985a36af9 |
 
 ## Compactness and choice
 
@@ -56,3 +58,12 @@ The [origin register](../research/ORIGINS.tsv) gives full original and archived 
 **C16 · Quantifier transfer and the last product.** V0 lines 4362–4378 only sketched the quantifier step in the quotient argument. The [integrated top check](../research/work/compact26/integrated-top.md) supplies the coefficient lift and the induction on ranks. These now appear in B03. Rechecked the successive cones in R16–R25. In particular old codes can cover every final function used to bound a power without putting the entire family of selected codes into the lower extension. The final Cohen forcing preserves the scale cofinalities by pointwise bounding. The concluding quantifier over all sets is in the inaccessible rank of that extension.
 
 **C17 · Claims and review scope.** The [early forcing review](../research/work/portfolio/fair_review.md) concerns the preliminary construction. Sections 11–12 of R have additional proposals and are outside the asserted result. V1 uses GCH and the specified extra rank throughout. It explicitly identifies a single infinite Dedekind-finite witness for the ordered and unordered values and the thresholds for positive $w$. The editorial changes and the replacements C06, C09 and C12–C16 were checked by the author in the assembled argument. The additional readings were limited to the versions and parts indicated. No external referee verdict is represented here.
+
+
+## Revision 1.1.0
+
+**C18 · Consistency premise.** The abstract and Theorem 1.2 of V1 included an arithmetic assumption used to build the scales. It was unnecessary in the consistency upper bound. In V2 both statements use a large cardinal alone. Theorem 1.2 retains the exact ordinal parameter $\kappa+\omega+3$. Section 14 first applies Lemma B.1 for the intervals used in Part IV. The forcing over this prepared ground, its transfer, the final Cohen forcing and the rank cut are unchanged. The statement about CH in the choice-free theorem concerns attainment of a bound in the ambient universe and is unaffected.
+
+**C19 · Successors at the countable limit.** In B0 and V2 the full product of the finite factors may affect the old successor of $d$. The next collapse uses the current successor. The equality $2^d=d^\omega$ on both sides and the absence of new countable sequences give the exact size needed to work below the common rank. The final independent collapse is taken first for the arithmetic calculation. See [B06–B07](CLAIMS.md#b06).
+
+**C20 · Witness at the original degree.** In the [supplementary reading](../research/work/compact26/prep-check.md) of B0 the reader suggested making the fixed decoding rule explicit. V2 adds it and specifies bounded supports and their presentation. The internal intersection of dense sets uses the size of the generator set in the target. The second lift only needs to meet dense sets indexed by the old critical rank. The argument uses the closure in the original universe for that descent. Codes on the old ordinal $L$ give the required rank in the extension without identifying the two models' cardinalities of the power set of $L$. See [B08–B09](CLAIMS.md#b08) and [R01](CLAIMS.md#r01).

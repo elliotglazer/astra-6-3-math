@@ -1,6 +1,6 @@
 # Sources and the scope of their use
 
-For version 1.0.0 the mathematical premises are the theories and explicit hypotheses in [PROJECT](../PROJECT.md). There is no step whose justification requires trusting an external theorem in place of a proof in this release. The five bibliography entries have the following uses. The historical notes discuss further potential inputs, including some that were never qualified. The current [claim ledger](CLAIMS.md) specifies the arguments actually used.
+For version 1.1.0 the mathematical premises are the theories and explicit hypotheses in [PROJECT](../PROJECT.md). There is no step whose justification requires trusting an external theorem in place of a proof in this release. The five bibliography entries have the following uses. The historical notes discuss further potential inputs, including some that were never qualified. The current [claim ledger](CLAIMS.md) specifies the arguments actually used.
 
 ## S01 · The game
 
@@ -32,3 +32,8 @@ The orders in the paper have extra data, including permanent guides, moving addr
 * Recursions on sets use well-founded recursion in ZF. Uniqueness follows at a least disagreement, and the union of the solutions on proper predecessor closures supplies each next value by Replacement. A well-founded extensional predecessor relation is collapsed by sending each node to the set of images of its predecessors. Extensionality and induction give injectivity. Set-like class versions apply this calculation locally. The ultrapower and definability arguments are in P06 and Z09.
 * Use B05 for elementary well-ordered cardinal arithmetic. Successors are regular in ZFC by bounding a short union of sets of size at most the predecessor. Pairs ordered by maximum and then lexicographically have order type the base for each infinite initial ordinal, by induction on that base. All size calculations using general well-ordering occur in a choice model. The exceptions in ZF use the specific enumerations or finite sets in hand.
 * B01–B04 supply the forcing facts, including Boolean truth, factoring, names, preservation, elementary hulls and the root argument for families of supports. For the finite calculations, probabilities are ratios of counts. An average over disjoint groups is obtained by adding their scores. The finite-weight limit uses closed linear half-spaces and rational approximation in a finite-dimensional space. No measurability of arbitrary strategy functions occurs.
+
+
+## S06 · The preliminary forcing
+
+Appendix B proves the exact preparatory lemma from the stated partial strength, including the size computation at the countable limit and both lifts. The proof requires only set forcing. It uses the common rank coding of §14 at the true beth sizes, before evaluating any of the prepared powers. There is no use of a core model transfer, of a class forcing theorem, or of preservation of a full strong cardinal as a substitute for partial strength. The broader argument in [force-strength.md](../research/work/compact26/force-strength.md) is a separate research proposal. Its class tail and references are outside the verified dependency list.
