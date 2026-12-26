@@ -1,0 +1,268 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,enumitem}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\KK}{K_d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\un}{\mathrm{un}}
+\newcommand{\khat}{\ell}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\setlength{\parskip}{2pt plus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=3pt}
+\emergencystretch=2em
+\raggedbottom
+\begin{document}
+\noindent\textsf{\color{teal}SET THEORY\quad /\quad RESEARCH NOTE\hfill 26 DECEMBER 2026}
+\par\bigskip
+\noindent{\LARGE\bfseries Exact scores for unordered hat predictions in ZF\par}
+\smallskip
+\noindent{\large A hierarchy of limiting success fractions\par}
+\bigskip
+
+There are \(n\) players and each wears a stack in \([c]^K\), with
+\([c]=\{0,\ldots,c-1\}\). Each sees every other stack. An ordered
+prediction consists of an injection \(k\to K\) and a word of length \(k\).
+An unordered prediction is a function from a \(k\)-element subset of
+\(K\) to \([c]\). Simultaneous strategies are arbitrary functions of
+the visible stacks. Write \(G^{\ord}\) and \(G^{\un}\) for the largest
+guaranteed numbers of completely correct predictions, and \(v\) for
+the supremum of the guaranteed average score over finite nonempty lists
+of strategies of the indicated kind.
+
+\begin{theorem}\label{main}
+Relative to the consistency of ZFC with an inaccessible cardinal,
+there is a model of ZF with the following property.
+Simultaneously for every finite \(d\ge2\) there is a set \(\KK\)
+containing a copy of \(\omega\) such that for all finite
+\(n\ge1\), \(c,k\ge2\), with \(\khat=\lceil k/d\rceil\),
+\[
+ \boxed{\displaystyle
+    G^{\ord}_{n,k,c}(\KK)=\left\lfloor\frac{n}{c^k}\right\rfloor,
+    \qquad
+    G^{\un}_{n,k,c}(\KK)=
+        \left\lfloor\frac{n-1}{c^\khat}\right\rfloor .}
+\]
+Moreover,
+\[
+  v^{\ord}_{n,k,c}(\KK)=nc^{-k},\qquad
+  (n-1)c^{-\khat}\ \le\ v^{\un}_{n,k,c}(\KK)\
+            \le\ (n-1)c^{-\khat}+c^{-k}.
+\]
+One may take \(\KK\subseteq\Pow(\Pow(\lambda))\) for an ordinal \(\lambda\).
+\end{theorem}
+
+For \(d=c=2\) the unordered success fraction tends to one half for
+two guesses, one quarter for three or four, and one eighth for five
+or six. Three players can guarantee one point with two guesses, while
+five players are needed with three. Thus a strict gain at two guesses
+does not imply asymptotic success fraction \(1/2\) at every fixed number
+of guesses for the unordered game. Even at a single fixed \(k>d\)
+the limiting fraction is strictly between the fair value and \(1/c\).
+
+The example in Section~6 of \emph{Hat games on arbitrary stacks}
+(the ZF version) uses pairs with no infinite partial choice function
+to give the odd-team lower bound at two guesses. Here we keep that
+idea and control all upper bounds by putting the finite blocks over
+a countable set of indices on which all strategy events are measurable.
+The ordered game remains fair even when \(\omega\) embeds into \(\KK\).
+
+\newpage
+\section{Computing the scores from finite blocks}
+
+Work inside an ambient universe \(W\) of ZFC with a transitive inner
+model \(N\) of ZF containing all reals of \(W\). Suppose every set
+of reals in \(N\) is Lebesgue measurable in \(W\).
+Suppose \(N\) contains a sequence of disjoint finite sets
+\[
+       B_{a,j}\qquad(1\le a\le d,\ j<\omega),
+       \qquad |B_{a,j}|=a.
+\]
+Assume every finite coloring in \(N\) of their union \(\KK\) is
+constant on all but finitely many blocks. The singleton blocks
+provide the copy of \(\omega\). All strategies and deals in the
+game are taken in \(N\).
+
+\heading{Unordered lower bound}
+For a stack \(x\) put
+\[
+ r(x)=\max\bigl(\{0\}\cup
+       \{j+1:x\text{ is nonconstant on some }B_{a,j}\}\bigr).
+\]
+Write \(k=bd+t\) with \(0\le t<d\). For \(n\ge2\) each player deletes
+the visible seat of highest rank, breaking ties by seat number.
+If its rank is \(r\), use the \(b\) blocks \(B_{d,r},\ldots,B_{d,r+b-1}\)
+and, for \(t>0\), the block \(B_{t,r+b}\). These \(\khat\) blocks
+have \(k\) positions altogether.
+
+Group the remaining seats in seat order, including one's own, in
+groups of \(c^\khat\). Each complete group assigns its players distinct
+targets in \((\mathbb Z/c\mathbb Z)^\khat\). Subtract the other group
+members' visible block colors from the target and predict the resulting
+color throughout each block. The order of blocks is fixed and no order
+of positions within a block is needed. Incomplete groups can predict
+arbitrarily. Apart from the global maximum, all players compute the same
+deletion and all their stacks are constant on these blocks. Each
+complete group therefore scores exactly once. The lower bound for
+\(n=1\) is zero. For a finite list, give every seat an independent
+uniform word of length \(\khat\) to predict directly on its selected
+blocks, including seats in incomplete groups. Each of the \(n-1\)
+nonmaximum seats then scores with probability \(c^{-\khat}\).
+
+\heading{The probability space for the upper bounds}
+For any finite collection \(F\) of blocks, give each player independent
+uniform colors at each position of \(F\) and one independent uniform
+color per block elsewhere. Call this distribution \(\mu_F\). We may
+also use different \(F\)'s for different seats. Each sample is coded
+by finitely many sequences of digits and a fixed enumeration of
+finitely many positions, so defines a deal in \(N\). The value of any
+fixed strategy on these deals, tested for success or for use of
+specified blocks, gives measurable events in \(W\). Indeed their
+preimages in the digit space belong to \(N\), and interleaving digits
+and using base \(c\) identifies the fair digit measure with Lebesgue
+measure up to a countable exceptional set. Thus ordinary Fubini in
+\(W\) applies to these events. This does not require simultaneous
+enumerations of infinitely many blocks in \(N\).
+
+\newpage
+\heading{Unordered upper bound}
+Put \(p=c^{-\khat}\). Fix a finite list of strategies and \(\epsilon>0\).
+Give all players other than the first independent stacks with law
+\(\mu_{\varnothing}\). On these views player one requests \(k\)
+positions per strategy. There is a finite collection \(F\) of blocks
+containing all these requests simultaneously with probability at
+least \(1-\epsilon\). Indeed, the events that every requested block
+has \(j\le J\) increase to the entire space as \(J\to\infty\).
+
+Give player one an independent stack with law \(\mu_F\). For each
+strategy the first player's mean success is at most \(c^{-k}+\epsilon\).
+For every other player, condition on the visible stacks. Each request
+uses at least \(\khat\) blocks, so the chance of success is at most
+\(p\). Incompatible predictions within a block give zero. The list's
+guarantee is consequently at most \((n-1)p+c^{-k}+\epsilon\).
+Letting \(\epsilon\) decrease gives the upper bound claimed for lists.
+Since \(k>\khat\), we have \(0<c^{-k}<p\), and
+\[
+         \left\lfloor (n-1)p+c^{-k}\right\rfloor
+                 =\left\lfloor(n-1)p\right\rfloor .
+\]
+This proves the deterministic upper bound including the rounding
+at multiples of \(c^\khat\).
+
+\heading{Ordered upper bound}
+In the model constructed below there is an additional property.
+For every finite list of ordered strategies there is a finite
+collection \(F\) of nonsingleton blocks such that on all deals
+constant on each nonsingleton block outside \(F\), every requested
+position lies in a block of \(F\) or in a singleton block. Use independent
+stacks with law \(\mu_F\) for all players. Each prediction then
+succeeds with conditional probability \(c^{-k}\), proving the upper
+bound. For the corresponding lower bounds use \(k\) fixed singleton
+blocks. Cycle through all words in a list, or use complete groups
+of \(c^k\) players with distinct target sums on those positions.
+
+\heading{A version with no singleton blocks}
+For \(d=2\) one may drop all singleton blocks and use one fixed
+position in \(B_{2,0}\) for the possible odd extra guess. Start the
+fresh pairs at rank \(r+1\). All estimates still hold. The resulting
+position set is Dedekind finite, since an injection from \(\omega\)
+would select one point in infinitely many pairs by first occurrence.
+
+\newpage
+\section{Building the model}
+
+Start with an inaccessible \(\kappa\) in a universe \(V\) of ZFC.
+Fix a regular \(\lambda>\kappa\), let
+\[
+ I=\{(a,j,i):1\le a<\omega,\ j<\omega,\ i<a\},
+ \qquad
+ \mathbb P=\operatorname{Fn}_{<\lambda}
+       (I\times\lambda\times\lambda,2)
+\]
+with stronger conditions extending weaker ones. For \(H\)
+\(\mathbb P\)-generic write \(x_{a,j,i,\xi}\subseteq\lambda\)
+for the generic subset read at \(((a,j,i),\xi)\), and put
+\[
+       A_{a,j,i}=\{x_{a,j,i,\xi}:\xi<\lambda\},
+       \qquad
+       B_{a,j}=\{A_{a,j,i}:i<a\}.
+\]
+All the generic subsets in different coordinates are distinct by density,
+so the blocks are disjoint and have the indicated sizes.
+Let \(\mathbf B\) denote the sequence of all blocks indexed by \(a,j\).
+
+The forcing is \(<\lambda\)-closed, so it adds no sequences of
+ordinals of length less than \(\lambda\), and \(\kappa\) stays
+inaccessible. Force over \(V[H]\) with the usual L\'evy collapse
+\(\mathbb Q=\operatorname{Coll}(\omega,{<}\kappa)\), with generic
+\(G\). This poset is unchanged from \(V\) and has size \(\kappa\).
+In \(W=V[H][G]\) put
+\[
+                         N=L(\R,\mathbf B).
+\]
+Here we mean the constructible hierarchy built over the transitive
+closure of the parameters. It is a transitive inner model of ZF.
+Every element is definable in \(W\) from ordinals, the two parameters,
+and finitely many elements of their transitive closure. This follows
+by induction through the hierarchy, substituting definitions for
+the finitely many parameters at each successor step.
+
+All reals of \(W\) already belong to \(V[G]\). A nice \(\mathbb Q\)-name
+for a real in \(V[H]\) is coded by a subset of
+\(\omega\times\mathbb Q\), hence is in \(V\) by closure. Also,
+every set of reals in \(N\) is definable in \(W\) from a real and
+parameters in \(V[H]\), since \(\R\) itself is definable in \(W\).
+By \href{https://people.math.wisc.edu/~awmille1/old/m873-03/solovay.pdf\#page=42}
+{Solovay, \emph{A model of set-theory in which every set of reals is
+Lebesgue measurable}, pp.~41--42, Lemma~1.4}, applied with ground
+\(V[H]\), these sets are Lebesgue measurable in \(W\).
+
+\newpage
+\heading{The finite support calculation}
+Use the product presentation \(\mathbb P\times\mathbb Q\).
+Every object of \(N\) has a definition of the above form involving
+only finitely many individual blocks in the parameters besides
+\(\mathbf B\). More explicitly, the nonordinal parameters from
+\(\TC(\{\mathbf B\})\) are definable from \(\mathbf B\), ordinals,
+and finitely many individual \(A\)'s and \(x\)'s. Call the blocks
+of these individual parameters the support of the chosen definition.
+Parameters from \(\R\) have names using \(\mathbb Q\) alone.
+
+In any block outside this support, an arbitrary permutation of
+the \(a\) indices \(i\) can be combined with permutations of the
+\(\lambda\) indices \(\xi\) inside the respective sets \(A_{a,j,i}\). Such an
+automorphism fixes the name of \(\mathbf B\), all other definition
+parameters, and the collapse factor. For any prescribed condition
+the permutations of the \(\xi\)'s can be chosen so that the condition
+and its image are compatible. Indeed the condition mentions fewer
+than \(\lambda\) indices \(\xi\) in the block. Move them to fresh
+coordinates, extending the partial bijections to permutations.
+
+Consequently any finite coloring in \(N\) is constant on every
+block outside its support. If two values differed, take a condition
+forcing the definition to have a unique value and deciding the
+two different colors, then interchange the corresponding indices
+and use compatibility. The common extension forces contradictory
+values at one position.
+
+For a finite list of ordered strategies let \(F\) consist of the
+nonsingleton blocks in the union of their supports. On a deal constant
+on nonsingleton blocks off \(F\), the visible stacks are coded by
+reals and an enumeration of the positions of \(F\), using \(\mathbf B\)
+to read the block colors. They too have definitions fixed by every
+permutation in a block off \(F\). If an ordered prediction named
+a position in such a nonsingleton block, a condition could decide
+that one specified entry is \(A_{a,j,i}\). Swapping \(i\) with a
+different index in that block yields the same contradiction.
+This is the additional property used for the ordered upper bound.
+
+All these arguments hold simultaneously for the unions
+\(\KK=\bigcup_{1\le a\le d,\,j<\omega} B_{a,j}\) in this one
+model. This proves Theorem~\ref{main}.
+\appendix\input{zf_hats_cohen}\end{document}
+

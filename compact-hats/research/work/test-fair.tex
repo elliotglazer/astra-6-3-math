@@ -1,0 +1,227 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Finite hat games at every cardinal},pdfsubject={A proposed relative consistency proof for four players guessing three hats}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Finite hat games at every cardinal}
+\fancyhead[R]{\small\sffamily\color{quiet}Research draft\quad 18 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\AAu}{\mathbb A}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\ED}{\mathrm{ED}}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\op}{\mathbin{\oplus}}
+\newcommand{\dir}{\leq^{*}}
+\newcommand{\bd}{<_{\rm bd}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\good}{\mathsf{D}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+% Source link removed.
+\begin{document}\appendix
+\section{Fairness for full visibility}\label{sec:fair}
+
+The simultaneous finite-list estimate has a probability interpretation.
+The law below is defined on every set of deals, including those specified
+by arbitrary strategies. A player may see infinitely many other stacks and
+choose the positions to be tested as a function of all of them.
+
+Fix an infinite set \(K\) and a player set \(I\). Put
+\(\Omega_I=(2^K)^I\), and write \(x_{-i}\) for the stacks outside seat
+\(i\). An event is \emph{visible to \(i\)} if its membership depends only
+on \(x_{-i}\). For a positive integer \(m\), let \(u(x_{-i})\) be an
+injection from \(m\) to \(K\), and let \(v(x_{-i})\) be a word in \(2^m\).
+Write
+\[
+ A_i(u,v)=\{x\in\Omega_I\mid x_i\circ u(x_{-i})=v(x_{-i})\}.
+\]
+
+\begin{corollary}\label{cor:fair}
+In the model of Theorem~\ref{thm:main}, for every infinite \(K\) and
+every set \(I\) there is a finitely additive probability \(P\) on
+\(\mathcal P(\Omega_I)\) such that
+\begin{equation}\label{eq:visible-law}
+ P\bigl(C\cap A_i(u,v)\bigr)=2^{-m}P(C)
+\end{equation}
+for every \(i\in I\), every event \(C\) visible to \(i\), and all choices
+of \(m,u,v\) as above. The same \(P\) works for every finite number of
+queried positions. It can also be taken invariant under all finitely
+supported permutations of the players and under addition modulo two of
+any fixed pattern in \(\Omega_I\).
+
+For a fixed infinite \(K\), existence of these laws for all \(I\) is
+equivalent in \(\ZFC\) to \(\good_{n,m}\) on \(2^K\) for every pair of
+positive integers \(n,m\).
+\end{corollary}
+
+\begin{proof}
+Given the laws, take \(I\) of size \(n\) and \(C=\Omega_I\).
+By finite additivity the mean score of any finite list is \(n/2^m\).
+The score has finite range, so some deal has score at most this mean.
+
+Conversely, assume all the finite-list estimates at \(K\). Each instance
+of \eqref{eq:visible-law} asks that the function
+\[
+           a=\mathbf 1_C\bigl(\mathbf 1_{A_i(u,v)}-2^{-m}\bigr)
+\]
+have mean zero. Consider a nonempty finite family of these functions.
+We claim that zero lies in the convex hull of the vectors of their
+values as the deal varies. There are only finitely many such vectors.
+Otherwise strict separation from their compact convex hull, followed by
+rational approximation and clearing denominators, gives an integer linear
+combination of the functions strictly positive on every deal. We can take
+all coefficients nonnegative after enlarging the family. Indeed, for a
+given \(a\), replace \(v\) by its translates \(v+w\), \(w\in 2^m\), with
+addition modulo two. The corresponding functions sum to zero, so the
+negative of the original function equals the sum over nonzero translates.
+
+Let \(n\) be the number of distinct players whose own stacks are tested
+in this combination. Freeze every other stack at an arbitrary fixed value.
+Strict positivity persists on every deal for these \(n\) players.
+Each visible rule now depends only on the other players among the \(n\).
+This reduction works even when the original rules use all of \(I\).
+Let \(M\) be the largest number of bits queried in the combination.
+
+We convert each term to a positive rational multiple of a sum of scores
+of \(n\)-player strategies for \(M\) positions, each score centered by
+subtracting \(n/2^M\).
+\begin{enumerate}
+\item Make \(2^m\) announcements for the designated player. On \(C\)
+repeat the prescribed announcement each time. Off \(C\) use the same
+positions and run through all \(2^m\) words once. These are legal rules
+because \(C\) is visible. Their success indicators, each centered at
+\(2^{-m}\), sum to \(2^m a\).
+\item Extend each announcement to \(M\) positions by appending fresh
+distinct positions according to a fixed well-order of \(K\). Use all
+\(2^{M-m}\) completions of the colors. The success events partition the
+original success event, and the new centering constants \(2^{-M}\)
+sum to \(2^{-m}\).
+\item Repeat each resulting individual rule \(2^M\) times. For each
+other player choose fixed \(M\) positions and run through all words once.
+The centered contributions of these other players sum to zero. Thus the
+sum of the centered whole-game scores is \(2^M\) times the designated
+individual centered indicator.
+\end{enumerate}
+Clearing denominators gives a finite list whose average score is strictly
+greater than \(n/2^M\) on every deal. This contradicts \(\good_{n,M}\)
+and proves the convex hull claim.
+
+Consequently each finite subfamily of the identities is satisfied by a
+finitely supported probability. The finitely additive probabilities form
+a closed subspace of the compact cube
+\([0,1]^{\mathcal P(\Omega_I)}\), and each identity is a closed condition
+there. Compactness gives a law satisfying all the identities.
+
+Relabeling the players preserves the family of identities, as does adding
+a fixed pattern \(z\). Indeed, after translating the visible inputs the
+word to be tested changes by \(z_i\circ u\), still a visible function.
+Any finite collection of the stated symmetries generates a finite group.
+The permutations generate a finite group, and its orbits on the finitely
+many translation patterns span a finite binary vector space. Thus one
+can average the law over this group of symmetries. A second application
+of compactness gives all the invariances at once.
+\end{proof}
+
+\subsection{More colors and different numbers of guesses}
+
+\begin{corollary}\label{cor:many-colors}
+In the same model, let \(q\ge2\) be finite. Suppose the \(n\) players
+wear stacks in \(q^K\), and player \(i<n\) must predict \(m_i\) distinct
+positions, where \(1\le m_i\le |K|\) is finite. The greatest number of
+entirely successful players they can guarantee is
+\[
+                        \left\lfloor\sum_{i<n}q^{-m_i}\right\rfloor.
+\]
+\end{corollary}
+
+\begin{proof}
+For the upper bound take the binary law on stacks indexed by
+\(K\times\omega\). At each position of \(K\) interpret its bits as a
+binary expansion of \(s\in[0,1]\) and use the color
+\(\min(q-1,\lfloor qs\rfloor)\). Push the law forward by this decoding.
+We claim that \eqref{eq:visible-law} holds with \(q^{-m}\) in place of
+\(2^{-m}\) for the decoded stacks.
+
+Pull an arbitrary visible rule and event \(C\) back to the binary
+stacks. Partition \(C\) by the finitely many possible requested words.
+On a part with fixed word, the first \(N\) bits at each of the \(m\)
+requested positions form a visible choice of \(mN\) distinct binary
+positions. For one prescribed color, at most \(2^N/q+2\) binary
+prefixes are possible. Indeed their closed dyadic intervals of length
+\(2^{-N}\) must meet the corresponding closed interval of length
+\(1/q\). Summing \eqref{eq:visible-law} over the possible prefixes
+and the parts gives
+\[
+     P(C\cap A_i(u,v))\le (q^{-1}+2^{1-N})^m P(C)
+\]
+for the decoded law. Letting \(N\) grow gives the upper bound
+\(q^{-m}P(C)\) for this same event. Equality follows by summing over
+the \(q^m\) translates of the requested word modulo \(q\), which
+partition \(C\). Only finite additivity was used. Thus the mean number
+of successes is \(\sum_i q^{-m_i}\), giving the asserted upper bound.
+
+For the matching strategy, which works in \(\ZFC\), sort the players
+so that the \(m_i\) are nondecreasing. Put \(r_0=0\) and
+\(r_{i+1}=r_i+q^{-m_i}\). Since \(r_i\) is a multiple of \(q^{-m_i}\),
+the interval \([r_i,r_{i+1})\) projects modulo one to a single
+\(q\)-adic interval specified by \(m_i\) digits.
+
+Fix \(M=\max_i m_i\) distinct positions in order. Sum the colors at
+each of these positions over all players modulo \(q\), without carries.
+Read the resulting digits \(d_1,\ldots,d_M\) as the number
+\(s=\sum_{j=1}^M d_j q^{-j}\in[0,1)\). Player \(i\) targets the
+\(m_i\) digits of their interval by subtracting the visible sums
+modulo \(q\) on the first \(m_i\) positions. They succeed precisely
+when \(s\) belongs to that projected interval. The number of successes
+is therefore the number of integers \(k\) with \(s+k\in[0,r_n)\),
+which is at least \(\lfloor r_n\rfloor\).
+\end{proof}
+
+\begin{remark}
+For countably many players the binary law of Corollary~\ref{cor:fair}
+allows a strategy guaranteeing that all but finitely many players are
+correct. Choose a representative of
+each class of deals modulo changes to finitely many stacks. Every player
+knows the class, hence can predict the representative's colors in their
+own seat on \(m\) fixed positions. Write \(A_i\) for success at seat \(i\).
+For \(j\ne i\), the event \(A_j\) is visible to \(i\), since changing
+stack \(i\) preserves the class and leaves stack \(j\) unchanged.
+Iterating \eqref{eq:visible-law} gives
+\(P(\bigcap_{i\in F}A_i)=2^{-m|F|}\) for every finite \(F\).
+Thus each event \(\bigcap_{i\ge N}A_i\) has probability zero, yet their
+increasing union is the whole space. This is exactly where countable
+additivity would fail.
+\end{remark}
+
+\end{document}

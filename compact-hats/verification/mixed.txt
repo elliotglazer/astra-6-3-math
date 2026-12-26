@@ -1,0 +1,19 @@
+words=(2,) length=1 deals=2 scores=0..1
+words=(2,) length=2 deals=2 scores=1..1
+words=(2,) length=5 deals=2 scores=2..3
+words=(2, 3, 4) length=1 deals=24 scores=1..2
+words=(2, 3, 4) length=2 deals=24 scores=2..3
+words=(2, 3, 4) length=5 deals=24 scores=5..6
+words=(2, 3, 4) length=12 deals=24 scores=13..13
+words=(4, 5, 9) length=1 deals=180 scores=0..1
+words=(4, 5, 9) length=2 deals=180 scores=1..2
+words=(4, 5, 9) length=5 deals=180 scores=2..3
+words=(4, 5, 9) length=180 deals=180 scores=101..101
+words=(2, 3, 3, 4) length=1 deals=72 scores=1..2
+words=(2, 3, 3, 4) length=2 deals=72 scores=2..3
+words=(2, 3, 3, 4) length=5 deals=72 scores=7..8
+words=(2, 3, 3, 4) length=12 deals=72 scores=17..17
+words=(4, 4, 4, 4) length=1 deals=256 scores=1..1
+words=(4, 4, 4, 4) length=2 deals=256 scores=2..2
+words=(4, 4, 4, 4) length=4 deals=256 scores=4..4
+words=(4, 4, 4, 4) length=5 deals=256 scores=5..5

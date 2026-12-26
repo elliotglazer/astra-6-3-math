@@ -1,0 +1,63 @@
+\newpage
+\section{Almost strong compactness}
+One can lower the completeness required of the ultrafilters, even when
+\(\kappa\) is singular. We give a local version for limit cardinals.
+
+\begin{theorem}\label{thm:almost}
+Let \(\kappa\) be a limit cardinal, let \(\omega<\theta<\kappa\) be
+regular, and put \(\lambda=\beth_\theta(\kappa)\), \(\delta=\lambda^+\).
+Suppose that for each uncountable cardinal \(\nu<\kappa\) there is a
+fine \(\nu\)-complete ultrafilter on \(\Pow_\kappa(\delta)\).
+For every \(0<m<\kappa\), the winning singular strong limits of
+cofinality \(\theta\) for \(m\) guesses are unbounded below \(\kappa\).
+\end{theorem}
+
+\noindent This applies to any almost strongly compact limit cardinal in the
+sense of \href{https://arxiv.org/pdf/2302.13171\#page=3}{You and Yuan,
+Definition 2.1}. Indeed, from their embedding \(\ell\) and cover \(D\)
+one obtains the stated ultrafilter by testing membership of
+\(D\cap\ell(\delta)\) in \(\ell(X)\) for \(X\subseteq\Pow_\kappa(\delta)\).
+
+\begin{proof}
+Fix \(m\) and a lower bound \(\gamma<\kappa\). Take
+\(\max\{m,\theta,\gamma\}<\nu<\kappa\) a cardinal.
+Project the given measure to \(\Pow_\kappa(\kappa)\) by \(x\mapsto x\cap\kappa\).
+Write \(i:V\to N\) for this ultrapower and \(a\) for the identity seed.
+Then \(i\img\kappa\subseteq a\subseteq i(\kappa)\) and
+\(\tau=|a|^N<i(\kappa)\). Since representatives below \(i(\kappa)\)
+can be chosen \(\kappa\)-valued,
+\[
+                  |i(\kappa)|^V\le\kappa^{2^\kappa}
+                     =2^{2^\kappa}<\lambda .
+\]
+In particular \(\tau<\lambda\).
+
+Inside \(N\), \(i(\kappa)\) is a limit cardinal. Apply the image of
+the hypothesis with completeness \((\tau^+)^N<i(\kappa)\) to take a
+second ultrapower \(k:N\to M\) on
+\(\Pow_{i(\kappa)}(i(\delta))^N\) with identity seed \(b\).
+Write \(j=k\circ i\). Both ultrapowers fix all ordinals below \(\nu\)
+and \(k\) fixes \(\tau\), since \(\tau\ge\kappa\).
+The first model is closed under \(<\nu\)-sequences from \(V\), and the
+second under such sequences in \(N\). Thus the second ultrapower is
+well founded externally and \(M\) has the same closure from \(V\).
+Now \(b\) covers \(j\img\delta\) with \(M\)-size below \(j(\kappa)\),
+so \(j(\kappa)>\lambda\).
+
+Every \(w\subseteq\delta\) of size \(<\kappa\) in \(V\) is contained
+in some \(W\in M\) of \(M\)-size at most \(\tau\).
+Indeed each member has the form \(j(f)(k(a))(b)\), by taking
+representatives twice. For nonempty \(w\), list the required functions
+with repetitions as \(\vec f=\langle f_\xi:\xi<\kappa\rangle\).
+In \(M\), evaluate \(j(\vec f)_\zeta(k(a))(b)\) for \(\zeta\in k(a)\),
+retaining defined values below \(\delta\). This works because
+\(j\img\kappa\subseteq k(a)\) and \(|k(a)|^M=\tau\).
+
+If \((2^\lambda)^M>\delta\), apply Lemma~\ref{lem:pcf} in \(M\).
+The covers \(W\) give transversals on all such \(w\) in \(V\).
+The proof of Lemma~\ref{lem:compact} now uses \(b\) directly, since
+each member of the family has size at most \(\theta<\nu\). This gives
+the same contradiction. The row argument of Theorem~\ref{thm:main}
+only needs closure at \(m,\theta<\nu\). Reflect the win above
+\(j(\gamma)=\gamma\) and below \(j(\kappa)\).
+\end{proof}

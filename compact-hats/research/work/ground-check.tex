@@ -1,0 +1,322 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Finite hat games at every cardinal},pdfsubject={A proposed relative consistency proof for four players guessing three hats}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Finite hat games at every cardinal}
+\fancyhead[R]{\small\sffamily\color{quiet}Research draft\quad 18 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\AAu}{\mathbb A}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\ED}{\mathrm{ED}}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\op}{\mathbin{\oplus}}
+\newcommand{\dir}{\leq^{*}}
+\newcommand{\bd}{<_{\rm bd}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\good}{\mathsf{D}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+% Source link removed.
+\begin{document}
+\setcounter{section}{3}
+\section{The extender system}\label{sec:ground}
+
+Work in a ground model of \(\ZFC+\GCH\) and let \(\eta\) be the least
+inaccessible limit of strong cardinals. Recursively choose strong
+cardinals \(\kappa_i\), for \(i<\eta\), so that
+\[
+ \bk_0=\omega,\qquad \bk_i=\sup_{h<i}\kappa_h\quad(i>0),\qquad
+ i\le\bk_i<\kappa_i<\eta .
+\]
+Regularity of \(\eta\) permits the choices, and the sequence is cofinal
+in \(\eta\). For every nonzero limit \(\alpha<\eta\), the cardinal
+\(\bk_\alpha\) is a strong limit of cofinality \(\cf(\alpha)\). It is
+singular, since otherwise it would be an inaccessible limit of strong
+cardinals below \(\eta\).
+
+We will use several systems on initial segments of this sequence. A
+system of length \(\alpha\) has an inaccessible ceiling parameter \(B\)
+strictly above each \(\kappa_i\) for \(i<\alpha\). Put
+\[
+ \Delta=\Delta(B)=B^{+\omega},\qquad
+ \Theta=\Theta(B)=B^{+(\omega+4)}=\Delta^{+4}.
+\]
+In particular the cardinals \(B^{+e}\), for \(2\le e<\omega\), are
+below \(\Delta\). The endpoint \(\Theta\) is regular and
+\(\Theta^{<\Theta}=\Theta\) by \(\GCH\). Initially \(\alpha=B=\eta\).
+Later a point at level \(i\) will specify a new ceiling for the system
+below \(i\).
+
+\subsection{The data to be reflected}
+
+For \(i<\alpha\) we use two functions and a finite-support extender
+\[
+ s_i:\kappa_i\to\kappa_i,\qquad
+ t_i:\kappa_i\to V_{\kappa_i},\qquad
+ E_i\text{ of type }(\kappa_i,\Theta).
+\]
+The functions remain fixed when a ceiling changes. The extenders in the
+affected segment change. Here is the precise requirement on the tuple,
+expressed as a first-order predicate so it can itself be reflected.
+
+\begin{definition}\label{def:extender-system}
+A system is \emph{admissible} if the ceiling and the function types are
+as above, the critical points are inaccessible with
+\(i\le\bk_i<\kappa_i\), and the following hold at each \(i<\alpha\).
+\begin{enumerate}[label=(\roman*)]
+\item
+The extender \(E_i\) is a coherent family of \(\kappa_i\)-complete
+ultrafilters indexed by finite \(a\subseteq\Theta\), on the increasing
+tuples in \([\kappa_i]^{|a|}\), with the corresponding restriction
+projections. Require countable completeness of the family. Given
+\(A_n\in (E_i)_{a_n}\) for \(n<\omega\), there is an increasing
+assignment \(u:\bigcup_n a_n\to\kappa_i\) whose tuple on each
+\(a_n\) belongs to \(A_n\).
+\item
+Take the finite-support ultrapower of the set structure
+\((H_\Theta,\in)\) by \(E_i\), and write \(P_i\) for its transitive
+collapse. Write \(j_i(x)\) for the constant image of \(x\in H_\Theta\)
+there. The identity generator on each support \(a\) represents the
+actual tuple \(a\), and
+\[
+ j_i(\kappa_i)>\Theta,\qquad H_\Theta\subseteq P_i,\qquad
+ j_i(s_i)(\kappa_i)=B,\qquad
+ j_i(t_i)(\kappa_i)=\langle E_h:h<i\rangle .
+\]
+\end{enumerate}
+\end{definition}
+
+The countable completeness test gives well-foundedness of the full
+ultrapower. Indeed an infinite descending membership chain would give
+countably many measure-one comparison sets on consecutive pairs of
+combined supports. The simultaneous assignment would then give a
+descending membership chain in \(V\). Denote the ultrapower by
+\(j_i:V\to M_i\). Completeness of the individual measures and movement
+of \(\kappa_i\) give critical point \(\kappa_i\).
+The set collapse in the definition is exactly
+\[
+                   P_i=H_{j_i(\Theta)}^{M_i}.
+\]
+Every representative landing in the displayed set can be made
+\(H_\Theta\)-valued everywhere, and the same is true for representatives
+of its members. Thus the set definition computes the constant images
+correctly. In particular \(M_i\) computes cardinals and cofinalities
+correctly through \(\Theta\).
+
+\begin{lemma}\label{lem:ground-closure}
+In an admissible system \(M_i\) is closed under \(\kappa_i\)-sequences
+in \(V\). For this conclusion it suffices that the finite-support
+ultrapower be well-founded with the stated generators and
+\(H_\Theta\subseteq M_i\).
+\end{lemma}
+
+\begin{proof}
+Write a sequence of elements as
+\(\langle j_i(f_\xi)(a_\xi):\xi<\kappa_i\rangle\).
+The list of finite supports belongs to \(H_\Theta\) since \(\Theta\)
+is regular. The list of image functions is
+\(j_i(\langle f_\xi:\xi<\kappa_i\rangle)\res\kappa_i\).
+Both lists are therefore in \(M_i\), where the original sequence can
+be evaluated.
+\end{proof}
+
+\subsection{Construction from strong cardinals}
+
+\begin{lemma}\label{lem:ground-existence}
+There is an admissible system of length \(\eta\) at \(B=\eta\).
+\end{lemma}
+
+\begin{proof}
+At stage \(i\) the target
+\(x=(B,\langle E_h:h<i\rangle)\) belongs to \(H_{\Theta^+}\).
+Each preceding extender has \(\Theta\) entries, each a measure of
+hereditary size below \(B\). By the strong Laver function theorem
+of Gitik and Shelah \cite[Theorem 6]{hamkins}, take
+\(\ell:\kappa_i\to V_{\kappa_i}\) and a \(\Theta^+\)-strongness
+embedding \(J:V\to N\) with \(J(\ell)(\kappa_i)=x\).
+Here \(x\in V_{\Theta^+}\subseteq N\), and \(J(\kappa_i)>\Theta\).
+One can use set extenders to witness these choices.
+
+Let \(E_i\) be the extender of length \(\Theta\) derived from \(J\).
+The factor into \(N\), given by evaluation on its supports,
+\[
+ k:M_i\longrightarrow N,\qquad
+ k\big(j_i(f)(a)\big)=J(f)(a),
+\]
+gives well-foundedness. Every ordinal below \(\Theta\) is in the
+range of \(k\), so all these ordinals are fixed and the generators
+are the stated tuples. The parameter \(B\) is fixed and \(N\) computes
+\(\Theta(B)\) correctly. Hence \(\Theta\) itself is in the range,
+\(k(\Theta)=\Theta\), and \(j_i(\kappa_i)>\Theta\).
+
+If \(M_i\) sees a set \(z\) of hereditary size at most \(\Theta\),
+then \(k(z)=z\). Indeed, enumerations of length at most \(\Theta\)
+give \(k(y)=k[y]\) for \(z\) and throughout its transitive closure,
+so induction suffices. In particular \(j_i(\ell)(\kappa_i)=x\),
+since the image of this set under \(k\) is \(x\), and \(N\) sees
+the size bound. The two projections of \(\ell\), with default values
+on ill-typed arguments, give \(s_i,t_i\).
+
+For every \(\gamma<\Theta\) the true power set of \(\gamma\) belongs
+to \(N\) and has size at most \(\Theta\) there by \(\GCH\). Its
+preimage \(\mathcal P^{M_i}(\gamma)\) under \(k\) is fixed by the same
+argument. Coding well-founded relations on ordinals below \(\Theta\)
+now gives \(H_\Theta\subseteq M_i\).
+
+Finally, apply Lemma~\ref{lem:ground-closure} to the truncated embedding
+\(j_i\). The extender is also derived from \(j_i\), since the factor
+fixes its generators. For a sequence as in clause (i), the assignment
+sending \(j_i(\xi)\) to \(\xi\) on the images of the countably many
+support points belongs to \(M_i\) by this closure. It witnesses the
+image of the simultaneous assignment assertion there. Elementarity
+gives the assertion in \(V\). This verifies clause (i) without assuming
+any countable closure of the original strongness target \(N\).
+\end{proof}
+
+\begin{remark}
+The local form \cite[Corollary 7]{hamkins} also suffices. One can take
+the least inaccessible \(\eta\) with unboundedly many
+\((\Theta(\eta)^++1)\)-strongs below it, and use those cardinals
+for the sequence. Monotonicity of the strength bound gives the same
+singularity argument at every proper nonzero limit.
+\end{remark}
+
+\subsection{Agreement and smaller ceilings}
+
+\begin{lemma}\label{lem:ground-agreement}
+In any admissible system, for \(h<i\) the calculation of \(P_h\)
+inside \(M_i\) gives the same collapse as in \(V\), with the same
+constant images on \(H_\Theta\). In particular the two models agree
+about the actual ordinal \(j_h(\Theta)\). The model \(M_i\) sees the
+prefix of length \(i\) as admissible with its original ceiling.
+\end{lemma}
+
+\begin{proof}
+The earlier extender sequence belongs to \(M_i\) by clause (ii).
+The earlier lists of critical points and functions \(s_h,t_h\) are
+fixed by \(j_i\) since they have rank below \(\kappa_i\). Both models
+have the same \(H_\Theta\). Every representative for \(P_h\) uses a
+finite support below \(\Theta\) and a function from a finite power of
+\(\kappa_h\) to \(H_\Theta\). Such a representative itself belongs to
+\(H_\Theta\) by regularity. Both models therefore have precisely the
+same representatives. Their comparisons agree since they use the
+same measures. The collapses are identical, and their ordinal height
+is \(j_h(\Theta)\). All the ultrafilter and simultaneous assignment
+tests in clause (i) agree as well, since the individual arguments and
+witnesses belong to \(H_\Theta\). This proves the prefix assertion.
+\end{proof}
+
+Apply this result at the normal generator \(\kappa_i\) of \(j_i\).
+At that point the images of \(s_i,t_i\) give the original ceiling
+and the earlier extender sequence. Consequently, on a set of full
+normal measure, \(\nu\) satisfies
+\[
+ \bk_i<\nu<b=s_i(\nu)<\kappa_i,\qquad
+ \nu,b\text{ inaccessible},
+\]
+and the prefix of length \(i\) at ceiling \(b\) with extender sequence
+\(t_i(\nu)\) and unchanged earlier functions and critical points is
+admissible. Call this the \emph{normal requirement} at \(i\). It
+depends only on \(\nu\), the given functions and the critical points.
+This argument can be repeated at every resulting ceiling. Write
+\(T=\Theta(b)\) at such a point. When the point at \(i\) has been
+chosen we write \(b_i=s_i(\nu)\) and \(\Theta_i=\Theta(b_i)\).
+
+\subsection{Domains, objects and representations}
+
+An \(i\)-domain is a set \(d\subseteq\Theta\) of size \(\kappa_i\)
+containing \(\kappa_i+1\). By Lemma~\ref{lem:ground-closure} the
+inverse map
+\[
+ m_i(d)=(j_i\res d)^{-1}
+       =\{\langle j_i(\xi),\xi\rangle:\xi\in d\}
+\]
+belongs to \(M_i\). An object on \(d\) is an increasing map \(\mu\)
+with \(\kappa_i\in\dom\mu\subseteq d\). Put \(\nu=\mu(\kappa_i)\).
+Require the normal requirement at \(\nu\) and
+\[
+ |\dom\mu|=\nu,\qquad \dom\mu\cap\kappa_i=\nu,\qquad
+ \mu\res\nu=\mathrm{id}_\nu,\qquad \ran\mu\subseteq\Theta(s_i(\nu)).
+\]
+The seed \(m_i(d)\) meets all image requirements. The rule
+\[
+             A\in E_i(d)\quad\Longleftrightarrow\quad
+             m_i(d)\in j_i(A)
+\]
+therefore defines a \(\kappa_i\)-complete ultrafilter on the objects
+on \(d\). Restriction to a smaller \(i\)-domain sends seeds to seeds,
+hence projects the ultrafilters. Projection to \(\mu(\kappa_i)\)
+gives the normal measure.
+
+\begin{lemma}\label{lem:ground-objects}
+One can thin a measure-one set of objects so that at most \(T\) objects
+remain above each \(\nu\), where \(T=\Theta(s_i(\nu))\). Also, every
+\(x\in M_i\) can be represented as \(j_i(F)(m_i(d'))\) for a function
+on objects, after adding finitely many points to any given domain \(d\).
+\end{lemma}
+
+\begin{proof}
+Fix a bijection \(a:\kappa_i\to d\) and impose \(\dom\mu=a[\nu]\).
+This holds at the seed since \(j_i(a)[\kappa_i]=j_i[d]\).
+There are then at most \(T^\nu=T\) choices by \(\GCH\).
+For the second assertion write \(x=j_i(f)(c)\) for a finite support
+\(c\subseteq\Theta\). Take \(d'=d\cup c\) and set \(F(\mu)=f(\mu[c])\)
+when \(c\subseteq\dom\mu\), with an arbitrary default otherwise.
+The seed takes \(j_i[c]\) to \(c\), as required.
+\end{proof}
+
+Two consequences of Lemma~\ref{lem:ground-agreement} will be useful.
+First, for \(h<i\) the two models compute identical seeds \(m_h(d)\)
+and identical evaluations \(j_h(F)(m_h(d))\) for \(F\in H_\Theta\).
+This includes all measure-one tests for earlier object sets. Indeed
+the whole object space on \(d\) has size at most \(\kappa_h\), since
+\(\kappa_h^{<\kappa_h}=\kappa_h\), and its row labels are below the
+regular cardinal \(\Theta\).
+
+Second, every ordinal below \(j_h(\Theta)\) has a representative with
+a finite support below \(\Theta\) and values in \(\Theta\). Thus
+\[
+                   |j_h(\Theta)|\le\Theta\cdot
+                   \Theta^{\kappa_h}=\Theta .
+\]
+A list of fewer than \(\Theta\) such ordinals, allowing varying
+\(h<i\), can be coded by a list of the tagged representatives in
+\(H_\Theta\). The identical collapses decode this list in \(M_i\).
+In particular all such lists belong to \(M_i\), even when the ordinals
+themselves exceed \(\Theta\). These size and agreement arguments apply
+with the corresponding parameters at every smaller ceiling.
+
+
+\begin{thebibliography}{1}\bibitem{hamkins}Hamkins.\end{thebibliography}\end{document}

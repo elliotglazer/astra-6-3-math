@@ -1,0 +1,238 @@
+\subsection{A sharp bound for arbitrary finite teams}
+
+There is a stronger conclusion when the stack length is at most the
+continuum. The proof below uses both families of finite-coordinate
+functions. This extra hypothesis is automatic for the game.
+
+\begin{theorem}\label{thm:upper}
+Let \(n,m\ge2\). On a binary stack of size at least \(m\), the number
+of wholly correct announcements that a team can guarantee is at most
+\[
+                            \left\lfloor\frac{n-2}{2}\right\rfloor
+\]
+in each of the following cases.
+\begin{enumerate}
+\item The length of the stack is at most \(2^{\aleph_0}\).
+\item The number \(n\) is even, with no bound on the length.
+\item The number \(n\) is odd and \(m\ge n-1\), with no bound on the length.
+\end{enumerate}
+Under CH the bound is attained on every infinite stack in these ranges.
+\end{theorem}
+
+For the lower bound use the countable strategy of
+Section~\ref{sec:game} on a fixed countable subset. In a full deal
+remove the two successive maxima, then pair off the other \(n-2\)
+seats in their fixed order. Each of those other players identifies
+both maxima and hence the pairing, including their own place in it.
+The two members of a pair have constant stacks on the same tuple, so
+the equality and inequality predictions give exactly one success per
+pair. Unpaired seats may play arbitrarily.
+
+For the even case, leave a single stack \(a\) free and fix the other
+\(n-1\) stacks up to complementation. Average over their \(2^{n-1}\)
+orientations. Each of these players has average success at most \(1/2\)
+at fixed \(a\), by pairing orientations of that player's stack.
+The remaining player's average, integrated over the fair distribution of
+\(a\), is \(2^{-m}\). Choose \(a\) making this player's average at most
+that number. Then the overall average is at most
+\((n-1)/2+2^{-m}<n/2\). At least one deal has at most \(n/2-1\)
+successes. No measurability of the other players' rules in \(a\) was used.
+
+\subsection{Rigidity with more than two characters}
+
+\begin{lemma}\label{lem:continuum}
+Let \(X=2^I\) and \(Y=2^J\), with \(|I|\le 2^{\aleph_0}\) and with
+\(J\) arbitrary. Suppose \(H_x:Y\to\mathbb R\) and \(U_a:X\to\mathbb R\)
+are centered for their respective fair laws. Each function depends
+on at most \(d\) bits and takes values in a common finite set, where
+\(d\) is fixed. If \(H_x(a)\le U_a(x)\) everywhere, there is equality
+everywhere. No dependence on the indexing parameter is assumed measurable.
+\end{lemma}
+
+\begin{proof}
+The proof replaces the upper functions by a measurable choice on a
+countable family of test stacks. An estimate on fourth moments shows
+that only countably many of the resulting Walsh terms can occur off
+a null set.
+
+\checkpt{A countable collection of tests}
+Give the members of \(I\) distinct labels in \(C=2^\omega\), and
+identify \(I\) with its image. Regard \(U_a\) as a function of bits
+indexed by all of \(C\), ignoring the extra ones. A test is a locally
+constant function \(z:C\to2\). There are countably many, since every
+test factors through a finite initial segment. They realize every finite
+pattern on \(C\). Write \(H_z\) for \(H_{z\res I}\).
+
+For each \(a\), select a centered function \(F_a\) of at most \(d\)
+distinct labels in \(C\), with the same allowed values, such that
+\[
+                         H_z(a)\le F_a(z)
+                 \qquad\text{for every test }z.
+\]
+The original \(U_a\) shows feasibility. The selection can be made Borel
+in \(a\) and supported on countably many \(Y\)-coordinates. To see this,
+specify an arity, a truth table of mean zero, and a finite length at
+which the label prefixes are distinct. For these fixed choices the
+possible tuples lie in a compact metrizable space. Each test inequality
+is clopen in the tuple and \(a\). Existence after further restricting
+the tuple to any closed basic box is therefore a closed condition on
+\(a\), using only the countable union of the supports of the \(H_z\)'s.
+Take the first feasible specification, then successively the first
+feasible finer prefix of the tuple. Compactness gives a feasible limit.
+This proves the stated measurability.
+
+Write \(F_a\) in Walsh form, collecting its distinct nonzero terms.
+Each term has a nonempty finite support \(S\subseteq C\) of size at most
+\(d\) and a coefficient from a fixed finite set, by the finite truth
+tables. Separate the supports \(S\) for which
+\[
+             \mu\{a:S\text{ occurs in }F_a\}>0
+\]
+from all other supports. There are countably many of the former, since
+there are at most \(2^d\) terms per \(a\). Write \(F_a=B_a+D_a\) for
+the sums over the two classes respectively. All terms are measurable
+in the indicated selection. In particular one can order the finite
+supports by their increasing lists of labels in the lexicographic order
+on \(C\). The condition of equality of two such lists is Borel.
+
+\checkpt{Random tests}
+Let \(z_h\) assign independent fair bits to the \(2^h\) length-\(h\)
+prefixes in \(C\). Write \(\mathbb E_h\) for this finite average.
+For each fixed \(a\) the finitely many labels of \(F_a\) are eventually
+separated, so \(\mathbb E_h F_a(z_h)\) is eventually zero.
+Since \(H_z\) has integral zero and \(H_z(a)\le F_a(z)\), boundedness
+and dominated convergence imply
+\[
+                 \mathbb E_h\|H_{z_h}-F_\bullet(z_h)\|_2^2
+                       \longrightarrow 0.                    \tag{A1}
+\]
+Indeed the integral of the nonnegative difference tends to zero
+after averaging, and the difference is uniformly bounded.
+All norms and inner products here are on \(Y\). By the same separation
+of the labels and orthogonality,
+\[
+ \mathbb E_h\langle F_\bullet(z_h),D_\bullet(z_h)\rangle
+    \longrightarrow
+    \int_Y \sum_{S\text{ in }D_a}|\widehat F_a(S)|^2\,d\mu(a).
+                                                               \tag{A2}
+\]
+For almost every pair \(a,b\), the terms of \(D_a,D_b\) have no common
+support. For each fixed \(a\), the finitely many supports of \(D_a\)
+each occur on a null set of \(b\)'s. Fubini applies on the countable
+projection just constructed. Hence
+\[
+      e_h=\int_{Y^2}
+               \big|\mathbb E_h[D_a(z_h)D_b(z_h)]\big|
+                   \,d(\mu\times\mu)(a,b)\ \longrightarrow\ 0,
+\]
+again by eventual separation of any two distinct finite supports
+and bounded convergence.
+
+\checkpt{The fourth moment}
+For a finite \(T\subseteq J\) let
+\(d_T(z)=\int_Y D_a(z)\chi_T(a)\,d\mu(a)\), with
+\(\chi_\varnothing=1\). Expanding the square gives
+\(\mathbb E_h d_T(z_h)^2\le e_h\) uniformly in \(T\).
+As a function of the independent signs of \(z_h\), each \(d_T(z_h)\)
+is a Walsh polynomial of degree at most \(d\). For every such polynomial
+\(f\) on a finite cube,
+\[
+                        \|f\|_4^2\le3^d\|f\|_2^2 .
+\]
+Indeed write \(f=g+\varepsilon u\) in the last random sign. Expansion
+and Cauchy--Schwarz give
+\(\|f\|_4^4\le(\|g\|_4^2+3\|u\|_4^2)^2\).
+Induct on the number of signs, using degrees \(d,d-1\), with the
+constant case immediate. Thus Bessel's inequality gives
+\[
+ \mathbb E_h\sum_T |d_T(z_h)|^4
+       \le 9^d e_h\sum_T\mathbb E_h|d_T(z_h)|^2
+       \le 9^d e_h\,\mathbb E_h\|D_\bullet(z_h)\|_2^2
+       \longrightarrow0 .
+\]
+Only countably many \(T\)'s can contribute, by the common countable
+support. Consequently \(\mathbb E_h\sup_T|d_T(z_h)|\to0\).
+Each \(H_z\) has at most \(2^d\) nonzero Walsh coefficients, uniformly
+bounded. Therefore
+\(\mathbb E_h\langle H_{z_h},D_\bullet(z_h)\rangle\to0\).
+By (A1), the limit in (A2) must vanish. We conclude \(D_a=0\)
+almost everywhere.
+
+\checkpt{From test stacks to all stacks}
+The remaining supports form a countable family and the coefficients
+have finitely many possible values. Thus off a null set the \(F_a\)'s
+are from a countable list of centered polynomials, say \(G_j\), occurring
+on measurable pieces of weights \(w_j\). The function
+\(\sum_j w_j G_j\) on \(2^C\) is continuous by uniform convergence,
+centered, and nonnegative on every test by integration of the inequality
+with \(H_z\). Tests are dense, so full support makes this sum identically
+zero. It follows for almost every \(a\), simultaneously for the countably
+many tests, that \(H_z(a)=F_a(z)\). For those \(a\) we have
+\(F_a(z)\le U_a(z)\) on the tests, hence on the whole cube \(2^C\).
+Both functions are centered, forcing equality. In particular the original
+\(U_a\)'s take only countably many values off a null set.
+
+The last step of Lemma~\ref{lem:hat-rigidity} now applies. For clarity,
+the closures of the fibers of these countably many polynomials cover
+full measure, so \(r=0\) there. Equality of integrals gives equality on
+the corresponding fixed supports for every \(x\). At any other \(a\)
+approximate by a sequence from these supports as in that proof.
+The \(L^2\)-separation used there remains valid. Every nonzero coefficient
+belongs to a fixed finite set by the truth table bound, so the distinct
+polynomials have a uniform positive distance. This gives equality at
+every \(a\) and completes the proof.
+\end{proof}
+
+\subsection{The two odd cases}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:upper}]
+Write \(n=2k+1\) and \(L=2^{n-2}\). The case \(n=3\) was already
+proved. Suppose \(k\ge2\) and a strategy guarantees \(k\) successes.
+Use seats \(A,B\) with stacks \(a,x\) and fix all remaining stacks
+arbitrarily. Count successes \(N_A,N_B\) over the \(2L\) deals formed
+by independently complementing the stacks of all seats except \(A\).
+Each remaining player has at most \(L\) successes. Consequently
+\[
+                N_A+N_B\ \ge\ 2kL-(n-2)L=L.                   \tag{A3}
+\]
+
+When \(|K|\le 2^{\aleph_0}\), truncate the predictions to two bits.
+Then \(H_x(a)=L/2-N_A\) is centered as a function of \(a\), since
+each of the \(2L\) predictions has success probability \(1/4\).
+Likewise \(U_a(x)=N_B-L/2\) is centered in \(x\). Both families are
+uniformly bounded integer-valued functions, each member depending on
+at most \(4L\) bits in the indicated variable. By (A3),
+\(H_x(a)\le U_a(x)\), so Lemma~\ref{lem:continuum} gives equality.
+All remaining players must have exactly \(L\) successes each, for
+every choice of stacks. Fix all stacks except one such player's.
+Choose that stack with the wrong parity for this player's prediction
+on the uncomplemented view. Both orientations on that view fail,
+a contradiction.
+
+For the last case allow arbitrary \(K\) and truncate to \(m=n-1\).
+Here \(H_x(a)=1-N_A\) is centered, since \(2L\,2^{-m}=1\).
+Each of the \(L\) orientations of the remaining \(n-2\) stacks gives
+an announcement by \(B\), which matches exactly one orientation of
+\(x\) if its word agrees up to complementation, and neither otherwise.
+Thus \(N_B\) is a sum of \(L\) indicators of such agreements. By (A3),
+\[
+      H_x(a)\le U_a(x)=N_B-(L-1),\qquad
+      \int_X U_a\,d\nu=L\,2^{1-m}-(L-1)=2-L<0.
+\]
+Use the partial-assignment argument of Lemma~\ref{lem:hat-rigidity},
+retaining one representation per distinct \(U_a\). There are at most
+\(\lambda\) representations on an infinite set of \(\lambda\) positions.
+When a selected representation has a fresh position, choose an indicator
+using it and fill the other unassigned positions of that indicator.
+At most one choice of the fresh bit matches up to complementation,
+since at least one other position is specified. Make the indicator fail.
+This ensures \(U_a\le0\), exactly as required by that argument.
+
+With the notation of that proof, the claim on extending an assignment
+therefore gives \(\sum_j p_j F_{t_j}(x)\ge0\) for every \(x\).
+Integrating yields \(0\le(1-r)(2-L)\), so \(r=1\).
+The residual support \(Z\) is the full cube. Fix any \(a\), prescribe
+finitely many bits making \(U_a(x)<0\), possible by its negative mean,
+and extend the assignment by the claim. Then \(H_x\le0\) everywhere
+and \(H_x(a)<0\), contradicting continuity, full support and centering.
+\end{proof}

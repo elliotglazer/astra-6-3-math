@@ -1,0 +1,443 @@
+\section{The strong Prikry property}\label{sec:prikry}
+
+We adapt the finite-tree argument of \cite[Section 3]{BJ}. Two features of
+the present forcing require care. At a given normal value there can be too
+many possible rectangles to treat them one by one. Also, a projected lower
+condition chosen too early can have a vector incompatible with a later
+strengthening of the actual permanent vector. We use maximal antichains for
+the first issue and postpone the selection of the lower condition for the
+second.
+
+The argument applies to \(\PP_\alpha\) and to its upper systems with an
+initial active block. Such a block retains its \(f\) and may retain either,
+both or neither of its address and rectangle components. The upper system
+retains the entire higher vectors, including the entries at omitted levels.
+At any later activation, the retained ordinary components of the block
+move on the same rows. They have the size bounds of ordinary lower data
+at that activation. We prove all assertions simultaneously for these
+systems.
+
+\subsection{Trees}
+
+A fat tree of height \(k<\omega\) above \(p\) has the empty sequence as
+root and all terminal nodes at distance \(k\) from the root. At each
+nonterminal node choose an inactive index \(i\) of \(p\) larger than all
+previous indices on that path. The successors are given by a measure-one
+subset of \(A_i^p\) for its current segment measure. The index can depend
+on the node. A tree is \emph{fully compatible} if each such successor set
+is all of \(A_i^p\). Write \(p+\vec\mu\) for the branch condition obtained
+by activating the points of the branch in that order.
+
+\begin{lemma}\label{lem:fatfacts}
+A fat tree can be pulled back along direct extension. After a further
+direct extension it admits a fully compatible subtree, using the
+corresponding projections on the domains. The terminal conditions of a
+fully compatible tree are predense below its base. For positive height,
+any coloring of its terminal nodes in fewer colors than the critical
+point of its first index is constant on a fat subtree of the same height.
+\end{lemma}
+
+\begin{proof}
+For a direct strengthening, restrict objects to the former domains. The
+projection of measures and Lemma~\ref{lem:normalform} give the pullback
+and the direct comparison of the branch conditions. For full compatibility
+work upwards in the indices. At \(i\) intersect the requirements for all
+histories leading to a request for \(i\). There are at most
+\(\bk_i<\kappa_i\) such histories, since they are finite and each
+\(A_h^p\), \(h<i\), has size at most \(\kappa_h\). Thin for addability
+as well. Subsequent thinnings at higher indices do not change these
+choices.
+
+For predensity, normalize an arbitrary extension of the base. If it
+already activates the requested index, use the corresponding object of
+the base. Otherwise take an available point there in the extension and
+project it back, undoing any intervening higher row maps. This is possible
+by the image rule for the object sets and the direct order. The resulting
+object belongs to the requested successor set by full compatibility.
+Repeat finitely, using the interchange of points to put the chosen branch
+first. The resulting extension is below its branch condition. Finally,
+starting at the last level, choose a measure-one color at each node and
+give the node that color. All measures used have sufficient completeness.
+Proceeding to the root and retaining the chosen sets proves the final
+assertion.
+\end{proof}
+
+For an open set \(D\), say there is an \emph{encounter at height \(k\)}
+below \(p\) if some \(q\dir p+\vec\mu\) belongs to \(D\), with
+\(\vec\mu\) a sequence of exactly \(k\) new points in increasing order.
+Let \(\mathsf H(k)\) denote the following assertion for all systems under
+consideration and all open sets \(D\), whether dense or not. Every \(p\)
+has a direct strengthening \(q\) satisfying one of the following.
+\begin{enumerate}[label=(\roman*)]
+\item There is no encounter at height \(k\) below \(q\).
+\item There is a fully compatible tree of height \(k\) above \(q\)
+whose terminal conditions all belong to \(D\).
+\end{enumerate}
+The empty branch gives \(\mathsf H(0)\). In particular a direct
+strengthening in \(D\) can be used if one exists.
+
+\subsection{An upper test after a first point}
+
+Assume \(\mathsf H(k)\). Fix a possible first index \(i\) and write \(a\)
+for its current ceiling, \(B\) for the parameter there and
+\(\Theta=\Theta(B)\). For an object \(\mu\) at \(i\) put
+\[
+ \nu=\mu(\kappa_i),\qquad b=s_i(\nu),\qquad T=\Theta(b).
+\]
+The lower part after activation of \(i\) includes the new top vector at
+\(i\). The upper part with the rectangle omitted has the form
+\(u=(g\op\mu,c,w)\). Here \(g\) is the function before overwriting,
+\(c\) is the address at \(i\), and \(w\) consists of the higher data,
+including the full \(U^a\). For a lower condition \(t\) and a rectangle
+\(r\) on rows of the current \(f_i\), write
+\(\operatorname{ins}(t,u,r)\) for the combined condition, inserting
+\(r\) at \(i\). The factorization at the active cut allows arbitrary such
+lower conditions. Inserting \(r\) adds no new requirement on higher
+point sets, since all its rows are already in the domain of \(f_i\).
+
+For \(v\le u\) use the transport injection \(\pi_{u,v}\) of
+Lemma~\ref{lem:rowprojection}. Write \(\pi_{u,v}r\) for the
+corresponding change of row labels. Recall that these injections
+compose under extension, and that a sequence of point extensions
+alone maps the entire old domain onto the new one.
+
+Fix \(t\) and \(r\) as above. In the auxiliary upper cone below \(u\)
+use the open set
+\[
+ \left\{v\le u:
+ \begin{array}{l}
+ \text{some }r'\in\dd_b(\dom f_i^v)\text{ extends }\pi_{u,v}r\\
+ \text{and }\operatorname{ins}(t,v,r')\in D
+ \end{array}\right\}.
+ \tag{*}
+\]
+Openness follows by transporting the witness, keeping \(t\) fixed.
+Apply \(\mathsf H(k)\) in this upper system. The negative outcome gives
+a direct upper strengthening with no encounter at height \(k\) in
+\((*)\). This rules out every possible further extension of the
+transported rectangle at such an encounter, even one using new rows.
+
+For a positive outcome let \(u'\dir u\) be the stronger upper base.
+At each leaf of its tree choose a witness \(r'\). A branch has no direct
+steps after its points, so its entire \(f_i\)-domain is the image of the
+domain at \(u'\). Pull each witness back to that common domain. These
+pulled-back rectangles extend \(r\). There are at most \(\kappa_i\)
+possibilities. Indeed the domain has size \(\kappa_i\), a tuple of
+rectangles uses at most \(\Delta(b)<\kappa_i\) entries and row labels,
+and \(\kappa_i^{<\kappa_i}=\kappa_i\). Each later critical point exceeds
+\(\kappa_i\). By Lemma~\ref{lem:fatfacts} we can take one common
+pulled-back rectangle \(r^+\) and thin to full compatibility. At height
+zero use the single direct witness. Reinserting \(t\) and \(r^+\)
+now gives a tree with all terminal conditions in \(D\).
+
+Both conclusions persist under direct strengthening of the upper tuple.
+Use pullback on the positive side and the normal form on the negative
+side. In the positive case one can also strengthen the recorded rectangle
+on the enlarged initial domain, by openness. In either outcome we keep
+the entire strengthened upper tuple. When returning to the variables
+before activation, restore the former values of \(g\) on \(\dom\mu\)
+and keep every new entry elsewhere. Overwriting again by \(\mu\) recovers
+the strengthened active function.
+
+\subsection{The simultaneous tests}
+
+\begin{lemma}\label{lem:sweep}
+Assume \(\mathsf H(k)\), fix \(D\) open and let \(i\) be inactive in
+\(p\). There is \(q\dir p\) retaining all ordinary coordinates strictly
+below \(i\), including their inactive terms, and retaining all permanent
+vectors below \(i\). At \(i\) its \(R_i,V_i\) are pulled back from
+\(p\). For each \(\mu\in A_i^q\) write
+\[
+ t_0=(q+\mu)_{<i},\qquad
+ u_\mu=(f_i^q\op\mu,C_i^q(\nu),w^q),\qquad
+ r_0=R_i^q(\mu),
+\]
+where \(t_0\) includes \(V_i^q(\mu)\) as its top vector.
+For every \(t\dir t_0\) there is a maximal antichain
+\(\mathcal A_{\mu,t}\) below \(r_0\) in \(\dd_b(d_i^q)\).
+Each member \(r\) is marked with one of two conclusions.
+\begin{enumerate}[label=(\roman*)]
+\item A positive member gives a fully compatible height-\(k\) upper
+tree above \(u_\mu\). Inserting \(t\) and the transported \(r\) at
+every leaf gives a member of \(D\).
+\item A negative member excludes all encounters at height \(k\) in
+\((*)\) for \(u=u_\mu\), \(t,r\).
+\end{enumerate}
+All these conclusions hold with the same \(f_i^q,w^q\), and with the
+same address \(C_i^q(\nu)\) throughout each normal fiber.
+\end{lemma}
+
+\begin{proof}
+We first specify a dense requirement for a fixed normal value \(\nu\)
+and a list of at most \(T\) objects with that value. They may be on a
+larger domain than \(d_i^p\), and must project into \(A_i^p\). For each
+object use its restriction to \(d_i^p\) for the starting rectangle and
+the projected lower condition. The restriction suffices since it covers
+all earlier domains on the moving segment. List all direct lower
+strengthenings of that condition. There are at most \(T\) of them,
+including all possibilities for the prospective vector, by the size
+bound for the projected system.
+
+Work on pairs \((g,w)\) of an extension of \(f_i^p\) before overwriting
+and a direct strengthening of the higher data, with the prescribed
+domain nesting. These are the standalone upper variables at the cut
+\(i\), omitting the address and rectangle. The placeholder
+\(g(\kappa_i)=f_i^p(\kappa_i)\) is a legal normal value. Switching to
+\(g\op\mu\) with the same domain leaves every higher test valid.
+Indeed the active function at \(i\) is merely transported by higher
+points, which cover its domain and fix its small parameters. The
+ordinary entries are unconstrained apart from their ranges and the
+legality of the normal value. The vector at \(i\) belongs to the lower
+part. All higher vector comparisons retain their full index sets in
+these pairs.
+
+During this one normal-fiber computation carry along a single
+\(c\in\Fn_{<T^+}(\Theta,T)\) extending \(C_i^p(\nu)\). Enlarge \(g\)
+and the higher domains to include every listed object domain and the
+rows of \(c\). For each listed \((\mu,t)\) build an antichain below
+\(r_0\) on the full ambient set \(\Theta\). Whenever possible choose
+a trial rectangle incompatible with every previously recorded entry
+of this antichain. Include its rows in \(g\) and enlarge the higher
+domains as needed. Apply the upper test with this trial, \(t\), and
+the current \((g\op\mu,c,w)\). On a positive outcome record the
+improved rectangle \(r^+\). On a negative outcome record the trial
+rectangle. On \emph{both} outcomes continue with the strengthened
+variables, including \(c\), restoring the pre-overwrite values as
+described above.
+
+The \(\Delta(b)^{++}\)-chain condition of \(\dd_b(\Theta)\) ensures
+termination with a maximal antichain. Each computation for one
+\((\mu,t)\) uses at most \(\Delta(b)^+\) trials. The entire list
+therefore takes at most \(T\) steps in cardinality. Throughout this
+computation \(c\) has unions of size at most \(T\), and \(g\) has unions
+of size at most \(\kappa_i\). The direct order on the higher variables
+admits bounds for chains of length \(\kappa_i\), by
+Lemma~\ref{lem:bounds}. Nesting is maintained at bounds. Every row of
+every antichain is retained in \(g\). In particular a maximal antichain
+on the ambient rows is maximal on the final domain of \(g\), since
+compatibility of two conditions there is absolute between the two row
+sets.
+
+This proves density on the pair \((g,w)\) of the requirement that
+there exist one common \(c\) and all the separate antichains and tests
+just specified, with the required rows present. It is open for direct
+extension of the pair by persistence of the upper tests. The variable
+\(c\) is an existential witness in this requirement. It is not a
+component of the pair on which the dense sets are to be met.
+
+\checkpt{Meeting the requirements at all normal values}
+Take \(N\prec H_\chi\) for sufficiently large regular \(\chi\),
+of size \(\kappa_i\), with \(\kappa_i+1\subseteq N\) and
+\({}^{<\kappa_i}N\subseteq N\). Include the current condition, all
+forcing and test parameters and the order on pairs in \(N\). Such a
+model exists since \(\kappa_i^{<\kappa_i}=\kappa_i\). The pair order
+admits bounds for chains of length \(\kappa_i\). Build a descending
+chain of that length meeting every dense set of pairs in \(N\), with
+each proper initial segment in \(N\) and every successor chosen in
+\(N\). Closure of \(N\) and elementarity suffice at each step. Take
+the union \(g^*\) and a bound \(w^*\). Then
+\[
+                   d^*=\dom g^*=N\cap\Theta .
+\]
+Indeed adding a designated row is dense, and every domain in the chain
+is a subset of \(N\) by its size.
+
+Choose a measure-one \(A^*\) on \(d^*\) projecting into \(A_i^p\)
+and satisfying the fiber bound. Although \(d^*\) need not belong to
+\(N\), for each fixed \(\nu\) the list \(A^*_\nu\) of its objects at
+that normal value belongs to \(N\). Each object is a set of fewer
+than \(\kappa_i\) pairs from \(N\) and there are at most
+\(T<\kappa_i\) objects in this list. The lower choices are obtained
+inside \(N\) from this list and the starting parameters. Hence the
+dense requirement just proved is in \(N\). The chain met it at an
+element of \(N\), with witnesses in \(N\). The antichain and address
+rows are consequently in \(d^*\). Their tests persist at
+\((g^*,w^*)\). Use the address witness as the new \(C_i(\nu)\).
+We have done this separately for each \(\nu\), without taking a chain
+of \(\kappa_i\) address extensions at any fixed normal value.
+
+The object used in the overwrite in each test is the entire
+\(\mu\in A^*_\nu\), even though its starting lower part and rectangle
+use the restriction to the older domain. Its actual domain was
+included in the pair before its computation began. Thus
+\(g^*\op\mu\) extends all the corresponding tested functions.
+The same comparison holds after any further enlargement and an
+overwrite by \(\tau\) with \(\tau\res d^*=\mu\). No new row changes a
+previously tested entry.
+
+Finally reattach \((g^*,w^*)\) with \(i\) still inactive, using
+Lemma~\ref{lem:glue}. In particular, if the stronger upper pair has
+changed entries of the permanent vector at the ceiling \(a\), the
+old \(V_h\) for \(h\le i\) still satisfy their seed inequalities.
+At a higher inactive \(j<a\), a representative of the current
+\(U^a\res j\) extends the standalone term at the seed, including the
+entries indexed at or below \(i\). Replacing that term on a measure-one
+set and thinning for addability uses new parameters only at \(j\) or
+higher. The reattached upper tuple after a first activation is therefore
+a direct strengthening of the one tested. Thin \(A^*\) as needed at
+\(i\), retaining the pulled-back \(R_i,V_i\). This gives the required
+\(q\).
+\end{proof}
+
+\checkpt{Transported antichains}
+Suppose a later direct extension enlarges the initial domain of
+\(f_i\), and then a sequence of higher points transports this domain.
+A saved antichain is maximal below the transported starting rectangle
+on the image of its original rows. By completeness of the restriction
+to these rows it is predense below that rectangle on the entire new
+domain. For the fixed lower choice \(t\), any actual encounter with
+\(D\) after \(k\) higher points must therefore use a rectangle compatible
+with a transported member. A negative member is impossible. A common
+rectangle extension would leave the encounter in \(D\) by openness
+and give an encounter in \((*)\), contradicting (ii). Thus such an
+encounter must be compatible with a positive member. This argument
+allows both new rows and direct extensions after the higher points.
+
+\subsection{The diagonal construction and selection at the seeds}
+
+\begin{lemma}\label{lem:height}
+The assertion \(\mathsf H(k)\) holds for every \(k<\omega\).
+\end{lemma}
+
+\begin{proof}
+Given \(\mathsf H(k)\), apply Lemma~\ref{lem:sweep} in increasing
+order of all possible first indices. The active set stays fixed.
+At each index keep the entire family of separate antichains, one for
+each object and each direct lower choice. After the stage for \(i\)
+all its ordinary data, including its domain and its inactive terms,
+are fixed through the remainder of this sweep. A permanent vector
+above \(i\) can still change on indices at or below \(i\), always by
+strengthening. Take diagonal bounds by Lemma~\ref{lem:bounds}.
+At any given level \(j\) only the earlier stages have to be bounded
+before that level is fixed. At a ceiling of parameter \(B\) the
+permanent vector can change through at most \(B\) stages, within its
+closure bound. This gives a preliminary direct extension of the
+starting condition.
+
+Now process the possible first indices in increasing order once
+more. Stop as soon as a positive choice is made. We describe the
+choice at \(i\) after the preceding negative choices have been
+installed. Write \(p'\) for the current condition and \(d=d_i^{p'}\).
+Let \(d^*\subseteq d\) be the domain of the saved tests at \(i\).
+The higher repairs following earlier choices have pulled back the
+rectangle term at \(i\) and may have strengthened its prospective
+vector. In particular the current seed rectangle is still the saved
+starting rectangle. Read the saved tables by restriction to \(d^*\)
+of the current input objects.
+
+Work in the ultrapower \(M_i\) for the current segment, evaluating
+these tables at \(m_i(d)\). The rows of the evaluated antichains lie
+in \(j_i(d^*)\). Define \(t_*\) to be the \emph{actual current}
+lower part of \(p'\), with \(U^a\res i\) as the vector at its top.
+This condition belongs to \(M_i\) by the earlier-vector coding
+calculation. It directly strengthens the evaluated starting lower
+condition of the tests. Indeed the standard rows recover the lower
+ordinary data at the seed, subsequent changes were direct, and
+\(U^a\res i\) extends the seed of the prospective vector.
+
+Restrict the evaluated family of choices to
+\[
+                            t\dir t_* .
+\]
+All these choices have their own antichains by
+Lemma~\ref{lem:sweep} and elementarity. The timing of the restriction
+is important. Before the end of the preliminary sweep the entries
+of \(U^a\res i\) could still be strengthened in upper computations
+with \(i\) provisionally active. A lower witness chosen at that time
+could have been incompatible with the vector now required.
+
+In \(M_i\), below the starting rectangle in \(\dd_B(j_i(d^*))\),
+consider the following two alternatives for a stronger rectangle.
+\begin{enumerate}[label=(\alph*)]
+\item It extends a positive entry for at least one \(t\dir t_*\).
+\item It is incompatible with every positive entry for every
+\(t\dir t_*\).
+\end{enumerate}
+Their union is dense open. Whenever a compatible positive entry
+exists, take a common extension. Take an internal maximal antichain
+refining this dichotomy. By Lemma~\ref{lem:regularrows}, choose a
+member \(r_*\) compatible with the actual external \(U^a_i\), and
+strengthen \(U^a_i\) accordingly. The row set in this step is still
+\(j_i(d^*)\), even though the representations may require the larger
+input domain.
+
+In case (a) choose a witnessing \(t\dir t_*\). In case (b) take
+\(t=t_*\). Represent \(r_*\) and \(t\) by adding finitely many input
+parameters as necessary, using Lemma~\ref{lem:ground-objects}. On a measure-one set the represented
+rectangle and lower condition have the indicated relation to the
+original tables. For case (b) this includes the universal exclusion
+of positive entries for \emph{all} direct strengthenings of the
+represented lower condition. This use of elementarity concerns the
+classification in the saved tables. Its interpretation in terms of
+\(D\) is the ground-model test already established for those tables.
+
+Apply Lemma~\ref{lem:integrate}. Its seed hypotheses hold because
+\(r_*\) has a common extension with the actual guide and the chosen
+\(t\) extends \(t_*\), including its actual vector. After integration
+the lower part at each retained first point is exactly the chosen
+representative, with the indicated rectangle at the point. In case
+(a) the positive upper trees now give a height-\(k\) tree for each
+of a measure-one set of first points at \(i\). Pull them back to
+the strengthened upper domains. Their terminal conditions are in
+\(D\) by openness and the integrated lower choices. Joining these
+trees under the first points and using Lemma~\ref{lem:fatfacts} gives
+a fully compatible height-\((k+1)\) tree.
+
+In case (b) the actual lower condition has not changed. The installed
+prospective vector at \(i\) now represents its actual top vector.
+Consequently every future direct lower choice at a first activation
+of \(i\) belongs to the restricted family covered by (b). The
+exclusion persists under direct extensions, including those enlarging
+the domain, by the transported-antichain argument. Repair later
+coordinates as in Lemma~\ref{lem:glue}, leaving earlier ordinary data
+unchanged, and proceed to the next index. Diagonal bounds exist for
+this second pass by the same closure estimates as in the first pass.
+
+If all choices are negative, suppose there is an encounter at height
+\(k+1\) below the final direct condition. Normalize it and let \(i\)
+be its first new index. The remaining \(k\) points are higher, so
+the final lower part strictly below \(i\) is a direct strengthening
+of the lower part immediately after that first point. It is an
+eligible choice in the saved table at the projected object. The
+encounter would have to be compatible with a transported positive
+entry for this choice. Its rectangle extends the transport of the
+installed negative rectangle, which rules this out by (b). Thus
+the negative conclusion of \(\mathsf H(k+1)\) holds. Together with
+the height-zero case this completes the induction.
+\end{proof}
+
+\begin{theorem}[Strong Prikry property]\label{thm:prikry}
+For any dense open \(D\) and any \(p\), there are \(q\dir p\) and a
+fully compatible finite-height fat tree above \(q\) with all terminal
+conditions in \(D\). This holds also in the auxiliary upper systems.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:height} successively for \(k=0,1,\ldots\).
+If no positive outcome occurs, a countable direct bound exists by
+Lemma~\ref{lem:bounds}. It excludes every encounter of finite height
+by the normal form and projection of points. Density contradicts this.
+\end{proof}
+
+\begin{corollary}\label{cor:directdecisions}
+Every sentence can be decided by direct extension. More generally,
+if a name takes values in a ground set of size below every possible
+first new critical point, a direct extension decides its value.
+\end{corollary}
+
+\begin{proof}
+Use the dense open set deciding the name. If the resulting tree has
+positive height, color its leaves by their decisions, homogenize,
+and thin to full compatibility by Lemma~\ref{lem:fatfacts}. Predensity
+gives the common decision at the base. The sentence case uses two
+colors.
+\end{proof}
+
+For instance, the upper system beginning at active \(i\) with
+\(f_i,c_i,r_i\) retained adds no sequences in \(\Theta_i\) of length
+less than \(b_i^{++}\). Every new point is strictly above \(i\), so
+decide the entries by direct extension and use the direct closure.
+With \(r_i\) omitted, the same argument applies through length
+\(\Theta_i\). With both \(r_i,c_i\) omitted it applies through length
+\(\kappa_i\). These conclusions concern the upper factors before the
+separate finite-condition forcing.

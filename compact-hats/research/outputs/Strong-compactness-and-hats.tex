@@ -1,0 +1,340 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Strong compactness gives a four-player hat strategy},pdfsubject={Free families, ultrapowers and simultaneous binary hat guesses}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Four-player hats and strong compactness}
+\fancyhead[R]{\small\sffamily\color{quiet}Research note\quad 26 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\tcf}{\operatorname{tcf}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Win}{\mathsf{Win}}
+\newcommand{\img}{\mathbin{''}}
+\begin{document}
+
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH NOTE\hfill 26 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Strong compactness gives a four-player hat strategy\par}
+\vspace{4pt}
+\noindent{\large\color{quiet}A local compactness hypothesis and an ultrapower calculation\par}
+\medskip
+
+\noindent Work in ZFC. Each of four players wears a stack \(x_i:K\to 2\)
+and sees the other three stacks. Simultaneously, each names \(m\) distinct
+positions and predicts the bits on those positions of their own stack.
+Write \(\Win_m(K)\) if some strategy guarantees that at least one player's
+entire announcement is correct. Here \(m\) can be any nonzero cardinal.
+
+\begin{theorem}\label{thm:main}
+If \(\kappa\) is strongly compact, then \(\Win_m(\kappa)\) for every
+\(0<m<\kappa\). In particular, the proposed failure for three guesses
+is inconsistent.
+
+Locally, let \(\lambda>\kappa\) be a singular strong limit of cofinality
+\(\omega<\theta<\kappa\). A single fine \(\kappa\)-complete ultrafilter on
+\(\Pow_\kappa(\lambda)=[\lambda]^{<\kappa}\) suffices. For each such \(m\),
+there is already a winning singular strong limit below \(\kappa\)
+of cofinality \(\theta\).
+\end{theorem}
+
+\noindent To deduce the first assertion from the local one take \(\theta=\omega_1\) and
+\(\lambda=\beth_{\omega_1}(\kappa)\), starting the beth sequence at \(\kappa\).
+Strong compactness supplies the fine ultrafilter. Taking \(m=\aleph_0\)
+gives a single strategy whose finite initial segments work for all positive
+finite numbers of guesses simultaneously.
+
+\section{Turning rows into guesses}
+The following
+{two-maxima argument}
+applies in any model of ZFC.
+
+\begin{lemma}\label{lem:row}
+List the stacks without repetition as \(\langle x_\xi:\xi<\eta\rangle\).
+Suppose for each \(\alpha<\eta\) there is a row
+\(\langle t_{\alpha,i}:i<\theta\rangle\) of \(m\)-element subsets of \(K\)
+such that each \(x_\xi\) with \(\xi\le\alpha\) is constant on
+\(t_{\alpha,i}\) for every sufficiently large \(i<\theta\).
+Then \(\Win_m(K)\).
+\end{lemma}
+\begin{proof}
+Fix such rows. Each player removes the visible seat of largest stack index
+\(\alpha\), then the visible seat with latest threshold for constancy in
+row \(\alpha\). Use least thresholds and break all ties by seat number.
+At that second threshold \(i\), use the positions \(t_{\alpha,i}\).
+If the player has lower seat number than the remaining visible player,
+copy that player's bit at a fixed point of \(t_{\alpha,i}\) throughout.
+Otherwise predict its complement throughout.
+
+Perform the two removals on the full deal. Each of the two survivors
+sees both removed seats and makes exactly those removals. Both survivors'
+stacks are constant on the chosen set. If the bits agree the earlier
+survivor wins, and if they differ the later survivor wins.
+\end{proof}
+
+\newpage
+\section{A consequence of Shelah's theorems}
+A transversal of an indexed family \(\langle A_\alpha:\alpha\in w\rangle\)
+is an injection \(h\) with domain \(w\) and \(h(\alpha)\in A_\alpha\).
+We use two results of Shelah's possible cofinality theory (pcf).
+The following consequence will be applied \emph{inside} an ultrapower.
+
+\begin{lemma}\label{lem:pcf}
+Suppose \(\lambda\) is a singular strong limit of uncountable cofinality
+\(\theta\), and \(\delta\) is regular with \(\lambda<\delta<2^\lambda\).
+There is a family \(\langle A_\alpha:\alpha<\delta\rangle\) of subsets of
+\(\lambda\), each of size at most \(\theta\), such that every subfamily
+indexed by at most \(\lambda\) indices has a transversal.
+\end{lemma}
+\begin{proof}
+Let \(J\) be the ideal of bounded subsets of \(\theta\). On a product of
+ordinals indexed by \(\theta\), write \(f<_J g\) when \(f(i)<g(i)\) for
+all sufficiently large \(i\). True cofinality \(\rho\) means that there is
+a strictly \(<_J\)-increasing cofinal sequence of regular length \(\rho\).
+
+\checkpt{Representation}
+Put \(\rho=\delta^+\). For every cardinal \(\gamma<\lambda\) we have
+\(\gamma^\theta<\lambda\) by the strong limit property. Also
+\(2^\lambda=\lambda^\theta\), by coding a subset of \(\lambda\) via its
+restrictions along a cofinal sequence of length \(\theta\). Thus
+\(\lambda<\rho\le\lambda^\theta\). By Shelah's representation theorem
+there is an increasing sequence of regular cardinals
+\(\langle\lambda_i:i<\theta\rangle\) below \(\lambda\), cofinal in
+\(\lambda\), with
+\[
+                   \tcf\left(\prod_{i<\theta}\lambda_i/J\right)=\rho .
+\]
+See \emph{Cardinal Arithmetic}, Chapter VIII, 1.6(2), in the form stated
+in Shelah's
+\href{https://shelah.logic.at/files/224013/E12.pdf\#page=18}{\emph{Analytical Guide and Updates}, Note 6.7(B)}.
+The uncountable cofinality hypothesis is used here.
+
+\checkpt{Freeness}
+The displayed representation gives
+\(\operatorname{pp}^{*}_{J}(\lambda)\ge\rho>\delta\), since this
+pseudopower takes a supremum of true cofinalities for the fixed ideal
+\(J\) and factors tending to \(\lambda\).
+By Shelah,
+\href{https://shelah.logic.at/files/94577/355.pdf\#page=10}{\emph{Cardinal Arithmetic}, Chapter II, Claim 1.5A, p.~51},
+there are functions \(f_\alpha:\theta\to\lambda\) for \(\alpha<\delta\)
+such that for each \(w\in[\delta]^{\le\lambda}\) one can choose
+\(s_\alpha\in J\) for \(\alpha\in w\) with
+\[
+  \alpha<\beta\text{ in }w,\quad i\notin s_\alpha\cup s_\beta
+        \quad\Longrightarrow\quad f_\alpha(i)\ne f_\beta(i).
+\]
+See also
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/88908\#page=4}{\emph{Reflection implies the SCH}, Remark 1.2(2), p.~98}
+for the coordinatewise form with the explicit quantifier over \(w\).
+
+Identify \(\theta\times\lambda\) with \(\lambda\), and let
+\(A_\alpha\) be the graph of \(f_\alpha\). For each \(\alpha\in w\)
+pick \(i_\alpha\notin s_\alpha\) and use
+\((i_\alpha,f_\alpha(i_\alpha))\). Distinct first coordinates
+separate two representatives immediately. If the coordinates agree,
+the displayed property separates their values.
+\end{proof}
+\newpage
+\section{Compactness and the internal power set}
+Assume the local hypothesis in Theorem~\ref{thm:main}. Fineness means
+that for each \(\xi<\lambda\) the set of \(x\) containing \(\xi\) belongs
+to the ultrafilter. Let \(j:V\to M\) be the associated ultrapower,
+identified with its transitive collapse. Put \(\delta=(\lambda^+)^V\).
+
+The identity function represents a set \(a\in M\) containing
+\(j\img\lambda\) with \(|a|^M<j(\kappa)\). In particular \(j(\kappa)>\lambda\).
+Completeness gives \(\operatorname{crit}(j)=\kappa\) and \(M\) is closed
+under sequences of length less than \(\kappa\) in \(V\). Indeed, for such a
+sequence of ultrapower elements take a sequence of representatives and
+form their pointwise tuple. The length and all indices are fixed by \(j\).
+Also \(\kappa\) is a strong limit. A surjection from \(\Pow(\beta)\) onto
+\(\kappa\) for \(\beta<\kappa\) would have image under \(j\) with the same
+domain and values, yet would have to map onto \(j(\kappa)\).
+
+\begin{lemma}\label{lem:compact}
+In \(V\), let \(\langle A_\alpha:\alpha<\delta\rangle\) be a family of
+subsets of \(\lambda\) of size \(<\kappa\) each. If every subfamily indexed
+by fewer than \(\kappa\) indices has a transversal, the whole family does.
+\end{lemma}
+\begin{proof}
+Fix an injection \(e:\delta\to{}^\theta\lambda\), available since
+\(\lambda^\theta=2^\lambda\). In \(M\) form
+\[
+        b=\{\xi<j(\delta):j(e)(\xi)\in{}^\theta a\}.
+\]
+It contains \(j\img\delta\) because \(j\) fixes the indices below
+\(\theta\). In \(M\), \(|b|\le |a|^\theta<j(\kappa)\) by the strong
+limit property. By elementarity, the image family restricted to \(b\)
+has a transversal \(h\) in \(M\). For each \(\alpha<\delta\),
+\(h(j(\alpha))\in j(A_\alpha)=j\img A_\alpha\) since
+\(|A_\alpha|<\kappa\). Pull these values back along \(j\) to get a
+transversal in \(V\).
+\end{proof}
+
+\begin{proposition}\label{prop:power}
+The ultrapower satisfies the ordinal identity
+\[
+                         \boxed{\ (2^\lambda)^M=(\lambda^+)^V.\ }
+\]
+\end{proposition}
+\begin{proof}
+The cardinal \(\lambda\) remains a strong limit in \(M\), since an
+internal injection into a smaller power set would persist in \(V\).
+Closure gives \(\cf^M(\lambda)=\theta\). The ordinal \(\delta\) is a
+regular cardinal in \(M\), as it is regular in \(V\).
+
+If \((2^\lambda)^M>\delta\), apply Lemma~\ref{lem:pcf} in \(M\).
+Every \(w\subseteq\delta\) of size \(<\kappa\) in \(V\) has an enumeration
+of length \(<\kappa\) belonging to \(M\). Hence \(M\) supplies a transversal
+on \(w\). Lemma~\ref{lem:compact} in \(V\) now gives an injection of
+\(\delta\) into \(\lambda\), a contradiction. For the reverse inequality,
+in \(M\) we have \(2^\lambda=\lambda^\theta\), and closure places every
+ground function \(\theta\to\lambda\) in \(M\). There are more than
+\(\lambda\) such functions in \(V\), so \((2^\lambda)^M\ge\delta\).
+\end{proof}
+
+\newpage
+\section{Reflecting the strategy}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix \(0<m<\kappa\). Use Proposition~\ref{prop:power} to list all the
+binary stacks of length \(\lambda\) in \(M\) by a bijection
+\[
+                  \langle x_\xi:\xi<\delta\rangle\in M,
+                  \qquad \delta=(\lambda^+)^V.
+\]
+Fix any \(\alpha<\delta\). The segment through \(\alpha\) has cardinality
+at most \(\lambda\) in \(V\). In \(V\) choose an increasing sequence
+\(\langle B_i:i<\theta\rangle\) of sets of indices of size \(<\lambda\)
+whose union is \(\alpha+1\). For example, inject \(\alpha+1\) into
+\(\lambda\) and use the inverse images of increasing initial segments
+cofinal in \(\lambda\).
+
+At each \(i<\theta\) classify positions \(\beta<\lambda\) by their columns
+\[
+                         \langle x_\xi(\beta):\xi\in B_i\rangle .
+\]
+There are at most \(2^{|B_i|}<\lambda\) classes. Some class contains
+\(m\) distinct positions, since otherwise the total number of positions
+would be at most \(2^{|B_i|}\cdot m<\lambda\). Choose \(t_i\) of size
+\(m\) in that class. Once \(\xi\) belongs to \(B_i\), the stack \(x_\xi\)
+is constant on \(t_j\) for every \(j\ge i\).
+
+Each \(t_i\) belongs to \(M\) together with its enumeration, since
+\(m<\kappa\). The whole row belongs to \(M\) since \(\theta<\kappa\).
+That this row works for the indicated segment is absolute, using only
+the list, the row and bounded quantification over their entries and
+indices. This holds for each \(\alpha<\delta\). Thus \(M\) satisfies
+the assertion that every segment admits a row. Choice \emph{in \(M\)}
+assembles the rows there, and Lemma~\ref{lem:row} gives
+\(M\models\Win_m(\lambda)\).
+
+In particular \(M\) has a singular strong limit of cofinality
+\(j(\theta)=\theta\) below \(j(\kappa)\) with a win for
+\(j(m)=m\) guesses. Elementarity reflects this existential statement
+to \(V\). Ignoring all further positions gives \(\Win_m(\kappa)\).
+\end{proof}
+
+\checkpt{What the equality says}
+The proof uses the external size of each proper initial segment of the
+internal enumeration. It leaves open whether \(M\) computes the successor
+of \(\lambda\) correctly. In particular no instance of the singular
+cardinal hypothesis below \(\kappa\) is assumed or inferred.
+
+\checkpt{How local the result is}
+For each uncountable regular \(\theta<\kappa\), one may take
+\(\lambda=\beth_\theta(\kappa)\) under strong compactness. For fixed
+\(m<\kappa\) the smaller winning lengths of cofinality \(\theta\)
+are unbounded in \(\kappa\), since the same reflection can require the
+witness to exceed any prescribed \(\gamma<\kappa\).
+
+\checkpt{All smaller guess counts on a club}
+For each cardinal \(0<m<\kappa\) choose a winning length \(f(m)<\kappa\).
+Since a strongly compact \(\kappa\) is regular and strongly inaccessible,
+the limit closure points above \(\omega\) of the functions
+\(\beta\mapsto f(|\beta|)\) and \(\beta\mapsto 2^{|\beta|}\) on
+\(0<\beta<\kappa\) form a club in \(\kappa\). Each such \(\nu\) is
+a strong limit cardinal. Ignoring extra positions gives \(\Win_m(\nu)\)
+for every cardinal \(0<m<\nu\).
+\newpage
+\section{Almost strong compactness}
+One can lower the completeness required of the ultrafilters, even when
+\(\kappa\) is singular. We give a local version for limit cardinals.
+
+\begin{theorem}\label{thm:almost}
+Let \(\kappa\) be a limit cardinal, let \(\omega<\theta<\kappa\) be
+regular, and put \(\lambda=\beth_\theta(\kappa)\), \(\delta=\lambda^+\).
+Suppose that for each uncountable cardinal \(\nu<\kappa\) there is a
+fine \(\nu\)-complete ultrafilter on \(\Pow_\kappa(\delta)\).
+For every \(0<m<\kappa\), the winning singular strong limits of
+cofinality \(\theta\) for \(m\) guesses are unbounded below \(\kappa\).
+\end{theorem}
+
+\noindent This applies to any almost strongly compact limit cardinal in the
+sense of \href{https://arxiv.org/pdf/2302.13171\#page=3}{You and Yuan,
+Definition 2.1}. Indeed, from their embedding \(\ell\) and cover \(D\)
+one obtains the stated ultrafilter by testing membership of
+\(D\cap\ell(\delta)\) in \(\ell(X)\) for \(X\subseteq\Pow_\kappa(\delta)\).
+
+\begin{proof}
+Fix \(m\) and a lower bound \(\gamma<\kappa\). Take
+\(\max\{m,\theta,\gamma\}<\nu<\kappa\) a cardinal.
+Project the given measure to \(\Pow_\kappa(\kappa)\) by \(x\mapsto x\cap\kappa\).
+Write \(i:V\to N\) for this ultrapower and \(a\) for the identity seed.
+Then \(i\img\kappa\subseteq a\subseteq i(\kappa)\) and
+\(\tau=|a|^N<i(\kappa)\). Since representatives below \(i(\kappa)\)
+can be chosen \(\kappa\)-valued,
+\[
+                  |i(\kappa)|^V\le\kappa^{2^\kappa}
+                     =2^{2^\kappa}<\lambda .
+\]
+In particular \(\tau<\lambda\).
+
+Inside \(N\), \(i(\kappa)\) is a limit cardinal. Apply the image of
+the hypothesis with completeness \((\tau^+)^N<i(\kappa)\) to take a
+second ultrapower \(k:N\to M\) on
+\(\Pow_{i(\kappa)}(i(\delta))^N\) with identity seed \(b\).
+Write \(j=k\circ i\). Both ultrapowers fix all ordinals below \(\nu\)
+and \(k\) fixes \(\tau\), since \(\tau\ge\kappa\).
+The first model is closed under \(<\nu\)-sequences from \(V\), and the
+second under such sequences in \(N\). Thus the second ultrapower is
+well founded externally and \(M\) has the same closure from \(V\).
+Now \(b\) covers \(j\img\delta\) with \(M\)-size below \(j(\kappa)\),
+so \(j(\kappa)>\lambda\).
+
+Every \(w\subseteq\delta\) of size \(<\kappa\) in \(V\) is contained
+in some \(W\in M\) of \(M\)-size at most \(\tau\).
+Indeed each member has the form \(j(f)(k(a))(b)\), by taking
+representatives twice. For nonempty \(w\), list the required functions
+with repetitions as \(\vec f=\langle f_\xi:\xi<\kappa\rangle\).
+In \(M\), evaluate \(j(\vec f)_\zeta(k(a))(b)\) for \(\zeta\in k(a)\),
+retaining defined values below \(\delta\). This works because
+\(j\img\kappa\subseteq k(a)\) and \(|k(a)|^M=\tau\).
+
+If \((2^\lambda)^M>\delta\), apply Lemma~\ref{lem:pcf} in \(M\).
+The covers \(W\) give transversals on all such \(w\) in \(V\).
+The proof of Lemma~\ref{lem:compact} now uses \(b\) directly, since
+each member of the family has size at most \(\theta<\nu\). This gives
+the same contradiction. The row argument of Theorem~\ref{thm:main}
+only needs closure at \(m,\theta<\nu\). Reflect the win above
+\(j(\gamma)=\gamma\) and below \(j(\kappa)\).
+\end{proof}
+
+
+\end{document}

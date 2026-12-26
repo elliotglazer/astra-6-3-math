@@ -1,0 +1,265 @@
+\section{Why three players cannot do it}\label{sec:three}
+
+This section works in ZFC. In fact three players already fail when each
+announces only \emph{two} hats. The proof uses the two possible orientations
+of a binary stack, namely the stack itself and its bitwise complement.
+An exact prediction on a pair succeeds in one of these orientations
+precisely when the parity is correct.
+
+\subsection{The game and a rigidity lemma}
+
+Write \(X=2^I\) and \(Y=2^J\), with the product topologies and the
+regular Borel probabilities \(\nu\) and \(\mu\) given by fair independent
+bits. For a finite nonempty \(E\subseteq I\) put
+\[
+                  \chi_E(x)=(-1)^{\sum_{v\in E}x(v)} .
+\]
+
+\begin{lemma}[Rigidity]\label{lem:hat-rigidity}
+For each \(x\in X\) let \(H_x:Y\to\mathbb R\) be continuous with integral
+zero. For each \(a\in Y\) let \(U_a:X\to\mathbb R\) have the form
+\[
+         U_a(x)=\tfrac12\bigl(s_1\chi_{E_1}(x)+s_2\chi_{E_2}(x)\bigr),
+         \qquad s_1,s_2\in\{-1,1\},
+\]
+where the signs and the two nonempty finite sets may depend on \(a\).
+Repetitions are allowed. If
+\[
+                       H_x(a)\le U_a(x)\qquad(x\in X,\ a\in Y),
+\]
+then equality holds everywhere. No regularity in the indexing variables
+is assumed.
+\end{lemma}
+
+We first derive the result about hats. The proof of the lemma follows.
+
+\begin{theorem}\label{thm:three-hats}
+For every set \(K\) of size at least two, three players cannot guarantee
+one entirely correct announcement of two distinct binary hats. The same
+holds for any larger finite number of hats per announcement.
+\end{theorem}
+\begin{proof}
+Suppose a strategy for players \(A,B,C\) guarantees a win with two hats.
+Write their stacks as \(a,x,z\). Fix \(z\). For each \(a,x\) consider
+the four deals
+\[
+       (a,x,z),\qquad (a,\bar x,z),\qquad
+       (a,x,\bar z),\qquad (a,\bar x,\bar z),
+\]
+where a bar means bitwise complement. Let \(N_A,N_B,N_C\) count each
+player's successes among these four deals.
+
+For fixed \(x,z\), the function \(N_A\) of \(a\) is a sum of four clopen
+cylinder indicators, each of integral \(1/4\). Thus \(H_x(a)=1-N_A\)
+is continuous with integral zero. For fixed \(a,z\), take the pair of
+positions \(E\) announced by \(B\) on seeing \(a,z\), and let \(p\)
+be the parity of the predicted word. The number of successes for \(B\)
+in the first two deals is
+\[
+                      \tfrac12(1+(-1)^p\chi_E(x)).
+\]
+Indeed exactly one of \(x,\bar x\) gives the predicted word when the
+parity agrees, and neither does otherwise. The last two deals give
+another such expression, possibly with a different pair and parity.
+Consequently \(U_a(x)=N_B-1\) has the form in Lemma~\ref{lem:hat-rigidity}.
+
+Pairing the deals that differ only by complementing \(z\) gives
+\(N_C\le2\). Since there must be at least four successes altogether,
+\[
+                     H_x(a)=1-N_A\le N_B-1=U_a(x).
+\]
+The lemma with \(I=J=K\) forces \(N_A+N_B=2\) everywhere. Since \(z\)
+was arbitrary, \(N_C=2\) for every \(a,x,z\). But for fixed \(a,x\)
+one can choose \(z\) with the wrong parity on the pair announced by
+\(C\) on seeing these two stacks. Then \(C\) fails on both deals with
+\(x\) unflipped and has \(N_C\le1\), a contradiction. Truncating a
+longer announcement to its first two positions proves the last assertion.
+\end{proof}
+
+\subsection{Measure and projections on arbitrary cubes}
+
+Here are the measure facts we use, including the support issue when \(J\)
+is uncountable. Write \([p]\) for the cylinder given by a finite binary
+assignment \(p\). Every clopen set depends on finitely many coordinates,
+by compactness. Integration of locally constant functions using the fair
+finite distributions is therefore well defined. These functions are
+uniformly dense in the continuous functions, by a finite clopen cover
+on each member of which the oscillation is small. The positive functional
+extends by continuity and gives the regular Borel probability by the Riesz
+representation theorem. It has full support since every nonempty cylinder
+has positive measure.
+
+For \(S\subseteq J\), write \(\pi_S\) for coordinate projection and
+\(\mu_S\) for the fair probability on \(2^S\). Call a set
+\emph{countably supported Borel} if it has the form
+\(D=\pi_S^{-1}[D']\) for some countable \(S\) and some Borel
+\(D'\subseteq2^S\). Then for every basic cylinder
+\[
+ \mu(D\cap[p])=
+  2^{-|\dom(p)\setminus S|}
+  \mu_S\bigl(D'\cap[p\res S]\bigr).
+\]
+This follows first for cylinders \(D'\) by the finite distributions,
+then for Borel \(D'\) by uniqueness of finite measures on \(2^S\).
+Hence the support of the measure restricted to \(D\), consisting
+of points every open neighborhood of which meets \(D\) in positive
+measure, is the inverse image of the corresponding support on \(2^S\).
+It carries all the restricted measure, since on \(2^S\) the
+complement of that support is a countable union of relatively null
+basic open sets. The support is unchanged by modifying \(D\) on a null
+set.
+
+Every closed set has a countably supported Borel superset of the same
+measure. By outer regularity enclose it in open sets of measures
+approaching its own, use compactness to insert clopen supersets inside
+these open sets, and intersect the clopen sets.
+
+\begin{lemma}[Projection of a closed cover]\label{lem:hat-fibers}
+Let \(\lambda\) be infinite. Suppose membership in \(P\subseteq Y\)
+depends only on a specified set of at most \(\lambda\) coordinates and
+\(P\) is covered by at most \(\lambda\) closed sets \(C_t\). There is a
+set \(S\subseteq J\) of size at most \(\lambda\) containing the specified
+coordinates such that each fiber over \(\pi_S[P]\) is wholly contained
+in one of the \(C_t\).
+\end{lemma}
+\begin{proof}
+Begin with the specified coordinates as \(S_0\). For every finite
+assignment \(p\) on \(S_k\) and every \(t\), consider all finite
+assignments \(q\) with nonempty domain disjoint from \(S_k\) for which
+\([p\cup q]\cap C_t=\varnothing\). Take a maximal family of such \(q\)'s
+with pairwise disjoint domains. Whenever its size is at most \(\lambda\),
+put all its domains into \(S_{k+1}\). Keep all earlier coordinates.
+There are at most \(\lambda\) pairs \(p,t\) at each stage, so
+\(S=\bigcup_{k<\omega}S_k\) has size at most \(\lambda\).
+
+Suppose the fiber over \(w\in\pi_S[P]\) is contained in no \(C_t\).
+For each \(t\) choose a basic cylinder meeting that fiber and disjoint
+from \(C_t\). Split its assignment into \(p\subseteq w\) and \(q\) off
+\(S\). Choose \(k\) with \(\dom p\subseteq S_k\). If \(q\) is nonempty,
+the maximal family for \(p,t\) at that stage must have size greater than
+\(\lambda\). Otherwise all its domains would lie in \(S\), contradicting
+maximality since \(\dom q\) misses \(S\). Recursively over the cover,
+use the empty assignment whenever \(q\) was empty, and otherwise choose
+one of the available alternatives whose domain avoids \(S\) and all
+previously chosen domains. At most \(\lambda\) coordinates are excluded
+at any step. Combining these assignments with \(w\) gives a point of the
+fiber outside the cover, a contradiction.
+\end{proof}
+
+\subsection{Proof of rigidity}
+
+\begin{proof}[Proof of Lemma~\ref{lem:hat-rigidity}]
+Enumerate the distinct polynomials occurring as \(U_a\) by \(F_t\),
+choosing one representation for each, including only one index for the
+zero polynomial if present. Put
+\[
+                    C_t=\overline{\{a\in Y:U_a=F_t\}} .
+\]
+Continuity gives \(H_x(a)\le F_t(x)\) for every \(a\in C_t\) and every
+\(x\). All measures below are applied to Borel sets.
+
+Choose countably many indices \(t_j\) whose closed sets cover the largest
+measure \(1-r\) attainable by a countable subfamily. The maximum exists
+by uniting a sequence of choices approaching the supremum. Allow a finite
+family and include the zero polynomial if present. Let
+\[
+ D_j=C_{t_j}\setminus\bigcup_{k<j}C_{t_k},\qquad
+ p_j=\mu(D_j),
+\]
+and let \(I_0\subseteq I\) be the countable union of the coordinate sets
+in the chosen representations of the \(F_{t_j}\). Outside
+\(\bigcup_j C_{t_j}\) every \(C_t\) has measure zero by maximality.
+Take a countably supported Borel set \(R\) of measure \(r\) in this
+complement, by enlarging each \(C_{t_j}\) to a countably supported
+Borel superset of the same measure.
+
+\checkpt{Extending a partial assignment}
+Let \(Z\) be the support of \(\mu\) restricted to \(R\). It depends on
+countably many coordinates and carries all the restricted measure.
+We claim that any assignment of bits on a countable subset of \(I\)
+extends to \(x\) with \(H_x\le0\) throughout \(Z\). If \(r=0\) this is
+immediate.
+
+For a nonempty relatively basic clopen patch \(P\) of \(Z\), let
+\(\lambda(P)\) be the least size of a cover of \(P\) by the \(C_t\).
+It is uncountable, since \(\mu(R\cap P)>0\) whereas
+\(\mu(R\cap C_t)=0\) for all \(t\). Consider patches minimizing
+\(\lambda(P)\) among all their nonempty basic subpatches. Every nonempty
+open subset of \(Z\) contains such a patch by minimization. A maximal
+disjoint collection of them therefore has dense union in \(Z\), and is
+countable by positivity of the restricted measure.
+
+For each such \(P\) choose a cover by \(\lambda=\lambda(P)\) of the
+\(C_t\). Use Lemma~\ref{lem:hat-fibers} with a countable support of \(P\)
+to obtain \(S\). At each point of \(\pi_S[P]\) select one \(t\) from
+this cover whose \(C_t\) contains the whole fiber. At least \(\lambda\)
+distinct selected polynomials occur in every nonempty relatively basic
+clopen patch of \(\pi_S[P]\), since otherwise the inverse patch would
+have a smaller cover. There are at most \(\lambda\) such patches. For
+each patch require that one polynomial selected there have value
+\(\le0\) at the eventual \(x\).
+
+Number the requirements for each \(P\) by ordinals below \(\lambda(P)\).
+Process indices in increasing order, handling the at most countably many
+requirements at each index in turn. At index \(\xi<\lambda(P)\) at most
+\(\max(\aleph_0,|\xi|)<\lambda(P)\) coordinates have been assigned,
+including the prescribed ones. Fewer than \(\lambda(P)\) distinct
+polynomials have their chosen representations supported entirely on
+those coordinates. Take a selected polynomial with a fresh coordinate.
+Assign bits to make one signed character containing that coordinate
+equal to \(-1\), filling the other unassigned bits of that character
+first. The other signed character is at most \(1\), so this permanently
+meets the requirement. This scheduling also works for singular covering
+numbers.
+
+Complete the assignment arbitrarily to \(x\). Every relative basic open
+set of \(P\) projects onto a relatively open set, since \(S\) includes
+a support of \(P\). It therefore meets a fiber in some \(C_t\) with
+\(F_t(x)\le0\). Thus \(H_x\le0\) on a dense subset of each selected
+\(P\), hence on all of \(Z\) by continuity. This proves the claim.
+
+\checkpt{Eliminating the residual measure}
+Apply the claim to arbitrary bits on \(I_0\). Integration gives
+\[
+                      0=\int H_x\,d\mu\le\sum_j p_j F_{t_j}(x).
+\]
+The right side depends only on the prescribed bits. It is continuous
+by uniform convergence, and its integral in \(x\) is zero since each
+character has integral zero. Being nonnegative everywhere, it vanishes
+identically by full support.
+
+If \(r>0\), choose \(a\in R\cap Z\). Then
+\(U_a\ne0\) by inclusion of the zero polynomial in the countable family
+if present. This centered nonzero polynomial is negative on some basic
+cylinder. Prescribe those finitely many bits and extend to \(x\) by the
+claim. Now \(H_x(a)\le U_a(x)<0\) and \(H_x\le0\) on \(Z\).
+The strict inequality holds on a neighborhood of positive restricted
+measure, forcing strict inequality in the last display.
+This contradicts the identity just proved. Thus \(r=0\).
+
+\checkpt{Equality even at exceptional points}
+For every \(x\) equality of the integrals now gives
+\(H_x=F_{t_j}(x)\) almost everywhere on \(D_j\) for every \(j\). By
+continuity this equality holds throughout the support \(P_j\) of the
+measure restricted to \(D_j\). The supports are fixed independently of
+\(x\), so the equality there holds for all \(x\). Up to null sets the
+\(D_j\)'s are countably supported Borel by the clopen approximations
+above. Consequently the \(P_j\)'s have union of full measure and all
+depend on a common countable set \(J_0\subseteq J\).
+
+Every \(a\in Y\) is the limit of a sequence \(a_k\in\bigcup_j P_j\).
+Indeed keep the bits outside \(J_0\) fixed at those of \(a\), and use
+density on the countable projection. Choose \(j_k\) with
+\(a_k\in P_{j_k}\). For every \(x\) we obtain
+\[
+                          H_x(a)=\lim_k F_{t_{j_k}}(x).
+\]
+The bounded polynomials converge in \(L^2(X,\nu)\) by dominated
+convergence. Distinct such polynomials have distance at least \(1/2\)
+there. Their coefficients in the orthonormal family of characters are
+in \(\tfrac12\mathbb Z\), and orthogonality follows by averaging a bit
+in the symmetric difference of two distinct coordinate sets. Hence the
+sequence is eventually a single polynomial. Thus \(x\mapsto H_x(a)\)
+is centered and continuous. It lies below \(U_a\), also centered and
+continuous, so the two are equal everywhere by full support.
+\end{proof}

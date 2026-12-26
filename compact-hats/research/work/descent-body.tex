@@ -1,0 +1,139 @@
+\section{The two families of functions}
+
+For a set \(I\) write \(2^I\) for the set of bit assignments with its
+product topology. Only fair averages of functions of finitely many bits
+will be needed in the descent. A \emph{\(d\)-junta} is a function
+determined by at most \(d\) bits, and a \emph{centered} function has fair
+average zero. We take the support to be the set of essential bits.
+
+\begin{definition}
+For \(X=2^I\), \(Y=2^J\), the rigidity assertion is the following.
+Let \(d\) be a positive integer and \(V\subseteq\mathbb R\) finite.
+Suppose that for each \(x\in X\) and each \(y\in Y\) we have, respectively,
+centered \(d\)-juntas \(P_x:Y\to V\) and \(Q_y:X\to V\). Then
+\[
+                P_x(y)\le Q_y(x)\quad\text{for all }x,y
+        \qquad\Longrightarrow\qquad
+                P_x(y)=Q_y(x)\quad\text{for all }x,y.
+\]
+There is no assumption on how either player chooses a function from
+the observed stack.
+\end{definition}
+
+We consider all finite bounds \(d\) and alphabets \(V\) together. Let
+\(\kappa\) be the least value of \(\max(|I|,|J|)\) at which rigidity
+fails, if it ever fails. The continuum case in Appendix~A implies
+\(\kappa>2^{\aleph_0}\). We will need only that \(\kappa\) is uncountable.
+
+\begin{lemma}\label{lem:oneside}
+At a least failure both \(|I|\) and \(|J|\) equal \(\kappa\).
+\end{lemma}
+\begin{proof}
+Suppose \(\tau=\max(\aleph_0,|I|)<\kappa\). For each distinct upper
+function \(Q\), form the closed set
+\[
+             C_Q=\{y:(\forall x)\ P_x(y)\le Q(x)\}.
+\]
+There are at most \(\tau\) such sets and they cover \(Y\).
+We recall why there is \(T\subseteq J\) of size at most \(\tau\)
+such that every fiber over \(2^T\) is contained in one member.
+
+Start at \(T_0=\varnothing\). For each \(Q\) and each finite pattern
+\(p\) on \(T_i\) take a maximal family of finite nonempty patterns \(r\)
+off \(T_i\), with mutually disjoint domains, for which
+\([p\cup r]\cap C_Q=\varnothing\). Here \([u]\) denotes the cylinder
+of extensions of \(u\). If the family has size at most \(\tau\), add
+all its domains to \(T_{i+1}\), retaining earlier coordinates.
+Put \(T=\bigcup_{i<\omega}T_i\). If the fiber of \(w\in2^T\) lies
+in no \(C_Q\), choose for each \(Q\) a finite pattern \(p\cup r\)
+disjoint from \(C_Q\), where \(p\subseteq w\) and \(r\) is off \(T\).
+For nonempty \(r\), the family at a stage containing \(\dom p\)
+must have size greater than \(\tau\), since otherwise \(r\) contradicts
+maximality. Replace each such \(r\) in turn by an alternative avoiding
+\(T\) and all previous choices. Together with \(w\) they give a point
+outside the cover.
+
+Choose \(Q^w\) that works on each fiber and average each \(P_x\)
+over the free bits of that fiber. The resulting inequality satisfies
+the hypotheses on \(2^I\times2^T\) with a finite enlarged alphabet.
+Minimality gives equality. Since the original function is bounded
+above by its fiber average on this fiber and is continuous, it equals
+that average throughout the fiber. For each \(y\), therefore,
+\(x\mapsto P_x(y)\) is centered and continuous. Its upper bound \(Q_y\)
+has the same properties, which gives equality everywhere. Interchanging
+the two sides and changing signs proves the other case.
+\end{proof}
+
+\section{Forcing witnesses while preserving finite distributions}
+
+\begin{lemma}\label{lem:block}
+For fixed positive integers \(b,d\), there are integers \(M,h\) such
+that, for \(1\le t\le d\) and any \(M\) prescribed words
+\(v_i\in2^t\), we can produce \(M\) words \(W_i\in2^t\) from \(h\)
+fair independent bits with the following two properties.
+\begin{enumerate}
+\item Any at most \(b\) distinct output bits are independent and fair.
+\item For every input some \(i\) satisfies \(W_i=v_i\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose \(h\) large and \(M=h^2\). Pick \(tM\) independent uniform
+vectors of \(\mathbb F_2^h\). The probability that some nonempty set
+of at most \(b\) of them sums to zero is at most
+\(\sum_{j=1}^b\binom{tM}{j}2^{-h}<1\).
+Use a successful list as the rows of a linear map and group the outputs
+into words. Add an independent uniform shift to each word, choosing
+these shifts once and for all. The probability, over the shifts, that
+some input misses all its targets is bounded by
+\(2^h(1-2^{-t})^M<1\). The two estimates hold simultaneously for
+all \(1\le t\le d\) when \(h\) is sufficiently large. Fix successful
+shifts. They preserve the independence given by the linear map.
+\end{proof}
+
+A substitution will replace disjoint finite blocks of the \(Y\)-bits
+by such outputs, with disjoint sets of input bits. All other bits are
+independent inputs. We write \(Y^*\) for the image, and always average
+on it using the input bits. Each original bit is a function of at most
+\(h\) new bits. If \(b=2d\), any finite linear combination \(f\)
+of \(d\)-juntas on \(Y\) satisfies
+\begin{equation}\label{eq:norm}
+                    \mathbb E_{Y^*} f^2=\mathbb E_Y f^2 .
+\end{equation}
+Indeed each pairwise product in the expansion uses at most \(2d\) bits.
+In particular, such a combination vanishing on \(Y^*\) vanishes on \(Y\).
+
+\begin{lemma}\label{lem:witness}
+Let \(\tau\) be infinite. For each of at most \(\tau\) indices \(R\)
+let \(\mathcal W_R\) be a family of patterns on at most \(d\) bits
+of \(Y\). We may protect at most \(\tau\) specified bits from being
+used in new blocks. By a substitution with at most \(\tau\) blocks
+we can choose at most \(\tau\) patterns in total, with their indices,
+so that for all \(y\in Y^*\) and all \(R\),
+\[
+ (\exists u\in\mathcal W_R)\ u\subseteq y
+ \quad\Longrightarrow\quad
+ (\exists\text{ chosen }u\in\mathcal W_R)\ u\subseteq y .
+\]
+\end{lemma}
+\begin{proof}
+Begin with the protected bits as \(T_0\). For every finite pattern \(p\)
+on \(T_i\) and every \(R\), take a maximal family of nonempty patterns
+\(r\) off \(T_i\) with pairwise disjoint domains such that
+\(p\cup r\in\mathcal W_R\). If its size is at most \(\tau\), add all
+its domains to \(T_{i+1}\), retaining \(T_i\).
+As in Lemma~\ref{lem:oneside}, \(T=\bigcup_{i<\omega}T_i\)
+has size at most \(\tau\). Select every indexed pattern contained in \(T\).
+
+If \(p\cup r\in\mathcal W_R\) with \(p\) on \(T\) and \(r\) nonempty
+off \(T\), then there are more than \(\tau\) alternatives on pairwise
+disjoint domains off \(T\). Indeed the maximal family at a stage containing
+\(\dom p\) must have size greater than \(\tau\), and at most \(\tau\)
+members can meet \(T\). For each such pair \(R,p\) select \(M\)
+alternatives of the same positive length. We can make all their outside
+domains disjoint across the at most \(\tau\) pairs by recursion.
+Use Lemma~\ref{lem:block} on their union for that pair, ordering
+each domain arbitrarily, with the alternatives as targets. Whenever
+\(p\) holds, at least one chosen pattern now holds. This suffices for
+every pattern that uses bits off \(T\).
+\end{proof}
+

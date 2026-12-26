@@ -1,0 +1,46 @@
+# Finite trees and reinsertion
+
+Line numbers refer to [compactness.tex](v0/compactness.tex), SHA-256 AC66E34840F5B2DB83EAFFAE9E9FB55FD419D5942036B8094102E21334E5909B. The checks assume the assembly, comparison, transport, closure and integration facts of §§14–16. I found no counterexample to §§17–18 under those hypotheses.
+
+## Chronology and predensity
+
+**Lines 2907–2922, 2997–3048.** A chronological branch gives increasing cardinals and \(D_{v_i}\subseteq\operatorname{dom}v_{i+1}\subseteq D_{v_{i+1}}\). It need not give \(v_i\prec v_{i+1}\). Two successive points of order zero can be legal and cannot be reversed. At an equality crossing \(x\), each skipped \(v\) has \(D_v\subseteq\operatorname{dom}x\). For a constant index \(o_v<\xi_b=o_x\) and \(o_v<t_v\), so every value of \(v\) exceeds \(o_v\). For a row index \(o_v<t_v^+<t_x\le x(\xi_b)=o_x\). If \(x(\alpha)\ge o_x\) on a row of \(v\), then \(\alpha\ge\xi_b\), so \(v(\alpha)\ge v(\xi_b)>o_v\). This verifies precisely lines 2562–2569. Swapping the last skipped point with \(x\) leaves the condition after the two operations equal by lines 2728–2738. Iterating moves \(x\) across the skipped list without reversing a pair of skipped points. The previously selected history stays in place.
+
+**Lines 2937–2995.** At \(m_\zeta(d^+)\), every eligible earlier map has size \(<\mu\), uses standard image rows and has values below \(\mu\). Its datum has rank \(<\mu\). Taking inverse row labels gives a ground object with exactly that image. The tree tag is standard since there are fewer than \(\mu\) trees. For \(\xi_b<\zeta\) undoing the row change therefore gives \(A_0\cap F_\zeta\cap\pi^{-1}B_b\in E_{\xi_b}(d^+)\). The image of each whole address is on seed rows since \(|D_v|<\mu\). The other predecessor tests reduce to \(F_\zeta\) by lines 2632–2661. This verifies one simultaneous test at each seed.
+
+**Lines 3050–3095.** \(T_{u,b}\) was computed before hereditary thinning. Let \(B\) be the lower candidate set immediately below \(u\) in the pure suffix and \(B'\) its direct strengthening in the actual condition. For \(D=\operatorname{ran}u\subseteq D'\) and restriction \(\rho\) to \(D\), choose \(y\in B'\cap\rho^{-1}(B\cap T_{u,b})\) also satisfying lines 3061–3065. Fullness and projection give largeness at index \(c\). Membership in \(B\) gives an actual surviving predecessor \(x\), and membership in \(T_{u,b}\) gives the old successor. Both recover the same \(x\) since \(x^u\) determines its map and datum. The actual boundary extends the transported preceding boundary, so \(u[D_v]\subseteq\operatorname{dom}y\cap D\) for every skipped \(v\).
+
+For \(c=u(\xi_b)\ge\nu\) the lower seed condition is \(o_y=y(c)\) with \(c\in\operatorname{dom}y\). The seed evaluates the image row of \(c\) to \(c\). The alternative \(o_y=c\) is impossible on ground points since \(o_y<t_y^+<\nu\). For a constant index eligibility gives \(c<\nu\). Push the insertion through the last direct change. Later upper insertions were in a separate block, so one can first interchange \(x\) with \(u\), then move \(x\) across the skipped points. If there was no crossing, the current top block still has the original ceiling and length. Its index \(\xi_b\) supplies the appended equality point.
+
+## Simultaneous tests and direct decisions
+
+**Lines 3110–3144.** Use \(H(k)\) on all individual block cones, including auxiliary cones with an omitted rectangle. Direct steps create no markers. The projected problem is open since an upper extension transports a witnessing rectangle and permits reinsertion with the same \(l\). On a pure leaf transport is onto the new address domain, so the entire rectangle pulls back. There are at most \(Z_\nu^{\Delta_\nu}=Z_\nu<\mu\) possibilities. A negative record excludes encounters only for the tested \(l\).
+
+**Lines 3157–3199.** Keep a boundary-free direct chain and a separate \(c\). If the test at \(u\) returns \(g'\supseteq c\oplus u\), update to
+\[
+    c'=c\cup(g'\!\upharpoonright(\operatorname{dom}g'\setminus\operatorname{dom}u)).
+\]
+Then \(c'\oplus u=g'\), and \(c'\oplus v\) extends \(c\oplus v\) for each earlier test \(v\). Keep the entire direct upper strengthening, dropping only the boundary. For value tests this includes the change making the deciding tree predense. The ambient rectangle search stops before \(Z_\nu\) by the chain condition, since each trial was incompatible with all previously recorded improvements in that search. All recorded supports end up on the final address. Complete restriction retaining lengths gives maximality on this domain.
+
+**Lines 3201–3241.** Encode an object for \(N\) by the normal datum and partial graph alone, as in lines 2394–2400. Including \(d^*\) as a tag would invalidate the closure argument. Every used label belongs to \(N\). Both the graph and the fiber list have size \(<\mu\). Closure gives the list and \(C^0(w)\) in \(N\). Choose the witnesses in \(N\) by elementarity. Every row of the completed test belongs to \(d^*\) since its ambient domain in \(N\) has size at most \(\mu\) and \(\mu+1\subseteq N\).
+
+Use \(\beta_w\) after completing all tests for this list. For \(z\) remaining above \(u\), \(w(u)\in V_{t_z}\), hence \(\beta_{w(u)}<t_z\). At the seed closure holds because each argument in \(V_\mu\) has ground output \(<\mu\). The diagonal local terms at \(z\) therefore include the completed stage. The permanent vector extends it globally. The boundary comparison uses the whole map \(u\) and the update formula above. The diagonal base need not extend this stage on its earliest points.
+
+**Lines 3259–3336.** The prefix \(q^\xi\) with the actual earlier vector strengthens the evaluated lower block. Every \(l\le^*q^\xi\) was tested. The external \(U_\xi\) extends the current internal seed rectangle, so the cone form of the antichain lemma applies. In the positive case the successful lower, upper and rectangle comparisons need hold at only one index for the first level of the tree. In the negative case the installed prospective vectors give actual earlier guides at every seed. Thus exclusion holds for all direct lower choices as one internal assertion. Thinning only strengthens the surviving lower blocks.
+
+Normalize a purported encounter. Its terminal lower choice \(l\) is direct because the first chronological marker is the lowest new one. Restrict the terminal rectangle to the transported old rows and pull back retaining lengths. Compatibility there with a positive record lifts to an extension of the entire terminal rectangle. Pulling back on the installed domain contradicts exclusion. For a negative record the same lift yields the projected encounter with exactly \(l\) and exactly \(k\) remaining insertions. All original boundaries admit countable direct bounds, including the initial address of size \(\omega\).
+
+## Value tables
+
+**Lines 3341–3381.** Reinsertion, an ordinary decision and projection give upper density. Every preceding map has size below \(\nu=t_u\) on the old part of \(\operatorname{dom}u\), with values and datum in \(V_\nu\). There are at most \(\nu\) finite histories and \(Z_\nu\) lower choices per history. Homogenize the lower witness, pulled-back rectangle and decision together. For a later condition and a compatible leaf the two composites in lines 3360–3363 agree by transport. The actual stronger rectangle therefore lifts to a witness over the common upper refinement, even if predensity enlarged the address.
+
+**Lines 3383–3406.** Make the two projections explicit. Let \(p\) be the starting block, \(q\) the direct base after the sweep, and \(q'\le^*q\) a later direct base. For a chronological list \(b',u'\) of \(q'\), use
+\[
+ u=u'\!\upharpoonright d^q,\qquad u_0=u\!\upharpoonright d^p,\qquad
+ b_0=b'\!\upharpoonright d^p
+\]
+entry by entry. The table uses \(u,b_0\). Its lower cone starts after \(p+b_0+u_0\), its rectangle rows are \(D_u^q\), and its starting rectangle is \(R^p(u_0)\). Reading only \(u_0\) would lose the extra rows on which different tests distinguished overwrites.
+
+The upper block after \(b_0,u_0\) has the same data as after \(u_0\) alone because the last cutoff and coverage subsume the previous ones. The upper part of \(q+u\) with rectangle omitted is available over the old history even if that history has no lift to \(q\). Product decomposition over \(p+b_0+u_0\) permits reinserting a common lower refinement and a common rectangle there. Thus compatible records for this fixed \(u,b_0\) agree. Their downward closure is dense in the indicated product. A maximal antichain inside that closure labeled by the unique compatible decisions gives the name.
+
+To transfer a bound, use the contrary extension's actual lower part including any further insertions. Restrict the terminal rectangle to the transported \(D_u^q\), keeping lengths, and pull back. This gives a product strengthening of the pair forcing the bound. A compatible record has value below the bound since a common product extension forces both. Refine the lower part jointly and lift the rectangle refinement to the terminal address. Reinsertion contradicts the contrary decision. This step uses ordinary lower extensions, whereas the first-marker argument only required direct ones.

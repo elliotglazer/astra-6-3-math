@@ -1,0 +1,242 @@
+\section{Preservation and passage to all stack lengths}\label{sec:finish}
+
+Use the admissible system at \(\eta\) and force with \(\PP_\eta\).
+After it, force with
+\[
+                         F=\Fn_{<\omega}(\Theta_0,2).
+\]
+Write \(V^*\) for the resulting universe. Parameters defined by
+activated normal values are always calculated in the original ground
+at those values. Superscripts on cardinals in the forcing calculations
+refer to ground successors unless explicitly indicated.
+
+\subsection{A fixed pair of adjacent cuts}
+
+Fix \(i<\eta\). It is dense to have \(0,i,i+1\) active, so work on
+such a cone and write
+\[
+     \lambda_i=\bk_i,\qquad T=\Theta_i,\qquad L=\Theta_{i+1},
+     \qquad \gamma=T^+ .
+\]
+The normal values involved, including the one determining the domain
+of \(F\), are fixed. The factorization of Section~\ref{sec:forcing}
+gives the following product on cones, up to a dense subset.
+\begin{equation}\label{eq:adjacent}
+ \begin{gathered}
+ \AAu_{i+1}\times \mathbb U^{i+1}\times H_i
+       \times Q_i\times\bigl(\PP_i\times\dd_{b_i}(L)\bigr)\times F,\\
+ H_i=\Fn_{<\kappa_i^+}(L,\kappa_i),\qquad
+ Q_i=\Fn_{<\gamma}(L,T).
+ \end{gathered}
+\end{equation}
+Here \(\PP_i\) uses the system at \(b_i\), including \(U^i\).
+The upper system \(\AAu_{i+1}\) retains the active block
+\(f_{i+1},c_{i+1},r_{i+1}\) and the full higher data.
+In the usual split the vector at \(i+1\) belongs to the lower side.
+There is now no inactive level between \(i\) and \(i+1\), so that
+vector has no obligations. Its order \(\mathbb U^{i+1}\) is an
+independent factor. Neither \(U^i\) nor \(U^{i+1}\) is dropped.
+
+The three active components at \(i\) refer to a fixed set \(L\) of
+rows. The function in \(H_i\) extends the fixed initial function,
+including its normal entry. All rows of the other components must
+belong to its domain. This requirement is dense in the displayed
+product, by adding at most \(T\) rows. Domain nesting across the
+cuts is automatic. In particular the lower factor \(\PP_i\) can
+itself have limit length.
+
+\begin{lemma}\label{lem:shortcodes}
+Let \(M\) be the extension by the first three factors of
+\eqref{eq:adjacent}. It has no new sequences of length at most
+\(\kappa_i\) of ordinals below \(L\), and it satisfies
+\(\cf(\eta)>\kappa_i\).
+\end{lemma}
+\begin{proof}
+In \(\AAu_{i+1}\) the direct order is \(<b_{i+1}^{++}\)-closed.
+The entries of a sequence into \(L\) can be decided one at a time
+by Corollary~\ref{cor:directdecisions}, since \(L<\kappa_{i+1}\)
+is below every new critical point. This gives the assertion about
+sequences for the first factor.
+
+For a name for an ordinal below \(\eta\), use the full tree of
+Theorem~\ref{thm:prikry} for its dense decision set. There are
+strictly fewer than \(\eta\) leaves in the ground model. A node
+splitting at \(h\) has at most \(\kappa_h\) successors. Even when
+\(h\) depends on the node, each finite level has size \(<\eta\) by
+regularity of \(\eta\) in the ground. By predensity a direct
+extension confines the value to this ground set of possibilities.
+Repeat through \(\kappa_i\) many entries using direct closure.
+Their possible values together are bounded below \(\eta\), so the
+first factor forces \(\cf(\eta)>\kappa_i\).
+
+The vector order at \(i+1\) has a ground enumeration of length at most
+\(L\) and is \(<b_{i+1}^{++}\)-closed in the ground. The sequence
+assertion for the first factor keeps it closed through length
+\(\kappa_i\). Hence it preserves both conclusions. Each condition
+of \(H_i\) has a code in at most \(\kappa_i\) ordinals below \(L\).
+A sequence of at most \(\kappa_i\) such codes is still old. Thus
+the union argument for \(H_i\) still gives closure through length
+\(\kappa_i\), completing the proof.
+\end{proof}
+
+\subsection{The cardinals used in the games}
+
+In \(M\), the old \(Q_i\) is the full indicated partial-function
+forcing. It is \(<\gamma\)-closed and \(\gamma^+\)-Knaster by
+\(\gamma^{<\gamma}=\gamma\). Put
+\[
+                  \RR_i=\PP_i\times\dd_{b_i}(L)\times F .
+\]
+The product \(\PP_i\times F\) has size at most \(T\), and
+\(\dd_{b_i}(L)\) is \(\Delta(b_i)^{++}\)-Knaster, so \(\RR_i\)
+is \(\gamma\)-cc. In this use of the delta-system lemma all patterns
+and short codes have the same bounds as in the ground by
+Lemma~\ref{lem:shortcodes}. Thus \(Q_i\times\RR_i\) is
+\(\gamma^+\)-cc. Since \(\gamma^+<\kappa_i\),
+\(\kappa_i\) remains a regular cardinal. This works for every \(i\).
+
+For \(\delta<\kappa_i\), any name for a map \(\delta\to\eta\)
+in these remaining factors has its range covered by a set of at
+most \(\kappa_i\) ordinals in \(M\), using deciding antichains.
+Such a set is bounded by Lemma~\ref{lem:shortcodes}. As the
+\(\kappa_i\)'s are cofinal in \(\eta\), this proves regularity of
+\(\eta\) in \(V^*\). A nice name for a subset of \(\delta\) can
+be coded using at most \(\kappa_i\) ordinals below \(L\). Indeed
+there are at most \(\gamma\) conditions per deciding antichain and
+every condition has such a code. The codes are old by the same lemma.
+The ground equality \(L^{\kappa_i}=L\) gives
+\begin{equation}\label{eq:power}
+              (2^{|\delta|})^{V^*}\le |L|^{V^*}<\eta .
+\end{equation}
+Thus \(\eta\) is still inaccessible. If \(\alpha<\eta\) is a
+nonzero limit, \(\bk_\alpha\) remains a cardinal as the supremum
+of preserved cardinals. It is singular by its old cofinal sequence
+and strong limit by \eqref{eq:power}, taking \(i+1<\alpha\).
+This does not require preservation of the old cofinality of \(\alpha\).
+
+\begin{lemma}\label{lem:localcards}
+In \(V^*\) each \(T_{i,e}\) and \(\Theta_i\) is a regular cardinal
+and \(\Theta_i^{\lambda_i}=\Theta_i\). Before the final \(F\),
+every function \(\lambda_i\to\Theta_i\) belongs to the extension
+of \(V\) by the lower \(\PP_i\)-generic alone on the chosen cone.
+\end{lemma}
+
+\begin{proof}
+Over \(M\) force first with \(Q_i\), which adds no sequences of
+ordinals of length \(\le T\). Defer \(F\). Project
+\(\PP_i\times\dd_{b_i}(L)\) onto the components of exponent at least
+\(e\) of its top vector and of the independent rectangle product.
+The ground orders and projections still have the properties of
+Section~\ref{sec:quotient} needed here. To spell this out, the
+relevant smaller cardinals through \(T\) and their arithmetic at
+lengths \(<T\) are unchanged. Conditions of \(\PP_i\) and the
+guide forcing there have ground codes in \(T\). Rectangle conditions
+on \(L\) use at most \(\Delta(b_i)\) ordinals below \(L\). Hence
+the high product still has its closure, and the delta-system and
+pair amalgamation proofs apply unchanged. In the amalgamation the
+two ordinary conditions are old, and the common strengthening of
+the projected vectors is a member of the old order. The repaired
+pair is constructed in the ground, even if the family being thinned
+is new.
+
+The high forcing is \(<T_{i,e}\)-closed. Its quotient is
+\(T_{i,e}\)-cc by Theorem~\ref{lem:quotient}, using
+\(\lambda_i^{++}<T_{i,2}\) when \(e=2\).
+This proves regularity of every \(T_{i,e}\). With all components
+projected, the product of guides and rectangles is
+\(\Delta(b_i)^{++}\)-cc and its quotient is \(\lambda_i^{++}\)-cc.
+Both preserve the regular cardinal \(T\).
+
+In this last quotient one may drop the independent rectangle factor,
+since it has already been entirely projected. A name for a function
+\(\lambda_i\to T\) is given by deciding antichains of total size
+at most \((\lambda_i^+)^V\) of conditions in the ground \(\PP_i\),
+with ordinal labels below \(T\). Localize to a condition if needed.
+The code for this table consists of at most \((\lambda_i^+)^V\)
+ordinals below \(T\). It is old by the \(<b_i^{++}\)-closure of the
+full projection and the preceding sequence bounds. Its evaluation
+only uses the \(\PP_i\)-generic. Indeed the conditions chosen in the
+quotient are the ground \(\PP_i\) conditions of that filter, with
+their projections in the guide generic. This proves the last
+assertion. There are at most \(T^{(\lambda_i^+)^V}=T\) such codes in
+the ground. For the counting assertion with \(F\) included, leave
+this independent ccc factor in the last quotient. Its size is at most
+\(T\), it is Knaster at the required chain-condition cardinal by the
+finite delta-system lemma, and the identical count works with labels
+for \(\PP_i\times F\). Regularity is preserved by ccc as well.
+\end{proof}
+
+\subsection{The maps and the scales in the final universe}
+The generic rectangles on \(L=\Theta_{i+1}\) at \(i\) give the maps
+\(h^u_{i,e}:L\to T_{i,e}\) of Lemma~\ref{lem:limit}. Every two rows
+are eventually different and \(T_{i,e}\) stays regular. Taking the
+supremum of the separation thresholds for fewer than \(T_{i,e}\)
+pairs works even for new sets of rows.
+
+Let \(\alpha<\eta\) be a nonzero limit. In the extension by its
+lower system apply Theorem~\ref{thm:scales} with \(B=b_\alpha\).
+Here \(\Lambda_e=T_{\alpha,e}\). All functions in the relevant products
+before \(F\) are already in that lower extension by
+Lemma~\ref{lem:localcards}, since \(|\alpha|\le\bk_\alpha\) and the
+values are below \(\bk_\alpha\). More explicitly, the ground ordinal
+\(\alpha\le\bk_\alpha\) allows padding by zero. Thus cofinality of
+the scales holds up to the final Cohen forcing. A name in \(F\) for a
+function in the product has a pointwise old upper bound. At each
+coordinate take a strict bound on the countably many possible values
+of a deciding antichain, using uncountable regularity. Hence the
+scales remain cofinal. Strict increase modulo bounded sets persists
+throughout.
+
+The sequence of length \(\Theta_\alpha\) in the larger product is
+still pairwise distinct. Its members are coded by subsets of
+\(\alpha\times\bk_\alpha\). Together with Lemma~\ref{lem:localcards}
+this gives
+\[
+                         2^{\bk_\alpha}=\Theta_\alpha .
+\]
+The ladders of Section~\ref{sec:limit} can be chosen anew in \(V^*\).
+No preservation statement for a particular stationary set is needed.
+
+\subsection{The final induction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Work in \(V^*\) and fix \(n,m\). By induction on \(i<\eta\) construct
+a \(\good\) family on \(\Theta_i\) of size at most \(\Theta_i\), with
+the stronger bound \(<T_{i,2}\) at zero and at successor indices.
+
+At zero apply Lemma~\ref{lem:initial} to the last forcing \(F\).
+The finite alephs are below \(T_{0,2}\). In the split at \(0,1\),
+the lower system is empty, and the rectangle factor before \(F\) is
+\(<b_0^{++}\)-closed over the earlier factors as in
+Lemma~\ref{lem:localcards}.
+
+For \(i+1\), use \eqref{eq:adjacent} over the actual \(M\) for this
+pair. In \(M\) we have \(2^T=T^+\) and the lower \(\RR_i\) is
+\(T^+\)-cc. The inductive family on \(T\), even if obtained by a
+limit argument in \(V^*\), has a padded enumeration coded by a subset
+of \(T\times T\). The decision fact of Lemma~\ref{lem:successor}
+puts this enumeration in the \(\RR_i\)-extension, where its property
+holds by downward absoluteness. Thus the transfer applies. It gives
+a family on \(\Theta_{i+1}\) of size at most
+\[
+           |(T^{+(n+1)})^V|^{V^*}<\kappa_i<T_{i+1,2}.
+\]
+There is no need for an absolute definition of the earlier family.
+
+At a nonzero limit \(\alpha\), take the earlier successor indices
+as the cofinal family in Lemma~\ref{lem:limit}. All the required
+cardinals, maps and scales were verified above. Use exponents
+\(2,\ldots,n+1\). The lemma supplies the family at \(\alpha\)
+of size at most \(\Theta_\alpha\). This proves the induction.
+
+Finally take \(V_\eta^{V^*}\). By inaccessibility it satisfies
+\(\ZFC\). The \(\Theta_i\)'s are cofinal in \(\eta\). Every set
+of positions in this rank has cardinality at most some
+\(\Theta_i\), and restricting to a subset of the positions preserves
+the conclusion about scores. For any one such ordinal all its stacks,
+deals and strategy functions, and every finite list of the latter,
+have rank below \(\eta\). Thus the conclusion holds in the rank
+itself. The whole sequence of families indexed by \(\eta\) need
+not belong to that rank. The forcing was independent of \(n,m\),
+so the result holds simultaneously.
+\end{proof}

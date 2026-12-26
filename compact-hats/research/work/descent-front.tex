@@ -1,0 +1,37 @@
+Each of \(n\ge2\) players wears a stack of black and white hats
+indexed by a set \(K\), sees all the other stacks, and simultaneously
+guesses the colors at \(m\ge2\) distinct positions on their own stack.
+Assume \(|K|\ge m\). A player scores one point exactly when the whole
+announcement is correct. The strategy functions are arbitrary.
+
+\begin{theorem}\label{thm:new}
+In ZFC, for every \(|K|<(2^{\aleph_0})^{+\omega}\), the number of
+points the team can guarantee is at most
+\[
+                          \left\lfloor\frac{n-2}{2}\right\rfloor .
+\]
+Here the cutoff is the supremum of the finite successor cardinals of
+the continuum. For even \(n\), including the original case of four
+players, there is no size restriction.
+\end{theorem}
+
+\noindent This extends the continuum case of
+{Appendix~A of \emph{Finite hat games at every cardinal}}.
+The new step shows that a least failure of the auxiliary rigidity lemma
+would have to occur at a singular cardinal. This leaves open whether
+the remaining restriction can be removed. Under CH, the strategy in
+that paper on any fixed countably infinite subset attains this upper
+bound on every infinite stack in the stated range.
+
+\paragraph{Four players.}
+Leave one stack free and fix the other three up to bitwise
+complementation. Average over the eight orientations. At each fixed
+value of the free stack, each of the three scores at most \(1/2\) on
+average, by pairing the orientations of their own stack. The remaining
+player sees just eight views. Averaging also over the finitely many bits
+that player might predict gives expected score \(2^{-m}\). Thus for
+some choice of the free stack, the orientation average of the total
+is at most \(3/2+2^{-m}<2\). Some deal scores at most one.
+The same computation gives the even case for general \(n\), since
+\((n-1)/2+2^{-m}<n/2\).
+

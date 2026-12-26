@@ -1,0 +1,158 @@
+\section{Two local transfers by finite averaging}\label{sec:masks}
+
+We work with the fixed \(n,m\) above. This section adapts the finite
+averaging argument in \cite[Sections 4--5]{notes} to a lower forcing that
+can itself have a long history. Write \(\Fn_{<\tau}(I,J)\) for partial
+maps from \(I\) to \(J\) with domain of size \(<\tau\), ordered by extension.
+In all forcing arguments \(q\le p\) means that \(q\) is stronger.
+
+\begin{lemma}[Free labels]\label{lem:free}
+Let \(\gamma\) be infinite. On a set of at least \(\gamma^{+(r+1)}\)
+labels, assign to each \(r\)-element subset at most \(\gamma\) forbidden
+labels. There are \(r+1\) labels such that none is forbidden by the other
+\(r\).
+\end{lemma}
+\begin{proof}
+For \(r=0\) choose one label outside the given set. Otherwise take a subset
+of size \(\gamma^{+r}\) and a point outside it and all forbidden sets from
+its \(r\)-subsets. Apply induction in the subset to the rule adjoining
+that point to each input. For finitely many ordered rules one may unite
+the forbidden sets over all orders and rules.
+\end{proof}
+
+In both transfers a contrary condition fixes a list length \(l>0\).
+Choose a finite integer \(N\) so large that
+\begin{equation}\label{eq:margin}
+               nm/N<1/(l\,2^m).
+\end{equation}
+Every score belongs to \((1/l)\mathbb Z\). The least possible score
+strictly above \(c=n/2^m\) is at least \(c+1/(l\,2^m)\). Thus an average
+at most \(c+nm/N\) suffices to find one deal of score at most \(c\).
+
+\begin{lemma}[First family]\label{lem:initial}
+For an infinite cardinal \(T_0\ge\aleph_n\), forcing with
+\(\Fn_{<\omega}(T_0,2)\) gives a family on \(T_0\) of size at most
+\(\aleph_n\) having \(\good\).
+\end{lemma}
+\begin{proof}
+Fix \(\aleph_n\) disjoint copies of \(T_0\) in \(T_0\). Use the generic
+bits on each copy as one candidate stack. Suppose a condition forces a
+contrary list and discard labels touched by that condition. For each
+ordered tuple of distinct visible labels and each possible missing seat,
+read all announcements on maximal antichains. The forcing is ccc, so
+only countably many copies are touched for each tuple. Lemma~\ref{lem:free}
+with \(r=n-1,\gamma=\aleph_0\) gives one label per seat such that each
+output name on these stacks is supported off the missing seat's copy.
+Indeed an antichain lying in the subproduct on the remaining coordinates
+is maximal there below the original condition, and it reads the same name
+in the whole product.
+
+Give each seat a mask in \(N=\{0,\ldots,N-1\}\). Assign a fresh fair bit
+to every new position on a chosen copy, with a fixed overwrite allowed for
+one value of the mask of that seat. Outside the chosen copies make common
+fixed assignments. Visit the finitely many mask tuples \(z\in N^n\) in
+turn. At a tuple, run through all settings of the fair bits introduced in
+earlier rounds. For each such setting extend to decide every announcement,
+keeping all new assignments on fresh positions for subsequent settings in
+this round. New positions on copy \(j\) in this round receive those fixed
+bits as overwrites for mask \(z_j\), and independent fair bits for all other
+masks. These choices realize the decisions made for this tuple. They only
+extend the partial conditions already used at earlier tuples. After the
+last round give every as yet untouched position mentioned by any decision
+a fair bit without overwrite.
+
+Now sample the masks and fair bits independently and uniformly. Given the
+data of the other copies, each announcement for the missing seat is fixed.
+The finite deciding conditions agree off its copy in this comparison.
+At most \(m\) masks overwrite any queried bit, and otherwise the \(m\)
+queried bits are independent and fair. Thus the expected score is at most
+\(c+nm/N\). By \eqref{eq:margin} one of our finite conditions contradicts
+the original condition. The only probability space used here is finite.
+\end{proof}
+
+\begin{lemma}[Successor transfer]\label{lem:successor}
+Suppose \(T\) is an infinite cardinal, \(\gamma=T^+=2^T\),
+\(A=\gamma^{+n}\), and \(L\) an ordinal of size at least \(A\). Let
+\(\RR\) be \(\gamma\)-cc and let
+\[
+                     \QQ=\Fn_{<\gamma}(L,T)
+\]
+be taken in the ground model. In an \(\RR\times\QQ\) extension, if there
+is a \(\good\) family on \(T\) enumerated in length \(T\), there is one on
+\(L\) enumerated in length at most \(A\). The assertion holds on product
+cones.
+\end{lemma}
+\begin{proof}
+The following decision fact also handles the order of the two generics.
+For any one name for a ground value below \((p,q)\), strengthen \(q\)
+alone to identify it with an \(\RR\)-name below \(p\). Choose a condition
+below \(p\) incompatible with all earlier recorded lower conditions if
+possible. Strengthen it and the current top condition to decide the name.
+Record the strengthened lower condition and its decision. Take unions
+in the top at limits. This process stops before \(\gamma\) by the chain
+condition of \(\RR\), and the resulting maximal antichain below \(p\)
+gives the name. The fact can be applied successively to \(T\) many outputs
+by regularity and closure.
+
+In particular there is no new subset of \(T\times T\) over the lower
+extension. An enumeration witnessing the hypothesis is therefore already
+in that extension. Property \(\good\) for this enumeration holds there
+by downward absoluteness. Localizing in the lower forcing, take
+\(\RR\)-names \(w_\xi\), \(\xi<T\), for the family \(W\), with
+repetitions if needed.
+
+Fix pairwise disjoint images \(B_a=e_a[L]\) of injections \(e_a:L\to L\)
+for \(a<A\). For a top cone we may avoid its prescribed domain. If \(g\)
+is the generic top function, take as candidate family
+\[
+                    W'=\{w\circ g\circ e_a:w\in W,\ a<A\}.
+\]
+Suppose \((p,q)\) forces a contrary list. Since \(\gamma^{<\gamma}=\gamma\),
+the generalized delta-system lemma gives \(\gamma^+\)-Knaster for \(\QQ\).
+Thus the product is \(\gamma^+\)-cc. For each tuple of \(n-1\) distinct
+labels, read all outputs on the corresponding visible stacks by maximal
+antichains, including all choices of visible indices \(<T\), orders and
+seats. These antichains use at most \(\gamma\) top coordinates altogether
+per tuple. Discard labels meeting \(\dom q\). Lemma~\ref{lem:free} yields
+labels \(a_j\), \(j<n\), such that the output for \(j\) is supported off
+\(B_{a_j}\) in its top coordinate.
+
+We construct a top condition \(q_z\) for every \(z\in N^n\). They agree
+off the chosen copies. On each copy \(j\), position \(u\) denotes coordinate
+\(e_{a_j}(u)\). Its default address is \(d_j(u)\) for a common partial
+injection \(d_j:L\rightharpoonup T\). One exceptional mask of seat \(j\)
+may overwrite that address by a fixed alternative.
+
+Visit each tuple \(z\) once, always retaining all earlier assignments.
+Apply the decision fact to its current condition for all announcements
+and all choices of visible indices, at most \(T\) outputs. Keep all new
+assignments off the copies in common. On each chosen copy \(j\), record
+every new assignment as an overwrite for \(z_j\), and assign distinct
+new default addresses. To allow \(T\) new positions even in one round,
+partition \(T\) beforehand into \(N^n+1\) sets of size \(T\) and use the
+part for the current round. The assignments obtained for this tuple are
+exactly the decisions just made, and the new assignments at every other
+tuple extend the previous conditions there. At the end, collect all
+positions occurring in any of the recorded lower antichain decisions.
+There are at most \(T\) of them. For as yet unassigned positions use the
+last reserved part for distinct default addresses, without overwrites.
+
+Fix \(j\), visible indices and all other masks. The lower output names for
+seat \(j\) are forced equal below \(p\) as \(z_j\) varies. Indeed each
+decision projects to the common top restriction off \(B_{a_j}\) by
+the supported reading. Any contrary extension there could be combined
+with the omitted part of \(q_z\).
+
+In the lower extension, use the least index for each stack in \(W\).
+For every tuple and every list member, run its lower output name on the
+visible indices and apply \(d_j\) to the positions announced for \(j\).
+This yields \(lN^n\) strategies on \(W\) with distinct queried positions.
+Use \(\good\) to obtain one underlying deal with average score at most
+\(c\). For these fixed stacks, each guess with all other masks fixed is
+independent of the hidden mask. At most \(m\) values of that mask change
+any queried address. Thus using the actual top addresses in place of
+the defaults raises the average by at most \(nm/N\). By
+\eqref{eq:margin} some tuple gives score at most \(c\) on the original
+list. A lower strengthening can decide the indices and this tuple.
+Combining it with \(q_z\) gives the contradiction.
+\end{proof}

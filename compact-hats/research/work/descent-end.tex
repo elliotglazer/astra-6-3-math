@@ -1,0 +1,45 @@
+\section{Returning to the hats}
+
+\begin{proof}[Proof of Theorem~\ref{thm:new} for odd teams]
+By the continuum case and Proposition~\ref{prop:reg}, rigidity holds
+through all finite successors of the continuum, since every infinite
+successor cardinal is regular in ZFC.
+
+Write \(n=2k+1\). Truncate each prediction to its first two positions,
+which can only help. Suppose the players can guarantee \(k\) successes.
+Fix all the stacks except those of players \(A\) and \(B\), denoted
+by \(y\) and \(x\), respectively. Put \(L=2^{n-2}\).
+Count successes among the \(2L\) deals formed by independently
+complementing any stacks other than \(A\)'s. Each of the \(n-2\)
+players outside the pair has at most \(L\) successes, so
+\[
+                          N_A+N_B\ge 2kL-(n-2)L=L.
+\]
+Each of the \(2L\) predictions by \(A\) has probability \(1/4\)
+over \(y\). For \(B\), group the deals into \(L\) pairs differing only
+in the orientation of \(x\). There is exactly one success in a pair
+if the parity of the two bits is predicted correctly, and none
+otherwise. Its expected contribution over \(x\) is \(1/2\).
+Consequently
+\[
+                    P_x(y)=L/2-N_A\le N_B-L/2=Q_y(x)
+\]
+is an inequality of centered functions. They use at most \(4L\) bits
+each and take values in a finite set. Rigidity gives equality everywhere.
+
+Every player outside the pair must therefore score exactly \(L\)
+times, for every original choice of stacks. Fix the others' stacks and
+choose this player's two indicated bits on the uncomplemented view to
+have parity opposite to the announced one. That view and the deal
+with just this player's own stack complemented both fail, leaving at
+most \(L-1\) successes. This is the required contradiction.
+\end{proof}
+
+\paragraph{The remaining case.}
+The regularity step bounds the union of the domains of the selected
+decisions. At a singular cardinal, fewer than \(\kappa\) domains,
+each of size below \(\kappa\), can together have size \(\kappa\).
+The argument above gives no counterexample there. The earlier
+unrestricted result for \(m\ge n-1\) also continues to apply.
+\end{document}
+

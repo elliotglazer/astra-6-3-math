@@ -1,0 +1,415 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={How many hats are needed?},pdfsubject={A cardinal reduction for the sharp upper bound on finite teams}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}How many hats are needed?}
+\fancyhead[R]{\small\sffamily\color{quiet}Research draft\quad 18 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\AAu}{\mathbb A}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\ED}{\mathrm{ED}}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\op}{\mathbin{\oplus}}
+\newcommand{\dir}{\leq^{*}}
+\newcommand{\bd}{<_{\rm bd}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\good}{\mathsf{D}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH NOTE\hfill 18 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}How many hats are needed?\par}
+\vspace{4pt}
+\noindent{\large\color{quiet}Extending the sharp upper bound beyond the continuum\par}
+\medskip
+
+Each of \(n\ge2\) players wears a stack of black and white hats
+indexed by a set \(K\), sees all the other stacks, and simultaneously
+guesses the colors at \(m\ge2\) distinct positions on their own stack.
+Assume \(|K|\ge m\). A player scores one point exactly when the whole
+announcement is correct. The strategy functions are arbitrary.
+
+\begin{theorem}\label{thm:new}
+In ZFC, for every \(|K|<(2^{\aleph_0})^{+\omega}\), the number of
+points the team can guarantee is at most
+\[
+                          \left\lfloor\frac{n-2}{2}\right\rfloor .
+\]
+Here the cutoff is the supremum of the finite successor cardinals of
+the continuum. For even \(n\), including the original case of four
+players, there is no size restriction.
+\end{theorem}
+
+\noindent This extends the continuum case of
+{Appendix~A of \emph{Finite hat games at every cardinal}}.
+The new step shows that a least failure of the auxiliary rigidity lemma
+would have to occur at a singular cardinal. This leaves open whether
+the remaining restriction can be removed. Under CH, the strategy in
+that paper on any fixed countably infinite subset attains this upper
+bound on every infinite stack in the stated range.
+
+\paragraph{Four players.}
+Leave one stack free and fix the other three up to bitwise
+complementation. Average over the eight orientations. At each fixed
+value of the free stack, each of the three scores at most \(1/2\) on
+average, by pairing the orientations of their own stack. The remaining
+player sees just eight views. Averaging also over the finitely many bits
+that player might predict gives expected score \(2^{-m}\). Thus for
+some choice of the free stack, the orientation average of the total
+is at most \(3/2+2^{-m}<2\). Some deal scores at most one.
+The same computation gives the even case for general \(n\), since
+\((n-1)/2+2^{-m}<n/2\).
+
+
+
+\section{The two families of functions}
+
+For a set \(I\) write \(2^I\) for the set of bit assignments with its
+product topology. Only fair averages of functions of finitely many bits
+will be needed in the descent. A \emph{\(d\)-junta} is a function
+determined by at most \(d\) bits, and a \emph{centered} function has fair
+average zero. We take the support to be the set of essential bits.
+
+\begin{definition}
+For \(X=2^I\), \(Y=2^J\), the rigidity assertion is the following.
+Let \(d\) be a positive integer and \(V\subseteq\mathbb R\) finite.
+Suppose that for each \(x\in X\) and each \(y\in Y\) we have, respectively,
+centered \(d\)-juntas \(P_x:Y\to V\) and \(Q_y:X\to V\). Then
+\[
+                P_x(y)\le Q_y(x)\quad\text{for all }x,y
+        \qquad\Longrightarrow\qquad
+                P_x(y)=Q_y(x)\quad\text{for all }x,y.
+\]
+There is no assumption on how either player chooses a function from
+the observed stack.
+\end{definition}
+
+We consider all finite bounds \(d\) and alphabets \(V\) together. Let
+\(\kappa\) be the least value of \(\max(|I|,|J|)\) at which rigidity
+fails, if it ever fails. The continuum case in Appendix~A implies
+\(\kappa>2^{\aleph_0}\). We will need only that \(\kappa\) is uncountable.
+
+\begin{lemma}\label{lem:oneside}
+At a least failure both \(|I|\) and \(|J|\) equal \(\kappa\).
+\end{lemma}
+\begin{proof}
+Suppose \(\tau=\max(\aleph_0,|I|)<\kappa\). For each distinct upper
+function \(Q\), form the closed set
+\[
+             C_Q=\{y:(\forall x)\ P_x(y)\le Q(x)\}.
+\]
+There are at most \(\tau\) such sets and they cover \(Y\).
+We recall why there is \(T\subseteq J\) of size at most \(\tau\)
+such that every fiber over \(2^T\) is contained in one member.
+
+Start at \(T_0=\varnothing\). For each \(Q\) and each finite pattern
+\(p\) on \(T_i\) take a maximal family of finite nonempty patterns \(r\)
+off \(T_i\), with mutually disjoint domains, for which
+\([p\cup r]\cap C_Q=\varnothing\). Here \([u]\) denotes the cylinder
+of extensions of \(u\). If the family has size at most \(\tau\), add
+all its domains to \(T_{i+1}\), retaining earlier coordinates.
+Put \(T=\bigcup_{i<\omega}T_i\). If the fiber of \(w\in2^T\) lies
+in no \(C_Q\), choose for each \(Q\) a finite pattern \(p\cup r\)
+disjoint from \(C_Q\), where \(p\subseteq w\) and \(r\) is off \(T\).
+For nonempty \(r\), the family at a stage containing \(\dom p\)
+must have size greater than \(\tau\), since otherwise \(r\) contradicts
+maximality. Replace each such \(r\) in turn by an alternative avoiding
+\(T\) and all previous choices. Together with \(w\) they give a point
+outside the cover.
+
+Choose \(Q^w\) that works on each fiber and average each \(P_x\)
+over the free bits of that fiber. The resulting inequality satisfies
+the hypotheses on \(2^I\times2^T\) with a finite enlarged alphabet.
+Minimality gives equality. Since the original function is bounded
+above by its fiber average on this fiber and is continuous, it equals
+that average throughout the fiber. For each \(y\), therefore,
+\(x\mapsto P_x(y)\) is centered and continuous. Its upper bound \(Q_y\)
+has the same properties, which gives equality everywhere. Interchanging
+the two sides and changing signs proves the other case.
+\end{proof}
+
+\section{Forcing witnesses while preserving finite distributions}
+
+\begin{lemma}\label{lem:block}
+For fixed positive integers \(b,d\), there are integers \(M,h\) such
+that, for \(1\le t\le d\) and any \(M\) prescribed words
+\(v_i\in2^t\), we can produce \(M\) words \(W_i\in2^t\) from \(h\)
+fair independent bits with the following two properties.
+\begin{enumerate}
+\item Any at most \(b\) distinct output bits are independent and fair.
+\item For every input some \(i\) satisfies \(W_i=v_i\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose \(h\) large and \(M=h^2\). Pick \(tM\) independent uniform
+vectors of \(\mathbb F_2^h\). The probability that some nonempty set
+of at most \(b\) of them sums to zero is at most
+\(\sum_{j=1}^b\binom{tM}{j}2^{-h}<1\).
+Use a successful list as the rows of a linear map and group the outputs
+into words. Add an independent uniform shift to each word, choosing
+these shifts once and for all. The probability, over the shifts, that
+some input misses all its targets is bounded by
+\(2^h(1-2^{-t})^M<1\). The two estimates hold simultaneously for
+all \(1\le t\le d\) when \(h\) is sufficiently large. Fix successful
+shifts. They preserve the independence given by the linear map.
+\end{proof}
+
+A substitution will replace disjoint finite blocks of the \(Y\)-bits
+by such outputs, with disjoint sets of input bits. All other bits are
+independent inputs. We write \(Y^*\) for the image, and always average
+on it using the input bits. Each original bit is a function of at most
+\(h\) new bits. If \(b=2d\), any finite linear combination \(f\)
+of \(d\)-juntas on \(Y\) satisfies
+\begin{equation}\label{eq:norm}
+                    \mathbb E_{Y^*} f^2=\mathbb E_Y f^2 .
+\end{equation}
+Indeed each pairwise product in the expansion uses at most \(2d\) bits.
+In particular, such a combination vanishing on \(Y^*\) vanishes on \(Y\).
+
+\begin{lemma}\label{lem:witness}
+Let \(\tau\) be infinite. For each of at most \(\tau\) indices \(R\)
+let \(\mathcal W_R\) be a family of patterns on at most \(d\) bits
+of \(Y\). We may protect at most \(\tau\) specified bits from being
+used in new blocks. By a substitution with at most \(\tau\) blocks
+we can choose at most \(\tau\) patterns in total, with their indices,
+so that for all \(y\in Y^*\) and all \(R\),
+\[
+ (\exists u\in\mathcal W_R)\ u\subseteq y
+ \quad\Longrightarrow\quad
+ (\exists\text{ chosen }u\in\mathcal W_R)\ u\subseteq y .
+\]
+\end{lemma}
+\begin{proof}
+Begin with the protected bits as \(T_0\). For every finite pattern \(p\)
+on \(T_i\) and every \(R\), take a maximal family of nonempty patterns
+\(r\) off \(T_i\) with pairwise disjoint domains such that
+\(p\cup r\in\mathcal W_R\). If its size is at most \(\tau\), add all
+its domains to \(T_{i+1}\), retaining \(T_i\).
+As in Lemma~\ref{lem:oneside}, \(T=\bigcup_{i<\omega}T_i\)
+has size at most \(\tau\). Select every indexed pattern contained in \(T\).
+
+If \(p\cup r\in\mathcal W_R\) with \(p\) on \(T\) and \(r\) nonempty
+off \(T\), then there are more than \(\tau\) alternatives on pairwise
+disjoint domains off \(T\). Indeed the maximal family at a stage containing
+\(\dom p\) must have size greater than \(\tau\), and at most \(\tau\)
+members can meet \(T\). For each such pair \(R,p\) select \(M\)
+alternatives of the same positive length. We can make all their outside
+domains disjoint across the at most \(\tau\) pairs by recursion.
+Use Lemma~\ref{lem:block} on their union for that pair, ordering
+each domain arbitrarily, with the alternatives as targets. Whenever
+\(p\) holds, at least one chosen pattern now holds. This suffices for
+every pattern that uses bits off \(T\).
+\end{proof}
+
+
+
+\section{Descent at a regular cardinal}
+
+\begin{proposition}\label{prop:reg}
+The least cardinal \(\kappa\) of a counterexample cannot be regular.
+\end{proposition}
+\begin{proof}
+Suppose \(\kappa\) is regular and take a counterexample of size
+\(\kappa\). A \emph{decision} is a pair \((c,P)\) where \(c\) prescribes
+fewer than \(\kappa\) bits of \(X\), \(P\) is a centered \(d\)-junta
+on \(Y\) with values in \(V\), and
+\begin{equation}\label{eq:decide}
+                 P(y)\le Q_y(x)\qquad(y\in Y,\ x\in[c]).
+\end{equation}
+Every assignment on fewer than \(\kappa\) bits has an extension to a
+decision. For each candidate \(P\), the set of \(x\)'s on which it
+works for all \(y\) is closed. These at most \(\kappa\) closed sets
+cover \(X\), since \(P_x\) works at \(x\). Go through them in order
+of their initial ordinal. If the current cylinder is contained in the
+next closed set, stop. Otherwise extend by finitely many bits so as
+to avoid it, using openness of the complement. At each step fewer than
+\(\kappa\) bits have been specified. If the recursion never stopped,
+any completion of the union would be outside the cover.
+
+For any candidate upper \(R\), call \(y\) bad for \(R\) when some
+decision \((c,P)\) satisfies
+\begin{equation}\label{eq:bad}
+                       P(y)>\min_{x\in[c]}R(x).
+\end{equation}
+Each failure is witnessed by the pattern of \(y\) on \(\supp P\).
+Attach one witnessing decision to each such pattern for each \(R\).
+
+Fix any finite list \(y_1,\ldots,y_\ell\) of original points.
+Let \(S_0\subseteq I\) contain the supports of all \(Q_{y_i}\)
+and be finite. We construct increasing sets
+\(S_0\subseteq \cdots\subseteq S_{d+1}\) of size less than \(\kappa\).
+At stage \(j\le d\) consider all candidates \(R\) supported in \(S_j\)
+with at most \(d\) essential bits and with tables obtained by averaging
+some of the bits of an allowed upper table. There are at most
+\(\max(\aleph_0,|S_j|)\) candidates. Apply Lemma~\ref{lem:witness}
+to their failure patterns with \(b=2d\), protecting every bit used
+in earlier blocks. Take \(\tau<\kappa\) large enough to bound the
+number of candidates, the number of protected bits, and \(\aleph_0\).
+Adjoin to \(S_j\) all domains of the selected decisions to obtain
+\(S_{j+1}\). Here regularity ensures that \(|S_{j+1}|<\kappa\).
+
+On the final image \(Y^*\), consider any \(y\). Some \(j\le d\)
+satisfies
+\[
+                  \supp Q_y\cap(S_{j+1}\setminus S_j)=\varnothing,
+\]
+since the \(d+1\) differences are disjoint. Write \(R_y\) for the
+average of \(Q_y\) over all bits off \(S_j\). Then \(y\) is not bad
+for \(R_y\). Otherwise a selected decision \((c,P)\) witnesses
+\eqref{eq:bad} and \(\dom c\subseteq S_{j+1}\).
+Take a minimizing assignment on \(S_j\) compatible with \(c\) and
+extend according to \(c\). The remaining bits used by \(Q_y\) are all
+free. Averaging \eqref{eq:decide} over them contradicts \eqref{eq:bad}.
+
+Put \(S=S_{d+1}\). For every \(p\in2^S\) choose a decision extending
+\(p\), and write \(P^p\) for its lower function. Since \(y\) is not
+bad for \(R_y\), we have
+\[
+                  P^p(y)\le R_y(p)\qquad(p\in 2^S,\ y\in Y^*).
+\]
+On the input cube for \(Y^*\), the left side is centered and uses at
+most \(hd\) bits. The right side is centered in \(p\) and has values in
+a fixed finite set. Since \(|S|<\kappa\), minimality together with
+Lemma~\ref{lem:oneside} gives
+\begin{equation}\label{eq:small}
+                  P^p(y)=R_y(p)\qquad(p\in 2^S,\ y\in Y^*).
+\end{equation}
+
+\paragraph{Lifting the conclusion.}
+We show that only a bounded number of distinct functions \(P^p\)
+occur, with a bound depending only on \(d,V\). Fix any nonempty finite
+list of inputs \(p\). Partition \(S\) by the vectors of bit values
+on this list. For each assignment \(z\) of one bit per cell, let
+\(p_z\) be the assignment constant with that bit on each cell.
+This includes all listed inputs. The function
+\[
+                            G(z,y)=P^{p_z}(y)
+\]
+depends on finitely many bits in both variables jointly.
+For \(y\in Y^*\) its Walsh degree in \(z\) is at most \(d\)
+by \eqref{eq:small}. Each coefficient in \(z\) is a finite linear
+combination of \(d\)-juntas in \(y\), so \eqref{eq:norm} shows
+that the coefficients of degree above \(d\) vanish for every \(y\).
+The degree in \(y\) is at most \(d\) as well. Thus \(G\) has total
+degree at most \(2d\).
+
+For completeness, any function of a finite cube into \(V\) of degree
+at most \(D\) has at most \(N=N(D,V)\) essential bits.
+Assume \(|V|\ge2\), with minimum positive separation \(\delta\)
+and maximum absolute value \(B\). For each essential bit the
+half-difference of the two sections is a nonzero polynomial of degree
+at most \(D-1\). It is nonzero on at least a fraction \(2^{1-D}\)
+of the cube, by taking a maximal-degree monomial and varying its
+bits with all others fixed. There it has magnitude at least \(\delta/2\).
+The sum of the squared \(L^2\) norms of the half-differences equals
+\(\sum_A |A|\widehat G(A)^2\le DB^2\) by orthogonality. This gives
+the asserted bound. The one-value case is immediate.
+
+Taking \(D=2d\), every finite list of \(p\)'s gives at most \(2^N\)
+distinct \(P^p\)'s, and hence so does the whole family. By
+\eqref{eq:norm}, distinct functions remain distinct on \(Y^*\).
+Pick finitely many points of \(Y^*\) distinguishing them. By
+\eqref{eq:small}, the choice \(p\mapsto P^p\) is determined by
+the union of the supports of the \(R_y\)'s at these points.
+Thus \(\mathbb E_p P^p\) is a finite linear combination of \(d\)-juntas
+on \(Y\). It vanishes on \(Y^*\) by centering of the \(R_y\)'s,
+so \eqref{eq:norm} makes it zero on \(Y\).
+
+Now each original \(Q_{y_i}\) is supported on \(S_0\subseteq S\).
+By the decision inequality \(P^p(y_i)\le Q_{y_i}(p)\) for every
+\(p\). Both sides depend on finitely many bits of \(p\) and are
+centered, so equality holds. The union of the supports of all \(P^p\)
+has size at most \(d\,2^N\), giving at most \(2^{d\,2^N}\) distinct
+\(Q_{y_i}\)'s. The original list was arbitrary. Hence all the \(Q_y\)'s
+together use just a finite set \(A\subseteq I\) of bits.
+
+Finally, fix \(x\) off \(A\) and average the original inequality over
+the bits on \(A\). The right side averages to zero for each \(y\).
+The left average is a centered continuous function of \(y\) bounded
+above by zero, so it vanishes everywhere. All finitely many inequalities
+in this average are equalities. This contradicts the counterexample.
+\end{proof}
+
+
+
+\section{Returning to the hats}
+
+\begin{proof}[Proof of Theorem~\ref{thm:new} for odd teams]
+By the continuum case and Proposition~\ref{prop:reg}, rigidity holds
+through all finite successors of the continuum, since every infinite
+successor cardinal is regular in ZFC.
+
+Write \(n=2k+1\). Truncate each prediction to its first two positions,
+which can only help. Suppose the players can guarantee \(k\) successes.
+Fix all the stacks except those of players \(A\) and \(B\), denoted
+by \(y\) and \(x\), respectively. Put \(L=2^{n-2}\).
+Count successes among the \(2L\) deals formed by independently
+complementing any stacks other than \(A\)'s. Each of the \(n-2\)
+players outside the pair has at most \(L\) successes, so
+\[
+                          N_A+N_B\ge 2kL-(n-2)L=L.
+\]
+Each of the \(2L\) predictions by \(A\) has probability \(1/4\)
+over \(y\). For \(B\), group the deals into \(L\) pairs differing only
+in the orientation of \(x\). There is exactly one success in a pair
+if the parity of the two bits is predicted correctly, and none
+otherwise. Its expected contribution over \(x\) is \(1/2\).
+Consequently
+\[
+                    P_x(y)=L/2-N_A\le N_B-L/2=Q_y(x)
+\]
+is an inequality of centered functions. They use at most \(4L\) bits
+each and take values in a finite set. Rigidity gives equality everywhere.
+
+Every player outside the pair must therefore score exactly \(L\)
+times, for every original choice of stacks. Fix the others' stacks and
+choose this player's two indicated bits on the uncomplemented view to
+have parity opposite to the announced one. That view and the deal
+with just this player's own stack complemented both fail, leaving at
+most \(L-1\) successes. This is the required contradiction.
+\end{proof}
+
+\paragraph{The remaining case.}
+The regularity step bounds the union of the domains of the selected
+decisions. At a singular cardinal, fewer than \(\kappa\) domains,
+each of size below \(\kappa\), can together have size \(\kappa\).
+The argument above gives no counterexample there. The earlier
+unrestricted result for \(m\ge n-1\) also continues to apply.
+\end{document}
+
+
+

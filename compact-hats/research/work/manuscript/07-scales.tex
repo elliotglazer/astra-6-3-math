@@ -1,0 +1,228 @@
+\section{Separate scales modulo the bounded ideal}\label{sec:scales}
+
+Fix an admissible system of nonzero limit length \(\alpha\) with
+\(B>\lambda=\bk_\alpha\). This is the case needed at a proper limit cut.
+In the \(\PP_\alpha\) extension the normal value at every \(i<\alpha\)
+is fixed by activating that point, a dense requirement. Write
+\[
+ T_{i,e}=(b_i^{+e})^V,\qquad \Theta_i=(\Theta(b_i))^V,\qquad
+                   \Lambda_e=(B^{+e})^V\quad(2\le e<\omega).
+\]
+These are ground ordinals at the indicated parameters.
+The cardinal checks for the final model are in
+Section~\ref{sec:finish}.
+
+\begin{theorem}\label{thm:scales}
+For each finite \(e\ge2\) the extension has a \(\bd\)-increasing,
+cofinal sequence of length \(\Lambda_e\) in
+\(\prod_{i<\alpha} T_{i,e}\). It also has a strictly
+\(\bd\)-increasing sequence of length \(\Theta(B)\) in
+\(\prod_{i<\alpha}\Theta_i\).
+\end{theorem}
+
+\subsection{Reading a column}
+For \(\xi<\Theta(B)\), choose a condition \(p_\xi\) in the generic
+containing row \(\xi\) in every domain on a final segment above its
+active set. This is possible by direct density of domain extension.
+At each such \(i\), read the value at a stronger condition activating
+\(i\). Start at \(\xi\), apply the current active functions at the
+new higher cuts in decreasing order, then apply the active \(f_i\).
+This transports the old column to \(i\). Equivalently, in normal form,
+when inserting \(i\) at \(\mu\) one reads
+\((f_i^{p_\xi}\op\mu)(\xi)\) and subsequent higher points merely
+relabel its row. Points at smaller indices leave the function at \(i\)
+unchanged. The interchange and direct comparison of
+Lemma~\ref{lem:normalform} show that stronger conditions do not change
+the reading. Generic directedness gives a well-defined value.
+For another starting condition containing the column, compare at a
+common extension above its last active index. The two readings agree
+thereafter. For a product in the theorem put zero at earlier indices
+and whenever the value falls outside the indicated factor.
+
+For \(\xi<\zeta<\Lambda_e\), take a common starting condition and thin
+all sufficiently late point sets to contain both columns in each
+object domain and satisfy
+\[
+                     \mu(\xi)<\mu(\zeta)<s_i(\mu(\kappa_i))^{+e}.
+\]
+The seed witnesses these requirements, since it sends
+\(j_i(\xi),j_i(\zeta)\) to \(\xi,\zeta\) and the projected parameter
+back to \(B\). They can be imposed above the active set of any given
+extension by upward thinning. They persist in the column readings
+by normal form. This proves strict increase modulo bounded sets.
+The identical argument with the projected endpoint in place of its
+\(e\)-th cardinal gives the sequence of length \(\Theta(B)\).
+
+\subsection{A lower name for one value}
+Fix finite \(e\ge2\), a name \(\dot g\) for a member of
+\(\prod_{i<\alpha}T_{i,e}\), and a condition \(p\) forcing this.
+The next step isolates the chain-condition argument from the
+Prikry argument. In particular we will allow \emph{arbitrary} lower
+extensions in the decision process.
+
+\begin{lemma}\label{lem:lowername}
+Let \(i\) be above the active set of \(p\). There is a direct
+strengthening \(q\) as in Lemma~\ref{lem:sweep} with the following
+property. For each \(\mu\in A_i^q\), write
+\[
+ \begin{gathered}
+  \nu=\mu(\kappa_i),\quad b=s_i(\nu),\quad T=\Theta(b),\quad
+  \tau=b^{+e},\quad d^*=d_i^q,\\
+  t_0=(q+\mu)_{<i},\qquad r_0=R_i^q(\mu),\qquad
+  u_\mu=(f_i^q\op\mu,C_i^q(\nu),w^q).
+ \end{gathered}
+\]
+Here \(w^q\) is the standalone higher tuple and the upper part \(u_\mu\)
+omits the active rectangle. Write \(\LL\) for the projected forcing
+below \(i\), including its new top vector. On the cone below
+\((t_0,r_0)\) in \(\LL\times\dd_b(d^*)\) there is a name for an
+ordinal below \(\tau\) whose pullback via Lemma~\ref{lem:rowprojection}
+is \(\dot g(i)\) below \(q+\mu\).
+\end{lemma}
+
+\begin{proof}
+We give the change to the sweep in Lemma~\ref{lem:sweep}.
+At a single trial allow any \(t\le t_0\), including extra lower
+activations, and any rectangle \(r\le r_0\) on the ambient rows.
+As in that lemma first include its rows in the current \(f_i\)-domain.
+In the upper system with the rectangle omitted, ask for conditions
+\(v\) for which there are
+\[
+ t'\le t,\quad r'\le\pi_{u,v}r\text{ on }d_i(v),\quad \gamma<\tau
+ \quad\text{with}\quad
+ \operatorname{ins}(t',v,r')\Vdash\dot g(i)=\gamma .
+\]
+This is open dense below the current upper tuple \(u\) with its
+overwrite. Given an upper strengthening, reinsert \(t\) and the
+transport of \(r\), decide the value by any further extension of the
+combined condition, and project to its upper part. The witnesses to
+openness transport under any further upper extension.
+
+Use Theorem~\ref{thm:prikry} for this dense set. On the terminal
+conditions homogenize \(t'\), the pulled-back \(r'\) and the ordinal
+\(\gamma\) together. There are at most \(\kappa_i\) choices, since
+\(|\LL|\le T<\kappa_i\) and the rectangles pull back to the domain
+at the directly strengthened upper base. All further critical points
+are larger. Thus reinserting the common \(t',r'\) at the strengthened
+upper base forces this value. Indeed, the fully compatible upper tree
+remains fully compatible after reinsertion. Its higher object sets
+are unchanged. Its leaves are predense even when a further extension
+adds lower points.
+
+For each \(t\) build a maximal antichain of trial improvements in the
+rectangle order below \(r_0\), recording the stronger \(t'\) and
+\(\gamma\) with each improved rectangle. The number of trials per
+normal value is at most \(T\) in cardinality. Every trial is positive
+and all use the current common normal address. The elementary submodel
+argument of Lemma~\ref{lem:sweep} applies verbatim to these dense
+requirements on the pre-overwrite pair. In particular it supplies
+\(d^*=N\cap\Theta(B)\), puts all the recorded rows in \(d^*\), and
+leaves a common upper tuple with one address per normal value.
+Reattach as in Lemma~\ref{lem:glue}, retaining the original prospective
+lower vectors and original rectangles by pullback.
+
+Now for any pair \(t,r\) below \(t_0,r_0\) on the fixed domain \(d^*\),
+choose a compatible entry of the antichain for this \(t\), strengthen
+\(r\) to extend that entry, and use its recorded \(t'\).
+Thus there is a dense set of pairs giving decisions with the common
+upper tuple. Compatible pairs have the same recorded value by
+simultaneous reinsertion. They define the desired name.
+For clarity, if a still later activation moves the rows and a direct
+extension adds others, restrict its rectangle to the transported
+\(d^*\), retaining the lengths, and pull it back to \(d^*\).
+A stronger deciding pair lifts on those rows by complete projection
+to subrows, and its lower part inserts independently.
+This proves the pullback assertion on the full cone.
+\end{proof}
+
+\subsection{Bounding the name by changing only high components}
+
+\begin{lemma}\label{lem:highbound}
+In the notation of Lemma~\ref{lem:lowername}, project
+\(\LL\times\dd_b(d^*)\) to the components with indices \(d\ge e\)
+of its top guide vector and of its separate rectangle product.
+Below the projected starting condition, a dense set of these high
+conditions forces an ordinal bound strictly below \(\tau\) on the name
+in that lemma, uniformly over the quotient.
+\end{lemma}
+\begin{proof}
+The high forcing is \(<\tau\)-closed, so \(\tau\) remains regular
+there. In its extension the quotient is \(\tau\)-cc by
+Theorem~\ref{lem:quotient}, using \(\bk_i<b\) at \(e=2\).
+A maximal antichain in the quotient deciding the value therefore gives
+a strict bound still below \(\tau\). Strengthen any high condition
+to decide such a bound. The lift is obtained simply by strengthening
+the high components of the two top factors.
+\end{proof}
+
+\begin{proof}[Proof of cofinality in Theorem~\ref{thm:scales}]
+Process the indices above the active set of \(p\) in increasing order.
+At \(i\) apply Lemma~\ref{lem:lowername} to the current condition and
+make the bound selection described next, before proceeding to \(i+1\).
+
+Use the saved lower names and high dense sets of
+Lemma~\ref{lem:highbound} at \(m_i(d^*)\) inside \(M_i\).
+Here the two high factors are the high components of the lower
+top vector on \(h<i\), and the high rectangles on \(j_i(d^*)\).
+The former have the correct earlier row sets by
+Lemma~\ref{lem:ground-agreement}. The actual \(U^\alpha\res i\)
+belongs to \(M_i\) and extends the evaluated starting vector.
+The actual \(U_i^\alpha\) extends the evaluated starting rectangle,
+but need not itself be internal. By Lemma~\ref{lem:regularrows}
+a maximal antichain in the internal high product refining the dense
+set is predense against the actual pair. Choose one member compatible
+with this pair, and strengthen the external high components of
+\(U^\alpha\res i\) and \(U_i^\alpha\) to extend it.
+
+Use the \emph{whole} resulting \(U^\alpha\res i\) as the seed value
+of \(V_i\). For the seed of \(R_i\) take the selected internal high
+rectangle and the previous internal low components. No change is
+needed to earlier ordinary data. The full earlier vector belongs
+to \(M_i\) after the strengthening and still supplies a valid lower
+condition. Represent these choices and the selected ordinal bound
+by functions of the object, adjoining finitely many parameters if
+necessary. The internal dense-set assertion refers to the saved
+lower names and their product forcings. Reflecting it back to the
+objects therefore uses no absoluteness assumption about the forcing
+relation of the whole original \(\PP_\alpha\).
+
+Write \(\widehat d_i\supseteq d^*\) for the domain after representing
+these choices, including the ordinal bound \(a_i\). At an object
+\(\mu\) on \(\widehat d_i\) read the saved table at \(\mu\res d^*\).
+The earlier ordinary domains were already in \(d^*\). Thus their
+transport does not change. On a measure-one set the new lower top
+vector and the rectangle restricted to \(d^*\), retaining its lengths,
+extend the selected bounding pair. By the pullback conclusion of
+Lemma~\ref{lem:lowername} and the reattachment lemma, at this stage
+we have a direct strengthening \(p_i\) and a function \(a_i\) such that
+\[
+       p_i+\mu\Vdash \dot g(i)<a_i(\mu)<T_{i,e}
+                                      \qquad(\mu\in A_i^{p_i}).
+\]
+Indeed the old lower ordinary part after the point is unchanged,
+the prospective top vector has been strengthened, and the tested
+upper part has only been directly strengthened. Any extra rectangle
+rows can be handled by the projection in Lemma~\ref{lem:rowprojection}.
+The bound persists under all further direct extensions. A still
+larger object \(\zeta\) uses \(a_i(\zeta\res\widehat d_i)\), since
+the bound itself can need parameters outside \(d^*\).
+
+The modifications to earlier guides in this procedure are permitted
+by the weak inequalities \eqref{eq:guides}. Later prospective vectors
+can be repaired upwards without changing the data at or below \(i\).
+Take diagonal bounds as in Lemma~\ref{lem:bounds}. Every
+\([a_i]_i<\Lambda_e\), since the seed sees \(B\) as the projected
+parameter. In the ground model choose
+\(\xi<\Lambda_e\) strictly above all these seed values, using
+\(|\alpha|\le\lambda<\Lambda_e\) and regularity. Add column \(\xi\)
+throughout the final segment and thin each later object set so that
+\[
+                 a_i(\mu)<\mu(\xi)<s_i(\mu(\kappa_i))^{+e},
+\]
+where \(a_i\) is read by restriction. This holds at the seed.
+At each \(i\) the fully compatible one-point tree is predense. Hence
+the reading of this one column eventually strictly dominates \(\dot g\).
+The generic starting condition for \(\xi\) makes no difference above
+a bounded set of indices. We have found such an extension of every
+starting condition, proving cofinality.
+\end{proof}

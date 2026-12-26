@@ -1,0 +1,194 @@
+\section{Projecting the permanent guides}\label{sec:quotient}
+
+Fix a system of length \(\alpha\) with top parameter \(B\) and write
+\[
+ \lambda=\bk_\alpha,\qquad
+ \Delta=\Delta(B)=B^{+\omega},\qquad
+ \Theta=\Theta(B)=B^{+(\omega+4)}.
+\]
+Thus \(|\alpha|\le\lambda\le B\). We use the ground-model cardinals in
+these expressions. At an active cut one also needs a separate product
+of rectangles on a fixed row set \(L\). We allow this extra factor
+throughout the argument. It may be omitted everywhere.
+
+\subsection{The product of guides}
+
+For \(2\le d<\omega\), put \(\tau_d=B^{+d}\) and set
+\[
+ \UU_d=
+ \left(\prod_{h<\alpha}\ED_{\tau_d}(j_h\Theta)\right)
+                   \times\ED_{\tau_d}(L),\qquad
+ \UU_{\ge e}=\prod_{e\le d<\omega}\UU_d .
+\]
+The \(j_h\)'s here all belong to the system at the top ceiling.
+All products have full support. In this subsection the row sets
+can be arbitrary. Recall that \(\eta\)-Knaster means that every family
+of \(\eta\) conditions contains \(\eta\) pairwise compatible conditions.
+
+\begin{lemma}\label{lem:guidecc}
+For each finite \(e\ge2\), the forcing \(\UU_{\ge e}\) is
+\(<\tau_e\)-closed and \(\Delta^{++}\)-Knaster. It preserves all
+cardinals and cofinalities. In its extension the product of the
+remaining factors at \(2\le d<e\) is \(\tau_e\)-Knaster.
+\end{lemma}
+
+\begin{proof}
+Closure follows by taking unions. For a fixed \(d\), tag the rows
+by their factors. A condition in \(\UU_d\) has fewer than
+\(\tau_d\) tagged rows in total. In a family of size \(\tau_d^+\)
+use the delta-system lemma and thin to agreement on the lengths
+in all factors and the entries on the common rows. There are at most
+\(\tau_d^{<\tau_d}=\tau_d\) patterns. Pairwise unions work since the
+lengths agree. The same argument for the finite product at \(d<e\)
+uses fewer than \(\beta=\tau_{e-1}\) rows and at most
+\(\beta^{<\beta}=\beta\) patterns when \(e>2\). This argument still
+works after \(\UU_{\ge e}\), since its closure preserves those short
+sequences and the regularity of \(\beta^+=\tau_e\). For \(e=2\) the
+remaining product is trivial.
+
+For all exponents together there are at most \(\Delta\) tagged rows
+per condition. Apply the delta-system lemma at the regular cardinal
+\(\Delta^+\), using
+\((\Delta^+)^{<\Delta^+}=\Delta^+\), to a family of size
+\(\Delta^{++}\). There are at most
+\(\Delta^\Delta=2^\Delta=\Delta^+\) patterns on the root, including
+the lengths. This gives the claimed Knaster bound.
+
+To check preservation, split \(\UU_{\ge e}\) at any finite \(k\ge e\).
+Force the part at \(d\ge k\) first. Its closure prevents a ground
+ordinal of cofinality at least \(\tau_k\) from acquiring cofinality
+below \(\tau_k\). The remaining \(\tau_k\)-cc product preserves that
+lower bound, since each sequence of length \(<\tau_k\) has its range
+covered by a set of cardinality \(<\tau_k\) in the intermediate model.
+Thus every \(\tau_k\) is preserved and \(\Delta\) remains their singular
+supremum. An ordinal of ground cofinality \(\Delta^+\) still has
+cofinality at least \(\tau_k\) for every \(k\), hence at least \(\Delta\).
+Its cofinality cannot equal the singular cardinal \(\Delta\), so it is
+still \(\Delta^+\). This also proves preservation of \(\Delta^+\)
+itself. The chain condition handles cofinalities at least
+\(\Delta^{++}\), and closure handles the regular cardinals below
+\(\tau_e\). These conclusions preserve all cardinals as well.
+\end{proof}
+
+The step at \(\Delta^+\) matters for full support. With one nonempty
+row set at each exponent, use one fixed row and a single column there
+and vary the colors. This gives an antichain of size
+\(\prod_{d\ge2}\tau_d=\Delta^+\), by K\"onig's theorem and \(\GCH\).
+
+\subsection{The quotient and the rows outside the root}
+
+\begin{theorem}\label{lem:quotient}
+Let \(\QQ=\PP_\alpha\times\dd_B(L)\), with the last factor optional.
+For each finite \(e\ge2\), projecting the permanent top vector
+\(U^\alpha\) and the extra factor to their components at \(d\ge e\)
+gives a forcing projection onto \(\UU_{\ge e}\). In the resulting
+extension the quotient is
+\[
+ \begin{cases}
+  \lambda^{++}\text{-Knaster}, & e=2,\\
+  B^{+e}\text{-Knaster}, & e>2 .
+ \end{cases}
+\]
+The full forcing \(\QQ\) is \(\Delta^{++}\)-Knaster. All assertions
+hold below an arbitrary starting condition, using the corresponding
+cone of the projected product.
+\end{theorem}
+
+\begin{proof}
+Activations retain every entry of the top vector. A direct extension
+strengthens it. To lift a strengthening of the projection, replace
+just the indicated components. The requirements comparing the
+permanent vector with the seed values are preserved by strengthening
+that vector. The addability tests use the prospective vectors
+\(V_i(\mu)\), which stay unchanged. This proves the projection claim.
+
+Let \(G\) be the projected generic and use the quotient consisting of
+ground conditions whose projections belong to \(G\). Write \(\gamma\)
+for the desired Knaster cardinal and \(\beta\) for its predecessor.
+Thus \(\beta=\lambda^+\) when \(e=2\) and \(\beta=B^{+(e-1)}\) when
+\(e>2\). In either case \(\beta\) is regular and
+\(\beta^{<\beta}=\beta\), by \(\GCH\) and the closure of the projection.
+For the assertion about the full forcing take no projection, use
+\(\beta=\Delta^+\), and keep every exponent in the argument below.
+
+In a family of size \(\gamma\), thin to a fixed finite active set.
+If it is nonempty, let \(a\) be its last member. Fix the active normal
+value at \(a\) and the entire lower condition strictly below \(a\),
+including the vector \(U^a\). For each normal value there are at most
+\(\Theta_a<\kappa_a\) such lower conditions by the size bound for
+the projected system. The functions and rectangles at \(a\) itself
+still use rows in the top segment. If the support is empty the top
+segment comprises all levels.
+
+Form one tagged set per condition from the ordinary domains \(d_h\)
+in the top segment, using \(h\) as a tag. Include, with separate tags,
+all rows of the unprojected components of \(U^\alpha\) and of the
+optional extra factor. The ordinary domains together have size at most
+\(\lambda\). The additional rows number \(<\beta\) by the product bounds
+above. Thin to a delta system of size \(\gamma\). For the unprojected
+product components match all lengths and all entries on the root.
+This costs at most \(\beta\) patterns.
+
+For the ordinary data match the \(f_h\)'s on the shared rows. At the
+last active level, if present, also match \(c_a,r_a\) on the shared
+rows and all lengths of \(r_a\). For each inactive \(h\) match
+\(C_h(\nu)\) on the shared rows for \emph{every} normal value
+\(\nu<\kappa_h\), allowing a symbol for undefined entries. These data
+cost at most \(2^\lambda=\lambda^+\) patterns, since the ordinary values
+are below the local critical points and there are at most \(\lambda\)
+indices, normal arguments and ordinary rows altogether. These short
+codes are unchanged by the projected forcing. We impose no matching
+requirement on the inactive \(R_h(\mu)\) or \(V_h(\mu)\).
+
+Fix two remaining conditions \(p,q\). Take a common strengthening of
+their projected components in \(G\). For every unprojected product
+component use the union, permitted by the root agreement and equal
+lengths. Together these give a ground-model vector \(U\) and, if
+present, a ground condition in the extra factor. Indeed the common
+projected strengthening is itself a member of a ground forcing and
+the other data come from the two ground conditions. The rest of the
+construction for this pair can be carried out in the ground model.
+
+Unite the ordinary functions \(f_h\) and the active data \(c_a,r_a\)
+on the top segment. At an inactive \(h\) require the new objects to
+project into both old measure-one sets. The normal values of the two
+restrictions coincide, so \(C_h\) is given by the pointwise union.
+The two restricted objects may differ away from the common rows.
+For the rectangles we therefore amalgamate at the seed.
+
+In \(M_h\), let \(S_d\) be the union of the row sets in component
+\(d\) of the two seed rectangles
+\[
+ j_h(R_h^p)(m_h(d_h^p)),\qquad
+ j_h(R_h^q)(m_h(d_h^q)).
+\]
+It has internal size \(<B^{+d}\) and lies in
+\(j_h(d_h^p\cup d_h^q)\). The external guide \(U_{h,d}\) extends both
+rectangles in this component. Restrict it to \(S_d\), retaining the
+length. The resulting sequence of restricted rectangles belongs to
+\(M_h\). Indeed, take internal enumerations of the \(S_d\)'s and use
+them to code the restricted arrays. Their combined code, of hereditary
+size at most \(\Delta\), belongs to \(H_\Theta\subseteq M_h\). Decoding
+gives an internal common strengthening still extended by \(U_h\).
+This restriction uses only the rows of the two seed rectangles.
+The entire set \(j_h(d_h^p\cup d_h^q)\) need not admit such a small code.
+
+Proceed in increasing order of \(h\). Represent the internal common
+rectangle as the new seed value of \(R_h\). Represent also
+\(U\res h\) as the seed value of \(V_h\), using the earlier-vector
+coding argument. It extends both old seed vectors and is valid for
+the lower part already amalgamated. Enlarge the union domain by
+the finitely many parameters of these representations and by all
+earlier domains needed for nesting, filling \(f_h\) arbitrarily on
+fresh rows. At the enlarged seed the new rectangles have their rows
+in the image of the merged domain, and the two new functions extend
+both old functions after projection of their inputs. These requirements
+therefore hold on a measure-one set. Thin further for the fiber bound
+and hereditary addability. The latter test holds at the seed by
+recovery of the amalgamated lower part with vector \(U\res h\).
+
+This constructs a common direct extension. Its projected vector is
+the chosen member of \(G\), so it witnesses compatibility in the
+quotient. The construction applies to any pair in the thinned family,
+as required.
+\end{proof}

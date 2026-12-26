@@ -1,0 +1,127 @@
+\section{Descent at a regular cardinal}
+
+\begin{proposition}\label{prop:reg}
+The least cardinal \(\kappa\) of a counterexample cannot be regular.
+\end{proposition}
+\begin{proof}
+Suppose \(\kappa\) is regular and take a counterexample of size
+\(\kappa\). A \emph{decision} is a pair \((c,P)\) where \(c\) prescribes
+fewer than \(\kappa\) bits of \(X\), \(P\) is a centered \(d\)-junta
+on \(Y\) with values in \(V\), and
+\begin{equation}\label{eq:decide}
+                 P(y)\le Q_y(x)\qquad(y\in Y,\ x\in[c]).
+\end{equation}
+Every assignment on fewer than \(\kappa\) bits has an extension to a
+decision. For each candidate \(P\), the set of \(x\)'s on which it
+works for all \(y\) is closed. These at most \(\kappa\) closed sets
+cover \(X\), since \(P_x\) works at \(x\). Go through them in order
+of their initial ordinal. If the current cylinder is contained in the
+next closed set, stop. Otherwise extend by finitely many bits so as
+to avoid it, using openness of the complement. At each step fewer than
+\(\kappa\) bits have been specified. If the recursion never stopped,
+any completion of the union would be outside the cover.
+
+For any candidate upper \(R\), call \(y\) bad for \(R\) when some
+decision \((c,P)\) satisfies
+\begin{equation}\label{eq:bad}
+                       P(y)>\min_{x\in[c]}R(x).
+\end{equation}
+Each failure is witnessed by the pattern of \(y\) on \(\supp P\).
+Attach one witnessing decision to each such pattern for each \(R\).
+
+Fix any finite list \(y_1,\ldots,y_\ell\) of original points.
+Let \(S_0\subseteq I\) contain the supports of all \(Q_{y_i}\)
+and be finite. We construct increasing sets
+\(S_0\subseteq \cdots\subseteq S_{d+1}\) of size less than \(\kappa\).
+At stage \(j\le d\) consider all candidates \(R\) supported in \(S_j\)
+with at most \(d\) essential bits and with tables obtained by averaging
+some of the bits of an allowed upper table. There are at most
+\(\max(\aleph_0,|S_j|)\) candidates. Apply Lemma~\ref{lem:witness}
+to their failure patterns with \(b=2d\), protecting every bit used
+in earlier blocks. Take \(\tau<\kappa\) large enough to bound the
+number of candidates, the number of protected bits, and \(\aleph_0\).
+Adjoin to \(S_j\) all domains of the selected decisions to obtain
+\(S_{j+1}\). Here regularity ensures that \(|S_{j+1}|<\kappa\).
+
+On the final image \(Y^*\), consider any \(y\). Some \(j\le d\)
+satisfies
+\[
+                  \supp Q_y\cap(S_{j+1}\setminus S_j)=\varnothing,
+\]
+since the \(d+1\) differences are disjoint. Write \(R_y\) for the
+average of \(Q_y\) over all bits off \(S_j\). Then \(y\) is not bad
+for \(R_y\). Otherwise a selected decision \((c,P)\) witnesses
+\eqref{eq:bad} and \(\dom c\subseteq S_{j+1}\).
+Take a minimizing assignment on \(S_j\) compatible with \(c\) and
+extend according to \(c\). The remaining bits used by \(Q_y\) are all
+free. Averaging \eqref{eq:decide} over them contradicts \eqref{eq:bad}.
+
+Put \(S=S_{d+1}\). For every \(p\in2^S\) choose a decision extending
+\(p\), and write \(P^p\) for its lower function. Since \(y\) is not
+bad for \(R_y\), we have
+\[
+                  P^p(y)\le R_y(p)\qquad(p\in 2^S,\ y\in Y^*).
+\]
+On the input cube for \(Y^*\), the left side is centered and uses at
+most \(hd\) bits. The right side is centered in \(p\) and has values in
+a fixed finite set. Since \(|S|<\kappa\), minimality together with
+Lemma~\ref{lem:oneside} gives
+\begin{equation}\label{eq:small}
+                  P^p(y)=R_y(p)\qquad(p\in 2^S,\ y\in Y^*).
+\end{equation}
+
+\paragraph{Lifting the conclusion.}
+We show that only a bounded number of distinct functions \(P^p\)
+occur, with a bound depending only on \(d,V\). Fix any nonempty finite
+list of inputs \(p\). Partition \(S\) by the vectors of bit values
+on this list. For each assignment \(z\) of one bit per cell, let
+\(p_z\) be the assignment constant with that bit on each cell.
+This includes all listed inputs. The function
+\[
+                            G(z,y)=P^{p_z}(y)
+\]
+depends on finitely many bits in both variables jointly.
+For \(y\in Y^*\) its Walsh degree in \(z\) is at most \(d\)
+by \eqref{eq:small}. Each coefficient in \(z\) is a finite linear
+combination of \(d\)-juntas in \(y\), so \eqref{eq:norm} shows
+that the coefficients of degree above \(d\) vanish for every \(y\).
+The degree in \(y\) is at most \(d\) as well. Thus \(G\) has total
+degree at most \(2d\).
+
+For completeness, any function of a finite cube into \(V\) of degree
+at most \(D\) has at most \(N=N(D,V)\) essential bits.
+Assume \(|V|\ge2\), with minimum positive separation \(\delta\)
+and maximum absolute value \(B\). For each essential bit the
+half-difference of the two sections is a nonzero polynomial of degree
+at most \(D-1\). It is nonzero on at least a fraction \(2^{1-D}\)
+of the cube, by taking a maximal-degree monomial and varying its
+bits with all others fixed. There it has magnitude at least \(\delta/2\).
+The sum of the squared \(L^2\) norms of the half-differences equals
+\(\sum_A |A|\widehat G(A)^2\le DB^2\) by orthogonality. This gives
+the asserted bound. The one-value case is immediate.
+
+Taking \(D=2d\), every finite list of \(p\)'s gives at most \(2^N\)
+distinct \(P^p\)'s, and hence so does the whole family. By
+\eqref{eq:norm}, distinct functions remain distinct on \(Y^*\).
+Pick finitely many points of \(Y^*\) distinguishing them. By
+\eqref{eq:small}, the choice \(p\mapsto P^p\) is determined by
+the union of the supports of the \(R_y\)'s at these points.
+Thus \(\mathbb E_p P^p\) is a finite linear combination of \(d\)-juntas
+on \(Y\). It vanishes on \(Y^*\) by centering of the \(R_y\)'s,
+so \eqref{eq:norm} makes it zero on \(Y\).
+
+Now each original \(Q_{y_i}\) is supported on \(S_0\subseteq S\).
+By the decision inequality \(P^p(y_i)\le Q_{y_i}(p)\) for every
+\(p\). Both sides depend on finitely many bits of \(p\) and are
+centered, so equality holds. The union of the supports of all \(P^p\)
+has size at most \(d\,2^N\), giving at most \(2^{d\,2^N}\) distinct
+\(Q_{y_i}\)'s. The original list was arbitrary. Hence all the \(Q_y\)'s
+together use just a finite set \(A\subseteq I\) of bits.
+
+Finally, fix \(x\) off \(A\) and average the original inequality over
+the bits on \(A\). The right side averages to zero for each \(y\).
+The left average is a centered continuous function of \(y\) bounded
+above by zero, so it vanishes everywhere. All finitely many inequalities
+in this average are equalities. This contradicts the counterexample.
+\end{proof}
+

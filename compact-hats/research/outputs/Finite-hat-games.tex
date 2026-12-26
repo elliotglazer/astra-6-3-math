@@ -1,0 +1,3488 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Finite hat games at every cardinal},pdfsubject={A proposed relative consistency proof for four players guessing three hats}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Finite hat games at every cardinal}
+\fancyhead[R]{\small\sffamily\color{quiet}Research draft\quad 18 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\AAu}{\mathbb A}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\ED}{\mathrm{ED}}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\op}{\mathbin{\oplus}}
+\newcommand{\dir}{\leq^{*}}
+\newcommand{\bd}{<_{\rm bd}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\good}{\mathsf{D}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+% Source link removed.
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH DRAFT\hfill 18 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Finite hat games at every cardinal\par}
+\vspace{4pt}
+\noindent{\large\color{quiet}Four players guessing three hats and a simultaneous consistency theorem\par}
+\medskip
+
+\noindent Four players each wear a stack of black and white hats indexed by the
+same set \(K\). Each sees all three other stacks. Simultaneously, each selects
+three distinct positions on their own stack and predicts the three colors.
+They win if at least one of the four announcements is entirely correct.
+They may agree on arbitrary functions in advance.
+
+\begin{quote}
+\emph{Does ZFC imply that they have a winning strategy for some set \(K\)?}
+\end{quote}
+
+\noindent The proposed answer is \textbf{independence relative to large cardinals}.
+CH suffices for a win on \(\omega\), by the argument of \cite{notes}.
+For the other direction we give a forcing construction, followed by passage
+to an inaccessible rank. The construction is the new part of the argument.
+It is presented for checking and has not been independently peer reviewed.
+
+\checkpt{Main claim}
+Assume the consistency of \(\ZFC\) with an inaccessible limit of
+strong cardinals. Then it is consistent with \(\ZFC\) that for all
+positive integers \(n,m\), and every \(K\) with \(|K|\ge m\), the greatest
+number of successful players that \(n\) players guessing \(m\) hats can
+guarantee is exactly
+\[
+                           \left\lfloor n/2^m\right\rfloor .
+\]
+In particular, for \(n=4,m=3\) there is a losing deal for every strategy,
+at every cardinal. The proof gives the stronger finite-list estimate of
+Theorem~\ref{thm:main}.
+
+\checkpt{How to read the proof}
+Sections~\ref{sec:game}--\ref{sec:limit} isolate the game arguments.
+The main limit argument is entirely in ZFC given its stated combinatorial
+hypotheses. Sections~\ref{sec:ground}--\ref{sec:finish} construct all the data
+in one universe, starting with GCH to simplify the arithmetic.
+Appendix~\ref{sec:nogch} gives the changes that remove this extra hypothesis.
+
+\checkpt{Why the limit step matters}
+The local forcing obstruction of \cite{notes} handles any stack length
+specified in advance. A global countermodel must also handle the new
+lengths created by the construction. At a singular limit we compress
+queries to an earlier game using a different scale for each player.
+The different lengths let us choose the players' maps in order, even
+though each player's queries may depend on all the other maps.
+Only the positions actually queried have to stay distinct.
+
+\checkpt{Two further conclusions}
+In ZFC, three players cannot guarantee a win even when they need guess
+only two hats each. For any \(n,m\ge2\) and \(m\le |K|\le 2^{\aleph_0}\),
+ZFC bounds the guarantee by \(\lfloor(n-2)/2\rfloor\), attained for infinite
+stacks under CH (Appendix~\ref{sec:three}). In the negative model,
+every set of players admits a finitely additive probability law under
+which a player's finitely many queried bits are fair conditional on
+all visible events (Appendix~\ref{sec:fair}).
+
+\clearpage
+\tableofcontents
+\bigskip
+\noindent{\large\bfseries\color{ink}Notation for the construction}
+\par\smallskip
+\noindent\begin{tabular}{@{}p{.235\linewidth}@{\hspace{.03\linewidth}}p{.72\linewidth}@{}}
+\(\eta\)&The inaccessible height of the final rank model.\\[4pt]
+\(\kappa_i,\ \bk_i\)&The critical point at stage \(i\) and the supremum
+of the earlier critical points, with \(\bk_0=\omega\).\\[4pt]
+\(B,\ \Theta(B)\)&The parameter of a segment and the ordinal bounding
+its row labels. In the main proof \(\Theta(B)=B^{+(\omega+4)}\).\\[4pt]
+\(b_i,\ \Theta_i\)&The parameter below an activated stage \(i\) and
+the number of positions in the game at that stage.\\[4pt]
+\(T_{i,e},\ \Lambda_e\)&The local range cardinal for role \(e\) at \(i\),
+and the length of the corresponding scale at a limit.\\[4pt]
+\(d_i,\ f_i\)&The row domain and the function recording point insertions
+and scale columns.\\[4pt]
+\(c_i,\ r_i\)&The address function condition and the tuple of rectangles
+at an active stage. Before activation these are terms \(C_i,R_i\).\\[4pt]
+\(U^a,\ V_i(\mu)\)&The permanent vector at cut \(a\), and a prospective
+vector for the new cut created by inserting \(\mu\) at \(i\).\\[4pt]
+\(q\le p,\ q\dir p\)&An extension and a direct extension. Only the first
+order permits new active indices.
+\end{tabular}
+\clearpage
+\section{The game and its quantitative obstruction}\label{sec:game}
+
+For a set \(W\subseteq 2^K\) a strategy on \(W\) is a tuple of \(n\)
+functions. Function \(j<n\) takes the ordered tuple of stacks in the other
+\(n-1\) seats and returns an injection \(u:m\to K\) and a word \(v\in 2^m\).
+It succeeds if \(x_j\circ u=v\). No definability, regularity or measurability
+is imposed. For a list of \(l>0\) strategies, allowing repetitions, the
+\emph{score} of a deal is the total number of successes divided by \(l\).
+Write \(c=n/2^m\).
+
+\begin{definition}
+A nonempty \(W\) has property \(\good_{n,m}\) if every nonempty finite
+list of strategies on \(W\) has a deal in \(W^n\) of score at most \(c\).
+We suppress the subscripts when the integers are fixed.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+From a model of \(\ZFC+\GCH\) with an inaccessible limit of strong cardinals
+one obtains a model of \(\ZFC\) in which \(2^K\) has \(\good_{n,m}\)
+for every pair of positive integers \(n,m\) and every set \(K\) of size
+at least \(m\).
+\end{theorem}
+
+A family with \(\good\) on a set of positions gives \(\good\) for all
+stacks there, by restricting strategies. It gives the conclusion for
+every smaller admissible set of positions as well. Simply ignore the
+extra positions in the visible stacks and make the same announcements
+on the chosen subset. A single-strategy score is an integer, giving the
+upper bound on guarantees in the main claim. Conversely, partition
+\(\lfloor n/2^m\rfloor\,2^m\) players into groups of size \(2^m\).
+Fix \(m\) positions, view the word on them as an element of
+\(\mathbb Z/2^m\mathbb Z\), and assign each player in a group a different
+target for the group sum. Each guesses the unique word giving their
+target. One player per group succeeds. The finite-list bound itself is
+sharp, since a list of the \(2^m\) constant-word strategies has score
+\(c\) everywhere.
+
+\subsection{The positive model}
+Here is the positive argument from \cite[Sections 1--2]{notes}.
+Assume \(\lambda\) is infinite strong limit and \(2^\lambda=\lambda^+\).
+List all stacks as \(x_\alpha\) for \(\alpha<\lambda^+\). For each
+\(\alpha\), list the stacks through \(\alpha\), with repetitions, in
+length \(\lambda\). For \(\xi<\lambda\) choose \(m\) positions
+\(t_{\alpha,\xi}\) with identical columns on the first \(\xi\) entries
+of this second list. There are at most \(2^{|\xi|}<\lambda\) columns
+of different types. This gives the \(m\) positions even for singular
+\(\lambda\).
+
+A stack \(x\) has index \(a(x)\) in the first list. For \(\alpha\ge a(x)\),
+let \(b_\alpha(x)\) be one past its first occurrence on the second list.
+Thus \(x\) is constant on \(t_{\alpha,\xi}\) whenever
+\(\xi\ge b_\alpha(x)\). A player takes the visible maximum of \(a\),
+say \(\alpha\), removes that player, and takes the visible maximum of
+\(b_\alpha\) among the remaining two, say \(\xi\). All ties use the same
+seat order. Looking at the last visible player, guess that player's bit
+at the first of \(t_{\alpha,\xi}\) throughout this tuple if one's own
+seat is earlier, and its complement throughout otherwise.
+
+The two seats left over when the same maxima are taken on all four
+stacks compute the same pair of maxima. Their stacks are each constant
+on the chosen tuple. The earlier seat wins on equality and the later
+seat on inequality. Taking \(\lambda=\omega\) proves the CH assertion.
+This is the only positive hypothesis needed for independence.
+
+\subsection{Plan for the negative model}
+Fix \(n,m\) for the game arguments. At increasing position cardinals
+\(\Theta_i\) we build small families \(W_i\) with \(\good\). For a
+successor step the forcing adds an address function from the new
+positions to the old. The address function can identify positions.
+The proof uses finitely many alternative assignments so that such
+identifications only affect a small fraction of the score.
+
+At a limit step we must cope with queries for a player that depend on
+all the \emph{other} players' choices of maps. Each player's map labels
+range below a different regular cardinal, the length of that player's scale. The maps
+pack many possible compositions into one value. The choice of a
+composition separating two positions is made only in the proof of
+injectivity. It need never be made by a player.
+
+The local maps, the scales governing these compositions, and the address
+functions will be added together. The difficult forcing issue is that each
+of these additions must preserve enough of the others. In particular,
+a cofinal sequence modulo one ultrafilter would not by itself supply the
+eventual bounds used here.
+
+\section{Two local transfers by finite averaging}\label{sec:masks}
+
+We work with the fixed \(n,m\) above. This section adapts the finite
+averaging argument in \cite[Sections 4--5]{notes} to a lower forcing that
+can itself have a long history. Write \(\Fn_{<\tau}(I,J)\) for partial
+maps from \(I\) to \(J\) with domain of size \(<\tau\), ordered by extension.
+In all forcing arguments \(q\le p\) means that \(q\) is stronger.
+
+\begin{lemma}[Free labels]\label{lem:free}
+Let \(\gamma\) be infinite. On a set of at least \(\gamma^{+(r+1)}\)
+labels, assign to each \(r\)-element subset at most \(\gamma\) forbidden
+labels. There are \(r+1\) labels such that none is forbidden by the other
+\(r\).
+\end{lemma}
+\begin{proof}
+For \(r=0\) choose one label outside the given set. Otherwise take a subset
+of size \(\gamma^{+r}\) and a point outside it and all forbidden sets from
+its \(r\)-subsets. Apply induction in the subset to the rule adjoining
+that point to each input. For finitely many ordered rules one may unite
+the forbidden sets over all orders and rules.
+\end{proof}
+
+In both transfers a contrary condition fixes a list length \(l>0\).
+Choose a finite integer \(N\) so large that
+\begin{equation}\label{eq:margin}
+               nm/N<1/(l\,2^m).
+\end{equation}
+Every score belongs to \((1/l)\mathbb Z\). The least possible score
+strictly above \(c=n/2^m\) is at least \(c+1/(l\,2^m)\). Thus an average
+at most \(c+nm/N\) suffices to find one deal of score at most \(c\).
+
+\begin{lemma}[First family]\label{lem:initial}
+For an infinite cardinal \(T_0\ge\aleph_n\), forcing with
+\(\Fn_{<\omega}(T_0,2)\) gives a family on \(T_0\) of size at most
+\(\aleph_n\) having \(\good\).
+\end{lemma}
+\begin{proof}
+Fix \(\aleph_n\) disjoint copies of \(T_0\) in \(T_0\). Use the generic
+bits on each copy as one candidate stack. Suppose a condition forces a
+contrary list and discard labels touched by that condition. For each
+ordered tuple of distinct visible labels and each possible missing seat,
+read all announcements on maximal antichains. The forcing is ccc, so
+only countably many copies are touched for each tuple. Lemma~\ref{lem:free}
+with \(r=n-1,\gamma=\aleph_0\) gives one label per seat such that each
+output name on these stacks is supported off the missing seat's copy.
+Indeed an antichain lying in the subproduct on the remaining coordinates
+is maximal there below the original condition, and it reads the same name
+in the whole product.
+
+Give each seat a mask in \(N=\{0,\ldots,N-1\}\). Assign a fresh fair bit
+to every new position on a chosen copy, with a fixed overwrite allowed for
+one value of the mask of that seat. Outside the chosen copies make common
+fixed assignments. Visit the finitely many mask tuples \(z\in N^n\) in
+turn. At a tuple, run through all settings of the fair bits introduced in
+earlier rounds. For each such setting extend to decide every announcement,
+keeping all new assignments on fresh positions for subsequent settings in
+this round. New positions on copy \(j\) in this round receive those fixed
+bits as overwrites for mask \(z_j\), and independent fair bits for all other
+masks. These choices realize the decisions made for this tuple. They only
+extend the partial conditions already used at earlier tuples. After the
+last round give every as yet untouched position mentioned by any decision
+a fair bit without overwrite.
+
+Now sample the masks and fair bits independently and uniformly. Given the
+data of the other copies, each announcement for the missing seat is fixed.
+The finite deciding conditions agree off its copy in this comparison.
+At most \(m\) masks overwrite any queried bit, and otherwise the \(m\)
+queried bits are independent and fair. Thus the expected score is at most
+\(c+nm/N\). By \eqref{eq:margin} one of our finite conditions contradicts
+the original condition. The only probability space used here is finite.
+\end{proof}
+
+\begin{lemma}[Successor transfer]\label{lem:successor}
+Suppose \(T\) is an infinite cardinal, \(\gamma=T^+=2^T\),
+\(A=\gamma^{+n}\), and \(L\) an ordinal of size at least \(A\). Let
+\(\RR\) be \(\gamma\)-cc and let
+\[
+                     \QQ=\Fn_{<\gamma}(L,T)
+\]
+be taken in the ground model. In an \(\RR\times\QQ\) extension, if there
+is a \(\good\) family on \(T\) enumerated in length \(T\), there is one on
+\(L\) enumerated in length at most \(A\). The assertion holds on product
+cones.
+\end{lemma}
+\begin{proof}
+The following decision fact also handles the order of the two generics.
+For any one name for a ground value below \((p,q)\), strengthen \(q\)
+alone to identify it with an \(\RR\)-name below \(p\). Choose a condition
+below \(p\) incompatible with all earlier recorded lower conditions if
+possible. Strengthen it and the current top condition to decide the name.
+Record the strengthened lower condition and its decision. Take unions
+in the top at limits. This process stops before \(\gamma\) by the chain
+condition of \(\RR\), and the resulting maximal antichain below \(p\)
+gives the name. The fact can be applied successively to \(T\) many outputs
+by regularity and closure.
+
+In particular there is no new subset of \(T\times T\) over the lower
+extension. An enumeration witnessing the hypothesis is therefore already
+in that extension. Property \(\good\) for this enumeration holds there
+by downward absoluteness. Localizing in the lower forcing, take
+\(\RR\)-names \(w_\xi\), \(\xi<T\), for the family \(W\), with
+repetitions if needed.
+
+Fix pairwise disjoint images \(B_a=e_a[L]\) of injections \(e_a:L\to L\)
+for \(a<A\). For a top cone we may avoid its prescribed domain. If \(g\)
+is the generic top function, take as candidate family
+\[
+                    W'=\{w\circ g\circ e_a:w\in W,\ a<A\}.
+\]
+Suppose \((p,q)\) forces a contrary list. Since \(\gamma^{<\gamma}=\gamma\),
+the generalized delta-system lemma gives \(\gamma^+\)-Knaster for \(\QQ\).
+Thus the product is \(\gamma^+\)-cc. For each tuple of \(n-1\) distinct
+labels, read all outputs on the corresponding visible stacks by maximal
+antichains, including all choices of visible indices \(<T\), orders and
+seats. These antichains use at most \(\gamma\) top coordinates altogether
+per tuple. Discard labels meeting \(\dom q\). Lemma~\ref{lem:free} yields
+labels \(a_j\), \(j<n\), such that the output for \(j\) is supported off
+\(B_{a_j}\) in its top coordinate.
+
+We construct a top condition \(q_z\) for every \(z\in N^n\). They agree
+off the chosen copies. On each copy \(j\), position \(u\) denotes coordinate
+\(e_{a_j}(u)\). Its default address is \(d_j(u)\) for a common partial
+injection \(d_j:L\rightharpoonup T\). One exceptional mask of seat \(j\)
+may overwrite that address by a fixed alternative.
+
+Visit each tuple \(z\) once, always retaining all earlier assignments.
+Apply the decision fact to its current condition for all announcements
+and all choices of visible indices, at most \(T\) outputs. Keep all new
+assignments off the copies in common. On each chosen copy \(j\), record
+every new assignment as an overwrite for \(z_j\), and assign distinct
+new default addresses. To allow \(T\) new positions even in one round,
+partition \(T\) beforehand into \(N^n+1\) sets of size \(T\) and use the
+part for the current round. The assignments obtained for this tuple are
+exactly the decisions just made, and the new assignments at every other
+tuple extend the previous conditions there. At the end, collect all
+positions occurring in any of the recorded lower antichain decisions.
+There are at most \(T\) of them. For as yet unassigned positions use the
+last reserved part for distinct default addresses, without overwrites.
+
+Fix \(j\), visible indices and all other masks. The lower output names for
+seat \(j\) are forced equal below \(p\) as \(z_j\) varies. Indeed each
+decision projects to the common top restriction off \(B_{a_j}\) by
+the supported reading. Any contrary extension there could be combined
+with the omitted part of \(q_z\).
+
+In the lower extension, use the least index for each stack in \(W\).
+For every tuple and every list member, run its lower output name on the
+visible indices and apply \(d_j\) to the positions announced for \(j\).
+This yields \(lN^n\) strategies on \(W\) with distinct queried positions.
+Use \(\good\) to obtain one underlying deal with average score at most
+\(c\). For these fixed stacks, each guess with all other masks fixed is
+independent of the hidden mask. At most \(m\) values of that mask change
+any queried address. Thus using the actual top addresses in place of
+the defaults raises the average by at most \(nm/N\). By
+\eqref{eq:margin} some tuple gives score at most \(c\) on the original
+list. A lower strengthening can decide the indices and this tuple.
+Combining it with \(q_z\) gives the contradiction.
+\end{proof}
+
+\section{The singular limit transfer}\label{sec:limit}
+
+Work entirely in the universe where the games are to be played. Let
+\(\alpha\) be a nonzero limit ordinal. For functions on \(\alpha\),
+\(f\bd g\) means \(f(r)<g(r)\) for all sufficiently large \(r<\alpha\).
+A scale here is strictly increasing for this order and cofinal for eventual
+domination. By going up one index on a scale of infinite regular length,
+one may always take a strict eventual bound.
+
+\begin{lemma}\label{lem:limit}
+Suppose \(\langle\kappa_i:i<\alpha\rangle\) is strictly increasing,
+\(\bk_t=\sup_{i<t}\kappa_i\) for \(0<t\le\alpha\), and
+\(\bk_0=\omega\). Put \(K=\bk_\alpha\). Assume the following.
+\begin{enumerate}
+\item At every nonzero limit \(t\le\alpha\), \(\bk_t\) is a singular
+strong limit. The position cardinals satisfy
+\[
+ \bk_i<\Theta_i<\kappa_i\quad(i<\alpha),\qquad
+ \Theta_i^{\bk_i}=\Theta_i\quad(i\le\alpha),\qquad
+ \Theta_t=2^{\bk_t}\quad(t\le\alpha\text{ a nonzero limit}).
+\]
+\item Index the \(n\) seats by \(e=2,\ldots,n+1\).
+For \(r<\alpha\) there are regular
+\(\bk_r<T_{r,e}<\Theta_r\) and maps
+\[
+         h_{r,e}^u:\Theta_{r+1}\longrightarrow T_{r,e}
+                                      \qquad(u<T_{r,e}).
+\]
+For each \(A\subseteq\Theta_{r+1}\) of size \(<T_{r,e}\), these maps
+are injective on \(A\) for all sufficiently large \(u\).
+\item For each seat there is a scale
+\(\langle f_\beta^e:\beta<\Lambda_e\rangle\) in
+\(\prod_{r<\alpha} T_{r,e}\). The \(\Lambda_e\) are distinct regular
+cardinals in \((K,\Theta_\alpha]\).
+\item At cofinally many \(i<\alpha\) there is a \(\good\) family \(W_i\)
+on \(\Theta_i\) of size less than every \(T_{i,e}\).
+\end{enumerate}
+There is a \(\good\) family on \(\Theta_\alpha\) of size at most
+\(\Theta_\alpha\).
+\end{lemma}
+
+The point of the lemma is that one can cross a limit using just the local
+maps and the different scales. In particular, the index \(\alpha\) may itself
+be the cardinal \(K\). We use \(|r|\le\bk_r\), but never need
+\(|\alpha|<K\).
+
+\subsection{A supply of short ladders}
+Write \(\rho=\cf\alpha=\cf K\) and \(\sigma=\rho^+\). At each
+\(\Lambda=\Lambda_e\) we need a list \(\langle a_\gamma:\gamma<\Lambda\rangle\)
+of subsets of \(\Lambda\) of size at most \(\sigma\), and a stationary
+\(S\subseteq\{\delta<\Lambda:\cf\delta=\sigma\}\) such that each
+\(\delta\in S\) has a cofinal ladder \(U_\delta\) of order type
+\(\sigma\) with every proper initial segment equal to some \(a_\gamma\)
+for \(\gamma<\delta\).
+
+Here is a proof. For each \(\xi<\Lambda\) of cofinality \(\sigma^+\) fix
+a club \(C_\xi\) in \(\xi\) of order type \(\sigma^+\). List all subsets
+of size at most \(\sigma\) of all these clubs, using
+\(2^{\sigma^+}<K<\Lambda\). Given a club \(E\subseteq\Lambda\), build
+a strictly increasing continuous sequence
+\(\langle v_j:j<\sigma^+\rangle\) in \(E\). At a successor step take
+\(v_{j+1}\) so large that every subset of \(\{v_k:k\le j\}\) occurring
+anywhere on the list has an occurrence before \(v_{j+1}\). There are
+at most \(2^\sigma\) requests. For \(\xi=\sup_j v_j\), the range of this
+sequence meets \(C_\xi\) in a club in \(\xi\). Its first \(\sigma\)
+points have supremum \(\delta\in E\) of cofinality \(\sigma\). Each
+proper initial segment of these points occurs on the list, and is
+included in some \(\{v_k:k\le j\}\) with \(v_{j+1}<\delta\). This proves
+stationarity. Use superscripts \(e\) to distinguish the resulting systems.
+
+\subsection{Compositions recorded in a single map}
+For a fixed \(e\), a \emph{plan} is a map from finite binary strings
+to \(\Lambda_e\) equal to zero except at finitely many strings. A plan on a set
+\(U\) uses only values in \(U\cup\{0\}\). Write \(P_0,P_1\) for the
+two subplans, reindexing strings from the respective child of the root.
+There are at most \(\sigma\) plans on a set of size at most \(\sigma\).
+
+For \(i\le t\le\alpha\), define
+\(L^P_{t,i}:\Theta_t\to\Theta_i\) by induction on \(t\).
+The encodings in the recursion are fixed independently of \(P\).
+\begin{enumerate}
+\item If \(t=i\), use the identity.
+\item At \(t=r+1>i\), apply
+\(h_{r,e}^{f^e_{P(\varnothing)}(r)}\), regard its output as a member of
+\(\Theta_r\), then apply \(L^{P_0}_{r,i}\).
+\item For a nonzero limit \(t>i\) fix \(\ell_t<t\) with
+\(\cf t<\bk_{\ell_t}\), possible by singularity. Put \(d=\max(i,\ell_t)\).
+Encode a member of \(\Theta_t\) injectively as a vector in
+\(\prod_{\xi<\cf t}\Theta_{b_\xi}\) for \(d\le b_\xi<t\).
+Indeed one may code a subset of \(\bk_t\) by its restrictions to a
+cofinal sequence of smaller initial segments. Each restriction space
+has size \(<\bk_t\), and the \(\Theta_b\) for \(b<t\) are cofinal there.
+Apply \(L^{P_0}_{b_\xi,d}\) to every symbol with the \emph{same} subplan
+\(P_0\). Pack the resulting vector into \(\Theta_d\) by an injection, using
+\(\cf t<\bk_d\). Finally apply \(L^{P_1}_{d,i}\).
+\end{enumerate}
+
+Keep a cofinal set \(D\) of indices as in hypothesis 4, discarding an
+initial segment so that \(\sigma<\bk_i\) for \(i\in D\).
+For \(i\in D\) and \(\delta\in S_e\) define
+\[
+ F_i^{e,\delta}:\Theta_\alpha\longrightarrow\Theta_i
+\]
+by packing the whole vector of \(L^P_{\alpha,i}\) over all plans on
+\(U_\delta^e\) into one value, using \(\Theta_i^\sigma=\Theta_i\).
+Our candidate family, fixed before seeing any strategies, is
+\[
+ W=\{w\circ F_i^{e,\delta}: i\in D,\ 2\le e\le n+1,\
+                              \delta\in S_e,\ w\in W_i\}.
+\]
+Its cardinality is at most \(\Theta_\alpha\).
+
+\checkpt{A bound on the number of calls}
+In one evaluation for a fixed plan and input, the map at rank \(r\)
+is called at most \(\bk_r\) times. Induct on \(t\). A successor at
+\(r+1\) uses it once and all further calls are lower. For a limit step
+with \(d>r\), only the call after packing can reach \(r\). If \(d\le r\),
+only the symbol calls can reach it and there are at most
+\(\cf t<\bk_d\le\bk_r\) of them. This bounds the full evaluation even
+when it makes infinitely many parallel calls.
+
+\subsection{Making the maps injective where the strategies ask}
+Take a finite nonempty list on \(W\). For one seat \(e\) provisionally
+fix the other labels \(\delta_b\in S_b\). At \(i\in D\) let
+\(X_i\subseteq\Theta_\alpha\) be all positions asked of seat \(e\)
+on visible stacks \(w_b\circ F_i^{b,\delta_b}\), \(w_b\in W_i\).
+Then \(|X_i|\le w_i=\max(\aleph_0,|W_i|)\) and \(X_i\) does not
+depend on \(\delta_e\).
+
+For each \(\gamma<\Lambda_e\) collect into \(A_\gamma(r)\) all incoming
+arguments of calls at rank \(r\) in evaluations \(L^P_{\alpha,i}(x)\)
+for \(i\in D,\ i\le r,\ x\in X_i\) and all plans on \(a_\gamma^e\).
+For all sufficiently large \(r\),
+\[
+                         |A_\gamma(r)|<T_{r,e}.
+\]
+Indeed there are at most \(\bk_r\) earlier levels, each contributing at
+most \(\bk_r\) possible inputs since \(w_i<\kappa_i\le\bk_r\) for
+\(i<r\). The current level, if used, contributes \(w_r<T_{r,e}\).
+The number of plans and the number of calls per input per plan are at
+most \(\bk_r\). Let \(b_\gamma(r)\) be a threshold beyond which the
+local map is injective on \(A_\gamma(r)\), using zero at irrelevant
+early ranks. Choose \(H_e(\gamma)<\Lambda_e\) so that
+\[
+                          b_\gamma\bd f^e_{H_e(\gamma)} .
+\]
+
+Choose the labels \(\delta_e\) in \emph{decreasing} order of
+\(\Lambda_e\). When choosing \(\delta_e\), the larger labels are fixed.
+There are fewer than \(\Lambda_e\) tuples of smaller labels. Intersect
+the clubs of closure points of \(H_e\) for all these tuples and choose
+\(\delta_e\) in that intersection and \(S_e\). All seats in the final
+tuple satisfy \(H_e[\delta_e]\subseteq\delta_e\). This is precisely
+where different scale lengths are used.
+
+Fix a seat and write \(\delta=\delta_e\). For \(j<\sigma\), let
+\(\gamma_j<\delta\) code the first \(j\) members of \(U_\delta^e\).
+Choose \(\beta_j\) on the ladder above \(H_e(\gamma_j)\). There is
+\(r_j<\alpha\) such that
+\[
+                     b_{\gamma_j}(r)<f^e_{\beta_j}(r)
+                                      \qquad(r\ge r_j).
+\]
+By regularity of \(\sigma>\cf\alpha\), unboundedly many \(j\)'s admit
+one common cutoff. Indeed group their cutoffs by an increasing cofinal
+sequence of length \(\cf\alpha\). Take a common cutoff \(r_*\) for the
+finitely many seats. For \emph{every} finite plan on the chosen ladder
+and \emph{every} \(r\ge r_*\), we can now pick a label on the ladder
+making the local map injective on all current incoming arguments at
+rank \(r\). Choose a good \(j\) whose initial segment contains the
+finitely many nonzero labels of the plan and use \(\beta_j\).
+
+\checkpt{Separating a pair}
+Fix \(i\in D\) above the cutoff and distinct \(x,y\in X_i\).
+Starting with the zero plan, follow the two evaluations together.
+At a chosen successor call with unequal inputs, those inputs are already
+determined. The current full plan, with unspecified nodes zero, includes
+both inputs in the preceding calculation. Set the current node to the
+label just obtained. The two outputs remain different. Continue into
+the first child.
+
+At a chosen limit call, take one symbol where the input codes differ.
+Use the first child to make the corresponding two outputs different
+at \(d\). The same child acts on all other symbols, but the one chosen
+symbol suffices for the two packed values to differ. Freeze the first
+child. With the two packed inputs now fixed, use the disjoint second
+child to keep them different down to \(i\).
+
+This is a well-founded induction on the upper index \(t\) of the chosen
+call. The identity needs no changes, the successor needs one choice and
+one smaller call, and the limit needs two smaller calls in succession.
+Thus only finitely many labels are prescribed. A change within a chosen
+subtree cannot alter the selected inputs to it, which depend only on
+earlier nodes and already frozen disjoint subtrees. At any collection of
+parallel calls sharing a subplan only one pair was selected for this
+task. The argument therefore produces an admissible plan separating
+\(x,y\). The packed vector includes every plan, so \(F_i^{e,\delta_e}\)
+is injective on \(X_i\), simultaneously for all pairs and all seats.
+
+\begin{proof}[Conclusion of Lemma~\ref{lem:limit}]
+On visible \(W_i\)-stacks lift each stack by its seat's fixed map,
+run the strategy on \(W\), and map the announced positions by the
+missing seat's fixed map. They remain distinct by the proved injectivity.
+The colors are unchanged and successes correspond exactly. The finite-list
+bound on \(W_i\) gives the required deal on \(W\).
+\end{proof}
+
+\section{The extender system}\label{sec:ground}
+
+Work in a ground model of \(\ZFC+\GCH\) and let \(\eta\) be the least
+inaccessible limit of strong cardinals. Recursively choose strong
+cardinals \(\kappa_i\), for \(i<\eta\), so that
+\[
+ \bk_0=\omega,\qquad \bk_i=\sup_{h<i}\kappa_h\quad(i>0),\qquad
+ i\le\bk_i<\kappa_i<\eta .
+\]
+Regularity of \(\eta\) permits the choices, and the sequence is cofinal
+in \(\eta\). For every nonzero limit \(\alpha<\eta\), the cardinal
+\(\bk_\alpha\) is a strong limit of cofinality \(\cf(\alpha)\). It is
+singular, since otherwise it would be an inaccessible limit of strong
+cardinals below \(\eta\).
+
+We will use several systems on initial segments of this sequence. A
+system of length \(\alpha\) has an inaccessible ceiling parameter \(B\)
+strictly above each \(\kappa_i\) for \(i<\alpha\). Put
+\[
+ \Delta=\Delta(B)=B^{+\omega},\qquad
+ \Theta=\Theta(B)=B^{+(\omega+4)}=\Delta^{+4}.
+\]
+In particular the cardinals \(B^{+e}\), for \(2\le e<\omega\), are
+below \(\Delta\). The endpoint \(\Theta\) is regular and
+\(\Theta^{<\Theta}=\Theta\) by \(\GCH\). Initially \(\alpha=B=\eta\).
+Later a point at level \(i\) will specify a new ceiling for the system
+below \(i\).
+
+\subsection{The data to be reflected}
+
+For \(i<\alpha\) we use two functions and a finite-support extender
+\[
+ s_i:\kappa_i\to\kappa_i,\qquad
+ t_i:\kappa_i\to V_{\kappa_i},\qquad
+ E_i\text{ of type }(\kappa_i,\Theta).
+\]
+The functions remain fixed when a ceiling changes. The extenders in the
+affected segment change. Here is the precise requirement on the tuple,
+expressed as a first-order predicate so it can itself be reflected.
+
+\begin{definition}\label{def:extender-system}
+A system is \emph{admissible} if the ceiling and the function types are
+as above, the critical points are inaccessible with
+\(i\le\bk_i<\kappa_i\), and the following hold at each \(i<\alpha\).
+\begin{enumerate}[label=(\roman*)]
+\item
+The extender \(E_i\) is a coherent family of \(\kappa_i\)-complete
+ultrafilters indexed by finite \(a\subseteq\Theta\), on the increasing
+tuples in \([\kappa_i]^{|a|}\), with the corresponding restriction
+projections. Require countable completeness of the family. Given
+\(A_n\in (E_i)_{a_n}\) for \(n<\omega\), there is an increasing
+assignment \(u:\bigcup_n a_n\to\kappa_i\) whose tuple on each
+\(a_n\) belongs to \(A_n\).
+\item
+Take the finite-support ultrapower of the set structure
+\((H_\Theta,\in)\) by \(E_i\), and write \(P_i\) for its transitive
+collapse. Write \(j_i(x)\) for the constant image of \(x\in H_\Theta\)
+there. The identity generator on each support \(a\) represents the
+actual tuple \(a\), and
+\[
+ j_i(\kappa_i)>\Theta,\qquad H_\Theta\subseteq P_i,\qquad
+ j_i(s_i)(\kappa_i)=B,\qquad
+ j_i(t_i)(\kappa_i)=\langle E_h:h<i\rangle .
+\]
+\end{enumerate}
+\end{definition}
+
+The countable completeness test gives well-foundedness of the full
+ultrapower. Indeed an infinite descending membership chain would give
+countably many measure-one comparison sets on consecutive pairs of
+combined supports. The simultaneous assignment would then give a
+descending membership chain in \(V\). Denote the ultrapower by
+\(j_i:V\to M_i\). Completeness of the individual measures and movement
+of \(\kappa_i\) give critical point \(\kappa_i\).
+The set collapse in the definition is exactly
+\[
+                   P_i=H_{j_i(\Theta)}^{M_i}.
+\]
+Every representative landing in the displayed set can be made
+\(H_\Theta\)-valued everywhere, and the same is true for representatives
+of its members. Thus the set definition computes the constant images
+correctly. In particular \(M_i\) computes cardinals and cofinalities
+correctly through \(\Theta\).
+
+\begin{lemma}\label{lem:ground-closure}
+In an admissible system \(M_i\) is closed under \(\kappa_i\)-sequences
+in \(V\). For this conclusion it suffices that the finite-support
+ultrapower be well-founded with the stated generators and
+\(H_\Theta\subseteq M_i\).
+\end{lemma}
+
+\begin{proof}
+Write a sequence of elements as
+\(\langle j_i(f_\xi)(a_\xi):\xi<\kappa_i\rangle\).
+The list of finite supports belongs to \(H_\Theta\) since \(\Theta\)
+is regular. The list of image functions is
+\(j_i(\langle f_\xi:\xi<\kappa_i\rangle)\res\kappa_i\).
+Both lists are therefore in \(M_i\), where the original sequence can
+be evaluated.
+\end{proof}
+
+\subsection{Construction from strong cardinals}
+
+\begin{lemma}\label{lem:ground-existence}
+There is an admissible system of length \(\eta\) at \(B=\eta\).
+\end{lemma}
+
+\begin{proof}
+At stage \(i\) the target
+\(x=(B,\langle E_h:h<i\rangle)\) belongs to \(H_{\Theta^+}\).
+Each preceding extender has \(\Theta\) entries, each a measure of
+hereditary size below \(B\). By the strong Laver function theorem
+of Gitik and Shelah \cite[Theorem 6]{hamkins}, take
+\(\ell:\kappa_i\to V_{\kappa_i}\) and a \(\Theta^+\)-strongness
+embedding \(J:V\to N\) with \(J(\ell)(\kappa_i)=x\).
+Here \(x\in V_{\Theta^+}\subseteq N\), and \(J(\kappa_i)>\Theta\).
+One can use set extenders to witness these choices.
+
+Let \(E_i\) be the extender of length \(\Theta\) derived from \(J\).
+The factor into \(N\), given by evaluation on its supports,
+\[
+ k:M_i\longrightarrow N,\qquad
+ k\big(j_i(f)(a)\big)=J(f)(a),
+\]
+gives well-foundedness. Every ordinal below \(\Theta\) is in the
+range of \(k\), so all these ordinals are fixed and the generators
+are the stated tuples. The parameter \(B\) is fixed and \(N\) computes
+\(\Theta(B)\) correctly. Hence \(\Theta\) itself is in the range,
+\(k(\Theta)=\Theta\), and \(j_i(\kappa_i)>\Theta\).
+
+If \(M_i\) sees a set \(z\) of hereditary size at most \(\Theta\),
+then \(k(z)=z\). Indeed, enumerations of length at most \(\Theta\)
+give \(k(y)=k[y]\) for \(z\) and throughout its transitive closure,
+so induction suffices. In particular \(j_i(\ell)(\kappa_i)=x\),
+since the image of this set under \(k\) is \(x\), and \(N\) sees
+the size bound. The two projections of \(\ell\), with default values
+on ill-typed arguments, give \(s_i,t_i\).
+
+For every \(\gamma<\Theta\) the true power set of \(\gamma\) belongs
+to \(N\) and has size at most \(\Theta\) there by \(\GCH\). Its
+preimage \(\mathcal P^{M_i}(\gamma)\) under \(k\) is fixed by the same
+argument. Coding well-founded relations on ordinals below \(\Theta\)
+now gives \(H_\Theta\subseteq M_i\).
+
+Finally, apply Lemma~\ref{lem:ground-closure} to the truncated embedding
+\(j_i\). The extender is also derived from \(j_i\), since the factor
+fixes its generators. For a sequence as in clause (i), the assignment
+sending \(j_i(\xi)\) to \(\xi\) on the images of the countably many
+support points belongs to \(M_i\) by this closure. It witnesses the
+image of the simultaneous assignment assertion there. Elementarity
+gives the assertion in \(V\). This verifies clause (i) without assuming
+any countable closure of the original strongness target \(N\).
+\end{proof}
+
+\begin{remark}
+The local form \cite[Corollary 7]{hamkins} also suffices. One can take
+the least inaccessible \(\eta\) with unboundedly many
+\((\Theta(\eta)^++1)\)-strongs below it, and use those cardinals
+for the sequence. Monotonicity of the strength bound gives the same
+singularity argument at every proper nonzero limit.
+\end{remark}
+
+\subsection{Agreement and smaller ceilings}
+
+\begin{lemma}\label{lem:ground-agreement}
+In any admissible system, for \(h<i\) the calculation of \(P_h\)
+inside \(M_i\) gives the same collapse as in \(V\), with the same
+constant images on \(H_\Theta\). In particular the two models agree
+about the actual ordinal \(j_h(\Theta)\). The model \(M_i\) sees the
+prefix of length \(i\) as admissible with its original ceiling.
+\end{lemma}
+
+\begin{proof}
+The earlier extender sequence belongs to \(M_i\) by clause (ii).
+The earlier lists of critical points and functions \(s_h,t_h\) are
+fixed by \(j_i\) since they have rank below \(\kappa_i\). Both models
+have the same \(H_\Theta\). Every representative for \(P_h\) uses a
+finite support below \(\Theta\) and a function from a finite power of
+\(\kappa_h\) to \(H_\Theta\). Such a representative itself belongs to
+\(H_\Theta\) by regularity. Both models therefore have precisely the
+same representatives. Their comparisons agree since they use the
+same measures. The collapses are identical, and their ordinal height
+is \(j_h(\Theta)\). All the ultrafilter and simultaneous assignment
+tests in clause (i) agree as well, since the individual arguments and
+witnesses belong to \(H_\Theta\). This proves the prefix assertion.
+\end{proof}
+
+Apply this result at the normal generator \(\kappa_i\) of \(j_i\).
+At that point the images of \(s_i,t_i\) give the original ceiling
+and the earlier extender sequence. Consequently, on a set of full
+normal measure, \(\nu\) satisfies
+\[
+ \bk_i<\nu<b=s_i(\nu)<\kappa_i,\qquad
+ \nu,b\text{ inaccessible},
+\]
+and the prefix of length \(i\) at ceiling \(b\) with extender sequence
+\(t_i(\nu)\) and unchanged earlier functions and critical points is
+admissible. Call this the \emph{normal requirement} at \(i\). It
+depends only on \(\nu\), the given functions and the critical points.
+This argument can be repeated at every resulting ceiling. Write
+\(T=\Theta(b)\) at such a point. When the point at \(i\) has been
+chosen we write \(b_i=s_i(\nu)\) and \(\Theta_i=\Theta(b_i)\).
+
+\subsection{Domains, objects and representations}
+
+An \(i\)-domain is a set \(d\subseteq\Theta\) of size \(\kappa_i\)
+containing \(\kappa_i+1\). By Lemma~\ref{lem:ground-closure} the
+inverse map
+\[
+ m_i(d)=(j_i\res d)^{-1}
+       =\{\langle j_i(\xi),\xi\rangle:\xi\in d\}
+\]
+belongs to \(M_i\). An object on \(d\) is an increasing map \(\mu\)
+with \(\kappa_i\in\dom\mu\subseteq d\). Put \(\nu=\mu(\kappa_i)\).
+Require the normal requirement at \(\nu\) and
+\[
+ |\dom\mu|=\nu,\qquad \dom\mu\cap\kappa_i=\nu,\qquad
+ \mu\res\nu=\mathrm{id}_\nu,\qquad \ran\mu\subseteq\Theta(s_i(\nu)).
+\]
+The seed \(m_i(d)\) meets all image requirements. The rule
+\[
+             A\in E_i(d)\quad\Longleftrightarrow\quad
+             m_i(d)\in j_i(A)
+\]
+therefore defines a \(\kappa_i\)-complete ultrafilter on the objects
+on \(d\). Restriction to a smaller \(i\)-domain sends seeds to seeds,
+hence projects the ultrafilters. Projection to \(\mu(\kappa_i)\)
+gives the normal measure.
+
+\begin{lemma}\label{lem:ground-objects}
+One can thin a measure-one set of objects so that at most \(T\) objects
+remain above each \(\nu\), where \(T=\Theta(s_i(\nu))\). Also, every
+\(x\in M_i\) can be represented as \(j_i(F)(m_i(d'))\) for a function
+on objects, after adding finitely many points to any given domain \(d\).
+\end{lemma}
+
+\begin{proof}
+Fix a bijection \(a:\kappa_i\to d\) and impose \(\dom\mu=a[\nu]\).
+This holds at the seed since \(j_i(a)[\kappa_i]=j_i[d]\).
+There are then at most \(T^\nu=T\) choices by \(\GCH\).
+For the second assertion write \(x=j_i(f)(c)\) for a finite support
+\(c\subseteq\Theta\). Take \(d'=d\cup c\) and set \(F(\mu)=f(\mu[c])\)
+when \(c\subseteq\dom\mu\), with an arbitrary default otherwise.
+The seed takes \(j_i[c]\) to \(c\), as required.
+\end{proof}
+
+Two consequences of Lemma~\ref{lem:ground-agreement} will be useful.
+First, for \(h<i\) the two models compute identical seeds \(m_h(d)\)
+and identical evaluations \(j_h(F)(m_h(d))\) for \(F\in H_\Theta\).
+This includes all measure-one tests for earlier object sets. Indeed
+the whole object space on \(d\) has size at most \(\kappa_h\), since
+\(\kappa_h^{<\kappa_h}=\kappa_h\), and its row labels are below the
+regular cardinal \(\Theta\).
+
+Second, every ordinal below \(j_h(\Theta)\) has a representative with
+a finite support below \(\Theta\) and values in \(\Theta\). Thus
+\[
+                   |j_h(\Theta)|\le\Theta\cdot
+                   \Theta^{\kappa_h}=\Theta .
+\]
+A list of fewer than \(\Theta\) such ordinals, allowing varying
+\(h<i\), can be coded by a list of the tagged representatives in
+\(H_\Theta\). The identical collapses decode this list in \(M_i\).
+In particular all such lists belong to \(M_i\), even when the ordinals
+themselves exceed \(\Theta\). These size and agreement arguments apply
+with the corresponding parameters at every smaller ceiling.
+
+\section{The forcing and the two orders}\label{sec:forcing}
+
+The framework of overlapping extenders, inverse seeds, and finite trees
+of points comes from Benhamou and Jirattikansakul \cite[Section 3]{BJ}.
+We need different factors between points, including rectangle forcings
+at countably many sizes. The order below retains permanent auxiliary
+conditions at every cut, even after the corresponding ordinary coordinates
+have moved. We prove the relevant properties for this order. In
+particular the Prikry property and the scale calculation for these factors
+are not being invoked from \cite{BJ}.
+
+\subsection{Rectangles for the local maps}
+
+For a regular infinite cardinal \(\tau\) and a set \(L\), a condition in
+\(\ED_\tau(L)\) consists of a row set \(S\subseteq L\) of size \(<\tau\),
+a length \(\ell<\tau\), and a map \(S\times\ell\to\tau\). The length
+is recorded even if \(S\) is empty. Extension adds rows and columns,
+retains all existing values and gives distinct values on each new
+column to all the old rows. This order is \(<\tau\)-closed by unions.
+Adding any designated row and reaching any designated length are dense.
+For two distinct rows, all columns after their joint appearance give
+different values. Consequently, writing \(h^u\) for the map read at
+column \(u\), one gets eventual injectivity on any set of fewer than
+\(\tau\) rows in any further extension in which \(\tau\) stays regular.
+
+Restriction to a subset of the rows, retaining the length, is a complete
+projection. Given an extension of the restriction, fill the extra old
+rows in each new column with distinct values avoiding the values already
+assigned in it. There are fewer than \(\tau\) entries to avoid.
+Newly introduced rows have no obligation in columns preceding their
+appearance. The same statement holds coordinatewise for the full product
+\[
+                   \dd_B(L)=\prod_{2\le e<\omega}\ED_{B^{+e}}(L).
+\]
+It is \(<B^{++}\)-closed and \(\Delta(B)^{++}\)-Knaster. For the latter,
+tag each row by its exponent. There are at most \(\Delta(B)\) tagged rows
+in a condition. Apply the generalized delta-system lemma at
+\(\Delta(B)^+\), which is regular and satisfies
+\((\Delta(B)^+)^{<\Delta(B)^+}=\Delta(B)^+\). Match heights and root
+assignments using at most \(2^{\Delta(B)}=\Delta(B)^+\) patterns.
+Unions of pairs work. The same proof allows at most \(B\) more tags
+per exponent and any subcollection of the exponents. Section~\ref{sec:quotient}
+gives the finer preservation bounds.
+
+\begin{lemma}[Internal and external rows]\label{lem:regularrows}
+For an \(i\)-domain \(d\), the internal forcing
+\(\dd_B(j_i(d))^{M_i}\) embeds regularly in \(\dd_B(j_i(\Theta))^V\).
+More explicitly, every maximal antichain of the former computed in
+\(M_i\) is predense in the latter. This holds on cones, for any
+subcollection of exponents, and jointly with the earlier guide products
+defined below.
+\end{lemma}
+\begin{proof}
+In \(M_i\) the antichain uses a set of at most \(\Delta(B)^+\)
+tagged rows by the preceding chain condition. Include the rows of the
+cone condition. The set of rows, call it \(S\), need not belong to
+\(H_\Theta\). But using an enumeration of \(S\) in \(M_i\), each
+external condition on \(S\) has a code in \(H_\Theta\), so belongs to
+\(M_i\). This applies to all exponents together. The antichain is
+maximal on the external forcing restricted to these rows. For instance,
+an internal common extension can be restricted back to \(S\).
+Complete projection to subrows gives predensity on the entire external
+forcing. The same restriction to the rows of two conditions proves
+absoluteness of compatibility. The argument works for additional
+tagged factors with the same internal row sets as the external factors.
+For the earlier guides the identity of those row sets follows from
+Lemma~\ref{lem:ground-agreement}.
+\end{proof}
+
+\subsection{Conditions and ceilings}
+Fix an admissible system of length \(\alpha\). The forcing \(\PP_\alpha\)
+uses a finite set of \emph{active} indices below \(\alpha\).
+Each active \(a\) has a fixed normal value \(\nu_a\) satisfying the normal
+requirement of Section~\ref{sec:ground}. Its lower system has parameter
+\(b_a=s_a(\nu_a)\), endpoint \(\Theta_a=\Theta(b_a)\), and extender
+sequence \(t_a(\nu_a)\). The top cut \(\alpha\) has the original system.
+
+At level \(i\) the governing cut \(a\) is the least active index
+\emph{strictly above} \(i\), or the top cut if none exists. Use
+\(B,\Theta,j_h\) for the parameters and embeddings of this governing
+system when discussing one segment. Thus an active level is the bottom
+of the segment above it. Its own lower system governs the segment
+immediately below it. In every segment the domain \(d_i\) is an
+\(i\)-domain in \(\Theta\). The domains are nested, so \(d_h\subseteq d_i\)
+for \(h<i\). Across an active cut \(i\) this is automatic since all
+earlier rows are below \(\Theta_i<\kappa_i\).
+
+At every level take \(f_i:d_i\to\kappa_i\). Require \(f_i(\kappa_i)\)
+to satisfy the normal requirement even as an inactive placeholder.
+After activation it equals the fixed \(\nu_i\).
+\begin{itemize}
+\item At active \(i\) take an address condition and a rectangle tuple
+\[
+ c_i\in\Fn_{<\Theta_i^+}(d_i,\Theta_i),\qquad
+ r_i\in\dd_{b_i}(d_i).
+\]
+\item At inactive \(i\) take \(A_i\in E_i(d_i)\) consisting of objects
+with the fiber bound in Lemma~\ref{lem:ground-objects}. For
+\(\mu\in A_i\) write \(\nu=\mu(\kappa_i), b=s_i(\nu), T=\Theta(b)\).
+Take
+\[
+ C_i(\nu)\in\Fn_{<T^+}(d_i,T),\qquad
+ R_i(\mu)\in\dd_b(d_i).
+\]
+The address depends only on \(\nu\). The rectangles may use the entire
+object and their rows may lie anywhere in \(d_i\), including outside
+\(\dom\mu\).
+\end{itemize}
+
+For each cut \(a\), active or top, take a permanent vector of
+\emph{guides} in its system,
+\begin{equation}\label{eq:permanent}
+                    U^a\in\prod_{h<a}\dd_B(j_h(\Theta))^V .
+\end{equation}
+All products have full support. This vector includes entries even at
+indices no longer in the segment. They remain ordered by extension.
+At inactive \(i\) also take a prospective vector \(V_i(\mu)\) on
+\emph{all} \(h<i\), in the system with parameter \(b\) and extender
+sequence \(t_i(\nu)\). It has the type of \eqref{eq:permanent} at that
+new cut.
+
+Write \([F]_i=j_i(F)(m_i(d_i))\) in the current system. At an inactive
+\(i\) with governing cut \(a\) impose the two inequalities
+\begin{equation}\label{eq:guides}
+              U_i^a\le [R_i]_i,\qquad
+              U^a\res i\le [V_i]_i .
+\end{equation}
+In particular \([R_i]_i\) is an internal tuple on \(j_i(d_i)\).
+Require that \([V_i]_i\) itself be a valid top vector for the current
+lower part strictly below \(i\), taken with the same governing system
+restricted to \(i\). It must satisfy the earlier inequalities wherever
+that system still governs. This is important because \([V_i]_i\) may
+be weaker than \(U^a\res i\). A stronger permanent vector can always
+be installed by itself.
+
+\checkpt{Size and absoluteness}
+Every condition has a code of size \(<\Theta\) on an alphabet of
+size \(\Theta\). For the top guides use the representative lists at
+the end of Section~\ref{sec:ground}. Each smaller-ceiling guide output
+at \(h\) has rank \(<\kappa_h\). Indeed the relevant ordinals have
+cardinality at most \(\Theta(s_h(\nu))<\kappa_h\), and the entire
+product uses fewer than \(\kappa_h\) entries. The ordinary functions,
+objects and attached data over the current segment belong to \(H_\Theta\).
+There are at most \(B\) levels. Thus \(|\PP_\alpha|\le\Theta\) by GCH.
+In particular at a fixed normal value for \(i\) the lower forcing,
+including its full new top vector, has size at most \(T\).
+
+For \(h<i\) all earlier guide vectors up to \(i\) in this same system
+belong to \(M_i\) individually by the representative coding, including
+an arbitrary external \(U^a\res i\). The actual earlier forcing and all
+earlier seed comparisons agree in \(M_i\) and \(V\) by
+Lemma~\ref{lem:ground-agreement}. For membership in the lower forcing
+one can induct on the cut height in the recursion just described and
+the addability test below. At smaller active cuts the entire computation
+has a code below the next critical point. This agreement concerns the
+prefix below \(i\). For the external guide \emph{at} \(i\) we use
+Lemma~\ref{lem:regularrows}.
+
+\subsection{Activating a level}
+Require each \(\mu\in A_i\) to cover the domains of all earlier levels
+in the current segment, including its active bottom if present.
+The point extension \(p+\mu\) activates \(i\) and puts
+\[
+ f_i\longmapsto f_i\op\mu,\qquad
+ c_i=C_i(\nu),\qquad r_i=R_i(\mu),\qquad U^i=V_i(\mu),
+\]
+where \(\op\) overwrites on \(\dom\mu\). It leaves \(d_i\) itself fixed.
+Retain all old permanent vectors in full. No later data are changed.
+
+At earlier levels \(h\) in the same segment, replace row \(x\) by
+\(\mu(x)\) in all ordinary functions, addresses and rectangles.
+The values, lengths and columns are unchanged. Denote this operation
+by \(\mu_*\). At such an inactive \(h\), the object \(\xi\) is replaced
+by \(\xi^\mu=\xi\circ\mu^{-1}\) on the relabelled domain. Use the image
+of the object set and set
+\[
+ \begin{aligned}
+ f_h'&=\mu_* f_h,&
+ C_h'(\zeta)&=\mu_* C_h(\zeta),\\
+ R_h'(\xi^\mu)&=\mu_* R_h(\xi),&
+ V_h'(\xi^\mu)&= V_h(\xi).
+ \end{aligned}
+\]
+In the last equality the \emph{output} vector does not move. Its
+smaller system is specified by the unchanged normal value at \(h\).
+At an earlier active bottom \(h\), move \(f_h,c_h,r_h\) by \(\mu_*\)
+and leave its lower part intact. The critical points and all required
+smaller parameters are fixed since \(\nu>\bk_i\).
+
+The final condition requirement is \emph{hereditary addability}.
+For each \(\mu\in A_i\) the resulting lower part, with vector
+\(V_i(\mu)\), must be a condition of the projected system below \(i\).
+All definitions involving a shorter lower part are simultaneous
+recursions on the cut height.
+
+To verify that this requirement can be imposed, evaluate at \(m_i(d_i)\).
+Earlier moving domains have size \(<\kappa_i\). Their image rows
+are precisely the standard images, and the inverse seed returns them
+to their original labels. The earlier sets of objects also have size
+\(<\kappa_i\) and are returned exactly after relabelling. Ordinary
+outputs and lower-system parameters of small rank are fixed. The vector
+for this reconstruction is \([V_i]_i\), valid by the preceding test.
+Thus the requirements hold on a measure-one set. They may be imposed
+by thinning in increasing order of indices. Starting with nested
+domains, allowable placeholder functions, empty addresses and the units
+of all rectangle and guide orders gives conditions by this procedure.
+
+\subsection{Order and normalization}
+
+A direct extension \(q\dir p\) keeps the active set, extends every
+\(f_i\), every permanent vector and every active address and rectangle,
+and at an inactive \(i\) satisfies
+\[
+ \mu\in A_i^q\ \Longrightarrow\
+ \xi=\mu\res d_i^p\in A_i^p,\quad
+ R_i^q(\mu)\le R_i^p(\xi),\quad V_i^q(\mu)\le V_i^p(\xi).
+\]
+It also extends \(C_i^p(\nu)\) at every normal value occurring in
+\(A_i^q\). The result must satisfy all condition requirements.
+The full extension order is generated by direct extensions and the
+point extensions just described.
+
+\begin{lemma}\label{lem:normalform}
+All permitted point extensions are conditions. Extensions can be written
+as point extensions in increasing order of indices followed by a direct
+extension. Moreover a point of a direct extension projects to a point of
+its base, with the resulting conditions directly comparable.
+\end{lemma}
+\begin{proof}
+For two inactive indices \(h<i\) in one segment and
+\(\xi\in A_h,\ \mu\in A_i\), the data satisfy the exact identity
+\[
+                       (p+\xi)+\mu=(p+\mu)+\xi^\mu .
+\]
+Below \(h\) the row maps are \(\xi\) and \(\xi^\mu\circ\mu\) respectively.
+At \(h\) the identity
+\(\mu_*(f_h\op\xi)=(\mu_*f_h)\op\xi^\mu\) holds on the transported domain.
+The intermediate rows are moved just by \(\mu\). The new vectors are
+\(V_h(\xi), V_i(\mu)\) on both sides. No vector is truncated. If the
+points are in separate segments their operations commute outright.
+
+For validity, induct on the upper cut in the addability test.
+The lower part obtained at a point is valid by hereditary addability.
+The tests at remaining earlier indices hold in that lower system.
+For a later index \(i\), every original \(\mu\in A_i\) remains addable
+after inserting an earlier \(\xi\). Indeed the displayed identity
+identifies its new lower test with an activation of the shorter valid
+projected system, where the reindexed \(\xi^\mu\) is available.
+The same reasoning applies to the vector used at the seed.
+In separate segments the changed lower part is independent of the
+ordinary data on the other side of the cut. This verifies all remaining
+tests. Conversely every lower object after an upper point is the
+image of an old object by the defining image rule.
+
+If \(q\dir p\) and \(\mu\in A_i^q\), then
+\(q+\mu\dir p+(\mu\res d_i^p)\). The two row maps agree on the old
+domains and injectivity keeps new rows out of their old images. Thus
+the reindexed terms agree by projection and pointwise strengthening,
+including the new vector. All later terms obey their old comparisons.
+This moves direct extensions to the end of any finite construction.
+The interchange identity then orders the points.
+\end{proof}
+
+\checkpt{Repair above a change}
+Suppose a valid lower part has been strengthened, and its permanent
+vector and the retained higher data use a common stronger vector at the
+governing cut \(a\). At a later inactive \(k<a\), include in \(d_k\) any
+new earlier rows needed for nesting and pull the old terms back by object
+restriction. If its prospective vector now needs strengthening, represent
+the entire \(U^a\res k\) at \(m_k(d_k)\), adding finitely many parameters
+by Lemma~\ref{lem:ground-objects}. This vector belongs to \(M_k\), extends
+the old seed value by \eqref{eq:guides} and is valid for the strengthened
+lower data. Hence after thinning on the enlarged domain the representative
+extends the old term pointwise. Impose addability and the fiber bound
+again. The new \(f_k\)-entries on fresh rows are arbitrary.
+Proceed upwards. No row or term at a lower level is changed by this
+procedure. It also shows that adding prescribed rows, within the allowed
+domain sizes and nesting, is directly dense.
+
+\begin{lemma}\label{lem:bounds}
+Direct chains have bounds whenever their lengths are below all the local
+closure bounds. In particular, the direct order is countably closed.
+At an initial active level \(i\) of an upper system as described below
+the following bounds apply.
+\begin{center}
+\begin{tabular}{ll}
+Retained components at \(i\)&Lengths for which bounds exist\\ \hline
+\(f_i,c_i,r_i\)& \(<b_i^{++}\)\\
+\(f_i,c_i\)& \(\le\Theta_i\)\\
+\(f_i\) alone& \(\le\kappa_i\)
+\end{tabular}
+\end{center}
+There are also diagonal bounds for increasing-index constructions that
+freeze each ordinary coordinate once passed and may keep strengthening
+the vector at a cut through the stages below that cut.
+\end{lemma}
+
+\begin{proof}
+At a fixed active level take unions of the functions and rectangles.
+The \(f_i\)-domain has size \(\kappa_i\), the address has size
+\(\le\Theta_i\), and each rectangle has its indicated regular closure
+bound. At an inactive \(k\) a chain of length \(<\kappa_k\) can be
+handled by taking the union domain, intersecting the projected
+measure-one sets and restricting to normal values \(\nu\) greater
+than the chain length. Take unions of the attached conditions on
+the restricted objects. In particular the address union depends only
+on the normal value. The seed evaluations commute with these short
+unions. Reimpose the fiber bound and thin upwards for addability.
+At a permanent vector of parameter \(B\) every length below \(B^{++}\)
+is allowed. These checks give the table, since even the largest
+bound shown is below the critical point of every subsequent inactive
+level and below the direct closure bound at every later active level.
+
+For a diagonal construction the changes at level \(k\) before freezing
+require at most \(|k|+\aleph_0\) stages, bounded by \(\bk_k\).
+This is strictly below every permitted \(\nu\) there, and below the
+relevant active closure bounds. At a limit stage take these bounds
+on the still changing data and leave frozen terms untouched. A vector
+at cut \(a\) has at most \(|a|+\aleph_0\le B\) stages of change. Its
+union still extends the seed values required by all frozen terms.
+No new thinning of those terms is needed, since their addability
+uses their own prospective vectors.
+\end{proof}
+
+\subsection{Factors and transport}
+
+On a cone with \(i\) active the forcing splits as the product of its
+lower system strictly below \(i\), including all of \(U^i\), and the
+upper system starting with the active \(f_i,c_i,r_i\). The upper
+system retains all higher permanent and prospective vectors, including
+entries at and below \(i\). Comparisons between these vectors still use
+all their entries. Ordinary data strictly below \(i\) are omitted there.
+The split follows from automatic nesting across the cut and the fact
+that higher points fix the lower system. Conversely any allowed upper
+part can be joined to any allowed lower part with this fixed cut
+parameter. The upper addability tests in the omitted part simply
+repeat the validity of that unchanged lower part.
+
+We also use auxiliary upper systems omitting either or both of \(c_i,r_i\).
+Keep the ordinary domain \(d_i\) of \(f_i\). Every later point moves
+the retained terms at this bottom level by the same row map.
+Their ordinary labels have size at most \(\kappa_i\), so the seed
+recovery and size proofs at later levels apply unchanged. In particular
+the upper system without \(c_i,r_i\) tests \(f_i\) only through its
+domain, range restriction and legal normal value. It allows any
+legal substitution on the same domain, including an overwrite by
+an object at \(i\). One may also insert any \(c_i,r_i\) of the correct
+types on the domain without restricting the higher object sets.
+
+Here is a useful precise form of the projections. Start with a fixed
+upper part \(u\) retaining \(f_i,c_i\) and omitting the rectangle.
+For \(v\le u\) let \(\pi_{u,v}\) be the row injection from
+\(d_i(u)\) to \(d_i(v)\). Read the new active indices below the
+previous governing cut in decreasing order, applying the corresponding
+current active functions to the running label. Every such input from
+the old domain was covered by the inserted object. The interchange
+identity in Lemma~\ref{lem:normalform} gives the same map as following
+the actual transports in their order of insertion. Thus it is
+independent of a presentation of the extension and the maps compose.
+For point extensions alone it is onto the new domain.
+
+\begin{lemma}\label{lem:rowprojection}
+In a cone starting with lower condition \(t_0\), upper part \(u\) as
+above and rectangle \(r_0\), the map forgetting the lower part and
+the rectangle is a projection to the upper cone. A second projection
+to the lower forcing times \(\dd_{b_i}(d_i(u))\), below \(t_0,r_0\),
+is given by
+\[
+ (t,v,r)\longmapsto
+       \bigl(t,\ (\pi_{u,v}^{-1})_* (r\res\pi_{u,v}[d_i(u)])\bigr),
+\]
+where each component restriction retains its length.
+\end{lemma}
+\begin{proof}
+An upper extension lifts by carrying the old rectangle on its
+transported rows and retaining the lower condition. For the second
+map, monotonicity follows from composition of the injections.
+A stronger lower condition can be inserted independently. Transport a
+stronger restricted rectangle forward and extend the rectangle on the
+other current rows by complete projection to subrows. All the rows
+needed for this are already in \(d_i(v)\).
+\end{proof}
+
+\begin{lemma}[Reattaching the upper part]\label{lem:glue}
+Let \(i\) be inactive, with governing cut \(a\). Treat \(f_i\) as
+an auxiliary initial active function without address or rectangle
+and keep the standalone higher data. Take any direct strengthening
+\((g,w)\) of this pair. It can be reattached with \(i\) still inactive,
+retaining the earlier ordinary data and the old \(R_i,V_i\) pulled back
+to \(\dom g\). One may also use stronger allowable normal addresses
+there. After each permitted first point at \(i\) the resulting upper
+part directly extends the tested part with that overwrite and address.
+\end{lemma}
+\begin{proof}
+Use the stronger permanent vector at \(a\) produced by \(w\).
+The earlier inequalities are preserved and the earlier prospective
+vectors remain valid. Pull the terms at \(i\) back to the enlarged
+domain, imposing the measure-one requirements. Repair the later
+inactive levels in order. In particular, for \(i<k<a\) the current
+\(U^a\res k\) extends the seed of the term in \(w\), including the
+entries at and below \(i\). Its representation gives a pointwise
+strengthening on a measure-one set and restores the seed obligations
+for the actual lower part with \(i\) still inactive. Requiring the
+upper point sets to project to the tested ones and using the direct
+comparison of point extensions proves the last assertion. All
+new parameters for the repairs are at levels strictly above \(i\).
+\end{proof}
+
+\begin{lemma}[Integration]\label{lem:integrate}
+Write \(p_{<i}\) for the actual lower part with top guide \(U^a\res i\)
+in the current governing system, \(i\) inactive. Suppose on a
+measure-one set on an enlarged domain at \(i\) we have a direct
+strengthening \(t(\mu)\) of the projected lower condition and a tuple
+\(r(\mu)\) on its allowed level-\(i\) rows extending the old rectangle.
+Require
+\[
+                  [t]_i\dir p_{<i},\qquad
+                  [r]_i\text{ compatible with }U^a_i .
+\]
+There is a direct strengthening realizing these lower conditions and
+rectangles exactly at all retained first points, with inputs restricted
+to the stated enlarged domain.
+\end{lemma}
+\begin{proof}
+Install the actual lower part \([t]_i\), using its top vector as
+the new \(U^a\res i\). This is a legitimate ground condition by the
+agreement calculation. Strengthen \(U_i^a\) to a common extension
+with \([r]_i\). Add to \(d_i\) all newly required lower rows, fewer
+than \(\kappa_i\) in total. At a new object \(\tau\) write \(\mu\)
+for its prescribed restriction. Set \(R_i(\tau)=r(\mu)\) and
+\(V_i(\tau)\) equal to the top vector of \(t(\mu)\).
+At the seed, transporting the image of the new lower part back by
+the inverse seed returns precisely \([t]_i\). This uses standard
+image rows for the ordinary data and the installed representative
+for the vector. Equality of the two lower conditions therefore holds
+on a measure-one set of objects \(\tau\). Thin to that set and repair
+above \(i\) as in Lemma~\ref{lem:glue}. The first hypothesis uses the
+\emph{actual} current guide, which may extend the seed of the earlier
+prospective vector strictly.
+\end{proof}
+
+\section{The strong Prikry property}\label{sec:prikry}
+
+We adapt the finite-tree argument of \cite[Section 3]{BJ}. Two features of
+the present forcing require care. At a given normal value there can be too
+many possible rectangles to treat them one by one. Also, a projected lower
+condition chosen too early can have a vector incompatible with a later
+strengthening of the actual permanent vector. We use maximal antichains for
+the first issue and postpone the selection of the lower condition for the
+second.
+
+The argument applies to \(\PP_\alpha\) and to its upper systems with an
+initial active block. Such a block retains its \(f\) and may retain either,
+both or neither of its address and rectangle components. The upper system
+retains the entire higher vectors, including the entries at omitted levels.
+At any later activation, the retained ordinary components of the block
+move on the same rows. They have the size bounds of ordinary lower data
+at that activation. We prove all assertions simultaneously for these
+systems.
+
+\subsection{Trees}
+
+A fat tree of height \(k<\omega\) above \(p\) has the empty sequence as
+root and all terminal nodes at distance \(k\) from the root. At each
+nonterminal node choose an inactive index \(i\) of \(p\) larger than all
+previous indices on that path. The successors are given by a measure-one
+subset of \(A_i^p\) for its current segment measure. The index can depend
+on the node. A tree is \emph{fully compatible} if each such successor set
+is all of \(A_i^p\). Write \(p+\vec\mu\) for the branch condition obtained
+by activating the points of the branch in that order.
+
+\begin{lemma}\label{lem:fatfacts}
+A fat tree can be pulled back along direct extension. After a further
+direct extension it admits a fully compatible subtree, using the
+corresponding projections on the domains. The terminal conditions of a
+fully compatible tree are predense below its base. For positive height,
+any coloring of its terminal nodes in fewer colors than the critical
+point of its first index is constant on a fat subtree of the same height.
+\end{lemma}
+
+\begin{proof}
+For a direct strengthening, restrict objects to the former domains. The
+projection of measures and Lemma~\ref{lem:normalform} give the pullback
+and the direct comparison of the branch conditions. For full compatibility
+work upwards in the indices. At \(i\) intersect the requirements for all
+histories leading to a request for \(i\). There are at most
+\(\bk_i<\kappa_i\) such histories, since they are finite and each
+\(A_h^p\), \(h<i\), has size at most \(\kappa_h\). Thin for addability
+as well. Subsequent thinnings at higher indices do not change these
+choices.
+
+For predensity, normalize an arbitrary extension of the base. If it
+already activates the requested index, use the corresponding object of
+the base. Otherwise take an available point there in the extension and
+project it back, undoing any intervening higher row maps. This is possible
+by the image rule for the object sets and the direct order. The resulting
+object belongs to the requested successor set by full compatibility.
+Repeat finitely, using the interchange of points to put the chosen branch
+first. The resulting extension is below its branch condition. Finally,
+starting at the last level, choose a measure-one color at each node and
+give the node that color. All measures used have sufficient completeness.
+Proceeding to the root and retaining the chosen sets proves the final
+assertion.
+\end{proof}
+
+For an open set \(D\), say there is an \emph{encounter at height \(k\)}
+below \(p\) if some \(q\dir p+\vec\mu\) belongs to \(D\), with
+\(\vec\mu\) a sequence of exactly \(k\) new points in increasing order.
+Let \(\mathsf H(k)\) denote the following assertion for all systems under
+consideration and all open sets \(D\), whether dense or not. Every \(p\)
+has a direct strengthening \(q\) satisfying one of the following.
+\begin{enumerate}[label=(\roman*)]
+\item There is no encounter at height \(k\) below \(q\).
+\item There is a fully compatible tree of height \(k\) above \(q\)
+whose terminal conditions all belong to \(D\).
+\end{enumerate}
+The empty branch gives \(\mathsf H(0)\). In particular a direct
+strengthening in \(D\) can be used if one exists.
+
+\subsection{An upper test after a first point}
+
+Assume \(\mathsf H(k)\). Fix a possible first index \(i\) and write \(a\)
+for its current ceiling, \(B\) for the parameter there and
+\(\Theta=\Theta(B)\). For an object \(\mu\) at \(i\) put
+\[
+ \nu=\mu(\kappa_i),\qquad b=s_i(\nu),\qquad T=\Theta(b).
+\]
+The lower part after activation of \(i\) includes the new top vector at
+\(i\). The upper part with the rectangle omitted has the form
+\(u=(g\op\mu,c,w)\). Here \(g\) is the function before overwriting,
+\(c\) is the address at \(i\), and \(w\) consists of the higher data,
+including the full \(U^a\). For a lower condition \(t\) and a rectangle
+\(r\) on rows of the current \(f_i\), write
+\(\operatorname{ins}(t,u,r)\) for the combined condition, inserting
+\(r\) at \(i\). The factorization at the active cut allows arbitrary such
+lower conditions. Inserting \(r\) adds no new requirement on higher
+point sets, since all its rows are already in the domain of \(f_i\).
+
+For \(v\le u\) use the transport injection \(\pi_{u,v}\) of
+Lemma~\ref{lem:rowprojection}. Write \(\pi_{u,v}r\) for the
+corresponding change of row labels. Recall that these injections
+compose under extension, and that a sequence of point extensions
+alone maps the entire old domain onto the new one.
+
+Fix \(t\) and \(r\) as above. In the auxiliary upper cone below \(u\)
+use the open set
+\[
+ \left\{v\le u:
+ \begin{array}{l}
+ \text{some }r'\in\dd_b(\dom f_i^v)\text{ extends }\pi_{u,v}r\\
+ \text{and }\operatorname{ins}(t,v,r')\in D
+ \end{array}\right\}.
+ \tag{*}
+\]
+Openness follows by transporting the witness, keeping \(t\) fixed.
+Apply \(\mathsf H(k)\) in this upper system. The negative outcome gives
+a direct upper strengthening with no encounter at height \(k\) in
+\((*)\). This rules out every possible further extension of the
+transported rectangle at such an encounter, even one using new rows.
+
+For a positive outcome let \(u'\dir u\) be the stronger upper base.
+At each leaf of its tree choose a witness \(r'\). A branch has no direct
+steps after its points, so its entire \(f_i\)-domain is the image of the
+domain at \(u'\). Pull each witness back to that common domain. These
+pulled-back rectangles extend \(r\). There are at most \(\kappa_i\)
+possibilities. Indeed the domain has size \(\kappa_i\), a tuple of
+rectangles uses at most \(\Delta(b)<\kappa_i\) entries and row labels,
+and \(\kappa_i^{<\kappa_i}=\kappa_i\). Each later critical point exceeds
+\(\kappa_i\). By Lemma~\ref{lem:fatfacts} we can take one common
+pulled-back rectangle \(r^+\) and thin to full compatibility. At height
+zero use the single direct witness. Reinserting \(t\) and \(r^+\)
+now gives a tree with all terminal conditions in \(D\).
+
+Both conclusions persist under direct strengthening of the upper tuple.
+Use pullback on the positive side and the normal form on the negative
+side. In the positive case one can also strengthen the recorded rectangle
+on the enlarged initial domain, by openness. In either outcome we keep
+the entire strengthened upper tuple. When returning to the variables
+before activation, restore the former values of \(g\) on \(\dom\mu\)
+and keep every new entry elsewhere. Overwriting again by \(\mu\) recovers
+the strengthened active function.
+
+\subsection{The simultaneous tests}
+
+\begin{lemma}\label{lem:sweep}
+Assume \(\mathsf H(k)\), fix \(D\) open and let \(i\) be inactive in
+\(p\). There is \(q\dir p\) retaining all ordinary coordinates strictly
+below \(i\), including their inactive terms, and retaining all permanent
+vectors below \(i\). At \(i\) its \(R_i,V_i\) are pulled back from
+\(p\). For each \(\mu\in A_i^q\) write
+\[
+ t_0=(q+\mu)_{<i},\qquad
+ u_\mu=(f_i^q\op\mu,C_i^q(\nu),w^q),\qquad
+ r_0=R_i^q(\mu),
+\]
+where \(t_0\) includes \(V_i^q(\mu)\) as its top vector.
+For every \(t\dir t_0\) there is a maximal antichain
+\(\mathcal A_{\mu,t}\) below \(r_0\) in \(\dd_b(d_i^q)\).
+Each member \(r\) is marked with one of two conclusions.
+\begin{enumerate}[label=(\roman*)]
+\item A positive member gives a fully compatible height-\(k\) upper
+tree above \(u_\mu\). Inserting \(t\) and the transported \(r\) at
+every leaf gives a member of \(D\).
+\item A negative member excludes all encounters at height \(k\) in
+\((*)\) for \(u=u_\mu\), \(t,r\).
+\end{enumerate}
+All these conclusions hold with the same \(f_i^q,w^q\), and with the
+same address \(C_i^q(\nu)\) throughout each normal fiber.
+\end{lemma}
+
+\begin{proof}
+We first specify a dense requirement for a fixed normal value \(\nu\)
+and a list of at most \(T\) objects with that value. They may be on a
+larger domain than \(d_i^p\), and must project into \(A_i^p\). For each
+object use its restriction to \(d_i^p\) for the starting rectangle and
+the projected lower condition. The restriction suffices since it covers
+all earlier domains on the moving segment. List all direct lower
+strengthenings of that condition. There are at most \(T\) of them,
+including all possibilities for the prospective vector, by the size
+bound for the projected system.
+
+Work on pairs \((g,w)\) of an extension of \(f_i^p\) before overwriting
+and a direct strengthening of the higher data, with the prescribed
+domain nesting. These are the standalone upper variables at the cut
+\(i\), omitting the address and rectangle. The placeholder
+\(g(\kappa_i)=f_i^p(\kappa_i)\) is a legal normal value. Switching to
+\(g\op\mu\) with the same domain leaves every higher test valid.
+Indeed the active function at \(i\) is merely transported by higher
+points, which cover its domain and fix its small parameters. The
+ordinary entries are unconstrained apart from their ranges and the
+legality of the normal value. The vector at \(i\) belongs to the lower
+part. All higher vector comparisons retain their full index sets in
+these pairs.
+
+During this one normal-fiber computation carry along a single
+\(c\in\Fn_{<T^+}(\Theta,T)\) extending \(C_i^p(\nu)\). Enlarge \(g\)
+and the higher domains to include every listed object domain and the
+rows of \(c\). For each listed \((\mu,t)\) build an antichain below
+\(r_0\) on the full ambient set \(\Theta\). Whenever possible choose
+a trial rectangle incompatible with every previously recorded entry
+of this antichain. Include its rows in \(g\) and enlarge the higher
+domains as needed. Apply the upper test with this trial, \(t\), and
+the current \((g\op\mu,c,w)\). On a positive outcome record the
+improved rectangle \(r^+\). On a negative outcome record the trial
+rectangle. On \emph{both} outcomes continue with the strengthened
+variables, including \(c\), restoring the pre-overwrite values as
+described above.
+
+The \(\Delta(b)^{++}\)-chain condition of \(\dd_b(\Theta)\) ensures
+termination with a maximal antichain. Each computation for one
+\((\mu,t)\) uses at most \(\Delta(b)^+\) trials. The entire list
+therefore takes at most \(T\) steps in cardinality. Throughout this
+computation \(c\) has unions of size at most \(T\), and \(g\) has unions
+of size at most \(\kappa_i\). The direct order on the higher variables
+admits bounds for chains of length \(\kappa_i\), by
+Lemma~\ref{lem:bounds}. Nesting is maintained at bounds. Every row of
+every antichain is retained in \(g\). In particular a maximal antichain
+on the ambient rows is maximal on the final domain of \(g\), since
+compatibility of two conditions there is absolute between the two row
+sets.
+
+This proves density on the pair \((g,w)\) of the requirement that
+there exist one common \(c\) and all the separate antichains and tests
+just specified, with the required rows present. It is open for direct
+extension of the pair by persistence of the upper tests. The variable
+\(c\) is an existential witness in this requirement. It is not a
+component of the pair on which the dense sets are to be met.
+
+\checkpt{Meeting the requirements at all normal values}
+Take \(N\prec H_\chi\) for sufficiently large regular \(\chi\),
+of size \(\kappa_i\), with \(\kappa_i+1\subseteq N\) and
+\({}^{<\kappa_i}N\subseteq N\). Include the current condition, all
+forcing and test parameters and the order on pairs in \(N\). Such a
+model exists since \(\kappa_i^{<\kappa_i}=\kappa_i\). The pair order
+admits bounds for chains of length \(\kappa_i\). Build a descending
+chain of that length meeting every dense set of pairs in \(N\), with
+each proper initial segment in \(N\) and every successor chosen in
+\(N\). Closure of \(N\) and elementarity suffice at each step. Take
+the union \(g^*\) and a bound \(w^*\). Then
+\[
+                   d^*=\dom g^*=N\cap\Theta .
+\]
+Indeed adding a designated row is dense, and every domain in the chain
+is a subset of \(N\) by its size.
+
+Choose a measure-one \(A^*\) on \(d^*\) projecting into \(A_i^p\)
+and satisfying the fiber bound. Although \(d^*\) need not belong to
+\(N\), for each fixed \(\nu\) the list \(A^*_\nu\) of its objects at
+that normal value belongs to \(N\). Each object is a set of fewer
+than \(\kappa_i\) pairs from \(N\) and there are at most
+\(T<\kappa_i\) objects in this list. The lower choices are obtained
+inside \(N\) from this list and the starting parameters. Hence the
+dense requirement just proved is in \(N\). The chain met it at an
+element of \(N\), with witnesses in \(N\). The antichain and address
+rows are consequently in \(d^*\). Their tests persist at
+\((g^*,w^*)\). Use the address witness as the new \(C_i(\nu)\).
+We have done this separately for each \(\nu\), without taking a chain
+of \(\kappa_i\) address extensions at any fixed normal value.
+
+The object used in the overwrite in each test is the entire
+\(\mu\in A^*_\nu\), even though its starting lower part and rectangle
+use the restriction to the older domain. Its actual domain was
+included in the pair before its computation began. Thus
+\(g^*\op\mu\) extends all the corresponding tested functions.
+The same comparison holds after any further enlargement and an
+overwrite by \(\tau\) with \(\tau\res d^*=\mu\). No new row changes a
+previously tested entry.
+
+Finally reattach \((g^*,w^*)\) with \(i\) still inactive, using
+Lemma~\ref{lem:glue}. In particular, if the stronger upper pair has
+changed entries of the permanent vector at the ceiling \(a\), the
+old \(V_h\) for \(h\le i\) still satisfy their seed inequalities.
+At a higher inactive \(j<a\), a representative of the current
+\(U^a\res j\) extends the standalone term at the seed, including the
+entries indexed at or below \(i\). Replacing that term on a measure-one
+set and thinning for addability uses new parameters only at \(j\) or
+higher. The reattached upper tuple after a first activation is therefore
+a direct strengthening of the one tested. Thin \(A^*\) as needed at
+\(i\), retaining the pulled-back \(R_i,V_i\). This gives the required
+\(q\).
+\end{proof}
+
+\checkpt{Transported antichains}
+Suppose a later direct extension enlarges the initial domain of
+\(f_i\), and then a sequence of higher points transports this domain.
+A saved antichain is maximal below the transported starting rectangle
+on the image of its original rows. By completeness of the restriction
+to these rows it is predense below that rectangle on the entire new
+domain. For the fixed lower choice \(t\), any actual encounter with
+\(D\) after \(k\) higher points must therefore use a rectangle compatible
+with a transported member. A negative member is impossible. A common
+rectangle extension would leave the encounter in \(D\) by openness
+and give an encounter in \((*)\), contradicting (ii). Thus such an
+encounter must be compatible with a positive member. This argument
+allows both new rows and direct extensions after the higher points.
+
+\subsection{The diagonal construction and selection at the seeds}
+
+\begin{lemma}\label{lem:height}
+The assertion \(\mathsf H(k)\) holds for every \(k<\omega\).
+\end{lemma}
+
+\begin{proof}
+Given \(\mathsf H(k)\), apply Lemma~\ref{lem:sweep} in increasing
+order of all possible first indices. The active set stays fixed.
+At each index keep the entire family of separate antichains, one for
+each object and each direct lower choice. After the stage for \(i\)
+all its ordinary data, including its domain and its inactive terms,
+are fixed through the remainder of this sweep. A permanent vector
+above \(i\) can still change on indices at or below \(i\), always by
+strengthening. Take diagonal bounds by Lemma~\ref{lem:bounds}.
+At any given level \(j\) only the earlier stages have to be bounded
+before that level is fixed. At a ceiling of parameter \(B\) the
+permanent vector can change through at most \(B\) stages, within its
+closure bound. This gives a preliminary direct extension of the
+starting condition.
+
+Now process the possible first indices in increasing order once
+more. Stop as soon as a positive choice is made. We describe the
+choice at \(i\) after the preceding negative choices have been
+installed. Write \(p'\) for the current condition and \(d=d_i^{p'}\).
+Let \(d^*\subseteq d\) be the domain of the saved tests at \(i\).
+The higher repairs following earlier choices have pulled back the
+rectangle term at \(i\) and may have strengthened its prospective
+vector. In particular the current seed rectangle is still the saved
+starting rectangle. Read the saved tables by restriction to \(d^*\)
+of the current input objects.
+
+Work in the ultrapower \(M_i\) for the current segment, evaluating
+these tables at \(m_i(d)\). The rows of the evaluated antichains lie
+in \(j_i(d^*)\). Define \(t_*\) to be the \emph{actual current}
+lower part of \(p'\), with \(U^a\res i\) as the vector at its top.
+This condition belongs to \(M_i\) by the earlier-vector coding
+calculation. It directly strengthens the evaluated starting lower
+condition of the tests. Indeed the standard rows recover the lower
+ordinary data at the seed, subsequent changes were direct, and
+\(U^a\res i\) extends the seed of the prospective vector.
+
+Restrict the evaluated family of choices to
+\[
+                            t\dir t_* .
+\]
+All these choices have their own antichains by
+Lemma~\ref{lem:sweep} and elementarity. The timing of the restriction
+is important. Before the end of the preliminary sweep the entries
+of \(U^a\res i\) could still be strengthened in upper computations
+with \(i\) provisionally active. A lower witness chosen at that time
+could have been incompatible with the vector now required.
+
+In \(M_i\), below the starting rectangle in \(\dd_B(j_i(d^*))\),
+consider the following two alternatives for a stronger rectangle.
+\begin{enumerate}[label=(\alph*)]
+\item It extends a positive entry for at least one \(t\dir t_*\).
+\item It is incompatible with every positive entry for every
+\(t\dir t_*\).
+\end{enumerate}
+Their union is dense open. Whenever a compatible positive entry
+exists, take a common extension. Take an internal maximal antichain
+refining this dichotomy. By Lemma~\ref{lem:regularrows}, choose a
+member \(r_*\) compatible with the actual external \(U^a_i\), and
+strengthen \(U^a_i\) accordingly. The row set in this step is still
+\(j_i(d^*)\), even though the representations may require the larger
+input domain.
+
+In case (a) choose a witnessing \(t\dir t_*\). In case (b) take
+\(t=t_*\). Represent \(r_*\) and \(t\) by adding finitely many input
+parameters as necessary, using Lemma~\ref{lem:ground-objects}. On a measure-one set the represented
+rectangle and lower condition have the indicated relation to the
+original tables. For case (b) this includes the universal exclusion
+of positive entries for \emph{all} direct strengthenings of the
+represented lower condition. This use of elementarity concerns the
+classification in the saved tables. Its interpretation in terms of
+\(D\) is the ground-model test already established for those tables.
+
+Apply Lemma~\ref{lem:integrate}. Its seed hypotheses hold because
+\(r_*\) has a common extension with the actual guide and the chosen
+\(t\) extends \(t_*\), including its actual vector. After integration
+the lower part at each retained first point is exactly the chosen
+representative, with the indicated rectangle at the point. In case
+(a) the positive upper trees now give a height-\(k\) tree for each
+of a measure-one set of first points at \(i\). Pull them back to
+the strengthened upper domains. Their terminal conditions are in
+\(D\) by openness and the integrated lower choices. Joining these
+trees under the first points and using Lemma~\ref{lem:fatfacts} gives
+a fully compatible height-\((k+1)\) tree.
+
+In case (b) the actual lower condition has not changed. The installed
+prospective vector at \(i\) now represents its actual top vector.
+Consequently every future direct lower choice at a first activation
+of \(i\) belongs to the restricted family covered by (b). The
+exclusion persists under direct extensions, including those enlarging
+the domain, by the transported-antichain argument. Repair later
+coordinates as in Lemma~\ref{lem:glue}, leaving earlier ordinary data
+unchanged, and proceed to the next index. Diagonal bounds exist for
+this second pass by the same closure estimates as in the first pass.
+
+If all choices are negative, suppose there is an encounter at height
+\(k+1\) below the final direct condition. Normalize it and let \(i\)
+be its first new index. The remaining \(k\) points are higher, so
+the final lower part strictly below \(i\) is a direct strengthening
+of the lower part immediately after that first point. It is an
+eligible choice in the saved table at the projected object. The
+encounter would have to be compatible with a transported positive
+entry for this choice. Its rectangle extends the transport of the
+installed negative rectangle, which rules this out by (b). Thus
+the negative conclusion of \(\mathsf H(k+1)\) holds. Together with
+the height-zero case this completes the induction.
+\end{proof}
+
+\begin{theorem}[Strong Prikry property]\label{thm:prikry}
+For any dense open \(D\) and any \(p\), there are \(q\dir p\) and a
+fully compatible finite-height fat tree above \(q\) with all terminal
+conditions in \(D\). This holds also in the auxiliary upper systems.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:height} successively for \(k=0,1,\ldots\).
+If no positive outcome occurs, a countable direct bound exists by
+Lemma~\ref{lem:bounds}. It excludes every encounter of finite height
+by the normal form and projection of points. Density contradicts this.
+\end{proof}
+
+\begin{corollary}\label{cor:directdecisions}
+Every sentence can be decided by direct extension. More generally,
+if a name takes values in a ground set of size below every possible
+first new critical point, a direct extension decides its value.
+\end{corollary}
+
+\begin{proof}
+Use the dense open set deciding the name. If the resulting tree has
+positive height, color its leaves by their decisions, homogenize,
+and thin to full compatibility by Lemma~\ref{lem:fatfacts}. Predensity
+gives the common decision at the base. The sentence case uses two
+colors.
+\end{proof}
+
+For instance, the upper system beginning at active \(i\) with
+\(f_i,c_i,r_i\) retained adds no sequences in \(\Theta_i\) of length
+less than \(b_i^{++}\). Every new point is strictly above \(i\), so
+decide the entries by direct extension and use the direct closure.
+With \(r_i\) omitted, the same argument applies through length
+\(\Theta_i\). With both \(r_i,c_i\) omitted it applies through length
+\(\kappa_i\). These conclusions concern the upper factors before the
+separate finite-condition forcing.
+
+\section{Projecting the permanent guides}\label{sec:quotient}
+
+Fix a system of length \(\alpha\) with top parameter \(B\) and write
+\[
+ \lambda=\bk_\alpha,\qquad
+ \Delta=\Delta(B)=B^{+\omega},\qquad
+ \Theta=\Theta(B)=B^{+(\omega+4)}.
+\]
+Thus \(|\alpha|\le\lambda\le B\). We use the ground-model cardinals in
+these expressions. At an active cut one also needs a separate product
+of rectangles on a fixed row set \(L\). We allow this extra factor
+throughout the argument. It may be omitted everywhere.
+
+\subsection{The product of guides}
+
+For \(2\le d<\omega\), put \(\tau_d=B^{+d}\) and set
+\[
+ \UU_d=
+ \left(\prod_{h<\alpha}\ED_{\tau_d}(j_h\Theta)\right)
+                   \times\ED_{\tau_d}(L),\qquad
+ \UU_{\ge e}=\prod_{e\le d<\omega}\UU_d .
+\]
+The \(j_h\)'s here all belong to the system at the top ceiling.
+All products have full support. In this subsection the row sets
+can be arbitrary. Recall that \(\eta\)-Knaster means that every family
+of \(\eta\) conditions contains \(\eta\) pairwise compatible conditions.
+
+\begin{lemma}\label{lem:guidecc}
+For each finite \(e\ge2\), the forcing \(\UU_{\ge e}\) is
+\(<\tau_e\)-closed and \(\Delta^{++}\)-Knaster. It preserves all
+cardinals and cofinalities. In its extension the product of the
+remaining factors at \(2\le d<e\) is \(\tau_e\)-Knaster.
+\end{lemma}
+
+\begin{proof}
+Closure follows by taking unions. For a fixed \(d\), tag the rows
+by their factors. A condition in \(\UU_d\) has fewer than
+\(\tau_d\) tagged rows in total. In a family of size \(\tau_d^+\)
+use the delta-system lemma and thin to agreement on the lengths
+in all factors and the entries on the common rows. There are at most
+\(\tau_d^{<\tau_d}=\tau_d\) patterns. Pairwise unions work since the
+lengths agree. The same argument for the finite product at \(d<e\)
+uses fewer than \(\beta=\tau_{e-1}\) rows and at most
+\(\beta^{<\beta}=\beta\) patterns when \(e>2\). This argument still
+works after \(\UU_{\ge e}\), since its closure preserves those short
+sequences and the regularity of \(\beta^+=\tau_e\). For \(e=2\) the
+remaining product is trivial.
+
+For all exponents together there are at most \(\Delta\) tagged rows
+per condition. Apply the delta-system lemma at the regular cardinal
+\(\Delta^+\), using
+\((\Delta^+)^{<\Delta^+}=\Delta^+\), to a family of size
+\(\Delta^{++}\). There are at most
+\(\Delta^\Delta=2^\Delta=\Delta^+\) patterns on the root, including
+the lengths. This gives the claimed Knaster bound.
+
+To check preservation, split \(\UU_{\ge e}\) at any finite \(k\ge e\).
+Force the part at \(d\ge k\) first. Its closure prevents a ground
+ordinal of cofinality at least \(\tau_k\) from acquiring cofinality
+below \(\tau_k\). The remaining \(\tau_k\)-cc product preserves that
+lower bound, since each sequence of length \(<\tau_k\) has its range
+covered by a set of cardinality \(<\tau_k\) in the intermediate model.
+Thus every \(\tau_k\) is preserved and \(\Delta\) remains their singular
+supremum. An ordinal of ground cofinality \(\Delta^+\) still has
+cofinality at least \(\tau_k\) for every \(k\), hence at least \(\Delta\).
+Its cofinality cannot equal the singular cardinal \(\Delta\), so it is
+still \(\Delta^+\). This also proves preservation of \(\Delta^+\)
+itself. The chain condition handles cofinalities at least
+\(\Delta^{++}\), and closure handles the regular cardinals below
+\(\tau_e\). These conclusions preserve all cardinals as well.
+\end{proof}
+
+The step at \(\Delta^+\) matters for full support. With one nonempty
+row set at each exponent, use one fixed row and a single column there
+and vary the colors. This gives an antichain of size
+\(\prod_{d\ge2}\tau_d=\Delta^+\), by K\"onig's theorem and \(\GCH\).
+
+\subsection{The quotient and the rows outside the root}
+
+\begin{theorem}\label{lem:quotient}
+Let \(\QQ=\PP_\alpha\times\dd_B(L)\), with the last factor optional.
+For each finite \(e\ge2\), projecting the permanent top vector
+\(U^\alpha\) and the extra factor to their components at \(d\ge e\)
+gives a forcing projection onto \(\UU_{\ge e}\). In the resulting
+extension the quotient is
+\[
+ \begin{cases}
+  \lambda^{++}\text{-Knaster}, & e=2,\\
+  B^{+e}\text{-Knaster}, & e>2 .
+ \end{cases}
+\]
+The full forcing \(\QQ\) is \(\Delta^{++}\)-Knaster. All assertions
+hold below an arbitrary starting condition, using the corresponding
+cone of the projected product.
+\end{theorem}
+
+\begin{proof}
+Activations retain every entry of the top vector. A direct extension
+strengthens it. To lift a strengthening of the projection, replace
+just the indicated components. The requirements comparing the
+permanent vector with the seed values are preserved by strengthening
+that vector. The addability tests use the prospective vectors
+\(V_i(\mu)\), which stay unchanged. This proves the projection claim.
+
+Let \(G\) be the projected generic and use the quotient consisting of
+ground conditions whose projections belong to \(G\). Write \(\gamma\)
+for the desired Knaster cardinal and \(\beta\) for its predecessor.
+Thus \(\beta=\lambda^+\) when \(e=2\) and \(\beta=B^{+(e-1)}\) when
+\(e>2\). In either case \(\beta\) is regular and
+\(\beta^{<\beta}=\beta\), by \(\GCH\) and the closure of the projection.
+For the assertion about the full forcing take no projection, use
+\(\beta=\Delta^+\), and keep every exponent in the argument below.
+
+In a family of size \(\gamma\), thin to a fixed finite active set.
+If it is nonempty, let \(a\) be its last member. Fix the active normal
+value at \(a\) and the entire lower condition strictly below \(a\),
+including the vector \(U^a\). For each normal value there are at most
+\(\Theta_a<\kappa_a\) such lower conditions by the size bound for
+the projected system. The functions and rectangles at \(a\) itself
+still use rows in the top segment. If the support is empty the top
+segment comprises all levels.
+
+Form one tagged set per condition from the ordinary domains \(d_h\)
+in the top segment, using \(h\) as a tag. Include, with separate tags,
+all rows of the unprojected components of \(U^\alpha\) and of the
+optional extra factor. The ordinary domains together have size at most
+\(\lambda\). The additional rows number \(<\beta\) by the product bounds
+above. Thin to a delta system of size \(\gamma\). For the unprojected
+product components match all lengths and all entries on the root.
+This costs at most \(\beta\) patterns.
+
+For the ordinary data match the \(f_h\)'s on the shared rows. At the
+last active level, if present, also match \(c_a,r_a\) on the shared
+rows and all lengths of \(r_a\). For each inactive \(h\) match
+\(C_h(\nu)\) on the shared rows for \emph{every} normal value
+\(\nu<\kappa_h\), allowing a symbol for undefined entries. These data
+cost at most \(2^\lambda=\lambda^+\) patterns, since the ordinary values
+are below the local critical points and there are at most \(\lambda\)
+indices, normal arguments and ordinary rows altogether. These short
+codes are unchanged by the projected forcing. We impose no matching
+requirement on the inactive \(R_h(\mu)\) or \(V_h(\mu)\).
+
+Fix two remaining conditions \(p,q\). Take a common strengthening of
+their projected components in \(G\). For every unprojected product
+component use the union, permitted by the root agreement and equal
+lengths. Together these give a ground-model vector \(U\) and, if
+present, a ground condition in the extra factor. Indeed the common
+projected strengthening is itself a member of a ground forcing and
+the other data come from the two ground conditions. The rest of the
+construction for this pair can be carried out in the ground model.
+
+Unite the ordinary functions \(f_h\) and the active data \(c_a,r_a\)
+on the top segment. At an inactive \(h\) require the new objects to
+project into both old measure-one sets. The normal values of the two
+restrictions coincide, so \(C_h\) is given by the pointwise union.
+The two restricted objects may differ away from the common rows.
+For the rectangles we therefore amalgamate at the seed.
+
+In \(M_h\), let \(S_d\) be the union of the row sets in component
+\(d\) of the two seed rectangles
+\[
+ j_h(R_h^p)(m_h(d_h^p)),\qquad
+ j_h(R_h^q)(m_h(d_h^q)).
+\]
+It has internal size \(<B^{+d}\) and lies in
+\(j_h(d_h^p\cup d_h^q)\). The external guide \(U_{h,d}\) extends both
+rectangles in this component. Restrict it to \(S_d\), retaining the
+length. The resulting sequence of restricted rectangles belongs to
+\(M_h\). Indeed, take internal enumerations of the \(S_d\)'s and use
+them to code the restricted arrays. Their combined code, of hereditary
+size at most \(\Delta\), belongs to \(H_\Theta\subseteq M_h\). Decoding
+gives an internal common strengthening still extended by \(U_h\).
+This restriction uses only the rows of the two seed rectangles.
+The entire set \(j_h(d_h^p\cup d_h^q)\) need not admit such a small code.
+
+Proceed in increasing order of \(h\). Represent the internal common
+rectangle as the new seed value of \(R_h\). Represent also
+\(U\res h\) as the seed value of \(V_h\), using the earlier-vector
+coding argument. It extends both old seed vectors and is valid for
+the lower part already amalgamated. Enlarge the union domain by
+the finitely many parameters of these representations and by all
+earlier domains needed for nesting, filling \(f_h\) arbitrarily on
+fresh rows. At the enlarged seed the new rectangles have their rows
+in the image of the merged domain, and the two new functions extend
+both old functions after projection of their inputs. These requirements
+therefore hold on a measure-one set. Thin further for the fiber bound
+and hereditary addability. The latter test holds at the seed by
+recovery of the amalgamated lower part with vector \(U\res h\).
+
+This constructs a common direct extension. Its projected vector is
+the chosen member of \(G\), so it witnesses compatibility in the
+quotient. The construction applies to any pair in the thinned family,
+as required.
+\end{proof}
+
+\section{Separate scales modulo the bounded ideal}\label{sec:scales}
+
+Fix an admissible system of nonzero limit length \(\alpha\) with
+\(B>\lambda=\bk_\alpha\). This is the case needed at a proper limit cut.
+In the \(\PP_\alpha\) extension the normal value at every \(i<\alpha\)
+is fixed by activating that point, a dense requirement. Write
+\[
+ T_{i,e}=(b_i^{+e})^V,\qquad \Theta_i=(\Theta(b_i))^V,\qquad
+                   \Lambda_e=(B^{+e})^V\quad(2\le e<\omega).
+\]
+These are ground ordinals at the indicated parameters.
+The cardinal checks for the final model are in
+Section~\ref{sec:finish}.
+
+\begin{theorem}\label{thm:scales}
+For each finite \(e\ge2\) the extension has a \(\bd\)-increasing,
+cofinal sequence of length \(\Lambda_e\) in
+\(\prod_{i<\alpha} T_{i,e}\). It also has a strictly
+\(\bd\)-increasing sequence of length \(\Theta(B)\) in
+\(\prod_{i<\alpha}\Theta_i\).
+\end{theorem}
+
+\subsection{Reading a column}
+For \(\xi<\Theta(B)\), choose a condition \(p_\xi\) in the generic
+containing row \(\xi\) in every domain on a final segment above its
+active set. This is possible by direct density of domain extension.
+At each such \(i\), read the value at a stronger condition activating
+\(i\). Start at \(\xi\), apply the current active functions at the
+new higher cuts in decreasing order, then apply the active \(f_i\).
+This transports the old column to \(i\). Equivalently, in normal form,
+when inserting \(i\) at \(\mu\) one reads
+\((f_i^{p_\xi}\op\mu)(\xi)\) and subsequent higher points merely
+relabel its row. Points at smaller indices leave the function at \(i\)
+unchanged. The interchange and direct comparison of
+Lemma~\ref{lem:normalform} show that stronger conditions do not change
+the reading. Generic directedness gives a well-defined value.
+For another starting condition containing the column, compare at a
+common extension above its last active index. The two readings agree
+thereafter. For a product in the theorem put zero at earlier indices
+and whenever the value falls outside the indicated factor.
+
+For \(\xi<\zeta<\Lambda_e\), take a common starting condition and thin
+all sufficiently late point sets to contain both columns in each
+object domain and satisfy
+\[
+                     \mu(\xi)<\mu(\zeta)<s_i(\mu(\kappa_i))^{+e}.
+\]
+The seed witnesses these requirements, since it sends
+\(j_i(\xi),j_i(\zeta)\) to \(\xi,\zeta\) and the projected parameter
+back to \(B\). They can be imposed above the active set of any given
+extension by upward thinning. They persist in the column readings
+by normal form. This proves strict increase modulo bounded sets.
+The identical argument with the projected endpoint in place of its
+\(e\)-th cardinal gives the sequence of length \(\Theta(B)\).
+
+\subsection{A lower name for one value}
+Fix finite \(e\ge2\), a name \(\dot g\) for a member of
+\(\prod_{i<\alpha}T_{i,e}\), and a condition \(p\) forcing this.
+The next step isolates the chain-condition argument from the
+Prikry argument. In particular we will allow \emph{arbitrary} lower
+extensions in the decision process.
+
+\begin{lemma}\label{lem:lowername}
+Let \(i\) be above the active set of \(p\). There is a direct
+strengthening \(q\) as in Lemma~\ref{lem:sweep} with the following
+property. For each \(\mu\in A_i^q\), write
+\[
+ \begin{gathered}
+  \nu=\mu(\kappa_i),\quad b=s_i(\nu),\quad T=\Theta(b),\quad
+  \tau=b^{+e},\quad d^*=d_i^q,\\
+  t_0=(q+\mu)_{<i},\qquad r_0=R_i^q(\mu),\qquad
+  u_\mu=(f_i^q\op\mu,C_i^q(\nu),w^q).
+ \end{gathered}
+\]
+Here \(w^q\) is the standalone higher tuple and the upper part \(u_\mu\)
+omits the active rectangle. Write \(\LL\) for the projected forcing
+below \(i\), including its new top vector. On the cone below
+\((t_0,r_0)\) in \(\LL\times\dd_b(d^*)\) there is a name for an
+ordinal below \(\tau\) whose pullback via Lemma~\ref{lem:rowprojection}
+is \(\dot g(i)\) below \(q+\mu\).
+\end{lemma}
+
+\begin{proof}
+We give the change to the sweep in Lemma~\ref{lem:sweep}.
+At a single trial allow any \(t\le t_0\), including extra lower
+activations, and any rectangle \(r\le r_0\) on the ambient rows.
+As in that lemma first include its rows in the current \(f_i\)-domain.
+In the upper system with the rectangle omitted, ask for conditions
+\(v\) for which there are
+\[
+ t'\le t,\quad r'\le\pi_{u,v}r\text{ on }d_i(v),\quad \gamma<\tau
+ \quad\text{with}\quad
+ \operatorname{ins}(t',v,r')\Vdash\dot g(i)=\gamma .
+\]
+This is open dense below the current upper tuple \(u\) with its
+overwrite. Given an upper strengthening, reinsert \(t\) and the
+transport of \(r\), decide the value by any further extension of the
+combined condition, and project to its upper part. The witnesses to
+openness transport under any further upper extension.
+
+Use Theorem~\ref{thm:prikry} for this dense set. On the terminal
+conditions homogenize \(t'\), the pulled-back \(r'\) and the ordinal
+\(\gamma\) together. There are at most \(\kappa_i\) choices, since
+\(|\LL|\le T<\kappa_i\) and the rectangles pull back to the domain
+at the directly strengthened upper base. All further critical points
+are larger. Thus reinserting the common \(t',r'\) at the strengthened
+upper base forces this value. Indeed, the fully compatible upper tree
+remains fully compatible after reinsertion. Its higher object sets
+are unchanged. Its leaves are predense even when a further extension
+adds lower points.
+
+For each \(t\) build a maximal antichain of trial improvements in the
+rectangle order below \(r_0\), recording the stronger \(t'\) and
+\(\gamma\) with each improved rectangle. The number of trials per
+normal value is at most \(T\) in cardinality. Every trial is positive
+and all use the current common normal address. The elementary submodel
+argument of Lemma~\ref{lem:sweep} applies verbatim to these dense
+requirements on the pre-overwrite pair. In particular it supplies
+\(d^*=N\cap\Theta(B)\), puts all the recorded rows in \(d^*\), and
+leaves a common upper tuple with one address per normal value.
+Reattach as in Lemma~\ref{lem:glue}, retaining the original prospective
+lower vectors and original rectangles by pullback.
+
+Now for any pair \(t,r\) below \(t_0,r_0\) on the fixed domain \(d^*\),
+choose a compatible entry of the antichain for this \(t\), strengthen
+\(r\) to extend that entry, and use its recorded \(t'\).
+Thus there is a dense set of pairs giving decisions with the common
+upper tuple. Compatible pairs have the same recorded value by
+simultaneous reinsertion. They define the desired name.
+For clarity, if a still later activation moves the rows and a direct
+extension adds others, restrict its rectangle to the transported
+\(d^*\), retaining the lengths, and pull it back to \(d^*\).
+A stronger deciding pair lifts on those rows by complete projection
+to subrows, and its lower part inserts independently.
+This proves the pullback assertion on the full cone.
+\end{proof}
+
+\subsection{Bounding the name by changing only high components}
+
+\begin{lemma}\label{lem:highbound}
+In the notation of Lemma~\ref{lem:lowername}, project
+\(\LL\times\dd_b(d^*)\) to the components with indices \(d\ge e\)
+of its top guide vector and of its separate rectangle product.
+Below the projected starting condition, a dense set of these high
+conditions forces an ordinal bound strictly below \(\tau\) on the name
+in that lemma, uniformly over the quotient.
+\end{lemma}
+\begin{proof}
+The high forcing is \(<\tau\)-closed, so \(\tau\) remains regular
+there. In its extension the quotient is \(\tau\)-cc by
+Theorem~\ref{lem:quotient}, using \(\bk_i<b\) at \(e=2\).
+A maximal antichain in the quotient deciding the value therefore gives
+a strict bound still below \(\tau\). Strengthen any high condition
+to decide such a bound. The lift is obtained simply by strengthening
+the high components of the two top factors.
+\end{proof}
+
+\begin{proof}[Proof of cofinality in Theorem~\ref{thm:scales}]
+Process the indices above the active set of \(p\) in increasing order.
+At \(i\) apply Lemma~\ref{lem:lowername} to the current condition and
+make the bound selection described next, before proceeding to \(i+1\).
+
+Use the saved lower names and high dense sets of
+Lemma~\ref{lem:highbound} at \(m_i(d^*)\) inside \(M_i\).
+Here the two high factors are the high components of the lower
+top vector on \(h<i\), and the high rectangles on \(j_i(d^*)\).
+The former have the correct earlier row sets by
+Lemma~\ref{lem:ground-agreement}. The actual \(U^\alpha\res i\)
+belongs to \(M_i\) and extends the evaluated starting vector.
+The actual \(U_i^\alpha\) extends the evaluated starting rectangle,
+but need not itself be internal. By Lemma~\ref{lem:regularrows}
+a maximal antichain in the internal high product refining the dense
+set is predense against the actual pair. Choose one member compatible
+with this pair, and strengthen the external high components of
+\(U^\alpha\res i\) and \(U_i^\alpha\) to extend it.
+
+Use the \emph{whole} resulting \(U^\alpha\res i\) as the seed value
+of \(V_i\). For the seed of \(R_i\) take the selected internal high
+rectangle and the previous internal low components. No change is
+needed to earlier ordinary data. The full earlier vector belongs
+to \(M_i\) after the strengthening and still supplies a valid lower
+condition. Represent these choices and the selected ordinal bound
+by functions of the object, adjoining finitely many parameters if
+necessary. The internal dense-set assertion refers to the saved
+lower names and their product forcings. Reflecting it back to the
+objects therefore uses no absoluteness assumption about the forcing
+relation of the whole original \(\PP_\alpha\).
+
+Write \(\widehat d_i\supseteq d^*\) for the domain after representing
+these choices, including the ordinal bound \(a_i\). At an object
+\(\mu\) on \(\widehat d_i\) read the saved table at \(\mu\res d^*\).
+The earlier ordinary domains were already in \(d^*\). Thus their
+transport does not change. On a measure-one set the new lower top
+vector and the rectangle restricted to \(d^*\), retaining its lengths,
+extend the selected bounding pair. By the pullback conclusion of
+Lemma~\ref{lem:lowername} and the reattachment lemma, at this stage
+we have a direct strengthening \(p_i\) and a function \(a_i\) such that
+\[
+       p_i+\mu\Vdash \dot g(i)<a_i(\mu)<T_{i,e}
+                                      \qquad(\mu\in A_i^{p_i}).
+\]
+Indeed the old lower ordinary part after the point is unchanged,
+the prospective top vector has been strengthened, and the tested
+upper part has only been directly strengthened. Any extra rectangle
+rows can be handled by the projection in Lemma~\ref{lem:rowprojection}.
+The bound persists under all further direct extensions. A still
+larger object \(\zeta\) uses \(a_i(\zeta\res\widehat d_i)\), since
+the bound itself can need parameters outside \(d^*\).
+
+The modifications to earlier guides in this procedure are permitted
+by the weak inequalities \eqref{eq:guides}. Later prospective vectors
+can be repaired upwards without changing the data at or below \(i\).
+Take diagonal bounds as in Lemma~\ref{lem:bounds}. Every
+\([a_i]_i<\Lambda_e\), since the seed sees \(B\) as the projected
+parameter. In the ground model choose
+\(\xi<\Lambda_e\) strictly above all these seed values, using
+\(|\alpha|\le\lambda<\Lambda_e\) and regularity. Add column \(\xi\)
+throughout the final segment and thin each later object set so that
+\[
+                 a_i(\mu)<\mu(\xi)<s_i(\mu(\kappa_i))^{+e},
+\]
+where \(a_i\) is read by restriction. This holds at the seed.
+At each \(i\) the fully compatible one-point tree is predense. Hence
+the reading of this one column eventually strictly dominates \(\dot g\).
+The generic starting condition for \(\xi\) makes no difference above
+a bounded set of indices. We have found such an extension of every
+starting condition, proving cofinality.
+\end{proof}
+
+\section{Preservation and passage to all stack lengths}\label{sec:finish}
+
+Use the admissible system at \(\eta\) and force with \(\PP_\eta\).
+After it, force with
+\[
+                         F=\Fn_{<\omega}(\Theta_0,2).
+\]
+Write \(V^*\) for the resulting universe. Parameters defined by
+activated normal values are always calculated in the original ground
+at those values. Superscripts on cardinals in the forcing calculations
+refer to ground successors unless explicitly indicated.
+
+\subsection{A fixed pair of adjacent cuts}
+
+Fix \(i<\eta\). It is dense to have \(0,i,i+1\) active, so work on
+such a cone and write
+\[
+     \lambda_i=\bk_i,\qquad T=\Theta_i,\qquad L=\Theta_{i+1},
+     \qquad \gamma=T^+ .
+\]
+The normal values involved, including the one determining the domain
+of \(F\), are fixed. The factorization of Section~\ref{sec:forcing}
+gives the following product on cones, up to a dense subset.
+\begin{equation}\label{eq:adjacent}
+ \begin{gathered}
+ \AAu_{i+1}\times \mathbb U^{i+1}\times H_i
+       \times Q_i\times\bigl(\PP_i\times\dd_{b_i}(L)\bigr)\times F,\\
+ H_i=\Fn_{<\kappa_i^+}(L,\kappa_i),\qquad
+ Q_i=\Fn_{<\gamma}(L,T).
+ \end{gathered}
+\end{equation}
+Here \(\PP_i\) uses the system at \(b_i\), including \(U^i\).
+The upper system \(\AAu_{i+1}\) retains the active block
+\(f_{i+1},c_{i+1},r_{i+1}\) and the full higher data.
+In the usual split the vector at \(i+1\) belongs to the lower side.
+There is now no inactive level between \(i\) and \(i+1\), so that
+vector has no obligations. Its order \(\mathbb U^{i+1}\) is an
+independent factor. Neither \(U^i\) nor \(U^{i+1}\) is dropped.
+
+The three active components at \(i\) refer to a fixed set \(L\) of
+rows. The function in \(H_i\) extends the fixed initial function,
+including its normal entry. All rows of the other components must
+belong to its domain. This requirement is dense in the displayed
+product, by adding at most \(T\) rows. Domain nesting across the
+cuts is automatic. In particular the lower factor \(\PP_i\) can
+itself have limit length.
+
+\begin{lemma}\label{lem:shortcodes}
+Let \(M\) be the extension by the first three factors of
+\eqref{eq:adjacent}. It has no new sequences of length at most
+\(\kappa_i\) of ordinals below \(L\), and it satisfies
+\(\cf(\eta)>\kappa_i\).
+\end{lemma}
+\begin{proof}
+In \(\AAu_{i+1}\) the direct order is \(<b_{i+1}^{++}\)-closed.
+The entries of a sequence into \(L\) can be decided one at a time
+by Corollary~\ref{cor:directdecisions}, since \(L<\kappa_{i+1}\)
+is below every new critical point. This gives the assertion about
+sequences for the first factor.
+
+For a name for an ordinal below \(\eta\), use the full tree of
+Theorem~\ref{thm:prikry} for its dense decision set. There are
+strictly fewer than \(\eta\) leaves in the ground model. A node
+splitting at \(h\) has at most \(\kappa_h\) successors. Even when
+\(h\) depends on the node, each finite level has size \(<\eta\) by
+regularity of \(\eta\) in the ground. By predensity a direct
+extension confines the value to this ground set of possibilities.
+Repeat through \(\kappa_i\) many entries using direct closure.
+Their possible values together are bounded below \(\eta\), so the
+first factor forces \(\cf(\eta)>\kappa_i\).
+
+The vector order at \(i+1\) has a ground enumeration of length at most
+\(L\) and is \(<b_{i+1}^{++}\)-closed in the ground. The sequence
+assertion for the first factor keeps it closed through length
+\(\kappa_i\). Hence it preserves both conclusions. Each condition
+of \(H_i\) has a code in at most \(\kappa_i\) ordinals below \(L\).
+A sequence of at most \(\kappa_i\) such codes is still old. Thus
+the union argument for \(H_i\) still gives closure through length
+\(\kappa_i\), completing the proof.
+\end{proof}
+
+\subsection{The cardinals used in the games}
+
+In \(M\), the old \(Q_i\) is the full indicated partial-function
+forcing. It is \(<\gamma\)-closed and \(\gamma^+\)-Knaster by
+\(\gamma^{<\gamma}=\gamma\). Put
+\[
+                  \RR_i=\PP_i\times\dd_{b_i}(L)\times F .
+\]
+The product \(\PP_i\times F\) has size at most \(T\), and
+\(\dd_{b_i}(L)\) is \(\Delta(b_i)^{++}\)-Knaster, so \(\RR_i\)
+is \(\gamma\)-cc. In this use of the delta-system lemma all patterns
+and short codes have the same bounds as in the ground by
+Lemma~\ref{lem:shortcodes}. Thus \(Q_i\times\RR_i\) is
+\(\gamma^+\)-cc. Since \(\gamma^+<\kappa_i\),
+\(\kappa_i\) remains a regular cardinal. This works for every \(i\).
+
+For \(\delta<\kappa_i\), any name for a map \(\delta\to\eta\)
+in these remaining factors has its range covered by a set of at
+most \(\kappa_i\) ordinals in \(M\), using deciding antichains.
+Such a set is bounded by Lemma~\ref{lem:shortcodes}. As the
+\(\kappa_i\)'s are cofinal in \(\eta\), this proves regularity of
+\(\eta\) in \(V^*\). A nice name for a subset of \(\delta\) can
+be coded using at most \(\kappa_i\) ordinals below \(L\). Indeed
+there are at most \(\gamma\) conditions per deciding antichain and
+every condition has such a code. The codes are old by the same lemma.
+The ground equality \(L^{\kappa_i}=L\) gives
+\begin{equation}\label{eq:power}
+              (2^{|\delta|})^{V^*}\le |L|^{V^*}<\eta .
+\end{equation}
+Thus \(\eta\) is still inaccessible. If \(\alpha<\eta\) is a
+nonzero limit, \(\bk_\alpha\) remains a cardinal as the supremum
+of preserved cardinals. It is singular by its old cofinal sequence
+and strong limit by \eqref{eq:power}, taking \(i+1<\alpha\).
+This does not require preservation of the old cofinality of \(\alpha\).
+
+\begin{lemma}\label{lem:localcards}
+In \(V^*\) each \(T_{i,e}\) and \(\Theta_i\) is a regular cardinal
+and \(\Theta_i^{\lambda_i}=\Theta_i\). Before the final \(F\),
+every function \(\lambda_i\to\Theta_i\) belongs to the extension
+of \(V\) by the lower \(\PP_i\)-generic alone on the chosen cone.
+\end{lemma}
+
+\begin{proof}
+Over \(M\) force first with \(Q_i\), which adds no sequences of
+ordinals of length \(\le T\). Defer \(F\). Project
+\(\PP_i\times\dd_{b_i}(L)\) onto the components of exponent at least
+\(e\) of its top vector and of the independent rectangle product.
+The ground orders and projections still have the properties of
+Section~\ref{sec:quotient} needed here. To spell this out, the
+relevant smaller cardinals through \(T\) and their arithmetic at
+lengths \(<T\) are unchanged. Conditions of \(\PP_i\) and the
+guide forcing there have ground codes in \(T\). Rectangle conditions
+on \(L\) use at most \(\Delta(b_i)\) ordinals below \(L\). Hence
+the high product still has its closure, and the delta-system and
+pair amalgamation proofs apply unchanged. In the amalgamation the
+two ordinary conditions are old, and the common strengthening of
+the projected vectors is a member of the old order. The repaired
+pair is constructed in the ground, even if the family being thinned
+is new.
+
+The high forcing is \(<T_{i,e}\)-closed. Its quotient is
+\(T_{i,e}\)-cc by Theorem~\ref{lem:quotient}, using
+\(\lambda_i^{++}<T_{i,2}\) when \(e=2\).
+This proves regularity of every \(T_{i,e}\). With all components
+projected, the product of guides and rectangles is
+\(\Delta(b_i)^{++}\)-cc and its quotient is \(\lambda_i^{++}\)-cc.
+Both preserve the regular cardinal \(T\).
+
+In this last quotient one may drop the independent rectangle factor,
+since it has already been entirely projected. A name for a function
+\(\lambda_i\to T\) is given by deciding antichains of total size
+at most \((\lambda_i^+)^V\) of conditions in the ground \(\PP_i\),
+with ordinal labels below \(T\). Localize to a condition if needed.
+The code for this table consists of at most \((\lambda_i^+)^V\)
+ordinals below \(T\). It is old by the \(<b_i^{++}\)-closure of the
+full projection and the preceding sequence bounds. Its evaluation
+only uses the \(\PP_i\)-generic. Indeed the conditions chosen in the
+quotient are the ground \(\PP_i\) conditions of that filter, with
+their projections in the guide generic. This proves the last
+assertion. There are at most \(T^{(\lambda_i^+)^V}=T\) such codes in
+the ground. For the counting assertion with \(F\) included, leave
+this independent ccc factor in the last quotient. Its size is at most
+\(T\), it is Knaster at the required chain-condition cardinal by the
+finite delta-system lemma, and the identical count works with labels
+for \(\PP_i\times F\). Regularity is preserved by ccc as well.
+\end{proof}
+
+\subsection{The maps and the scales in the final universe}
+The generic rectangles on \(L=\Theta_{i+1}\) at \(i\) give the maps
+\(h^u_{i,e}:L\to T_{i,e}\) of Lemma~\ref{lem:limit}. Every two rows
+are eventually different and \(T_{i,e}\) stays regular. Taking the
+supremum of the separation thresholds for fewer than \(T_{i,e}\)
+pairs works even for new sets of rows.
+
+Let \(\alpha<\eta\) be a nonzero limit. In the extension by its
+lower system apply Theorem~\ref{thm:scales} with \(B=b_\alpha\).
+Here \(\Lambda_e=T_{\alpha,e}\). All functions in the relevant products
+before \(F\) are already in that lower extension by
+Lemma~\ref{lem:localcards}, since \(|\alpha|\le\bk_\alpha\) and the
+values are below \(\bk_\alpha\). More explicitly, the ground ordinal
+\(\alpha\le\bk_\alpha\) allows padding by zero. Thus cofinality of
+the scales holds up to the final Cohen forcing. A name in \(F\) for a
+function in the product has a pointwise old upper bound. At each
+coordinate take a strict bound on the countably many possible values
+of a deciding antichain, using uncountable regularity. Hence the
+scales remain cofinal. Strict increase modulo bounded sets persists
+throughout.
+
+The sequence of length \(\Theta_\alpha\) in the larger product is
+still pairwise distinct. Its members are coded by subsets of
+\(\alpha\times\bk_\alpha\). Together with Lemma~\ref{lem:localcards}
+this gives
+\[
+                         2^{\bk_\alpha}=\Theta_\alpha .
+\]
+The ladders of Section~\ref{sec:limit} can be chosen anew in \(V^*\).
+No preservation statement for a particular stationary set is needed.
+
+\subsection{The final induction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Work in \(V^*\) and fix \(n,m\). By induction on \(i<\eta\) construct
+a \(\good\) family on \(\Theta_i\) of size at most \(\Theta_i\), with
+the stronger bound \(<T_{i,2}\) at zero and at successor indices.
+
+At zero apply Lemma~\ref{lem:initial} to the last forcing \(F\).
+The finite alephs are below \(T_{0,2}\). In the split at \(0,1\),
+the lower system is empty, and the rectangle factor before \(F\) is
+\(<b_0^{++}\)-closed over the earlier factors as in
+Lemma~\ref{lem:localcards}.
+
+For \(i+1\), use \eqref{eq:adjacent} over the actual \(M\) for this
+pair. In \(M\) we have \(2^T=T^+\) and the lower \(\RR_i\) is
+\(T^+\)-cc. The inductive family on \(T\), even if obtained by a
+limit argument in \(V^*\), has a padded enumeration coded by a subset
+of \(T\times T\). The decision fact of Lemma~\ref{lem:successor}
+puts this enumeration in the \(\RR_i\)-extension, where its property
+holds by downward absoluteness. Thus the transfer applies. It gives
+a family on \(\Theta_{i+1}\) of size at most
+\[
+           |(T^{+(n+1)})^V|^{V^*}<\kappa_i<T_{i+1,2}.
+\]
+There is no need for an absolute definition of the earlier family.
+
+At a nonzero limit \(\alpha\), take the earlier successor indices
+as the cofinal family in Lemma~\ref{lem:limit}. All the required
+cardinals, maps and scales were verified above. Use exponents
+\(2,\ldots,n+1\). The lemma supplies the family at \(\alpha\)
+of size at most \(\Theta_\alpha\). This proves the induction.
+
+Finally take \(V_\eta^{V^*}\). By inaccessibility it satisfies
+\(\ZFC\). The \(\Theta_i\)'s are cofinal in \(\eta\). Every set
+of positions in this rank has cardinality at most some
+\(\Theta_i\), and restricting to a subset of the positions preserves
+the conclusion about scores. For any one such ordinal all its stacks,
+deals and strategy functions, and every finite list of the latter,
+have rank below \(\eta\). Thus the conclusion holds in the rank
+itself. The whole sequence of families indexed by \(\eta\) need
+not belong to that rank. The forcing was independent of \(n,m\),
+so the result holds simultaneously.
+\end{proof}
+
+\appendix
+
+\section{Why three players cannot do it}\label{sec:three}
+
+This section works in ZFC. In fact three players already fail when each
+announces only \emph{two} hats. The proof uses the two possible orientations
+of a binary stack, namely the stack itself and its bitwise complement.
+An exact prediction on a pair succeeds in one of these orientations
+precisely when the parity is correct.
+
+\subsection{The game and a rigidity lemma}
+
+Write \(X=2^I\) and \(Y=2^J\), with the product topologies and the
+regular Borel probabilities \(\nu\) and \(\mu\) given by fair independent
+bits. For a finite nonempty \(E\subseteq I\) put
+\[
+                  \chi_E(x)=(-1)^{\sum_{v\in E}x(v)} .
+\]
+
+\begin{lemma}[Rigidity]\label{lem:hat-rigidity}
+For each \(x\in X\) let \(H_x:Y\to\mathbb R\) be continuous with integral
+zero. For each \(a\in Y\) let \(U_a:X\to\mathbb R\) have the form
+\[
+         U_a(x)=\tfrac12\bigl(s_1\chi_{E_1}(x)+s_2\chi_{E_2}(x)\bigr),
+         \qquad s_1,s_2\in\{-1,1\},
+\]
+where the signs and the two nonempty finite sets may depend on \(a\).
+Repetitions are allowed. If
+\[
+                       H_x(a)\le U_a(x)\qquad(x\in X,\ a\in Y),
+\]
+then equality holds everywhere. No regularity in the indexing variables
+is assumed.
+\end{lemma}
+
+We first derive the result about hats. The proof of the lemma follows.
+
+\begin{theorem}\label{thm:three-hats}
+For every set \(K\) of size at least two, three players cannot guarantee
+one entirely correct announcement of two distinct binary hats. The same
+holds for any larger finite number of hats per announcement.
+\end{theorem}
+\begin{proof}
+Suppose a strategy for players \(A,B,C\) guarantees a win with two hats.
+Write their stacks as \(a,x,z\). Fix \(z\). For each \(a,x\) consider
+the four deals
+\[
+       (a,x,z),\qquad (a,\bar x,z),\qquad
+       (a,x,\bar z),\qquad (a,\bar x,\bar z),
+\]
+where a bar means bitwise complement. Let \(N_A,N_B,N_C\) count each
+player's successes among these four deals.
+
+For fixed \(x,z\), the function \(N_A\) of \(a\) is a sum of four clopen
+cylinder indicators, each of integral \(1/4\). Thus \(H_x(a)=1-N_A\)
+is continuous with integral zero. For fixed \(a,z\), take the pair of
+positions \(E\) announced by \(B\) on seeing \(a,z\), and let \(p\)
+be the parity of the predicted word. The number of successes for \(B\)
+in the first two deals is
+\[
+                      \tfrac12(1+(-1)^p\chi_E(x)).
+\]
+Indeed exactly one of \(x,\bar x\) gives the predicted word when the
+parity agrees, and neither does otherwise. The last two deals give
+another such expression, possibly with a different pair and parity.
+Consequently \(U_a(x)=N_B-1\) has the form in Lemma~\ref{lem:hat-rigidity}.
+
+Pairing the deals that differ only by complementing \(z\) gives
+\(N_C\le2\). Since there must be at least four successes altogether,
+\[
+                     H_x(a)=1-N_A\le N_B-1=U_a(x).
+\]
+The lemma with \(I=J=K\) forces \(N_A+N_B=2\) everywhere. Since \(z\)
+was arbitrary, \(N_C=2\) for every \(a,x,z\). But for fixed \(a,x\)
+one can choose \(z\) with the wrong parity on the pair announced by
+\(C\) on seeing these two stacks. Then \(C\) fails on both deals with
+\(x\) unflipped and has \(N_C\le1\), a contradiction. Truncating a
+longer announcement to its first two positions proves the last assertion.
+\end{proof}
+
+\subsection{Measure and projections on arbitrary cubes}
+
+Here are the measure facts we use, including the support issue when \(J\)
+is uncountable. Write \([p]\) for the cylinder given by a finite binary
+assignment \(p\). Every clopen set depends on finitely many coordinates,
+by compactness. Integration of locally constant functions using the fair
+finite distributions is therefore well defined. These functions are
+uniformly dense in the continuous functions, by a finite clopen cover
+on each member of which the oscillation is small. The positive functional
+extends by continuity and gives the regular Borel probability by the Riesz
+representation theorem. It has full support since every nonempty cylinder
+has positive measure.
+
+For \(S\subseteq J\), write \(\pi_S\) for coordinate projection and
+\(\mu_S\) for the fair probability on \(2^S\). Call a set
+\emph{countably supported Borel} if it has the form
+\(D=\pi_S^{-1}[D']\) for some countable \(S\) and some Borel
+\(D'\subseteq2^S\). Then for every basic cylinder
+\[
+ \mu(D\cap[p])=
+  2^{-|\dom(p)\setminus S|}
+  \mu_S\bigl(D'\cap[p\res S]\bigr).
+\]
+This follows first for cylinders \(D'\) by the finite distributions,
+then for Borel \(D'\) by uniqueness of finite measures on \(2^S\).
+Hence the support of the measure restricted to \(D\), consisting
+of points every open neighborhood of which meets \(D\) in positive
+measure, is the inverse image of the corresponding support on \(2^S\).
+It carries all the restricted measure, since on \(2^S\) the
+complement of that support is a countable union of relatively null
+basic open sets. The support is unchanged by modifying \(D\) on a null
+set.
+
+Every closed set has a countably supported Borel superset of the same
+measure. By outer regularity enclose it in open sets of measures
+approaching its own, use compactness to insert clopen supersets inside
+these open sets, and intersect the clopen sets.
+
+\begin{lemma}[Projection of a closed cover]\label{lem:hat-fibers}
+Let \(\lambda\) be infinite. Suppose membership in \(P\subseteq Y\)
+depends only on a specified set of at most \(\lambda\) coordinates and
+\(P\) is covered by at most \(\lambda\) closed sets \(C_t\). There is a
+set \(S\subseteq J\) of size at most \(\lambda\) containing the specified
+coordinates such that each fiber over \(\pi_S[P]\) is wholly contained
+in one of the \(C_t\).
+\end{lemma}
+\begin{proof}
+Begin with the specified coordinates as \(S_0\). For every finite
+assignment \(p\) on \(S_k\) and every \(t\), consider all finite
+assignments \(q\) with nonempty domain disjoint from \(S_k\) for which
+\([p\cup q]\cap C_t=\varnothing\). Take a maximal family of such \(q\)'s
+with pairwise disjoint domains. Whenever its size is at most \(\lambda\),
+put all its domains into \(S_{k+1}\). Keep all earlier coordinates.
+There are at most \(\lambda\) pairs \(p,t\) at each stage, so
+\(S=\bigcup_{k<\omega}S_k\) has size at most \(\lambda\).
+
+Suppose the fiber over \(w\in\pi_S[P]\) is contained in no \(C_t\).
+For each \(t\) choose a basic cylinder meeting that fiber and disjoint
+from \(C_t\). Split its assignment into \(p\subseteq w\) and \(q\) off
+\(S\). Choose \(k\) with \(\dom p\subseteq S_k\). If \(q\) is nonempty,
+the maximal family for \(p,t\) at that stage must have size greater than
+\(\lambda\). Otherwise all its domains would lie in \(S\), contradicting
+maximality since \(\dom q\) misses \(S\). Recursively over the cover,
+use the empty assignment whenever \(q\) was empty, and otherwise choose
+one of the available alternatives whose domain avoids \(S\) and all
+previously chosen domains. At most \(\lambda\) coordinates are excluded
+at any step. Combining these assignments with \(w\) gives a point of the
+fiber outside the cover, a contradiction.
+\end{proof}
+
+\subsection{Proof of rigidity}
+
+\begin{proof}[Proof of Lemma~\ref{lem:hat-rigidity}]
+Enumerate the distinct polynomials occurring as \(U_a\) by \(F_t\),
+choosing one representation for each, including only one index for the
+zero polynomial if present. Put
+\[
+                    C_t=\overline{\{a\in Y:U_a=F_t\}} .
+\]
+Continuity gives \(H_x(a)\le F_t(x)\) for every \(a\in C_t\) and every
+\(x\). All measures below are applied to Borel sets.
+
+Choose countably many indices \(t_j\) whose closed sets cover the largest
+measure \(1-r\) attainable by a countable subfamily. The maximum exists
+by uniting a sequence of choices approaching the supremum. Allow a finite
+family and include the zero polynomial if present. Let
+\[
+ D_j=C_{t_j}\setminus\bigcup_{k<j}C_{t_k},\qquad
+ p_j=\mu(D_j),
+\]
+and let \(I_0\subseteq I\) be the countable union of the coordinate sets
+in the chosen representations of the \(F_{t_j}\). Outside
+\(\bigcup_j C_{t_j}\) every \(C_t\) has measure zero by maximality.
+Take a countably supported Borel set \(R\) of measure \(r\) in this
+complement, by enlarging each \(C_{t_j}\) to a countably supported
+Borel superset of the same measure.
+
+\checkpt{Extending a partial assignment}
+Let \(Z\) be the support of \(\mu\) restricted to \(R\). It depends on
+countably many coordinates and carries all the restricted measure.
+We claim that any assignment of bits on a countable subset of \(I\)
+extends to \(x\) with \(H_x\le0\) throughout \(Z\). If \(r=0\) this is
+immediate.
+
+For a nonempty relatively basic clopen patch \(P\) of \(Z\), let
+\(\lambda(P)\) be the least size of a cover of \(P\) by the \(C_t\).
+It is uncountable, since \(\mu(R\cap P)>0\) whereas
+\(\mu(R\cap C_t)=0\) for all \(t\). Consider patches minimizing
+\(\lambda(P)\) among all their nonempty basic subpatches. Every nonempty
+open subset of \(Z\) contains such a patch by minimization. A maximal
+disjoint collection of them therefore has dense union in \(Z\), and is
+countable by positivity of the restricted measure.
+
+For each such \(P\) choose a cover by \(\lambda=\lambda(P)\) of the
+\(C_t\). Use Lemma~\ref{lem:hat-fibers} with a countable support of \(P\)
+to obtain \(S\). At each point of \(\pi_S[P]\) select one \(t\) from
+this cover whose \(C_t\) contains the whole fiber. At least \(\lambda\)
+distinct selected polynomials occur in every nonempty relatively basic
+clopen patch of \(\pi_S[P]\), since otherwise the inverse patch would
+have a smaller cover. There are at most \(\lambda\) such patches. For
+each patch require that one polynomial selected there have value
+\(\le0\) at the eventual \(x\).
+
+Number the requirements for each \(P\) by ordinals below \(\lambda(P)\).
+Process indices in increasing order, handling the at most countably many
+requirements at each index in turn. At index \(\xi<\lambda(P)\) at most
+\(\max(\aleph_0,|\xi|)<\lambda(P)\) coordinates have been assigned,
+including the prescribed ones. Fewer than \(\lambda(P)\) distinct
+polynomials have their chosen representations supported entirely on
+those coordinates. Take a selected polynomial with a fresh coordinate.
+Assign bits to make one signed character containing that coordinate
+equal to \(-1\), filling the other unassigned bits of that character
+first. The other signed character is at most \(1\), so this permanently
+meets the requirement. This scheduling also works for singular covering
+numbers.
+
+Complete the assignment arbitrarily to \(x\). Every relative basic open
+set of \(P\) projects onto a relatively open set, since \(S\) includes
+a support of \(P\). It therefore meets a fiber in some \(C_t\) with
+\(F_t(x)\le0\). Thus \(H_x\le0\) on a dense subset of each selected
+\(P\), hence on all of \(Z\) by continuity. This proves the claim.
+
+\checkpt{Eliminating the residual measure}
+Apply the claim to arbitrary bits on \(I_0\). Integration gives
+\[
+                      0=\int H_x\,d\mu\le\sum_j p_j F_{t_j}(x).
+\]
+The right side depends only on the prescribed bits. It is continuous
+by uniform convergence, and its integral in \(x\) is zero since each
+character has integral zero. Being nonnegative everywhere, it vanishes
+identically by full support.
+
+If \(r>0\), choose \(a\in R\cap Z\). Then
+\(U_a\ne0\) by inclusion of the zero polynomial in the countable family
+if present. This centered nonzero polynomial is negative on some basic
+cylinder. Prescribe those finitely many bits and extend to \(x\) by the
+claim. Now \(H_x(a)\le U_a(x)<0\) and \(H_x\le0\) on \(Z\).
+The strict inequality holds on a neighborhood of positive restricted
+measure, forcing strict inequality in the last display.
+This contradicts the identity just proved. Thus \(r=0\).
+
+\checkpt{Equality even at exceptional points}
+For every \(x\) equality of the integrals now gives
+\(H_x=F_{t_j}(x)\) almost everywhere on \(D_j\) for every \(j\). By
+continuity this equality holds throughout the support \(P_j\) of the
+measure restricted to \(D_j\). The supports are fixed independently of
+\(x\), so the equality there holds for all \(x\). Up to null sets the
+\(D_j\)'s are countably supported Borel by the clopen approximations
+above. Consequently the \(P_j\)'s have union of full measure and all
+depend on a common countable set \(J_0\subseteq J\).
+
+Every \(a\in Y\) is the limit of a sequence \(a_k\in\bigcup_j P_j\).
+Indeed keep the bits outside \(J_0\) fixed at those of \(a\), and use
+density on the countable projection. Choose \(j_k\) with
+\(a_k\in P_{j_k}\). For every \(x\) we obtain
+\[
+                          H_x(a)=\lim_k F_{t_{j_k}}(x).
+\]
+The bounded polynomials converge in \(L^2(X,\nu)\) by dominated
+convergence. Distinct such polynomials have distance at least \(1/2\)
+there. Their coefficients in the orthonormal family of characters are
+in \(\tfrac12\mathbb Z\), and orthogonality follows by averaging a bit
+in the symmetric difference of two distinct coordinate sets. Hence the
+sequence is eventually a single polynomial. Thus \(x\mapsto H_x(a)\)
+is centered and continuous. It lies below \(U_a\), also centered and
+continuous, so the two are equal everywhere by full support.
+\end{proof}
+
+\subsection{A sharp bound for arbitrary finite teams}
+
+There is a stronger conclusion when the stack length is at most the
+continuum. The proof below uses both families of finite-coordinate
+functions. This extra hypothesis is automatic for the game.
+
+\begin{theorem}\label{thm:upper}
+Let \(n,m\ge2\). On a binary stack of size at least \(m\), the number
+of wholly correct announcements that a team can guarantee is at most
+\[
+                            \left\lfloor\frac{n-2}{2}\right\rfloor
+\]
+in each of the following cases.
+\begin{enumerate}
+\item The length of the stack is at most \(2^{\aleph_0}\).
+\item The number \(n\) is even, with no bound on the length.
+\item The number \(n\) is odd and \(m\ge n-1\), with no bound on the length.
+\end{enumerate}
+Under CH the bound is attained on every infinite stack in these ranges.
+\end{theorem}
+
+For the lower bound use the countable strategy of
+Section~\ref{sec:game} on a fixed countable subset. In a full deal
+remove the two successive maxima, then pair off the other \(n-2\)
+seats in their fixed order. Each of those other players identifies
+both maxima and hence the pairing, including their own place in it.
+The two members of a pair have constant stacks on the same tuple, so
+the equality and inequality predictions give exactly one success per
+pair. Unpaired seats may play arbitrarily.
+
+For the even case, leave a single stack \(a\) free and fix the other
+\(n-1\) stacks up to complementation. Average over their \(2^{n-1}\)
+orientations. Each of these players has average success at most \(1/2\)
+at fixed \(a\), by pairing orientations of that player's stack.
+The remaining player's average, integrated over the fair distribution of
+\(a\), is \(2^{-m}\). Choose \(a\) making this player's average at most
+that number. Then the overall average is at most
+\((n-1)/2+2^{-m}<n/2\). At least one deal has at most \(n/2-1\)
+successes. No measurability of the other players' rules in \(a\) was used.
+
+\subsection{Rigidity with more than two characters}
+
+\begin{lemma}\label{lem:continuum}
+Let \(X=2^I\) and \(Y=2^J\), with \(|I|\le 2^{\aleph_0}\) and with
+\(J\) arbitrary. Suppose \(H_x:Y\to\mathbb R\) and \(U_a:X\to\mathbb R\)
+are centered for their respective fair laws. Each function depends
+on at most \(d\) bits and takes values in a common finite set, where
+\(d\) is fixed. If \(H_x(a)\le U_a(x)\) everywhere, there is equality
+everywhere. No dependence on the indexing parameter is assumed measurable.
+\end{lemma}
+
+\begin{proof}
+The proof replaces the upper functions by a measurable choice on a
+countable family of test stacks. An estimate on fourth moments shows
+that only countably many of the resulting Walsh terms can occur off
+a null set.
+
+\checkpt{A countable collection of tests}
+Give the members of \(I\) distinct labels in \(C=2^\omega\), and
+identify \(I\) with its image. Regard \(U_a\) as a function of bits
+indexed by all of \(C\), ignoring the extra ones. A test is a locally
+constant function \(z:C\to2\). There are countably many, since every
+test factors through a finite initial segment. They realize every finite
+pattern on \(C\). Write \(H_z\) for \(H_{z\res I}\).
+
+For each \(a\), select a centered function \(F_a\) of at most \(d\)
+distinct labels in \(C\), with the same allowed values, such that
+\[
+                         H_z(a)\le F_a(z)
+                 \qquad\text{for every test }z.
+\]
+The original \(U_a\) shows feasibility. The selection can be made Borel
+in \(a\) and supported on countably many \(Y\)-coordinates. To see this,
+specify an arity, a truth table of mean zero, and a finite length at
+which the label prefixes are distinct. For these fixed choices the
+possible tuples lie in a compact metrizable space. Each test inequality
+is clopen in the tuple and \(a\). Existence after further restricting
+the tuple to any closed basic box is therefore a closed condition on
+\(a\), using only the countable union of the supports of the \(H_z\)'s.
+Take the first feasible specification, then successively the first
+feasible finer prefix of the tuple. Compactness gives a feasible limit.
+This proves the stated measurability.
+
+Write \(F_a\) in Walsh form, collecting its distinct nonzero terms.
+Each term has a nonempty finite support \(S\subseteq C\) of size at most
+\(d\) and a coefficient from a fixed finite set, by the finite truth
+tables. Separate the supports \(S\) for which
+\[
+             \mu\{a:S\text{ occurs in }F_a\}>0
+\]
+from all other supports. There are countably many of the former, since
+there are at most \(2^d\) terms per \(a\). Write \(F_a=B_a+D_a\) for
+the sums over the two classes respectively. All terms are measurable
+in the indicated selection. In particular one can order the finite
+supports by their increasing lists of labels in the lexicographic order
+on \(C\). The condition of equality of two such lists is Borel.
+
+\checkpt{Random tests}
+Let \(z_h\) assign independent fair bits to the \(2^h\) length-\(h\)
+prefixes in \(C\). Write \(\mathbb E_h\) for this finite average.
+For each fixed \(a\) the finitely many labels of \(F_a\) are eventually
+separated, so \(\mathbb E_h F_a(z_h)\) is eventually zero.
+Since \(H_z\) has integral zero and \(H_z(a)\le F_a(z)\), boundedness
+and dominated convergence imply
+\[
+                 \mathbb E_h\|H_{z_h}-F_\bullet(z_h)\|_2^2
+                       \longrightarrow 0.                    \tag{A1}
+\]
+Indeed the integral of the nonnegative difference tends to zero
+after averaging, and the difference is uniformly bounded.
+All norms and inner products here are on \(Y\). By the same separation
+of the labels and orthogonality,
+\[
+ \mathbb E_h\langle F_\bullet(z_h),D_\bullet(z_h)\rangle
+    \longrightarrow
+    \int_Y \sum_{S\text{ in }D_a}|\widehat F_a(S)|^2\,d\mu(a).
+                                                               \tag{A2}
+\]
+For almost every pair \(a,b\), the terms of \(D_a,D_b\) have no common
+support. For each fixed \(a\), the finitely many supports of \(D_a\)
+each occur on a null set of \(b\)'s. Fubini applies on the countable
+projection just constructed. Hence
+\[
+      e_h=\int_{Y^2}
+               \big|\mathbb E_h[D_a(z_h)D_b(z_h)]\big|
+                   \,d(\mu\times\mu)(a,b)\ \longrightarrow\ 0,
+\]
+again by eventual separation of any two distinct finite supports
+and bounded convergence.
+
+\checkpt{The fourth moment}
+For a finite \(T\subseteq J\) let
+\(d_T(z)=\int_Y D_a(z)\chi_T(a)\,d\mu(a)\), with
+\(\chi_\varnothing=1\). Expanding the square gives
+\(\mathbb E_h d_T(z_h)^2\le e_h\) uniformly in \(T\).
+As a function of the independent signs of \(z_h\), each \(d_T(z_h)\)
+is a Walsh polynomial of degree at most \(d\). For every such polynomial
+\(f\) on a finite cube,
+\[
+                        \|f\|_4^2\le3^d\|f\|_2^2 .
+\]
+Indeed write \(f=g+\varepsilon u\) in the last random sign. Expansion
+and Cauchy--Schwarz give
+\(\|f\|_4^4\le(\|g\|_4^2+3\|u\|_4^2)^2\).
+Induct on the number of signs, using degrees \(d,d-1\), with the
+constant case immediate. Thus Bessel's inequality gives
+\[
+ \mathbb E_h\sum_T |d_T(z_h)|^4
+       \le 9^d e_h\sum_T\mathbb E_h|d_T(z_h)|^2
+       \le 9^d e_h\,\mathbb E_h\|D_\bullet(z_h)\|_2^2
+       \longrightarrow0 .
+\]
+Only countably many \(T\)'s can contribute, by the common countable
+support. Consequently \(\mathbb E_h\sup_T|d_T(z_h)|\to0\).
+Each \(H_z\) has at most \(2^d\) nonzero Walsh coefficients, uniformly
+bounded. Therefore
+\(\mathbb E_h\langle H_{z_h},D_\bullet(z_h)\rangle\to0\).
+By (A1), the limit in (A2) must vanish. We conclude \(D_a=0\)
+almost everywhere.
+
+\checkpt{From test stacks to all stacks}
+The remaining supports form a countable family and the coefficients
+have finitely many possible values. Thus off a null set the \(F_a\)'s
+are from a countable list of centered polynomials, say \(G_j\), occurring
+on measurable pieces of weights \(w_j\). The function
+\(\sum_j w_j G_j\) on \(2^C\) is continuous by uniform convergence,
+centered, and nonnegative on every test by integration of the inequality
+with \(H_z\). Tests are dense, so full support makes this sum identically
+zero. It follows for almost every \(a\), simultaneously for the countably
+many tests, that \(H_z(a)=F_a(z)\). For those \(a\) we have
+\(F_a(z)\le U_a(z)\) on the tests, hence on the whole cube \(2^C\).
+Both functions are centered, forcing equality. In particular the original
+\(U_a\)'s take only countably many values off a null set.
+
+The last step of Lemma~\ref{lem:hat-rigidity} now applies. For clarity,
+the closures of the fibers of these countably many polynomials cover
+full measure, so \(r=0\) there. Equality of integrals gives equality on
+the corresponding fixed supports for every \(x\). At any other \(a\)
+approximate by a sequence from these supports as in that proof.
+The \(L^2\)-separation used there remains valid. Every nonzero coefficient
+belongs to a fixed finite set by the truth table bound, so the distinct
+polynomials have a uniform positive distance. This gives equality at
+every \(a\) and completes the proof.
+\end{proof}
+
+\subsection{The two odd cases}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:upper}]
+Write \(n=2k+1\) and \(L=2^{n-2}\). The case \(n=3\) was already
+proved. Suppose \(k\ge2\) and a strategy guarantees \(k\) successes.
+Use seats \(A,B\) with stacks \(a,x\) and fix all remaining stacks
+arbitrarily. Count successes \(N_A,N_B\) over the \(2L\) deals formed
+by independently complementing the stacks of all seats except \(A\).
+Each remaining player has at most \(L\) successes. Consequently
+\[
+                N_A+N_B\ \ge\ 2kL-(n-2)L=L.                   \tag{A3}
+\]
+
+When \(|K|\le 2^{\aleph_0}\), truncate the predictions to two bits.
+Then \(H_x(a)=L/2-N_A\) is centered as a function of \(a\), since
+each of the \(2L\) predictions has success probability \(1/4\).
+Likewise \(U_a(x)=N_B-L/2\) is centered in \(x\). Both families are
+uniformly bounded integer-valued functions, each member depending on
+at most \(4L\) bits in the indicated variable. By (A3),
+\(H_x(a)\le U_a(x)\), so Lemma~\ref{lem:continuum} gives equality.
+All remaining players must have exactly \(L\) successes each, for
+every choice of stacks. Fix all stacks except one such player's.
+Choose that stack with the wrong parity for this player's prediction
+on the uncomplemented view. Both orientations on that view fail,
+a contradiction.
+
+For the last case allow arbitrary \(K\) and truncate to \(m=n-1\).
+Here \(H_x(a)=1-N_A\) is centered, since \(2L\,2^{-m}=1\).
+Each of the \(L\) orientations of the remaining \(n-2\) stacks gives
+an announcement by \(B\), which matches exactly one orientation of
+\(x\) if its word agrees up to complementation, and neither otherwise.
+Thus \(N_B\) is a sum of \(L\) indicators of such agreements. By (A3),
+\[
+      H_x(a)\le U_a(x)=N_B-(L-1),\qquad
+      \int_X U_a\,d\nu=L\,2^{1-m}-(L-1)=2-L<0.
+\]
+Use the partial-assignment argument of Lemma~\ref{lem:hat-rigidity},
+retaining one representation per distinct \(U_a\). There are at most
+\(\lambda\) representations on an infinite set of \(\lambda\) positions.
+When a selected representation has a fresh position, choose an indicator
+using it and fill the other unassigned positions of that indicator.
+At most one choice of the fresh bit matches up to complementation,
+since at least one other position is specified. Make the indicator fail.
+This ensures \(U_a\le0\), exactly as required by that argument.
+
+With the notation of that proof, the claim on extending an assignment
+therefore gives \(\sum_j p_j F_{t_j}(x)\ge0\) for every \(x\).
+Integrating yields \(0\le(1-r)(2-L)\), so \(r=1\).
+The residual support \(Z\) is the full cube. Fix any \(a\), prescribe
+finitely many bits making \(U_a(x)<0\), possible by its negative mean,
+and extend the assignment by the claim. Then \(H_x\le0\) everywhere
+and \(H_x(a)<0\), contradicting continuity, full support and centering.
+\end{proof}
+
+\section{Fairness for full visibility}\label{sec:fair}
+
+The simultaneous finite-list estimate has a probability interpretation.
+The law below is defined on every set of deals, including those specified
+by arbitrary strategies. A player may see infinitely many other stacks and
+choose the positions to be tested as a function of all of them.
+
+Fix an infinite set \(K\) and a player set \(I\). Put
+\(\Omega_I=(2^K)^I\), and write \(x_{-i}\) for the stacks outside seat
+\(i\). An event is \emph{visible to \(i\)} if its membership depends only
+on \(x_{-i}\). For a positive integer \(m\), let \(u(x_{-i})\) be an
+injection from \(m\) to \(K\), and let \(v(x_{-i})\) be a word in \(2^m\).
+Write
+\[
+ A_i(u,v)=\{x\in\Omega_I\mid x_i\circ u(x_{-i})=v(x_{-i})\}.
+\]
+
+\begin{corollary}\label{cor:fair}
+In the model of Theorem~\ref{thm:main}, for every infinite \(K\) and
+every set \(I\) there is a finitely additive probability \(P\) on
+\(\mathcal P(\Omega_I)\) such that
+\begin{equation}\label{eq:visible-law}
+ P\bigl(C\cap A_i(u,v)\bigr)=2^{-m}P(C)
+\end{equation}
+for every \(i\in I\), every event \(C\) visible to \(i\), and all choices
+of \(m,u,v\) as above. The same \(P\) works for every finite number of
+queried positions. It can also be taken invariant under all finitely
+supported permutations of the players and under addition modulo two of
+any fixed pattern in \(\Omega_I\).
+
+For a fixed infinite \(K\), existence of these laws for all \(I\) is
+equivalent in \(\ZFC\) to \(\good_{n,m}\) on \(2^K\) for every pair of
+positive integers \(n,m\).
+\end{corollary}
+
+\begin{proof}
+Given the laws, take \(I\) of size \(n\) and \(C=\Omega_I\).
+By finite additivity the mean score of any finite list is \(n/2^m\).
+The score has finite range, so some deal has score at most this mean.
+
+Conversely, assume all the finite-list estimates at \(K\). Each instance
+of \eqref{eq:visible-law} asks that the function
+\[
+           a=\mathbf 1_C\bigl(\mathbf 1_{A_i(u,v)}-2^{-m}\bigr)
+\]
+have mean zero. Consider a nonempty finite family of these functions.
+We claim that zero lies in the convex hull of the vectors of their
+values as the deal varies. There are only finitely many such vectors.
+Otherwise strict separation from their compact convex hull, followed by
+rational approximation and clearing denominators, gives an integer linear
+combination of the functions strictly positive on every deal. We can take
+all coefficients nonnegative after enlarging the family. Indeed, for a
+given \(a\), replace \(v\) by its translates \(v+w\), \(w\in 2^m\), with
+addition modulo two. The corresponding functions sum to zero, so the
+negative of the original function equals the sum over nonzero translates.
+
+Let \(n\) be the number of distinct players whose own stacks are tested
+in this combination. Freeze every other stack at an arbitrary fixed value.
+Strict positivity persists on every deal for these \(n\) players.
+Each visible rule now depends only on the other players among the \(n\).
+This reduction works even when the original rules use all of \(I\).
+Let \(M\) be the largest number of bits queried in the combination.
+
+We convert each term to a positive rational multiple of a sum of scores
+of \(n\)-player strategies for \(M\) positions, each score centered by
+subtracting \(n/2^M\).
+\begin{enumerate}
+\item Make \(2^m\) announcements for the designated player. On \(C\)
+repeat the prescribed announcement each time. Off \(C\) use the same
+positions and run through all \(2^m\) words once. These are legal rules
+because \(C\) is visible. Their success indicators, each centered at
+\(2^{-m}\), sum to \(2^m a\).
+\item Extend each announcement to \(M\) positions by appending fresh
+distinct positions according to a fixed well-order of \(K\). Use all
+\(2^{M-m}\) completions of the colors. The success events partition the
+original success event, and the new centering constants \(2^{-M}\)
+sum to \(2^{-m}\).
+\item Repeat each resulting individual rule \(2^M\) times. For each
+other player choose fixed \(M\) positions and run through all words once.
+The centered contributions of these other players sum to zero. Thus the
+sum of the centered whole-game scores is \(2^M\) times the designated
+individual centered indicator.
+\end{enumerate}
+Clearing denominators gives a finite list whose average score is strictly
+greater than \(n/2^M\) on every deal. This contradicts \(\good_{n,M}\)
+and proves the convex hull claim.
+
+Consequently each finite subfamily of the identities is satisfied by a
+finitely supported probability. The finitely additive probabilities form
+a closed subspace of the compact cube
+\([0,1]^{\mathcal P(\Omega_I)}\), and each identity is a closed condition
+there. Compactness gives a law satisfying all the identities.
+
+Relabeling the players preserves the family of identities, as does adding
+a fixed pattern \(z\). Indeed, after translating the visible inputs the
+word to be tested changes by \(z_i\circ u\), still a visible function.
+Any finite collection of the stated symmetries generates a finite group.
+The permutations generate a finite group, and its orbits on the finitely
+many translation patterns span a finite binary vector space. Thus one
+can average the law over this group of symmetries. A second application
+of compactness gives all the invariances at once.
+\end{proof}
+
+\subsection{More colors and different numbers of guesses}
+
+\begin{corollary}\label{cor:many-colors}
+In the same model, let \(q\ge2\) be finite. Suppose the \(n\) players
+wear stacks in \(q^K\), and player \(i<n\) must predict \(m_i\) distinct
+positions, where \(1\le m_i\le |K|\) is finite. The greatest number of
+entirely successful players they can guarantee is
+\[
+                        \left\lfloor\sum_{i<n}q^{-m_i}\right\rfloor.
+\]
+\end{corollary}
+
+\begin{proof}
+For the upper bound take the binary law on stacks indexed by
+\(K\times\omega\). At each position of \(K\) interpret its bits as a
+binary expansion of \(s\in[0,1]\) and use the color
+\(\min(q-1,\lfloor qs\rfloor)\). Push the law forward by this decoding.
+We claim that \eqref{eq:visible-law} holds with \(q^{-m}\) in place of
+\(2^{-m}\) for the decoded stacks.
+
+Pull an arbitrary visible rule and event \(C\) back to the binary
+stacks. Partition \(C\) by the finitely many possible requested words.
+On a part with fixed word, the first \(N\) bits at each of the \(m\)
+requested positions form a visible choice of \(mN\) distinct binary
+positions. For one prescribed color, at most \(2^N/q+2\) binary
+prefixes are possible. Indeed their closed dyadic intervals of length
+\(2^{-N}\) must meet the corresponding closed interval of length
+\(1/q\). Summing \eqref{eq:visible-law} over the possible prefixes
+and the parts gives
+\[
+     P(C\cap A_i(u,v))\le (q^{-1}+2^{1-N})^m P(C)
+\]
+for the decoded law. Letting \(N\) grow gives the upper bound
+\(q^{-m}P(C)\) for this same event. Equality follows by summing over
+the \(q^m\) translates of the requested word modulo \(q\), which
+partition \(C\). Only finite additivity was used. Thus the mean number
+of successes is \(\sum_i q^{-m_i}\), giving the asserted upper bound.
+
+For the matching strategy, which works in \(\ZFC\), sort the players
+so that the \(m_i\) are nondecreasing. Put \(r_0=0\) and
+\(r_{i+1}=r_i+q^{-m_i}\). Since \(r_i\) is a multiple of \(q^{-m_i}\),
+the interval \([r_i,r_{i+1})\) projects modulo one to a single
+\(q\)-adic interval specified by \(m_i\) digits.
+
+Fix \(M=\max_i m_i\) distinct positions in order. Sum the colors at
+each of these positions over all players modulo \(q\), without carries.
+Read the resulting digits \(d_1,\ldots,d_M\) as the number
+\(s=\sum_{j=1}^M d_j q^{-j}\in[0,1)\). Player \(i\) targets the
+\(m_i\) digits of their interval by subtracting the visible sums
+modulo \(q\) on the first \(m_i\) positions. They succeed precisely
+when \(s\) belongs to that projected interval. The number of successes
+is therefore the number of integers \(k\) with \(s+k\in[0,r_n)\),
+which is at least \(\lfloor r_n\rfloor\).
+\end{proof}
+
+\begin{remark}
+For countably many players the binary law of Corollary~\ref{cor:fair}
+allows a strategy guaranteeing that all but finitely many players are
+correct. Choose a representative of
+each class of deals modulo changes to finitely many stacks. Every player
+knows the class, hence can predict the representative's colors in their
+own seat on \(m\) fixed positions. Write \(A_i\) for success at seat \(i\).
+For \(j\ne i\), the event \(A_j\) is visible to \(i\), since changing
+stack \(i\) preserves the class and leaves stack \(j\) unchanged.
+Iterating \eqref{eq:visible-law} gives
+\(P(\bigcap_{i\in F}A_i)=2^{-m|F|}\) for every finite \(F\).
+Thus each event \(\bigcap_{i\ge N}A_i\) has probability zero, yet their
+increasing union is the whole space. This is exactly where countable
+additivity would fail.
+\end{remark}
+
+\section{Dispensing with GCH}\label{sec:nogch}
+
+\begin{theorem}\label{thm:nogch}
+Starting with \(\ZFC\) and an inaccessible limit of strong cardinals,
+one obtains the conclusion of Theorem~\ref{thm:main}.
+\end{theorem}
+
+We give the changes to the construction and check the arithmetic used
+in its proof. The two orders and the activation rules are retained.
+All cardinals in the new parameters are evaluated in the ground model
+of the forcing, including when they are used as ordinals in an extension.
+In particular, in the variant of Lemma~\ref{lem:localcards} below the
+endpoints \(\Theta_i\) remain cardinals and are singular. The scale
+cardinals \(T_{i,e}\) remain regular.
+
+\subsection{The gaps and the endpoint}
+
+For an infinite cardinal \(x\) put \(\chi(x)=(2^x)^+\).
+At any inaccessible ceiling parameter \(B\) use
+\[
+ \tau_1(B)=B,\qquad \tau_{e+1}(B)=\chi(\tau_e(B))\quad(e\ge1),
+ \qquad \Delta(B)=\sup_{e<\omega,\ e\ge2}\tau_e(B).
+\]
+Take
+\[
+                       \Theta(B)=\beth_{\Delta(B)^+}.
+\]
+In formulas with fixed \(B\) suppress that argument. Use
+\(\tau_e(B)\) everywhere the original proof used a scale or rectangle
+cardinal \(B^{+e}\), \(2\le e<\omega\). In particular
+\[
+ \dd_B(L)=\prod_{2\le e<\omega}\ED_{\tau_e(B)}(L),\qquad
+ T_{i,e}=\tau_e(b_i),\qquad \Theta_i=\Theta(b_i).
+\]
+All the \(\tau_e\) for \(e\ge2\) are regular. The new endpoint
+\(\Theta\) is a singular strong limit of cofinality \(\Delta^+\).
+Indeed the beth sequence is strictly increasing and continuous and
+\(\Delta^+\) is a limit ordinal of cofinality \(\Delta^+\). Thus
+\[
+       \chi(\Delta)<\Theta,\qquad |H_\Theta|=\Theta,\qquad
+               \Theta^\xi=\Theta\quad(0<\xi\le\Delta).
+ \tag{A}
+\]
+For the middle equality, count codes for transitive closures of each
+size \(\zeta<\Theta\) by \(2^\zeta\) for infinite \(\zeta\). For the
+last equality every such sequence has bounded range, and for any
+infinite \(\beta<\Theta\) one has
+\(\beta^\xi\le 2^{\beta\cdot|\xi|}<\Theta\).
+A list of at most \(\Delta\) members of \(H_\Theta\) belongs to
+\(H_\Theta\), since the sizes of their transitive closures have a
+common bound below \(\Theta\). We will use this length restriction.
+If \(B<\kappa_i\) then \(\Theta(B)<\kappa_i\), since
+\(\kappa_i\) is inaccessible. In particular at each object the new
+local endpoint \(T=\Theta(s_i(\nu))\) is below the critical point.
+
+\checkpt{A delta-system bound}
+For any infinite \(x\), a family of \(\chi(x)\) sets of size at most
+\(x\) has a delta system of size \(\chi(x)\). To see this, code their
+union into \(\chi(x)\) and write the resulting sets as \(S_\xi\).
+For indices \(\xi<\chi(x)\) of cofinality \(x^+\) the set
+\(S_\xi\cap\xi\) is bounded below \(\xi\). Press down a strict bound
+on this stationary set. There are at most
+\((2^x)^x=2^x\) possible subsets of size at most \(x\) of the resulting
+common bound. Thin to an unbounded set of indices with identical
+\(S_\xi\cap\xi\). Choosing each successive index above all earlier
+sets now gives the delta system. This argument uses no regularity of
+\(2^x\). When the root has at most \(x\) entries from an alphabet of
+size at most \(2^x\), matching those entries costs at most \(2^x\)
+patterns as well.
+
+\subsection{Ground systems and forcing}
+
+Use the same least inaccessible limit \(\eta\) of strong cardinals and
+the same choice of the \(\kappa_i\)'s as in Section~\ref{sec:ground}.
+Apply Definition~\ref{def:extender-system} with the changed parameters.
+All the functions on finite powers of \(\kappa_i\) with values in
+\(H_\Theta\) still belong to \(H_\Theta\), by (A). Thus the
+finite-support ultrapower calculation on that set works as before.
+In particular every function needed for the comparison of earlier
+collapses belongs to \(H_\Theta\). The proof of
+Lemma~\ref{lem:ground-closure} needs only a list of \(\kappa_i\)
+finite supports, which (A) supplies.
+
+In Lemma~\ref{lem:ground-existence} the target tuple still has
+hereditary size at most \(\Theta\). Each earlier extender has
+\(\Theta\) entries and each individual measure has hereditary size
+below \(B\) by inaccessibility of \(B\). Use a
+\(\Theta^+\)-strongness embedding anticipating this tuple.
+The target model contains \(V_{\Theta^+}\) and computes the new
+formula \(\Theta(B)\) correctly. The factor fixes every ordinal
+below \(\Theta\), and \(\Theta\) itself is in the range by this formula
+and fixation of \(B\). The argument fixing sets of internal hereditary
+size at most \(\Theta\) therefore applies without change. In particular
+for every \(\gamma<\Theta\) the true power set of \(\gamma\) in the
+target has size less than \(\Theta\) there, by the strong limit property
+and the availability of the witnessing enumerations in \(V_{\Theta^+}\).
+The power-set argument gives \(H_\Theta\subseteq M_i\).
+By the strong limit property, every power set of an ordinal below
+\(\Theta\), together with its cardinality witness, has hereditary size
+below \(\Theta\). The model \(M_i\) consequently computes the
+same \(\tau_e,\Delta,\Delta^+\) and all beth values through index
+\(\Delta^+\), using continuity at the last index. It computes
+\(\cf\Theta=\Delta^+\) as well. Closure of \(M_i\) gives the same
+countable completeness test for the extender. This verifies existence
+and the agreement and normal reflection arguments of
+Section~\ref{sec:ground} at the new ceilings.
+
+Here are the size bounds used in the orders.
+\begin{enumerate}
+\item In Lemma~\ref{lem:ground-objects} use \(T^\nu=T\) by (A) at
+\(b=s_i(\nu)\). At the governing ceiling use
+\(\Theta^{\kappa_h}=\Theta\) to get \(|j_h(\Theta)|\le\Theta\).
+Lists of at most \(\Delta\) earlier row ordinals have tagged
+representative codes in \(H_\Theta\) by (A). This suffices for all
+earlier guide vectors. Each condition has at most \(B\) ordinary
+levels, at most \(B\) ordinary entries per level, and at most
+\(\Delta\) tagged guide entries in total. Smaller-ceiling data at
+a level still have rank below its critical point. Consequently
+\(|\PP_\alpha|\le\Theta^\Delta=\Theta\), and the projected bound at
+a normal value is \(T\).
+\item A product of the rectangle factors with at most \(B\) tags
+per exponent has at most \(\Delta\) tagged rows per condition.
+The delta-system bound with \(x=\Delta\) and agreement on the
+lengths and root data give \(\chi(\Delta)\)-Knaster. Agreement on
+the lengths makes coordinatewise union a common extension.
+In Lemma~\ref{lem:regularrows} an internal antichain now uses at
+most \(2^\Delta\) tagged rows. This may exceed \(\cf\Theta\).
+Take an \emph{internal} enumeration of the union of the rows,
+including the cone rows. After replacing these labels by indices
+below an ordinal of internal cardinality at most \(2^\Delta\),
+each external rectangle assignment on the indicated rows has
+a code of hereditary size at most \(2^\Delta<\Theta\).
+Decode in \(M_i\) using the internal enumeration. This proves the
+same predensity and compatibility results, including joint products.
+There is no need to code a list of \(2^\Delta\) arbitrary external
+row ordinals in \(H_\Theta\).
+\item Each rectangle order is closed below its indicated regular
+cardinal. Vector closure at parameter \(B\) is now
+\(<\tau_2(B)\), still more than sufficient for the at most \(B\)
+stages there. At active \(i\) with all components, direct closure
+is \(<T_{i,2}\). Omitting the rectangles still allows chains of
+length \(\Theta_i\), since the union of at most \(\Theta_i\)
+address domains of size at most \(\Theta_i\) has size at most
+\(\Theta_i\). Omitting the addresses also gives the old
+\(\kappa_i\) bound. The point, repair, and integration arguments
+only use these bounds, the earlier-vector codes and the seed
+comparisons just verified.
+\end{enumerate}
+
+In Lemma~\ref{lem:sweep} each trial antichain at normal value \(\nu\)
+has size at most \(2^{\Delta(b)}<T\), and there are at most \(T\)
+objects and lower choices in the relevant list. The entire sweep
+at that value has cardinality at most \(T\), within the address
+bound even for singular \(T\). The elementary submodel construction
+uses \(\kappa_i^{<\kappa_i}=\kappa_i\) by inaccessibility. The number
+of pulled-back rectangles on the common initial domain is at most
+\(\kappa_i^{\Delta(b)}=\kappa_i\). All tree homogeneity, diagonal
+bounds and final selections are therefore available, proving
+Theorem~\ref{thm:prikry} and Corollary~\ref{cor:directdecisions}
+for the new systems.
+
+\subsection{The quotient and the scales}
+
+Let \(\lambda=\bk_\alpha\le B\). In the setting of
+Theorem~\ref{lem:quotient} the full forcing, allowing the separate
+factor \(\dd_B(L)\), is \(\chi(\Delta)\)-Knaster. For finite
+\(e\ge2\) the same high projection is \(<\tau_e\)-closed.
+In the projected extension the quotient is
+\[
+ \begin{cases}
+    \chi(\lambda)\text{-Knaster},& e=2,\\
+    \tau_e\text{-Knaster},& e>2.
+ \end{cases}
+\]
+We prove these bounds directly. The projection still lifts by
+strengthening the indicated components alone. As in
+Theorem~\ref{lem:quotient}, first fix the finite active set and, if
+there is a last active cut, its normal value and all data strictly
+below it including its lower vector. This costs at most \(\lambda\)
+choices. The ordinary tagged domains of the top segment have total
+size at most \(\lambda\). For the full forcing add at most \(\Delta\)
+tagged rows from the guide and separate factors and use the
+delta-system bound at \(x=\Delta\). In the quotient at \(e=2\)
+use \(x=\lambda\). In the quotient at \(e>2\) add at most
+\(\tau_{e-1}\) tagged rows from factors with index below \(e\)
+and use \(x=\tau_{e-1}\). The high closure preserves \(x,2^x\)
+and \(\chi(x)\) in the quotient calculations, since
+\(\chi(x)\le\tau_e\). All root assignments and lengths are matched
+within \(2^x\) possibilities, including the addresses on common
+rows at every normal value.
+
+For two remaining conditions take a common high part in the projected
+generic and unite their unprojected guide data. This gives a ground
+vector, since the common high condition is a member of the ground
+forcing. At an inactive index restrict this vector's corresponding
+rectangles to the union of the two seed row sets. Internal enumerations
+give the same internal common extension as in
+Theorem~\ref{lem:quotient}, now with a code of size at most
+\(\Delta\). Represent it and the common earlier vector in increasing
+index order. All projections, addability tests and thinnings for this
+pair are then made in the ground model. This proves the stated bounds.
+
+It follows that each \(\tau_e\) remains regular. First force the high
+part, whose closure preserves it, then the \(\tau_e\)-cc quotient.
+The full chain condition preserves \(\Theta\) as a cardinal, since
+\(\chi(\Delta)<\Theta\). These are the preservation statements
+needed here. We make no assumption about preservation of the
+intervening cardinal gaps.
+
+In Section~\ref{sec:scales} use \(\Lambda_e=\tau_e(B)\).
+The column comparisons use the reflected formulas for \(\tau_e\)
+and \(\Theta\). The latter family uses only strict eventual increase,
+so it needs no regularity of \(\Theta\). The sweep estimates above
+prove Lemma~\ref{lem:lowername} for any fixed \(e\). At the projected
+ceiling \(b=s_i(\nu)\) the high forcing of
+Lemma~\ref{lem:highbound} is \(<\tau_e(b)\)-closed and its quotient
+is \(\tau_e(b)\)-cc. Indeed \(\chi(\bk_i)\le\tau_2(b)\) for the
+first split. Thus its antichain of possible decisions gives the
+required bound in the regular \(\tau_e(b)\). The joint internal
+predensity argument applies by the enumeration calculation above.
+Finally \(|\alpha|\le\lambda<\tau_e(B)\), so the single dominating
+column is chosen exactly as in Theorem~\ref{thm:scales}.
+
+\subsection{Adjacent cuts and coding}
+
+We spell out the passage to the final universe to track the sizes in
+Section~\ref{sec:finish}. Work on a cone with \(0,i,i+1\) active.
+Write \(B=b_i,\ T=\Theta_i,\ L=\Theta_{i+1}\), and
+\(\lambda=\bk_i\). In particular
+\[
+ \lambda<B<\Delta(B)<T<\kappa_i<b_{i+1}<L<\kappa_{i+1}.
+\]
+First take the upper system beginning with the active block at \(i+1\).
+It adds no sequences of length \(\le\kappa_i\) in \(L\) by
+Corollary~\ref{cor:directdecisions} and the direct closure bound
+\(<T_{i+1,2}\). The independent inert vector \(U^{i+1}\) between
+these adjacent cuts has a ground enumeration of length at most \(L\).
+It therefore retains closure for chains of length \(\le\kappa_i\)
+here. The old active \(f_i\)-forcing, a cone in
+\(\Fn_{<\kappa_i^+}(L,\kappa_i)\), retains the same closure, since
+each such chain has a code of length at most \(\kappa_i\) in \(L\).
+After these factors the intermediate universe \(M\) still has no
+new sequences of that length in \(L\). In particular the ground
+cardinals and power-set calculations below \(\kappa_i\) agree there,
+and \(\kappa_i\) is still regular.
+
+The remaining factors over \(M\), on cones, are
+\[
+ \QQ=\Fn_{<T^+}(L,T),\qquad
+ \RR=\PP_i\times\dd_B(L)\times F,
+\]
+where \(\PP_i\) uses the lower system specified by the cut, and
+\(F=\Fn_{<\omega}(\Theta_0,2)\) is the final finite-condition forcing.
+The row factors at \(i\) are independent on a dense set by enlarging
+the domain of \(f_i\). The displayed partial-function and rectangle
+orders are still the full indicated orders, since their short codes
+are unchanged. The size of \(\PP_i\times F\) is at most \(T\).
+The \(\chi(\Delta)\)-chain condition for \(\dd_B(L)\) thus gives
+\(T^+\)-cc for \(\RR\). The delta-system bound at \(x=T\) gives
+\(\chi(T)\)-Knaster for \(\QQ\), by agreement of the partial functions
+on their common domains. Consequently \(\QQ\times\RR\) is
+\(\chi(T)\)-cc, and \(\chi(T)<\kappa_i\). This proves preservation of
+\(\kappa_i\) in the full extension for every \(i\).
+
+Force over \(M\) first with \(\QQ\), which adds no ordinal sequences
+of length at most \(T\). The projection and chain-condition proofs
+for \(\PP_i\times\dd_B(L)\) apply here. More explicitly, conditions
+of \(\PP_i\) have ground indices below \(T\), conditions of the row
+product have ground codes of length at most \(\Delta\) in \(L\),
+and the guide product at the cut has codes below \(T\).
+Neither the short sequences needed for closure nor any family of
+\(\chi(\Delta)<T\) such codes was added by the preceding factors.
+The high projections and the amalgamation of two ground conditions
+therefore work with the same orders. This preserves each
+\(T_{i,e}\) as a regular cardinal and \(T\) as a cardinal. The old
+cofinal sequence of length \(\Delta(B)^+<T\) still witnesses
+singularity of \(T\). The ccc factor \(F\) may be taken last.
+
+At \(e=2\) the entire top guide and the entire separate row product
+have been projected out. The remaining quotient can be presented
+using just the conditions of \(\PP_i\) with projected vector in the
+generic. Indeed the separate row component in the generic imposes
+no further compatibility constraint. We can include \(F\) in this
+quotient, retaining the \(\chi(\lambda)\)-chain condition since
+finite Cohen conditions are Knaster at every uncountable regular
+cardinal. A name for a function \(\lambda\to T\) has deciding antichains
+of size at most \((2^\lambda)^V\), using conditions from the ground
+set \(\PP_i\times F\) of size at most \(T\). Thus it has a code of
+length at most \((2^\lambda)^V\) in \(T\). These codes are old, since
+\[
+                  (2^\lambda)^V<B<\tau_2(B)
+\]
+and the full high projection is \(<\tau_2(B)\)-closed. The preceding
+factors also preserved them. In the ground model (A) gives
+\(T^{2^\lambda}=T\). Counting the codes now gives
+\[
+                        \Theta_i^{\bk_i}=\Theta_i .
+\]
+Before adding \(F\), the same code argument gives ground names for
+all functions \(\lambda\to T\) in the quotient. For nonzero limit
+\(i\) this includes, by padding, all functions from \(i\) into
+\(\lambda\). Each name can be evaluated using
+the \(\PP_i\)-generic alone, since it uses precisely its ground
+conditions. Thus the scales of Section~\ref{sec:scales} remain
+cofinal. Adding \(F\) preserves cofinality of those scales as every
+new product member has a pointwise old bound by countable deciding
+antichains and regularity of the factors. The strictly increasing
+family of length \(\Theta_i\) survives as well. Its members are
+distinct functions from \(i\) into \(\lambda\), so
+\(\Theta_i\le 2^\lambda\). The opposite bound follows from the
+displayed packing equality.
+
+\subsection{The top cardinal and the games}
+
+For \(\delta<\eta\), choose \(i\) with \(\delta<\kappa_i\).
+In the upper system at \(i+1\), a direct strengthening confines
+a name for an ordinal below \(\eta\) to a ground set of size
+\(<\eta\). Use Theorem~\ref{thm:prikry} for its decision set. Each
+node has fewer than \(\eta\) successors, and the tree has finite
+height, so regularity in the ground model bounds its number of leaves
+strictly below \(\eta\). Repeat by direct closure for \(\kappa_i\)
+names. Thus \(\cf(\eta)>\kappa_i\) after this upper forcing and
+also in \(M\), by the closure of the next two factors. In the remaining
+\(\chi(T)\)-cc product, the range of a \(\delta\)-sequence of ordinals
+below \(\eta\) is covered by a set of size at most \(\kappa_i\) in \(M\).
+It must be bounded. This proves regularity of \(\eta\).
+Every nonzero \(\bk_t\) at a limit \(t\le\eta\) is a cardinal since
+its cofinal sequence of \(\kappa_i\)'s consists of preserved cardinals.
+It is strong limit by \(\Theta_j^{\bk_j}=\Theta_j<\kappa_j\) for
+\(j<t\). For \(t<\eta\) the old cofinal sequence of length less than
+\(\bk_t\) still witnesses singularity. In particular the final
+\(\eta\) is inaccessible.
+
+For the successor transfer of Lemma~\ref{lem:successor}, retain
+\(\gamma=T^+\) for closure and lower chain conditions but set
+\[
+                x=2^T,\qquad A=x^{+n}
+\]
+in \(M\). In the decision fact there are still at most \(T\) recorded
+lower conditions per output by the \(\gamma\)-cc of \(\RR\), and
+\(\QQ\) has bounds through length \(T\). This again gives descent of
+the enumeration of the earlier family. For the supported readings use
+the \(\chi(T)=x^+\)-cc of the product. The antichains for each tuple
+of visible labels now use at most \(x\) top coordinates altogether,
+including the union over all visible indices, since \(x\ge T\).
+Lemma~\ref{lem:free} applies with forbidden sets of size at most \(x\)
+and \(r=n-1\). After choosing the free labels, the mask construction
+uses only the smaller lower antichains from the decision fact, so each
+round still requires at most \(T\) new default addresses. All the
+scoring estimates are unchanged. Thus the family at \(i+1\) is
+enumerated in length at most \(A\). In \(M\) the ordinal \(A\) has its
+ground value and
+\[
+             A<\kappa_i\le |L|^M,\qquad
+             \kappa_i<T_{i+1,2}.
+\]
+The first inequality uses ground inaccessibility of \(\kappa_i\)
+and preservation of short codes. Hence the new family is small
+enough in the final extension regardless of the intervening cardinal
+arithmetic there.
+
+At zero, before \(F\) the lower system is empty and the remaining
+rectangle and address factors add no subsets of ordinals below
+\(T_{0,2}\) by their closure. Thus \(\aleph_n<T_{0,2}\) for every
+finite \(n\), also after the ccc factor \(F\), and
+Lemma~\ref{lem:initial} applies. At each proper nonzero limit cut use
+Lemma~\ref{lem:limit}. Its regular targets and distinct scale lengths
+are the preserved \(\tau_e\)'s at the corresponding ceilings.
+Eventually different rows still give eventual injectivity on any set
+of size below the target, by taking a supremum of pairwise thresholds
+in that regular cardinal. The required packing and power-set bounds
+were proved above. This gives the families at all cuts, for every
+finite \(n,m\), and restriction to \(V_\eta\) as in
+Section~\ref{sec:finish} proves Theorem~\ref{thm:nogch}.
+
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{References}
+
+\bibitem{notes}
+Elliot Glazer, \emph{Four players, three correct hats},
+unpublished notes, 17 December 2026.
+The positive argument and the local finite averaging method in
+Sections~\ref{sec:game} and~\ref{sec:masks} are drawn from these notes.
+
+\bibitem{BJ}
+Tom Benhamou and Sittinon Jirattikansakul,
+\emph{A Small Ultrafilter Number at Every Singular Cardinal},
+\href{https://arxiv.org/abs/2302.07311}{arXiv:2302.07311v2},
+especially \href{https://arxiv.org/pdf/2302.07311#page=14}{Section 3}
+on overlapping extenders, integration and finite trees.
+
+\bibitem{hamkins}
+Joel David Hamkins, \emph{A class of strong diamond principles},
+\href{https://arxiv.org/abs/math/0211419}{arXiv:math/0211419},
+Theorem 6 and Corollary 7 on the strong Laver function.
+
+\end{thebibliography}
+\end{document}

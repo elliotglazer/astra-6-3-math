@@ -1,0 +1,744 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Hat games on arbitrary stacks},pdfsubject={A ZFC upper bound for finite teams and a rigidity theorem for binary cubes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Hat games on arbitrary stacks}
+\fancyhead[R]{\small\sffamily\color{quiet}Research draft\quad 18 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH NOTE\hfill 18 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Hat games on arbitrary stacks\par}
+\vspace{4pt}
+\noindent{\large\color{quiet}A sharp upper bound for finite teams\par}
+\medskip
+
+\noindent Each of \(n\) players wears a stack of binary hats indexed
+by the same set \(K\). Each sees the other \(n-1\) stacks. Simultaneously,
+each announces \(m\) distinct positions on their own stack and predicts
+the colors there. A player scores one point if the whole announcement
+is correct. The team may agree on arbitrary functions in advance.
+
+\begin{theorem}\label{thm:hat}
+In ZFC, for all finite \(n,m\ge2\) and every set \(K\) with
+\(|K|\ge m\), every strategy has a deal scoring at most
+\[
+                             \left\lfloor\frac{n-2}{2}\right\rfloor .
+\]
+Under CH the team can guarantee this many points on every infinite stack.
+\end{theorem}
+
+\noindent In particular, four players can never guarantee two points,
+even with arbitrarily many hats to choose from. The new part is the
+unrestricted upper bound for odd teams. It replaces the size hypothesis
+in {Appendix~A of \emph{Finite hat games at every cardinal}}.
+The proof below is self-contained. The upper bound uses no hypothesis
+on the continuum or on large cardinals.
+
+\section{From the game to two functions}
+
+\checkpt{Even teams}
+Leave one stack free and fix the other \(n-1\) stacks up to bitwise
+complementation. Average over their \(2^{n-1}\) orientations. For every
+fixed value of the free stack, each of the other players scores at most
+\(1/2\) on average, by pairing the orientations of that player's own
+stack. The free player sees only finitely many views. Averaging that
+player's score over the finitely many bits they might announce gives
+\(2^{-m}\). For some value of that stack the orientation average of
+the total is therefore at most
+\[
+                         (n-1)/2+2^{-m}< n/2.
+\]
+Some deal has at most \(n/2-1\) points. For the original four players
+guessing three hats this average is at most \(13/8\).
+
+\checkpt{The rigidity statement}
+Call a real function of a binary cube a \emph{\(d\)-junta} when it
+depends on at most \(d\) bits. Its support is its set of essential bits.
+Call it centered if its average over those independent fair bits is zero.
+
+\begin{theorem}[Rigidity]\label{thm:rigid}
+Let \(X=2^I,\ Y=2^J\) for arbitrary sets \(I,J\). Let \(V\subset\R\)
+be finite and \(d\) a positive integer. For every \(x\in X\) and
+\(y\in Y\) let \(P_x:Y\to V\) and \(Q_y:X\to V\), respectively, be
+centered \(d\)-juntas. If
+\[
+                       P_x(y)\le Q_y(x)\qquad(x\in X,\ y\in Y),
+\]
+then equality holds everywhere. There is no regularity assumption on
+the dependence on the subscripts.
+\end{theorem}
+
+\checkpt{Odd teams}
+Write \(n=2k+1\). Truncate each announcement to two positions, which
+can only help. Suppose the players guarantee \(k\) successes. Fix
+the stacks of all players except \(A,B\), whose stacks we denote by
+\(y,x\) respectively. Put \(L=2^{n-2}\) and count successes over
+the \(2L\) deals obtained by independently complementing any stacks
+other than \(A\)'s. Each player outside the pair has at most \(L\)
+successes. Hence
+\[
+                       N_A+N_B\ge 2kL-(n-2)L=L.
+\]
+Each of the \(2L\) predictions by \(A\) has probability \(1/4\) over
+\(y\). For \(B\), group the deals in \(L\) pairs differing only in
+the orientation of \(x\). There is exactly one success in a pair if
+the predicted parity is right, and none otherwise. Its expected
+contribution over \(x\) is \(1/2\). Therefore
+\[
+                  P_x(y)=L/2-N_A\le N_B-L/2=Q_y(x)
+\]
+is an inequality of centered functions. Their values lie in a finite set
+and each uses at most \(4L\) bits. Theorem~\ref{thm:rigid} gives equality.
+
+Every player outside the pair must thus score exactly \(L\) times,
+for every choice of the original stacks. Fix the other stacks and
+give one such player the wrong parity on the two positions they announce
+on the uncomplemented view. Both orientations on that view fail, so the
+player scores at most \(L-1\) times. This proves the upper bound.
+
+\checkpt{Sharpness under CH}
+Here is the construction from the earlier notes. Work on a fixed
+countably infinite subset of \(K\) and enumerate its stacks as
+\((s_\alpha)_{\alpha<\omega_1}\). For each \(\alpha\), list the stacks
+through \(s_\alpha\) in an \(\omega\)-sequence allowing repetition.
+For \(t<\omega\) choose an \(m\)-tuple \(F_{\alpha,t}\) of distinct
+positions having identical columns on the first \(t\) entries, possible
+since there are only finitely many column types. Write \(b_\alpha(s)\)
+for the first place of \(s\) on the second list, counting from one.
+
+For \(n\ge4\), remove the seat of largest index \(\alpha\), then
+the remaining seat of largest \(b_\alpha\)-value \(t\), with fixed
+tie breaking. Pair the remaining seats in their fixed order. Each paired
+player finds both removed seats from the visible stacks alone and can
+therefore identify their partner. Both stacks of the pair are constant on
+\(F_{\alpha,t}\). The earlier player guesses the partner's bit throughout
+the tuple, the later player its complement. Exactly one succeeds.
+Other seats act arbitrarily. For \(n=2,3\) the lower bound is zero.
+
+\checkpt{Plan of the rigidity proof}
+A lower function can be fixed on a cylinder specifying fewer than
+\(\kappa\) bits, where \(\kappa\) is the size of a least counterexample.
+We want to retain enough such cylinders to pass to a smaller cube.
+When \(\kappa\) is singular, even fewer than \(\kappa\) cylinders
+can specify \(\kappa\) bits between them. Lemma~\ref{lem:ranks}
+bounds the sizes of the cylinders before we take their union.
+We preserve the finite distributions needed to lift equality back to
+the original cubes.
+
+
+
+\section{Changing variables on a cube}
+
+A pattern on \(J\) is a finite partial binary assignment \(v\). Its
+width is \(|\dom v|\), and \([v]=\{y:v\subseteq y\}\).
+We use the product topology, in which these cylinders form a clopen base.
+All averages in the combinatorial constructions below are finite.
+
+A \emph{substitution of strength \(b\)} into \(2^J\) is a map
+\(\psi:2^{J'}\to2^J\) with the following properties.
+\begin{enumerate}
+\item Each output has a specified finite set of input bits determining
+it. The sizes of these sets and the number of sets containing any
+one input have finite uniform bounds.
+\item On independent fair inputs, any at most \(b\) distinct outputs
+are independent and fair.
+\end{enumerate}
+We take \(b\ge1\), and discard unused inputs. Thus \(J'\) is finite
+when \(J\) is finite, and \(|J'|\le |J|\) when \(J\) is infinite.
+We call the points in the image the retained points.
+
+Here are three observations about these maps.
+\begin{enumerate}
+\item If each output uses at most \(h\) inputs, the preimage of a
+pattern of width \(d\) is a finite union of cylinders of width at most
+\(hd\). Use all assignments to the determining bits which give the
+required outputs. We call these the input patterns for the original
+pattern.
+\item To restrict the image further, apply another substitution to the
+input bits. Strength \(hb\) for this new substitution suffices to preserve
+strength \(b\) for the original outputs. The two finite incidence bounds
+multiply under composition. Substitutions on disjoint sets of input
+bits use independent new variables and can be made simultaneously.
+\item If \(b\ge 2d\), then for any finite linear combination \(f\)
+of \(d\)-juntas,
+\begin{equation}\label{eq:norm}
+                      \E(f\circ\psi)^2=\E f^2 .
+\end{equation}
+Every product in the expansion involves at most \(2d\) original bits.
+In particular such an \(f\) vanishing on the image vanishes everywhere.
+\end{enumerate}
+
+\begin{lemma}[Finite blocks]\label{lem:blocks}
+For fixed positive \(b,d\), there are integers \(M,h\) with the following
+property. Given \(M\) nonempty patterns of widths at most \(d\) on
+pairwise disjoint sets of bits, there is a substitution of strength
+\(b\) into their union of domains, using at most \(h\) inputs, such
+that every retained point extends at least one pattern.
+\end{lemma}
+\begin{proof}
+Take \(h\) large and \(M=h^2\). Pick an independent uniform vector
+in \(\mathbb F_2^h\) for each of at most \(dM\) outputs. The probability
+of any nonempty sum of at most \(b\) of the vectors being zero is at most
+\[
+                       2^{-h}\sum_{j=1}^{b}\binom{dM}{j}<1.
+\]
+Use a successful list as the rows of a linear map. Add independent
+uniform shifts to its output bits. For any fixed input, the events
+of realizing the prescribed patterns are independent over the shifts,
+each of probability at least \(2^{-d}\). The probability that some
+input misses every pattern is at most \(2^h(1-2^{-d})^M<1\).
+Fix successful shifts. The resulting affine map has the required
+strength by the independence of every at most \(b\) rows.
+\end{proof}
+
+\begin{lemma}[Selecting patterns]\label{lem:select}
+Suppose a collection of families \(\mathcal W_i\) of patterns on \(J\)
+has a uniform finite width bound. For any \(b\) there is a substitution
+of strength \(b\) and a selection of indexed patterns such that for
+each retained \(y\) and every \(i\),
+\[
+   (\exists v\in\mathcal W_i)\ v\subseteq y
+   \quad\Longrightarrow\quad
+   (\exists\text{ selected }v\in\mathcal W_i)\ v\subseteq y .
+\]
+A finite collection needs only finitely many selected patterns in total.
+For at most \(\tau\) families, \(\tau\) infinite, at most \(\tau\)
+patterns suffice. In this latter case we can take a set \(T\subseteq J\)
+of size at most \(\tau\), leave \(T\) free, and strengthen the premise
+to \((\exists v\in\mathcal W_i)\ v\res T\subseteq y\).
+\end{lemma}
+\begin{proof}
+For a finite collection use induction on the width. Families with the
+empty pattern are immediate. For each family having infinitely many
+patterns on pairwise disjoint domains, select \(M\) such patterns,
+disjoint also across these finitely many families. Use
+Lemma~\ref{lem:blocks} to force a hit for each family.
+For each remaining nonempty family, a maximal disjoint subfamily
+is finite and the union of its domains meets every pattern in the family.
+Take a finite set \(F\) containing these unions and the previously
+reserved blocks. Group the remaining patterns by family and restriction
+to \(F\). The patterns off \(F\) in all these groups have smaller width.
+Apply induction to those finitely many groups together, using only
+bits off \(F\), and restore the common restrictions to the selected
+patterns. This gives the claim, including the width-zero base case.
+
+Now let \(\tau\) be infinite. Start with \(T_0=\varnothing\).
+For each \(i\) and each finite pattern \(p\) on \(T_k\), choose a
+maximal family of nonempty patterns \(r\) off \(T_k\) with pairwise
+disjoint domains such that \(p\cup r\in\mathcal W_i\).
+If its size is at most \(\tau\), add all its domains to \(T_{k+1}\),
+retaining \(T_k\). Then \(T=\bigcup_{k<\omega}T_k\) has size at most
+\(\tau\). Select all indexed patterns supported on \(T\).
+
+If \(p\cup r\in\mathcal W_i\) with \(p\) on \(T\) and \(r\) nonempty
+off \(T\), there are more than \(\tau\) disjoint alternatives for the
+outside part. Indeed, choose \(k\) with \(\dom p\subseteq T_k\). The
+maximal family at this stage must have size greater than \(\tau\),
+since otherwise \(r\) would contradict maximality. At most \(\tau\)
+of its members meet \(T\). For each such \(i,p\) choose \(M\)
+alternatives off \(T\), disjoint across all pairs by recursion, and
+select the corresponding full patterns. Apply Lemma~\ref{lem:blocks}
+on each block of alternatives. Whenever \(p\) holds, one of its selected
+extensions holds. The bits on \(T\) are unrestricted.
+\end{proof}
+
+
+
+\section{Bounding the ranks of witnesses}
+
+We use a rank set \(A=\prod_{i<r}\theta_i\), a finite product of
+infinite regular cardinals, ordered coordinatewise. Its elements are
+tuples of ordinals. The empty product is allowed and has one element.
+The extra coordinates let the induction bound the size of an exceptional
+set at the same time as the original rank.
+
+\begin{lemma}[Bounded ranks]\label{lem:ranks}
+Let \(I,J\) be arbitrary, and let \(\mathcal D\) be a relation of
+triples \((x,v,a)\), where \(x\in2^I\), \(v\) is a pattern on \(J\)
+of width at most \(d\), and \(a\in A\). For any prescribed strength
+\(b\) there are separate substitutions into \(2^I,2^J\), with images
+\(X^*,Y^*\), and a bound \(a_*\in A\) such that the following holds.
+
+For every \(x\in X^*, y\in Y^*\) and every \(u\subseteq x\) of
+width at most \(d\), if \((x,v,a)\in\mathcal D\) for some
+\(v\subseteq y\) and some \(a\), then
+\begin{equation}\label{eq:hit}
+  \exists (x',v',a')\in\mathcal D
+       \qquad u\subseteq x',\quad v'\subseteq y,\quad a'\le a_* .
+\end{equation}
+The witness \(x'\) may be anywhere in \(2^I\).
+\end{lemma}
+
+\noindent The asymmetry in \eqref{eq:hit} is useful. The original
+point \(x\) can be tested on any \(d\) bits. Once a witness agreeing
+there is available, further restrictions on \(x\) cannot invalidate it.
+
+\begin{proof}
+Induct on \(\lambda=|I|\), for all \(J,A,b,d\) at once. For finite
+\(I\), use Lemma~\ref{lem:select} for the finitely many families
+\[
+        \mathcal W_u=\{v:(\exists(x,v,a)\in\mathcal D)\ u\subseteq x\}
+\]
+and take a common upper bound for the ranks of one witnessing triple
+per selected indexed pattern. Leave \(I\) free.
+
+\checkpt{Two reductions for infinite \(\lambda\)}
+It suffices to treat \(|J|\le\lambda\) and all factors of \(A\)
+at most \(\lambda\).
+
+First, suppose we have proved the result in this smaller setting.
+Keep the bound on the factors, but allow \(J\) arbitrary. For the
+at most \(\lambda\) pairs \(u,a\) use the strengthened part of
+Lemma~\ref{lem:select} on
+\[
+     \mathcal W_{u,a}=
+         \{v:(\exists(x,v,c)\in\mathcal D)\ u\subseteq x,\ c\le a\}.
+\]
+On the free coordinates \(T\) supplied by that lemma, apply the smaller
+setting to the triples \((x,v\res T,c)\) from the original relation.
+The projected witness at the resulting bound gives a pattern of
+\(\mathcal W_{u,a_*}\) whose restriction to \(T\) holds. The substitution
+off \(T\) ensures a full pattern from that family holds, as needed.
+
+Next, if there are factors larger than \(\lambda\), forget those
+coordinates of the ranks and apply the result just obtained. For each
+\(u\) take the family of \(v\)'s admitting a witness extending \(u\)
+within the resulting bound on the retained factors. Apply
+Lemma~\ref{lem:select} on the current \(Y\)-input cube, using input
+patterns and preserving strength \(b\) on the original outputs.
+For each selected input pattern choose an original witnessing triple.
+There are at most \(\lambda\) of them. In each omitted factor their
+ranks are bounded by regularity, giving the missing coordinates of
+the bound.
+
+\checkpt{The induction step}
+We now assume \(|J|\le\lambda\) and \(|A|\le\lambda\), with all
+factors at most \(\lambda\). At all times we have current substitutions
+\[
+                \phi:2^H\longrightarrow 2^I,\qquad
+                \psi:2^K\longrightarrow 2^J
+\]
+of strength \(b\), initially the identities. We will restrict their
+images by further substitutions on inputs, taking enough strength
+at every step as explained in Section~2.
+
+Starting with \(B=\varnothing\), perform \(d+1\) stages. At one
+stage, given \(B\subseteq I\) with \(|B|<\lambda\), we enlarge it to
+\(B^+\) still of size less than \(\lambda\). We find a bound \(a_B\)
+and further restrict the images so that \eqref{eq:hit} holds with
+bound \(a_B\) whenever its hypotheses hold and
+\begin{equation}\label{eq:skip}
+                         \dom u\cap(B^+\setminus B)=\varnothing .
+\end{equation}
+This suffices. The successive differences are disjoint, so every
+pattern of width at most \(d\) misses one. Take a common upper bound
+of the finitely many \(a_B\)'s. The witnesses need only belong to the
+original relation.
+
+\checkpt{The first part of a stage}
+Keep the input coordinates and determining sets at the start of the
+stage fixed for the following bookkeeping. For \(i\in I\) let
+\(H_i\subseteq H\) determine the output \(\phi_i\), and set
+\[
+            L=\bigcup_{i\in B}H_i,\qquad
+            H(e)=\bigcup_{i\in\dom e}H_i .
+\]
+Here \(|L|<\lambda\). We first restrict only the inputs off \(L\).
+
+Consider one pair \(v,a\) occurring in the relation and one pattern
+\(p\) of width at most \(d\) on \(B\). Consider all nonempty patterns
+\(e\) off \(B\) satisfying the following conditions.
+\begin{enumerate}
+\item \(p\cup e\) has width at most \(d\), \(H(e)\cap L=\varnothing\),
+and \(e\) is realized in the image of the current \(\phi\).
+\item There is no \((x',v,c)\in\mathcal D\) with \(p\cup e\subseteq x'\)
+and \(c\le a\).
+\end{enumerate}
+Call these the exceptional patterns for \(p,v,a\).
+We will either preclude any retained \((x,v,a)\in\mathcal D\)
+with \(p\subseteq x\), or record a small set of input bits meeting
+\(H(e)\) for every such exceptional \(e\).
+
+Process the pairs \(v,a\) in an initial ordinal of cardinality at most
+\(\lambda\), handling all \(p\)'s for one pair before the next.
+For each \(p,v,a\), try to choose \(M\) exceptional \(e\)'s with
+\(H(e)\)'s pairwise disjoint and disjoint from all previously reserved
+inputs. Here \(M\) is from Lemma~\ref{lem:blocks}, with width bounded
+by \(d\) times the current maximum size of \(H_i\) and strength
+sufficient for composition with \(\phi\). The sets \(H(e)\) are
+nonempty because every output is fair.
+
+If this succeeds, reserve those input sets. Choose on each \(H(e)\)
+an assignment realizing \(e\), and impose a block substitution forcing
+at least one such assignment. Any retained \(x\) extending \(p\)
+therefore realizes \(p\cup e\) for some exceptional \(e\), ruling
+out \((x,v,a)\in\mathcal D\). If the choice fails, a maximal disjoint
+collection of still available \(H(e)\)'s has size less than \(M\).
+Its union together with the previously reserved inputs gives a set
+\(F_{p,v,a}\) meeting every exceptional \(H(e)\). This recorded set
+does not need to be reserved.
+
+\checkpt{Recording a second rank}
+For each fixed pair \(v,a\), the sizes of the recorded sets for
+all its \(p\)'s have one common bound below \(\lambda\). Indeed,
+when \(\lambda\) is uncountable and the pair has index \(\xi\), the
+total number of inputs reserved through that pair is at most
+\(\max(\aleph_0,|\xi|,|B|)<\lambda\). Each step reserves a uniformly
+bounded finite number of inputs. When \(\lambda=\aleph_0\), only
+finitely many steps have occurred through each pair, since \(B\)
+is finite. In both cases this estimate includes the extra finite
+sets needed when recording a failure.
+
+Choose a nondecreasing sequence of cardinal bounds
+\((\rho_i)_{i<\cf\lambda}\) below \(\lambda\) which bounds every
+cardinal less than \(\lambda\) at some index. For a successor cardinal
+one can use its predecessor throughout, and for \(\aleph_0\) use
+increasing finite bounds. For each pair choose \(i(v,a)<\cf\lambda\)
+so that
+\begin{equation}\label{eq:rankbound}
+              |F_{p,v,a}|\le\rho_{i(v,a)}
+       \quad\text{for every }p\text{ for which a set was recorded.}
+\end{equation}
+Apply all the reserved block substitutions simultaneously. Denote
+the resulting image in \(2^I\) by \(X_1\). The inputs on \(L\)
+are still free.
+
+
+
+\checkpt{The smaller application of the lemma}
+Define a relation on the input cubes \(2^L,2^K\) with ranks in
+\(A\times\cf\lambda\). For each \((x,v,a)\in\mathcal D\) with
+\(x\in X_1\), take every realization of \(x\) after the reserved
+blocks, writing \(z\) for its input on \(L\). Include the triples
+\[
+                    \bigl(z,t,(a,i(v,a))\bigr)
+\]
+for all input patterns \(t\) of \(v\) under \(\psi\).
+Apply the induction hypothesis since \(|L|<\lambda\) and
+\(\cf\lambda\) is an infinite regular cardinal. Take the width bound
+large enough for these \(t\)'s and for the input patterns on \(L\)
+determining any \(p\) on \(B\) of width at most \(d\). Impose the
+two resulting substitutions on \(L\) and on \(K\). Write the new
+rank bound as \((a_B,i_*)\).
+
+Consequently, if \(x,y\) are now retained, \((x,v,a)\in\mathcal D\)
+with \(v\subseteq y\), and \(p\subseteq x\) is on \(B\) of width at
+most \(d\), there is a triple
+\begin{equation}\label{eq:local}
+  (x',v',a')\in\mathcal D,\quad x'\in X_1,\quad p\subseteq x',
+  \quad v'\subseteq y,\quad a'\le a_B,\quad i(v',a')\le i_* .
+\end{equation}
+Indeed, use an input realization of \(x,y\) in the new images and
+test the pattern fixing the inputs of \(p\) on \(L\). Any witness
+given by induction has a realization in \(X_1\) extending \(p\),
+and its input pattern on \(K\) guarantees \(v'\subseteq y\).
+The first part of the stage could not have precluded this \(p,v',a'\).
+Thus \(F_{p,v',a'}\) exists and has size at most \(\rho_{i_*}\).
+
+\checkpt{Finishing the stage}
+For each \(p\) take all patterns \(v'\) with a triple as in
+\eqref{eq:local}, omitting the requirement \(v'\subseteq y\).
+Apply Lemma~\ref{lem:select} to their input patterns on the current
+\(Y\)-input cube. There are fewer than \(\lambda\) families, so
+we need fewer than \(\lambda\) selected patterns in total, using
+the finite case if necessary. Keep one witnessing triple for each.
+Whenever \eqref{eq:local} is required on the further restricted images,
+one of these selected triples works.
+
+Let \(F\) be the union of \(L\) with the recorded \(F_{p,v',a'}\)
+for the selected triples. We have \(|F|<\lambda\), even for singular
+\(\lambda\), since the sizes of the latter sets have the \emph{same}
+bound \(\rho_{i_*}<\lambda\). Set
+\[
+                    B^+=B\cup\{i\in I:H_i\cap F\ne\varnothing\}.
+\]
+Each input bit is in only boundedly many determining sets at the start
+of the stage. Thus \(|B^+|<\lambda\).
+
+Given \(u\) as in \eqref{eq:skip}, let \(p=u\res B\) and
+\(e=u\setminus p\). Choose the selected triple in \eqref{eq:local}
+for \(p,y\). If \(e\) is empty we are done. Otherwise \(e\) is
+realizable in the original image at this stage and \(H(e)\) misses
+both \(L\) and \(F_{p,v',a'}\). It cannot be exceptional. Hence there
+exists a triple with pattern \(v'\), rank at most \(a'\le a_B\),
+and first entry extending all of \(u\). This proves \eqref{eq:hit}
+at this stage and completes the induction.
+\end{proof}
+
+\begin{corollary}\label{cor:retain}
+In Lemma~\ref{lem:ranks} one can specify finitely many relations
+simultaneously. For each relation the witnesses in \eqref{eq:hit}
+can be taken from a fixed list of at most \(\max(\aleph_0,|I|)\)
+triples with uniformly bounded rank.
+\end{corollary}
+\begin{proof}
+For one relation, after bounding the ranks, take for each \(u\) the
+family of \(v'\)'s admitting a witness as in \eqref{eq:hit} without
+the requirement \(v'\subseteq y\). Apply Lemma~\ref{lem:select}
+to their input patterns and retain one original triple per selected
+indexed pattern. This gives the list.
+
+For a subsequent relation, work on the current input cubes.
+Replace \((x,v,a)\) by all \((s,t,a)\) where \(s\) maps to \(x\)
+and \(t\) is an input pattern of \(v\). Increase the width bound
+to allow also the input patterns of \(u\), and choose strength enough
+for composition. A witness in the input cubes gives an original triple
+agreeing on \(u\). Earlier conclusions persist under restriction since
+their witnesses are fixed triples in the original relations. Neither the
+input cardinal bound nor finiteness of the incidence bounds is lost in
+the finitely many steps.
+\end{proof}
+
+
+
+\section{Proof of rigidity}
+
+We first record the starting case and explain why we need to reduce
+only one of the two coordinate sets.
+
+\begin{lemma}\label{lem:smaller}
+Rigidity holds when both coordinate sets are countable. At a least
+counterexample, measured by \(\kappa=\max(|I|,|J|)\), both coordinate
+sets have size \(\kappa\).
+\end{lemma}
+\begin{proof}
+For each distinct upper function \(Q\) put
+\[
+             C_Q=\{y:(\forall x)\ P_x(y)\le Q(x)\}.
+\]
+These are closed and cover \(Y\). When both coordinate sets are
+countable, enumerate the upper functions and partition \(Y\) into
+Borel pieces \(D_i\) by the first \(C_{Q_i}\) containing each point.
+With \(w_i\) their fair probabilities, we have
+\[
+                     0=\E_y P_x(y)\le \sum_i w_iQ_i(x).
+\]
+The right side is continuous by uniform convergence and centered in
+\(x\), hence zero. For each \(x\) we have \(P_x=Q_i(x)\) almost
+everywhere on \(D_i\) and therefore throughout the support of the
+measure restricted to \(D_i\), by continuity. These supports are fixed
+independently of \(x\) and have dense union. Indeed each restricted
+measure is carried by its support, by the countable base.
+
+For arbitrary \(y\), choose a sequence \(y_j\) from their union
+converging to \(y\). The functions \(x\mapsto P_x(y_j)\) are upper
+functions and converge pointwise to \(P_x(y)\). By bounded convergence
+they are Cauchy in \(L^2(X)\). Distinct \(V\)-valued \(d\)-juntas
+have a uniform positive distance there, since a disagreement holds
+on some pattern of at most \(2d\) bits and \(V\) is finite.
+Thus the functions eventually coincide. It follows that
+\(x\mapsto P_x(y)\) is centered and continuous. Its centered continuous
+upper bound \(Q_y\) must agree with it.
+
+Now consider a counterexample with least \(\kappa\), necessarily
+uncountable. Suppose that \(\tau=\max(\aleph_0,|I|)<\kappa\).
+There are at most \(\tau\) distinct \(Q\)'s. For each \(Q\) take the
+patterns witnessing \(P_x(y)>Q(x)\) for some \(x\), using the bits
+of \(P_x\). Their union of cylinders is the complement of \(C_Q\).
+Use the strengthened part of Lemma~\ref{lem:select} to obtain \(T\)
+of size at most \(\tau\). For every \(w\in2^T\), take a retained
+\(y\) extending \(w\) and choose a \(C_Q\) containing it. Then the
+entire fiber of \(w\) is in \(C_Q\). Otherwise a failure pattern
+with restriction contained in \(w\) would force a failure at \(y\).
+
+Choose such a \(Q^w\) for each fiber and average \(P_x\) over its
+bits off \(T\). This gives the inequality of Theorem~\ref{thm:rigid}
+on the smaller cubes with a finite enlarged alphabet. By minimality
+there is equality. On each fiber \(P_x\) is bounded above by its
+own average \(Q^w(x)\), so equality holds everywhere on that fiber.
+For each original \(y\), the function \(x\mapsto P_x(y)\) is now
+centered and continuous, forcing agreement with \(Q_y\) as before.
+The other side follows by exchanging the variables and changing signs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigid}]
+Assume a counterexample with least \(\kappa\). By Lemma~\ref{lem:smaller},
+\(|I|=|J|=\kappa>\aleph_0\).
+If the upper functions together use just a finite set \(A_0\) of bits,
+fix \(x\) off \(A_0\) and average the inequality over its bits in \(A_0\).
+The right side averages to zero at every \(y\). The left average is a
+centered continuous function of \(y\) bounded by zero. It vanishes, so
+each inequality averaged is an equality. We may therefore choose
+\(y_1,y_2,\ldots\) with pairwise distinct \(Q_{y_i}\).
+
+\checkpt{Decisions on cylinders}
+A decision \((c,P)\) consists of a partial assignment \(c\) of fewer
+than \(\kappa\) bits on \(I\) and a centered \(V\)-valued \(d\)-junta
+on \(Y\) such that
+\begin{equation}\label{eq:decision}
+                     P(y)\le Q_y(x)\qquad(x\in[c],\ y\in Y).
+\end{equation}
+Every assignment on fewer than \(\kappa\) bits extends to a decision.
+For each possible \(P\), the set of \(x\) for which it works at all
+\(y\) is closed. These at most \(\kappa\) closed sets cover \(X\),
+since \(P_x\) works at \(x\). Go through the cover in order of its
+initial ordinal. If the current cylinder lies in the next closed set,
+stop. Otherwise extend by finitely many bits to avoid it, using openness
+of its complement. At each step fewer than \(\kappa\) bits have been
+prescribed, even at singular \(\kappa\). If we never stopped, any
+completion of the union would be outside the cover.
+
+Let \((\sigma_a)_{a<\cf\kappa}\) be nondecreasing cardinal bounds
+below \(\kappa\) sufficient for every cardinal smaller than \(\kappa\).
+Give a decision rank \(a\) when \(a\) is the first index with
+\(|\dom c|\le\sigma_a\).
+
+\checkpt{Selecting the coordinates}
+Let \(S_0=\bigcup_i\supp Q_{y_i}\). We build increasing subsets
+\(S_0\subseteq\cdots\subseteq S_{d+1}\) of \(I\), each of size below
+\(\kappa\). At the beginning of stage \(j\le d\) we have substitutions
+of strength \(2d\) into \(2^{S_j}\) and \(Y\), initially the identities.
+Write their current maps as
+\(\phi:2^H\to 2^{S_j}\) and \(\psi:2^K\to Y\).
+For each \(y\) write \(R_y^j\) for the average of \(Q_y\) over bits
+off \(S_j\). It is a centered \(d\)-junta on \(2^{S_j}\).
+
+For every possible value \(r\) of these averages form a relation on
+the input cubes. There are finitely many \(r\), since we average at most
+\(2^d\) entries from \(V\). Include \((s,v,a)\) when a decision
+\((c,P)\) of rank \(a\) satisfies both of the following conditions.
+\begin{enumerate}
+\item \(c\) agrees with \(\phi(s)\) on \(\dom c\cap S_j\).
+\item \(v\) is an assignment to the input bits determining
+\(P\circ\psi\) on which its value is greater than \(r\).
+\end{enumerate}
+Use the input bits for the support of \(P\). Their number has a
+uniform finite bound. Attach one such decision to each triple.
+
+Apply Corollary~\ref{cor:retain} simultaneously for these \(r\),
+taking the pattern width large enough also to fix the input bits of
+any \(d\) original coordinates on \(S_j\). Use strength high enough
+to keep the composed substitutions of strength \(2d\).
+Adjoin to \(S_j\) the domains of the decisions attached to the
+selected witnesses to obtain \(S_{j+1}\). There are at most
+\(\max(\aleph_0,|S_j|)<\kappa\) of them, and their ranks have a
+common bound \(a_*<\cf\kappa\). Thus
+\[
+             |S_{j+1}|\le
+              \max(\aleph_0,|S_j|)\cdot(1+\sigma_{a_*})<\kappa .
+\]
+Keep the new coordinates free and independent. This defines the
+substitutions for the next stage.
+
+\checkpt{What a stage guarantees}
+For every retained assignment \(p\) on \(S_j\), every retained \(y\),
+and every decision \((c,P)\) compatible with \(p\), we claim
+\begin{equation}\label{eq:gap}
+ \supp Q_y\cap(S_{j+1}\setminus S_j)=\varnothing
+       \quad\Longrightarrow\quad P(y)\le R_y^j(p).
+\end{equation}
+Otherwise take \(r=R_y^j(p)\) and use retained inputs for \(p,y\)
+in the stage's original maps \(\phi,\psi\).
+The decision gives an active triple for \(r\).
+Test the input pattern \(u\) fixing the value of \(p\) on
+\(\supp Q_y\cap S_j\). A selected witness provides an assignment
+\(p'=\phi(s')\) agreeing there and an attached decision \((c',P')\)
+compatible with \(p'\), with \(P'(y)>r\).
+Now \(\dom c'\subseteq S_{j+1}\), and all the bits used by \(Q_y\)
+off \(S_j\) are free under \(c'\). Keeping \(p'\) fixed and averaging
+\eqref{eq:decision} for this decision over those bits gives
+\(P'(y)\le R_y^j(p')=r\), a contradiction. The claim persists under
+all later restrictions.
+
+
+
+\checkpt{Equality on the retained cubes}
+Put \(S=S_{d+1}\) and write
+\(\Phi:2^{H_*}\to2^S,\ \Psi:2^{K_*}\to Y\)
+for the final maps. For each \(z\in2^{H_*}\) choose a decision
+extending \(\Phi(z)\) and write \(P^z\) for its lower function.
+For each \(y\) in the image of \(\Psi\), some \(j\le d\) satisfies
+the premise of \eqref{eq:gap}, since the \(d+1\) successive differences
+are disjoint. Choose such a \(j\) and put
+\(R_y(p)=R_y^j(p\res S_j)\) on \(2^S\). We obtain
+\[
+                P^z(\Psi(w))\le R_{\Psi(w)}(\Phi(z))
+                    \qquad(z\in2^{H_*},\ w\in2^{K_*}).
+\]
+The left side is centered in \(w\), the right side in \(z\), by
+the strength of the two substitutions. Both have uniform finite
+arity bounds in the indicated variables and their values belong to
+a finite set. Since \(|H_*|<\kappa\) and \(|K_*|\le\kappa\),
+minimality and Lemma~\ref{lem:smaller} give
+\begin{equation}\label{eq:restricted}
+                    P^z(y)=R_y(\Phi(z))
+        \qquad\bigl(z\in2^{H_*},\ y\in\ran\Psi\bigr).
+\end{equation}
+
+\checkpt{Lifting equality}
+There are only finitely many different \(P^z\).
+Otherwise take \(z_n\) yielding distinct functions. By \eqref{eq:norm}
+they remain distinct on \(\ran\Psi\). For each pair choose one point
+in that image distinguishing them. On the right of \eqref{eq:restricted}
+the countably many chosen points together use only countably many
+input bits of \(z\). Change every \(z_n\) to zero off those bits.
+The resulting lower functions are still pairwise distinct. Pass to a
+convergent subsequence of the modified \(z_n\)'s using compactness
+on the countable projection.
+
+For every \(y\in\ran\Psi\), the functions on the left of
+\eqref{eq:restricted} along this subsequence now converge pointwise
+by continuity of the right side in \(z\). Pulled back by \(\Psi\),
+they form a Cauchy sequence in \(L^2\) by bounded convergence, using
+only countably many input bits of \(w\) in total. By \eqref{eq:norm}
+their squared distances are exactly the original squared distances on
+\(Y\). This contradicts the uniform separation of distinct \(V\)-valued
+\(d\)-juntas.
+
+Choose finitely many points of \(\ran\Psi\) distinguishing all
+distinct \(P^z\)'s. By \eqref{eq:restricted} their choice as a function
+of \(z\) depends on finitely many bits. The average \(\E_z P^z\)
+is therefore a finite linear combination of \(d\)-juntas. It is
+zero on \(\ran\Psi\) by \eqref{eq:restricted} and centering in \(z\).
+Equation~\eqref{eq:norm} makes it zero on all of \(Y\).
+
+Finally, each of the original \(Q_{y_i}\)'s is supported on
+\(S_0\subseteq S\). By \eqref{eq:decision},
+\[
+                          P^z(y_i)\le Q_{y_i}(\Phi(z)).
+\]
+Both sides are functions of finitely many bits of \(z\) and both are
+centered, so they agree everywhere. The functions on the left,
+as \(i\) varies, take only finitely many distinct forms, since the
+family of \(P^z\)'s and the alphabet \(V\) are finite. Those on the
+right are pairwise distinct by \eqref{eq:norm} for \(\Phi\).
+This contradiction proves rigidity and completes the proof of
+Theorem~\ref{thm:hat}.
+\end{proof}
+\end{document}
+
+
+

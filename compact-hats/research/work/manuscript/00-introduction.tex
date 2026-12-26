@@ -1,0 +1,223 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Finite hat games at every cardinal},pdfsubject={A proposed relative consistency proof for four players guessing three hats}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Finite hat games at every cardinal}
+\fancyhead[R]{\small\sffamily\color{quiet}Research draft\quad 18 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\AAu}{\mathbb A}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\ED}{\mathrm{ED}}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\op}{\mathbin{\oplus}}
+\newcommand{\dir}{\leq^{*}}
+\newcommand{\bd}{<_{\rm bd}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\good}{\mathsf{D}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+% Source link removed.
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH DRAFT\hfill 18 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Finite hat games at every cardinal\par}
+\vspace{4pt}
+\noindent{\large\color{quiet}Four players guessing three hats and a simultaneous consistency theorem\par}
+\medskip
+
+\noindent Four players each wear a stack of black and white hats indexed by the
+same set \(K\). Each sees all three other stacks. Simultaneously, each selects
+three distinct positions on their own stack and predicts the three colors.
+They win if at least one of the four announcements is entirely correct.
+They may agree on arbitrary functions in advance.
+
+\begin{quote}
+\emph{Does ZFC imply that they have a winning strategy for some set \(K\)?}
+\end{quote}
+
+\noindent The proposed answer is \textbf{independence relative to large cardinals}.
+CH suffices for a win on \(\omega\), by the argument of \cite{notes}.
+For the other direction we give a forcing construction, followed by passage
+to an inaccessible rank. The construction is the new part of the argument.
+It is presented for checking and has not been independently peer reviewed.
+
+\checkpt{Main claim}
+Assume the consistency of \(\ZFC\) with an inaccessible limit of
+strong cardinals. Then it is consistent with \(\ZFC\) that for all
+positive integers \(n,m\), and every \(K\) with \(|K|\ge m\), the greatest
+number of successful players that \(n\) players guessing \(m\) hats can
+guarantee is exactly
+\[
+                           \left\lfloor n/2^m\right\rfloor .
+\]
+In particular, for \(n=4,m=3\) there is a losing deal for every strategy,
+at every cardinal. The proof gives the stronger finite-list estimate of
+Theorem~\ref{thm:main}.
+
+\checkpt{How to read the proof}
+Sections~\ref{sec:game}--\ref{sec:limit} isolate the game arguments.
+The main limit argument is entirely in ZFC given its stated combinatorial
+hypotheses. Sections~\ref{sec:ground}--\ref{sec:finish} construct all the data
+in one universe, starting with GCH to simplify the arithmetic.
+Appendix~\ref{sec:nogch} gives the changes that remove this extra hypothesis.
+
+\checkpt{Why the limit step matters}
+The local forcing obstruction of \cite{notes} handles any stack length
+specified in advance. A global countermodel must also handle the new
+lengths created by the construction. At a singular limit we compress
+queries to an earlier game using a different scale for each player.
+The different lengths let us choose the players' maps in order, even
+though each player's queries may depend on all the other maps.
+Only the positions actually queried have to stay distinct.
+
+\checkpt{Two further conclusions}
+In ZFC, three players cannot guarantee a win even when they need guess
+only two hats each. For any \(n,m\ge2\) and \(m\le |K|\le 2^{\aleph_0}\),
+ZFC bounds the guarantee by \(\lfloor(n-2)/2\rfloor\), attained for infinite
+stacks under CH (Appendix~\ref{sec:three}). In the negative model,
+every set of players admits a finitely additive probability law under
+which a player's finitely many queried bits are fair conditional on
+all visible events (Appendix~\ref{sec:fair}).
+
+\clearpage
+\tableofcontents
+\bigskip
+\noindent{\large\bfseries\color{ink}Notation for the construction}
+\par\smallskip
+\noindent\begin{tabular}{@{}p{.235\linewidth}@{\hspace{.03\linewidth}}p{.72\linewidth}@{}}
+\(\eta\)&The inaccessible height of the final rank model.\\[4pt]
+\(\kappa_i,\ \bk_i\)&The critical point at stage \(i\) and the supremum
+of the earlier critical points, with \(\bk_0=\omega\).\\[4pt]
+\(B,\ \Theta(B)\)&The parameter of a segment and the ordinal bounding
+its row labels. In the main proof \(\Theta(B)=B^{+(\omega+4)}\).\\[4pt]
+\(b_i,\ \Theta_i\)&The parameter below an activated stage \(i\) and
+the number of positions in the game at that stage.\\[4pt]
+\(T_{i,e},\ \Lambda_e\)&The local range cardinal for role \(e\) at \(i\),
+and the length of the corresponding scale at a limit.\\[4pt]
+\(d_i,\ f_i\)&The row domain and the function recording point insertions
+and scale columns.\\[4pt]
+\(c_i,\ r_i\)&The address function condition and the tuple of rectangles
+at an active stage. Before activation these are terms \(C_i,R_i\).\\[4pt]
+\(U^a,\ V_i(\mu)\)&The permanent vector at cut \(a\), and a prospective
+vector for the new cut created by inserting \(\mu\) at \(i\).\\[4pt]
+\(q\le p,\ q\dir p\)&An extension and a direct extension. Only the first
+order permits new active indices.
+\end{tabular}
+\clearpage
+\section{The game and its quantitative obstruction}\label{sec:game}
+
+For a set \(W\subseteq 2^K\) a strategy on \(W\) is a tuple of \(n\)
+functions. Function \(j<n\) takes the ordered tuple of stacks in the other
+\(n-1\) seats and returns an injection \(u:m\to K\) and a word \(v\in 2^m\).
+It succeeds if \(x_j\circ u=v\). No definability, regularity or measurability
+is imposed. For a list of \(l>0\) strategies, allowing repetitions, the
+\emph{score} of a deal is the total number of successes divided by \(l\).
+Write \(c=n/2^m\).
+
+\begin{definition}
+A nonempty \(W\) has property \(\good_{n,m}\) if every nonempty finite
+list of strategies on \(W\) has a deal in \(W^n\) of score at most \(c\).
+We suppress the subscripts when the integers are fixed.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+From a model of \(\ZFC+\GCH\) with an inaccessible limit of strong cardinals
+one obtains a model of \(\ZFC\) in which \(2^K\) has \(\good_{n,m}\)
+for every pair of positive integers \(n,m\) and every set \(K\) of size
+at least \(m\).
+\end{theorem}
+
+A family with \(\good\) on a set of positions gives \(\good\) for all
+stacks there, by restricting strategies. It gives the conclusion for
+every smaller admissible set of positions as well. Simply ignore the
+extra positions in the visible stacks and make the same announcements
+on the chosen subset. A single-strategy score is an integer, giving the
+upper bound on guarantees in the main claim. Conversely, partition
+\(\lfloor n/2^m\rfloor\,2^m\) players into groups of size \(2^m\).
+Fix \(m\) positions, view the word on them as an element of
+\(\mathbb Z/2^m\mathbb Z\), and assign each player in a group a different
+target for the group sum. Each guesses the unique word giving their
+target. One player per group succeeds. The finite-list bound itself is
+sharp, since a list of the \(2^m\) constant-word strategies has score
+\(c\) everywhere.
+
+\subsection{The positive model}
+Here is the positive argument from \cite[Sections 1--2]{notes}.
+Assume \(\lambda\) is infinite strong limit and \(2^\lambda=\lambda^+\).
+List all stacks as \(x_\alpha\) for \(\alpha<\lambda^+\). For each
+\(\alpha\), list the stacks through \(\alpha\), with repetitions, in
+length \(\lambda\). For \(\xi<\lambda\) choose \(m\) positions
+\(t_{\alpha,\xi}\) with identical columns on the first \(\xi\) entries
+of this second list. There are at most \(2^{|\xi|}<\lambda\) columns
+of different types. This gives the \(m\) positions even for singular
+\(\lambda\).
+
+A stack \(x\) has index \(a(x)\) in the first list. For \(\alpha\ge a(x)\),
+let \(b_\alpha(x)\) be one past its first occurrence on the second list.
+Thus \(x\) is constant on \(t_{\alpha,\xi}\) whenever
+\(\xi\ge b_\alpha(x)\). A player takes the visible maximum of \(a\),
+say \(\alpha\), removes that player, and takes the visible maximum of
+\(b_\alpha\) among the remaining two, say \(\xi\). All ties use the same
+seat order. Looking at the last visible player, guess that player's bit
+at the first of \(t_{\alpha,\xi}\) throughout this tuple if one's own
+seat is earlier, and its complement throughout otherwise.
+
+The two seats left over when the same maxima are taken on all four
+stacks compute the same pair of maxima. Their stacks are each constant
+on the chosen tuple. The earlier seat wins on equality and the later
+seat on inequality. Taking \(\lambda=\omega\) proves the CH assertion.
+This is the only positive hypothesis needed for independence.
+
+\subsection{Plan for the negative model}
+Fix \(n,m\) for the game arguments. At increasing position cardinals
+\(\Theta_i\) we build small families \(W_i\) with \(\good\). For a
+successor step the forcing adds an address function from the new
+positions to the old. The address function can identify positions.
+The proof uses finitely many alternative assignments so that such
+identifications only affect a small fraction of the score.
+
+At a limit step we must cope with queries for a player that depend on
+all the \emph{other} players' choices of maps. Each player's map labels
+range below a different regular cardinal, the length of that player's scale. The maps
+pack many possible compositions into one value. The choice of a
+composition separating two positions is made only in the proof of
+injectivity. It need never be made by a player.
+
+The local maps, the scales governing these compositions, and the address
+functions will be added together. The difficult forcing issue is that each
+of these additions must preserve enough of the others. In particular,
+a cofinal sequence modulo one ultrafilter would not by itself supply the
+eventual bounds used here.

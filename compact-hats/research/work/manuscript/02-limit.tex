@@ -1,0 +1,206 @@
+\section{The singular limit transfer}\label{sec:limit}
+
+Work entirely in the universe where the games are to be played. Let
+\(\alpha\) be a nonzero limit ordinal. For functions on \(\alpha\),
+\(f\bd g\) means \(f(r)<g(r)\) for all sufficiently large \(r<\alpha\).
+A scale here is strictly increasing for this order and cofinal for eventual
+domination. By going up one index on a scale of infinite regular length,
+one may always take a strict eventual bound.
+
+\begin{lemma}\label{lem:limit}
+Suppose \(\langle\kappa_i:i<\alpha\rangle\) is strictly increasing,
+\(\bk_t=\sup_{i<t}\kappa_i\) for \(0<t\le\alpha\), and
+\(\bk_0=\omega\). Put \(K=\bk_\alpha\). Assume the following.
+\begin{enumerate}
+\item At every nonzero limit \(t\le\alpha\), \(\bk_t\) is a singular
+strong limit. The position cardinals satisfy
+\[
+ \bk_i<\Theta_i<\kappa_i\quad(i<\alpha),\qquad
+ \Theta_i^{\bk_i}=\Theta_i\quad(i\le\alpha),\qquad
+ \Theta_t=2^{\bk_t}\quad(t\le\alpha\text{ a nonzero limit}).
+\]
+\item Index the \(n\) seats by \(e=2,\ldots,n+1\).
+For \(r<\alpha\) there are regular
+\(\bk_r<T_{r,e}<\Theta_r\) and maps
+\[
+         h_{r,e}^u:\Theta_{r+1}\longrightarrow T_{r,e}
+                                      \qquad(u<T_{r,e}).
+\]
+For each \(A\subseteq\Theta_{r+1}\) of size \(<T_{r,e}\), these maps
+are injective on \(A\) for all sufficiently large \(u\).
+\item For each seat there is a scale
+\(\langle f_\beta^e:\beta<\Lambda_e\rangle\) in
+\(\prod_{r<\alpha} T_{r,e}\). The \(\Lambda_e\) are distinct regular
+cardinals in \((K,\Theta_\alpha]\).
+\item At cofinally many \(i<\alpha\) there is a \(\good\) family \(W_i\)
+on \(\Theta_i\) of size less than every \(T_{i,e}\).
+\end{enumerate}
+There is a \(\good\) family on \(\Theta_\alpha\) of size at most
+\(\Theta_\alpha\).
+\end{lemma}
+
+The point of the lemma is that one can cross a limit using just the local
+maps and the different scales. In particular, the index \(\alpha\) may itself
+be the cardinal \(K\). We use \(|r|\le\bk_r\), but never need
+\(|\alpha|<K\).
+
+\subsection{A supply of short ladders}
+Write \(\rho=\cf\alpha=\cf K\) and \(\sigma=\rho^+\). At each
+\(\Lambda=\Lambda_e\) we need a list \(\langle a_\gamma:\gamma<\Lambda\rangle\)
+of subsets of \(\Lambda\) of size at most \(\sigma\), and a stationary
+\(S\subseteq\{\delta<\Lambda:\cf\delta=\sigma\}\) such that each
+\(\delta\in S\) has a cofinal ladder \(U_\delta\) of order type
+\(\sigma\) with every proper initial segment equal to some \(a_\gamma\)
+for \(\gamma<\delta\).
+
+Here is a proof. For each \(\xi<\Lambda\) of cofinality \(\sigma^+\) fix
+a club \(C_\xi\) in \(\xi\) of order type \(\sigma^+\). List all subsets
+of size at most \(\sigma\) of all these clubs, using
+\(2^{\sigma^+}<K<\Lambda\). Given a club \(E\subseteq\Lambda\), build
+a strictly increasing continuous sequence
+\(\langle v_j:j<\sigma^+\rangle\) in \(E\). At a successor step take
+\(v_{j+1}\) so large that every subset of \(\{v_k:k\le j\}\) occurring
+anywhere on the list has an occurrence before \(v_{j+1}\). There are
+at most \(2^\sigma\) requests. For \(\xi=\sup_j v_j\), the range of this
+sequence meets \(C_\xi\) in a club in \(\xi\). Its first \(\sigma\)
+points have supremum \(\delta\in E\) of cofinality \(\sigma\). Each
+proper initial segment of these points occurs on the list, and is
+included in some \(\{v_k:k\le j\}\) with \(v_{j+1}<\delta\). This proves
+stationarity. Use superscripts \(e\) to distinguish the resulting systems.
+
+\subsection{Compositions recorded in a single map}
+For a fixed \(e\), a \emph{plan} is a map from finite binary strings
+to \(\Lambda_e\) equal to zero except at finitely many strings. A plan on a set
+\(U\) uses only values in \(U\cup\{0\}\). Write \(P_0,P_1\) for the
+two subplans, reindexing strings from the respective child of the root.
+There are at most \(\sigma\) plans on a set of size at most \(\sigma\).
+
+For \(i\le t\le\alpha\), define
+\(L^P_{t,i}:\Theta_t\to\Theta_i\) by induction on \(t\).
+The encodings in the recursion are fixed independently of \(P\).
+\begin{enumerate}
+\item If \(t=i\), use the identity.
+\item At \(t=r+1>i\), apply
+\(h_{r,e}^{f^e_{P(\varnothing)}(r)}\), regard its output as a member of
+\(\Theta_r\), then apply \(L^{P_0}_{r,i}\).
+\item For a nonzero limit \(t>i\) fix \(\ell_t<t\) with
+\(\cf t<\bk_{\ell_t}\), possible by singularity. Put \(d=\max(i,\ell_t)\).
+Encode a member of \(\Theta_t\) injectively as a vector in
+\(\prod_{\xi<\cf t}\Theta_{b_\xi}\) for \(d\le b_\xi<t\).
+Indeed one may code a subset of \(\bk_t\) by its restrictions to a
+cofinal sequence of smaller initial segments. Each restriction space
+has size \(<\bk_t\), and the \(\Theta_b\) for \(b<t\) are cofinal there.
+Apply \(L^{P_0}_{b_\xi,d}\) to every symbol with the \emph{same} subplan
+\(P_0\). Pack the resulting vector into \(\Theta_d\) by an injection, using
+\(\cf t<\bk_d\). Finally apply \(L^{P_1}_{d,i}\).
+\end{enumerate}
+
+Keep a cofinal set \(D\) of indices as in hypothesis 4, discarding an
+initial segment so that \(\sigma<\bk_i\) for \(i\in D\).
+For \(i\in D\) and \(\delta\in S_e\) define
+\[
+ F_i^{e,\delta}:\Theta_\alpha\longrightarrow\Theta_i
+\]
+by packing the whole vector of \(L^P_{\alpha,i}\) over all plans on
+\(U_\delta^e\) into one value, using \(\Theta_i^\sigma=\Theta_i\).
+Our candidate family, fixed before seeing any strategies, is
+\[
+ W=\{w\circ F_i^{e,\delta}: i\in D,\ 2\le e\le n+1,\
+                              \delta\in S_e,\ w\in W_i\}.
+\]
+Its cardinality is at most \(\Theta_\alpha\).
+
+\checkpt{A bound on the number of calls}
+In one evaluation for a fixed plan and input, the map at rank \(r\)
+is called at most \(\bk_r\) times. Induct on \(t\). A successor at
+\(r+1\) uses it once and all further calls are lower. For a limit step
+with \(d>r\), only the call after packing can reach \(r\). If \(d\le r\),
+only the symbol calls can reach it and there are at most
+\(\cf t<\bk_d\le\bk_r\) of them. This bounds the full evaluation even
+when it makes infinitely many parallel calls.
+
+\subsection{Making the maps injective where the strategies ask}
+Take a finite nonempty list on \(W\). For one seat \(e\) provisionally
+fix the other labels \(\delta_b\in S_b\). At \(i\in D\) let
+\(X_i\subseteq\Theta_\alpha\) be all positions asked of seat \(e\)
+on visible stacks \(w_b\circ F_i^{b,\delta_b}\), \(w_b\in W_i\).
+Then \(|X_i|\le w_i=\max(\aleph_0,|W_i|)\) and \(X_i\) does not
+depend on \(\delta_e\).
+
+For each \(\gamma<\Lambda_e\) collect into \(A_\gamma(r)\) all incoming
+arguments of calls at rank \(r\) in evaluations \(L^P_{\alpha,i}(x)\)
+for \(i\in D,\ i\le r,\ x\in X_i\) and all plans on \(a_\gamma^e\).
+For all sufficiently large \(r\),
+\[
+                         |A_\gamma(r)|<T_{r,e}.
+\]
+Indeed there are at most \(\bk_r\) earlier levels, each contributing at
+most \(\bk_r\) possible inputs since \(w_i<\kappa_i\le\bk_r\) for
+\(i<r\). The current level, if used, contributes \(w_r<T_{r,e}\).
+The number of plans and the number of calls per input per plan are at
+most \(\bk_r\). Let \(b_\gamma(r)\) be a threshold beyond which the
+local map is injective on \(A_\gamma(r)\), using zero at irrelevant
+early ranks. Choose \(H_e(\gamma)<\Lambda_e\) so that
+\[
+                          b_\gamma\bd f^e_{H_e(\gamma)} .
+\]
+
+Choose the labels \(\delta_e\) in \emph{decreasing} order of
+\(\Lambda_e\). When choosing \(\delta_e\), the larger labels are fixed.
+There are fewer than \(\Lambda_e\) tuples of smaller labels. Intersect
+the clubs of closure points of \(H_e\) for all these tuples and choose
+\(\delta_e\) in that intersection and \(S_e\). All seats in the final
+tuple satisfy \(H_e[\delta_e]\subseteq\delta_e\). This is precisely
+where different scale lengths are used.
+
+Fix a seat and write \(\delta=\delta_e\). For \(j<\sigma\), let
+\(\gamma_j<\delta\) code the first \(j\) members of \(U_\delta^e\).
+Choose \(\beta_j\) on the ladder above \(H_e(\gamma_j)\). There is
+\(r_j<\alpha\) such that
+\[
+                     b_{\gamma_j}(r)<f^e_{\beta_j}(r)
+                                      \qquad(r\ge r_j).
+\]
+By regularity of \(\sigma>\cf\alpha\), unboundedly many \(j\)'s admit
+one common cutoff. Indeed group their cutoffs by an increasing cofinal
+sequence of length \(\cf\alpha\). Take a common cutoff \(r_*\) for the
+finitely many seats. For \emph{every} finite plan on the chosen ladder
+and \emph{every} \(r\ge r_*\), we can now pick a label on the ladder
+making the local map injective on all current incoming arguments at
+rank \(r\). Choose a good \(j\) whose initial segment contains the
+finitely many nonzero labels of the plan and use \(\beta_j\).
+
+\checkpt{Separating a pair}
+Fix \(i\in D\) above the cutoff and distinct \(x,y\in X_i\).
+Starting with the zero plan, follow the two evaluations together.
+At a chosen successor call with unequal inputs, those inputs are already
+determined. The current full plan, with unspecified nodes zero, includes
+both inputs in the preceding calculation. Set the current node to the
+label just obtained. The two outputs remain different. Continue into
+the first child.
+
+At a chosen limit call, take one symbol where the input codes differ.
+Use the first child to make the corresponding two outputs different
+at \(d\). The same child acts on all other symbols, but the one chosen
+symbol suffices for the two packed values to differ. Freeze the first
+child. With the two packed inputs now fixed, use the disjoint second
+child to keep them different down to \(i\).
+
+This is a well-founded induction on the upper index \(t\) of the chosen
+call. The identity needs no changes, the successor needs one choice and
+one smaller call, and the limit needs two smaller calls in succession.
+Thus only finitely many labels are prescribed. A change within a chosen
+subtree cannot alter the selected inputs to it, which depend only on
+earlier nodes and already frozen disjoint subtrees. At any collection of
+parallel calls sharing a subplan only one pair was selected for this
+task. The argument therefore produces an admissible plan separating
+\(x,y\). The packed vector includes every plan, so \(F_i^{e,\delta_e}\)
+is injective on \(X_i\), simultaneously for all pairs and all seats.
+
+\begin{proof}[Conclusion of Lemma~\ref{lem:limit}]
+On visible \(W_i\)-stacks lift each stack by its seat's fixed map,
+run the strategy on \(W\), and map the announced positions by the
+missing seat's fixed map. They remain distinct by the proved injectivity.
+The colors are unchanged and successes correspond exactly. The finite-list
+bound on \(W_i\) gives the required deal on \(W\).
+\end{proof}

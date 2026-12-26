@@ -1,0 +1,163 @@
+% Append with \appendix\input{zf_hats_cohen} before \end{document}.
+\clearpage
+\section{The same scores from ZFC alone}\label{app:cohen}
+
+\begin{theorem}\label{thm:cohen-scores}
+The consistency of ZFC suffices for all conclusions of
+Theorem~\ref{main}, including the simultaneous choice of boards for
+all finite \(d\). The version with only pairs also holds in the
+same model.
+\end{theorem}
+
+We retain the finite blocks and change the forcing that adds the
+reals. A finite averaging argument will provide the upper bounds
+for arbitrary strategies without a measurability assumption.
+
+\heading{The model}
+Start in \(V\models{\rm ZFC}\). Put
+\(\Theta=\aleph_\omega\) and take a regular \(\lambda>\Theta\).
+Use \(\mathbb P,H,\mathbf B\) as in Section~2, and over
+\(U=V[H]\) force with
+\[
+   \mathbb Q=\operatorname{Fn}_{<\omega}
+                  (\Theta\times\omega,\omega).
+\]
+Write \(G\) for the generic filter, \(W=U[G]\) and
+\(N=L(\R,\mathbf B)^W\). The first forcing adds no sequences of
+ordinals of length less than \(\lambda\). In particular \(\Theta\)
+is still \(\aleph_\omega\) in \(U\), the second forcing is the same
+poset as in \(V\), and every nice \(\mathbb Q\)-name in \(U\) for
+a real is coded in \(V\) by a subset of \(\omega\times\mathbb Q\).
+Thus all reals in \(W\) belong to \(V[G]\).
+
+The support argument of Section~2 applies unchanged. Permutations of
+the block coordinates act trivially on the second factor and hence
+fix the names used for real parameters. We obtain both eventual
+constancy of every finite coloring and the restriction on the
+positions named by an ordered strategy. The lower bounds use only
+the finite blocks and eventual constancy. We prove the upper bounds
+next.
+
+\heading{Which deals have to be tested}
+In \(U\) the board is countable, with the explicit indexing by
+\((a,j,i)\). In \(W\) let \(\mathcal D\) be the collection of
+stacks that are constant on all but finitely many blocks. Then
+\[
+                  \mathcal D=({}^{\KK}[c])^N.
+\]
+Indeed, one inclusion is eventual constancy. In the other direction
+the colors on the constant blocks are coded by a real, and the
+exceptional entries form a finite set of pairs of elements of \(N\).
+All these data belong to \(N\), where the stack can be reconstructed
+using \(\mathbf B\). The same reasoning applies if the singleton
+blocks are omitted.
+
+Consequently we may work in \(W\) with lists on \(\mathcal D\).
+For the ordered bound we require the following property of a list,
+with \(F_0\) a fixed finite collection of nonsingleton blocks
+of the board under consideration.
+Whenever each stack is constant on nonsingleton blocks outside
+\(F_0\), all the predictions use only singleton blocks and positions
+in \(F_0\). For the unordered bound no such restriction is needed.
+
+\clearpage
+\heading{Reading the predictions}
+The bounds to be proved in the two cases are
+\[
+       b_{\ord}=nc^{-k},\qquad
+       b_{\un}=c^{-k}+(n-1)c^{-\khat}.
+\]
+Fix either case and write \(b\) for its bound. Suppose that in \(U\)
+a condition \(p\in\mathbb Q\) forces a list of length \(L\ge1\)
+to guarantee at least \(b+\epsilon\) on \(\mathcal D^n\), with
+\(\epsilon>0\) rational. Here \(\mathcal D\) is interpreted in
+the forcing extension. In the ordered case take \(p\) also to
+force the required property with \(F_0\) fixed. This suffices by
+the forcing theorem, since every finite collection of blocks in
+\(W\) belongs to \(U\).
+
+Write \(g=\bigcup G\). For a label \(\alpha<\Theta\) and a finite
+collection \(F\) of blocks, form a stack \(x_{\alpha,F}\) from
+the colors \(g(\alpha,m)\bmod c\), \(m<\omega\). Assign one
+coordinate \(m\) to each position of the blocks in \(F\) and
+one to each whole block outside \(F\), using distinct coordinates
+for distinct items. Fix these assignments in \(U\) for all \(F\).
+Each such stack lies in \(\mathcal D\).
+We use distinct labels \(\alpha_i\) for the \(n\) seats.
+In the ordered case use \(F_0\) in every seat. In the unordered
+case use the empty collection in seats \(2,\ldots,n\) and leave
+\(F\) for seat one to be chosen later.
+
+Discard all labels mentioned by \(p\). For each set of \(n-1\)
+remaining labels, take maximal antichains below \(p\) deciding
+the list of predictions for the omitted seat on the corresponding
+visible stacks. Include every assignment of those labels to visible
+seats, every choice of the omitted seat and, where relevant, every
+finite \(F\). These are countably many antichains. Each is countable
+by the delta-system lemma for finite domains. Thus the labels in
+their conditions form a countable forbidden set for this input.
+
+Choose \(n\) labels such that none is forbidden by the other \(n-1\).
+For completeness, on a set of size at least \(\aleph_n\) this is
+proved by induction. For \(n=1\) avoid the countable set forbidden
+by the empty input. Otherwise take a subset of size \(\aleph_{n-1}\)
+and one point outside it and all the sets forbidden by its
+\((n-1)\)-subsets. Within the subset apply induction to the rule
+that adjoins this point to the input.
+
+For these labels the antichain deciding a seat's predictions does
+not mention that seat's label. This matters even though a name for
+the strategy itself could depend on all the generic coordinates.
+
+\clearpage
+\heading{A finite collection of conditions}
+Take \(m_0\ge1\) with \(nk/m_0<\epsilon\). For each seat \(i\)
+use a mask \(z_i\in\{0,\ldots,m_0-1\}\). We keep a finite set
+\(D_i\subseteq\omega\) of coordinates on label \(\alpha_i\).
+Each coordinate has a variable default value in \([c]\) and may
+have one exceptional mask of that seat, at which a fixed natural
+number replaces its default. Off the selected labels keep a common
+finite assignment extending \(p\). Initially the \(D_i\) are empty.
+
+In a pass visit every mask tuple \(z\). At a tuple freeze the
+current \(D_i\)'s and run through all assignments of defaults to
+these frozen sets. For each assignment apply the masks and include
+all common values and all new values already fixed at this tuple.
+Extend the resulting condition below a member of each required
+deciding antichain. Keep every new value off the selected labels in
+the common assignment. For each new coordinate on label \(\alpha_i\)
+put it in \(D_i\) with the newly assigned value as its exception
+at mask \(z_i\), leaving its default variable. This fixes the
+coordinate for the rest of the tuple. Subsequent additions preserve
+each earlier decision for its mask tuple and frozen defaults, since
+they only assign previously unused coordinates.
+
+For ordered strategies take one pass deciding all predictions.
+For unordered strategies first decide only seat one's predictions.
+Its visible stacks do not depend on \(F\). Take \(F\) to be the
+union of the finite collections of queried blocks over all mask
+tuples and default assignments from this first pass. Keeping all
+records, take a second pass deciding the other seats' predictions
+with this \(F\). In either case put every still unassigned coordinate
+needed to read a queried color into the appropriate \(D_i\) with a
+default and no exception.
+
+\heading{Averaging}
+Every final choice of masks and defaults now specifies a condition
+below \(p\) deciding all predictions and queried colors. For fixed
+masks and defaults of the other seats, the predictions for seat \(i\)
+are independent of its own mask and defaults. Indeed all the
+conditions agree off label \(\alpha_i\) in this comparison, and
+each deciding antichain for seat \(i\) avoids that label.
+
+Choose the masks and defaults independently and uniformly. For
+each prediction at most \(k\) masks of the hidden seat can replace
+any requested default. With no replacement the ordered predictions
+use \(k\) independent colors, as do the unordered predictions for
+seat one by the choice of \(F\). Every other unordered prediction
+uses at least \(\khat\) independent block colors and has success
+probability at most \(c^{-\khat}\). Thus the expected score of
+the list is at most \(b+nk/m_0<b+\epsilon\). Some condition forces
+a score below the claimed guarantee. This proves both upper bounds.
+The rounding and the lower bounds from Section~1 give
+Theorem~\ref{thm:cohen-scores}. \hfill\(\square\)

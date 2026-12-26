@@ -1,0 +1,1054 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr,booktabs}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Where finite hat games first beat the fair score},pdfsubject={Ordered ranges of finite-list fairness and a first gain at the successor of the continuum}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Where finite hat games first beat the fair score}
+\fancyhead[R]{\small\sffamily\color{quiet}Research draft\quad December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.065}
+\setlength{\parskip}{3pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\D}{\mathsf{D}}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\FM}[2]{{#2}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH DRAFT\hfill DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\fontsize{18}{22}\selectfont\bfseries\color{ink}Where finite hat games first beat the fair score\par}
+\vspace{5pt}
+\noindent{\large\color{quiet}How the largest fair team changes as stacks grow\par}
+\medskip
+
+\noindent Each of \(n\) players wears a binary stack on an infinite cardinal \(K\).
+They see all the other stacks and simultaneously predict the colors at \(k\)
+distinct positions of their own choosing. An entirely correct player scores
+one point. Strategies are unrestricted. The fair score is \(n2^{-k}\).
+Write \(g_{n,k}(K)\) for the best deterministic guarantee and \(v_{n,k}(K)\)
+for the supremum, over nonempty finite lists of strategies, of the minimum
+average score on a common deal.
+
+\checkpt{A change at the next cardinal}
+Put \(\cc=2^{\aleph_0}\). Relative to the consistency of ZFC, one model
+has the following behavior, with \(\lambda=\beth_\omega\).
+The last two columns are deterministic guarantees at three guesses.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Stack length & Largest fair team\(^*\) & Four players & Five players\\
+\midrule
+\(\omega\le K\le\cc\) & \(\infty\) & 0 & 0\\
+\(\cc^+\le K<\lambda\) & 3 & 0 & 1\\
+\(\lambda\le K\) & 2 & 1 & 1\\
+\bottomrule
+\end{tabular}\par
+\smallskip
+{\small\(^*\)Fair means no finite list improves on the fair score at any guess length.}
+\end{center}
+In particular \(\cc^+\) is the first length at which \emph{any} finite
+game admits a strict improvement. Five players can already do it there
+with a single strategy. Four players guessing three hats must wait until
+the first uncountable strong limit.
+
+\checkpt{Four players can keep losing}
+Conditional on the extender construction in
+\FM{148-L175}{\emph{Finite hat games at every cardinal}}, one inaccessible
+limit of strong cardinals suffices to continue the middle row forever.
+Thus every stack through the continuum can be fair even when five
+players win at every larger length and four lose everywhere.
+
+\checkpt{Which results are conditional}
+Sections~1--7 prove the results with a final value of two relative to
+ZFC alone, using elementary forcing and the ZFC two-seat rigidity
+theorem from \emph{Hat games on arbitrary stacks}. The continuation
+in Section~8 and the inaccessible breakpoints in Section~9 depend on
+the cited extender draft's forcing calculations. Those calculations
+have not been independently verified here.
+Section~10 discusses lower bounds on consistency strength.
+Section~11 gives the simultaneous values for all finite alphabets.
+
+\newpage
+\section{The possible ordered ranges}
+
+For nonempty \(W\subseteq2^K\), let \(\D_{s,k}(W)\) mean that every
+nonempty finite list of strategies on \(W\) has a deal in \(W^s\) with
+average score at most \(s2^{-k}\). Write \(\D_s(W)\) for all \(k\ge1\).
+Define
+\[
+ F_k(K)=\sup\{s\ge1:\D_{s,k}(2^K)\},\qquad
+ F(K)=\sup\{s\ge1:\D_s(2^K)\},
+\]
+where an unbounded set of integers has supremum \(\infty\). The
+\emph{ordered range} lists distinct values in order of increasing infinite
+cardinal \(K\).
+
+\begin{theorem}\label{thm:range}
+The ordered range of \(F\) is a nonempty finite strictly decreasing list
+from \(\{\infty\}\cup\{2,3,\ldots\}\), possibly a singleton. The same
+holds for each \(F_k\), \(k\ge2\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textbf{ZFC-relative construction.} Every such list ending in
+\(2\) is realized relative to the consistency of ZFC.
+\item \textbf{Conditional construction.} Assuming the forcing inputs
+in Section~8, every remaining list is realized relative to an
+inaccessible limit of strongs.
+\end{enumerate}
+For each prescribed list the construction gives a model in which
+all \(F_k\), \(k\ge2\), coincide with \(F\). In those same models,
+whenever \(F(K)=s<\infty\), for all positive integers \(n,k\),
+\[
+ \boxed{\begin{aligned}
+ v_{n,k}(K)&=\min(n,s)2^{-k}+(n-s)_+/2,\\
+ g_{n,k}(K)&=\lfloor (n-s)_+/2\rfloor &&\text{if }2^k>2s.
+ \end{aligned}}
+\]
+Here \(x_+=\max(x,0)\). At \(F(K)=\infty\) the values are \(n2^{-k}\)
+and \(\lfloor n2^{-k}\rfloor\). If the first two entries are
+\(\infty,s\) with \(s\ge3\), the first change can occur at \(\cc^+\).
+\end{theorem}
+
+\begin{proof}[Proof of necessity]
+A bound passes to smaller position sets by ignoring extra positions.
+It passes to fewer seats by appending dummy players, repeating the list
+and having each dummy cycle uniformly through the words on fixed positions.
+Also \(\D_{s,k}\) passes from \(W\) to any larger family of stacks on
+the same positions, by restricting the proposed strategies.
+
+Theorem~2 of \emph{Hat games on arbitrary stacks} gives \(F_k(K)\ge2\).
+Indeed, if a list on two seats always beat fair, the two individual
+average scores, centered about \(2^{-k}\) and with one sign reversed,
+would give a strict inequality between centered sections on two cubes.
+They have finite range and use at most \(k\) times the list length many
+bits in the hidden stack. Rigidity forbids this. Thus the functions are
+nonincreasing with lower bound two. Once a finite value occurs there can
+be only finitely many further decreases.
+\end{proof}
+
+\newpage
+\section{Reading the scores from cardinal arithmetic}
+
+\begin{lemma}\label{lem:rank}
+Let \(s=d+1\), \(d\ge1\). Suppose \(a,L\) are infinite cardinals with
+\[
+       2^\xi<L\quad(\xi<a),\qquad 2^L\le a^{+d}.
+\]
+At every \(K\ge L\) where \(\D_{s,k}(2^K)\) holds, the two formulas
+in Theorem~\ref{thm:range} hold at that \(k\). The lower bounds
+require only the displayed arithmetic.
+\end{lemma}
+\begin{proof}
+The list upper bound for \(n\le s\) follows by dummy seats. If \(n>s\),
+freeze the last \(n-s\) stacks up to independent complementation. Use
+the combined list over all orientations for the first \(s\) seats.
+They have a common deal with average at most \(s2^{-k}\). Averaging
+over orientations, each frozen seat scores at most \(1/2\), by pairing
+the two orientations of its own stack.
+
+Uniform word guesses give the fair list lower bound. For \(n>s\)
+restrict attention to \(L\) positions and label their stacks injectively
+below \(a^{+d}\). Remove a seat of maximum label, breaking ties by
+seat number. Given the maximum, relabel the inclusive initial segment
+through it by a fixed injection into \(a^{+(d-1)}\). Repeat until \(d\)
+seats have been removed. Remove a final maximum \(m<a\). Inverting the
+injections on the labels below \(m+1\) gives a known set of fewer than
+\(a\) candidates for all surviving stacks.
+
+Every seat does the removals on the visible stacks. Actual survivors
+see all the removed seats, so compute the same removals and candidate
+set. The columns on the candidates have fewer than \(L\) types. For
+each fixed finite \(b\ge k\), choose by a common rule \(b\) columns of
+identical type. Pair the survivors in seat order, including one's own
+seat when doing this. In each pair one predicts the partner's first bit
+throughout the first \(k\) places of the block and the other predicts
+the complement. Both stacks are constant there, giving one success.
+
+For a lottery use a uniform \(k\)-subset of the block and a uniform
+constant prediction. Common offsets and bit give a finite list. Each
+survivor scores with probability \(1/2\). On any other seat's computed
+block with fraction \(p\) of ones the probability is at least
+\[
+         \frac{p^k+(1-p)^k}{2}-\binom{k}{2}/b
+                 \ \ge\ 2^{-k}-\binom{k}{2}/b
+\]
+by comparison with sampling with replacement. Let \(b\) grow. Finally
+the list upper bound rounds down to the claimed deterministic guarantee
+when \(s2^{-k}<1/2\).
+\end{proof}
+
+\checkpt{A useful distinction}
+One can take \(a=L\) for a strong limit. The new case uses \(L=a^+\)
+when \(2^{<a}=a\). A full set of \(a\) column types still leaves room
+for arbitrarily many identical columns on \(a^+\) positions.
+
+\newpage
+\section{A Cohen step at a regular cardinal}
+
+Write \(\Fn_{<\chi}(I,J)\) for partial maps \(I\to J\) of size
+\(<\chi\), ordered by extension. The following argument adapts the
+two-pass proof of the Cohen theorem in \emph{Four-player hats and
+strong compactness}. Small families replace enumeration of all possible
+bit assignments at an uncountable regular cardinal.
+
+\begin{lemma}[Free labels]\label{lem:free}
+Let \(\chi\) be infinite. If at most \(\chi\) labels are forbidden
+for each \((d-1)\)-element subset of a pool of at least \(\chi^{+d}\)
+labels, \(d\ge1\), some \(d\) labels each avoid the set forbidden by
+the other \(d-1\).
+\end{lemma}
+\begin{proof}
+For \(d=1\) avoid one forbidden set. Otherwise reserve a set of size
+\(\chi^{+(d-1)}\) and pick one extra label outside this set and
+everything forbidden by its \((d-1)\)-subsets. Induct in the reserved
+set with the extra label adjoined to each input.
+\end{proof}
+
+\begin{lemma}\label{lem:cohen}
+Let \(\chi\) be regular infinite with \(\chi^{<\chi}=\chi\), let
+\(s=d+1\ge2\), and let \(T\ge\chi^{+d}\). If \(\chi>\omega\),
+assume \(E\subseteq 2^\chi\) has size \(<\chi\) and satisfies
+\(\D_s(E)\). Then \(\Fn_{<\chi}(T,2)\) gives a family
+\(W\subseteq2^T\) of size at most \(\chi^{+d}\) with \(\D_s(W)\).
+This conclusion also holds at a strongly inaccessible \(\chi\)
+if all games on \(s\) seats are fair at lengths below \(\chi\),
+without assuming such an \(E\).
+\end{lemma}
+\begin{proof}
+The order is \(<\chi\)-closed and \(\chi^+\)-cc, using the generalized
+delta-system lemma. Split its domain into two parts of size \(T\).
+The first factor adds distinct \(r_u\in2^\chi\) for \(u<T\) by disjoint
+copies of \(\chi\). In this intermediate model there is a family
+\(A\subseteq2^T\) of size at most \(\chi\) realizing every assignment
+on \(<\chi\) positions. Use functions \(u\mapsto h(r_u\res\xi)\) for
+\(\xi<\chi\), with \(h\) a \emph{partial} binary function on \(2^\xi\)
+of size \(<\chi\), extended by zero. There are at most \(\chi\) choices
+by \(\chi^{<\chi}=\chi\), and regularity gives distinct prefixes on any
+specified set of fewer than \(\chi\) positions.
+
+Every list on a given \(E\) is still old since its table is coded by
+\(<\chi\) ordinals. At an inaccessible \(\chi\) the same observation
+applies to lists on all shorter stacks. Over this intermediate model
+fix \(\chi^{+d}\) disjoint copies of \(T\) in the second factor's domain.
+Take \(W\) to be \(A\) together with the generic stacks on these copies.
+
+\newpage
+\noindent\textbf{Proof of Lemma~\ref{lem:cohen}, continued.}
+Suppose a condition \(p\) forces a fixed length list on \(W\) to score
+at least \(s2^{-k}+\epsilon\) everywhere, \(\epsilon>0\). A strict
+improvement has such a gap by discreteness. Discard the labels touched by
+\(p\). For every choice of \(d-1\) visible copies for the first \(d\)
+seats and a last stack in \(A\), read the missing seat's announcements
+by maximal antichains below \(p\). For each unordered set of \(d-1\)
+labels these readings use at most \(\chi\) labels altogether, including
+all orders, missing seats and choices in \(A\). Lemma~\ref{lem:free}
+supplies \(d\) copies with each reading supported off its hidden copy.
+
+\checkpt{Default bits and exceptions}
+Choose \(N<\omega\) with \(dk/N<\epsilon\). Each selected copy \(i\)
+has a mask \(z_i<N\). At each recorded position \(u\) use a default
+bit \(w_i(e_i(u))\), \(w_i\in E\), with \(e_i\) a partial injection into
+\(\chi\). One mask value may overwrite that default by a fixed bit.
+In the cases without \(E\), use arbitrary default bits instead.
+Off the selected copies all trial conditions have a common part
+extending \(p\).
+
+In a pass visit every tuple \(z\in N^d\). At each tuple freeze the
+previously recorded domains. Run through \(E^d\) for the defaults, or
+all assignments on the frozen domains without \(E\), along with the
+indicated choices for the last seat. For each trial apply the masks,
+retain the fresh decisions from this tuple and the common part, and
+strengthen to decide the required outputs. Keep new assignments off
+the copies in common. On copy \(i\) record each fresh bit as an overwrite
+for the current \(z_i\), with a distinct new default address for other
+mask values. It stays fixed throughout this tuple. All earlier decisions
+persist. Take unions at limits. There are \(<\chi\) trials, by smallness
+of \(E\), or by the strong limit property when using all assignments.
+
+\checkpt{The two passes}
+First decide only the last seat's outputs. Let \(D\) collect its
+possible queries, \(|D|<\chi\). Fix an injection \(e_s:D\to\chi\).
+For each \(w_s\in E\) take \(a_{w_s}\in A\) extending
+\(w_s\circ e_s\), or take one representative per assignment on \(D\)
+without \(E\). Next retain all records and decide the first \(d\)
+outputs for all representatives using the supported antichains. Give
+any still unset queried position a new default without overwrite.
+
+For each mask tuple the outputs transported by the injections form a
+list on \(E\). Without \(E\), pad the default domains to a common
+size \(k\le\gamma<\chi\) and use all stacks on \(\gamma\). The last
+output ignores its own default. The other outputs ignore their own
+default and mask since the trial conditions agree off the hidden copy
+in this comparison. For \(\chi=\omega\), fairness on the finite
+padded domain follows by averaging over all deals.
+By fairness the combined list admits one deal of
+defaults scoring at most \(s2^{-k}\) on average. For fixed other masks
+at most \(k\) choices of a seat's mask affect its announced bits.
+Thus the actual average is at most \(s2^{-k}+dk/N\), contradicting
+\(p\) at some trial.
+\end{proof}
+
+\newpage
+\section{Extending the bound to more positions}
+
+We give the transfer argument used for the elementary constructions.
+It is the \FM{297-L381}{successor transfer} of \emph{Finite hat games},
+with the \FM{3424-L3450}{version allowing \(2^X>X^+\)}.
+
+\begin{lemma}\label{lem:address}
+Let \(X\) be an infinite cardinal. In the ground put
+\[
+       \gamma=X^+,\qquad x=2^X,\qquad A=x^{+s}.
+\]
+Let \(L\) be a cardinal or ordinal of size at least \(A\).
+Suppose \(\RR\) is \(\gamma\)-cc and
+\(\QQ=\Fn_{<\gamma}(L,X)\) is the ground order. In an
+\(\RR\times\QQ\) extension, if on \(X\) there is a \(\D_s\)-family
+enumerated in length \(X\), then on \(L\) there is one enumerated in
+length at most \(A\). The assertion also holds on product cones.
+\end{lemma}
+\begin{proof}
+Below \((p,q)\), one name for a ground value can be identified with an
+\(\RR\)-name by strengthening \(q\) alone. Choose a lower condition
+below \(p\) incompatible with the lower conditions already recorded if
+possible. Strengthen it and the current top condition to decide the
+name and record the lower strengthening and value. Take unions on top
+at limits. The construction stops before \(\gamma\) steps by the lower
+chain condition. The maximal lower antichain with its recorded values
+gives the required name. Repeat the procedure for \(X\) many outputs
+using top closure.
+
+In particular a witnessing enumeration on \(X\), coded by a subset
+of \(X\times X\), is already in the lower extension. Its property holds
+there by downward absoluteness. Localize to lower names
+\(w_\xi\), \(\xi<X\), for the family \(W\), with repetitions allowed.
+Fix injections \(e_a:L\to L\), \(a<A\), with disjoint ranges avoiding
+the initial top cone. If \(g\) is the top generic, put
+\[
+              W'=\{w_\xi\circ g\circ e_a:\xi<X,\ a<A\}.
+\]
+
+The top forcing is \(x^+\)-Knaster by the delta-system lemma for
+domains of size at most \(X\), since \(x^X=x\). Hence the product is
+\(x^+\)-cc. Suppose a condition \((p,q)\) forces a list on \(W'\)
+to score at least \(s2^{-k}+\epsilon\) everywhere, \(\epsilon>0\).
+For each choice of \(s-1\) visible labels, read all missing-seat
+outputs by maximal antichains, including every order, seat and choice
+of visible indices below \(X\). Their top supports use at most \(x\)
+labels altogether. Discard labels meeting \(\dom q\) and apply
+Lemma~\ref{lem:free} with \(x,s\) in place of \(\chi,d\). It yields
+\(s\) copies with readings supported off the respective hidden copies.
+
+\newpage
+\noindent\textbf{Proof of Lemma~\ref{lem:address}, continued.}
+Choose finite \(N\) with \(sk/N<\epsilon\). As in the two passes of
+Lemma~\ref{lem:cohen}, form a trial top condition \(q_z\) for each
+tuple \(z\in N^s\) of masks. Off the selected copies the conditions
+agree. On copy \(j\) a recorded position \(u\) now has a default
+\emph{address} \(h_j(u)\in X\), with \(h_j\) a partial injection.
+One mask value may overwrite the address by a fixed alternative.
+
+Visit the tuples once each. Apply the decision procedure above to
+identify all outputs for all choices of visible indices with lower
+names. This requires at most \(X\) decisions. Keep fresh assignments
+off the selected copies in common. On a selected copy record each
+fresh value as an overwrite for the current mask with a distinct new
+default address otherwise. To allow \(X\) fresh positions at a
+single tuple, partition \(X\) in advance into \(N^s+1\) parts of
+size \(X\) and use one part per tuple. The lower antichains deciding
+the outputs give at most \(X\) possible queried positions altogether.
+Use the last part to give any still unset queried positions distinct
+default addresses without overwrites.
+
+For fixed visible indices and masks the lower outputs of seat \(j\)
+are forced equal below \(p\) as \(z_j\) varies. Indeed each supported
+reading ignores its hidden top copy, and the trials agree everywhere
+off this copy. Any contrary extension on the shared restriction could
+be combined with the omitted portion of either trial.
+
+In the lower extension use the least index for each member of \(W\).
+Transport the lower output positions by the \(h_j\)'s. For every mask
+tuple and list member this gives a strategy on \(W\), with distinct
+positions. One deal has average score at most \(s2^{-k}\) on the
+concatenated list. For these defaults the actual score on \(W'\)
+averages at most \(s2^{-k}+sk/N\), since at fixed other masks at
+most \(k\) values of the hidden mask affect an announcement. Choose a
+lower strengthening deciding indices and a tuple scoring less than
+\(s2^{-k}+\epsilon\). Together with the corresponding \(q_z\) it
+contradicts the original condition.
+\end{proof}
+
+\checkpt{Why retain the lower factor?}
+In a product of address forcings the family from an earlier step may
+itself be chosen in the final universe. Descent of its enumeration
+allows the transfer to be used there. Merely knowing that the family
+works before forcing would leave open the possibility of new strategy
+tables on it.
+
+\checkpt{One family for all guess lengths}
+If the arguments produce separate families for different \(k\), take
+their countable union. For each \(k\) a list on the union restricts to
+the corresponding family. The infinite bounds on enumeration length
+are unchanged.
+
+\newpage
+\section{A first gain just above the continuum}
+
+Start with GCH. Put \(\chi=\aleph_{\omega+1}\) and force with
+\(\Fn_{<\omega}(\chi,2)\). Then
+\[
+       \cc=\chi,\qquad \chi^{<\chi}=\chi,\qquad
+                     2^\mu=\mu^+\quad(\mu\ge\chi).
+\]
+For the middle equality use \(\chi=2^{\aleph_\omega}\) in the ground
+and count names for sequences into \(\chi\) using at most
+\(\aleph_\omega\) countable deciding antichains. The continuum
+calculation uses countable names and disjoint copies. The tail
+GCH follows by counting subset names as subsets of the cardinal times
+the forcing.
+
+For each finite \(s\ge2\), Lemma~\ref{lem:cohen} at \(\omega\) gives
+a family \(E_s\subseteq2^\chi\) of size at most
+\(\aleph_{s-1}<\chi\) with \(\D_s(E_s)\). In particular all games on
+lengths through \(\chi\) are fair. A subsequent \(<\chi\)-closed
+forcing preserves every one of these witnesses. Its new lists on the
+full cube still restrict to old lists on \(E_s\).
+
+\begin{proposition}\label{prop:jump}
+Let \(\chi\) be uncountable regular with \(\chi^{<\chi}=\chi\) and
+GCH at and above \(\chi\). Suppose \(s=d+1\ge3\) and
+\(E\subseteq2^\chi\) has size \(<\chi\) and satisfies \(\D_s(E)\).
+Set \(T=\chi^{+d}\). Forcing with \(\Fn_{<\chi}(T,2)\) gives a
+\(\D_s\)-family on \(T\) of size at most \(T\), and the formulas of
+Theorem~\ref{thm:range} on the entire interval \([\chi^+,T]\).
+GCH holds at and above \(T\).
+\end{proposition}
+\begin{proof}
+The family comes from Lemma~\ref{lem:cohen}. Closure and the
+\(\chi^+\)-cc preserve cardinals. In the ground \(T^{\chi^+}=T\)
+by GCH at the predecessor of \(T\), which is at least \(\chi^+\).
+The order has size \(T\). Disjoint copies and counting nice names
+with antichains of size at most \(\chi\) give
+\[
+              2^{<\chi}=\chi,\qquad 2^\chi=2^{\chi^+}=T.
+\]
+GCH at and above \(T\) follows again by counting arbitrary subset
+names. Apply Lemma~\ref{lem:rank} with \(a=\chi,\ L=\chi^+\).
+\end{proof}
+
+Apply this proposition with \(E_s\) for any desired next value
+\(s\ge3\). For every \(k\ge2\) the list formula at \(n=s+1\)
+strictly exceeds fair, so the threshold equals \(s\) on the new
+interval. For sufficiently large \(k\), \(s+2\) players get a
+deterministic win above fair. When \(s=3\), already \(k=3\) works.
+
+\newpage
+\section{Introducing further finite values}
+
+Suppose the last prescribed value established so far is \(s\ge3\).
+At the current endpoint \(T\) we maintain a \(\D_s\)-family of size
+at most \(T\) and GCH at every cardinal at least \(T\).
+We retain the witnesses and arithmetic of the preceding intervals.
+
+\checkpt{Starting at a finite value}
+For a prescribed initial \(s\ge3\), begin in GCH with
+\(T=\aleph_{s-1}\) and add \(T\) ordinary Cohen reals.
+Lemma~\ref{lem:cohen} at \(\omega\) supplies the small family. The
+continuum is \(T\), so Lemma~\ref{lem:rank} at \(a=L=\omega\)
+gives the lower bounds at every infinite length. GCH holds at and
+above \(T\). For initial value \(\infty\) followed by \(s\ge3\), use
+Section~5 instead.
+
+\checkpt{Preparing the next step}
+Given \(3\le s'<s\), put \(\chi'=T^{+(s+2)}\) and force with
+\[
+                      \Fn_{<T^+}(\chi',T).
+\]
+This order has size \(\chi'\), is \(<T^+\)-closed and \(T^{++}\)-cc,
+and preserves cardinals. These calculations use GCH at and above \(T\).
+In particular no subsets of \(T\) are added and the input family's
+list tables are unchanged. By Lemma~\ref{lem:address} with trivial
+lower forcing, there is a \(\D_s\)-family on \(\chi'\) of size at most
+\[
+                    (2^T)^{+s}=T^{+(s+1)}<\chi'.
+\]
+Thus the \(s\)-seat bound extends through \(\chi'\). The new family
+also satisfies \(\D_{s'}\) by dummy seats.
+
+In this extension \((\chi')^{<\chi'}=\chi'\). Indeed the ground
+equality holds by GCH at the predecessor of \(\chi'\). Names for
+sequences of length \(<\chi'\) into \(\chi'\) use antichains of size
+at most \(T^+\), so can be coded by \(<\chi'\) ordinals below
+\(\chi'\). GCH persists at and above \(\chi'\) by the size bound.
+
+\checkpt{Changing the fair team size}
+Apply Proposition~\ref{prop:jump} at \(\chi'\) for \(s'\). The
+new order preserves \(\D_s\) on the family of size \(<\chi'\),
+so the change occurs exactly at \((\chi')^+\). The new endpoint
+is \(T'=(\chi')^{+(s'-1)}\).
+
+All earlier small witnesses have their tables coded by at most \(T\)
+ordinals, so these tables are unchanged by both steps. All earlier
+rank calculations involved power sets of positions of cardinality
+at most \(T\), also unchanged. This proves the induction for any
+finite decreasing list of finite values at least three, with an
+optional initial \(\infty\).
+
+\newpage
+\section{Ending at two by elementary forcing}
+
+For the singleton range \((2)\), CH gives the lower bounds by
+Lemma~\ref{lem:rank}, and two-seat rigidity gives the upper bounds.
+Otherwise let \(T\) be the endpoint from Section~6, with last
+finite value \(s\ge3\). For the range \((\infty,2)\) use \(T=\chi\)
+from the first Cohen step in Section~5 and take \(s=\infty\).
+Put \(T_0=T\), and in this ground define
+\[
+ T_{i+1}=
+ \begin{cases}
+ T_i^{+(s+2)},&s<\infty,\\
+ T_i^{+(\omega+1)},&s=\infty,
+ \end{cases}
+ \quad
+ \lambda=\sup_{i<\omega}T_i,\qquad
+ \PP=\prod_{i<\omega}\Fn_{<T_i^+}(T_{i+1},T_i).
+\]
+Use full support. Each factor has size \(T_{i+1}\) and is
+\(T_i^{++}\)-cc by GCH at and above \(T\).
+
+\checkpt{Preserving the endpoints}
+The tail starting at \(i\) is \(<T_i^+\)-closed. To check preservation
+through \(T_{i+1}\), first force with the tail strictly above \(i\).
+It adds no sequences of at most \(T_{i+1}\) ordinals. Force the
+remaining finite block in decreasing order of index. Each next
+factor retains its closure and chain condition, since the preceding
+block has added no sequences even of the smaller factor's size.
+Closure through \(T_i\) and the \(T_i^{++}\)-cc preserve all cardinals
+for the individual factor at \(i\). Thus \(\lambda\) remains a cardinal.
+
+\checkpt{Passing the bound along the product}
+Fix \(m=s\) in the finite case, or any finite \(m\ge2\) otherwise.
+The old witness on \(T\) retains \(\D_m\) by closure of the whole
+product. At step \(i\), over the tail above \(i\), the earlier product
+has size at most \(T_i\), the current order is the full address order
+and \(2^{T_i}=T_i^+\). Apply Lemma~\ref{lem:address} with this earlier
+product as the lower factor to the family obtained in the final
+extension. This gives a \(\D_m\)-family on \(T_{i+1}\) of size at
+most \(T_i^{+(m+1)}\). Thus the bound holds below \(\lambda\).
+Earlier stronger bounds persist by closure on their small witnesses.
+
+\checkpt{The last transition}
+In the same split the finite block has size \(T_{i+1}\). Counting
+subset names gives \(2^{T_i}\le T_{i+1}^+<\lambda\). Hence
+\(\lambda\) is strong limit. The product adds no countable sequences,
+so in the extension \(2^\lambda=\lambda^\omega\le
+|(\lambda^+)^{\rm ground}|\), using countable cofinality and ground
+GCH. Cantor's theorem gives preservation of \(\lambda^+\) and equality.
+Lemma~\ref{lem:rank} at \(a=L=\lambda\) finishes the construction.
+
+For the opening example, \(\lambda=\beth_\omega\). Indeed the
+continuum is \(\chi\), \(2^\chi=T_0\), and
+\(2^{T_i^+}\ge T_{i+1}\) by disjoint generic copies at step \(i\).
+Thus finite beths are cofinal in this strong limit.
+This completes Theorem~\ref{thm:range}(i) without using the extender
+construction.
+
+\newpage
+\section{Conditional continuation to all cardinals}
+
+We isolate the dependence on \emph{Finite hat games at every cardinal},
+called the \emph{extender draft} below. Its pre-final forcing
+calculations are unverified hypotheses here. We do not need to assume
+its final theorem about games.
+
+\begin{proposition}[Conditional]\label{prop:continuation}
+Assume the inputs in this section. Let \(T\) be infinite and
+\(I\subseteq\{2,3,\ldots\}\). For every \(s\in I\) suppose there
+is a \(\D_s\)-family on \(T\) of size at most \(T\). Given an
+inaccessible limit of strongs above \(T\), one forcing gives an
+inaccessible \(\eta>T\) with \(\D_s(2^K)\) at every infinite
+\(K<\eta\) for every \(s\in I\). It adds no sequences of at most \(T\)
+ordinals below \(T\).
+\end{proposition}
+
+\begin{proof}
+Fix a lower bound \(b\ge 2^{2^T}\) below the available inaccessible
+limit of strongs. Take the least such limit \(\eta>b\). We assume
+the \FM{3091-L3197}{no-GCH construction} and the following calculations
+apply with this lower bound and a first critical point \(\kappa_0>b\).
+Indeed in choosing the increasing sequence of strongs above \(b\),
+every proper nonzero limit supremum is singular by minimality above
+\(b\). Restrict to a cone fixing the
+\FM{781-L792}{normal point at zero}, with
+\(b<\nu_0<b_0<\kappa_0\) and both \(\nu_0,b_0\) inaccessible in
+the ground. For each inaccessible ceiling \(B\), use the
+\FM{3103-L3122}{ground parameters of the draft}
+\[
+ \tau_1(B)=B,\qquad \tau_{e+1}(B)=(2^{\tau_e(B)})^+,\qquad
+ \Delta(B)=\sup_{e\ge1}\tau_e(B),\qquad
+ \Theta(B)=\beth_{\Delta(B)^+}.
+\]
+We include the \FM{3198-L3210}{ground size bound}
+\(|\PP_\eta|\le\Theta(\eta)\) for Section~9. Let \(U\) be the
+extension by \(\PP_\eta\) on that cone, before the final Cohen forcing.
+
+\checkpt{Endpoint and scale inputs}
+We use the \FM{3314-L3422}{preservation calculations} and the
+\FM{1938-L2166}{scales}. In \(U\), \(\eta\) is inaccessible. The
+critical points \(\kappa_i\), \(i<\eta\), are preserved, strictly
+increasing and cofinal there. Put \(\bk_i=\sup_{j<i}\kappa_j\)
+for \(i>0\) and \(\bk_0=\omega\). At each normal ceiling \(b_i\)
+the endpoint \(\Theta_i=\Theta(b_i)\) is a cardinal. The targets
+\(T_{i,e}=\tau_e(b_i)\), \(e\ge2\) finite, are regular, with
+\[
+       \bk_i<T_{i,2}\le T_{i,e}<\Theta_i<\kappa_i,\qquad
+       \Theta_i^{\bk_i}=\Theta_i .
+\]
+At each proper nonzero limit \(t\), \(\bk_t\) is singular strong
+limit and \(2^{\bk_t}=\Theta_t\). The maps
+\(h_{i,e}^u:\Theta_{i+1}\to T_{i,e}\), \(u<T_{i,e}\), separate
+each pair of rows eventually. At each such \(t\) there is a scale
+in \(\prod_{i<t}T_{i,e}\) of length \(T_{t,e}\) for strict eventual
+domination, with the lengths distinct across \(e\).
+
+\newpage
+\noindent\textbf{Proof of Proposition~\ref{prop:continuation}, continued.}
+
+\checkpt{Factorization inputs at every adjacent pair}
+For each \(i<\eta\) localize further to a cone with \(0,i,i+1\)
+active. Put \(X=\Theta_i\) and \(L=\Theta_{i+1}\), fixed there.
+Use the \FM{2181-L2220}{factorization on cones} and its
+\FM{3314-L3359}{no-GCH version}. First take the upper system
+starting at \(i+1\), the inert vector \(U^{i+1}\), and the active
+\(f_i\)-factor, a cone of \(\Fn_{<\kappa_i^+}(L,\kappa_i)\).
+Denote the resulting intermediate universe by \(M_i\). We require
+the following facts for \emph{every} such cut.
+\begin{itemize}
+\item \(M_i\) has no new sequences of length at most \(\kappa_i\)
+into \(L\). Arithmetic below \(\kappa_i\) agrees with the ground,
+\(\kappa_i\) remains inaccessible, \(X\) is a cardinal, and
+\[
+          (2^X)^{+m}<\kappa_i\le |L|\qquad(m<\omega)
+\]
+in \(M_i\). In particular the bound concerns the actual size of the
+ordinal \(L\) at this intermediate stage.
+\item Over \(M_i\) the remaining forcing giving \(U\) factors up
+to density on cones as
+\[
+          \Fn_{<X^+}(L,X)\times\PP_i\times\mathcal D_{b_i}(L).
+\]
+The address order is the full indicated order in \(M_i\),
+\(|\PP_i|\le X\), and the rectangle order \(\mathcal D_{b_i}(L)\)
+is \(X^+\)-cc there. The lower system includes its permanent guide.
+\item At \(i=0\) there are no lower levels. The address order is
+\(<\Theta_0^+\)-closed and the rectangle order and any inert guide
+at zero are \(<T_{0,2}\)-closed. These orders retain the stated
+closure when the address forcing is taken first. Thus \(U\) has
+no new sequences of length \(<T_{0,2}\) into \(\Theta_0\). All input
+families on \(T\) still work. In particular, the ground inequalities
+\[
+        (2^T)^{+m}<\nu_0<b_0<T_{0,2}\qquad(m<\omega)
+\]
+persist through this step.
+\end{itemize}
+
+\checkpt{Limit transfer}
+We use the \FM{384-L590}{singular-limit lemma} with the displayed
+endpoint, map and scale data. For \(s\) seats take \(e=2,\ldots,s+1\).
+At a proper nonzero limit \(t\), families on \(\Theta_i\) of size
+below every selected \(T_{i,e}\) with \(\D_{s,k}\) for cofinally
+many \(i<t\) give one on \(\Theta_t\) of size at most \(\Theta_t\).
+
+\newpage
+\noindent\textbf{Proof of Proposition~\ref{prop:continuation}, continued.}
+In place of the final Cohen order use just
+\[
+                         J=\Fn_{<T^+}(\Theta_0,T).
+\]
+In \(U\), \(\Theta_0^T=\Theta_0\) by the short codes at zero and the
+draft's ground packing equation (A). Hence \(J\) has size \(\Theta_0\).
+It is \(<T^+\)-closed and \((2^T)^+\)-Knaster by the delta-system
+argument. This is a fixed ground factor on the chosen cone. Indeed,
+the normal point fixes \(b_0\) and \(\Theta_0\), and a condition
+of \(J\) has a code of length at most \(T\) in \(\Theta_0\).
+These codes agree in the ground, each \(M_i\), and \(U\). We may
+therefore append \(J\) as an independent product factor at every cut.
+
+Fix \(s\in I\). Lemma~\ref{lem:address} with trivial lower forcing gives a
+\(\D_s\)-family on \(\Theta_0\) of size at most
+\((2^T)^{+s}<T_{0,2}\). The protected sequences are unchanged.
+
+\checkpt{Cardinals and products}
+The targets, endpoints, critical points and \(\eta\) are above
+\((2^T)^+\), preserving their required cardinalities and regularities.
+Since \(|J|=\Theta_0<\kappa_0\), counting subset names preserves the
+strong limit property at \(\eta\) and every nonzero limit
+\(\bk_t\), whose old cofinal sequence still witnesses singularity for
+\(t<\eta\). Closure keeps \(\Theta_0^\omega=\Theta_0\). For \(i>0\)
+each name for a function \(\bk_i\to\Theta_i\) is coded by at most
+\(\bk_i\) triples in \(\bk_i\times J\times\Theta_i\) by deciding
+antichains. Thus \(\Theta_i^{\bk_i}=\Theta_i\) persists, giving also
+\(2^{\bk_t}=\Theta_t\) at proper nonzero limits by the old lower bound.
+
+Each new member of a scale product has a pointwise strict bound in
+\(U\), by taking suprema of successor values on deciding antichains
+below the regular targets. Hence the scales remain cofinal. Each
+pair of rows still separates eventually, and taking a supremum of
+the pairwise thresholds gives eventual injectivity on each new set
+of rows of size less than the respective regular target.
+
+\checkpt{The remaining transfers}
+At \(i,i+1\) the remaining forcing over \(M_i\) is
+\[
+        \Fn_{<X^+}(L,X)\ \times\
+        \bigl(\PP_i\times\mathcal D_{b_i}(L)\times J\bigr).
+\]
+The lower factor is \(X^+\)-cc since
+\(|J|=\Theta_0\le X\), \(|\PP_i|\le X\) there and the rectangle
+product has this chain condition. Lemma~\ref{lem:address} gives a
+family at \(L\) enumerated in length at most \((2^X)^{+s}\) there,
+below \(\kappa_i<T_{i+1,2}\). At proper nonzero limits use the draft's
+singular-limit lemma with the earlier successors and exponents
+\(2,\ldots,s+1\), separately for each \(k\), then unite the families.
+The endpoints are cofinal in \(\eta\). Since the cone, the forcings
+and all size estimates work simultaneously for every \(s\in I\),
+the same extension suffices for all the required inductions.
+\end{proof}
+
+\newpage
+\noindent\textbf{Conditional proof of Theorem~\ref{thm:range}(ii).}
+For a range ending at finite \(s\ge3\), apply
+Proposition~\ref{prop:continuation} with \(I=\{s\}\) to the last
+family of Section~6. All earlier small witnesses have tables
+coded in \(T\) and all earlier maxima computations use unchanged
+power sets.
+
+For the singleton range \((\infty)\), take \(T=\chi\) immediately
+after the first Cohen step in Section~5, with its families \(E_m\)
+for all \(m\ge2\). Apply the same proposition once with
+\(I=\{2,3,\ldots\}\). This obtains the all-fair assertion from the
+pre-final hypotheses above without appealing to the draft's final
+game theorem. In both cases pass to \(V_\eta\) at the end. At each
+length below \(\eta\) the whole game, including all lists, lies in
+that rank.
+
+\checkpt{A bounded arithmetic preparation}
+For clarity, one can dispense with initial GCH altogether for this
+part. The following alternative choices avoid even a long preparation.
+For a finite target \(s\) write \(d=s-1\). At any stage requiring a jump at a regular infinite
+\(\chi\) with \(\chi^{<\chi}=\chi\), first force with
+\[
+              \Fn_{<\chi^+}(\chi^+,2^\chi),
+\]
+where the range is the current ordinal. Its union is onto that
+ordinal. Closure preserves all subsets of \(\chi\) and cardinals
+through \(\chi^+\), giving \(2^\chi=\chi^+\). Repeat at successive
+current cardinals through \(\chi^{+(d-1)}\). This gives the finite
+arithmetic through \(T=\chi^{+d}\) needed to count names at the jump.
+If prior witnesses are coded by \(<\chi\) ordinals, they persist.
+
+For initial value \(\infty\), first take any infinite cardinal \(B\)
+above \(\aleph_\omega\) but below the reserved inaccessible and apply
+the same single collapse at \(B\). Let \(\chi=B^+\). Now
+\(\chi^{<\chi}=\chi\), and adding \(\chi\) Cohen reals gives
+\(\cc=\chi\) and preserves this equation by counting sequences using
+at most \(B\) countable antichains. The families in Section~5 still
+have size \(<\chi\). Prepare the finite arithmetic at \(\chi\) just
+before its jump. For an initial finite value use the finite preparation
+at \(\omega\) before adding the specified number of reals.
+
+After any jump ending at \(T\), prepare GCH successively from \(T\)
+through the predecessor of \(\chi'=T^{+(s+2)}\) before the address
+step of Section~6. This preserves all earlier tables coded in \(T\)
+and suffices for its size, chain condition and sequence counts.
+All these finite preparations and elementary steps take place below
+the reserved inaccessible using small names. They preserve it and
+unboundedly many strongs below it by the lifting argument in Section~9.
+This proves the conditional claim without separate GCH. \hfill\(\square\)
+
+\newpage
+\section{Conditional inaccessible breakpoints}
+
+Under the forcing hypotheses of Section~8, one inaccessible limit
+\(\eta_*\) of strongs suffices for the following variation. Given
+\(s_1>\dots>s_r\ge2\), one can start with \(\infty\) and make all
+changes to \(s_1,\dots,s_r\) occur at strongly inaccessible
+cardinals \(a_1<\dots<a_r\), with \(2^{a_j}=a_j^{+(s_j-1)}\).
+
+\checkpt{Reflecting a bounded forcing conclusion}
+Fix \(T,I\) and the input families of Proposition~\ref{prop:continuation}.
+Choose \(2^{2^T}\le b<\eta_*\) and a strong
+\(\sigma\in(b,\eta_*)\). We claim there is a forcing on an ordinal
+below \(\sigma\) which adds no sequences of at most \(T\) ordinals
+below \(T\) and gives an inaccessible top \(\eta\in(b,\sigma)\)
+with \(\D_s(2^K)\) for all \(s\in I\) and infinite \(K<\eta\).
+Here the top is required to be inaccessible in the extension.
+
+First use Proposition~\ref{prop:continuation} with lower bound
+\(\sigma\) and top \(\eta'\), the least inaccessible limit of strongs
+above \(\sigma\). By the \FM{3198-L3210}{size bound in the draft}
+and the fixed ground factor \(J\), code the forcing by an order
+\(P\) on an ordinal at most \(\tau=\Theta(\eta')\).
+Take a strength embedding \(j:V\to M\) at \(\sigma\) with
+\(j(\sigma)>\tau\) and \(V_{\tau^+}\subseteq M\).
+The coded order belongs to \(M\).
+
+For every \(V\)-generic \(G\) for \(P\), \(M[G]\) agrees with \(V[G]\)
+through rank \(\eta'+\omega\). Indeed start with the empty set of
+names, at each successor take all subsets of the preceding names
+times \(P\), and take unions at limits. Evaluations cover each rank
+by the forcing theorem. Since \(P\) has rank at most \(\tau+O(1)\)
+and \(\tau^+\) is regular, all names at these stages belong to
+\(V_{\tau^+}\). Agreement covers the games, inaccessibility and the
+assertion about \(T\)-codes, since the ground \(T\)-sequences also
+agree. Thus \(M\) sees that \(P\) forces these assertions. Otherwise
+a contrary condition in \(M\) could be included in a \(V\)-generic.
+By elementarity, the stated first-order existence below \(j(\sigma)\)
+in \(M\) reflects below \(\sigma\) in \(V\). This argument requires
+no forcing theorem for arbitrary reflected extender systems.
+
+\checkpt{The first top}
+Use the small initial Cohen construction of Section~8 and reflect with
+\(I=\{2,3,\ldots\}\). Keep the full ambient extension. The resulting
+\(a_1\) is inaccessible and every smaller length is fair.
+
+\newpage
+\noindent\textbf{Introducing a change at \(a_j\).}
+Take \(a=a_j\), \(s=s_j\), \(d=s-1\). By induction every shorter
+length satisfies \(\D_s\), since the previous threshold was larger.
+Force with \(\Fn_{<a^+}(a^+,2^a)\) to arrange \(2^a=a^+\).
+This leaves all shorter games unchanged. Put \(T=a^{+d}\) in the
+intermediate model. Then \(T^a=T\). The case \(d=1\) follows
+from \(2^a=a^+\). At each further successor every \(a\)-sequence
+into the successor has bounded range, so the previous equality
+counts the sequences into each bound.
+
+Next force with \(\Fn_{<a}(T,2)\). This preserves inaccessibility of
+\(a\) and the shorter games. The \(a^+\)-cc and \(T^a=T\) give
+\(2^a=T\) by counting names and disjoint copies. The inaccessible
+case of Lemma~\ref{lem:cohen} supplies a \(\D_s\)-family on \(T\)
+of size at most \(T\). Lemma~\ref{lem:rank} with \(L=a\) supplies
+the lower bounds beginning at \(a\).
+
+Reflect the bounded forcing conclusion again with \(I=\{s\}\)
+and \(b=2^{2^T}\). Its top is the next
+\(a_{j+1}\) if another change is desired. The protected tables
+include all games on lengths \(\mu\) with \(2^\mu\le T\), and
+in particular all the completed earlier intervals. Repeat a finite
+number of times and pass to the final inaccessible rank.
+
+All intervening forcings have size and rank below the next available
+strong, using small names. They preserve \(\eta_*\) and unboundedly
+many strongs below it by the lifting argument on the next page.
+
+\checkpt{A separate ZFC implication for a single change}
+Suppose in any model that every length smaller than an infinite strong
+limit \(a\) is fair for all finite teams. This time \(a\) may be
+singular. The one collapse
+\[
+                     \Fn_{<a^+}(a^+,2^a)
+\]
+keeps all shorter games unchanged and gives \(2^a=a^+\). Indeed
+each table at length \(\mu<a\) has a code of length at most
+\(2^\mu<a\), and the forcing adds no subsets of \(a\).
+Lemma~\ref{lem:rank} at \(L=a,s=2\), together with rigidity, makes
+the threshold exactly two from there onward.
+
+Thus in any all-fair model one may take \(a=\beth_\alpha\) for any
+nonzero limit ordinal \(\alpha\) of that model. The same
+\(\beth_\alpha\) is the first departure from fairness and the first
+four-player win at three guesses in the extension. The shorter
+power sets and their cardinalities have not changed. The ZFC upper
+bound of \emph{Hat games on arbitrary stacks}, Theorem~1, also
+gives the exact deterministic value \(\lfloor(n-2)/2\rfloor\) at
+all \(K\ge a\) and \(n,k\ge2\) in this example.
+
+\newpage
+\noindent{\large\bfseries\color{ink}A bounded amount of strength suffices\par}
+\smallskip
+Conditional on the same extender calculations, the upper hypothesis
+in Sections~8--9 can be localized, using the
+same idea as the \FM{744-L751}{local-strength remark} of the
+extender draft. With the ground parameters of Section~8 it suffices
+to assume an inaccessible \(\eta_*\) and unboundedly
+many \((\theta+1)\)-strong cardinals below it, where
+\(\theta=\Theta(\eta_*)^+\).
+
+\checkpt{Getting the input systems}
+Use the least inaccessible above the required lower bound with
+unboundedly many cardinals of this fixed strength below it. Such a
+ceiling \(B\) can be taken at most \(\eta_*\). At every step of the
+draft's ground construction the target is the pair consisting of the
+ceiling and the earlier extender sequence. It has hereditary size at
+most \(\Theta(B)\), hence belongs to \(V_\theta\).
+\href{https://arxiv.org/pdf/math/0211419\#page=11}{Hamkins, \emph{A
+class of strong diamond principles}, Corollary~7(2)} supplies a
+\(\theta\)-strongness embedding anticipating this target. This gives
+the strength used in the \FM{3163-L3197}{factor and agreement argument}.
+Minimality of the ceiling makes the proper nonzero limit suprema
+singular. A reflecting embedding in Section~9 also needs no more
+than this common rank.
+
+\checkpt{Keeping the same hypothesis}
+Small forcing below \(\eta_*\) leaves its inaccessibility and the
+ordinal \(\theta\) unchanged. It preserves cardinal arithmetic at
+and above \(\eta_*\) by counting names. Also
+\(\beth_{\eta_*}=\eta_*\) before and after forcing, so the indicated
+beth calculation agrees.
+
+Take a forcing \(\PP\in V_\sigma\) of size \(<\sigma\) for a
+\((\theta+1)\)-strong \(\sigma<\eta_*\). Lift its witness through the
+same generic. For explicit rank control, let \(A_0=\varnothing\),
+\(A_{\xi+1}=\mathcal P(A_\xi\times\PP)\), and take unions at limits
+through \(\theta\). Evaluating these names covers \(V_\xi\) of the
+extension at every stage \(\xi\), by the forcing theorem. Since
+\(\theta\) is a regular cardinal and \(\PP\) has rank below it,
+every member of \(A_\theta\) has rank below \(\theta\). Hence every
+name in \(A_{\theta+1}\) belongs to ground \(V_{\theta+1}\), and
+the lifted target contains \(V_{\theta+1}\) of the extension. This
+preserves the fixed strength for unboundedly many \(\sigma\).
+For fully strong cardinals above the forcing the same proof applies
+at arbitrarily high regular ranks, proving their preservation as well.
+
+\newpage
+\section{Lower bounds from cardinal arithmetic}
+
+The last value in the range matters for consistency strength. If
+\(F(K)\ge s\ge3\) at all infinite cardinals, then at every infinite
+strong limit \(\mu\),
+\[
+                         2^\mu\ge\mu^{+(s-1)}.
+\]
+Otherwise Lemma~\ref{lem:rank} with \(a=L=\mu\) and \(d=s-2\)
+would give \(s\) seats a strict list improvement for \(k\ge2\).
+The same conclusion holds if just one fixed \(F_k\), \(k\ge2\),
+is always at least \(s\). A four-player loss at three guesses
+everywhere already implies \(2^\mu>\mu^+\) by the deterministic
+two-maxima strategy. Thus SCH must fail at every singular strong
+limit in all these cases.
+
+In the all-fair case the bound strengthens to
+\[
+                         2^\mu\ge\mu^{+(\omega+1)}.
+\]
+Indeed all finite gaps are excluded, and
+\(\cf(2^\mu)>\mu\) excludes \(\mu^{+\omega}\).
+
+\checkpt{A core-model consequence}
+For an explicit lower bound, suppose there is no sharp for an inner
+model with a strong cardinal, as in the standing hypothesis of
+\href{https://arxiv.org/pdf/math/9507214\#page=5}{Gitik and
+Mitchell}. Use their core model \(\mathcal K\) and their
+\href{https://arxiv.org/pdf/math/9507214\#page=6}{notation \(o(\mu)\)}
+for the order type of the indices of full extenders on \(\mu\).
+Under universal fairness, for every singular strong limit \(\mu\)
+of uncountable cofinality \(\delta\) their
+\href{https://arxiv.org/pdf/math/9507214\#page=30}{Theorem~3.1}
+gives
+\[
+ o(\mu)\ \ge\
+ \begin{cases}
+ \mu^{+\omega}, &\delta=\omega_1,\\
+ \mu^{+\omega}+\delta, &\delta>\omega_1 .
+ \end{cases}
+\]
+Use the limit cardinal \(\mu^{+\omega}\) of the ambient universe
+as the parameter \(\lambda\) in that theorem. This avoids its
+restriction on successors. The addition in the second line is ordinal.
+
+\checkpt{Iterated stationarity}
+In \(\mathcal K\) let \(C_0\) consist of measurables \(\mu\) with
+\(o(\mu)\ge\mu^{+\omega}\), computed internally. Take intersections at
+limits and put
+\[
+ C_{\alpha+1}=\{\mu\in C_0:C_\alpha\cap\mu
+                         \text{ is stationary in }\mu\}.
+\]
+The recursion can be performed below each fixed height. For every
+ordinal \(\alpha\), each ambient singular strong limit \(\mu\) with
+\(\cf(\mu)\ge\aleph_{\alpha+1}\) belongs to \(C_\alpha\).
+The theorem gives the base case and limits are immediate. At a
+successor let \(\delta=\cf(\mu)\ge\aleph_{\alpha+2}\). Take a strictly
+increasing continuous cofinal sequence of strong limits above
+\(\delta\) in \(\mu\). Each club of \(\mu\) in \(\mathcal K\) is
+still club externally. Its preimage meets the stationary set of
+indices of cofinality \(\aleph_{\alpha+1}\) in \(\delta\). The point
+there belongs to \(C_\alpha\) by induction. This gives unboundedly
+many members at each stage, leaving the exact strength open.
+
+\newpage
+\section{Finite alphabets in the same realizations}
+
+All the constructed ranges work simultaneously for any finite
+alphabet of size \(c\ge2\). In particular, with superscript \(c\)
+marking the alphabet and \(F(K)=s<\infty\), the values in the
+constructed models satisfy
+\[
+ \begin{aligned}
+ v^{(c)}_{n,k}(K)&=\min(n,s)c^{-k}+(n-s)_+/c,\\
+ g^{(c)}_{n,k}(K)&=\lfloor(n-s)_+/c\rfloor
+                                      &&\text{if }c^k>cs .
+ \end{aligned}
+\]
+For \(F(K)=\infty\) they are \(nc^{-k}\) and \(\lfloor nc^{-k}\rfloor\).
+
+\begin{proof}
+The upper bound for \(s\) seats transports from binary stacks by
+disjoint blocks. Encode each position by \(h\) bits interpreted as a
+binary integer modulo \(c\). For any proposed \(c\)-color list, a
+correct announcement of \(k\) colors corresponds to at most
+\(M=\lceil 2^h/c\rceil^k\) binary words of length \(hk\) on the
+selected blocks. Cycle through their preimages in a fixed order,
+padding to \(M\) by arbitrary words. The binary list bound gives a
+deal whose induced color deal scores at most \(Ms2^{-hk}\) on
+average in the original list. As \(h\) grows its minimum is therefore
+at most \(sc^{-k}\).
+
+For \(n>s\), freeze the extra seats up to independent constant
+translations modulo \(c\), with at most one translation correct per
+seat at fixed other data. In the maxima argument the number of stacks
+on an infinite domain \(L\) is still \(2^L\), and fewer than \(a\)
+candidate stacks still have fewer than \(L\) joint column types.
+Use groups of \(c\) surviving seats with distinct targets for the
+sum of their first colors modulo \(c\). Each seat predicts its
+required constant color. For the lottery use uniform constant
+predictions and the same random subset of positions as before.
+Convexity gives \(\sum_{i=1}^c p_i^k/c\ge c^{-k}\) for a block
+with color fractions \(p_i\). This proves the two bounds as in
+Lemma~\ref{lem:rank}. In the fair case use uniform word guesses
+for lists and groups of \(c^k\) seats with distinct targets for
+the coordinatewise word sum for the deterministic guarantee.
+\end{proof}
+
+\checkpt{Scope}
+The ordered ranges do not specify all possible locations of changes.
+The formulas also leave open the exact deterministic score at small
+guess lengths outside the stated rounding regime. A finite list beating
+fair always gives some deterministic team beating fair on the same
+positions. For each virtual seat take one physical seat per list entry,
+represent the virtual stack by their sum modulo \(c\), and have each
+member subtract the visible teammates' colors from its own list entry's
+prediction. Their successes sum to the list total on that virtual deal.
+
+\end{document}

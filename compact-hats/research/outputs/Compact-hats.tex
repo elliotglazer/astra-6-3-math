@@ -1,0 +1,496 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Four-player hats and strong compactness},pdfsubject={Necessary conditions, an ultrapower bound and a Cohen forcing calculation}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Four-player hats and strong compactness}
+\fancyhead[R]{\small\sffamily\color{quiet}Working note\quad 18 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\Good}{\mathsf{Good}}
+\newcommand{\Win}{\mathsf{Win}}
+\newcommand{\img}{\mathbin{''}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\begin{document}
+
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad WORKING NOTE\hfill 18 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Four-player hats and strong compactness\par}
+\vspace{4pt}
+\noindent{\large\color{quiet}Restrictions on a counterexample and a forcing lemma\par}
+\medskip
+
+\noindent Work in ZFC. Each of four players wears a binary stack \(x_i:K\to 2\),
+sees the other three stacks and simultaneously names three distinct
+positions and their colors on their own stack. Write \(\Win(K)\) if a
+strategy guarantees at least one completely correct announcement.
+Strategies are arbitrary functions. The question is whether a strongly
+compact \(\kappa\) can satisfy \(\neg\Win(\kappa)\).
+
+\checkpt{Status}
+The consistency question remains unresolved here. A positive answer would
+give failure of SCH at every singular strong limit below a strongly compact
+cardinal, a question recorded by
+\href{https://arxiv.org/pdf/2103.00072\#page=4}{Goldberg, after Theorem 2.10}.
+There is a further restriction on how the relevant ultrapowers compute
+power sets. Theorem~\ref{thm:cohen} deals separately with forcing the game
+bound at an inaccessible limit.
+
+\section{The arithmetic obstruction}
+If \(K\) embeds into \(L\), then \(\Win(K)\) implies \(\Win(L)\) by ignoring
+the other hats. The following version of the
+{two-maxima argument}
+will also be useful in an inner model.
+
+\begin{lemma}\label{lem:row}
+List all stacks as \(x_\xi\) for \(\xi<\eta\). Suppose that for each
+\(\alpha<\eta\) there is a sequence of triples of distinct positions such
+that each \(x_\xi\), \(\xi\le\alpha\), is constant on every sufficiently
+late triple. Then \(\Win(K)\).
+\end{lemma}
+\begin{proof}
+Fix one such row for each \(\alpha\). On a deal, first remove the seat of
+largest index in the list, say \(\alpha\). In row \(\alpha\), remove the seat
+with latest threshold for constancy among the remaining three. Break all
+ties by seat number. The two remaining seats can each make both selections
+using just their visible stacks. On the triple at the second threshold, each
+has a constant bit. The earlier seat copies the other's first bit throughout
+and the later seat guesses its complement throughout. One succeeds. Every
+seat follows the same visible selection rule.
+\end{proof}
+
+\begin{corollary}\label{cor:gch}
+If \(\lambda\) is an infinite strong limit and \(2^\lambda=\lambda^+\),
+then \(\Win(\lambda)\). Thus a counterexample requires \(2^\lambda>\lambda^+\)
+at every infinite strong limit \(\lambda\le\kappa\), including \(\kappa\).
+\end{corollary}
+\begin{proof}
+Each initial segment through \(\alpha<\lambda^+\) is a union of
+\(\cf\lambda\) increasing sets of size less than \(\lambda\). On each set of
+size \(\gamma\), there are at most \(2^\gamma<\lambda\) column types.
+Three positions have the same type. These triples give the required row.
+\end{proof}
+\newpage
+\section{How much compactness suffices locally?}
+
+The next argument is a local form of Solovay's theorem. Compare
+\href{https://math.berkeley.edu/~goldberg/Papers/UABook.pdf\#page=186}{Goldberg,
+\emph{The Ultrapower Axiom}, Lemma 7.2.18 and Theorem 7.2.19}.
+It uses just one ultrafilter at the relevant successor.
+
+\begin{proposition}\label{prop:local}
+Let \(\lambda\) be singular strong limit of cofinality \(\theta\).
+If \(\lambda^+\) carries a uniform \(\theta^+\)-complete ultrafilter,
+then \(2^\lambda=\lambda^+\) and \(\Win(\lambda)\).
+\end{proposition}
+\begin{proof}
+Take the ultrapower \(i:V\to N\) by this ultrafilter. It fixes \(\theta\)
+and all smaller ordinals. Put \(s=\sup i\img\lambda^+\). The identity
+function on \(\lambda^+\) represents an upper bound for \(i\img\lambda^+\)
+strictly below \(i(\lambda^+)\), by uniformity. Externally
+\(\cf(s)=\lambda^+\). In \(N\) the regular cardinal
+\(\delta=\cf^N(s)\) is at most \(i(\lambda)\), and is strictly smaller
+since \(i(\lambda)\) is singular there.
+
+Take in \(N\) a closed cofinal set \(C\subseteq s\) of order type
+\(\delta\). In \(V\) the set
+\[
+                 X=\{\beta<\lambda^+:i(\beta)\in C\}
+\]
+is unbounded. Indeed, above any prescribed starting point alternate
+between \(i\img\lambda^+\) and \(C\) in a strictly increasing sequence
+of length \(\omega\). Its supremum is in \(C\) by closedness and is an
+image point by continuity of \(i\) at countable cofinality.
+
+As \(\lambda\) is strong limit, \(2^\lambda=\lambda^\theta\), by coding a
+subset using its restrictions along a cofinal sequence. If \(2^\lambda\)
+exceeded \(\lambda^+\), there would be an injection
+\(f:\lambda^{++}\to{}^\theta X\) in \(V\). Form in \(N\) the set
+\[
+              B=\{\gamma<i(\lambda^{++}):
+                         i(f)(\gamma)\in{}^\theta C\}.
+\]
+It contains \(i\img\lambda^{++}\), since \(i\) fixes \(\theta\) pointwise.
+In \(N\) its size is at most \(\delta^\theta<i(\lambda)\), by the strong
+limit property. So \(B\) is bounded in the regular \(i(\lambda^{++})\).
+Yet \(i\img\lambda^{++}\) is cofinal there. Every representative with
+values in \(\lambda^{++}\) has domain \(\lambda^+\) and hence bounded
+range. This contradiction proves the proposition by
+Corollary~\ref{cor:gch}.
+\end{proof}
+
+\checkpt{Consequences}
+For \(\cf\lambda=\omega\), countable completeness suffices. Accordingly
+a counterexample has no such uniform ultrafilter on any of the indicated
+successors below \(\kappa\). In particular there is no smaller
+\(\omega_1\)-strongly compact cardinal. Indeed, choose a singular strong
+limit of countable cofinality strictly between it and \(\kappa\) and
+extend the cobounded filter on its successor. In the other direction,
+strong compactness of \(\kappa\) itself gives the hypothesis whenever
+\(\lambda>\kappa\) and \(\cf\lambda<\kappa\), by extending that same filter
+to a \(\kappa\)-complete ultrafilter.
+\newpage
+\section{An ordinal bound in every sufficiently large ultrapower}
+
+\begin{theorem}\label{thm:interval}
+Suppose \(\kappa\) is strongly compact and \(\neg\Win(\kappa)\).
+Let \(j:V\to M\) be an ultrapower by a \(\kappa\)-complete ultrafilter
+with critical point \(\kappa\). For each singular strong limit
+\(\lambda\) in \(V\) with \(\kappa<\lambda<j(\kappa)\) and
+\(\theta=\cf^V\lambda<\kappa\), one has the strict ordinal inequalities
+\[
+    \boxed{\quad (\lambda^+)^V<(2^\lambda)^M<(\lambda^{++})^V.\quad}
+\]
+In particular \((\lambda^{++})^M<(\lambda^{++})^V\).
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:local}, \(2^\lambda=\lambda^+\) in \(V\).
+The ultrapower is closed under sequences of length \(<\kappa\) in
+\(V\), by taking a sequence of representatives and using that \(j\)
+fixes the length pointwise. Thus \(\cf^M\lambda=\theta\).
+Also \(\lambda\) is a strong limit cardinal in \(M\). A contrary
+injection from \(\lambda\) into an internal smaller power set would
+remain one in \(V\).
+
+Set \(\eta=(2^\lambda)^M\). An internal bijection from \(\eta\) onto
+\(\Pow(\lambda)^M\) is an external injection into \(\Pow(\lambda)^V\),
+so \(\eta<(\lambda^{++})^V\). If \(\eta\le(\lambda^+)^V\), fix in
+\(M\) a list of all its stacks of length \(\eta\). For each
+\(\alpha<\eta\) the segment through \(\alpha\) has size at most
+\(\lambda\) \emph{in \(V\)}. In \(V\), cover this segment by an
+increasing chain of \(\theta\) sets of size less than \(\lambda\).
+Taking three identical columns at each stage gives a row of length
+\(\theta\) eventually homogeneous for each stack in the segment.
+
+The individual row belongs to \(M\) by closure. That it works for
+this particular initial segment is absolute. This holds for every
+\(\alpha<\eta\), so choice \emph{in \(M\)} supplies the whole family
+of rows there. Lemma~\ref{lem:row} gives \(M\models\Win(\lambda)\),
+contrary to \(M\models\neg\Win(j(\kappa))\) by monotonicity and
+elementarity. Finally \(M\) must see failure of GCH at \(\lambda\) by
+Corollary~\ref{cor:gch}, so \((\lambda^{++})^M\le\eta\).
+\end{proof}
+
+\checkpt{Why the interval matters}
+Strong compactness supplies such embeddings with \(j(\kappa)\) arbitrarily
+large, using fine measures on \(\Pow_\kappa(\Theta)\). The seed covers
+\(j\img\Theta\) and has internal size less than \(j(\kappa)\).
+For example one may take \(\lambda=\sup_{n<\omega}\beth_n(\kappa)\),
+where \(\beth_0(\kappa)=\kappa\). A single embedding as above with
+correct \(\lambda^{++}\) rules out the counterexample. This excludes
+supercompact \(\kappa\), since one can take a target closed under
+\(\lambda^{++}\)-sequences. Strong compactness alone supplies the
+covering seed, with no such closure in this argument.
+\newpage
+\section{A Cohen forcing calculation at an inaccessible limit}
+
+For positive integers \(n,m\) write
+\[
+ v_{n,m}(K)=\sup_{\ell\ge1,\ S_1,\ldots,S_\ell}
+       \ \min_{x\in({}^K 2)^n}
+       \frac1\ell\sum_{a=1}^{\ell}
+           \#\{\text{players entirely correct under }S_a\text{ on }x\}.
+\]
+Each announcement specifies \(m\) distinct positions and their colors.
+Lists may repeat strategies. This value is nondecreasing with the number
+of positions. A winning strategy gives \(v_{n,m}(K)\ge1\).
+
+\begin{theorem}\label{thm:cohen}
+Suppose \(\kappa\) is strongly inaccessible, \(n\ge2\), and
+\(\Theta\ge\kappa^{+(n-1)}\). For \(G\) generic for
+\(\Fn_{<\kappa}(\Theta,2)\), the partial binary functions with domains
+of size \(<\kappa\) ordered by extension, one has for
+\(\kappa\le\mu\le\Theta\)
+\[
+             v^{V[G]}_{n,m}(\mu)=
+             \sup_{m\le\gamma<\kappa} v^V_{n,m}(\gamma).
+\]
+\end{theorem}
+\begin{proof}
+Write \(c\) for the right side. Split the forcing into two factors
+each on \(\Theta\) positions. Each is \(<\kappa\)-closed and
+\(\kappa^+\)-cc by the generalized delta-system lemma and
+\(\kappa^{<\kappa}=\kappa\). No new stacks, strategies or lists on
+any \(\gamma<\kappa\) are added. They have codes of length
+\(<\kappa\) by the strong limit property. This proves the lower bound.
+It suffices to show the upper bound for \(\Theta\).
+
+In the extension by the first factor, choose distinct
+\(r_u\in{}^\kappa 2\) for \(u<\Theta\), using disjoint generic
+copies of \(\kappa\). There is a family \(A\subseteq{}^\Theta2\) of
+size at most \(\kappa\) realizing every partial assignment of size
+\(<\kappa\). Use all maps \(u\mapsto h(r_u\res \xi)\) with
+\(\xi<\kappa\) and \(h:{}^\xi2\to2\). The prefixes can be made
+distinct on any prescribed set of \(<\kappa\) positions by regularity.
+For each length there are \(<\kappa\) such maps.
+
+Work over this intermediate model. Suppose a condition \(p\) of the
+second factor forces a list of fixed length \(\ell\) to guarantee at
+least \(c+\epsilon\), with \(\epsilon>0\). Put \(d=n-1\) and choose
+\(N<\omega\) with \(dm/N<\epsilon\). Use \(\kappa^{+d}\) disjoint copies
+of \(\Theta\) outside \(\dom p\) as candidate generic stacks for the
+first \(d\) seats. The last seat will use a member of \(A\).
+
+\checkpt{Choosing copies}
+For each set of \(d-1\) visible copy labels, read all outputs for
+the missing seat below \(p\) by maximal antichains, including all
+orders, seats and choices in \(A\). Together these antichains touch
+at most \(\kappa\) copies. Forbid their labels. Choose \(d\) labels
+with none forbidden by the others. For \(d=1\) avoid the one forbidden
+set. Otherwise take \(\kappa^{+(d-1)}\) labels and a point outside
+them and all sets they forbid. Inside the set apply induction to the
+rule adjoining that point to the input.
+\newpage
+\noindent\textbf{Proof of Theorem~\ref{thm:cohen}, continued.}
+
+\checkpt{Two passes}
+Give each selected copy \(i\) a mask \(z_i<N\) and positions \(D_i\)
+with variable default bits. Each such position may have a fixed
+overwrite for one mask of its seat. Off these copies all conditions
+use a common assignment extending \(p\).
+
+In a pass visit every tuple in \(N^d\). At a tuple freeze the sets
+\(D_i\) recorded so far. Run through all assignments to these frozen
+sets, fewer than \(\kappa\) by the strong limit property. For each
+assignment apply the current masks, include all fresh decisions from
+earlier steps at this tuple and the common assignment, then extend
+to decide the required outputs. Keep new assignments off the copies
+in common. A fresh position on copy \(i\) gets its new value as an
+overwrite for the current \(z_i\), with a variable default otherwise.
+It stays fixed for this tuple. At limits take unions. Regularity keeps
+all sizes below \(\kappa\), and earlier decisions persist since new
+positions were previously unset.
+
+First decide only the outputs of the last seat, which does not see its
+own stack. The union \(D_n\) of its possible queries has size
+\(<\kappa\). Choose \(a_w\in A\) extending each \(w\in{}^{D_n}2\).
+In a second pass, retaining the records, decide the other outputs for
+\emph{all} \(a_w\) using the chosen antichains. Include every still
+unassigned queried position on each selected copy as a default without
+overwrite. Pad all \(D_i\), including \(D_n\), to one size
+\(m\le\gamma<\kappa\) and fix bijections from \(\gamma\) onto them.
+The last seat uses only the original \(D_n\) to choose its representative.
+
+\checkpt{Using the smaller game}
+Each mask tuple gives a list on \(\gamma\). Use the recorded outputs,
+transporting the queries back by the bijections. These strategies are
+legal. The last output ignores \(w\). For each of the first \(d\)
+seats the deciding antichains ignore its copy. Varying its defaults and
+mask alone leaves the assignments off that copy unchanged, so its
+outputs are independent of both.
+
+Concatenate these lists. In the intermediate model some one deal of
+defaults has average score at most \(c\), by the smaller values.
+For these defaults and fixed other masks, at most \(m\) choices of
+\(z_i\) can change any bit queried by one announcement for \(i\).
+The last seat has no overwrites. The average actual score over all
+tuples is at most \(c+dm/N\). Some tuple therefore gives a condition
+below \(p\) forcing less than \(c+\epsilon\), a contradiction.
+\end{proof}
+
+\checkpt{A consequence at \(\kappa^{++}\)}
+If \(v^V_{3,3}(\gamma)=3/8\) for \(3\le\gamma<\kappa\), then taking
+\(\Theta=\kappa^{++}\) gives \(v_{4,3}(\kappa)\le7/8\).
+Indeed freeze the fourth stack up to complementation, use the
+three-seat result on the combined list for the two orientations, and
+add at most \(1/2\) for the fourth seat on average. This does not
+establish preservation of strong compactness or the needed lower
+cardinal hypothesis.
+\newpage
+\section{What reflects about scales}
+
+Let \(\lambda>\kappa\) be singular strong limit of countable cofinality,
+with \(\kappa\) strongly compact. Fix a \(\kappa\)-complete ultrapower
+\(j:V\to M\) with critical point \(\kappa\) and an internal cover of
+\(j\img\lambda^+\) of \(M\)-size below \(j(\kappa)\). For regular
+\(\rho\in[\kappa,\lambda^+]\) put
+\[
+ s_\rho=\sup j\img\rho,\qquad
+ d_\rho=\cf^M(s_\rho),\qquad s=s_{\lambda^+},\quad \tau=d_{\lambda^+}.
+\]
+These cofinalities are less than \(j(\kappa)\), by intersecting the
+cover with the appropriate supremum. Externally
+\(\cf^V(s_\rho)=\rho\), so the \(d_\rho\) are infinite. We order products
+by strict eventual domination \(<^*\), ignoring finitely many coordinates.
+A scale is a strictly increasing cofinal sequence.
+
+\begin{proposition}\label{prop:scale}
+For every strictly increasing sequence of regulars
+\(\langle\rho_n:n<\omega\rangle\) in \([\kappa,\lambda)\) cofinal in
+\(\lambda\), the model \(M\) has a scale of length \(\tau\) in
+\(\prod_n d_{\rho_n}\). In addition, for all sufficiently large regular
+\(\rho<\lambda\) there is a ground function \(g:\lambda^+\to\rho\)
+such that
+\[
+                              s_\rho=j(g)(s).
+\]
+\end{proposition}
+
+\begin{proof}
+Proposition~\ref{prop:local} gives \(\lambda^\omega=\lambda^+\).
+In \(V\) choose a scale \(F=\langle f_\alpha:\alpha<\lambda^+\rangle\)
+in \(\prod_n\rho_n\). Indeed every family of size at most \(\lambda\)
+has a strict eventual upper bound. Enumerate it in length \(\lambda\)
+and at \(n>0\) strictly exceed the values of the first \(\rho_{n-1}\)
+members. Thus one can recursively dominate all previous choices and
+the next member of an enumeration of the product.
+
+In \(M\) the sequence \(q=(s_{\rho_n})_{n<\omega}\) is an exact upper
+bound for \(j(F)\res s\). Each term of that segment is eventually below
+\(j(f_\alpha)\) for some \(j(\alpha)<s\), hence eventually below \(q\).
+Conversely, for \(h<^*q\) in \(M\), choose in \(V\) some \(u\in\prod_n\rho_n\)
+with \(h(n)<j(u(n))\) at every sufficiently large coordinate. A single
+\(f_\alpha\) eventually strictly dominates \(u\), giving
+\(h<^*j(f_\alpha)\).
+
+Restrict the segment to an increasing cofinal sequence of length \(\tau\)
+in \(s\) and replace any coordinate outside \(q(n)\) by zero. This yields
+a scale in \(\prod_n q(n)\). Use increasing cofinal maps
+\(d_{\rho_n}\to q(n)\) to round each value up to its least possible
+index. The rounded sequence is nondecreasing modulo finite and strictly
+cofinally dominates. Thin it recursively to a strictly increasing cofinal
+sequence of length \(\tau\), using regularity of \(\tau\).
+
+\newpage
+The class \(H=\{j(f)(s): f\text{ is a function on }\lambda^+\}\)
+is elementary in \(M\). This is the range of the factor map from the
+ultrapower by the ultrafilter derived at \(s\), or follows directly by
+choosing witnesses pointwise. It contains \(s\) and every \(j(x)\).
+Consequently \(H\) contains an exact upper bound \(q'\) with nonzero
+coordinates for \(j(F)\res s\). Any two such bounds agree eventually.
+If \(q'(n)>q(n)\) infinitely often, put \(h(n)=q(n)\) there and zero
+elsewhere. Exactness at \(q'\) contradicts the upper bound \(q\).
+Interchange the roles for the reverse inequality.
+
+Thus \(s_{\rho_n}\in H\) for all but finitely many \(n\), since natural
+numbers belong to \(H\). One may replace a representing function by a
+\(\rho_n\)-valued one, using zero wherever it was outside \(\rho_n\).
+If unboundedly many regulars below \(\lambda\) failed the assertion,
+a cofinal increasing sequence of them would contradict this conclusion.
+\end{proof}
+
+\checkpt{What this gives back in \(V\)}
+All the products above have the same scale length. For example, start
+with a countable collection of cofinal sequences of regulars below
+\(\lambda\). Take all their corresponding \(d_\rho\)'s together.
+The array belongs to \(M\) by countable closure. By elementarity, the
+existence of a countable array of regulars with these order comparisons
+and simultaneous common scale length below \(j(\kappa)\) reflects to
+an array below \(\kappa\). One codes the comparisons by a real fixed
+by \(j\). No identification of the reflected cardinals with the original
+\(\rho\)'s is intended.
+
+\checkpt{The gap for the game}
+For blocks \(K_n\) and regular widths \(w_n\), consider sets of patterns
+\(S_{\alpha,n}\subseteq{}^{K_n}2\) of size \(<w_n\) such that every
+choice of one pattern per block is eventually caught in \(n\) for all
+sufficiently large \(\alpha<\tau\). When \(2^\gamma<|K_n|\) for all
+\(\gamma<w_n\), three identical columns on each \(S_{\alpha,n}\) give
+the rows of Lemma~\ref{lem:row} on the disjoint union of the blocks.
+
+This method demands a common scale length throughout a range of
+cardinals. For each choice of regulars
+\(w_n\le\mu_n\le 2^{|K_n|}\), inject \(\mu_n\) into the patterns of
+block \(n\). The supremum of the successors of indices caught by
+\(S_{\alpha,n}\) is below \(\mu_n\). As \(\alpha\) varies, these functions
+eventually strictly dominate each element of \(\prod_n\mu_n\) for all
+sufficiently large \(\alpha\). Regularity of \(\tau\) again gives a
+scale by thinning. Proposition~\ref{prop:scale} supplies the cardinals
+\(d_\rho\), but it does not put every intermediate regular of a suitable
+range among them.
+\newpage
+\section{A uniform condition on small sets of positions}
+
+Here countable sets may be finite. For a family \(Y\subseteq{}^\lambda2\)
+and \(a\subseteq\lambda\), write \(Y\res a=\{y\res a:y\in Y\}\).
+
+\begin{theorem}\label{thm:escape}
+Suppose \(\kappa<\lambda\) are infinite cardinals, \(\lambda\) is strong
+limit of countable cofinality and \(2^\lambda=\lambda^+\).
+If \(\neg\Win(\kappa)\), there is a single function \(F\) assigning
+a coloring \(F(x):x\to2\) to every \(x\in[\lambda]^{\le\kappa}\)
+with the following property. For each \(Y\subseteq{}^\lambda 2\)
+of size at most \(\lambda\), there is a countable \(t_Y\subseteq\lambda\)
+such that
+\[
+ t_Y\subseteq x\ \Longrightarrow\
+ \exists a\in[x]^{\le\omega}\quad F(x)\res a\notin Y\res a .
+\]
+\end{theorem}
+
+\begin{proof}
+Enumerate \({}^\lambda2=\{y_\xi:\xi<\lambda^+\}\).
+For each \(\alpha<\lambda^+\), fix a countable row of triples eventually
+homogeneous for every \(y_\xi\) with \(\xi\le\alpha\), as in the proof of
+Corollary~\ref{cor:gch}. Let \(t_\alpha\) be its support.
+
+For a given \(x\), put \(I_x=\{\alpha:t_\alpha\subseteq x\}\).
+There must be a coloring \(F(x)\) outside
+\[
+                   \bigcup_{\alpha\in I_x}\{y_\xi\res x:\xi\le\alpha\}.
+\]
+Otherwise each coloring on \(x\) would be eventually homogeneous within
+every sufficiently late row indexed by \(I_x\) in its inherited order.
+Indeed, take its first witnessing row as the outer threshold and use
+the same extension on all later rows. The two maxima from
+Lemma~\ref{lem:row} would give \(\Win(x)\), contradicting
+\(\neg\Win(\kappa)\). Choose all the \(F(x)\)'s now.
+
+Write \(Y=\bigcup_{n<\omega}Y_n\) with \(|Y_n|<\lambda\).
+In the compact product \({}^\lambda2\),
+each closure \(\overline{Y_n}\) has size at most
+\(2^{2^{|Y_n|}}<\lambda\). Indeed, positions with identical columns on
+\(Y_n\) remain identical on its closure. Thus
+\(\bigcup_n\overline{Y_n}\) lies in one initial segment through some
+\(\alpha<\lambda^+\). Take \(t_Y=t_\alpha\). For \(x\) containing \(t_Y\),
+the coloring \(F(x)\) lies outside the projection of each
+\(\overline{Y_n}\) onto \(x\). These projections are compact, hence closed,
+so a finite subset of \(x\) witnesses each omission. Unite the witnesses.
+\end{proof}
+
+\checkpt{Application to strong compactness}
+Take \(\lambda=\sup_{n<\omega}\beth_n(\kappa)\) as before. The same
+\(F\) works for \emph{every} countably complete fine ultrafilter \(U\)
+on \(\Pow_\kappa(\lambda)\). For each \(Y\) as above,
+\(\{x:F(x)\in Y\res x\}\notin U\), since its complement contains the
+cone over \(t_Y\). Conversely, to prove a win it would suffice to show
+that every such assignment admits some family \(Y\) of at most
+\(\lambda\) full colorings for which the matching domains are cofinal
+under inclusion in \(\Pow_\kappa(\lambda)\). This last conclusion has
+not been derived here from strong compactness.
+\end{document}
+

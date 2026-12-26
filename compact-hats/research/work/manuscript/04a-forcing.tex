@@ -1,0 +1,206 @@
+\section{The forcing and the two orders}\label{sec:forcing}
+
+The framework of overlapping extenders, inverse seeds, and finite trees
+of points comes from Benhamou and Jirattikansakul \cite[Section 3]{BJ}.
+We need different factors between points, including rectangle forcings
+at countably many sizes. The order below retains permanent auxiliary
+conditions at every cut, even after the corresponding ordinary coordinates
+have moved. We prove the relevant properties for this order. In
+particular the Prikry property and the scale calculation for these factors
+are not being invoked from \cite{BJ}.
+
+\subsection{Rectangles for the local maps}
+
+For a regular infinite cardinal \(\tau\) and a set \(L\), a condition in
+\(\ED_\tau(L)\) consists of a row set \(S\subseteq L\) of size \(<\tau\),
+a length \(\ell<\tau\), and a map \(S\times\ell\to\tau\). The length
+is recorded even if \(S\) is empty. Extension adds rows and columns,
+retains all existing values and gives distinct values on each new
+column to all the old rows. This order is \(<\tau\)-closed by unions.
+Adding any designated row and reaching any designated length are dense.
+For two distinct rows, all columns after their joint appearance give
+different values. Consequently, writing \(h^u\) for the map read at
+column \(u\), one gets eventual injectivity on any set of fewer than
+\(\tau\) rows in any further extension in which \(\tau\) stays regular.
+
+Restriction to a subset of the rows, retaining the length, is a complete
+projection. Given an extension of the restriction, fill the extra old
+rows in each new column with distinct values avoiding the values already
+assigned in it. There are fewer than \(\tau\) entries to avoid.
+Newly introduced rows have no obligation in columns preceding their
+appearance. The same statement holds coordinatewise for the full product
+\[
+                   \dd_B(L)=\prod_{2\le e<\omega}\ED_{B^{+e}}(L).
+\]
+It is \(<B^{++}\)-closed and \(\Delta(B)^{++}\)-Knaster. For the latter,
+tag each row by its exponent. There are at most \(\Delta(B)\) tagged rows
+in a condition. Apply the generalized delta-system lemma at
+\(\Delta(B)^+\), which is regular and satisfies
+\((\Delta(B)^+)^{<\Delta(B)^+}=\Delta(B)^+\). Match heights and root
+assignments using at most \(2^{\Delta(B)}=\Delta(B)^+\) patterns.
+Unions of pairs work. The same proof allows at most \(B\) more tags
+per exponent and any subcollection of the exponents. Section~\ref{sec:quotient}
+gives the finer preservation bounds.
+
+\begin{lemma}[Internal and external rows]\label{lem:regularrows}
+For an \(i\)-domain \(d\), the internal forcing
+\(\dd_B(j_i(d))^{M_i}\) embeds regularly in \(\dd_B(j_i(\Theta))^V\).
+More explicitly, every maximal antichain of the former computed in
+\(M_i\) is predense in the latter. This holds on cones, for any
+subcollection of exponents, and jointly with the earlier guide products
+defined below.
+\end{lemma}
+\begin{proof}
+In \(M_i\) the antichain uses a set of at most \(\Delta(B)^+\)
+tagged rows by the preceding chain condition. Include the rows of the
+cone condition. The set of rows, call it \(S\), need not belong to
+\(H_\Theta\). But using an enumeration of \(S\) in \(M_i\), each
+external condition on \(S\) has a code in \(H_\Theta\), so belongs to
+\(M_i\). This applies to all exponents together. The antichain is
+maximal on the external forcing restricted to these rows. For instance,
+an internal common extension can be restricted back to \(S\).
+Complete projection to subrows gives predensity on the entire external
+forcing. The same restriction to the rows of two conditions proves
+absoluteness of compatibility. The argument works for additional
+tagged factors with the same internal row sets as the external factors.
+For the earlier guides the identity of those row sets follows from
+Lemma~\ref{lem:ground-agreement}.
+\end{proof}
+
+\subsection{Conditions and ceilings}
+Fix an admissible system of length \(\alpha\). The forcing \(\PP_\alpha\)
+uses a finite set of \emph{active} indices below \(\alpha\).
+Each active \(a\) has a fixed normal value \(\nu_a\) satisfying the normal
+requirement of Section~\ref{sec:ground}. Its lower system has parameter
+\(b_a=s_a(\nu_a)\), endpoint \(\Theta_a=\Theta(b_a)\), and extender
+sequence \(t_a(\nu_a)\). The top cut \(\alpha\) has the original system.
+
+At level \(i\) the governing cut \(a\) is the least active index
+\emph{strictly above} \(i\), or the top cut if none exists. Use
+\(B,\Theta,j_h\) for the parameters and embeddings of this governing
+system when discussing one segment. Thus an active level is the bottom
+of the segment above it. Its own lower system governs the segment
+immediately below it. In every segment the domain \(d_i\) is an
+\(i\)-domain in \(\Theta\). The domains are nested, so \(d_h\subseteq d_i\)
+for \(h<i\). Across an active cut \(i\) this is automatic since all
+earlier rows are below \(\Theta_i<\kappa_i\).
+
+At every level take \(f_i:d_i\to\kappa_i\). Require \(f_i(\kappa_i)\)
+to satisfy the normal requirement even as an inactive placeholder.
+After activation it equals the fixed \(\nu_i\).
+\begin{itemize}
+\item At active \(i\) take an address condition and a rectangle tuple
+\[
+ c_i\in\Fn_{<\Theta_i^+}(d_i,\Theta_i),\qquad
+ r_i\in\dd_{b_i}(d_i).
+\]
+\item At inactive \(i\) take \(A_i\in E_i(d_i)\) consisting of objects
+with the fiber bound in Lemma~\ref{lem:ground-objects}. For
+\(\mu\in A_i\) write \(\nu=\mu(\kappa_i), b=s_i(\nu), T=\Theta(b)\).
+Take
+\[
+ C_i(\nu)\in\Fn_{<T^+}(d_i,T),\qquad
+ R_i(\mu)\in\dd_b(d_i).
+\]
+The address depends only on \(\nu\). The rectangles may use the entire
+object and their rows may lie anywhere in \(d_i\), including outside
+\(\dom\mu\).
+\end{itemize}
+
+For each cut \(a\), active or top, take a permanent vector of
+\emph{guides} in its system,
+\begin{equation}\label{eq:permanent}
+                    U^a\in\prod_{h<a}\dd_B(j_h(\Theta))^V .
+\end{equation}
+All products have full support. This vector includes entries even at
+indices no longer in the segment. They remain ordered by extension.
+At inactive \(i\) also take a prospective vector \(V_i(\mu)\) on
+\emph{all} \(h<i\), in the system with parameter \(b\) and extender
+sequence \(t_i(\nu)\). It has the type of \eqref{eq:permanent} at that
+new cut.
+
+Write \([F]_i=j_i(F)(m_i(d_i))\) in the current system. At an inactive
+\(i\) with governing cut \(a\) impose the two inequalities
+\begin{equation}\label{eq:guides}
+              U_i^a\le [R_i]_i,\qquad
+              U^a\res i\le [V_i]_i .
+\end{equation}
+In particular \([R_i]_i\) is an internal tuple on \(j_i(d_i)\).
+Require that \([V_i]_i\) itself be a valid top vector for the current
+lower part strictly below \(i\), taken with the same governing system
+restricted to \(i\). It must satisfy the earlier inequalities wherever
+that system still governs. This is important because \([V_i]_i\) may
+be weaker than \(U^a\res i\). A stronger permanent vector can always
+be installed by itself.
+
+\checkpt{Size and absoluteness}
+Every condition has a code of size \(<\Theta\) on an alphabet of
+size \(\Theta\). For the top guides use the representative lists at
+the end of Section~\ref{sec:ground}. Each smaller-ceiling guide output
+at \(h\) has rank \(<\kappa_h\). Indeed the relevant ordinals have
+cardinality at most \(\Theta(s_h(\nu))<\kappa_h\), and the entire
+product uses fewer than \(\kappa_h\) entries. The ordinary functions,
+objects and attached data over the current segment belong to \(H_\Theta\).
+There are at most \(B\) levels. Thus \(|\PP_\alpha|\le\Theta\) by GCH.
+In particular at a fixed normal value for \(i\) the lower forcing,
+including its full new top vector, has size at most \(T\).
+
+For \(h<i\) all earlier guide vectors up to \(i\) in this same system
+belong to \(M_i\) individually by the representative coding, including
+an arbitrary external \(U^a\res i\). The actual earlier forcing and all
+earlier seed comparisons agree in \(M_i\) and \(V\) by
+Lemma~\ref{lem:ground-agreement}. For membership in the lower forcing
+one can induct on the cut height in the recursion just described and
+the addability test below. At smaller active cuts the entire computation
+has a code below the next critical point. This agreement concerns the
+prefix below \(i\). For the external guide \emph{at} \(i\) we use
+Lemma~\ref{lem:regularrows}.
+
+\subsection{Activating a level}
+Require each \(\mu\in A_i\) to cover the domains of all earlier levels
+in the current segment, including its active bottom if present.
+The point extension \(p+\mu\) activates \(i\) and puts
+\[
+ f_i\longmapsto f_i\op\mu,\qquad
+ c_i=C_i(\nu),\qquad r_i=R_i(\mu),\qquad U^i=V_i(\mu),
+\]
+where \(\op\) overwrites on \(\dom\mu\). It leaves \(d_i\) itself fixed.
+Retain all old permanent vectors in full. No later data are changed.
+
+At earlier levels \(h\) in the same segment, replace row \(x\) by
+\(\mu(x)\) in all ordinary functions, addresses and rectangles.
+The values, lengths and columns are unchanged. Denote this operation
+by \(\mu_*\). At such an inactive \(h\), the object \(\xi\) is replaced
+by \(\xi^\mu=\xi\circ\mu^{-1}\) on the relabelled domain. Use the image
+of the object set and set
+\[
+ \begin{aligned}
+ f_h'&=\mu_* f_h,&
+ C_h'(\zeta)&=\mu_* C_h(\zeta),\\
+ R_h'(\xi^\mu)&=\mu_* R_h(\xi),&
+ V_h'(\xi^\mu)&= V_h(\xi).
+ \end{aligned}
+\]
+In the last equality the \emph{output} vector does not move. Its
+smaller system is specified by the unchanged normal value at \(h\).
+At an earlier active bottom \(h\), move \(f_h,c_h,r_h\) by \(\mu_*\)
+and leave its lower part intact. The critical points and all required
+smaller parameters are fixed since \(\nu>\bk_i\).
+
+The final condition requirement is \emph{hereditary addability}.
+For each \(\mu\in A_i\) the resulting lower part, with vector
+\(V_i(\mu)\), must be a condition of the projected system below \(i\).
+All definitions involving a shorter lower part are simultaneous
+recursions on the cut height.
+
+To verify that this requirement can be imposed, evaluate at \(m_i(d_i)\).
+Earlier moving domains have size \(<\kappa_i\). Their image rows
+are precisely the standard images, and the inverse seed returns them
+to their original labels. The earlier sets of objects also have size
+\(<\kappa_i\) and are returned exactly after relabelling. Ordinary
+outputs and lower-system parameters of small rank are fixed. The vector
+for this reconstruction is \([V_i]_i\), valid by the preceding test.
+Thus the requirements hold on a measure-one set. They may be imposed
+by thinning in increasing order of indices. Starting with nested
+domains, allowable placeholder functions, empty addresses and the units
+of all rectangle and guide orders gives conditions by this procedure.
