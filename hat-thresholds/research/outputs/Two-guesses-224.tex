@@ -1,0 +1,706 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Two guesses with 224 players},pdfsubject={An explicit threshold at small continuum}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Two guesses with 224 players}
+\fancyhead[R]{\small\sffamily\color{quiet}Working note\quad 26 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\E}{\mathbb E}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ac}{\mathfrak c}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH NOTE\hfill 26 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Two guesses with 224 players\par}
+\vspace{5pt}
+\noindent{\large\color{quiet}An explicit bound for adjacent thresholds at small continuum\par}
+\medskip
+
+Each player sees the other players' binary stacks on \(\omega\) and
+predicts the bits at two distinct positions of their own choice on
+their own stack. The moves are simultaneous. Both predictions must
+be correct to score one point. Let \(M(w)\) be the least team size
+guaranteeing at least \(w\) points. Strategies are arbitrary functions.
+
+\begin{theorem}\label{t:main}
+If \(\ac=2^{\aleph_0}\le\aleph_2\), then
+\[
+             \boxed{\qquad M(w)=2w+2\quad\text{for every }w\ge111.\qquad}
+\]
+The same holds if some free ultrafilter \(U\) on \(\omega\) satisfies
+\(\chi(U)\le\mathfrak p(U)^+\).
+\end{theorem}
+
+\checkpt{Where an adjacent step can occur}
+In ZFC, \(M(w)\ge2w+2\), as proved in Section~\ref{s:lower}, and
+\(M(1)=4\). For the upper bound at one point, assign the four
+possible values of the bitwise sum modulo two on the first two
+positions to four players. Each predicts the word that gives the
+assigned sum. Fixing one stack and deleting its player costs at most
+one point. Hence \(M(w+1)\ge M(w)+1\), and \(M(w)-2w\) drops by at
+most one at a step.
+
+Under either hypothesis of Theorem~\ref{t:main}, an adjacent step
+\(M(w+1)=M(w)+1\) exists exactly when some \(2\le t\le110\) has
+\(M(t)>2t+2\). Any such step must start at \(2\le w\le110\).
+The case of six players seeking two points remains open here.
+
+\checkpt{The construction}
+The ordinary seven-dimensional cube suffices. Three players are
+removed to give the others a common set of usable positions. For
+each removed player there is a separate calculation on the cube.
+A survivor handles two edges per calculation. The initial predictions
+can vary from edge to edge, which leaves enough freedom to balance
+the scores even if all three removals affect one direction.
+Section~\ref{s:cube} proves the required cut bound by hand.
+The last sections give a separate restriction on any optimal team.
+Even choosing finite lists of candidate positions requires access
+to all but \(O(\sqrt n)\) other stacks on average.
+
+\newpage
+\section{Finding the common positions}\label{s:remove}
+
+Fix a free ultrafilter \(U\) on \(\omega\). At seat \(j\) write
+\(x_j=z_j+\alpha_j\) modulo two, with \(\alpha_j\) the constant bit
+whose positions in \(x_j\) belong to \(U\). Thus the zero set of
+\(z_j\) belongs to \(U\). Complementation changes only \(\alpha_j\).
+Use fixed tie breaking and fixed orders of all choices throughout.
+
+\checkpt{Under the continuum bound}
+Give the normalized stacks distinct labels below \(\aleph_2\).
+Remove the seat of largest label \(\beta\), breaking ties by seat
+number. Relabel the remaining stacks by a fixed injection of
+\(\beta+1\) into \(\aleph_1\). Remove the next maximum and relabel
+the resulting inclusive initial segment injectively in \(\omega\).
+Remove the seat of largest natural label as well.
+
+The ordered record \(D\) of the three removed seats and their normalized
+stacks gives a finite set of candidates for all surviving normalized
+stacks. Reverse the injections on the natural numbers up through
+the last removed label. Take the first fourteen positions on which
+all these candidates vanish, using the finite intersection property
+of \(U\).
+
+\checkpt{Under the ultrafilter bound}
+Here \(\chi(U)\) is the least size of a base of \(U\) under inclusion,
+and \(\theta=\mathfrak p(U)\) is the least size of a subfamily of
+\(U\) with no infinite pseudointersection. An infinite
+pseudointersection is almost contained in each member.
+Label each normalized stack by the first element of a fixed
+enumerated base contained in its zero set. The labels can be
+taken below \(\theta^+\). As above, remove one maximum and relabel
+the inclusive initial segment injectively below \(\theta\). Remove
+a second maximum. The remaining possibilities for the original
+labels now form a set of size less than \(\theta\).
+
+Choose an infinite pseudointersection of the corresponding base
+sets. Each remaining normalized stack is zero along it from some
+natural index onward. Remove a seat of greatest such least index
+and take fourteen successive positions starting at that index.
+Again the positions are determined by the record \(D\).
+
+\checkpt{The information available}
+Deleting a survivor preserves each removal and the positions.
+Write \(j_i\) for the \(i\)-th removed seat and \(D_i\) for the
+actual record obtained on omitting \(j_i\). Also use records as
+sets of seat indices. A survivor estimates \(D_i\) by omitting
+both \(j_i\) and itself. This estimate is exact outside
+\[
+                 J_i=D_i\setminus D,\qquad |J_i|\le4-i,
+\]
+since the first \(i-1\) removals persist. Every seat uses the same
+rules on its own view, treating itself as a survivor.
+
+\newpage
+\section{Edges on which scores can move}\label{s:edges}
+
+Let \(n=2w+2\ge224\) be even. Assign to each seat \(j\) a unit vector
+\(v_j\) of \(G=\mathbb F_2^7\), with at least 32 seats per direction.
+The true mask is
+\[
+                         u=\sum_j\alpha_jv_j .
+\]
+Seat \(j\) sees its edge \(\{u,u+v_j\}\) since it knows the sum
+without its own term. Designate one endpoint of this edge and
+predict the bit giving that endpoint, twice, on two of the fourteen
+positions. A true survivor scores exactly at the designated endpoint.
+Reversing a designation transfers a point along the edge.
+
+Partition the 64 even masks into sets \(H_i\) of sizes \(20,22,22\)
+in that order. Put \(h_i=\ind_{H_i}\). We will arrange the initial
+survivor score to be \(w-1\) on even masks and \(w\) on odd masks.
+Calculation \(i\) will supply the shortfall \(h_i\), using the score
+of \(j_i\) and transfers by survivors.
+
+\checkpt{The three graphs}
+In each calculation orient four directions of the cube toward
+the even vertices and the other three toward the odd vertices.
+Include among the four all directions with fewer than 32 survivors.
+There are at most three such directions.
+Fix a translation \(t\) of Hamming weight four. In each direction
+group the 64 edges into 32 pairs related by this translation.
+No two endpoints from distinct edges of one pair are adjacent,
+since their difference is either \(t\) or \(t+v_j\).
+
+If a direction has \(32-p\) survivors with \(p>0\), omit \(p\)
+pairs in that direction. Across all directions at most three pairs
+are omitted in a calculation. Choose them with all endpoints distinct
+and avoiding \(H_i\). Indeed there are at most 22 forbidden pairs due
+to \(H_i\). Each already omitted pair forbids at most two further
+pairs in a given direction, one for each parity of endpoints.
+The resulting graph has indegrees and outdegrees at least three.
+The indegree at each member of \(H_i\) is four.
+
+\checkpt{Assigning the pairs}
+Use the first 32 survivors per direction, or all of them if fewer.
+Biject them to the retained pairs in each calculation, never reusing
+a pair at a seat. When making the next assignment, each seat and
+each pair excludes at most two partners. The two sides have equal
+size at least 29, so Hall's condition holds. A set of at most
+two seats has at least that many neighbors and a larger set
+has every pair as a neighbor.
+
+\newpage
+\section{Choosing the predictions}\label{s:predictions}
+
+Each assigned edge is reserved for its calculation. Initially
+designate the tail of the assigned arc, so that a possible transfer
+goes from tail to head. All the assignments above depend on the
+removed indices and public data alone.
+
+\checkpt{Balancing the initial scores}
+There are \(n-3=2w-1\) survivors. Split the number of survivors in
+each direction as evenly as possible between even and odd endpoints,
+rounding to give totals of \(w-1\) and \(w\), respectively. This is
+possible by rounding down on one more odd-sized group than is
+rounded up for the even endpoints.
+
+On each individual edge of a direction, enforce these counts of
+designations among that direction's survivors. At most three
+designations are already prescribed, one in each calculation, and
+each prescribed count is at least fourteen. Complete the assignments
+arbitrarily in a fixed order. Thus the initial survivor score
+\(c(u)\) satisfies
+\[
+                        w-c(u)=\sum_{i=1}^3 h_i(u).
+\]
+
+\checkpt{The 58 listed edges}
+For any seat acting as a survivor at most six of its 64 edges
+are reserved. Use 58 unreserved edges to list every pair of the
+first eleven common positions and every pair of the last three,
+once each. On every other edge use any two different common
+positions. Actual survivors always predict their single unknown
+bit twice, subject to the designation on the edge.
+
+Fix all normalized stacks for the analysis. For each removed seat
+\(j_i\), compute its choices with its own record \(D_i\). On each
+listed edge let \(b_i(u)\) be its success indicator at endpoint
+\(u\), and put \(b_i=0\) on unlisted edges. This table is well
+defined on formal masks. If the two normalized bits agree, the
+seat scores at exactly one endpoint. If they differ, it scores
+at neither. Which endpoint scores is determined by the two bits
+and the designated endpoint. Indeed the actual bit \(\alpha_{j_i}\)
+cancels from the comparison. Listed edges are never reversed.
+
+On eleven bits at most thirty pairs are split, and on three bits at
+most two are split. Consequently
+\[
+                 \sum_{u\in G} b_i(u)\ge(55-30)+(3-2)=26.
+\]
+Every survivor outside \(J_i\) knows this whole table. It knows
+the normalized stack at \(j_i\) and computes \(D_i\) correctly.
+It uses all \(n\) seats in the public assignments, including itself
+and \(j_i\), and treats the three indices of \(D_i\) as removed.
+
+\newpage
+\section{A parity refinement of the cube edge bound}\label{s:cube}
+
+Write \(F(q)=\sum_{0\le j<q}\wt(j)\), with \(\wt\) counting ones in
+binary, and put \(\epsilon(q)=q\bmod 2\).
+\begin{lemma}\label{l:edge}
+If a subset of a binary cube has \(x\) even and \(y\) odd vertices,
+\(q=x+y\), and \(e\) internal edges, then
+\[
+                e+\tfrac12|x-y|\le F(q)+\tfrac12\epsilon(q).
+\]
+In particular \(e\le F(q)\le q\log_2(q)/2\) for \(q>0\).
+\end{lemma}
+\begin{proof}
+The binary recursion gives
+\[
+       F(2p)=2F(p)+p,\qquad F(2p+1)=F(p)+F(p+1)+p .
+\]
+For \(a\ge b\) we claim \(F(a+b)\ge F(a)+F(b)+b\), with one
+more unit when \(a,b\) are unequal and odd. Use induction on the
+sum, with \(b=0\) and \(a=b\) immediate. Write \(a=2p+\alpha\),
+\(b=2r+\beta\), with \(\alpha,\beta\) bits. Expand \(F(a+b)\)
+by the recursion and apply induction to the two smaller sums in
+the following table. The last column gives the resulting lower
+bound on \(F(a+b)-F(a)-F(b)\).
+\[
+\begin{array}{c|cc|c}
+(\alpha,\beta)&\text{first sum}&\text{second sum}&\text{bound}\\ \hline
+(0,0)&p+r&p+r&2r\\
+(1,0)&p+r&(p+1)+r&2r\\
+(0,1)&p+r&p+(r+1)&2r+1\\
+(1,1)&p+(r+1)&(p+1)+r&2r+2
+\end{array}
+\]
+In the last two rows \(p\ge r+1\).
+
+Now split the cube in one coordinate into parts of occupied sizes
+\(a\ge b\). Let their signed parity imbalances be \(d_1,d_2\), using
+the original parities. Apply the lemma inductively within each part,
+starting with dimension zero. There are at most \(b\) crossing edges.
+The claim above and \(|d_1+d_2|\le|d_1|+|d_2|\) give the result
+except possibly when \(a=b\) are odd. If the imbalances then have
+opposite signs, the triangle inequality saves two units before
+division by two. Otherwise a perfect crossing matching is impossible,
+since each crossing edge joins opposite parities. This saves one edge.
+
+Finally \(F(q)\) counts the edges on the first \(q\) binary integers
+in a sufficiently large cube. For any cube subset the bound
+\(q\log_2(q)/2\) follows by the same split and induction, since
+binary entropy at \(b/q\) is at least \(2b/q\) by concavity.
+\end{proof}
+
+\newpage
+\section{Verifying the cuts}\label{s:cuts}
+
+For any calculation, let \(a(S)\) count the arcs entering a set
+\(S\) of masks in its graph from Section~\ref{s:edges}.
+\begin{lemma}\label{l:cut}
+If \(q=|S|\le64\), both the entering and the leaving counts are
+at least \(\min(q,26)\). Also
+\[
+              a(S)\ge h_i(S)+6\qquad(3\le q<32),
+\]
+where \(h_i(S)=\sum_{u\in S}h_i(u)\).
+\end{lemma}
+\begin{proof}
+The sum of the appropriate degrees in \(S\) is at least \(3q\).
+For entering arcs it is at least \(3q+h_i(S)\). Subtract at most
+\(F(q)\) internal arcs by Lemma~\ref{l:edge}.
+For \(1\le q\le16\), \(3q-F(q)\ge q\). For \(3\le q\le32\),
+\(3q-F(q)\ge6\), by concavity of \(3q-q\log_2(q)/2\) and the
+endpoint values.
+
+For the remaining bound, let \(x\) count the vertices of the
+parity whose degree was four before the omissions, and \(y=q-x\).
+At most six arcs were omitted. By Lemma~\ref{l:edge}, the required
+crossing count is at least
+\[
+    3q+x-6-F(q)+\frac{|x-y|-\epsilon(q)}2
+       \ \ge\ \lfloor7q/2\rfloor-F(q)-6.
+\]
+Write \(B(p)=3p-F(p)\). For \(q=2p\) the final bound is \(2B(p)-6\).
+For \(q=2p+1\) it is \(B(p)+B(p+1)-6\).
+The recursion for \(F\) gives
+\[
+\begin{array}{c|rrrrrrrrr}
+ p & 8&9&10&11&12&13&14&15&16\\ \hline
+ B(p)&12&14&15&16&16&17&17&17&16 .
+\end{array}
+\]
+For \(16\le p\le32\), concavity gives
+\(B(p)\ge3p-p\log_2(p)/2\ge16\). Thus the bound at each even
+\(16\le q\le64\) is at least \(\min(q,26)\). It interpolates
+linearly at odd \(q\), and the only change of slope of the target
+is at the even integer 26.
+\end{proof}
+
+\checkpt{Why the parity estimate helps}
+At \(q=64\) the ordinary internal edge bound is 192. Counting
+only three incoming arcs at each vertex would leave a lower bound
+of zero. The parity term recovers enough of the fourth incoming
+arcs to give at least 26, even after the omissions.
+
+\newpage
+\section{Combining the three calculations}\label{s:flow}
+
+In calculation \(i\), delete the arcs assigned to the seats in
+\(J_i\), which might estimate the record incorrectly. Reserve one
+unit at each deleted tail, with multiplicities, and write \(E(u)\)
+for that count. On the remaining arcs seek a subset whose incoming
+count minus its outgoing count is at least
+\[
+                         h_i(u)-b_i(u)+E(u)
+\]
+at every mask. Let \(l(S)\) count deleted arcs touching \(S\).
+The cut criterion is
+\begin{equation}\label{e:flow}
+                       a(S)\ge h_i(S)-b_i(S)+l(S).
+\end{equation}
+Indeed a deleted arc touching \(S\) either removes an incoming arc
+or contributes one reservation inside \(S\), exactly once.
+The usual integral flow theorem applies. Give each retained arc
+capacity one, join a new source to vertices with negative demand
+by the absolute demand, and join positive-demand vertices to a
+new sink by their demand. For the original vertices \(S\) on the
+sink side of a cut, the capacity condition for saturating the
+sink arcs is precisely \eqref{e:flow}.
+
+\checkpt{All the cuts}
+Since \(l(S)\le2(4-i)\) and \(|H_i|+2(4-i)\le26\), the right
+side is at most 26. It is also at most \(128-|S|\), since
+\(b_i(G)\ge26\) and \(b_i\le1\). Lemma~\ref{l:cut} proves the cut
+for \(32\le |S|\le64\), and the leaving bound on the complement
+proves it for \(|S|\ge64\). The second inequality of that lemma
+handles \(3\le |S|<32\).
+
+At a singleton there are at most three touching deletions by
+the disjointness of each seat's two edges. At two nonadjacent
+vertices there are at most six. The indegree is at least
+\(3+h_i(u)\) at every vertex, giving both cases. At two adjacent
+vertices at most one internal arc is lost from the indegree sum,
+and no seat can have both its edges touching these vertices by
+the choice of translation. Thus \(l(S)\le3\) there. The empty
+set is immediate.
+
+\checkpt{The actual play}
+Make the integral choice in a fixed order using each survivor's
+own estimate. All seats outside \(J_i\) in the survivor group
+compute the true choice. Any extra transfers by the others are
+covered by the reservations. Thus the net gain is at least
+\(h_i(u)-b_i(u)\). The three calculations use disjoint edges at
+each seat. Including the removed seats, the score is at least
+\[
+              c(u)+\sum_i\big(b_i(u)+h_i(u)-b_i(u)\big)=w.
+\]
+This proves the upper bound in Theorem~\ref{t:main}.
+
+\newpage
+\section{The universal lower bound}\label{s:lower}
+
+We recall the equality argument from \emph{Winning thresholds on
+countable stacks}, since it proves sharpness without any continuum
+assumption.
+
+\begin{proposition}
+In ZFC, \(M(w)\ge2w+2\) for every \(w\ge1\).
+\end{proposition}
+\begin{proof}
+Suppose \(2w+1\) seats guarantee \(w\). Fix the last \(2w-1\)
+stacks up to independent complementation. For first two stacks
+\(x,y\) let \(A_y(x), B_x(y)\) be the first two players' success
+probabilities under the uniform average over the \(L=2^{2w-1}\)
+orientations. Each is a continuous function of its argument
+with fair product mean \(1/4\). Each other seat scores at most half
+the time by pairing its two orientations, so
+\[
+       P_x(y)=\tfrac14-B_x(y)\le A_y(x)-\tfrac14=Q_y(x).
+\]
+Both kinds of sections are centered and depend on at most \(2L\)
+bits. The maps assigning the sections need not be measurable.
+
+There are countably many possible functions \(Q\). For each one
+the set of \(y\) with \(P_x(y)\le Q(x)\) for all \(x\) is closed.
+Choose the first such \(Q\) at each \(y\), obtaining a Borel
+assignment \(Q'_y\) with jointly Borel evaluation. Then
+\(x\mapsto\int Q'_y(x)\,dy\) is continuous by dominated convergence
+and nonnegative because \(P_x\) is centered. Its integral is zero
+by Fubini, so full support gives zero everywhere. Hence for each
+\(x\), \(P_x(y)=Q'_y(x)\) for almost every \(y\).
+
+It follows by dominated convergence that \(x\mapsto P_x\) is
+continuous in \(L^1\). Distinct possible sections have distance at
+least \(2^{-4L}/L\). They differ by at least \(1/L\) on a cylinder
+specified by at most \(4L\) bits. Thus the assignment is locally
+constant, including for the actual continuous representatives.
+Now \(P_x(y)\) is jointly measurable, and its integral in \(x\)
+is continuous in \(y\) and zero almost everywhere by the equality
+with \(Q'_y(x)\). Therefore that integral is zero everywhere.
+For fixed \(y\) the original inequality compares two continuous
+functions of \(x\) with equal integrals, so it is equality everywhere.
+
+Each later seat must now attain its half bound for every choice
+of the fixed stacks. Fix its view and choose its two requested
+bits with the wrong parity. It misses on both orientations, a
+contradiction.
+\end{proof}
+
+\newpage
+\section{Consequences and a six-player obstruction}\label{s:six}
+
+\checkpt{The next continuum}
+If \(\ac\le\aleph_3\), one further removal gives \(M(w)\le2w+3\)
+for \(w\ge111\). Give the normalized stacks labels below \(\aleph_3\)
+and remove the maximum. The inclusive initial segment injects
+into \(\aleph_2\), so the remaining seats can use the construction.
+In the model obtained by adding \(\aleph_3\) random reals over GCH
+this is sharp by the strict averaging theorem in
+\emph{Winning thresholds on countable stacks}. Indeed for \(n>4\)
+some deal has score strictly below \((n-4)/2+1\), which equals
+\(w\) at \(n=2w+2\).
+
+\checkpt{What a small strategy must coordinate}
+Here is a restriction on a common class of strategies for the
+first unsettled team size. For six seats, fix three of the stacks
+up to independent complementation. At each of the other three
+seats its \emph{menu} is the list of eight predictions made on
+these orientations, with the other visible stacks fixed. Call
+the menu compatible if some binary stack has the predicted parity
+on each of its eight requested pairs. This includes every menu
+that always predicts two equal bits.
+
+\begin{proposition}
+Suppose all these menus are compatible. If the three remaining
+seats can be ordered so that each menu is determined by the
+preceding stacks in that order, the strategy cannot guarantee
+two points.
+\end{proposition}
+\begin{proof}
+For a single menu let \(f(x)\) count its hits on stack \(x\).
+Its fair mean is two. Add a parity witness to the input and
+to the predictions modulo two. Every prediction now asks for
+two equal bits. In the variables \(X_a=(-1)^{x(a)}\) a prediction
+on positions \(a,b\) has indicator
+\[
+              (1+\sigma X_a)(1+\sigma X_b)/4,
+              \qquad \sigma\in\{-1,1\}.
+\]
+Every occurrence of a pair contributes \(1/4\) to its quadratic
+coefficient. Thus \(f\) is nonconstant and takes some value at
+most one. Choose the three stacks in the given order to achieve
+this separately for each menu. Their total over the eight deals
+is at most three. Each of the three fixed seats scores at most
+four times. The total is at most fifteen, short of the sixteen
+required.
+\end{proof}
+
+The ordering hypothesis is substantive. A general strategy can
+use the other two stacks at each of the three seats. The argument
+does not decide whether \(M(2)>6\) is consistent at \(\ac=\aleph_2\).
+
+\newpage
+\section{A restriction allowing mutual dependence}\label{s:five}
+
+Consider a team of size \(n=2w+2\) with \(w\ge2\). Start with a
+deal on which some seat \(C\) predicts the wrong parity. Such a
+deal always exists by fixing its view and then choosing its stack.
+Free any four other seats \(R,S,A,B\), and allow independent
+complementation at every remaining seat, including \(C\).
+The \emph{query graph} of a seat has the positions as vertices and
+all pairs it can query under these variations as edges. Predicted
+colors can depend arbitrarily on everything visible.
+
+\begin{theorem}\label{t:five}
+If the strategy guarantees \(w\), then each of the following holds.
+\begin{enumerate}
+\item At least three of the four free seats' query graphs have infinite chromatic
+number.
+\item For at least one of \(R,S\), some fixed value of the other
+seat's stack leaves infinitely many possible queried pairs as
+the stacks at \(A,B\) and all the fixed stacks' orientations vary.
+\end{enumerate}
+\end{theorem}
+
+\checkpt{A common obstruction}
+Suppose we can choose two independent, finitely supported rational
+distributions on the stacks at \(R,S\) such that, for every choice of
+the remaining stacks under consideration, each of the two seats has
+conditional success probability \(1/4\) given the other's stack on its
+support. Require also that each distribution give positive weight
+to its stack in the original deal. Average over these distributions
+and the orientations. The \(n-4\) oriented seats contribute at most \(w-1\).
+For every pair \(x,y\) of stacks at \(A,B\), the sum of the latter
+seats' averaged success probabilities must be at least \(1/2\).
+
+The argument of Section~\ref{s:lower} applies to these two sections.
+The auxiliary distribution is finite and rational, so one can
+repeat entries to give an equally weighted list. Their sum is
+therefore exactly \(1/2\) everywhere. Thus \(C\) attains its half
+bound at every view of positive weight. At the original values of
+\(A,B\), the original view of \(C\) occurs with positive weight,
+and it misses on both orientations there. This is impossible.
+
+\checkpt{The first assertion}
+If the query graphs of \(R,S\) can both be properly colored with
+finitely many colors, refine each coloring by the bit at that
+position in its original stack. Assign independent fair bits to
+the refined color classes at each seat. Each original stack has
+positive probability and the two ends of every edge are independent
+and fair. These distributions give the common obstruction, and the
+choice of the pair was arbitrary.
+
+\newpage
+\section{Finite distributions on large closures}\label{s:closure}
+
+The second assertion allows the positions queried at \(R\) and \(S\)
+to vary without bound as functions of each other's stacks. We first
+give a finite moment lemma. Write \(\mu\) for fair product measure.
+
+\begin{lemma}\label{l:moment}
+If \(E\subseteq 2^\omega\) satisfies
+\(\mu(\overline E)>1-1/324\), then for any finite set \(I\) of
+positions there is a finitely supported rational distribution on
+\(E\) whose bits in \(I\) are fair and pairwise independent. It can
+give positive weight to any one prescribed member of \(E\).
+\end{lemma}
+\begin{proof}
+Use the signs \(X_a=(-1)^{x(a)}\). A nonzero centered polynomial
+\(Z\) of degree at most two in these independent fair signs satisfies
+\(\|Z\|_4\le3\|Z\|_2\). Indeed for a multilinear polynomial
+\(P=U+X_aV\) the fourth moment in the last sign and
+Cauchy--Schwarz give
+\[
+        \|P\|_4^2\le\|U\|_4^2+3\|V\|_4^2.
+\]
+Induction bounds the left side by the sum of the squared
+coefficients, weighting a monomial of degree \(j\) by \(3^j\).
+This gives the claimed estimate by orthogonality.
+
+By H\"older's inequality,
+\(\|Z\|_2^3\le\|Z\|_1\|Z\|_4^2\), so
+\(\E\max(Z,0)=\|Z\|_1/2\ge\|Z\|_2/18\).
+Another application of Cauchy--Schwarz gives
+\(\mu(Z>0)\ge1/324\), and likewise \(\mu(Z<0)\ge1/324\).
+Both open sign sets therefore meet \(E\).
+
+Project \(E\) to its finite set of vectors of values of all the
+monomials \(X_a\) and \(X_aX_b\) for distinct indices in \(I\).
+Their convex hull contains the origin in its interior, since every
+nonzero linear functional takes both signs. For the vector \(v\)
+of the prescribed stack, choose a small rational \(r>0\) so that
+\(-rv\) is still in the hull. Express it by rational convex
+coefficients, solving on an affinely independent subfamily.
+Use one representative per vector, multiply its mass by
+\(1/(1+r)\), and give the prescribed stack mass \(r/(1+r)\)
+in addition. This gives all the required moments.
+\end{proof}
+
+\checkpt{Why closures suffice}
+No measurability of \(E\) is used. The separating polynomial tests
+only finitely many coordinates. This lets us use the lemma on sets
+defined by arbitrary strategy tables.
+
+\newpage
+\section{How many stacks must be used to choose positions?}
+
+\noindent\textbf{Proof of Theorem~\ref{t:five}, second assertion.}
+Suppose for every fixed stack at \(R\) the possible queries at \(S\)
+are finite in number, and conversely. For each \(m\) let \(E_R(m)\)
+be the stacks at \(R\) for which every such query at \(S\) uses
+positions below \(m\). These sets increase to all of \(2^\omega\),
+so their closures increase to all of it as well. Choose \(m_R\)
+for which the closure has measure greater than \(1-1/324\)
+and \(E_R(m_R)\) contains the original stack at \(R\).
+Define \(E_S(m)\) symmetrically and choose \(m_S\) the same way.
+
+Apply Lemma~\ref{l:moment} to \(E_R(m_R)\) on the first \(m_S\)
+positions, and to \(E_S(m_S)\) on the first \(m_R\) positions.
+Require positive weight at each original stack and choose the
+resulting stacks independently. Every pair queried
+at either seat is now fair conditionally on the other stack and
+the remaining inputs. This gives the common obstruction and proves
+the assertion. \hfill\(\square\)
+
+\begin{corollary}\label{c:visibility}
+Suppose an optimal team of \(n=2w+2\) players guarantees \(w\ge2\).
+For each seat \(i\), let \(T_i\) be a set of other seats whose stacks
+determine a finite list containing the actual pair of positions
+queried at \(i\). The choice within the list and the predicted bits
+may use all visible stacks. Then
+\[
+  \boxed{\qquad\frac1n\sum_{i=1}^n|T_i|
+       \ \ge\ n-1-\frac{1+\sqrt{4n-3}}2 .\qquad}
+\]
+\end{corollary}
+\begin{proof}
+Let \(O_i\) be the other seats outside \(T_i\). If
+\(O_i\cap O_j\) contains two distinct seats, use them as
+\(A,B\) and take \(R=i,S=j\). Start from a wrong-parity deal
+at any fifth seat \(C\). After freezing all other stacks
+up to complementation there are only finitely many lists at
+\(i\) for fixed stack at \(j\), and conversely. This contradicts
+Theorem~\ref{t:five}.
+
+Let \(d_a\) count the sets \(O_i\) containing \(a\), and let
+\(d\) be the mean of the \(d_a\). Counting intersections gives
+\[
+         n\binom d2\le\sum_a\binom{d_a}2
+              =\sum_{i<j}|O_i\cap O_j|\le\binom n2.
+\]
+Here \(\binom d2=d(d-1)/2\) and the first inequality is convexity.
+Since \(d\) also equals the mean size of \(O_i\), solving the
+quadratic inequality gives the result.
+\end{proof}
+
+For example, at 224 seats the average number of stacks used even
+to determine finite lists of candidate positions must exceed 207.
+
+\newpage
+\section{Three or more predictions per player}\label{s:longer}
+
+Now require a player to predict \(k\ge3\) distinct bits correctly
+to score. The same lower bound \(2w+2\) on team size holds by
+truncation. It is attainable under CH by removing two maxima as
+in Section~\ref{s:remove}, taking \(k\) common positions and pairing
+the \(2w\) survivors. One partner copies the other's limit bit and
+the other takes its complement.
+
+\begin{theorem}
+Suppose \(n=2w+2\) seats guarantee \(w\ge1\) points at \(k\ge3\).
+Fix any three free seats, allowing independent complementation at
+the other seats as before. For each free seat join two positions
+if the seat can query them together among its \(k\) predictions.
+All three graphs have infinite chromatic number.
+
+If \(T_i\) determines a finite list of candidate \(k\)-sets as in
+Corollary~\ref{c:visibility}, each \(|T_i|\ge n-2\). The omitted sets
+\(O_i\) are pairwise disjoint. Moreover three distinct seats cannot
+each omit the next one cyclically.
+\end{theorem}
+\begin{proof}
+Write \(p=2^{-k}\). If one graph is finitely colorable, choose
+independent fair bits on its color classes. The seat scores with
+probability \(p\) on every view. The other two free seats must
+then have averaged scores summing to at least \(1/2-p>2p\)
+at every input pair. This is impossible by the first selection
+argument in Section~\ref{s:lower}, with \(p\) in place of \(1/4\).
+Indeed the Borel upper section would have strictly positive
+integral in one order and zero in the other. Omitting two seats
+would give a finite graph on freeing those two and the seat in
+question, proving \(|T_i|\ge n-2\).
+
+Lemma~\ref{l:moment} works for \(k\)-wise independence by using
+all nonconstant square-free monomials of degrees up through \(k\).
+The fourth-norm factor is \(3^{k/2}\), so replace \(1/324\) by
+\(1/(4\cdot9^k)\). Thus if two seats omit a common third, they
+admit independent finite distributions making each score \(p\),
+by the same two bounds \(m_R,m_S\) as before. The remaining free
+seat would need averaged score at least \(1/2-2p>p\) everywhere
+despite its fair integral \(p\).
+
+In a cycle of three omissions each free seat's finite list
+depends on at most one other free stack. For each input stack
+bound the positions in the one list that can depend on it,
+over the finitely many orientations. Impose the three bounds on
+the respective stacks separately, choosing each large enough for
+the closure estimate. On each resulting set choose a distribution
+fair up through order \(k\) on the first positions up to the largest
+bound. The three independent choices give total mean \(3p<1/2\)
+on the free seats, again impossible.
+\end{proof}
+\end{document}

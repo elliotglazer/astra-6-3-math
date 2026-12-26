@@ -1,0 +1,503 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Runs of adjacent thresholds with two guesses},pdfsubject={Necessary conditions for the countable binary hat game}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Runs of adjacent thresholds with two guesses}
+\fancyhead[R]{\small\sffamily\color{quiet}Working note\quad 23 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\Good}{\mathsf{Good}}
+\newcommand{\Win}{\mathsf{Win}}
+\newcommand{\img}{\mathbin{''}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\score}{\operatorname{score}}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\coll}{\mathsf C}
+\newcommand{\ot}[2]{\vec{#1}_{-#2}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Cp}{\mathcal C}
+\newcommand{\om}{\omega}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\htop}{\mathsf{H}}
+\newcommand{\LP}{\mathsf L}
+\newcommand{\XP}{\mathsf E}
+\newcommand{\Masks}{\mathcal A}
+\newcommand{\BA}{\mathbb B}
+\newcommand{\Coh}{\mathbb C}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Ht}{\{0,1\}^{\omega}}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\lev}{\operatorname{lev}}
+\newcommand{\cyl}{\operatorname{cyl}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Mm}{\mathcal M}
+\newcommand{\Hm}{\mathscr H}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Qp}{\mathcal Q}
+\newcommand{\Bx}{\mathcal B}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\supps}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lab}{\operatorname{lab}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\tagg}{\operatorname{tag}}
+\newcommand{\base}{\operatorname{base}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH NOTE\hfill 23 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Runs of adjacent thresholds with two guesses\par}
+\vspace{6pt}
+\noindent{\large\color{quiet}Restrictions on where a run can start\par}
+\medskip
+
+Each player sees every binary stack except their own. All stack
+positions are indexed by \(\omega\). Simultaneously, each player
+predicts the bits at two distinct positions of their own stack.
+Both bits must be right to score. Strategies can be arbitrary
+functions. Write \(G(n)\) for the largest score guaranteed by
+\(n\) players, and \(M(w)=M(2,w)\) for the least team size
+guaranteeing \(w\) points. A run of length \(r\) means
+\[
+              M(w+j)=n+j\qquad(0\le j\le r).
+\]
+Thus two steps require three consecutive thresholds. The initial
+target \(w\) is allowed to vary.
+
+\begin{theorem}\label{t:main}
+Suppose a run of length \(r\ge1\) starts at \(M(w)=n\). Then
+\[
+  2w+r+2\le n\le4w,\qquad
+  w\ge1+\lceil r/2\rceil,\qquad 2^{\aleph_0}\ge\aleph_{r+1}.
+\]
+There is a stronger restriction at large scores. For \(s=2r+1\),
+let \(x\) be the least power of two at least \(4s\), put \(m=x^2\)
+and define
+\[
+ k=\max\{s+1,1+\log_2 x\},\qquad
+ W_r=k(m/2+s)-\lfloor(r+1)/2\rfloor .
+\]
+Then
+\[
+     \boxed{\qquad w\ge W_r\quad\Longrightarrow\quad
+                   2^{\aleph_0}\ge\aleph_{2r+1}.\qquad}
+\]
+\end{theorem}
+
+The key is a strategy on \(2w+r+1\) players if
+\(2^{\aleph_0}\le\aleph_{2r}\) and \(w\ge W_r\). First remove
+\(2r+1\) players so that the others can all predict their own
+constant bit on a common set of positions. The removed players
+can still contribute. We use their possible scores to adjust
+the other players' predictions. The proof handles both parities
+of \(r\).
+
+For example, a run with \(w=2\), \(r=2\) would require exactly
+\(8,9,10\) players for \(2,3,4\) points. The theorem does not
+settle the consistency of those values or of two steps at a
+larger starting score.
+
+\newpage
+
+\section{Endpoint tests}
+
+Deleting a player and fixing their stack in the other players'
+views loses at most one point. Adding a player never hurts, so
+\(G(n+1)-G(n)\) is zero or one. Thus a run as above is equivalent
+to the two inequalities
+\[
+                 G(n-1)<w,\qquad G(n+r)\ge w+r .
+\]
+In particular \(G(n-1)=w-1\). All \(r+1\) increments from
+\(n-1\) to \(n+r\) must be one.
+
+\begin{proposition}\label{p:list}
+For a run of length \(r\), the team of \(n-1\) players admits
+a list of \(2^{r+1}\) strategies whose average score on every
+deal exceeds its optimal guaranteed score by at least
+\((r+1)/2\).
+\end{proposition}
+\begin{proof}
+Take a strategy on \(n+r\) players guaranteeing \(w+r\).
+At the last \(r+1\) seats fix each stack up to complementation.
+Run through the independent orientations to get the list.
+In each pair changing just one such orientation the corresponding
+player scores at most once. Hence the first \(n-1\) players
+average at least
+\[
+                  w+r-(r+1)/2=w-1+(r+1)/2 .
+\]
+This argument works with any fixed choices of the stacks up to
+complementation.
+\end{proof}
+
+Here is a pointwise strengthening. At a fixed deal of the original
+\(n-1\) players write \(A(y)\) for their score on using the
+list entry \(y\in\{0,1\}^{r+1}\). For every subset \(Y\) of
+those words,
+\[
+         \sum_{y\in Y}\big(A(y)-(w-1)\big)\ \ge\ e(Y),
+\]
+where \(e(Y)\) is the number of cube edges internal to \(Y\).
+Indeed, for every internal edge the extra player
+whose stack changes fails at one or both endpoints. Each failure is charged at most once.
+In particular the entries scoring just \(w-1\) form an
+independent set.
+
+\checkpt{Two guesses and four players}
+Four players guarantee one point by assigning the four possible
+values of the bitwise sum modulo two on the first two positions
+to the four seats. Each predicts the word giving the assigned
+sum. Disjoint teams give \(M(w)\le4w\). The other bound we
+use is \(M(t)\ge2t+2\), recalled next with its proof.
+
+\newpage
+\section{The two-seat averaging bound}
+\begin{proposition}\label{prop:plus2}
+For \(w\ge1\) one has \(M(w)\ge 2w+2\).
+\end{proposition}
+\begin{proof}
+By adding idle seats it suffices
+to rule out \(2w+1\) players guaranteeing \(w\). Fix stacks on
+the last \(2w-1\) seats up to complementation, and average over
+their \(L=2^{2w-1}\) independent orientations. For stacks
+\(x,y\) at the first two seats, write \(A_y(x),B_x(y)\) for
+their respective success probabilities under this average.
+For each fixed subscript the function is continuous with
+fair product mean \(1/4\), as it averages \(L\) two-bit
+cylinder indicators. Each later seat scores at most \(1/2\)
+on average by pairing its two orientations.
+Thus a guarantee of \(w\) requires
+\[
+   P_x(y):=\tfrac14-B_x(y)\ \le\ A_y(x)-\tfrac14=:Q_y(x).
+\]
+
+We show that equality must hold everywhere. There are only
+countably many possible functions \(Q\). For each one the set
+of \(y\) satisfying \(P_x(y)\le Q(x)\) for \emph{every} \(x\)
+is closed. Select the first such function at each \(y\) in
+a fixed enumeration, giving a Borel assignment \(Q'_y\).
+Then \((x,y)\mapsto Q'_y(x)\) is jointly Borel. With fair
+product measures, \(x\mapsto\int Q'_y(x)\,dy\) is continuous
+by dominated convergence, and nonnegative since \(P_x\) has
+mean zero. Its integral is zero by Fubini. Full support gives
+zero everywhere, so for each \(x\), \(P_x(y)=Q'_y(x)\) for
+almost every \(y\).
+
+Consequently \(x\mapsto P_x\) is continuous in \(L^1\), by
+dominated convergence applied to \(Q'_y(x)\).
+Distinct possible \(P_x\)'s have distance at least
+\(2^{-4L}/L\), since any difference persists on a cylinder
+of at most \(4L\) bits and has magnitude at least \(1/L\).
+Thus the map is locally constant, even as a map to actual
+continuous functions. Now \(P_x(y)\) is jointly measurable,
+and its integral over \(x\) is continuous in \(y\) and zero
+almost everywhere by the equality with \(Q'_y(x)\). It is
+therefore zero everywhere. For each \(y\), the original
+inequality between two continuous functions of \(x\) with
+equal integrals must be equality.
+
+Every later seat must therefore attain its average bound on
+every choice of stacks. Fix the visible stacks for one of
+them. Choose its own two requested bits with parity different
+from that of the prediction. Neither orientation scores on
+this view, a contradiction.
+\end{proof}
+
+
+Applying this bound at \(w+r\) gives \(n+r\ge2(w+r)+2\).
+Together with \(n\le4w\), this proves the two numerical
+inequalities of Theorem~\ref{t:main}.
+
+\newpage
+
+\section{Removing seats in a fixed order}
+
+Suppose \(2^{\aleph_0}\le\aleph_p\) for a positive integer \(p\).
+Fix a nonprincipal ultrafilter on \(\omega\). Write each stack as
+\(z_j+\alpha_j\) modulo two, where \(\alpha_j\) is its ultrafilter
+limit bit and \(z_j\) is zero on a member of the ultrafilter.
+Complementation changes only \(\alpha_j\).
+
+Inject the normalized stacks \(z\) into \(\aleph_p\). Remove
+a seat of greatest label \(\beta\), breaking ties by seat number.
+Using a preassigned injection of \(\beta+1\) into \(\aleph_{p-1}\),
+relabel the remaining stacks. Repeat down to \(\omega\), then
+remove the seat of greatest natural label as well. Denote by
+\(D\) the ordered record of the \(p+1\) removed seats and their
+normalized stacks. We also use \(D\) for the seat set.
+
+The normalized stacks of the remaining players, called survivors,
+all belong to a finite set determined by \(D\). Reverse the
+injections on the finitely many natural numbers at most the last
+removed label, retaining all possible preimages. The common zero
+set of this finite set of stacks belongs to the ultrafilter. Let
+\(\Phi(D)\) consist of its first \(x\) positions, with \(x\ge2\)
+fixed in advance.
+
+Omitting a survivor at the outset preserves the entire removal
+record, by induction over the removals. Thus each survivor can
+find \(D\) in their view and read their own stack as the single
+unknown bit \(\alpha_j\) on \(\Phi(D)\). Pairing \(2w\) survivors
+and making one copy the partner's bit and the other take its
+complement gives \(M(w)\le2w+p+1\). Each player assumes they
+are a survivor. Comparing this with \(M(w)\ge2w+r+2\) rules
+out a run of length \(r\) if \(p\le r\).
+
+\checkpt{What a survivor can compute}
+For the rest of the proof take \(p=2r\) and write \(s=p+1\).
+List the removed seats as \(j_1,\ldots,j_s\). Let \(D_i\)
+be the actual removal record obtained on omitting \(j_i\).
+It is the record used by that player. A survivor can estimate
+it by omitting \(j_i\) too. This estimate is exact unless the
+survivor belongs to
+\[
+              J_i=D_i\setminus D,\qquad |J_i|\le s .
+\]
+In fact the first \(i-1\) removals persist, so
+\(|J_i|\le s+1-i\).
+No player needs to tell whether their estimate is exact.
+
+\newpage
+\section{The strategy at large scores}
+
+\begin{proposition}\label{p:large}
+If \(2^{\aleph_0}\le\aleph_{2r}\) and \(w\ge W_r\) then
+\[
+                         M(w)\le2w+r+1 .
+\]
+\end{proposition}
+Take \(N=2w+r+1\) seats. With \(x,m,k\) from the theorem,
+put \(B=m/2\) and \(d=\log_2 m\). We have
+\[
+       N\ge2k(B+s),\qquad m\ge16s^2,\qquad
+       d\text{ even},\qquad 2k\ge d+2 .
+\]
+Use \(G=\mathbb F_2^d\) as a set of masks, with parity \(P\)
+the sum of the coordinates. All choices below are made in
+fixed orders, so that players with the same information make
+the same choices.
+
+\checkpt{Directions}
+Choose \(2k\) distinct odd vectors spanning \(G\) and summing to
+zero. Begin with the \(d\) unit vectors. To add two more, use the
+sums on disjoint sets of \(3,d-3\) units partitioning the full set.
+If \(2k-d\) is four or more, we give the following alternative
+construction, to cover all remainders.
+
+Write \(2k-d=a+b\), with \(a\) either two or four and
+\(b=0\) or a sum of fours and sixes. For \(a=2\) use the
+two sums above. For \(a=4\), start with these same two sums,
+then replace one of them, \(v\), by three distinct unused
+odd vectors summing to \(v\). To do this choose an unused
+odd \(u\) different from \(v\), then an odd \(u'\) with both
+\(u'\) and \(v+u+u'\) outside the old set and different
+from \(u\). They are distinct since \(u\ne v\).
+For each block of four or six, take three or five units
+and their sum, then translate all vectors in the block by
+one even vector avoiding previously used vectors. These
+blocks sum to zero. The choices are possible since there are
+\(B\ge8s^2\) vectors of each parity and at most \(12k\)
+excluded translations, with \(k\le s+2\) and \(s\ge3\).
+
+\checkpt{Seats and masks}
+Assign at least \(B+s\) seats to each of these \(2k\)
+directions. Write \(v_j\) for the public vector at seat \(j\).
+The actual mask is
+\[
+                    u=\sum_j \alpha_j v_j .
+\]
+Every player \(j\) knows their pair of possibilities
+\(\{u,u+v_j\}\), and \(P(u)=\sum_j\alpha_j\).
+
+\newpage
+\section{Allocating the adjustments}
+
+From \(D\) take the first \(B\) survivors of each direction
+as base seats. Give those of \(k\) directions bit \(\epsilon=0\),
+the rest bit \(\epsilon=1\). Assign the other survivors bits
+so that the two classes differ in size by at most one.
+Initially seat \(j\) predicts
+\[
+                 \epsilon_j+\sum_{\ell\ne j}\alpha_\ell
+\]
+on both of two positions in \(\Phi(D)\), to be chosen below.
+Every player uses the record computed in their own view.
+A survivor initially scores exactly when \(P(u)=\epsilon_j\).
+Flipping both predictions on a mask pair moves one survivor
+point from the endpoint of parity \(\epsilon_j\) to the other.
+
+\checkpt{Targets}
+Let \(c(u)\) count the initial survivor points. The \(N-s=2w-r\)
+survivors give \(w-c(u)\) equal to either \(\lfloor r/2\rfloor\)
+or \(\lceil r/2\rceil\), with average \(r/2\). Distribute these
+shortfalls among \(s\) calculations by assigning \(w-c(u)\)
+consecutive different indices to each mask, cycling through
+the \(s\) indices without restarting between masks.
+The indicators \(h_i(u)\) of the assignments satisfy
+\[
+       \sum_i h_i(u)=w-c(u),\qquad
+       \sum_u h_i(u)\le \left\lceil\frac{m(s-1)}{4s}\right\rceil .
+\]
+
+\checkpt{Available transfers}
+At each direction \(v\) biject its base seats with the \(B\)
+masks of the direction's bit. For seat \(j\) assigned mask \(a\),
+give it the possible transfer
+\[
+                    a+d_i\ \longrightarrow\ a+d_i+v
+\]
+in calculation \(i\), with \(d_i\) distinct fixed even vectors.
+There is one arc per base seat per calculation. At a given seat
+all the mask pairs used by these arcs are distinct. In each
+calculation the arcs orient the simple graph joining masks
+whose difference is one of our \(2k\) directions. Every mask
+has \(k\) incoming arcs and \(k\) outgoing arcs.
+
+\checkpt{Choosing the two positions}
+Each survivor has \(B\) mask pairs, at least \(B-s\) of them
+free of arcs. On these free pairs assign every unordered pair of
+the \(x\) positions once, possible since
+\(\binom{x}{2}=B-x/2\le B-s\). Call these the listed pairs.
+On all other pairs use any two different positions from the
+same \(\Phi(D)\).
+
+
+\newpage
+\section{Counting the removed players}
+
+Fix all normalized stacks while varying the mask formally.
+Player \(j_i\) uses \(D_i\) and the rules of the preceding page
+as if a survivor. Let \(b_i(u)=1\) when the player uses a listed
+pair of positions and the normalized bits there both equal
+\(\epsilon_{j_i}+P(u)\), with the bit computed from \(D_i\).
+Otherwise put \(b_i(u)=0\). This is a lower bound for the player's
+point, since listed pairs can never be flipped. Every survivor
+outside \(J_i\) can compute this whole table. Indeed that survivor
+knows \(D_i\), the stack of \(j_i\), the directions and the
+allocation rules.
+
+A binary coloring of \(x\) positions separates at most \(x^2/4\)
+unordered pairs. Each equally colored listed pair supplies a
+point at exactly one endpoint. Writing \(f(U)=\sum_{u\in U}f(u)\)
+for sums over masks, we obtain
+\[
+       b_i(G)\ \ge\ m/4-x/2\
+           \ge\ \left\lceil\frac{m(s-1)}{4s}\right\rceil+s
+           \ \ge\ h_i(G)+s .
+\]
+For the middle inequality \(x\ge4s\) gives
+\(m/(4s)-x/2\ge 2s\). Put \(H_i=h_i-b_i\).
+
+\checkpt{The cost of an inaccurate estimate}
+In calculation \(i\) delete the arcs of seats in \(J_i\).
+Reserve one unit at each deleted source, counting multiplicity,
+and write \(E(u)\) for the reserved units. If a player in
+\(J_i\) makes an extra transfer, the source loses at most its
+reservation. A destination can only gain.
+
+For \(U\subseteq G\) write \(a(U)\) for the number of original
+arcs entering from outside and \(l(U)\) for the number of
+deleted arcs with an endpoint in \(U\). The cut inequality we need is
+\begin{equation}\label{e:cut}
+                    a(U)\ \ge\ H_i(U)+l(U).
+\end{equation}
+A deleted arc touching \(U\) either removes an incoming arc or
+adds a reservation inside, exactly once. Thus \eqref{e:cut} says
+that the remaining incoming capacity covers \(H_i(U)+E(U)\).
+Since at most \(s\) arcs were deleted, for \(q=|U|\) we have
+\[
+             H_i(U)+l(U)\le
+             \min\{q+s,\,\lceil m(s-1)/(4s)\rceil+s,\,m-q\}.
+\]
+The last bound uses \(H_i(G)\le-s\) and \(H_i\ge-1\).
+
+\newpage
+\section{Verifying every cut}
+
+For \(q=1\) we have \(k\ge s+1\) incoming arcs. For
+\(2\le q\le s+1\) at most \(q^2/4\) edges are internal since
+the graph is simple and bipartite. Consequently
+\[
+               a(U)\ge kq-q^2/4\ge q+s ,
+\]
+as one sees at the two endpoints by concavity.
+
+For larger sets use the characters \(u\mapsto(-1)^{c\cdot u}\)
+of \(G\). They are an orthogonal basis and diagonalize the
+undirected adjacency operator, with eigenvalues given by the sum
+of the character on the directions. Every nonconstant character
+is negative on a nonempty even number of directions, by spanning
+and zero sum. Its eigenvalue is therefore at most \(2k-4\).
+The graph Laplacian on the centered indicator of \(U\) gives
+at least \(4q(1-q/m)\) undirected crossing edges. Exactly half
+enter by balance, so
+\[
+                      a(U)\ge 2q(1-q/m).
+\]
+From \(s+1\) to \(m/4\) this is at least \(q+s\) by concavity
+and \(m\ge16s^2\). From \(m/4\) to \(m/2\) it is at least
+\(3m/8\), more than the second bound on the preceding page.
+Thereafter it is at least \(m-q\). The empty set is immediate.
+This proves \eqref{e:cut}.
+
+\checkpt{Implementing the transfers}
+Choose a subset of the remaining arcs with incoming minus outgoing
+count at least \(H_i(u)+E(u)\) everywhere. To see it exists, give
+the arcs unit capacity. At vertices with negative demand add an arc
+from a new source of capacity the absolute demand. At positive
+demands add an arc to a new sink of capacity the demand.
+The cut inequalities are exactly those for saturating all the
+sink arcs. An integral maximum flow gives the required subset.
+
+Each survivor makes this choice using their estimate of \(D_i\)
+and a fixed order of possible subsets. Survivors outside \(J_i\)
+compute the true subset, so every chosen transfer is made.
+All other transfers are covered by the reservations. Different
+calculations use disjoint mask pairs at each seat, so they give
+a combined score of at least
+\[
+                c(u)+\sum_i\big(b_i(u)+H_i(u)\big)
+                   =c(u)+\sum_i h_i(u)=w .
+\]
+This proves Proposition~\ref{p:large}. It contradicts the bound
+\(M(w)\ge2w+r+2\) of a run, proving Theorem~\ref{t:main}.
+\end{document}

@@ -1,0 +1,454 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={A squared logarithm bound for the two-guess game},pdfsubject={The two-guess game on countable binary stacks}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}A squared logarithm bound for the two-guess game}
+\fancyhead[R]{\small\sffamily\color{quiet}Working note\quad 23 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\Good}{\mathsf{Good}}
+\newcommand{\Win}{\mathsf{Win}}
+\newcommand{\img}{\mathbin{''}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\score}{\operatorname{score}}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\coll}{\mathsf C}
+\newcommand{\ot}[2]{\vec{#1}_{-#2}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Cp}{\mathcal C}
+\newcommand{\om}{\omega}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\htop}{\mathsf{H}}
+\newcommand{\LP}{\mathsf L}
+\newcommand{\XP}{\mathsf E}
+\newcommand{\Masks}{\mathcal A}
+\newcommand{\BA}{\mathbb B}
+\newcommand{\Coh}{\mathbb C}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Ht}{\{0,1\}^{\omega}}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\lev}{\operatorname{lev}}
+\newcommand{\cyl}{\operatorname{cyl}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Mm}{\mathcal M}
+\newcommand{\Hm}{\mathscr H}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Qp}{\mathcal Q}
+\newcommand{\Bx}{\mathcal B}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\supps}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lab}{\operatorname{lab}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\tagg}{\operatorname{tag}}
+\newcommand{\base}{\operatorname{base}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH NOTE\hfill 23 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}How close can a team get to half?\par}
+\vspace{6pt}
+\noindent{\large\color{quiet}A squared logarithm bound for deterministic two-guess strategies\par}
+\medskip
+
+Each of \(n\) players wears a binary stack on \(\omega\), sees every
+other stack and simultaneously predicts the bits at two distinct
+positions on their own stack. Both predictions must be right to score.
+Strategies are arbitrary functions. Write \(G(n)\) for the maximum
+guaranteed score and \(M(w)\) for the least \(n\) with \(G(n)\ge w\).
+
+\begin{theorem}\label{t:dichotomy}
+In ZFC exactly one of the following holds.
+\begin{enumerate}
+\item \(G(n)=\lfloor n/4\rfloor\) for every \(n\).
+\item For a constant \(C\), for every \(n\ge1\),
+\[
+ \boxed{\qquad \frac n2-C\log^2(2n)\ \le\ G(n)\ \le\ \frac n2 .\qquad}
+\]
+\end{enumerate}
+The second alternative follows even from a finite list of strategies
+on some \(p\) players whose mean score on every deal is at least
+\(p/4+\eta\), where \(\eta>0\).
+\end{theorem}
+
+Here and below \(\log\) is natural. The strategy in the second
+alternative uses no random bits during play. The constant can depend on
+the witness \(p,\eta\) and its list length. All the choices can be
+made with finite sets once the original witness is given.
+
+\checkpt{Application to consecutive thresholds}
+If a run
+\[
+                  M(w+j)=n+j\qquad(0\le j\le r)
+\]
+has \(r\ge1\), then the second alternative holds. In that same model,
+fix one witness once and for all. Every run starting at team size \(n\)
+then has \(r\le 2C\log^2(2n)-3\).
+Equivalently, the starting team size must grow at least exponentially
+in \(\sqrt r\), up to constants. This restriction still allows
+arbitrarily long finite runs and does not settle their consistency.
+
+\checkpt{Proof idea}
+First find a list of pairs of positions, a positive fraction of
+which work for a whole group. A finite game lets many groups
+choose a working entry simultaneously. Several partitions of the
+players then limit how often a choice can fail for just one pair
+of players.
+
+\newpage
+\section{A list that works often for one group}
+
+Fix the witness of Theorem~\ref{t:dichotomy}, a list of \(b\)
+strategies on \(p\) players with excess \(\eta\). Complementing or
+retaining each stack independently bounds the mean score by \(p/2\)
+on that set of deals, so \(0<\eta\le p/4\).
+Put \(\delta=2\eta/p\), and write \([k]=\{1,\ldots,k\}\).
+
+\begin{lemma}\label{l:color}
+For any \(q\ge2\), let \(p\) boxes each have a coloring of
+\(\omega\) with \(q\) colors. For each box there is a list of
+\(L=O((1+\log q)^p)\) pairs of distinct positions, computed using
+only the colorings of the other boxes. On every input some one
+box has at least \(\delta L\) entries monochromatic in its own coloring.
+\end{lemma}
+\begin{proof}
+Put \(e=\eta/(2p)\) and use a list of
+\(D=\lceil \log(16q^2)/(2e^2)\rceil\) maps \([q]\to\{0,1\}\).
+We can arrange that at any one color each bit frequency is at most
+\(1/2+e\), and at any two distinct colors each specified binary
+word has frequency at most \(1/4+e\). Indeed, take independent
+uniform maps. The upper tail for any one frequency is at most
+\(\exp(-2De^2)\) by Hoeffding's inequality, and there are at
+most \(2q+4q^2\) tests.
+
+For the proof choose a map independently at each box and apply
+it to the coloring, producing a binary stack. Choose an entry of
+the witness list independently and play it on the stacks.
+All these choices are uniform. Retain just the two positions
+announced at each box. Listing all \(L=bD^p\) joint choices gives
+the required lists. The map at a box does not affect its own
+announcement.
+
+For a fixed box condition on the witness entry and the other maps.
+If the two colors selected there differ, the conditional probability
+of a hit is at most \(1/4+e\). If they agree it is at most
+\(1/2+e\). Thus, writing \(Z\) for the number of boxes selecting
+equal colors,
+\[
+         p/4+\eta\ \le\ p/4+pe+\tfrac14\E Z .
+\]
+Hence \(\E Z\ge2\eta\), so some box works on a fraction at least
+\(\delta\) of its list.
+\end{proof}
+
+\checkpt{The information available}
+A team of \(p\) boxes has a set \(A\subseteq[L]\) of indices at
+which at least one box works. It has size at least \(\delta L\).
+Other teams can compute the entire set \(A\). No box has to
+know its own success set.
+
+\newpage
+\section{Selecting an entry from an unknown dense set}
+
+\begin{lemma}\label{l:dense}
+Fix \(0<\delta\le1\) and \(L\ge1\), and put
+\[
+ K=\lceil128\delta^{-1}\log(2L)\rceil,\qquad
+ R=\lceil1024\delta^{-1}(K+1)\rceil .
+\]
+There are \(2R\) participants. Each has a private subset of \([L]\)
+of size at least \(\delta L\) and sees all the other sets.
+Each can choose one index so that at least \(\delta R/16\) of
+them choose an index in their own set on every input.
+\end{lemma}
+
+Split the participants into two groups of \(R\).
+Let \(A_1,\ldots,A_R\) be the sets in the first group and
+\(B_1,\ldots,B_R\) those in the second. Write
+\(v_j=\min B_j\) and \(v=(v_1,\ldots,v_R)\in[L]^R\).
+Everyone in the first group knows \(v\).
+
+\checkpt{A short list for each first-group participant}
+Fix functions
+\[
+                   F_i:[L]^R\longrightarrow[L]^K
+                       \qquad(1\le i\le R).
+\]
+Say \(i\) is ready at \(v\) if at least \(\delta K/2\) coordinates
+of \(F_i(v)\) lie in \(A_i\). For each possible tuple \(A\), put
+\[
+          S(A)=\{v:\text{fewer than } R/2
+                            \text{ participants are ready at }v\}.
+\]
+We can choose the functions so that \(|S(A)|<L\)
+simultaneously for every \(A\).
+
+Indeed, sample all entries of all the functions independently
+and uniformly. For fixed \(A,v,i\) the probability of not being
+ready is at most \(\exp(-\delta K/8)\) by the binomial lower
+tail bound. Thus
+\[
+  \Pr\{v\in S(A)\}
+       \le 2^R\exp(-\delta KR/16)
+       \le \exp(-6R\log(2L)).
+\]
+The events at different \(v\)'s are independent for fixed \(A\).
+There are at most \(2^{LR}\) choices of \(A\) and at most
+\(L^{RL}\) choices of \(L\) distinct vectors. Multiplying these
+counts by \(\exp(-6LR\log(2L))\) gives less than one.
+
+\checkpt{Why a small exceptional set helps}
+The second group sees \(A\), hence the set \(S(A)\).
+Each of its members also sees \(v\) with just their own coordinate
+deleted. This is enough to handle every exceptional vector.
+
+\newpage
+\section{Two ways to get the required hits}
+
+\checkpt{The second group on \(S(A)\)}
+For any nonempty \(S\subseteq[L]^R\), there are guesses from
+the other coordinates agreeing with at least
+\(R-\log_2|S|\) coordinates at every vector of \(S\).
+To see this, repeatedly remove a vector that is alone on many
+of its coordinate lines in the remaining set \(T\). For a uniform
+vector \(V\) of \(T\), let \(d_j(V)\) be the number of vectors
+of \(T\) on its \(j\)-line. By the entropy chain rule, in bits,
+\[
+ \sum_j\E\log_2 d_j(V)=\sum_j H(V_j\mid V_{-j})
+ \le\sum_j H(V_j\mid V_1,\ldots,V_{j-1})=\log_2|T|.
+\]
+Thus some vector is alone on at least \(R-\log_2|S|\) lines.
+Assign its value to each such line and delete it. A line gets
+at most one assignment, made when its last vector is removed.
+Use arbitrary values on unassigned lines.
+
+Apply this procedure to \(S(A)\), with all choices fixed in
+advance. If \(v\in S(A)\), at least \(R-\log_2 L\ge R/2\)
+second-group participants get \(v_j\), a member of \(B_j\).
+
+\checkpt{The first group off \(S(A)\)}
+At \(v\notin S(A)\) the \(h\ge R/2\) ready participants can all
+identify the same ready set. Each assumes they themselves are
+ready and checks everyone else. For each ready \(i\) put
+\[
+               D_i=\{a\in[K]:F_i(v)_a\in A_i\}.
+\]
+The other ready participants see \(D_i\), of size at least
+\(\delta K/2\). We need one guess from \([K]\) per person.
+
+For each person and each possible view of the other \(h-1\)
+sets choose an independent uniform guess. At a fixed tuple of
+sets the probability of fewer than \(\delta h/4\) successes is at
+most \(\exp(-\delta h/16)\). This event shares random choices
+only with events differing in one set, at most \(h2^K\) others.
+The symmetric Lov\'asz local lemma applies since
+\[
+           \mathrm e(1+R2^K)\exp(-\delta R/32)<1 .
+\]
+Indeed \(R\le 1025\delta^{-1}(K+1)\), \(\delta^{-1}\le K\)
+and \(\delta R/32\ge32(K+1)\). Fix working choices for each
+\(h\) and ready set. Use the guessed coordinate of \(F_i(v)\).
+This gives at least \(\delta R/8\) hits. On unused views guess
+arbitrarily. Both groups always act, so Lemma~\ref{l:dense}
+follows without anyone needing to know which case holds.
+\newpage
+\section{Many boxes can now use a single pair}
+
+\begin{corollary}\label{c:box}
+For \(q\ge2\) there is a game with
+\(a=2Rp=O(1+\log\log(2q))\) boxes carrying \(q\)-colorings of
+\(\omega\). Each box selects one pair of distinct positions using
+only the other colorings. At least \(\alpha a\) boxes select a
+monochromatic pair in their own coloring, where
+\(\alpha=\delta/(32p)>0\).
+\end{corollary}
+\begin{proof}
+Use \(2R\) separate teams of \(p\) boxes each. In each team use
+Lemma~\ref{l:color}, and take the team's set of indices at which
+at least one box works. Apply Lemma~\ref{l:dense} to these sets.
+Every box of a team can compute its team's chosen index using
+only the other teams. Each box uses that entry of its own list,
+available from its teammates. The \(\delta R/16\) successful
+teams give at least that many successful boxes, as required.
+The bound on \(a\) follows from \(L=bD^p\).
+\end{proof}
+
+\checkpt{Assigning pairs of players to boxes}
+For the original game take \(2m\) players in \(m\ge1\)
+fixed pairs, ignoring a possible odd player. Use the corollary
+with \(q=2^{2m}\). A box's color at a position is the column
+of bits worn there by its members in fixed order, padded with
+zeros to length \(2m\). A monochromatic pair of positions
+makes every stack in that box constant on those two positions.
+The constants may be different.
+
+Put
+\[
+       u=\lceil 2a\log(2)/\alpha\rceil,\qquad
+       T=\lceil(4/\alpha)\log(2m)\rceil .
+\]
+Fix \(T\) assignments of the \(m\) pairs to the \(a\) boxes
+such that every \(u\)-set of pairs occupies more than
+\((1-\alpha)a\) boxes in some assignment. This is vacuous
+when \(u>m\).
+
+To see existence, use independent uniform assignments.
+For a fixed \(u\)-set the probability of missing at least
+\(\alpha a\) boxes in one assignment is at most
+\[
+                   2^a(1-\alpha)^u\le \exp(-\alpha u/2).
+\]
+Taking a union bound over the \(u\)-sets, the failure probability
+for the whole construction is at most
+\[
+                 m^u\exp(-\alpha uT/2)<1.
+\]
+Both \(u\) and \(T\) are \(O(\log(2m))\).
+
+\newpage
+\section{The deterministic strategy}
+
+A pair of positions passes a pair of players if each of their
+two stacks is constant on these positions. It passes a box if
+it passes every pair of players in the box. In every assignment
+apply Corollary~\ref{c:box} separately.
+
+\checkpt{What one pair of players does}
+Check the assignments in order. In each, compute the pair of
+positions selected for the box containing the two players.
+Check that it passes every \emph{other} pair of players in that
+box. Use the first assignment passing this check, with arbitrary
+guesses if there is none. Both partners have the required information, since the box's announcement depends only on other boxes.
+
+On the two positions one partner copies the other partner's
+bit at the first position, twice. The second takes the complement
+of the first partner's bit there, twice. If both stacks are constant
+on the positions then exactly one partner scores.
+
+\checkpt{Counting losses}
+Fewer than \(u\) pairs of players have no qualifying assignment.
+Otherwise some \(u\) of them meet more than \((1-\alpha)a\)
+boxes in one assignment. They must meet a box where the selection
+passes every pair, a contradiction.
+
+For a pair using a qualifying assignment, failure of its own test
+means it is the only pair in that box that fails there. Charge one
+lost point to this box and assignment. No two pairs charge the
+same place. Therefore
+\[
+                    G(2m)\ \ge\ m-(u-1)-aT .
+\]
+This proves the asserted bound for both even and odd team sizes,
+enlarging \(C\) to include \(n=1\).
+
+Four players guarantee one point by assigning the four binary
+words of length two to the four seats. Each predicts the word
+making the total bitwise sum modulo two on the first two
+positions equal their assigned word. Disjoint teams give
+\(G(n)\ge\lfloor n/4\rfloor\). Any strict improvement gives the
+witness with \(b=1\), proving Theorem~\ref{t:dichotomy}.
+
+\checkpt{Why the run bound follows}
+A run has \(n\le4w\) by the four-seat strategy. For \(r>0\),
+\(G(n+r)\ge w+r>(n+r)/4\), giving a witness. By minimality
+\(G(n-1)\le w-1\). Complementation gives \(w+r\le(n+r)/2\).
+In fact \(n+r\ge2(w+r)+2\) by the two-seat bound proved on
+the next page. Consequently
+\[
+ C\log^2(2n)\ \ge\ (n-1)/2-G(n-1)
+           \ \ge\ (n-2w+1)/2\ \ge\ (r+3)/2.
+\]
+\newpage
+\section{The two-seat averaging bound}
+\begin{proposition}\label{prop:plus2}
+For \(w\ge1\) one has \(M(w)\ge 2w+2\).
+\end{proposition}
+\begin{proof}
+By adding idle seats it suffices
+to rule out \(2w+1\) players guaranteeing \(w\). Fix stacks on
+the last \(2w-1\) seats up to complementation, and average over
+their \(L=2^{2w-1}\) independent orientations. For stacks
+\(x,y\) at the first two seats, write \(A_y(x),B_x(y)\) for
+their respective success probabilities under this average.
+For each fixed subscript the function is continuous with
+fair product mean \(1/4\), as it averages \(L\) two-bit
+cylinder indicators. Each later seat scores at most \(1/2\)
+on average by pairing its two orientations.
+Thus a guarantee of \(w\) requires
+\[
+   P_x(y):=\tfrac14-B_x(y)\ \le\ A_y(x)-\tfrac14=:Q_y(x).
+\]
+
+We show that equality must hold everywhere. There are only
+countably many possible functions \(Q\). For each one the set
+of \(y\) satisfying \(P_x(y)\le Q(x)\) for \emph{every} \(x\)
+is closed. Select the first such function at each \(y\) in
+a fixed enumeration, giving a Borel assignment \(Q'_y\).
+Then \((x,y)\mapsto Q'_y(x)\) is jointly Borel. With fair
+product measures, \(x\mapsto\int Q'_y(x)\,dy\) is continuous
+by dominated convergence, and nonnegative since \(P_x\) has
+mean zero. Its integral is zero by Fubini. Full support gives
+zero everywhere, so for each \(x\), \(P_x(y)=Q'_y(x)\) for
+almost every \(y\).
+
+Consequently \(x\mapsto P_x\) is continuous in \(L^1\), by
+dominated convergence applied to \(Q'_y(x)\).
+Distinct possible \(P_x\)'s have distance at least
+\(2^{-4L}/L\), since any difference persists on a cylinder
+of at most \(4L\) bits and has magnitude at least \(1/L\).
+Thus the map is locally constant, even as a map to actual
+continuous functions. Now \(P_x(y)\) is jointly measurable,
+and its integral over \(x\) is continuous in \(y\) and zero
+almost everywhere by the equality with \(Q'_y(x)\). It is
+therefore zero everywhere. For each \(y\), the original
+inequality between two continuous functions of \(x\) with
+equal integrals must be equality.
+
+Every later seat must therefore attain its average bound on
+every choice of stacks. Fix the visible stacks for one of
+them. Choose its own two requested bits with parity different
+from that of the prediction. Neither orientation scores on
+this view, a contradiction.
+\end{proof}
+
+
+
+\end{document}

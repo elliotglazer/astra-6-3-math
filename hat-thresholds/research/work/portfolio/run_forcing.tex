@@ -1,0 +1,499 @@
+% Include after the elementary common-column rule and Lemma lem:donor.
+% Requires amsmath, amssymb and theorem.
+\section{Ordinary guesses when the greedy matching is large}
+\label{sec:sparse-ordinary}
+
+An actor carrying two private labels sees two more missing labels
+than a free survivor does.  We use this difference to vary the
+frequency of ordinary guesses at two fixed positions.  The main
+difficulty is to retain the resulting gain after choosing a single
+deterministic rule.  We first select sparse ordinary guesses, then
+compensate for the fluctuations in each possible checksum and each
+possible successful parity.  Separating the two compensations allows
+the actor making a correction to work from its own view.
+
+\paragraph{Parameters.}
+Write $d=4q+2$, with $m$ fixed and $q$ large.  After the preliminary
+removal of $a$ actors covering $2a+r$ labels, write
+\[
+ N=4q+m-a,\qquad D=4q-2a-r,\qquad Q=q+m.
+\]
+Here $0\le a\le r$.  Each remaining actor carries a tag of at most
+two labels from the $D$ available, and each label has one bit, shared
+by all its carriers.  Call a label private if it occurs on just one
+actor.  Write $h$ for the number of absent labels and $e$ for the
+number of labels occurring at least twice.  A graph consists of all
+these tags and the bits of the present labels.
+
+Use the public order to match greedily, discarding an actor just
+when its tag contains two labels not yet covered, and covering both.
+Write $W$ for all covered labels.  Let $B$ consist of the discarded
+actors, $S$ of survivors with a private label and $F$ of all other
+survivors.  Write $b,s,f$ for their sizes.  A covered label on a
+survivor is repeated.  Thus each member of $S$ carries exactly one
+private label, and each member of $F$ carries none.  All actors
+with two private labels belong to $B$.  Write $c$ for the number
+of repeated labels outside $W$.  Then
+\[
+ f+s+b=N,\qquad 2b+s+c=D-h,\qquad f-b=m+a+r+h+c.
+\]
+
+Fix $\beta>0$ and use a fixed number $g_0$ of consecutive public blocks,
+each of size at most $\beta d/8$.  We add a subscript $A$ for counts
+restricted to a block $A$.  In particular $a_A$ denotes the number
+of actors in $A$ carrying two private labels, unrelated to the earlier
+removal count $a$.  Let $C$ be an integer threshold, and put
+\[
+\begin{gathered}
+ j=b+h,\qquad x=\min(h,j-C+1),\\
+ z=\log d,\quad L=z^3,\quad K=z^6,\quad T=d/z^5.
+\end{gathered}
+\]
+An ordinary action names a target $\omega\in\mathbb F_2^2$ for
+the XOR of the pairs at two fixed positions over all $N$ actors.
+It guesses the unique pair giving that target.  Thus with actual
+XOR $\omega_*$ it earns exactly $\mathbf 1_{\omega=\omega_*}$.
+
+A common-column action uses the center $W$ and one completion bit
+$u$ on all missing labels.  On an eligible line the guess targeting
+parity $t$ is credited when $t=\tau_u$, where $\tau_0,\tau_1$ are
+the two successful parities at the completed words.  An actor in $F$
+is eligible for either bit, an actor in $S$ for its private bit only.
+A discarded actor receives no credit for this kind of action.
+The following estimates hold simultaneously for every choice
+of $\omega_*,\tau_0,\tau_1$.
+
+\begin{theorem}\label{thm:sparse-ordinary}
+For $\kappa>0$ sufficiently small relative to $\beta,g_0$ there is
+a rule with the following properties.
+\begin{enumerate}
+\item On $j\ge C-1$ at most $O(L\min(L,x+1))$ actors change from
+the original common-column rule below.  At $j=C-1$ no actor in $F$
+changes.  On all lines with visible $b'+h'<C$ the original rule is
+retained.  Here primes denote counts after inserting a blank at the
+actor's seat.  In particular no action changes when $j<C-1$.
+\item If $j\ge C-1$, $b\ge\beta d$, $e\le 2\kappa d$ and
+$\max_A(b_A-f_A)\le T$, then the total credited score is at least
+\[
+                    Q+\gamma(L+r+h+c)
+\]
+for some fixed $\gamma>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All probabilities in this proof are used to choose a deterministic
+finite table.  The construction works on the graph of tags and bits.
+
+\paragraph{The original rule.}
+Every survivor sees the same greedy list by inserting a blank at its
+seat.  Calculate the common-column roles separately within each
+block of survivors, treating all labels originally present in another
+block as blanks for this calculation.  Such a label is either covered
+or repeated, so the resulting $F_A,S_A$ are exactly the true classes.
+For the actual guesses use the common center $W$ and the global
+completed words.  Use the rule in Theorem~\ref{thm:common-column-roles}
+with singleton weight four.
+Let $u_v,t_v$ denote the two choices, $E_v$ the eligibility indicator
+and $Q_v=E_v\mathbf 1_{t_v=\tau_{u_v}}$.  On discarded actors set
+$E_v=Q_v=0$ and use dummy values for $u_v,t_v$.  If $c_A$ counts
+the repeated residual labels confined to $A$, the separate estimates
+of that rule give
+\begin{align}
+ \sum_{v\in F_A}Q_v&\ge f_A/2-O(1),&
+ \sum_{v\in S_A}Q_v&\ge s_A/4-c_A/8-O(1).                \label{eq:sparse-high}
+\end{align}
+In particular $\sum_v Q_v\ge q+m/2+(r+h)/4+c/8-O(g_0)$.
+
+\paragraph{Information used for a later block.}
+For a block $J$ let $X_J$ be the following projection.  Record all
+tags and bits outside $J$, together with the set $T_J$ of labels
+present in $J$ and their bits.  In the exterior, retain each seat
+carrying two private labels as an anonymous pair, forgetting both
+names and bits on it.  Each such pair still uses two label places.
+One may represent it by two formal labels used only at that seat.
+
+The block $J$ will help only blocks $A<J$.  The projection recovers
+the greedy choices through $A$, as well as the local roles and
+choices $u_v,t_v,E_v$ in $A$.  In fact the labels ignored in the
+local role calculation are determined by the exterior and $T_J$.
+Any remaining label in $A$ that was uncovered through $A$ stays
+uncovered, since it is absent outside $A$.  Anonymous pairs have
+already been discarded when their block is processed.  This proves
+the assertion even if the matching in $J$ cannot be recovered.
+
+Let $a^0_J$ count the actors whose two labels are unique within $J$,
+and put $g_J=|J|-|T_J|+a^0_J$.  We have
+\[
+                       f_J-2e\le g_J\le f_J .
+\]
+For the first inequality, $|T_J|\le 2b_J+s_J+e$ and
+$a^0_J\ge a_J\ge b_J-e$, since the discarded tags are disjoint.
+For the second, the covered labels present in $J$ include the $2b_J$
+labels on discarded actors there.  Each actor counted by $a^0_J$ but
+not discarded supplies one further covered label, distinct from the
+others.  Thus at least $b_J+a^0_J$ labels present in $J$ are covered,
+and there are at least $s_J$ other labels.  Inserting or deleting a
+single tag changes the vector $\mathbf g=(g_J)_J$ by at most five
+in $\ell^1$, since only the two touched labels and the altered actor
+can affect the counts of unique pairs.
+
+Choose $\delta>0$ small compared with $\beta/g_0$ and then $\kappa$
+small compared with $\delta$.  Write $[y]_0^1=\min(1,\max(0,y))$.
+For each $A$ use
+\[
+\begin{gathered}
+ w_J=(g_J-4\delta d)_+,\qquad W_A=\sum_{J>A}w_J,\\
+ \lambda_A=[W_A/(\delta d)-1]_0^1,\qquad
+ \phi(y)=[y/(\delta d)-1]_0^1 .
+\end{gathered}
+\]
+When $W_A>\delta d$, partition the public ranks of $A$ into consecutive
+intervals of lengths proportional to the $w_J$ for $J>A$, rounding
+the cumulative endpoints down.  Write $v\to J$ for the assignment
+so obtained.  Otherwise leave the actors in $A$ unassigned.  The
+assignments in $A$ are visible there.
+
+Under the hypotheses of part 2 of the theorem there are two blocks
+with $b_A\ge\beta d/(2g_0)$, by the upper bound on each block size.
+In each, $a_A\ge b_A-e$ and $g_A\ge b_A-T-2e$.  In the earlier
+one we therefore have
+\begin{equation}
+              a_A\ge \beta d/(3g_0),\qquad
+              \lambda_A=\phi(a_A)=1.                         \label{eq:sparse-large}
+\end{equation}
+
+\paragraph{Primary ordinary guesses.}
+For an integer $i$ put
+\[
+                    P_i=\frac{L}{d}\min(L,(i+1)_+).
+\]
+At $v\in A$ use the visible counts $b',h'$.  If $h'\ge2$ insert
+$v$ with two fresh private labels and call the resulting projection
+$X_J[v]$.  It is known to $v$.  For a true private pair $X_J[v]=X_J$,
+and always
+\[
+                  0\le a_A(X_J[v])-a_A(X_J)\le3,
+\]
+since at most two other actors can acquire two private labels.
+Take a primary guess on $v\to J$ with probability
+\begin{equation}
+   \lambda_A\phi(a_A(X_J[v]))P_{\min(h'-2,b'+h'-C)} .           \label{eq:sparse-primary}
+\end{equation}
+The probability is zero on unassigned seats and when $h'<2$.
+Use an independent uniform threshold and an independent uniform
+ordinary target at each index $(J,v,X_J[v])$.  Neither the vector
+$\mathbf g$ nor the scalar $b'$ enters this random index.
+
+For estimating the score define a conservative version of
+\eqref{eq:sparse-primary}.  Let $i_v$ be the number of private labels
+on $v$, so $h'=h+i_v$.  Replace $b'$ by $b-\mathbf 1_{v\in B}$,
+using the same threshold and target, and call the resulting probability
+$p_v$.  This replacement is exact on survivors and on actors with
+two private labels.  For every discarded actor $b'\ge b-1$ and
+$|b'-b|\le1$.  Indeed the symmetric difference of the two covered
+sets has size at most two at every prefix.  A subsequent tag selected
+by just one scan has at least one endpoint already in that difference
+and cannot increase its size.  Thus the actual primary choices
+include the conservative ones, with any extras on discarded actors.
+Those extras sacrifice no original credit.  Also $b'+h'\le j+1$.
+Indeed on a discarded seat the $i_v$ private labels belong to the old
+covered set and not the new one.  The size bound on the symmetric
+difference then gives $b'-b\le1-i_v$.  For a survivor the inequality
+follows from $b'=b$ and $i_v\le1$.
+
+The indices of $P$ in the conservative version are
+\[
+ \ell_F=\min(h-2,j-C),\qquad
+ \ell_S=\ell_F+1,\qquad
+ \ell_{\rm pair}=x
+\]
+on $F,S$ and private pairs, respectively.  On other discarded actors
+the index is at least $\ell_F-1$.  Always $x-\ell_F\in\{1,2\}$.
+
+Fix $J$ and write $X=X_J$.  In computing the next arrays on a
+projection we treat $\theta=(b,\mathbf g)$ as a separate vector of
+integer parameters, including inconsistent choices.  This is legitimate
+because the conservative formula uses the true discard indicators in
+earlier blocks, which $X$ supplies, but uses the total count $b$ only
+as a scalar.  In this way it never needs the discard list inside $J$.
+Use the notation
+\[
+ Z_{v,\omega}=\mathbf 1_{\{\text{conservative choice at }v
+                   \text{ with target }\omega\}}-p_v/4,\qquad
+ Z_v=\sum_\omega Z_{v,\omega}.
+\]
+For $A<J$ define
+\begin{align}
+ B_{A,J,\omega}(X;\theta)
+   &=\sum_{\substack{v\in A\\v\to J}}(E_vZ_v/2-Z_{v,\omega}),\\
+ D_{J,u}(X;\theta)
+   &=\frac12\sum_{A<J}\sum_{\substack{v\in A\\v\to J}}
+          E_v\mathbf 1_{u_v=u}(-1)^{t_v}Z_v .
+\end{align}
+These arrays distinguish the fluctuations for ordinary targets from
+those for the two parities.  At the true parameters the centered
+change from the original score is exactly
+\begin{equation}
+ \sum_v(Z_{v,\omega_*}-Q_v Z_v)
+    =-\sum_{A<J}B_{A,J,\omega_*}
+       -\sum_{J,u}(-1)^{\tau_u}D_{J,u}.                    \label{eq:sparse-cancel}
+\end{equation}
+Here and below a sum over $A<J$ without a fixed $J$ runs over all
+ordered pairs of blocks with $A$ earlier than $J$.
+
+\paragraph{Simultaneous estimates.}
+Set $M=C_M\sqrt{Kz}$ with a sufficiently large constant $C_M$.
+For a label $i$ present in $J$ and absent outside $J$, write $X-i$
+for removal of $i$ from $T_J$.  The following bounds can be imposed
+simultaneously for all projections, all parameters of absolute value
+at most $10d$, and all target and parity choices.
+\begin{enumerate}
+\item The absolute values of all $B_{A,J,\omega}$ and $D_{J,u}$ are
+at most $M$.  For $x\le 3z$ they are $O(z\sqrt L+z)=o(L)$.
+Here $x$ in a test uses the specified $b$ and the projected $h$.
+For $x\ge0$ the number of primary choices is
+$O(L\min(L,x+1))$, even using $b+1$ in place of $b'$ on every seat.
+\item A change of $\theta$ by at most ten in $\ell^1$ changes either
+array by $O(\sqrt{Lz}+z)$.
+\item For every two sets $I,I'$ of labels present in $J$ and absent
+outside $J$,
+\begin{equation}
+ \left|\sum_{\substack{i\in I,\ k\in I'\\ i\ne k}}
+                  D_{J,u}(X-i-k;\theta)\right|\le d^{1.9}.
+                                                             \label{eq:sparse-two}
+\end{equation}
+\item For $A<J$, and $\eta_v=1$ or $\eta_v=Q_v$,
+\begin{equation}
+ \left|\sum_{\substack{v\in A,\ i_v<2\\ h+i_v\ge2}}
+    \eta_v\frac{B_{A,J,\omega}(X[v];\theta)}
+                   {\max(\delta d/2,a_A(X[v]))}\right|
+                     \le C_1\sqrt z .                       \label{eq:sparse-drift}
+\end{equation}
+\end{enumerate}
+
+We give the probability estimates.  At a fixed projection and fixed
+parameters, the centered summands in each array are independent over
+seats and bounded, of total variance $O(K)$.  For $x\le3z$ this
+improves to $O(zL)$, since even the enlarged index using $b+1$ is
+at most $x+2$.  The expected number of enlarged primary choices at
+$x\ge0$ is $O(L\min(L,x+1))$.  Apply Bernstein's inequality at each
+$J$, then sum the count bounds over the fixed number of blocks.
+
+For the second assertion one can use $O(z)$ when $b$ is unchanged.
+Indeed moving $\mathbf g$ by a bounded amount moves each assignment
+boundary by $O(1)$ positions whenever both assignments are used,
+since $W_A\ge\delta d$.  Elsewhere the same threshold is used and
+the probability changes by $O(K/d^2)$ from the change of $\lambda_A$.
+If $W_A$ crosses the cutoff, all active probabilities there are
+$O(K/d^2)$ instead.  The expected number of changes on these lines
+is $O(K/d)$, and a tail bound at $O(z)$ suffices.  Altering $b$
+alone moves each threshold by $O(L/d)$.  The centered difference
+then has variance $O(L)$ in total, giving the claimed estimate
+by Bernstein's inequality.
+
+For \eqref{eq:sparse-two}, each unordered pair of erased labels uses
+a disjoint family of random indices, since the exterior operations
+preserve the remaining $T_J$.  Different seats also use distinct
+indices.  Combining a pair with its reversal gives independent
+centered groups of bounded size and total variance $O(d^2 K)$.
+Bernstein's inequality bounds the failure probability by
+$\exp(-\Omega(d^{1.8}/K))$ before the union over at most $4^D$
+choices of $I,I'$.  Use one bad event for the whole union at each
+fixed projection and parameter.
+
+For \eqref{eq:sparse-drift} expand by the random indices
+$(J,w,(X[v])[w])$ for $v,w\in A$.  The set of actors with two
+private labels in the final projection contains the initial such
+set, together with $v,w$, and has grown by at most six.  Since
+$v$ is outside the initial set and $w$ is specified by the index,
+at most six possible $v$ contribute to any one index.  This includes
+$w=v$ and the case where $w$ was already a private pair.
+The independent centered groups are thus bounded by $O(1/d)$
+each and number $O(d^2)$.  Hoeffding's inequality suffices.
+
+The events have polynomial dependency degree.  Each uses only
+polynomially many random indices, including the grouped event
+for \eqref{eq:sparse-two}.  Inverting an exterior replacement at
+a specified seat costs polynomially many choices for its old tag
+and bits and the names and bits on at most two further pairs that
+became anonymous.  Previously anonymous pairs have no stored names.
+Restoring one or two internal labels also costs polynomially many
+choices.  The number of operations is bounded, and the number of
+integer parameter vectors is polynomial since $g_0$ is fixed.  No
+preimage calculation needs to recover the actual graph inside $J$.
+All failure probabilities can be made at most $d^{-B_0}$ for any
+fixed $B_0$ by increasing the constants.  Take $B_0$ above the
+degree exponent by at least two and apply the symmetric local lemma.
+
+\paragraph{Additional ordinary guesses.}
+Keep the primary table fixed.  Put
+\[
+        \chi(y)=[(y-z)/z]_0^1,\qquad R=C_R M/d ,
+\]
+with $C_R$ sufficiently large.  At $v\in A$ with $h'\ge2$ and
+no primary guess, put
+\[
+   \widehat x_v=\min(h'-2,b'+h'-C),\qquad
+   \widehat\theta_v=(b'+1,\mathbf g').
+\]
+Here $\mathbf g'$ is calculated on inserting a blank.  Take an
+additional ordinary guess at each target $\omega$ with probability
+\begin{equation}
+ \chi(\widehat x_v)
+   \left(R+\sum_{J>A}
+     \frac{B_{A,J,\omega}(X_J[v];\widehat\theta_v)}
+          {\max(\delta d/2,a_A(X_J[v]))}\right).
+                                                            \label{eq:sparse-extra}
+\end{equation}
+These probabilities are nonnegative and sum to $O(M/d)$.  They
+use only visible data.  At $h'<2$ take no additional guess.
+
+In calculating the expected score from these additional guesses,
+one can use $\chi(x)$ and $\theta$ in place of their estimates.
+Indeed $|\widehat x_v-x|\le2$ and
+$\|\widehat\theta_v-\theta\|_1\le7$.  For $h'<2$ also $\chi(x)=0$.
+The total error, including the cost of skipping all primary lines,
+is
+\[
+              O(M/z+\sqrt{Lz}+z+KM/d)=o(L).
+\]
+This last skipping cost also covers the extra actual primary choices
+over the conservative ones.
+
+For true private pairs the inserted projection is exact.
+When $a_A<\delta d/2$, every $B_{A,J,\omega}$ vanishes because
+$a_A(X_J[w])\le a_A+3<\delta d$.  Otherwise the private pairs give
+$\chi(x)\sum_{J>A}B_{A,J,\omega_*}$ in total from the signed
+increments in \eqref{eq:sparse-extra}.
+They forgo no original high credit.  On all other seats the signed
+change in the mean score totals $O(\sqrt z)$ by
+\eqref{eq:sparse-drift}, using $\eta_v=1$ at the actual target
+and $\eta_v=Q_v$ at all four targets to account for any lost credit.
+The unsigned additional rate is $4R\chi(x)$.
+
+Choose these additional actions independently by seat and full visible
+graph.  For each full graph and fixed checksum and parities, the
+variance of both the score change and the number of additional
+actions is $O(M)$.  Each random index can occur in only polynomially
+many full graphs, obtained by filling one tag of size at most two
+and its unseen bits.  Thus Bernstein's inequality and the local lemma
+give simultaneous error $O(\sqrt{Mz}+z)=o(L)$.  The number of these
+additional actions is $O(M)$, and none occur if $x\le z-2$.
+
+\paragraph{Correcting the high actions.}
+Use Lemma~\ref{lem:donor} and its application with the arrays
+$D_{J,u}$ here.  To verify its hypotheses, the external graph and
+the support $T_J$ with bits determine $D_{J,u}$ at fixed $\theta$.
+In the lemma keep fixed the tags at the discarded seats of $J$ and
+the residual support at its $F$ seats.  The varying contacts are the
+labels in $W$ on survivors of $J$.  There are at most $e$ distinct
+such labels.  Contact deletions preserve $h$, and the ideal singleton
+deletions erase labels occurring only in $J$.  Both operations
+preserve the matching, since only survivors lose labels.  Thus
+\eqref{eq:sparse-two} gives the required double sum, and $\chi(x)$
+is the same for all terms of the sum after two ideal deletions.
+A survivor computes $b$ exactly and can keep its observed $\mathbf g'$
+fixed throughout.  The error in $D_{J,u}$ at every deleted projection
+from using this parameter is $O(z)$ by the sharper part of assertion 2.
+When $f_J<\delta d$ the test is zero, since it requires $g_J>4\delta d$,
+and the bounded error in the observed parameter cannot change this.
+
+With ordinary guesses fixed, use the signed corrections on all
+remaining lines as in (D4).  Write $r_v$ for their unsigned total
+probability and $q_v=1/2$ on $F$, $q_v=1/4$ on $S$.  After the
+simultaneous rounding there, the credited change is
+\[
+   \sum_{v\in F\cup S}r_v(q_v-Q_v)
+       +\chi(x)\sum_{J,u}(-1)^{\tau_u}D_{J,u}
+       +o(L)+O(cM/d).
+\]
+The rates $r_v=O(M/d)$ are constant on each of the two classes.
+This argument is needed only when $e\le2\kappa d$.  On other views
+use the same bounded probabilities with clipping as in the lemma.
+Impose the simultaneous count estimate on all graphs.
+
+Combining the two corrections cancels the fraction $\chi(x)$ of
+\eqref{eq:sparse-cancel}.  If $\chi(x)<1$, the absolute value of
+the remaining fraction is $o(L)$ by assertion 1.  All the correction
+probabilities are zero when $x\le z/2$, for large $d$, since the
+apparent value differs by at most three and the helper calculation
+uses depth $O(\log z)$.  Where corrections are used their count
+$O(M)$ is $O(L\min(L,x+1))$.  Together with the primary count this
+gives part 1.  A primary guess needs $b'+h'\ge C$, and neither
+correction is used below that visible cutoff.
+
+\paragraph{The remaining mean score.}
+For each $A$ set
+\[
+          p_A(y)=\lambda_A\phi(a_A)P_y+4R\chi(x).
+\]
+Replacing $a_A(X_J[v])$ by $a_A$ in the deterministic rates costs
+$O(K/d)=o(1)$ in total.  Each survivor retains a positive coefficient
+$1-p_A(\ell_F)-r_v$ or $1-p_A(\ell_S)-r_v$ on its original score,
+as appropriate.  By \eqref{eq:sparse-high}, the contributions of
+$F_A$ and $S_A$ to the remaining mean are at least
+\[
+       f_A/2-f_A p_A(\ell_F)/4-O(1),\qquad
+       s_A/4-c_A/8-O(1)
+\]
+respectively.  Both use the unsigned contribution $r_v q_v$, and the
+ordinary contribution per unit probability is $1/4$.  Discarded actors
+have no original credit.  Their ordinary contribution is at least
+\[
+ \frac{b_A p_A(\ell_F)}4
+   +\frac{a_A}{4}\big(p_A(x)-p_A(\ell_F)\big)
+   -\frac{(b_A-a_A)L}{4d},
+\]
+since a non-isolated discard can fall at most one index below $\ell_F$.
+Summing the last debit gives at most $eL/(4d)\le\kappa L/2$.
+
+The negative block imbalance terms are bounded by
+\[
+   O(K/d)\sum_A(f_A-b_A)_+
+       \le O(K/d)(m+a+r+h+c+g_0T)=o(L+r+h+c).
+\]
+If $h\le L/2$, then $0\le x\le L/2$ and
+$P_x-P_{\ell_F}\ge L/d$.  The block in
+\eqref{eq:sparse-large} contributes at least $\beta L/(12g_0)$
+from its private pairs.  If $h>L/2$, the original $h/4$ surplus
+already supplies a positive multiple of $L$.  Indeed
+\[
+            f/2+s/4-c/8=q+m/2+(r+h)/4+c/8 .
+\]
+Choose $\kappa$ sufficiently small compared with $\beta/g_0$.
+The preceding gains absorb $\kappa L/2$, the fixed difference
+$m/2$ from $Q$, and all $o(L+r+h+c)$ errors.  This leaves a
+positive fixed multiple of $L+r+h+c$, proving part 2.
+\end{proof}
+
+\paragraph{The boundary $j=C-1$.}
+At this boundary the argument also allows the actions at $F$ seats
+to be supplied by another part of the strategy.  It suffices that
+their aggregate credited score be at least $f/2-O(1)$ and that
+the $S$ seats use the specified common-column choices.  Indeed here
+$x=0$, so neither correction operates and $p_A(\ell_F)=0$.  The
+centered primary error is $o(L)$ directly, with no use of the
+individual $F$ scores.  The argument at the boundary only requires
+the two parity outcomes at the columns used by the $S$ actors.
+The separate block estimates in \eqref{eq:sparse-high} for $S$
+still apply after allowing for the number of primary changes.
+
+\paragraph{Interface with the imbalance switch.}
+Here is the resulting estimate when combined with
+Theorem~\ref{thm:large-matching-switch}.  Suppose $C\ge2\beta d$,
+$j\ge C-1$ and $e\le 2\kappa d$.  The original survivor bounds and
+part 1 give (I1) of that theorem for a fixed constant $C_0$.
+There are only sixteen choices of checksum and parity outcomes.
+In the mixed case the external aggregate credit on $F$ may replace
+its individual entries.  When $r+h+c\le z^{24}/2$, we have
+$b\ge C-1-h\ge\beta d$ for large $d$.  For any block $J$ there
+are then at least $b-e-|J|\ge\beta d/2$ private pairs outside $J$,
+and at most $e$ discarded actors without two private labels in the
+whole graph.  Thus the switch hypotheses on these counts hold with
+$\rho=\beta/2$ on reducing $\kappa$ if necessary.  Part 2 gives
+(I2).  Consequently, without any assumption on the block imbalances,
+one obtains $Q+\Omega(L)$ on this family, preserving all lines
+with apparent $j<C$.  The mixed case needs only the aggregate
+$f/2-O(1)$ estimate specified above.
+

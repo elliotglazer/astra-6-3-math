@@ -1,0 +1,228 @@
+% Append after run_coding_grid.tex, run_coding_variance.tex and
+% run_coding_aggregate.tex. Uses the proof of Theorem thm:aggregate.
+\section{Choosing between two alternatives at small groups}
+
+Let \(I\) be a finite set with independent finite fair binary rows
+\(R_i\). A finite indexed family \({\cal M}\) of subsets of \(I\)
+has \(|M|\le k\) for every \(M\). Give each group one bit
+\(b_M\in\{0,1\}\). The test \(T_i(b,R)\) is either zero or
+a two-bit prediction indicator on row \(i\) minus \(1/4\),
+chosen from the other rows and the bits of groups containing \(i\).
+
+Let \(A_M(R)\subseteq\{0,1\}\) give the forbidden alternatives
+at group \(M\). These sets are arbitrary functions of the rows,
+specified before choosing any of the bits. Let \(R^{[U]}\)
+be obtained by replacing exactly the rows in \(U\) with fresh
+independent copies. Put
+\[
+ \begin{split}
+   P&=\sum_M \Pr(A_M(R)\ne\varnothing),\\
+   D&=\sum_M\sum_{U\subseteq M}
+      \Pr\{0\in A_M(R),\ 1\in A_M(R^{[U]})\}.
+ \end{split}
+\]
+In particular simultaneous prohibition of both alternatives
+on a single tuple is included in \(D\).
+
+\begin{theorem}\label{thm:binary-pair}
+Fix \(k\ge1\), a loss bound \(B>0\), and \(\epsilon>0\).
+There is a finite \(C=C(k,B,\epsilon)\) such that
+\[
+ {\mathbb E}\min_b\left(
+       \sum_i T_i(b,R)
+         +B\sum_M\mathbf1_{\{b_M\in A_M(R)\}}\right)
+            \le \epsilon P+C D .
+\]
+This estimate is uniform in all cardinalities and row lengths.
+It also holds after averaging over external data under which
+the rows retain their reference product law.
+\end{theorem}
+
+\begin{proof}
+We give the changes to the proof of
+Theorem~\ref{thm:aggregate}. There is no initial truncation.
+Write \(E_M=\{A_M\ne\varnothing\}\) and use the same conditional
+probabilities \(d_{M,S}\) and intervals \((\rho,\theta)\).
+Choose their number \(a\) so that \(B2^k/a\le\epsilon/5\).
+After choosing a common interval by the same averaging
+argument, the expected cost of ignoring all requirements in the
+gap is at most \(\epsilon P/5\).
+
+Use the same active regions \(C_e\) for \(e=(M,S)\), with the
+players of \(S\) fixed and those of \(M\setminus S\) free.
+Write \(Q'\) for the number of active indices, counting all
+of them before making any choices. We have
+\({\mathbb E}Q'\le 2^kP/\theta\).
+Each \(C_e\) is independent of all its free rows and has
+density at most \(\zeta=\rho/\theta\) on every line varying
+one fixed row. Use a fixed order of the subsets \(S\) to
+choose the first active index at a group where any exists.
+Two active sets \(S,S'\) at one group must be incomparable.
+Taking a player of \(S\setminus S'\), fixed in the first and
+free in the second, gives
+\[
+       \Pr(C_{M,S}\cap C_{M,S'})\le \zeta\Pr(C_{M,S'}) .
+\]
+The expected number of groups with more than one active
+index is therefore at most \(4^k\zeta P/\theta\).
+
+\paragraph{Prescriptions.}
+Take \(s\) independent copies of each row, the first being
+the actual row, and use the same copies for all groups.
+For every active \(e=(M,S)\) collect the union of \(A_M\)
+on its grid varying the free players. Prescribe the first
+bit outside the union if available, and use zero otherwise.
+At each group use the prescription of the chosen index,
+leaving its bit uniform if there is no active index.
+All the nonignored losses vanish unless some grid forbids
+both bits. Any ordered pair of grid points has the law of
+\((R,R^{[U]})\) for some \(U\subseteq M\). Thus, even
+without imposing activity, the expected cost of conflicting
+grids is at most
+\[
+                              B\,2^k s^{2k}D .                 \tag{1}
+\]
+
+\paragraph{Expansion and cutoff.}
+Write \(F=\sum_i T_i\). Assume the expectation of the minimum
+in the theorem is positive. Since the total possible loss is
+bounded by \(B\sum_M\mathbf1_{E_M}\), we have
+\[
+   {\mathbb E}_R({\mathbb E}_b F-\min_b F)\le BP
+\]
+for independent uniform bits. Expand \(F\) in these
+bits. For each nonempty set \(J\) of indices with distinct
+underlying groups, use \(F_J\) for the Walsh term supported on
+those groups. Such a term can have different decorations by
+indices, but appears only once in the prescribed expectation
+since at most one index is chosen at each group. Theorem
+\ref{thm:variance-read-k} gives
+\[
+   \sum_{1\le |J|\le K}{\mathbb E}_{R,b} F_J^2
+        \le 2^{kK}\,256k^{3/2}(9k)^K BP.                      \tag{2}
+\]
+The factor \(2^{kK}\) accounts for all possible decorations.
+
+Use the vectors \(z_e,z_J\) and counts \(r_z,n_i\) of
+Theorem~\ref{thm:aggregate}. Importantly, the counts include
+\emph{all} active indices, whereas the expansion uses only
+chosen indices. Retain a term when \(r_{z_J}\le K\).
+The counts of retained terms and the inversion on the vector
+order are unchanged. In a bulk sum indexed by \(w\), prescribe
+the chosen indices satisfying \(z_e\ge w\).
+The number of such indices is at most \(r_w\), so all the
+estimates for the cutoff still hold, with one sign per group.
+In detail, the retained change at player \(i\) is bounded both by
+\(9^k n_i\) and by \((3^k 2^{2K}n_i)^{1/2}\). No term at that
+player is discarded when \(n_i\le K\).
+Since \({\mathbb E}\sum_i n_i\le k2^kP/\theta\), the same
+finite sequence of incidence cutoffs can give expected
+discarded error at most \(\epsilon P/5\).
+
+\paragraph{Fixed rows.}
+Apply the same third differences to every retained decorated
+term. The event that its indices are chosen and retained
+implies their activity, so has line density at most \(\zeta\)
+in every fixed row of \(z_J\). The noise estimate and
+Cauchy--Schwarz, with (2) in place of the original energy
+estimate, bound the expected absolute contribution of the
+nonzero corners involving \(F_J\) by
+\[
+  8^k2^K\zeta^{1/4}
+     (3^k 2^K 2^k P/\theta)^{1/2}
+     \big(2^{kK}256k^{3/2}(9k)^K BP\big)^{1/2}.
+                                                                  \tag{3}
+\]
+Here the number of possible prescribed bit patterns at a term
+is at most \(2^K\).
+
+\paragraph{Free rows.}
+After inversion, consider the bulk term for \(w\ge z\),
+\(i\) free at \(z\), with the indicator \(r_z\le K\).
+Modify the rule for this bulk term alone. At each group use
+the first active index among those satisfying \(z_e\ge w\),
+if any. This may differ from using the first active index
+overall and then checking whether it qualifies. The two
+rules can differ only at groups with more than one active
+index. Each such group can affect at most \(3^k\) vectors
+\(w\), each with at most \(3^k\) subvectors \(z\), \(k\)
+players and \(8^k\) choices of flips. Its effect on one test
+is bounded by one. The total expected error of these
+replacements is thus at most
+\[
+                       k8^k9^k 4^k\zeta P/\theta.             \tag{4}
+\]
+
+Under the modified rule all qualifying activity flags, their
+ordering and both \(r_z,r_w\) are independent of the samples
+of row \(i\), since every qualifying index has \(i\) free.
+Each copy of this row produces a message with at most
+\(4^{r_w s^{k-1}}\) values, using the four possible forbidden
+subsets at each grid point. The resulting prescriptions are
+invariant under permutation of these copies. The same grid
+estimate and summation as in Theorem~\ref{thm:aggregate}
+bound the absolute expectation of the resulting sum by
+\[
+       k\,8^k9^k\,2^k\gamma_s P/\theta,\qquad
+       \gamma_s=\frac32\sqrt{
+            \frac{\log(72e^2(1+s^{k-1}\log 4)^2)+2}{s}} .
+                                                                  \tag{5}
+\]
+Here \(e\) inside the logarithm denotes the base of natural
+logarithms.
+
+For each interval fix \(\theta\), take \(s\) large enough
+for (5) to be at most \(\epsilon P/5\), choose the entire
+finite sequence of cutoffs, then take \(\rho\) sufficiently
+small for (3) and (4) each to be at most \(\epsilon P/5\)
+at all those cutoffs. As before use this \(\rho\) as the next
+upper endpoint. Take \(C\) to be the largest coefficient in
+(1) across the finite list of intervals. The five errors,
+including the ignored requirements and the discarded terms,
+give the claimed \(\epsilon P\). This proves the theorem.
+\end{proof}
+
+\begin{lemma}[Two independent candidate colors]\label{lem:binary-color}
+For each group \(M\) sample two independent uniform colors
+\(X_M^0,X_M^1\) from a palette of size \(r_M\), independently
+across groups and independently of the rows. A set \(D_M(R)\)
+of forbidden colors is specified using the rows and possibly
+the candidate colors of other groups, with
+\(|D_M|\le\lambda r_M\). Both tests and choices of whether
+to test may use the candidate colors, in addition to the
+previously allowed information. Put
+\(p=\sum_M{\mathbb E}|D_M|/r_M\).
+Then
+\[
+ {\mathbb E}\min_b\left(
+        \sum_i T_i(b,R)
+       +B\sum_M\mathbf1_{\{X_M^{b_M}\in D_M(R)\}}\right)
+   \le (2\epsilon+C\,2^k\lambda)p .
+\]
+In particular when \(p\) is bounded, the left side can be
+made arbitrarily small by first choosing \(\epsilon\) small
+and then the load fraction \(\lambda\) small.
+\end{lemma}
+\begin{proof}
+Condition on all the candidate colors in
+Theorem~\ref{thm:binary-pair}, taking
+\(A_M=\{u:X_M^u\in D_M(R)\}\). On averaging the bound,
+the mean of \(P\) is at most \(2p\).
+For each \(M,U\), conditioning instead on the two row tuples
+and all other candidate colors, the probability entering \(D\)
+is
+\[
+       \frac{|D_M(R)|}{r_M}
+       \frac{|D_M(R^{[U]})|}{r_M}
+          \le \lambda\frac{|D_M(R)|}{r_M}.
+\]
+Hence the mean of \(D\) is at most \(2^k\lambda p\).
+\end{proof}
+
+A fixed number of actors can share a given forbidden color
+at a group, by taking \(B\) to bound this multiplicity.
+This result requires that the forbidden sets be determined
+before the choice bits \(b\). It addresses the low-load
+part of a reduction where an independent preliminary choice
+makes all active applicants unable to see any adapted bit.
+It gives no estimate for groups with unrestricted load.

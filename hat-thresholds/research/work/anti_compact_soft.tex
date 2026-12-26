@@ -1,0 +1,348 @@
+\section{Two viewers with no bound on the number of applicants}
+
+\begin{theorem}\label{thm:two-soft}
+Fix \(0<\alpha<1\) and a positive integer \(L\). The resources are
+\(U\subseteq[d]\) with \(|U|\le2\). Each state \(b_U\) can be any
+subset of \([d]\) of size at most \(\lfloor\alpha d\rfloor\).
+Actor \(i\) sees exactly the states whose labels contain \(i\) and
+requests a resource \(f_i\) with \(i\notin f_i\), as an arbitrary
+function of these observations. There is a state assignment on which
+all but \(o(d)\) actors requesting resources with at most \(L\)
+applicants are included in the sets they request. The bound is uniform
+in the request functions.
+\end{theorem}
+
+\begin{proof}
+All asymptotic estimates below are as \(d\to\infty\). Constants may
+depend on \(L,\alpha\), and later on a fixed \(\epsilon>0\).
+
+\subsection*{Choosing the product law}
+
+Write \(\beta=\alpha/4,\ D=d^{1/10},\ \theta=d^{-1/4}\) and
+\(\delta=d^{-1/10}\). We choose independent laws on the resources.
+At any proposed product law put
+\[
+ p_{ij}=\Pr(j\in f_i),\quad h_j=\sum_i p_{ij},
+ \qquad \lambda_{ij}=p_{ij}+p_{ji}.
+\]
+Here \(p_{ii}=0\) and \(\sum_j p_{ij}\le2\).
+For \(i\ne j\), let \(t_{ij}\) be the product of a continuous ramp
+from zero to one as \(\lambda_{ij}\) increases from \(\theta\)
+to \(2\theta\), and a continuous ramp from one to zero as \(h_j\)
+increases from \(D\) to \(2D\). Each ramp is constant beyond its
+endpoints. Set \(t_{ii}=0\) and
+\[
+ r_{U,i}=\beta+(1-\beta)\max_{j\in U}t_{ij},
+\]
+with empty maximum zero. At most \(2(2D+2)/\theta=o(d)\) indices
+at each resource have \(r_{U,i}>\beta\).
+
+The baseline law at \(U\) takes independent Bernoulli entries with
+means \(r_{U,i}\), replacing any oversized set by the empty set.
+The chance of replacement is \(\exp(-\Omega(d))\) by a binomial
+tail bound. For \(U=\{i,j\}\) define
+\[
+ g_U(b)=\Pr(j\in f_i\mid b_U=b)+\Pr(i\in f_j\mid b_U=b)
+\]
+using the proposed laws at the other resources, even when \(b\)
+has zero proposed mass. Define a new law at this pair to be the
+mixture of the baseline with weight \(1-\delta\) and a law of
+weight \(\delta\) assigning masses proportional to
+\(\exp(d^3 g_U(b))\) on all legal states. Use the baseline alone
+at singletons and the empty resource.
+
+This is a continuous self-map of the product of the probability
+simplices. Take a Brouwer fixed point. The mean of \(g_U\)
+under the exponential law is at least
+\(\max_b g_U(b)-d\log(2)/d^3\), by the entropy bound on a law
+on at most \(2^d\) points. Consequently
+\[
+ \max_b g_{\{i,j\}}(b)\le \lambda_{ij}/\delta+d^{-2}.          \tag{3}
+\]
+Call \(J=\{j:h_j\le D\}\) the retained actors. At most \(2d/D\)
+actors are omitted. For \(i,j\in J\) either every request by \(i\)
+containing \(j\) has \(r_{f_i,i}=1\), or
+\[
+ \Pr(j\in f_i\mid b_{\{i,j\}})\le a:=2\theta/\delta+d^{-2}.
+                                                               \tag{4}
+\]
+In particular (4) holds for active requests, those on which
+\(r_{f_i,i}<1\), if the event is restricted to active requests.
+
+Put \(Z_{U,i}=\mathbf1_{\{i\in b_U\}}/r_{U,i}-1\) and
+\(X_i=Z_{f_i,i}\). These are bounded in absolute value by
+\(\beta^{-1}\). Every product of at most \(8L\) of the \(Z_{U,i}\)
+at one resource, with at least one applicant index occurring exactly
+once, has mean \(O(\delta)\) in absolute value. This follows from
+the independent baseline before replacement and its total variation
+distance \(O(\delta)\) from the actual law. A specified entry with
+\(r_{U,i}=1\) is absent with probability at most \(2\delta\).
+
+\subsection*{The polynomial}
+
+For \(S\subseteq J\) write \(K_S\) for the event that at most
+\(L\) members of \(S\) request each resource. Consider
+\[
+ P(t)=\mathbb E\sum_{S\subseteq J}
+      \mathbf1_{K_S}\,t^{|S|}\prod_{i\in S} X_i .
+\]
+For each profile the sum factors over resources. At every resource
+with at most \(L\) applicants in total, the factor is the full
+product of \(1+tX_i\) over its retained applicants. Each missed
+applicant there contributes a zero at \(t=1\). Hence if all
+assignments have at least \(m\) such retained misses, \(P\) has
+a zero of order at least \(m\) at one.
+
+For each fixed \(\epsilon>0\) we will prove, uniformly over
+\(S\subseteq J\) of size at least \(\epsilon d\), that
+\[
+ \left|\mathbb E\mathbf1_{K_S}\prod_{i\in S}X_i\right|
+                 \le\exp(-\omega(d)).                         \tag{5}
+\]
+The smaller sets contribute at most
+\(\sum_{j<\epsilon d}\binom dj(2/\beta)^j\) on the circle of
+radius two. By the binomial estimates, letting \(\epsilon\)
+decrease to zero gives \(\sup_{|t|=2}|P(t)|\le\exp(o(d))\).
+Since \(P(0)=1\),
+Jensen's formula gives \(m\log 2\le o(d)\).
+
+Fix such an \(S\). Write \(U_i=f_i\cap S\), and draw arrows
+from \(i\) to \(U_i\). We can restrict to profiles with fewer than
+\(\epsilon d/20\) inactive actors in \(S\). Indeed if more are
+inactive, a linear subset \(I\) of them has no internal arrows,
+by the independent set bound for a graph of average degree at most
+four. For any fixed \(I\) condition on all masks meeting \(I\).
+Its actors' requests are fixed. On the indicated event they point
+outside \(I\), using at least \(|I|/L\) distinct masks when \(K_S\)
+holds. A nonzero product requires a specified entry with
+\(r_{U,i}=1\) absent at each, costing at most
+\((2\delta)^{|I|/L}\). Sum over at most \(2^d\) choices.
+
+We can likewise restrict to fewer than \(\epsilon d/20\) actors
+with empty \(U_i\). Condition on all masks meeting \(S\), so all
+requests are fixed. Each distinct mask outside \(S\) then contributes
+a mixed moment \(O(\delta)\), and the cap gives a linear number
+of these when the restriction fails. These two restrictions can
+each be expanded into at most \(2^d\) products of local indicators,
+by specifying the exact set of actors. In what follows a local
+indicator for actor \(i\) depends only on inputs visible to \(i\).
+
+\subsection*{Local tests on random partitions}
+
+Assign the vertices of \(S\) independently to the two observer
+parts \(B,C\) and the passive part \(P_0\), with probabilities
+\(u,u,1-2u\), where \(u=1/R_0\) and \(R_0\) is a sufficiently
+large constant in terms of \(\epsilon\).
+An active actor \(i\) with \(U_i\ne\emptyset\) is eligible when
+\(i\in P_0\) and \(U_i\) lies in \(B\cup C\) with at most one
+member in each part. This has probability at least \(u^2\).
+For \(H=B,C\) let \(W_{i,H}\) denote the inputs at \(i\) also
+visible to H. At an eligible actor they are exactly the masks
+\(b_{\{i,j\}}\) for \(j\in H\).
+
+Let \(E_{ij}\) denote the event that \(i\) is active and
+\(j\in U_i\). For each \(H=B,C\), take \(j\) to be the member
+of \(U_i\cap H\) if present, and otherwise the least member of
+\(U_i\). The local test is
+\[
+        \Pr(E_{ij}\mid W_{i,H})\le\eta,\qquad \eta=a^{1/4}.
+                                                               \tag{6}
+\]
+It implies that the conditional probability of the actor's actual
+active target is at most \(\eta\).
+
+Except on a set of input probability \(o(1)\) for each actor,
+the fraction of eligible partitions failing either test, for that
+actor's actual active nonempty target, is at most \(10/R_0\).
+Here is a verification. Fix \(i,j\), and specify that \(i\)
+is passive and that \(j\) lies in H or lies outside H. Condition
+on \(b_{\{i,j\}}\) in the former case, and condition on nothing in
+the latter. Let \(p\) be the resulting conditional probability of
+\(E_{ij}\). In both cases \(p\le a\) by (4).
+
+Distribute the other vertices independently into \(R_0\) equiprobable
+parts. Each part, with \(j\) added if stipulated, has the prescribed
+H marginal. Given the common mask if any, observations at different
+parts are independent. The chance a fixed part gives conditional
+probability greater than \(\eta\) is at most \(p/\eta\), so two
+distinct parts do so with probability at most \(p^2/\eta^2\).
+Summing this bound over \(j\) after integration uses
+\(\sum_j\mathbb E p^2\le a\sum_j\Pr(E_{ij})\le2a\).
+The probability over the inputs that the conditional expected
+number of failing parts for any such \(j\) exceeds two is
+\(O_{R_0}(a/\eta^2)\). Indeed the number of failing parts is
+at most one plus the number of failing pairs, so use Markov's
+inequality on the conditional expected pair count. This applies
+to both specifications of \(j\). Thus, outside this exceptional
+set, the failure fraction for the prescribed H marginal is at
+most \(2/R_0\). Conditioning further on the exclusion from H of
+the possible other endpoint costs at most a factor \(1/(1-u)\).
+For an eligible placement these are the only additional restrictions
+on H once its chosen endpoint is specified. Applying this to both
+observer colors proves the stated \(10/R_0\) bound.
+
+We will use repeatedly that for events local to different actors,
+the probability of their intersection is at most the product of
+the square roots of their probabilities. Each independent mask
+is used by at most two actors. Integrate one mask at a time and
+apply Cauchy--Schwarz to its at most two factors, giving the claim
+by induction. Thus the chance that a positive fraction of the
+actors are exceptional in the preceding estimate is
+\(\exp(-\omega(d))\), by summing over at most \(2^d\) sets.
+
+We can also discard, at this same probability cost, profiles with
+at least \(\epsilon d/20\) active actors having a reciprocal arrow.
+Indeed, unless a positive fraction are locally exceptional, a random
+partition then has, with probability bounded below by a positive
+constant, a linear number of eligible actors passing both tests
+and having a reciprocal neighbor in an observer part. This follows
+by the expectation bound for their count and its upper bound d.
+For a fixed partition and observer part H, condition on all masks
+visible to H. The candidates \(j\in H\) pointing to each passive
+actor \(i\) are now fixed. Since there are at most \(2d\) arrows
+in total, if linearly many actors have qualifying reciprocal
+neighbors in H, linearly many do so with a bounded number of
+candidate neighbors. For each of these actors (6) gives conditional
+probability \(O(\eta)\) by a union bound. The residual independent
+masks are used at most twice, so the preceding intersection bound
+and a union bound give \(\exp(-\omega(d))\). Integrate also over
+the partition. We use this reciprocal-arrow estimate only in the
+next probability calculation, without inserting a nonlocal
+indicator in (5).
+
+\subsection*{A short list of partitions}
+
+Put \(R=\lceil\sqrt{\log d}\rceil\) and
+\(r=\lfloor u^2R/3\rfloor\). We can fix \(R\) partitions with
+the following property except on input probability
+\(\exp(-\omega(d))\). Under the two restrictions following (5),
+at least one partition has at least \(c d\) actors, for a fixed
+\(c>0\), satisfying all three conditions below.
+\begin{enumerate}
+\item This is among their first \(r\) eligible rounds.
+\item They pass both local tests in this round.
+\item They receive no arrow from either observer part in this round.
+\end{enumerate}
+
+To see this, draw the \(R\) partitions independently. For each
+locally typical active input with nonempty \(U_i\), the chance
+that fewer than \(r/2\) of the first \(r\) eligible rounds exist
+and pass both tests is \(o(1)\), by the binomial estimates. Averaging
+and Markov's inequality, for a set of schedules of probability
+\(1-o(1)\), the average over actors of the input probabilities
+of this local failure on active nonempty inputs is \(o(1)\).
+On fixing any such schedule, the read-two intersection bound shows
+that fewer than \(\epsilon d/20\) actors have this failure except
+on probability \(\exp(-\omega(d))\). Indeed all but \(o(d)\)
+of the individual probabilities are \(o(1)\).
+
+For any fixed directed graph of requests consider the first \(r\)
+geometrically eligible slots at each active nonreciprocal actor
+\(i\) with \(U_i\ne\emptyset\), ignoring the local tests.
+Suppose at least \(\epsilon dr/10\) of these slots are spoiled
+by arrows \(j\to i\) from an observer. Since each \(j\) starts
+at most two arrows, there must be \(\Omega_\epsilon(d)\) distinct
+\(j\) each having a designated arrow to \(i(j)\) that spoils at
+least \(\epsilon r/40\) slots there. Thin these \(j\) to a set
+\(J'\) still of linear size such that \(i(j)\) and all its
+target vertices in S lie outside \(J'\) for every \(j\in J'\).
+Indeed retain a random half of the vertices and keep the retained
+\(j\)'s with their prescribed neighbors omitted. Nonreciprocity
+ensures that none of the at most three prescribed neighbors is
+\(j\) itself.
+
+Fix the schedules outside \(J'\). The candidate slots are now
+fixed for each of its members, since the slots only use the
+placements at \(i(j)\) and its targets. For each \(j\in J'\)
+the chance of being an observer on at least \(\epsilon r/40\)
+of those slots is \(\exp(-\Omega_\epsilon(r))\), by taking
+\(2u<\epsilon/80\). Different \(j\)'s are independent. The
+choices of \(J'\) and designated arrows cost at most \(3^d\).
+Thus the chance of the supposed spoiling is
+\(\exp(-\Omega_\epsilon(dR))\). Integrate over the random graph
+of requests, and fix a schedule satisfying both estimates by Markov's
+inequality. Removing inactive and empty-target vertices, reciprocal
+vertices, local failures and spoiled slots leaves \(\Omega(dr)\)
+qualifying slots outside the stated exceptions. Pigeonholing over
+the R partitions proves the property.
+
+\subsection*{Separating the factors}
+
+For a particular partition, each qualification indicator is a
+product of local indicators. The first two tests are local to
+the actor, and each observer separately tests that its request
+avoids that actor. Choose the first successful round. The indicators
+of failure of all previous rounds and of the exact qualifying
+set A in the chosen round expand as sums of at most \(3^{dR}\)
+products of local indicators overall, up to a factor R, by expanding
+complements. Keep the positive qualifications of A in each term.
+Thus \(|A|\ge c d\), the observers' requests avoid A, and every
+target of A avoids \(P_0\). The cost of discarding profiles on
+which no such round exists is at most \(\beta^{-d}\) times their
+probability under the restrictions, hence \(\exp(-\omega(d))\).
+
+To separate \(K_S\), take independent unit complex numbers \(\xi_U\)
+with angular density
+\[
+              1+2\sum_{m=1}^L3^{-m}\cos(mt)
+\]
+relative to normalized arc length. This density is nonnegative.
+Orthogonality gives
+\[
+     \mathbf1_{K_S}=3^{|S|}\mathbb E_\xi\prod_{i\in S}\xi_{f_i}.
+\]
+Retain also the cap separately in each group A, B, C and
+\(P_0\setminus A\), which does not change the product with
+\(\mathbf1_{K_S}\). For fixed phases, each term now consists
+of a factor per group. Each factor is the product of its hidden
+scores and a function bounded by one of the inputs visible to
+its group. This last function incorporates the group cap, the
+phase factors, and the local conditions.
+
+\subsection*{Two Cauchy--Schwarz steps}
+
+Let Z denote the masks whose labels avoid \(P_0\).
+At the first step independently duplicate each mask touching A
+but not B. The B factor is independent of these masks, since B sees
+none and its hidden targets avoid A wherever the factor is nonzero.
+Conditional Cauchy--Schwarz removes this factor at cost
+\(\exp(O(d))\), with the non-B factors appearing twice using the
+two independent copies. Next duplicate each mask touching A but
+not C, treating any previously doubled mask as one coordinate with
+two independent components. Both C factors disappear in the same
+way. We are left with four copies of the A and remaining passive
+factors, all using the same masks Z. Complex conjugations from
+Cauchy--Schwarz do not affect the estimates below.
+
+Fix the variables outside Z. The requests of all remaining actors
+and all their visible tests are fixed. At each mask in Z at most
+\(8L\) hidden score factors occur, using the separately retained
+caps. Each source \(i\in A\) whose target in the first copy does
+not recur in any other copy supplies a factor with a unique applicant
+index at its mask. Its mixed moment there has absolute value at
+most \(O(\delta)\). The independent masks therefore give a bound
+\(\exp(O(d))\delta^{\Omega(d)}\) if at least half of A give such
+unique indices.
+
+Otherwise at least half the sources repeat their first target in
+another copy. For any fixed source and another copy, their input
+lists are independent except for their shared coordinates, which
+are \(W_{i,B}\), \(W_{i,C}\), or their intersection. This follows
+from the two duplications, and the intersection is empty because
+each mask has at most two viewers. For each prescribed target
+\(v\), the conditional chance that the first copy names \(v\),
+is eligible and passes (6) is at most \(\eta\) in either
+single-color case. Indeed the endpoint selected for (6) is then
+determined by \(v\). The empty case uses the marginal bound on
+the active target. Integrating over the other copy's target thus
+bounds the probability of a qualifying match by \(\eta\).
+Only the first-copy local test at \(i\) is needed in this estimate.
+The events across \(i\) use independent coordinates at most twice,
+counting the vector of all copies of one mask as one coordinate.
+The read-two inequality thus bounds the probability of half
+the sources repeating by \(\exp(O(d))\eta^{\Omega(d)}\).
+
+Both bounds are \(\exp(-\Omega(d\log d))\). Undoing the two
+square roots and summing the phase and partition costs
+\(\exp(O(dR))\) proves (5), and hence the theorem.
+\end{proof}

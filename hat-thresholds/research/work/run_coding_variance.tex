@@ -1,0 +1,135 @@
+% Requires amsmath, amssymb, amsthm, theorem and lemma environments.
+\section{Fourier energy of a sum with few readers per variable}
+
+The variables in this section are independent uniform signs.
+A function reads a set of variables if it depends only on those
+variables. We require an upper bound on the number of readers
+of one variable, with no bound on how many variables a function
+may read.
+
+\begin{theorem}\label{thm:variance-read-k}
+Suppose \(F=\sum_{i\in I} f_i\) on the finite sign cube,
+\(|f_i|\le1\), with \(f_i\) reading the coordinates in \(A_i\)
+and each coordinate belonging to at most \(k\) of the sets \(A_i\),
+where \(k\ge1\). Use the normalized Walsh coefficients
+\(\widehat F(S)={\mathbb E}[F(X)\prod_{s\in S}X_s]\).
+For \(0<p\le1/(9k)\),
+\[
+     V_p:=\sum_{S\ne\varnothing} p^{|S|}\widehat F(S)^2
+      \le 256 k^{3/2}\bigl({\mathbb E}F-\min F\bigr).
+\]
+In particular a bound on the gap between the mean and minimum
+controls the total squared coefficients up to every fixed degree,
+independently of the number of summands.
+\end{theorem}
+
+\begin{lemma}\label{lem:thinned-moments}
+Let \(Z_s\) be independent, each taking \(1,-1,0\)
+with probabilities \(p/2,p/2,1-p\). If \(p\le1/9\), every
+multilinear polynomial \(P=\sum_S a_S\prod_{s\in S}Z_s\)
+satisfies
+\[
+  {\mathbb E}P^4\le
+       \left(\sum_S a_S^2\right)
+       \left(\sum_S p^{|S|}a_S^2\right).
+\]
+\end{lemma}
+\begin{proof}
+Split off a variable and write \(P=A+Z_sB\).
+Write \(a_1,a_p\) for the two sums on the right for
+\(A\), and \(b_1,b_p\) for the corresponding sums for \(B\).
+Induction and Cauchy--Schwarz bound the fourth moment by
+\[
+   a_1a_p+6p\sqrt{a_1a_p b_1b_p}+p b_1b_p
+      \le(a_1+b_1)(a_p+p b_p).
+\]
+Indeed \(6p\le2\sqrt p\). The case of constants is equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:variance-read-k}]
+Assign each nonzero coefficient with nonempty support \(S\)
+to a reader \(i\) for which \(|\widehat f_i(S)|\) is largest.
+Necessarily \(S\subseteq A_i\), and at most \(k\) readers
+can contribute to this coefficient. Thus for each \(i\)
+\[
+          \sum_{S\text{ assigned to }i}\widehat F(S)^2
+              \le k^2 \sum_S\widehat f_i(S)^2\le k^2 .
+\]
+Separately, assign each coordinate at random to one of
+its readers, with probability \(p\) for each such reader
+and the remaining probability of leaving it unassigned.
+Make these choices independently across coordinates.
+Let \(B_i\subseteq A_i\) be the disjoint blocks so obtained.
+
+After fixing the blocks, let \(h_i\) be the polynomial retaining
+only those coefficients of \(F\) assigned to \(i\) with
+\(S\subseteq B_i\). Set
+\[
+        e_i=\|h_i\|_2^2,\qquad
+        G_i={\mathbb E}[F\mid X_{B_i}]-{\mathbb E}F .
+\]
+Write \({\mathbb E}_B\) for expectation over the blocks.
+By orthogonality and Lemma~\ref{lem:thinned-moments},
+\[
+ \begin{aligned}
+   {\mathbb E}_B\sum_i e_i&=V_p,\\
+   {\mathbb E}_B\sum_i\|h_i\|_4^4&\le k^2 V_p,\\
+   {\mathbb E}_B\sum_i\|G_i\|_2^2&\le k V_p .
+ \end{aligned}
+\]
+The second line applies the lemma to the polynomial of all
+coefficients assigned to \(i\) before the random blocks were
+drawn. For the last line each support can occur in at most
+\(k\) possible blocks, each with probability \(p^{|S|}\).
+
+Use \(\eta=(128 k^{3/2})^{-1}\). Change the law of the
+signs independently in each block, with density
+\[
+       w_i=1+u_i=\frac{(1-\eta h_i)^2}{1+\eta^2e_i}.
+\]
+The unused coordinates remain uniform. Since \(\langle
+G_i,h_i\rangle=e_i\) and \(e_i\le k^2\), we have
+\[
+ \begin{aligned}
+ {\mathbb E}_B\sum_i{\mathbb E}[F u_i]
+ &\le -\eta V_p+
+   \eta^2{\mathbb E}_B\sum_i\|G_i\|_2\|h_i\|_4^2\\
+ &\le(-\eta+\eta^2 k^{3/2})V_p,\\
+ {\mathbb E}_B\sum_i\|u_i\|_2^2
+ &\le (8\eta^2+2\eta^4 k^2)V_p\le10\eta^2 V_p .
+ \end{aligned}
+\]
+
+To bound the interactions among the changes, fix a reader \(a\)
+and put \(u_{i,a}={\mathbb E}[u_i\mid X_{B_i\cap A_a}]\),
+\(\lambda_a=\sum_i\|u_{i,a}\|_2^2\).
+The projected density on its variables is
+\(\prod_i(1+u_{i,a})\). The functions \(u_{i,a}\) are centered
+and independent across \(i\). Hence
+\[
+ \left\|\prod_i(1+u_{i,a})-1-\sum_i u_{i,a}\right\|_1
+          \le 3\lambda_a .
+\]
+For \(\lambda_a\le1\) the squared \(L^2\)-norm of the difference
+is at most \(\exp(\lambda_a)-1-\lambda_a\le\lambda_a^2\).
+For \(\lambda_a>1\) use the \(L^1\) bound
+\(2+\sqrt{\lambda_a}\). Each nonconstant Walsh coefficient
+of \(u_i\) is retained at no more than \(k\) readers. Thus
+\(\sum_a\lambda_a\le k\sum_i\|u_i\|_2^2\).
+Since \(|f_a|\le1\), summing the errors yields
+\[
+ \min F\le {\mathbb E}_B {\mathbb E}\left[F\prod_i w_i\right]
+ \le {\mathbb E}F+
+  (-\eta+\eta^2 k^{3/2}+30k\eta^2)V_p
+ \le {\mathbb E}F-\frac{\eta}{2}V_p .
+\]
+This is the asserted inequality.
+\end{proof}
+
+For a product of finite uniform states of power-of-two sizes,
+encode each state by its own independent bits. If the sizes
+are at most \(2^m\), the part of the orthogonal product
+expansion involving at most \(a\) states has degree at most
+\(am\) in the bits. Consequently the sum of squares of its
+nonconstant coefficients is at most
+\(256 k^{3/2}(9k)^{am}({\mathbb E}F-\min F)\).

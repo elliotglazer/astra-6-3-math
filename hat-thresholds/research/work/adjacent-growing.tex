@@ -1,0 +1,293 @@
+\section{Large teams from blocks with sparse errors}
+
+Write \(X=2^\omega\), \(L_t=2^{t^2}\) and
+\([L_t]=\{1,\ldots,L_t\}\). All scores in this section count players
+whose two guesses are both right.
+
+\begin{theorem}\label{thm:adjacent-growing}
+Suppose there are an ordinal \(\theta\), functions
+\(\alpha:X\longrightarrow\theta\) and \(a:X\longrightarrow\mathbb F_2\),
+and, for each \(\xi<\theta\), injections
+\[
+               B_{\xi,t}:[L_t]\longrightarrow\omega
+               \qquad(t\geq1)
+\]
+and a function \(b_\xi\) from \(\{x:\alpha(x)\leq\xi\}\) to the
+positive integers. Assume that whenever \(\alpha(x)\leq\xi\) and
+\(t\geq b_\xi(x)\),
+\[
+          \bigl|\{p\in[L_t]:x(B_{\xi,t}(p))\ne a(x)\}\bigr|\leq t .
+\]
+Then all sufficiently large even teams of \(n\) players can
+deterministically guarantee \(n/2-1\) points.
+\end{theorem}
+
+\begin{proof}
+We give the construction with ample finite constants. The bit \(a(x)\)
+is common to every block sequence used for \(x\). This lets all players,
+including those using different blocks, apply the same parity rule.
+
+\paragraph{A finite directed graph.}
+Fix the team size \(n\). For every sufficiently large \(t\), orient the
+edges of the complete \(n\)-partite graph with parts \(\{i\}\times[L_t]\)
+so that the following holds. Given a part \(i\) and at most \(t\)
+vertices in each other part, at least sixteen vertices of part \(i\)
+point to all the specified vertices.
+
+Indeed, orient independently and fairly. For any one test the number
+of successful vertices stochastically dominates a binomial variable
+with \(L_t\) trials and parameter \(2^{-(n-1)t}\). Its mean
+\(\mu=2^{t^2-(n-1)t}\) grows faster than any polynomial in \(t\).
+For \(\mu\geq32\) the probability of fewer than sixteen successes is
+at most \(\exp(-\mu/8)\) by the binomial lower-tail bound. The number
+of tests is at most \(n((t+1)L_t^t)^{n-1}\), whose logarithm is
+polynomially bounded in \(t\). Fix suitable graphs and increase all
+thresholds \(b_\xi\) to a common lower bound so they are available.
+
+\paragraph{Two removals.}
+For a full deal, remove a seat of largest \(\alpha(x)\), say with
+value \(\xi\). Then remove a remaining seat of largest
+\(b_\xi(x)\), say with value \(t\). Break ties by seat number.
+Denote the two removed seats by \(D\) and the remaining seats by \(R\).
+For \(i\in R\) let
+\[
+                 E_i=\{p:x_i(B_{\xi,t}(p))\ne a(x_i)\}.
+\]
+We have \(|E_i|\leq t\). Each player performs the removals on the
+visible seats. Every member of \(R\) obtains the true \(D,\xi,t\).
+For \(i\in D\) let \(D_i\) be the two removals it actually computes.
+The player uses the block for its own computation. The other visible
+survivors in that computation again have at most \(t'\) errors in their
+computed block of index \(t'\).
+
+\paragraph{Masks and public seat assignments.}
+Put
+\[
+      G=\mathbb F_2^{25},\qquad V=\mathbb F_2^{26},\qquad
+      M=|V|,\qquad e=(1,0,\ldots,0)\in V .
+\]
+The masks are \((h,w)\in G\times V\). We call all masks with first
+component \(h\) a group. Their parity is \(P(w)=w_1\).
+Seat \(i\) has a public bit \(\epsilon_i\), a vector
+\(v_i=(s_i,t_i)\in G\times V\) with \(P(t_i)=1\), and a set
+\(C_i\subseteq G\) of one of two forms.
+\begin{itemize}
+\item For a seat assigned to work inside a group \(h\),
+\(C_i=\{h\}\) and \(s_i=0\).
+\item For a seat assigned to transfer between groups \(h,h'\),
+\(C_i=\{h,h'\}\), \(s_i=h+h'\) and \(t_i=e\).
+\end{itemize}
+We provide equally many seats of each bit \(\epsilon_i\). All assignments
+are finite and are specified further below. In particular \(C_i+s_i=C_i\).
+Write \(J_h=\{i:h\in C_i\}\) and call these seats the controllers at \(h\).
+All other seats are ordinary at \(h\).
+
+With \(a_i=a(x_i)\), the actual mask is
+\[
+                (h,w)=\sum_i a_i v_i,\qquad P(w)=\sum_i a_i .
+\]
+Seat \(i\) knows the coset of this mask modulo \(\langle v_i\rangle\).
+It knows whether it is a controller and, if ordinary, knows the set
+\[
+                          O_i(h)=\{h,h+s_i\}.
+\]
+In the latter case \(C_i\cap O_i(h)=\varnothing\).
+
+\paragraph{Choosing the two columns.}
+Use the graph for the computed block. In each visible surviving part
+use its error set as the specified vertices, with one exception.
+An ordinary seat \(i\) ignores all parts in
+\(\bigcup_{g\in O_i(h)} J_g\). A controller ignores none.
+Take the first sixteen vertices of one's own part pointing to all
+specified vertices. This rule uses only visible data and the known
+coset. For each fixed \(h\) the sixteen positions are independent of
+the internal mask \(w\).
+
+For every possible \(t_i\) fix a map
+\[
+ V/\langle t_i\rangle\longrightarrow
+             \{\text{unordered pairs from }\{1,\ldots,16\}\}
+\]
+using each pair at least \(\lfloor M/240\rfloor\) times. Use the
+coset of \(w\) modulo \(\langle t_i\rangle\) to select two of the
+sixteen positions. The baseline guess on both is
+\(\epsilon_i+\sum_{j\ne i}a_j\).
+If both selected bits equal \(a_i\), the baseline scores exactly when
+\(P(w)=\epsilon_i\). Call this the ideal score of the seat.
+For an arbitrary stack, the mean baseline score over \(w\) at a fixed
+\(h\) is at least
+\[
+                    \frac{56\lfloor M/240\rfloor}{M}>0.23 .
+\]
+In fact at least \(2\binom82=56\) pairs have equal bits. Each such pair
+scores on one of the two opposite parities every time it is used.
+This argument applies also to \(i\in D\) with its own computed block.
+
+Only controllers make corrections. A controller may flip both guesses
+on a public edge \(\{m,m+v_i\}\), which is precisely a coset it can
+recognize. In the ideal scores this transfers one point from the
+endpoint of parity \(\epsilon_i\) to the opposite endpoint. A seat
+assigned to a between-group edge is a controller at both endpoints.
+Every correction described below is allocated outside the computed
+\(D\). Seats in the true \(D\) can compute a different allocation.
+We count no points from such seats at groups where they are controllers.
+
+\paragraph{Bounding the number of exceptions.}
+For \(i\in R\setminus J_h\), call \(i\) a witness at \(h\) if some
+vertex in \(E_i\) points to all vertices in the other survivor error
+sets, apart from the ignored parts
+\(\bigcup_{g\in O_i(h)}J_g\). Here and below we identify the indices in
+\(E_i\) with vertices of part \(i\). Every ordinary survivor which
+is not a witness has its ideal score throughout the group.
+Let \(I\) consist of the seats witnessing at some group. We claim
+\[
+                                 |I|\leq16 .
+\]
+For each \(i\in I\) choose a witnessing group \(h_i\). For distinct
+\(i,k\in I\) at least one of
+\[
+                 C_i\cap O_k(h_k),\qquad C_k\cap O_i(h_i)
+\]
+is nonempty. Otherwise the two witnessing vertices would point to
+each other. Color \(G\) independently red or blue with equal chances.
+The event that \(C_i\) is all red and \(O_i(h_i)\) all blue has
+probability at least \(1/16\), since the two sets are disjoint and
+have size at most two each. These events are pairwise disjoint, as
+claimed.
+
+For a fixed pair \(i,k\), simultaneous witnessing at \(h\) requires
+\(C_i\cap\{h,h+s_k\}\ne\varnothing\) or
+\(C_k\cap\{h,h+s_i\}\ne\varnothing\), which allows at most eight
+groups. Also, a controller in \(R\) can use an erroneous position
+only if an error vertex of its part points to every other survivor
+error set. At most one seat has this property, and it belongs to \(I\)
+by considering any group outside its \(C_i\).
+
+Call a group exceptional if \(J_h\) meets \(D\cup I\) or at least two
+ordinary seats witness there. There are at most
+\[
+                  2(2+16)+8\binom{16}{2}=996
+\]
+exceptional groups. At source group \(h\), all controllers in \(R\)
+can compute the same list \(\mathcal B_h\) by applying these tests to
+the error sets of \(R\setminus J_h\), keeping \(D\) and the public
+assignments unchanged. The same proof gives
+\(|\mathcal B_h|\leq996\). If \(I\cap J_h=\varnothing\), every actual
+witness remains a witness in this computation, so the list includes
+every exceptional group. At most \(32\) source groups fail this
+last sufficient condition.
+
+\paragraph{Between-group transfers.}
+Assign each \(w\in V\) a set \(A(w)\) of \(1100\) distinct nonzero
+offsets in \(G\), each individual offset occurring for at most a
+fraction \(1101/|G|\) of \(w\)'s. For example translate a fixed set of
+\(1101\) elements by the last \(25\) bits of \(w\), delete zero if
+present and take the first \(1100\) remaining elements.
+
+For each \(d\in A(w)\) transfer one unit from \((h,w)\) to
+\((h+d,w+e)\) if \(h+d\in\mathcal B_h\).
+Give each possible directed transfer a separate seat of the indicated
+controller type and source parity, with reserves as described below.
+The sender knows which endpoint is the designated source and sees all
+data required for its source list. The ideal outgoing total \(U_h(w)\)
+satisfies
+\[
+        U_h(w)\leq996,\qquad
+        \frac1M\sum_w U_h(w)\leq\frac{996\cdot1101}{|G|}<0.04 .
+\]
+At any mask in an exceptional group, at least \(1100-32=1068\)
+ideal units arrive. Indeed there are \(1100\) distinct possible
+sources, using the offsets at \(w+e\).
+
+\paragraph{The internal demand.}
+Fix the entire deal and evaluate all formal masks. At group \(h\)
+count the actual baseline contributions of all ordinary seats,
+the ideal baseline contributions of controllers in \(R\), and zero
+for controllers in \(D\). Let \(H_h(w)\) be \(n/2-1\) minus this total.
+Since the ideal baseline over all seats gives \(n/2\), and at most
+\(16+2\) terms were changed, we have
+\[
+                         -19\leq H_h(w)\leq17 .
+\]
+At a nonexceptional group the only possible changes are the two
+ordinary seats in \(D\) and at most one ordinary witness. Thus
+\[
+             \frac1M\sum_w H_h(w)
+                  \leq -1+3(1/2-0.23)=-0.19 .
+\]
+Set \(H'_h=H_h+U_h\). Use the following internal demand \(F_h\).
+If \(\sum_w H'_h(w)\leq-8\), take \(F_h=H'_h\). Otherwise take
+\(F_h\equiv-1\). The second case occurs only at an exceptional group.
+In either case
+\[
+               -19\leq F_h\leq1013,\qquad \sum_w F_h(w)\leq-8 .
+\]
+The shortfall \(H'_h-F_h\) is at most \(1014\) in the second case,
+covered by the arriving units. The arrivals also cover the possible
+loss of one point from a controller in \(R\) using erroneous positions,
+since this can occur only in an exceptional group.
+
+\paragraph{What an internal controller can compute.}
+For a controller \(j\in J_h\cap R\), the baseline outcomes of ordinary
+seats in \(R\) are known at every formal \(w\). Their choices ignore
+all of \(J_h\), and the required value of the guessed bit at seat \(i\)
+is \(\epsilon_i+P(w)+a_i\). To evaluate an ordinary \(i\in D\),
+controller \(j\) computes the removals for \(i\) with \(j\) also left
+out, keeping all public data and formal masks unchanged. Do this for
+both removed seats and define
+\[
+                     W=\left(\bigcup_{i\in D}D_i\right)\setminus D .
+\]
+The calculations give the controller versions \(W_{-j}\) and
+\(F_{h,-j}\). When \(j\notin W\), both versions are exact. Indeed,
+omitting \(j\) changes none of the removals for \(i\in D\), and every
+ordinary such \(i\) ignores \(J_h\) in choosing its sixteen vertices.
+Always \(|W|\leq4\).
+
+To make a conditional unit transfer with Boolean test \(f(F_h)\),
+use five distinct controllers \(j_1,\ldots,j_5\) in \(R\), with the
+required vector and source parity. On the prescribed edge the \(l\)-th
+one flips exactly when
+\[
+           f(F_{h,-j_l})=1
+           \quad\text{and}\quad
+           \{j_1,\ldots,j_{l-1}\}\subseteq W_{-j_l}.
+\]
+Exactly the first of these controllers outside \(W\) carries out the
+test with the correct result, and subsequent controllers outside \(W\)
+do nothing. Each extra transfer charges a distinct seat in \(W\).
+By using disjoint allocations we have at most four extra ideal
+transfers in total. Unconditional transfers need just one controller.
+
+\paragraph{Internal transfers.}
+For each group use \(0,e\in V\) as centers. Join every other \(w\)
+to the center of opposite parity. Along that edge transfer nineteen
+units unconditionally from \(w\) to its center, and up to \(1032\)
+units in the reverse direction, with tests
+\(F_h(w)+19\geq l\), \(1\leq l\leq1032\).
+Thus the leaf receives its required net gain and possibly some extras.
+
+Let \(L_c\) be the sum of \(F_h\) over center \(c\) and its leaves.
+Put \(T=L_0+4\), so \(|T|\leq1024M\). Transfer \(1024M\) units
+from \(0\) to \(e\), then use the \(2048M\) tests
+\(T+1024M\geq l\) for transfers from \(e\) to \(0\).
+Before the extra transfers the two centers have margins \(4\) and
+\(-L_0-L_e-4\geq4\), respectively. At most four extra transfers can
+decrease these margins. This meets \(F_h\) in ideal controller scores
+at every mask. The bounds on incoming transfers and the possible
+controller error now give the required actual score.
+
+\paragraph{Finishing the assignments.}
+There are finitely many groups, masks and directed transfers, with
+fixed bounds independent of \(n\). Give each required slot a disjoint
+triple of seats with the same controller set, vector and bit. Use the
+first seat of each triple outside \(D\). All survivors agree on this
+allocation. For an internal edge its vector in \(V\) is the difference
+of its endpoints, always of first coordinate \(1\). Add seats to
+balance the two bit counts, then use any additional balanced pairs
+for larger even teams. These extra seats may have \(C_i=\{0\}\),
+\(s_i=0\) and \(t_i=e\), and have no transfer duties. The graph
+required at the outset is available for each such fixed finite team
+by raising the common lower bound on the thresholds. All operations
+are therefore defined on actual views.
+\end{proof}

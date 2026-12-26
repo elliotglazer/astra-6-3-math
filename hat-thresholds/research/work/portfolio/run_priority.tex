@@ -1,0 +1,289 @@
+% Requires amsmath, amssymb, amsthm and the lemma environment.
+\section{Correcting parity scores from incomplete information}
+\label{sec:donor}
+
+The actors providing the correction do not know their own tags.
+An actor with no private label can nevertheless change the
+projected support on deleting its tag. Also, an actor imitating
+a helper can in fact be a singleton. We treat the two effects
+by separate deletion operations.
+
+\paragraph{The finite calculation.}
+Fix one block of at most $2d$ seats, some of which are held
+fixed throughout. The other seats have two types, $F$ and $S$,
+and $n=|F|$. Each $v\in S$ carries a distinct label $i_v$
+with a bit $\xi_{i_v}$. In addition every $v\in F\cup S$
+carries a set $C_v$ of contacts from a disjoint label universe.
+These sets need not be disjoint. Fix $u\in\{0,1\}$, and let
+$S_u=\{v\in S:\xi_{i_v}=u\}$. Write $X$ for this configuration,
+\[
+        U=\bigcup_{v\in F\cup S}C_v,\qquad
+        V=\{i_v:v\in S\}.
+\]
+A real function $D_*(X)$ depends only on $U,V$ and fixed data.
+For $v\in S_u$ let $X^v$ erase $i_v$ and move $v$ to $F$,
+retaining its contacts. Let $E_v X$ erase the contacts at $v$
+and write $E_v G(X)=G(E_v X)$ for functions $G$.
+
+
+\begin{lemma}\label{lem:donor}
+Fix $\delta>0$. Suppose $n\ge\delta d$, $|U|\le 2\kappa d$
+where $\kappa$ is sufficiently small in terms of $\delta$, and
+$1\le t=o(d)$. Suppose at $X$ and all its relevant deleted
+configurations,
+\[
+  |D_*(X)|\le M,\qquad
+  \left|\sum_{\substack{i,j\in Q\\i\ne j}}
+       D_*(U,V\setminus\{i,j\})\right|\le d^{1.9}
+  \quad\text{for all }Q\subseteq\{i_v:v\in S_u\}.
+                                                        \tag{D1}
+\]
+Then there is a linear operation $D_*\mapsto H$ with
+\begin{align*}
+ |H(X)|&\le C_\delta M,\\
+ \left|\frac1n\sum_{v\in F}H(E_v X)
+      +\frac1{n+1}\sum_{v\in S_u}H(E_v X^v)-D_*(X)\right|
+   &\le C_\delta(2^{-t}M+d^{-1/10}+M/d).
+\end{align*}
+The bound on $H(X)$ uses only the pointwise bound on $D_*$
+at configurations reached by at most $2t$ steps, a step being
+at one seat and erasing its contacts, its singleton label or
+both. In particular the same sup norm estimate holds for the
+change in $H$ under any perturbation of $D_*$ of this form.
+\end{lemma}
+
+\begin{proof}
+Write $\mathcal T G$ for the two averages on the left with
+$G$ in place of $H$. Set
+\begin{align*}
+ (\mathcal B G)(X)&=\frac1{n+1}\sum_{v\in S_u}G(X^v),\\
+ (\mathcal L G)(X)&=\frac1n\sum_{v\in F}(I-E_v)G(X)
+           +\frac1{n+1}\sum_{v\in S_u}(I-E_v)G(X^v).
+\end{align*}
+
+Thus $\mathcal T=I-\mathcal L+\mathcal B$. Use
+\[
+       \mathcal R=\sum_{j=0}^{t-1}\mathcal L^j,\qquad
+       H=\mathcal R D_*-\mathcal R\mathcal B\mathcal R D_* .
+\]
+Direct multiplication gives
+\[
+    \mathcal T H-D_*=
+      -\mathcal L^tD_*+\mathcal L^t\mathcal B\mathcal R D_*
+      -\mathcal B\mathcal R\mathcal B\mathcal R D_* .        \tag{D2}
+\]
+
+Expand the powers of $\mathcal L$ in ordered tuples.
+The eligible domain $F\cup S_u$ stays constant throughout.
+If a seat originally in $S_u$ is used, it loses its distinct
+label on first use and counts in $F$ thereafter. The contact
+differences commute with the distinct-label erasures, the
+coefficients and one another. Each tuple of length $r$ from
+the powers of $\mathcal L$, with support $A$, therefore
+produces the operator $\prod_{v\in A}(I-E_v)$ after all
+specified distinct-label erasures. This uses idempotence.
+Its coefficient is at most $n^{-r}$, with an extra factor
+at most $n^{-1}$ for each specified choice at a
+$\mathcal B$ operation.
+
+The resulting difference is zero unless $A$ is a union of
+full nonempty sets of carriers of contact labels. Indeed if
+$v\in A$ lies in no such set contained in $A$, every contact
+of $v$ has a carrier outside $A$. Its erasure is immaterial
+even after any contact deletions in $A$. Choosing one
+witnessing carrier set per position shows that at most $r$
+such sets suffice. Writing $a=|U|$, the number of possibly
+nonzero tuples for $r\ge1$ is at most
+\[
+           r^r\sum_{j=0}^r\binom aj
+                    \le(C\max(a,r))^r
+\]
+for an absolute $C$. For $r\le a$ substitute $r/a$ in the
+binomial theorem, and for $r>a$ use $2^a$.
+
+Each difference has at most $2^r$ terms. For $r\le2t$
+take $\kappa$ small enough and $d$ large enough that
+$2C\max(a,r)/n\le1/2$. It follows that
+\[
+ |\mathcal L^r D_*|\le 2^{-r}M,\qquad
+ |\mathcal L^j\mathcal B\mathcal L^k D_*|
+                   \le (2d/n)2^{-j-k} M
+ \quad(j+k\le2t).
+\]
+This proves the sup norm bound including its local form,
+and controls the first two errors of (D2).
+
+For $\mathcal B\mathcal L^j\mathcal B\mathcal L^kD_*$
+fix the tuple from the two powers, of length $r=j+k$ and
+support $A$. The $\mathcal B$ operations choose an ordered
+pair of distinct original $S_u$ positions. For pairs avoiding
+$A$ every such pair is possible and all have the same
+coefficient, of magnitude at most $n^{-r-2}$. In each term
+of the expanded contact difference the $D_*$ sum is now
+the sum in (D1) over labels in $S_u\setminus A$. All the
+other erased distinct labels, those in $S_u\cap A$, are
+fixed for this sum. There are at most $4rd$ exceptional
+pairs meeting $A$, which we charge pointwise. Using the
+same tuple bound yields
+\[
+ |\mathcal B\mathcal L^j\mathcal B\mathcal L^kD_*|
+       \le n^{-2}2^{-r}\big(d^{1.9}+4rd M\big).
+\]
+The double geometric sum proves the result.
+\end{proof}
+
+
+\paragraph{Application to a block of helpers.}
+We spell out the implementation of Lemma~\ref{lem:donor}.
+It uses the following data of the sparse strategy. There are
+a fixed number of ordered blocks, the greedy matching covers
+the set $W$ of labels, and $b$ denotes its size in edges.
+Among the survivors of $J$, the $S$ positions are those
+with a globally unique residual label. The $F$ positions
+are all other survivors in $J$. Let $h$ be the total
+number of missing labels, $c$ the number of repeated
+residual labels, and $e\le 2\kappa d$ the number of labels
+repeated before the matching. Write
+\[
+ z=\log d,\qquad L=z^3,\qquad K=O(z^6),\qquad
+ M=C_M z^{7/2},\qquad x=\min(h,b+h-C+1).
+\]
+Here $C$ is the cutoff in the switch between the small
+and large matching rules. Put
+$\chi(x)=\min(1,\max(0,(x-z)/z))$.
+
+For fixed $J,u$, the signed correction test $D_{J,u}$
+is a function of the full graph outside $J$, the support
+$T_J$ of labels in $J$ with their bits, and auxiliary
+integer parameters. Its size and its pair sums satisfy
+(D1), the latter on all subsets of labels present only in
+$J$. Use $D_*=\chi(x)D_{J,u}$ in the lemma. On an
+ideal deletion of a residual singleton the full matching
+does not change and $h$ increases by one. Thus the gate
+under any pair of these deletions is common to all terms
+in (D1). The same holds for any auxiliary parameter
+determined by $h$ and $b$. Keep the remaining parameters
+fixed during the expansion of $H$, taking their values
+from the observed line. If the pointwise error in the
+test introduced by this convention is $O(z)$ uniformly
+over the deleted configurations, it also costs $O(z)$
+in each $H$ by the local bound of the lemma.
+
+
+For every survivor $v$ take $C_v$ to be the part of its
+tag in $W$. A contact is repeated since it also occurs
+on a discarded actor. Keep fixed the contacts of the
+discarded actors, the residual support at the $F$
+positions, and the graph outside $J$. Together with
+$U,V$ these determine $T_J$. All the erasures used by
+the lemma preserve the greedy matching, since only
+survivors lose labels. In particular they do not change
+the contact universe. Deleting contacts in $W$ leaves
+$h$ unchanged. No recomputation of the location of a
+label in $U$ is needed to evaluate the test from the
+projected support.
+
+Take $t=\lceil 10\log_2 z\rceil$ and assume first
+$n\ge\delta d$. Each survivor inserts itself as an
+empty tag on its observed line, calculates $H$ there
+and uses the value divided by the resulting $F$ count.
+For a true singleton of bit $u$ this is the term at
+$E_vX^v$ with denominator $n+1$. At a true $F$ seat it is
+the term at $E_vX$, except possibly when removal of the
+residual label loses the label in $J$ or makes another
+occurrence globally unique. Such exceptional seats
+number at most $3c$ in $J$. All other multiplicity
+changes leave the calculation unaltered, since the
+assignment to individual $F$ seats of repeated residual
+labels is immaterial once the set of $F$ seats and the
+repeated residual support in $J$ are known.
+
+For definiteness, use zero at observed $F$ counts below
+$\delta d/2$ and bound each ratio by $C'_\delta M/d$,
+clipping on unused views if necessary. This does not
+affect the ordinary terms of the preceding calculation,
+by Lemma~\ref{lem:donor} with $\delta/2$ in place of
+$\delta$. The exceptional seats thus cost $O(cM/d)$.
+The resulting sum over true $F$ and $S_u$ seats is
+\[
+                \chi(x)D_{J,u}+O(z+cM/d).                 \tag{D3}
+\]
+
+
+At $n<\delta d$ the same conclusion holds if this block
+only receives tests when a lower estimate of its $F$
+count is at least $3\delta d$. In the application this is
+the weight condition on the block availability statistic.
+Every observed line differs in this statistic by at most
+a fixed constant, and the calculation freezes the
+observed parameter. Alternatively, if the statistic is
+updated, every step changes it by a bounded amount and
+$2t=o(d)$. In either convention all tests used here
+vanish. The cutoff on $n$ is therefore harmless.
+
+\paragraph{Turning the correction into predictions.}
+The two successful parities of the common boxes are
+denoted $\tau_0,\tau_1$. At a survivor $v$, let
+$a_{v,u}$ be the ratio just calculated for $u=0,1$.
+On its observed graph write $\widehat x$ for the value
+of $x$ with the tag of $v$ empty. Use
+\[
+          r_v=C' M\,\chi(\widehat x+3t+3)/d
+\]
+with a sufficiently large fixed $C'$. Since the local
+bound in the lemma uses at most $2t$ steps, each
+increasing $x$ by at most one, we have
+$|a_{v,u}|\le r_v/4$. The bound can be imposed by
+clipping also on unused lines. The values vanish when
+$\widehat x\le2$, for large $d$. At all actual
+survivors $\widehat x=x$ on $F$ and $\widehat x=x+1$
+on $S$.
+
+On each line where no ordinary override is taken,
+retain the original action with probability $1-r_v$.
+For each pair $(u,t')$ add the probability
+\[
+                    r_v/4+(-1)^{t'}a_{v,u}
+\]
+of predicting total parity $t'$ in the box with
+completion bit $u$. These four probabilities add to
+$r_v$. Both boxes can score at an $F$ seat. At a true
+$S$ seat only the box with its own residual bit needs
+to score. This accounts precisely for the two sums
+in the lemma.
+
+
+Write $Q_v$ for the original credited score before
+ordinary choices and put $q_v=1/2$ on $F$, $q_v=1/4$
+on $S$. With ordinary choices fixed and at most $O(K)$
+of them taken, the expected change in total score is
+\begin{align*}
+ &\sum_{v\in F\cup S} r_v(q_v-Q_v)
+    +\sum_{J,u}(-1)^{\tau_u}\chi(x)D_{J,u}
+    + O(z+cM/d+KM/d).                                   \tag{D4}
+\end{align*}
+Here the first sum is over survivors in all blocks.
+The last debit accounts for skipping these changes on
+ordinary lines. The value $r_v$ is constant on each
+of the two classes, so the first term can be included
+when using separate lower bounds for their scores.
+At small $x$ no action in this paragraph is taken.
+
+Choose the changes independently at each seat and
+full graph of tags and label bits with that seat
+omitted. For fixed graph and successful parities the
+changes are independent variables bounded by one in
+absolute value, with total variance $O(M)$. Bernstein's
+inequality gives deviation $O(\sqrt{M\log d}+\log d)=o(L)$
+with failure probability at most $d^{-B}$ for any
+prescribed constant $B$, by increasing the implied
+constant. Include the same estimate on the number
+of changed actions. Each line extends to at most
+$d^{O(1)}$ graphs, since its missing tag has size
+at most two. The ordinary checksum target and the
+two successful parities have a bounded number of
+possibilities. The symmetric local lemma therefore
+gives all estimates simultaneously, taking $B$
+larger by at least two than the exponent of the
+dependency degree. The resulting number of changes
+is $O(M)$ and is zero for $x\le1$ on survivors.

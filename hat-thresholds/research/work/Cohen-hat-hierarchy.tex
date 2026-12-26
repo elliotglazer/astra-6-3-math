@@ -1,0 +1,207 @@
+\noindent Each of \(n\) players wears a binary stack on \(K\), sees all
+the other stacks and simultaneously predicts \(k\) colors on distinct
+positions of their own choosing. An entirely correct announcement scores
+one point. Strategies are unrestricted. Write \(v_{n,k}(K)\) for the
+supremum, over nonempty finite lists of strategies, of the minimum
+average score on a common deal. Repetitions are allowed. Write
+\(g_{n,k}(K)\) for the greatest integer guarantee of one strategy.
+\section{The extra player in the Cohen argument}
+
+Write \(\D_{s,k}(W)\), for nonempty \(W\subseteq{}^K2\), if every
+nonempty finite list of \(s\)-player strategies with stacks in \(W\)
+has a deal in \(W^s\) of average score at most \(s/2^k\).
+Throughout, \(d\ge1\) is a fixed integer and \(s=d+1\).
+
+\begin{theorem}\label{thm:base}
+Put \(T=\aleph_d\). Forcing with \(\Fn_{<\omega}(T,2)\) gives a
+family \(W\subseteq{}^T2\) of size at most \(T\) with
+\(\D_{d+1,k}(W)\) for all positive integers \(k\).
+\end{theorem}
+
+\begin{proof}
+Split the forcing into two factors on disjoint sets of size \(T\).
+After the first factor there are at least \(T\) distinct reals, by
+reading disjoint countably infinite sets of generic bits.
+Fix an injection \(u\mapsto r_u\) from \(T\) into the binary reals.
+A countable family \(A\subseteq{}^T2\) realizes every finite assignment.
+Indeed take all stacks
+\[
+                     u\longmapsto h(r_u\res m),
+             \qquad m<\omega,\quad h:{}^m2\to2 .
+\]
+For finitely many distinct positions choose \(m\) so their prefixes
+are distinct. Both Cohen factors are ccc, by the finite delta-system
+lemma, so the indicated cardinals are preserved.
+
+Work over this intermediate universe. In the second factor take \(T\)
+disjoint copies of \(T\) in its domain and use the generic bits on
+each copy as one candidate stack. Take \(W\) to consist of these
+candidates and \(A\). Suppose a condition \(p\) forces a counterexample
+list of length \(\ell\) for a fixed \(k\). In a trial deal use \(d\)
+different candidate copies for the first \(d\) seats. The last seat
+will use a member of \(A\).
+
+\checkpt{Avoiding the hidden copy}
+Discard the finitely many labels touched by \(p\). For each ordered
+assignment of \(d-1\) distinct visible labels, each missing seat among
+the first \(d\), and each visible last stack \(a\in A\), take maximal
+antichains below \(p\) deciding the announcements for the missing seat.
+For each unordered set of \(d-1\) labels this uses only countably many
+copies in total, since \(A\) and all the antichains are countable.
+Mark their labels as forbidden for that set.
+
+Choose \(d\) labels with none forbidden by the rest. To see this,
+for \(d=1\) avoid the countably many forbidden labels.
+For \(d>1\) take \(\aleph_{d-1}\) labels, and one more outside that set
+and all labels forbidden by its \((d-1)\)-subsets. Use induction inside
+the set for the rule adjoining the extra label to each input. This
+proves the assertion.
+\newpage
+\noindent\textbf{Proof of Theorem~\ref{thm:base}, continued.}
+
+\checkpt{Two passes through the masks}
+Choose an integer \(N\) with \(dk/N<1/(\ell 2^k)\).
+The first \(d\) seats have masks \(z_i<N\) and variable default bits
+on their copies. At each used position of a copy a single mask value
+of that seat may overwrite the default by a fixed bit. All assignments
+off the selected copies are common and extend \(p\).
+
+For a pass visit every tuple \(z\in N^d\). At each tuple freeze the
+finite set of positions already recorded. Run through all assignments
+of defaults on these positions, applying the masks. For each assignment,
+include all fresh bits recorded so far at this tuple and extend the
+condition to decide the required outputs. Put any fresh bits off the
+copies into the common assignment. A fresh bit on copy \(i\) is recorded
+as a fixed overwrite for the current \(z_i\), with a new variable
+default otherwise. It stays fixed for this entire tuple. Earlier
+decisions persist since all new positions were previously unset.
+There are only finitely many steps.
+
+\begin{enumerate}
+\item First decide the outputs for the last seat alone. Its own stack is
+absent from its view. Collect the finite set \(D\subset T\) of positions
+it might query in any of the decisions. For each word \(w\in{}^D2\)
+choose \(a_w\in A\) extending \(w\).
+\item Do a second pass, retaining all records, to decide the other
+outputs for all choices of \(a_w\). Take decisions from the chosen
+antichains. Give any still unset queried position on a selected copy
+a default bit without overwrite.
+\end{enumerate}
+
+Sample all defaults, masks and \(w\) independently and uniformly.
+The last seat's outputs are independent of \(w\), giving mean
+\(2^{-k}\) per strategy. Each other seat's outputs are independent
+of its own mask and defaults after fixing the other data. Indeed for
+the same \(w\) the deciding antichain ignores that seat's copy, and
+the assignments agree everywhere off it. At most \(k\) mask values
+overwrite any of its requested bits. Otherwise its \(k\) bits are
+independent and fair. The expected list score is at most
+\[
+                    (d+1)2^{-k}+dk/N.
+\]
+Every trial is realized by a finite condition below \(p\) deciding
+the score. A score strictly above \((d+1)2^{-k}\) exceeds it by at
+least \(1/(\ell 2^k)\). This contradicts the choice of \(N\).
+\end{proof}
+\section{Computing the values from the first few seats}
+
+\begin{theorem}\label{thm:score}
+Assume \(2^{\aleph_0}=\aleph_d\), \(K\) is infinite, and
+\(\D_{s,k}({}^K2)\) holds for \(s=d+1\). Then, for all \(n\ge1\),
+\[
+           v_{n,k}(K)=\min(n,s)2^{-k}+\frac{(n-s)_+}{2}.
+\]
+When \(2^k>2s\), one also has
+\(g_{n,k}(K)=\lfloor(n-s)_+/2\rfloor\).
+\end{theorem}
+
+\begin{proof}
+For \(n<s\), add dummy players. Repeat each strategy \(2^k\) times
+and have each dummy cycle through all words on fixed positions.
+The other players ignore the dummies. The \(s\)-seat bound gives the
+\(n\)-seat bound after subtracting the dummy contributions.
+For \(n>s\), freeze the last \(n-s\) stacks up to independent
+complementation. Take the list for the first \(s\) seats over every
+orientation and every original strategy. They have one common deal
+of mean score at most \(s2^{-k}\). Each frozen player contributes at
+most \(1/2\) averaged over orientations, by pairing the two choices
+of that player's orientation. Some orientation attains the upper bound
+or less. Uniform guesses give the fair lower bound for every \(n\).
+
+Suppose \(n>s\) and fix a countably infinite subset of \(K\).
+Use a bijection of stacks on it with \(\aleph_d\).
+At stage \(j=d,d-1,\ldots,1\), remove a seat of largest current
+label \(\alpha<\aleph_j\), breaking ties by seat number. Relabel
+the others using a preassigned injection of \(\alpha+1\) into
+\(\aleph_{j-1}\). Keep all the relabeling maps. Finally remove a
+seat of largest natural number \(m\). The composite coding is injective
+on surviving stack types. Hence at most \(m+1\) original types are
+possible, recoverable from the maps and the final bound.
+
+For any fixed \(b\ge k\), choose the first \(b\) columns of a repeated
+type on those finitely many possible stacks, using a fixed rule and
+a type occurring infinitely often. Everyone carries out the removals
+on their view. Each of the \(n-s\) seats left by the full calculation
+sees all the removed seats, so computes the same block and is constant
+on it. Those seats can pair in seat order. One copies their partner's
+bit on the first \(k\) places of the block and the other complements it,
+guaranteeing one success per pair. Every player includes their own seat
+when computing this pairing. Any unpaired seat guesses arbitrarily.
+
+For the lottery take a uniform \(k\)-subset of the computed block and
+guess a fair constant bit throughout. This gives \(1/2\) on a constant
+block. For an arbitrary fraction \(p\) of ones it gives at least
+\((p^k+(1-p)^k)/2-\binom{k}{2}/b\ge 2^{-k}-\binom{k}{2}/b\),
+by comparison with sampling with replacement. The offsets and bit
+constitute a finite lottery. Let \(b\) grow to obtain the formula.
+The integer assertion follows by rounding since \(s2^{-k}<1/2\).
+\end{proof}
+\newpage
+\section{A local consequence requiring no large cardinals}
+
+\begin{corollary}\label{cor:local}
+Start with GCH and add \(\aleph_d\) Cohen reals. Then
+\(2^{\aleph_0}=\aleph_d\) and the conclusions of
+Theorem~\ref{thm:score} hold simultaneously at every infinite
+\(K\) of size at most \(\aleph_d\), for every \(n,k\ge1\).
+\end{corollary}
+\begin{proof}
+The continuum calculation follows by counting countable names,
+since \(T^\omega=T\) in the ground and the forcing is ccc of size
+\(T=\aleph_d\). Theorem~\ref{thm:base} supplies a good family on \(T\).
+Any finite list of strategies on all stacks restricts to a list on that
+family, so the bound holds on all stacks. It passes to smaller sets of
+positions by ignoring the others. Apply Theorem~\ref{thm:score}.
+\end{proof}
+
+\checkpt{Several different values for the same game}
+For four players guessing three hats the first three cases, at any
+infinite stack length up to the continuum, are
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\hline
+Cohen continuum & Fair score & \(v_{4,3}\) & \(g_{4,3}\)\\
+\hline
+\(\aleph_1\) & \(1/2\) & \(5/4\) & \(1\)\\
+\(\aleph_2\) & \(1/2\) & \(7/8\) & \(0\)\\
+\(\aleph_d,\ d\ge3\) & \(1/2\) & \(1/2\) & \(0\)\\
+\hline
+\end{tabular}
+\end{center}
+In the first row the integer lower bound also follows from the two
+maxima, using two surviving seats. In the last row no deterministic
+strategy can guarantee one, since the list bound is \(1/2\).
+
+\checkpt{The first winning team}
+For fixed \(d\) and \(2^k>2(d+1)\), the least number of players who
+can guarantee even one success is exactly \(d+3\) in these games. The
+threshold for a strict improvement by finite lotteries is \(d+2\)
+for every \(k\ge2\). Thus the one-seat difference between the two
+questions already occurs for \(d=2\) and \(k=3\).
+
+\checkpt{Dependence on the forcing}
+The lower construction uses only the value of the continuum. The
+upper estimate uses the Cohen extension. The continuum calculation
+alone has not been used to infer the upper estimate outside that
+extension. The next section keeps that continuum value while extending
+the upper estimate to \emph{all} sets of positions.

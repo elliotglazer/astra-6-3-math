@@ -1,0 +1,157 @@
+\section{A large team with a nine-player excess}\label{sec:upper}
+
+We give explicit finite parameters. Only the priority assignment on
+stacks and the common normalization from Section~\ref{sec:priority-iteration}
+are used in this section. Put
+\[
+ \begin{gathered}
+  s=17,\quad b=64,\quad H_*=s^2=289,\quad
+  m=4096,\quad B=m/2=2048,\\
+  a=345B+272=706\,832,\qquad N=2a+1,\qquad w_*=a-4.
+ \end{gathered}
+\]
+Thus \(N=2w_*+9\). We prove that \(N\) players can guarantee
+\(w_*\) complete two-bit predictions.
+
+\subsection{Normalization and the common choice of columns}
+
+Write \(x_i=z_i+\alpha_i\) over \(\mathbb F_2\), where \(\alpha_i\)
+is the common ultrafilter limit bit and \(z_i\) is normalized.
+The vertex at seat \(i\) is \((z_i,i)\). On the full profile let
+\(D\) be the greatest \(s\)-edge in the priority order. We identify
+an edge with its seats when no confusion is possible. Call the
+players outside \(D\) survivors. Their normalized stacks all vanish
+on the \(64\) columns \(\Phi_D\).
+
+Each player computes the greatest edge of the visible profile.
+Removing a survivor preserves the greatest edge, so all survivors
+obtain \(D\). Write \(D_i\) for the edge actually found by
+\(i\in D\). The player need not know whether they are a survivor.
+The potential error in one survivor's reconstruction of those edges
+is confined to the seats in
+\[
+                 W=\big(\bigcup_{i\in D}D_i\big)\setminus D ,
+                      \qquad |W|\le H_* .
+\]
+
+\subsection{A binary vector recording the unknown bits}
+
+Let \(G=\mathbb F_2^{12}\) have size \(m\), let \(e\) be its first
+unit vector, and let \(P(u)\) denote the first bit of \(u\).
+Give seat \(i\) a public vector \(v_i\) with \(P(v_i)=1\) and a
+public bit \(\epsilon_i\). The numbers of seats of bits zero and
+one are \(A_0=a+1\) and \(A_1=a\). We give the counts for individual
+vectors below.
+
+Define \(u=\sum_i\alpha_i v_i\). Its first bit is \(\sum_i\alpha_i\).
+Player \(i\) knows the unordered pair \(\{u,u+v_i\}\), a coset
+of \(\langle v_i\rangle\). For each vector assign the \(B\) cosets
+a fixed list of pairs from the \(64\) columns, in increasing column
+order. Use every edge of the complete graph on \(64\) points once,
+then repeat the \(28\) edges of a complete graph on eight of those
+points and repeat four further edges. This makes
+\(2016+28+4=2048\) entries.
+
+Use the columns of the edge found in the player's own calculation,
+and the pair assigned to the player's coset. Initially predict
+\[
+                       \epsilon_i+\sum_{j\ne i}\alpha_j
+\]
+at both positions. A survivor scores precisely when \(P(u)=\epsilon_i\).
+On a specified coset, flipping both predictions moves one survivor
+point from the endpoint of parity \(\epsilon_i\) to the other.
+The only cosets on which we allow this correction are contained in
+\[
+                         E_i=\{0,e,v_i,e+v_i\}.
+\]
+
+\subsection{The number of points needed}
+
+For the analysis fix all normalized stacks. For each \(i\in D\)
+and each formal \(u\in G\) let \(b_i(u)=1\) when \(u\notin E_i\)
+and the bits of \(z_i\) at both columns selected from \(\Phi_{D_i}\)
+for this coset equal \(\epsilon_i+P(u)\). Otherwise put \(b_i(u)=0\).
+This is a lower bound on \(i\)'s actual point, even if it carries out
+the corrections with an incorrect list of seats.
+
+For any binary word on \(64\) positions at most
+\(32^2+4^2+4=1044\) list entries have unlike bits, by the maximum
+cuts of the two complete graphs. Every equal pair yields a point
+at one endpoint before excluding \(E_i\), so
+\[
+                          \sum_{u\in G} b_i(u)\ge 1000 .
+\]
+The net change required from survivors is
+\[
+  H(u)=H_0(u)-\sum_{i\in D} b_i(u),\qquad
+  H_0(u)=w_*-A_{P(u)}+\#\{i\in D:\epsilon_i=P(u)\}.
+\]
+We have \(-5\le H_0\le13\) and \(-22\le H\le13\). Moreover
+\begin{equation}\label{eq:budget}
+          \sum_{u\in G}H(u)\le4m-17\cdot1000=-616\le-2H_*.
+\end{equation}
+
+Each survivor \(l\) can compute \(H_0\). To estimate the other
+quantities, compute each \(D_i\) omitting both \(i\) and \(l\),
+using the same formulas for \(W_{-l}\) and \(H_{-l}\), with \(D,N\)
+and all formal masks unchanged. If \(l\notin W\) each \(D_i\)
+is unchanged, so both estimates are exact.
+
+\subsection{Moving points despite incorrect estimates}
+
+To transfer a known number of points in a fixed direction on an
+edge, assign one survivor of the right vector and source parity
+per point. For a number \(r(H)\in\{0,\ldots,R\}\) depending on the
+estimates, designate an ordered group of \(R+H_*\) such survivors.
+The assignment uses only public information and \(D\). A member
+\(l\) flips on that edge precisely if
+\[
+           1+\#\{\text{earlier group members outside }W_{-l}\}
+                                       \le r(H_{-l}).
+\]
+The members outside \(W\) move exactly \(r(H)\) units, since at
+least \(R\) of them are available. Members in \(W\) can move extra
+points. Use disjoint groups for all transfers depending on estimates,
+so in total at most \(H_*\) extra points are moved. A seat may also
+make a known transfer on a different coset.
+
+Use \(0,e\) as centers. Join each other vertex \(u\), called a leaf,
+to the center \(c\) of opposite parity. The edge vector is \(u+c\).
+Transfer \(17-H_0(u)\) known points from \(u\) to \(c\), and
+\(17-\sum_{i\in D}b_i(u)\) points depending on estimates in the other
+direction. The leaf gains \(H(u)+\delta_u\) with \(\delta_u\ge0\).
+
+For each center write \(L_c=H(c)+\sum_{u\text{ joined to }c}H(u)\).
+Set \(T=L_0+H_*\). Transfer \(\max(T,0)\) points from \(e\) to
+\(0\), and \(\max(-T,0)\) in the other direction, using the rule
+for estimates. The actual net gain at \(0\) on this edge is
+\(T+\eta\), where
+\[
+                    |\eta|+\sum_{\text{leaves}}\delta_u\le H_* .
+\]
+The excess at \(0\) above demand is
+\(H_*+\eta-\sum_{u\text{ joined to }0}\delta_u\ge0\).
+At \(e\) it is
+\[
+             -\sum_{u\in G}H(u)-H_*-\eta-
+                          \sum_{u\text{ joined to }e}\delta_u\ge0
+\]
+by \eqref{eq:budget}. All the corrections used are on the allowed
+cosets. These computations guarantee \(w_*\) points at every mask.
+
+\subsection{Counting seats}
+
+Each of the \(B-1\) allowed vectors other than \(e\) has two leaf
+edges with opposite center parities. For each public bit we need at
+most \(22\) known transfers and \(17+H_*=306\) seats for the transfers
+depending on estimates, on different cosets. Thus \(306\) survivors
+per bit suffice, with an extra \(17\) seats to cover removals.
+For vector \(e\), \(|T|\le22B+H_*\), so \(22B+2H_*+17=22B+595\)
+seats per bit suffice. The total per bit is
+\[
+                323(B-1)+22B+595=345B+272=a .
+\]
+Give the extra bit-zero seat vector \(e\). Allocate the required
+groups in seat order outside the list of removals computed by the
+player. All surplus seats keep their initial predictions. This
+completes the strategy.

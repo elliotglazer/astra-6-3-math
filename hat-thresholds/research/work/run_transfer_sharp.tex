@@ -1,0 +1,466 @@
+% Self-contained mathematical text for K=2.
+% Requires amsmath, amssymb and theorem/lemma environments.
+\section{A quantitative obstruction from the lottery deficit}
+
+Let $v_n$ be the supremum of the guarantees of finite lotteries
+in the two-guess binary game on countable stacks. Put
+\[
+  d=\sup_n(n/2-v_n).
+\]
+Freezing a stack and using both its orientations gives
+$v_{n+1}\le v_n+1/2$, so this supremum is a limit. Complementation
+also gives $v_n\le n/2$.
+
+\begin{theorem}
+Suppose $d<\infty$. Then for all sufficiently large $n$,
+\[
+   G(n)\ \ge\ \lfloor n/2\rfloor-\lfloor 50d/13\rfloor-1 .
+\]
+Consequently, for sufficiently large $w$,
+\[
+    \lceil 2d\rceil\ \le\ M(w)-2w\
+                 \le\ 2\lfloor 50d/13\rfloor+2.
+\]
+If a sufficiently late run of $r$ adjacencies has terminal excess
+$k=M(w+r)-2(w+r)$ then
+\[
+                    r\le 2\lfloor 25k/13\rfloor+2-k .
+\]
+The numerical relation is independent of the model. The starting
+point beyond which it holds may depend on the model.
+\end{theorem}
+
+The lower bound on $M(w)-2w$ follows from $G(n)\le v_n$ and
+integrality, since $2(n/2-v_n)\to2d$. The run assertion then follows
+because the initial excess equals $k+r$. It remains to prove the
+score bound.
+
+We will use two disjoint sides of comparable sizes, writing $s$
+for the size of the side under consideration. On each side ordinary
+play will be a list with average loss from $s/2$ less than $c$,
+where $c>25d/13$ is fixed and $s/2-c$ is integral. We show that the
+total guaranteed score is at least the sum of these two integers.
+For even $n$, take both sides with the same
+$c=(\lfloor 50d/13\rfloor+1)/2$, choosing their sizes of the
+required parity. For odd $n$, add an unused seat to the construction
+for $n-1$.
+
+In what follows, a polylogarithmic bound means
+$O((1+\log n)^a)$ for a fixed finite $a$. All constants may
+depend on $c,d$ and on one fixed finite lottery. Every finite
+choice, including a selection among several possible tables,
+is made in a preassigned order.
+
+\subsection{Ordinary play with small expected loss}
+
+Fix a small $\varepsilon>0$ and take $p$ sufficiently large,
+with its precise requirements given below. Choose a fixed finite
+lottery on $p$ players with mean score at least
+$p/2-d-\varepsilon$ on every deal. We use its players as boxes
+of actual players. Assign the $s$ actual players to those boxes
+in each of $T=O_p(1+\log n)$ ways, so that any two players are
+together on at most a $2/p$ fraction of assignments. Independent
+uniform assignments suffice by the binomial upper tail and a
+union bound.
+
+Give each actual player $i$ a binary column $v_i$ of length
+$a=O(\log n)$ with first entry one, with every four or fewer
+columns linearly independent. This is possible by greedily
+avoiding all sums of at most three earlier columns among the
+$2^{a-1}$ candidates. Put $L_i=v_i v_i^{\mathsf T}$. A box's
+color at position $j$ is the binary symmetric matrix
+\[
+                       C(j)=\sum_{i\text{ in box}} x_i(j)L_i .
+\]
+The entries of a matrix and all ranks below are over $\mathbb F_2$.
+
+\paragraph{From colors to binary stacks.}
+Independently in each box choose a linear functional on its
+matrix space. With probability $24/25$ use
+$C\mapsto C_{00}+x^{\mathsf T}Cy$ with independent uniform
+binary columns $x,y$ of length $a$, and with the remaining
+probability use a uniform linear functional. Add an independent
+fair bit to the result at every position, using the same bit
+throughout that box. Run the fixed lottery on these binary stacks.
+Each actual player knows the two positions chosen for their box
+and the parity $b$ of its two predicted bits.
+
+For these positions let $S$ be the sum of their two matrix colors,
+and put $r=\operatorname{rank}S$. The diagonal of $S$ is $Se_0$,
+where $e_0$ is the first coordinate vector. Thus $S_{00}=r\bmod2$.
+Here is one proof. On the quotient by the radical, $e_0$ represents
+the linear function $z\mapsto z^{\mathsf T}Sz$ under the bilinear
+form. Split off orthogonal unit lines until the rest is alternating.
+The alternating part has even dimension, by successively splitting
+off hyperbolic planes. The representing vector is the sum of the
+unit vectors in the lines and zero on the alternating part.
+Its norm is therefore the rank modulo two.
+
+At a fixed nonzero $S$, the expected sign of the bilinear hash
+is $(-1)^r2^{-r}$, by averaging first over $y$ and then over $x$.
+It follows that the probability of parity one is
+\[
+              \rho_r=\tfrac12-\tfrac{12}{25}(-1)^r2^{-r}
+                 \quad(r>0),\qquad \rho_0=0.
+\]
+For implementation replace the random functionals by a uniform
+list approximating these probabilities within
+$\varepsilon/p$ simultaneously on all matrices of the indicated
+form. Independent sampling and the Hoeffding bound suffice with
+$O_{p,\varepsilon}(1+a^2)$ functionals, since there are at most
+$2^{a^2}$ tests. Keep the independent complement bit exactly fair.
+The assignments, lottery and independent box maps together give
+a list of $R$ trials, with $R$ polylogarithmic.
+
+Define the ideal parity error $e$ at a box to be $\rho_r$ for $b=0$
+and $1-\rho_r$ for $b=1$. Conditional on all maps outside the
+box and the lottery entry, the two positions and $b$ are fixed.
+The fair complement makes the virtual score half the probability
+of correct parity. Therefore
+\[
+             \mathbb E\sum_{\rm boxes} e\le 2d+3\varepsilon .
+             \tag{1}
+\]
+Call the box bad unless $b=0$ and $S=0$. Since $e\ge1/4$ at
+every bad box, their expected number is at most
+$D=4(2d+3\varepsilon)$.
+
+\paragraph{What a player can recover.}
+Player $i$ can compute the two candidate matrices $S$ and $S+L_i$,
+without knowing which is true. Their ranks differ by one.
+In fact if $v_i$ is outside the image of $S$, a kernel vector
+of $S+L_i$ must lie in $\ker S\cap v_i^\perp$, a codimension-one
+subspace of $\ker S$. If $v_i=Sz$ then
+$v_i^{\mathsf T}z=z^{\mathsf T}Sz=e_0^{\mathsf T}Sz=1$.
+Now $z$ joins the old kernel, all of which is orthogonal to $v_i$.
+This proves the claim, including that the rank drops precisely
+when $v_i$ is in the image.
+
+Assume the lower rank is true, thereby inferring the player's
+parity on the two positions. For $b=1$ retain nothing. For $b=0$
+retain the trial with the following weight at the assumed rank
+\[
+             a_0=1,\qquad a_1=a_2=2/13,\qquad a_j=0\quad(j\ge3).
+\]
+At actual rank $1\le r\le3$ at most $r$ players in that box
+are wrong, since at most $r$ of the columns belong to an
+$r$-dimensional subspace. Those players use $a_{r-1}$ while the
+others use $a_r$. At rank at least four all weights vanish.
+
+\paragraph{Choosing a trial and padding.}
+Let $r_i$ be the mean weight retained by player $i$.
+Choose a small rational $\delta>0$, and pad the weights to a
+mean of $\max\{r_i,1-\delta\}$ with fair two-bit guesses at two
+fixed positions. Use the resulting normalized distribution.
+On an ordinary retained trial choose the first predicted bit
+fairly and predict the second from the inferred parity. Thus
+the expected loss from $1/2$ is zero on a correct inference,
+$1/2$ on a wrong one and $1/4$ on padding.
+
+Only a bounded number of players need padding. For any set $I$,
+\[
+              \sum_{i\in I}(1-r_i)
+                   \le D+\frac2p\binom{|I|}{2}.
+\]
+Indeed only bad boxes can lose weight. Charge one member per bad
+box and bound the number of additional members by the number of
+colliding pairs in $I$. Choose an integer $H>D/\delta$ and
+then $p$ sufficiently large that $D+(2/p)\binom H2<\delta H$.
+The set $I_0$ needing padding has fewer than $H$ members.
+
+At one trial in each box account for all the wrong inferences and
+one member of $I_0$, bounding that member's padding by one quarter
+of the missing weight. The following table gives upper bounds
+before normalization. For $b=0$ and $1\le r\le3$, the bound is
+$r a_{r-1}/2+(1-a_r)/4$.
+\[
+\begin{array}{c|c|c}
+ \text{case}&\text{cost}&(25/26)e\\ \hline
+ b=0,\ r=0 &0&0\\
+ b=0,\ r=1 &37/52&37/52\\
+ b=0,\ r=2 &19/52&19/52\\
+ b=0,\ r=3 &25/52&28/52\\
+ b=0,\ r\ge4 &1/4&\ge1/4\\
+ b=1 &1/4&\ge1/4
+\end{array}
+\]
+The extra padding members cost at most $1/4$ per colliding pair.
+Consequently the total expected loss is at most
+\[
+       \frac{(25/26)(2d+3\varepsilon)+(2p)^{-1}\binom H2}{1-\delta}.
+       \tag{2}
+\]
+Take $\varepsilon,\delta$ sufficiently small, then $p$ sufficiently
+large, to make this strictly less than $c$. Also take $p>4d+4$
+for the separate transfer tests below.
+
+\subsection{A short ordinary list with controlled fluctuations}
+
+The weights and threshold have a fixed common denominator.
+Each player's distribution is represented by a list of length
+$O(R)$ using repetitions, with the two equally likely parity
+predictions on the padding slots included. Use the same canonical
+ordering of trials and padding everywhere. Use an external index
+$(v,\theta)$, where $v$ runs over $M/2$ indices and $\theta$
+over $\{0,1\}$, jointly forming $V=\mathbb F_2^{\log_2 M}$
+of size $M$. Take $M$ a polylogarithmic power of two with
+$M/R\to\infty$, enlarged later if necessary. Reduce $v$ modulo the
+local list length. The error on each selection probability is
+multiplicatively $1+O(R/M)$ on the upper side. These probabilities
+are used only on nonnegative expected losses averaged over $\theta$.
+
+To realize the fair first prediction on positions $t,t'$, player
+$i$ predicts the bit at $t$ that would make the XOR of all the
+side's bits at $t$ equal $\xi_i+\theta$, for public signs
+$\xi_i\in\mathbb F_2$ chosen below. Add the inferred parity for
+the second bit. Do the same on padding slots, using the selected
+fair parity there. This makes the expected losses above exact
+over $\theta$ at fixed $v$.
+
+\paragraph{Reserving some pairs for transfers.}
+Disjoint pairs of players will have a single enabling value of
+$v$ each. Both values of $\theta$ enable the same pair. The
+reservations are public and fixed before the signs are chosen.
+At its enabling value a pair skips its ordinary predictions.
+For the time being credit the pair exactly one point there.
+This removal cannot increase the mean loss, since at any fixed
+$v$ the two ordinary scores have sum of means at most one.
+Write $F^{\rm ord}(v,\theta)$ for the side's signed loss from
+$s/2$ with these provisional credits.
+
+\paragraph{Uniform control of the signed loss.}
+One can choose signs so that on every deal and every index,
+\[
+                    |F^{\rm ord}(v,\theta)|\le n^{2/3}/4
+                    \tag{3}
+\]
+for all sufficiently large $n$. To see this, record $b$ and the
+rank truncated at four at every trial and box. There are at most
+$10^{pR}$ records. Using the true rank instead of the player's
+estimated rank in every retention decision changes the lists
+at no more than $3pR$ players. Also except the fewer than $H$
+players actually needing padding. For every other player the
+record and $v$ determine the identity of the selected trial
+and box, and the inferred parity is correct. The positions
+themselves need not be in the record.
+
+For any record and $v$, form groups by the selected trial and
+box under the true-rank calculation, excluding enabled pairs.
+There are at most $pR$ nonpadding groups. In a group, on the
+nonexceptional players, success is determined by whether $\xi_i$
+equals a common bit. Choose independent fair $\xi_i$. The absolute
+imbalance of signs in each of the at most $10^{pR}MpR$ groups
+is simultaneously $O(\sqrt{n(pR+\log M+\log n)})$ for a suitable
+choice, by the binomial tail and a union bound. Removing the
+exceptional players and then counting their actual scores costs
+only $O(pR+H)$ overall. Summing the imbalances proves (3).
+
+\subsection{Obtaining masks and paying for mistakes}
+
+We describe the transfer on one side. A transfer box contains
+pairs. Give every pair $i$ a distinct nonzero binary vector
+$a_i$ in dimension $\lceil\log_2(n+1)\rceil$. Let $d_i(t)$ be
+the sum of its partners' bits at position $t$. Give the box the
+color $\sum_i d_i(t)a_i$ there.
+
+In any team of $p$ such boxes there is a list of polylogarithmic
+length $L$ of position pairs for each box, computed by using
+only the other boxes, so that some box has a monochromatic
+entry. Indeed use the fixed lottery on $p$ boxes. Project each
+color independently by a sampled linear functional and a fair
+complement. As in the earlier sampling argument take
+$O_p(1+\log n)$ functionals approximating parity one on each
+nonzero difference within $\varepsilon/p$. If no box ever
+obtained equal colors, its virtual score would average at most
+$1/4+\varepsilon/p$ per box, contradicting the lottery guarantee
+for large $p$. List all combinations. The same proof works for
+the teams below of any prescribed box sizes.
+
+An entry is good if the colors agree. On that pair of positions
+$t,t'$ each physical pair $i$ checks whether the contribution
+of all other pairs in its box to the color difference belongs
+to $\{0,a_i\}$. Equivalently the true difference belongs to this
+set. If so it accepts, and the coefficient of $a_i$ in the
+visible difference predicts $d_i(t)+d_i(t')$ correctly whenever
+the entry is good. Every pair accepts good entries. On each bad
+entry at most one pair accepts. Both partners know exactly the
+same test results.
+
+\paragraph{A fixed substitute when a pair is enabled.}
+All reserved pairs can, independently of the transfer, make
+fixed ordinary guesses scoring exactly one per pair except at
+polylogarithmically many pairs. Choose $O_p(\log n)$ assignments
+of the reserved pairs to $p$ boxes such that every set of $H'$
+pairs in some assignment meets all $p$ boxes. Take $H'$ so large that
+$p(1-1/p)^{H'}<1/2$ and apply the union bound over the sets using
+independent assignments. If there are fewer than $H'$ pairs,
+count them all as exceptions.
+
+Each pair takes its first accepted entry over those assignments,
+or a default. Fewer than $H'$ pairs have no accepted entry.
+At most $pL$ times the number of assignments take a bad entry.
+On a good entry use opposite targets zero and one for $d_i(t)$
+and infer $d_i(t')$ with the predicted parity difference. Each
+partner guesses their own bits by adding the desired values of
+$d_i$ to the partner's actual bits. Exactly one scores on a good
+entry. These are the fixed substitute guesses.
+
+\paragraph{The actual transfer test.}
+Each reserved pair belongs to just one transfer box in one team.
+In that box use the first good entry if it exists. Call the box
+winning in this case. A pair estimates this entry by the first
+it accepts, with no entry allowed in both definitions.
+If the estimate differs, call the pair mistaken. There are at
+most $pL$ mistaken pairs per team. The number of teams will be
+$O_p(\log n)$. Combine the mistakes with the substitute exceptions
+and charge two units for each such pair to its enabling $v$ at
+both values of $\theta$. Let $F$ be $F^{\rm ord}$ plus these
+charges. Choose $M$ large enough, still polylogarithmic, that
+$M/(1+R+L\log n)\to\infty$. By (2) and (3) there is a fixed
+$\eta>0$ such that for all sufficiently large $n$,
+\[
+   h=F-c\text{ is integer valued},\qquad
+   \|h\|_\infty\le B=\lceil n^{2/3}\rceil,\qquad
+   -\sum_{u\in V} h(u)\ge \eta M .                 \tag{4}
+\]
+These tables use only this side's stacks. No guesses made during
+the actual transfer enter into them.
+
+\paragraph{How a box realizes a zero-sum table.}
+For every $v$, every ordered pair of distinct masks $s_0,t_0$
+in $V$, and $1\le j\le 5B$, give a distinct pair in each box
+that slot. Its enabling value is $v$ and its direction is
+$b_i=s_0+t_0$. At a winning box with first good entry $(t,t')$
+the mask is $u=\sum_i d_i(t)b_i$. If a prescribed zero-sum integer
+table on this mask has entries of absolute value at most $5B$,
+send units from negative masks to positive ones to realize it.
+Every directed multiplicity is at most $5B$. Each transfer is
+assigned its own slot using the actual enabling value $v$.
+
+A pair ordinarily uses its substitute when enabled. If assigned
+a transfer $s_0\to t_0$ and it has an accepted entry, use the
+first such entry and compute $y=\sum_{\ell\ne i}d_\ell(t)b_\ell$
+in the box. If $y\in\{s_0,t_0\}$, both partners now aim for the
+same value of $d_i(t)$, the unique bit $b$ satisfying
+$y+b b_i=t_0$. Use the parity estimate to set the second guesses.
+For a nonmistaken pair this gives two points at $t_0$ and zero
+at $s_0$. Elsewhere it leaves the substitute unchanged. A losing
+box makes no ideal payment. A pair with a wrong estimate or
+substitute is already charged two, which covers even a drop from
+an ideal two points to zero. Consequently the credited point
+plus the ideal change is valid after the charges in $F$.
+
+\subsection{One supply of masks with two possible channels}
+
+A team has the label of its first winning box in $[p]$.
+Its label is visible to the other teams. A group consists of two
+blocks of teams. Block $A$ contains $p-1$ teams. Block $B$ has
+one team for each $p$-subset $S$ of $[p]^{p-1}$. Each team
+selects one box using only the opposite block.
+
+If the vector of $A$-labels belongs to $S$, team $S$ chooses
+its rank in $S$, with a default otherwise. Given the $B$-labels,
+at most $p-1$ possible $A$-vectors fail to give any correct guess
+in $B$. Any $p$ such vectors would contradict the choice at
+their own $S$. Assign those exceptional vectors injectively to
+the $A$-teams, each guessing its coordinate of the assigned
+vector. Thus at least one team selects a winning box.
+
+In each block only the first team with a winning selected box
+will supply a mask, if any. Each team knows the selections and
+outcomes at all earlier teams of its block. A player in a selected
+box need only use the local estimate described above. The status
+of the group is $A,B,*$ according as only the first block supplies
+a mask, only the second, or both. All true statuses and masks
+are visible outside the group.
+
+\subsection{Integer transfers for a signed loss table}
+
+Take $2k$ disjoint such groups, with
+$(3^k-1)/2\ge B/\eta$ and $k=O(\log n)$. In total each side
+needs $O_p(kBM^3)=o(n)$ reserved pairs, so all the earlier
+reservations fit. For a status word $z\in\{A,B,*\}^{2k}$ select
+a valid channel word $w(z)\in\{A,B\}^{2k}$ agreeing away from
+stars. Use this rule on consecutive two-coordinate blocks,
+\[
+\begin{array}{c|c}
+ \text{statuses}&\text{choice}\\ \hline
+ AA,\ A*,\ **&AA\\
+ *A,\ BA&BA\\
+ B*,\ BB&BB\\
+ *B,\ AB&AB .
+\end{array}
+\]
+The side's actual index $U$ is the sum of its selected masks in
+$V$. This choice does not depend on any loss table.
+
+The goal on this side is to supply at least $h(U)$, using (4)
+for the \emph{opposite} side. The elementary payment will serve
+two statuses that differ only in changing one symbol from $A$
+or $B$ to $*$, with the same channel word on both. On this edge
+any zero-sum integer table $J$ evaluated at $U$ can be paid by
+that coordinate's chosen channel. The group knows all the other
+statuses, and the sum of the other chosen masks. Thus it uses a
+translate of $J$ on its own mask, only when the other statuses
+match the edge. Its channel is present just at the two endpoints
+under that test. In particular the group need not know whether
+the other channel in the same group is present.
+
+\paragraph{The paired statuses.}
+Whenever the channel word differs from the all-$A$ word, use
+its first two-coordinate block not mapped to $AA$. The two
+statuses of this block are paired by the table above. This pairs
+the full statuses along disjoint edges with common channel words.
+On each such edge pay the same zero-sum table $J\ge h$ with
+$\|J\|_\infty\le B$, obtained by increasing negative entries
+toward zero.
+
+\paragraph{The all-$A$ statuses.}
+These form a product of $k$ three-vertex paths $AA,A*,**$.
+Order their $2l+1=3^k$ vertices in a path traversing each once,
+changing one symbol at a time. For example traverse the smaller
+product forward, backward and forward in the three successive
+layers of the last coordinate, beginning at all $A$.
+We will assign zero-sum integer tables $H_0,\dots,H_{2l}$ above
+$h$ to these vertices with
+\[
+                   H_0-H_1+H_2-\cdots+H_{2l}=0 .
+\]
+Write $d_0=-\sum h$, and $h=h^+-h^-$. We have
+$l d_0\ge MB\ge\sum h^+$. Split $h^+$ arbitrarily into $l$
+nonnegative integer tables $P_j$ of totals at most $d_0$.
+Split $h^-$ into $l$ tables $N_j$ with corresponding totals
+and a last table $N_*$ of total $d_0$. For each $j$ choose a
+nonnegative integer padding table $W_j$ of total $d_0-\sum P_j$
+with entries at most $B$, possible since $d_0\le MB$.
+Set for $0\le j<l$
+\[
+    H_{2j}=h+N_j+W_j,\qquad H_{2j+1}=h+P_j+W_j,\qquad
+    H_{2l}=h+N_* .
+\]
+These tables have the required totals, comparison and alternating
+sum. Pay on edge $j$ between vertices $j$ and $j+1$ the table
+$E_j=H_j-E_{j-1}$, starting with $E_{-1}=0$. The alternating
+sum ensures that the last vertex also obtains its table.
+Each partial sum of the differences $N_j-P_j$ has absolute
+entries at most $B$. Thus each $E_j$ has entries of absolute
+value at most $4B$. All edge tables are zero-sum.
+
+For a fixed group, channel and other statuses there is at most
+one such edge, since its two endpoints are prescribed by these
+data. Hence the reserved capacities suffice. The total ideal
+payment is at least $h(U)$ at every status word.
+
+\paragraph{Adding the sides.}
+Write $U_P,U_Q$ for the two actual indices, computed from the
+stacks before any payments. Side $P$ uses $U_Q$ as its ordinary
+index and to enable its transfer slots. Its payments are based
+on the table $F_Q-c$ of the other side. Every input needed by
+a group in the payment calculation is known outside that group's
+own stacks, except the local test already charged for possible
+mistakes. We have shown
+\[
+ \operatorname{score}(P)\ge |P|/2-F_P(U_Q)+F_Q(U_P)-c .
+\]
+The bound with $P,Q$ interchanged cancels both signed tables.
+This proves the theorem.

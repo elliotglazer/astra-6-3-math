@@ -1,0 +1,601 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Bounded runs of adjacent hat thresholds},pdfsubject={Deterministic strategies on countable binary stacks}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Bounded runs of adjacent hat thresholds}
+\fancyhead[R]{\small\sffamily\color{quiet}Working note\quad 26 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\Good}{\mathsf{Good}}
+\newcommand{\Win}{\mathsf{Win}}
+\newcommand{\img}{\mathbin{''}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\score}{\operatorname{score}}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\coll}{\mathsf C}
+\newcommand{\ot}[2]{\vec{#1}_{-#2}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Cp}{\mathcal C}
+\newcommand{\om}{\omega}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\htop}{\mathsf{H}}
+\newcommand{\LP}{\mathsf L}
+\newcommand{\XP}{\mathsf E}
+\newcommand{\Masks}{\mathcal A}
+\newcommand{\BA}{\mathbb B}
+\newcommand{\Coh}{\mathbb C}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Ht}{\{0,1\}^{\omega}}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\lev}{\operatorname{lev}}
+\newcommand{\cyl}{\operatorname{cyl}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Mm}{\mathcal M}
+\newcommand{\Hm}{\mathscr H}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Qp}{\mathcal Q}
+\newcommand{\Bx}{\mathcal B}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\supps}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lab}{\operatorname{lab}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\tagg}{\operatorname{tag}}
+\newcommand{\base}{\operatorname{base}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH NOTE\hfill 26 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Bounded runs of adjacent hat thresholds\par}
+\vspace{6pt}
+\noindent{\large\color{quiet}A deterministic strategy with bounded loss from half\par}
+\medskip
+
+Each player wears a binary stack indexed by \(\omega\), sees the
+other stacks, and simultaneously predicts the bits at \(K\) distinct
+positions of their own stack. All \(K\) bits must be right to score.
+Strategies are arbitrary functions. Write \(G_K(n)\) for the maximum
+score guaranteed by \(n\) players, and \(M_K(w)\) for the least
+number of players guaranteeing \(w\) points.
+
+\begin{theorem}\label{t:bounded}
+In ZFC, for each fixed finite \(K\ge2\) the lengths of runs
+\[
+                M_K(w+j)=n+j\qquad(0\le j\le r)
+\]
+are bounded as \(n,w\) vary. In particular, it is impossible for
+a single model to have arbitrarily long runs with \(K=2\).
+\end{theorem}
+
+\begin{theorem}\label{t:dichotomy}
+In ZFC exactly one of these alternatives holds.
+\begin{enumerate}
+\item For every \(K\ge2\) and every \(n\),
+\(G_K(n)=\lfloor n/2^K\rfloor\).
+\item For every fixed \(K\ge2\) there is a finite \(C_K\) such that
+for every \(n\),
+\[
+           \boxed{\qquad n/2-C_K\le G_K(n)\le n/2 .\qquad}
+\]
+\end{enumerate}
+Even a finite list of strategies whose average score on each deal
+strictly exceeds \(p/2^k\) for some team size \(p\) and some
+\(k\ge2\) implies the second alternative.
+\end{theorem}
+
+\checkpt{The main step}
+Two teams each compute an index from the other team's stacks.
+The index selects a strategy from a list with bounded average loss.
+Each team can see the other team's entire table of possible losses.
+It changes some predictions to cover those losses, paying only
+a bounded cost. Neither team needs to wait for the other.
+
+\checkpt{Quantifiers}
+The argument bounds runs in a fixed model after one witness
+to a strict gain has been fixed. It gives no absolute bound across
+different models with different witnesses. In particular it does
+not rule out a run of two steps at \(K=2\).
+\newpage
+\section{From bounded loss to bounded runs}
+
+For any finite team and any finite list of strategies, start with
+any deal and average over all independent choices of complementing
+or retaining each stack. At each strategy each player scores at
+most half the time, by pairing the two possible orientations of
+their own stack. This proves the upper bound \(G_K(n)\le n/2\).
+
+Conversely \(2^K\) players guarantee one point. Give them different
+target words in \(\mathbb F_2^K\). On the first \(K\) positions
+each predicts the word making the sum of all words their own
+target. Exactly one target is correct. Disjoint teams give
+\(G_K(n)\ge\lfloor n/2^K\rfloor\) and \(M_K(w)\le 2^Kw\).
+
+If a run has \(r\ge1\), then
+\[
+             G_K(n+r)\ge w+r>(n+r)/2^K
+\]
+since \(n\le2^Kw\). Thus, once Theorem~\ref{t:dichotomy} is
+proved, fix one such witness for the entire model. We have
+\(G_K(n-1)\le w-1\), whereas \(w+r\le(n+r)/2\).
+Consequently every run at this \(K\) satisfies
+\[
+          C_K\ge (n-1)/2-G_K(n-1)
+             \ge (n-2w+1)/2\ge (r+1)/2 .
+\]
+This proves Theorem~\ref{t:bounded} from the dichotomy.
+
+\checkpt{Plan of the proof}
+We first treat two guesses with a two-guess witness. The ingredient
+needed from the witness is Lemma~\ref{l:color}. Pages 4--9 turn
+that ingredient into a deterministic bound. Pages 10--11 extend the
+argument to the other finite guess counts.
+
+The proof gives all the finite parameters. In particular if \(p\)
+players have a list of length \(b\) at two guesses guaranteeing mean
+score \(p/4+\eta\), with \(\eta>0\), put
+\[
+ U=\lceil64p\log(2p)\rceil,\qquad
+ c=\lceil U+4p^2/\eta+1\rceil .
+\]
+For every sufficiently large \(m\) we obtain
+\[
+                         G_2(4m)\ge 2m-2pc .
+\]
+An explicit size test appears on page 6. All logarithms without
+a base are natural.
+\newpage
+\section{Lists of positions for colored columns}
+
+Fix a list as on page 2, allowing repetitions. The excess \(\eta\)
+can always be taken positive for a strict gain on every deal,
+since the possible list averages form a finite set.
+Put \(\gamma=2\eta\) and \([a]=\{1,\ldots,a\}\).
+
+\begin{lemma}\label{l:color}
+For any \(q\ge2\), let \(p\) boxes each carry a coloring of
+\(\omega\) with \(q\) colors. Each box can list \(L\) pairs of
+distinct positions, using only the colorings of the other boxes,
+so that at least \(\gamma L\) entries in total are monochromatic
+in their own box. One may use
+\[
+ e=\eta/(2p),\qquad D=\left\lceil\frac{\log(16q^2)}{2e^2}\right\rceil,
+ \qquad L=bD^p .
+\]
+\end{lemma}
+\begin{proof}
+Use \(D\) maps \([q]\to\{0,1\}\). We can arrange that at any one
+color each bit frequency is at most \(1/2+e\), and at any two
+distinct colors each specified binary word has frequency at most
+\(1/4+e\). Indeed, take independent uniform maps. The upper
+tail for any one frequency is at most \(\exp(-2De^2)\) by
+Hoeffding's inequality, and there are at most \(2q+4q^2\) tests.
+
+Choose a map independently at each box and apply it to the
+coloring, producing a binary stack. Choose an entry of the witness
+list independently and play it on the stacks. All choices are
+uniform. Retain the two positions announced at each box, always
+in increasing order. Listing all \(L\) joint choices gives the
+desired lists. A box's own map and coloring have no effect on
+the pair it announces.
+
+At a fixed box condition on the witness entry and the other maps.
+If the two selected colors differ, the conditional probability of a
+hit is at most \(1/4+e\). If they agree it is at most \(1/2+e\).
+Thus, writing \(Z\) for the number of monochromatic entries
+on this joint choice,
+\[
+            p/4+\eta\le p/4+pe+\tfrac14\E Z .
+\]
+It follows that \(\E Z\ge\gamma\), proving the claim.
+\end{proof}
+
+The construction below only requires some fixed \(p,\gamma>0\)
+with \(p\) integral and \(L\) polynomially bounded in \(1+\log q\).
+One may take \(L\) larger by repeating the whole list.
+\newpage
+\section{A parity check that can fool only one pair}
+
+A side consists of \(m\) pairs of players. Partition those
+pairs into \(p\) boxes in any prescribed way. We use
+\[
+ k=\lceil\log_2(m+1)\rceil,\qquad q=2^k .
+\]
+Give the pairs distinct nonzero vectors \(a_i\in\mathbb F_2^k\).
+Write \(x_i,z_i\) for the two stacks in pair \(i\), and put
+\(d_i(t)=x_i(t)+z_i(t)\) modulo two. Give box \(B\) the coloring
+\[
+                     C_B(t)=\sum_{i\in B} d_i(t)a_i .
+\]
+The empty box has constant color zero. Form the lists of
+Lemma~\ref{l:color}. Everyone in a box knows its full list,
+since its generation uses only other boxes.
+
+\checkpt{The local test}
+For an entry \(t,t'\) in the box put \(s=C_B(t)+C_B(t')\).
+It is good if \(s=0\). Both partners in pair \(i\in B\)
+can compute
+\[
+          s_{-i}=\sum_{j\in B\setminus\{i\}}
+                         (d_j(t)+d_j(t'))a_j .
+\]
+They accept this entry if \(s_{-i}\in\{0,a_i\}\).
+Equivalently \(s\in\{0,a_i\}\), since the missing term
+belongs to that line. Thus every good entry is accepted by all
+pairs. A bad entry is accepted by at most one pair in the box.
+
+\checkpt{The ordinary predictions}
+On acceptance write \(s_{-i}=\beta_i a_i\).
+If the entry is good then \(d_i(t)+d_i(t')=\beta_i\).
+Choose targets for \(d_i(t)\), zero for the first partner and
+one for the second. A partner with target \(b'\) predicts the
+visible partner's bits plus
+\[
+                         (b',\,b'+\beta_i)
+\]
+at the two respective positions. Exactly one partner scores
+when the entry is good. A pair can never score more than one
+with these opposite targets. When no entry is accepted the pair
+can make arbitrary predictions with opposite targets at the
+first of two fixed positions.
+
+\checkpt{A useful change}
+On a good entry, giving both partners the same target changes
+the score from one to two or zero. This is how the players will
+transfer a point.
+\newpage
+\section{The list for ordinary play}
+
+Put \(T=\lceil96p\log(2m)\rceil\) and
+\(U=\lceil64p\log(2p)\rceil\). Fix \(T\) assignments of the
+\(m\) pairs to \(p\) boxes such that for every set of \(u\ge U\)
+pairs, at least half the assignments put at least \(u/(2p)\) of
+them into each box.
+
+Indeed use independent uniform assignments. For a fixed set a
+single assignment fails with probability at most \(p\exp(-u/(8p))\)
+by the binomial lower tail. The probability of failure on at least
+half the assignments is at most
+\[
+          2^T\big(p\exp(-u/(8p))\big)^{T/2}
+                    \le\exp(-Tu/(32p)).
+\]
+Summing over at most \(m^u\) sets of each size gives less than one.
+
+\checkpt{The index}
+Use the test of page 4 on every assignment. The \(TL\) trials
+at a pair are indexed by the assignment and then the list entry.
+Let \(M\) be the least power of two at least \(2TpL\).
+Use the index set \(V=\mathbb F_2^{\log_2 M}\), also numbered
+\(0,\ldots,M-1\) by binary expansion. At index \(v\), each
+pair keeps the trials it accepts and selects entry number
+\(v\bmod l\) in the retained list of length \(l>0\), numbered
+from zero. Use the ordinary predictions, including the default
+for \(l=0\).
+
+For a fixed deal let \(D(v)\) be the number of pairs with
+no accepted trial or with a selected bad entry. The score is
+at least \(m-D(v)\). We claim
+\[
+                     \frac1M\sum_v D(v)\le U+8p^2/\gamma .
+\]
+Let \(h_i,f_i\) be the fractions of all \(TL\) trials at pair \(i\)
+that are good, or bad and accepted, respectively. At most one pair
+per box is fooled on each trial, so \(\sum_i f_i\le p\).
+For a set of \(u\ge U\) pairs the sum of their \(h_i\)'s is at
+least \(\gamma u/(4p)\), by the assignment property and at least
+\(\gamma L\) good entries across the boxes per assignment.
+Hence fewer than \(U\) pairs have \(h_i<\gamma/(4p)\).
+At every other pair the proportion of indices causing a loss is
+at most \(2f_i/(f_i+h_i)\), since \(M\ge l\) and each retained
+entry occurs at most \(\lceil M/l\rceil\) times. This proves
+the claim.
+\newpage
+\section{A separate partition for transferring points}
+
+Use two sides, \(P,Q\), of \(m\) pairs each. All definitions below
+apply to both sides independently. Put
+\[
+                 c=\lceil U+8p^2/\gamma+1\rceil .
+\]
+On each side fix a separate partition into \(p\) boxes, called
+the transfer boxes, each with at least \(cM^2(M-1)\) pairs.
+We require
+\begin{equation}\label{e:size}
+                         m\ge pcM^2(M-1).
+\end{equation}
+This holds for all sufficiently large \(m\), since \(q\le2(m+1)\)
+and \(M=O(\log^{p+1}(2m))\) with the two-guess list on page 3.
+
+In each transfer box give a distinct pair to every tuple
+\[
+    (v,s,t,j),\qquad v,s,t\in V,\quad s\ne t,\quad 1\le j\le c .
+\]
+Its role is the \(j\)-th possible unit transfer from \(s\)
+to \(t\), enabled only at external index \(v\).
+Give this pair direction \(b_i=s+t\in V\). Give unassigned
+pairs direction zero. The directions \(b_i\) and the distinct
+test vectors \(a_i\) of page 4 have different functions.
+
+\checkpt{The actual index of a side}
+Use page 4 on the transfer partition. A box is winning if it
+has any good entry. At least one is winning by Lemma~\ref{l:color}.
+Its first good entry has positions \(t_0,t_1\). Define its mask
+\[
+                      u_B=\sum_{i\in B}d_i(t_0)b_i\in V .
+\]
+The index \(u_P\) of side \(P\) is the mask of its first winning
+box in a fixed order. Define \(u_Q\) similarly. Every member
+of \(P\) knows \(u_Q\), and conversely.
+
+\checkpt{The local estimate}
+In its own transfer box a pair uses the first entry it accepts,
+or none if there is none. Call it mistaken if this differs from
+the first good entry, taking none as the truth in a losing box.
+A mistaken pair accepts a bad entry, so at most \(pL\) pairs
+on a side are mistaken, by the one-pair bound for each entry. The identities of all mistaken pairs on
+a side are visible to the opposite side. They are independent of
+which external index is used.
+\newpage
+\section{Paying for every possible mistake}
+
+For side \(P\) define a table on \(V\) using only that side's
+stacks. Use \(D_P(v)\) from page 5. Add two units for each
+mistaken pair on \(P\) assigned to a tuple whose first component
+is \(v\), writing
+\[
+ F_P(v)=D_P(v)+2\,\#\{i:\ i\text{ is mistaken on }P
+                       \text{ and enabled at }v\}.
+\]
+Do the same on \(Q\). These are nonnegative integer tables with
+mean at most \(c\), since each mistaken pair can be enabled at
+only one external index and \(2pL/M\le1\).
+
+\checkpt{Turning a table into transfers}
+Given a nonnegative integer table \(F\) on \(V\) of mean at
+most \(c\), select a multiset of transfers between distinct
+indices with net receipts \(g\) satisfying
+\[
+                  g(u)\ge F(u)-c\qquad (u\in V).
+\]
+Indeed send units from indices with \(F(s)<c\) to those with
+\(F(t)>c\), using at most \(c-F(s)\) at a source and covering
+\(F(t)-c\) at each destination. The mean bound gives enough
+supply. Use a fixed order, and for multiplicity \(l\) on
+\(s\to t\) use copies \(1,\ldots,l\), possible since \(l\le c\).
+
+Every transfer box on \(P\) uses this same plan for \(F_Q\).
+Write its net receipts as \(g_Q\). Every transfer box on \(Q\)
+uses the plan for \(F_P\). All needed data are visible.
+A side never needs to know which one of its own boxes gives
+the index being used across the room.
+
+\checkpt{No circular dependence}
+The tables \(D_P,D_Q\) describe ordinary play at each hypothetical
+index, before changes. The lists in the transfer boxes and the
+mistaken pairs are also defined before changes. The masks are
+computed from actual stacks and positions, with no reference
+to predictions made during play. Thus, for example, \(F_Q\)
+and \(u_Q\) can be computed without knowing any stack on \(P\).
+No assumption of randomness or independence of the two actual
+indices is used.
+
+\newpage
+\section{Implementing a unit transfer}
+
+Here are the complete instructions on side \(P\). Use the same
+instructions on \(Q\) with the names interchanged.
+
+\begin{enumerate}
+\item Start with the ordinary predictions on \(P\) at index
+\(u_Q\). Retain them unless the following rules prescribe a change.
+\item To consider a change, a pair must be assigned a tuple
+\((v,s,t,j)\) with \(v=u_Q\). The plan for \(F_Q\) must use
+copy \(j\) of \(s\to t\). The pair must have a first accepted
+entry in its transfer box \(B\).
+\item On this accepted entry, with positions \(t_0,t_1\), compute
+\[
+              y=\sum_{\ell\in B\setminus\{i\}}d_\ell(t_0)b_\ell .
+\]
+Proceed only if \(y\in\{s,t\}\). Both partners now use
+\(t_0,t_1\) with the same target for \(d_i(t_0)\), namely the
+unique \(\xi\in\{0,1\}\) with \(y+\xi b_i=t\). Each predicts
+the visible partner's bits plus \((\xi,\xi+\beta_i)\), with
+\(\beta_i\) computed from this transfer entry as on page 4.
+\end{enumerate}
+
+\checkpt{Checking the change}
+For a pair using the true first good entry, \(u_B=y+d_i(t_0)b_i\).
+Because \(b_i=s+t\ne0\), the test on \(y\) is equivalent to
+\(u_B\in\{s,t\}\). At \(u_B=t\) both players score. At
+\(u_B=s\) neither scores. The contribution relative to one
+point for the pair is exactly
+\[
+                  \mathbf 1_{\{u_B=t\}}-\mathbf 1_{\{u_B=s\}}.
+\]
+Outside these two masks the ordinary predictions stay in place.
+
+For an enabled mistaken pair the ideal contribution of the
+transfer can be as high as \(+1\), even if the actual pair gets
+zero points. Thus the two units in \(F_P(u_Q)\) cover the
+entire possible discrepancy relative to one point. This also
+covers a spurious change in a losing box. A mistaken pair that
+is not enabled keeps its ordinary predictions and has no
+assigned transfer at this index.
+
+\newpage
+\section{Adding the two scores}
+
+Fix any deal. In a transfer box on \(P\) that is winning, the
+ideal total change is \(g_Q(u_B)\). Indeed every transfer has
+a separate pair for the actual external index \(u_Q\).
+In a losing box prescribe zero as the ideal change.
+For each pair that makes no change and has zero ideal change,
+any loss from one is covered by the ordinary loss count.
+Every enabled mistaken pair has already been charged two.
+All other changes have their specified contribution relative
+to one. Hence the actual score satisfies
+\[
+\begin{aligned}
+ \operatorname{score}(P)
+  &\ge m-F_P(u_Q)+
+          \sum_{\substack{B\text{ winning}\\\text{on }P}}g_Q(u_B)\\
+  &\ge m-F_P(u_Q)+F_Q(u_P)-pc .
+\end{aligned}
+\]
+For the last inequality every winning box contributes at least
+\(F_Q(u_B)-c\). The first winning box gives the term at \(u_P\),
+and all other \(F_Q(u_B)\) are nonnegative. There are at most
+\(p\) boxes. In the same way
+\[
+         \operatorname{score}(Q)
+            \ge m-F_Q(u_P)+F_P(u_Q)-pc .
+\]
+Adding gives
+\[
+          \boxed{\qquad G_2(4m)\ge 2m-2pc .\qquad}
+\]
+Both tables cancel at their actual arguments. This is the step
+that gives a deterministic guarantee from the mean bounds.
+
+\checkpt{All team sizes}
+Choose \(m_0\) so \eqref{e:size} holds for all \(m\ge m_0\).
+For \(n=4m+j\) with \(0\le j\le3\), ignore the last \(j\) players.
+For smaller teams use the trivial lower bound zero.
+Thus one may take
+\[
+                   C_2=\max\{2m_0,\ 2pc+3/2\}.
+\]
+For any run with \(n-1\ge4m_0\) the argument of page 2 gives
+\(r\le4pc+2\) directly. Bounds for the finitely many smaller
+starting sizes follow from \(w+r\le(n+r)/2\).
+
+The rest of the proof explains why the same construction works
+at every fixed finite guess count.
+\newpage
+\section{From one witness to longer lists of positions}
+
+Let \(\mathcal C(P,h)\) mean the following. There are constants
+\(\gamma>0\) and \(A,B>0\) such that for each \(q\ge2\), for
+\(P\) boxes of \(q\)-colorings, each box can give a list of
+\(L\le A(1+\log q)^B\) sets of \(h\) distinct positions using
+only other boxes. At least \(\gamma L\) entries in total are
+monochromatic in the respective boxes. The lists have the same
+length, and repetitions are allowed.
+
+\checkpt{A witness with any guess count}
+Suppose a list of strategies on \(p\) players guessing \(k\ge2\)
+bits beats \(p2^{-k}\) by \(\eta>0\). Then \(\mathcal C(p,2)\)
+holds. Repeat page 3, choosing \(O(1+\log q)\) binary maps so
+that on any \(k\) distinct colors each word has frequency at most
+\(2^{-k}+\eta/(2p)\). The same tail bound works with at most
+\(2^k q^k\) tests. If all selected colors are distinct at a box,
+the hit probability is at most this last frequency bound.
+Otherwise bound it by one. The expected number of boxes with a
+repeated color is therefore at least \(\eta/2\).
+List every one of the \(\binom k2\) pairs of the selected positions
+at each trial. This gives \(\mathcal C(p,2)\) with
+\(\gamma=\eta/(2\binom k2)\).
+
+\checkpt{Doubling}
+Suppose \(\mathcal C(P,h)\) and \(\mathcal C(p,2)\) hold with
+respective constants \(\gamma_1,\gamma_2\).
+Then \(\mathcal C(pP,2h)\) holds. Split the boxes into \(p\)
+teams of \(P\). Partition \(\omega\) into disjoint infinite
+copies indexed by \(u\in\omega\), using fixed enumerations.
+Inside each team run the first rule on each copy with list
+length \(L_1\).
+
+At \(u\) encode the team's results by a word of length \(PL_1\).
+For each box and list entry record the common color if it
+works there, and an extra symbol otherwise. This word is a new
+color of \(u\), with palette size
+\[
+                     q'=(q+1)^{PL_1}.
+\]
+All other teams can compute this entire coloring. Apply
+\(\mathcal C(p,2)\) to the teams with this palette and list
+length \(L_2\).
+\newpage
+\section{The deterministic bound for every fixed guess count}
+
+For each pair of copies \(u,v\) assigned to a team, each box
+there lists the unions of its own two \(a\)-th sets in the copies,
+for \(1\le a\le L_1\). A box knows the assigned pairs from the
+other teams and knows its own sets from its teammates.
+
+For each of the at least \(\gamma_2 L_2\) pairs with matching
+new colors there are at least \(\gamma_1 L_1\) matching successful
+entries in that team, giving monochromatic \(2h\)-sets.
+The new list length is \(L_1L_2\), and it is still polynomially
+bounded in \(1+\log q\), since
+\[
+                  \log q'=PL_1\log(q+1).
+\]
+Thus the doubling has constant \(\gamma_1\gamma_2\).
+Iterating and trimming each set to its first \(K\) positions
+proves \(\mathcal C(P,K)\) for some finite \(P\) at every fixed
+\(K\ge2\).
+
+\checkpt{Using all the parity checks}
+Use the rule \(\mathcal C(P,K)\) in place of Lemma~\ref{l:color},
+with \(P\) in place of \(p\). For positions
+\(t_0,\ldots,t_{K-1}\) in increasing order use the test of
+page 4 separately on \(t_0,t_j\) for all \(1\le j<K\).
+A pair accepts if all these tests pass.
+A monochromatic entry passes everywhere, and a bad entry is
+accepted by at most one pair, since one nonzero test vector
+already identifies at most one pair.
+
+Write \(\beta_{i,j}\) for the recovered coefficients, with
+\(\beta_{i,0}=0\). On a good entry they give
+\(d_i(t_0)+d_i(t_j)\). With target \(b'\) for \(d_i(t_0)\)
+predict the partner's bits plus \(b'+\beta_{i,j}\) at each
+position. The opposite targets and equal targets give exactly
+the same scores as before. The masks still use only \(t_0\).
+All list, mistake and transfer estimates are unchanged, with
+\(M\) bounded by a fixed polynomial in \(1+\log m\). Therefore
+\eqref{e:size} holds eventually and gives a finite \(C_K\).
+
+If no witness exists, the disjoint-team argument on page 2
+with \(2^K\) words gives the first alternative. The alternatives
+are incompatible by taking \(K=2\) and \(n\) large. This proves
+both theorems.
+\end{document}

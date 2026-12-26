@@ -1,0 +1,175 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.08in,right=1.08in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Consecutive thresholds in the two-guess binary hat game},pdfsubject={A forcing construction for prescribed finite runs}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Consecutive thresholds with two guesses}
+\fancyhead[R]{\small\sffamily\color{quiet}Working draft\quad 26 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\Qp}{\mathcal Q}
+\allowdisplaybreaks[2]
+\raggedbottom
+\emergencystretch=2em
+\setcounter{tocdepth}{1}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad WORKING DRAFT\hfill 26 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Consecutive thresholds with two guesses\par}
+\vspace{6pt}
+\noindent{\large\color{quiet}A forcing construction for countable binary stacks\par}
+\medskip
+\noindent
+We study a simultaneous game in which each player sees the other
+binary stacks and predicts two distinct positions of the unseen
+stack. A player scores if both predictions are correct. The question
+is whether the minimum team sizes for successive score thresholds
+can be consecutive for arbitrarily long prescribed finite runs.
+The argument combines finite rules on labeled lists, estimates
+for two-bit tests on overlapping groups of private variables,
+and a finite-support forcing iteration. The construction gives
+a ccc extension for each prescribed finite run length. A
+refinement leaves at most one flat step in the specified
+interval of team sizes.
+\section{The two endpoints}
+
+Let $G(n)$ be the largest integer score guaranteed by an $n$-player
+strategy. Each stack is a member of $2^\omega$. A player's
+strategy maps the ordered tuple of all other stacks to two
+distinct indices in $\omega$ and a bit at each index. There is
+no regularity condition on these functions. Put
+\[
+               M_2(w)=\min\{n:G(n)\ge w\}.
+\]
+This is finite, since groups of four players can always earn one
+point by assigning the four possible total parity vectors at two
+fixed positions.
+
+\begin{theorem}\label{thm:k2main}
+For each prescribed finite $R\ge1$, there is a ccc forcing
+extension in which, for some positive $u,n$,
+\[
+                  M_2(u+j)=n+j\qquad(0\le j\le R).
+\]
+\end{theorem}
+We work over a ground model of ZFC. The parameters of the forcing
+are allowed to depend on $R$. Fix $m=5(R+1)+2$. Choose $q$
+sufficiently large after all auxiliary constants have been fixed
+and set
+\[
+       d=4q+2,\qquad w=q+m-2 .
+\]
+The two estimates to prove in the same extension are
+\[
+                     G(d)=q,\qquad G(d+m+2)\ge w .
+\]
+Their implication for the thresholds is given in
+Section~\ref{sec:k2finish}. The main argument uses one common
+hidden parity bit and permits four flat steps. An independent
+refinement of the endpoint in Appendix~\ref{sec:k2-strong-endpoint}
+uses several such bits. For each fixed $m$ and all sufficiently
+large $q$ it gives an extension satisfying
+\[
+               G(4q+3)=q,\qquad G(4q+m+4)\ge q+m.
+\]
+The extension in this last assertion may depend on both integers.
+Corollary~\ref{cor:k2-alternatives} locates a run starting at
+one of two specified thresholds and determines every threshold
+through $q+1$ in the same extension.
+
+\paragraph{Plan.}
+The upper strategy is built in finite tables. In their amalgamation
+three seats are reserved as witnesses. Each of the remaining
+$4q+m$ seats has a tag consisting of a subset of $d$ labels.
+There are two public distinguished labels. This is a finite
+problem with partial information. On the other side we test a
+proposed strategy for $d$ players on specially chosen stacks.
+Here the labels themselves index the players. We separate these
+two uses by calling a seat in the finite table an \emph{actor}.
+A rule must perform well for all table entries while keeping
+the average score of the test players below the next integer.
+
+The finite rules use ordinary guesses and operations on two or
+more matched columns. An operation has a public center of labels,
+including the two distinguished labels, and a public purpose.
+At each label there will be a finite auxiliary value called a mask,
+common to all occurrences. The masks at the center are part of
+the index of the operation. The first column of the operation
+gives a bit at every actor whose tag is contained in the center
+together with at most one further label. Its later columns agree
+with that first bit on tags in the center. At a tag with one
+further label, agreement is required on a grant, to be specified.
+The rule predicts the same bit in the first and chosen later
+column. In a common list, a target for the total parity of first
+bits therefore gives one correct guess whenever that parity
+holds and the agreement is required. We count only these credits.
+We check the information needed for these actions below and
+prove the existence of the columns inside the forcing argument
+in Section~\ref{sec:lift-two}.
+
+\paragraph{The common reduction.}
+Delete the two public labels from all tags. Scan in public
+seat order, discarding an actor when it contributes at least
+three as yet uncovered labels and then covering all its
+labels. Let $a$ actors cover $2a+r$ labels, with
+$r\ge a$. The remaining actor and label counts are respectively
+$4q+m-a$ and $4q-2a-r$. Each remaining tag now has size at most
+two. On blanking any one remaining actor the whole preliminary
+sequence is unchanged, since omitting a rejected position
+does not change the covered labels at its step. Thus this
+sequence, including the masks on the
+discarded labels, is public to the remaining actors. Include
+all these labels in the center of every subsequent operation.
+For the earlier discarded actors no credit is needed.
+
+Scan the new list in public order, matching an actor if it
+adds two uncovered labels and then covering them. There are $b$
+matches, of which $b_j$ have $j$ private labels, for $0\le j\le2$.
+A label is private when it occurs at exactly one actor. The
+unmatched actors, called survivors, have at most one label
+outside the matched set. Of these let $S$ be the actors with
+one private label, and $F$ the others. Put $s=|S|$, $f=|F|$.
+Let $h$ count missing labels, $c$ repeated labels outside the
+matched set and $e$ all repeated labels. Counting labels and
+actors gives
+\[
+ \begin{gathered}
+        2b+s+c=4q-2a-r-h,\qquad e=2b_0+b_1+c,\\
+        f-b=m+a+r+h+c,\qquad
+        f/2+s/4=q+m/2+(r+h+c)/4 .
+ \end{gathered}
+\]
+A survivor always sees the true matching on blanking itself.
+Consequently a center which also includes all matched labels
+is common to the survivors. An actor whose actual tag is hidden
+from itself simply runs the rule for its visible list. Whenever
+we credit an action we verify that the relevant data are visible
+and the operation agrees with the one used for those credits.
+Unused guesses may be arbitrary.
+
+\paragraph{Conventions for the finite lemmas.}
+The letters for thresholds and probability parameters in individual
+lemmas are local. In Section~\ref{sec:coding-nominations} the two
+discard stages are combined, so its $b$ means $a+b$ above, its
+$a$ means $r$, and its $t$ means $s$. In the later matching
+lemmas we return to the displayed counts. The public order of
+actors is always the order induced after the stated deletions.
+Sums of bits are in $\mathbb F_2$. We switch between bits and
+signs by $x\mapsto(-1)^x$, using grant for sign $+1$.
+
+\clearpage
+\tableofcontents
+\clearpage
+

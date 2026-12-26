@@ -1,0 +1,150 @@
+\section{Why three players cannot do it}\label{sec:three}
+
+\begin{theorem}\label{thm:three}
+In \(\ZFC\), three players guessing \(m\ge 3\) hats cannot guarantee
+even one success on any set \(K\) with \(|K|\ge m\).
+\end{theorem}
+
+Thus four is the least number of players for which the positive
+argument under CH can work when \(m=3\). The difficulty with averaging
+over all three stacks is that the strategies may be nonmeasurable.
+We will complement two of the stacks independently. This leaves a
+problem about a cover by closed sets in the third stack.
+
+Give \(2^L\) its product topology. For a partial assignment \(p\) of
+bits on \(L\), write \([p]\) for the set of all its extensions in
+\(2^L\). Every clopen set depends on finitely many coordinates, by
+compactness. Write \(\mu\) for its probability under independent fair
+bits. We will only need probabilities of more general Borel sets on
+countable products.
+
+\begin{lemma}\label{lem:three-projection}
+Let \(\kappa\) be infinite. Suppose that at most \(\kappa\) closed sets
+\(C_t\subseteq 2^L\) cover a clopen set \(B\). There is a set
+\(S\subseteq L\) of size at most \(\kappa\), containing a support of
+\(B\), such that the closed sets
+\[
+             C'_t=\{y\in 2^S:[y]\subseteq C_t\}
+\]
+cover the projection of \(B\) onto \(2^S\).
+\end{lemma}
+
+\begin{proof}
+Start with a finite support \(S_0\) of \(B\). Given \(S_j\), for every
+\(t\) and every finite assignment \(p\) on coordinates in \(S_j\),
+consider all nonempty finite assignments \(q\) on coordinates outside
+\(S_j\) such that \([p\cup q]\cap C_t=\varnothing\). Choose a maximal
+subfamily with pairwise disjoint domains. If this subfamily has size
+at most \(\kappa\), include all its domains in \(S_{j+1}\).
+Also include \(S_j\). There are at most \(\kappa\) choices of \(t,p\)
+at each stage, so \(S=\bigcup_{j<\omega}S_j\) has size at most \(\kappa\).
+
+Suppose \(y\) in the projection of \(B\) belongs to none of the \(C'_t\).
+For each \(t\), some extension of \(y\) is outside \(C_t\). By closedness
+there is a finite witness \(p\cup q\) to this, with \(p\subseteq y\)
+and \(\dom q\) disjoint from \(S\). If \(q\) is empty, every extension
+of \(y\) already avoids \(C_t\). Otherwise take \(j\) with
+\(\dom p\subseteq S_j\). The maximal subfamily for \(t,p\) at this
+stage must have size greater than \(\kappa\). If its domains had been
+included in \(S\), the assignment \(q\) would contradict maximality.
+
+Going through the indices \(t\), choose a member of each required large
+subfamily avoiding \(S\) and all previously used coordinates. At most
+\(\kappa\) coordinates are forbidden, so pairwise disjointness makes
+this possible. The assignments together with \(y\) extend to a point
+of \(B\) outside every \(C_t\), a contradiction. Finally \(C'_t\) is
+closed, being the intersection of the closed sections of \(C_t\)
+obtained by fixing the coordinates outside \(S\).
+\end{proof}
+
+Call a test on \(X=2^K\) a set of stacks whose bits on a specified
+\(m\)-element set agree with a specified word or its bitwise complement.
+Each test has probability \(q=2^{1-m}\).
+
+\begin{lemma}\label{lem:three-average}
+Let \(m\ge 2\), let \(F_t\) for \(t\in I\) be distinct tests on \(X\),
+and let closed sets \(C_t\) in \(Y=2^L\) cover a clopen set \(B\).
+Suppose for every \(x\in X\) there is a clopen \(E\subseteq Y\) with
+\[
+       \mu(E\cap B)\le d,\qquad
+       \bigcup_{\{t\in I\,:\,x\notin F_t\}}(C_t\cap B)\subseteq E.
+\]
+Then \((1-q)\mu(B)\le d\).
+\end{lemma}
+
+\begin{proof}
+Induct on \(|I|\). First apply Lemma~\ref{lem:three-projection} with
+\(\kappa=\max(\aleph_0,|I|)\). Replace \(Y\) by \(2^S\), the sets
+\(C_t\) by \(C'_t\), and \(B\) by its projection. Each witness \(E\)
+can be replaced by \(\{y\in 2^S:[y]\subseteq E\}\). This set is
+clopen by finite dependence, and pulling it back gives a subset of
+\(E\), so the cost does not increase. The required inclusions still
+hold since \(B\) contains each fiber it meets. Thus we may assume
+\(|L|\le\kappa\).
+
+For finite or countable \(I\), partition \(B\) into Borel cells by
+the first covering index in an enumeration. Let \(b_t\) be their
+probabilities. For each \(x\), the sum of \(b_t\) over failed tests
+is at most \(d\). Averaging any finite subsum over its finitely many
+bits gives \((1-q)\sum b_t\le d\) for that subsum. Taking the supremum
+proves the claim.
+
+Now suppose \(\kappa=|I|\) is uncountable. For each clopen \(E\) of
+cost at most \(d\) put
+\[
+                  N_E=\{t\in I:C_t\cap B\not\subseteq E\}.
+\]
+Call \(E\) small if \(|N_E|<\kappa\). We claim that every assignment
+of fewer than \(\kappa\) bits in \(X\) extends to a stack for which
+only small witnesses are possible. Enumerate all nonsmall candidates
+in length at most \(\kappa\), using finite dependence. At the step for
+\(E\), choose \(t\in N_E\) whose test uses a fresh coordinate. Fewer
+than \(\kappa\) distinct tests lie entirely on the coordinates used
+so far, since each step adds only finitely many coordinates. This
+remains true for singular \(\kappa\). Fill the other bits of the test
+first. Since \(m\ge 2\), at most one value of the fresh bit passes the
+test. Make it fail. This excludes \(E\), proving the claim.
+
+In particular small witnesses exist. Given \(\epsilon>0\), choose
+finitely many small \(E_j\) so that
+\(R=B\cap\bigcap_j E_j\) has probability \(r\) within \(\epsilon\)
+of the infimum over such finite intersections. Every small \(E\)
+then satisfies \(\mu(R\setminus E)\le\epsilon\). The closed sets with
+indices in \(I'=\bigcup_j N_{E_j}\) cover \(B'=B\setminus R\), and
+\(|I'|<\kappa\). Given any \(x\), keep its bits on all the tests in
+\(I'\) and extend by the claim. A witness for this extension is small
+and handles all the failed tests in \(I'\) for the original \(x\).
+Its cost on \(B'\) is at most \(d-r+\epsilon\). Induction gives
+\[
+          (1-q)(\mu(B)-r)\le d-r+\epsilon,
+          \qquad (1-q)\mu(B)\le d-qr+\epsilon\le d+\epsilon.
+\]
+Let \(\epsilon\) decrease to zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:three}]
+Suppose a strategy wins on every deal. Denote the stacks by \(a,x,y\)
+and fix \(a\). For each \(x\), consider the four combinations obtained
+by independently complementing \(a\) and \(x\). The third player makes
+four fixed announcements on these visible pairs. The union \(E_x\) of
+their success cylinders in \(y\) is clopen of probability at most
+\(4\cdot 2^{-m}\).
+
+For \(y\notin E_x\), the first two players must cover all four
+combinations. Each can cover at most two, since flipping one's own
+stack leaves the announcement unchanged. Thus the second player
+succeeds twice, once for each choice of the first stack. In particular
+with \(a\) unflipped the second player's announcement on seeing \(a,y\)
+must be correct for either \(x\) or its complement. This says that
+\(x\) passes the test determined by that announcement.
+
+Index the distinct resulting tests by \(t\), and let \(C_t\) be the
+closure of the set of \(y\)'s giving test \(F_t\). These closed sets
+cover \(2^K\). If \(x\notin F_t\), the entire set \(C_t\) lies in
+\(E_x\) by closedness of \(E_x\). Lemma~\ref{lem:three-average} with
+\(B=2^K\) gives
+\[
+                      1-2^{1-m}\le 4\cdot 2^{-m}.
+\]
+This would imply \(2^m\le 6\), contrary to \(m\ge 3\).
+\end{proof}

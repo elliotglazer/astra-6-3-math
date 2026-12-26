@@ -1,0 +1,85 @@
+% Optional continuation of run_transfer_new_matching.tex.
+\section{Nesting and the scope of the matching argument}
+
+\paragraph{A fixed number of levels.}
+At the next use of Theorem~\ref{t:private-two}, take as the
+designated independent signs the ideal independent source signs
+of earlier batches. Keep their full actual histories as the
+additional finite data in the independent blocks. The new color
+may depend on those actual histories. Suppose a bit from an
+input block has already been approximated by a signed monomial
+of degree at most $r$ in its source signs, with error at most
+$\delta_0$. This discrepancy is an event of one input block.
+If the marginal error in the new matching is $\epsilon$, its
+probability after matching is at most $\delta_0+\epsilon$,
+since each block is wholly in one of the two intervals.
+Coupling each source sign to its new ideal representative with
+error at most $\delta_1$ now gives an error of at most
+\[
+                           \delta_0+\epsilon+r\delta_1 .
+\]
+The identification of paired signs is injective on each
+interval separately. Hence if within either interval the formal
+monomials for different positions are distinct and nonconstant,
+that remains true after identification within the interval.
+Multiply the second interval by a fresh independent hidden sign
+in both actual and ideal rows. Then every product across the
+two intervals contains this new sign. The degree per position
+has increased by at most one, and the new monomials are again
+distinct and nonconstant.
+
+This proves the probabilistic conclusion by induction for any
+fixed finite depth, provided the input blocks are independent,
+the color at each step uses a single private row, and the
+hidden multiplier at each new level is fresh. To retain a
+shared earlier multiplier across several input blocks, one
+can instead hold that multiplier outside the blocks. Include
+the colors for both its values in the common finite palette,
+provided the same independent block data supply both versions.
+Run the argument conditional on each value and use a new
+independent multiplier at the next level. This is a statement
+about the sampling law. Any application must separately verify
+which actual records are allowed to be complemented.
+
+\paragraph{An obstruction when two private rows occur together.}
+There is no general extension allowing arbitrary color functions
+on two private rows while requiring the two output laws to be
+independent of one another and retaining the two-interval
+marginal conclusion of Theorem~\ref{t:private-two}.
+
+Indeed, choose increasing positive block lengths $b_j$ with
+$b_j>20\sum_{i<j} b_i$, and all $b_j$ sufficiently large.
+The inputs in each row are independent fair words of these
+lengths. For each $j$ take a coloring of the complete bipartite
+graph on two copies of $\{0,1\}^{b_j}$ in two colors with no
+monochromatic rectangle having both sides of size
+$t_j=\lceil 2^{b_j/2}\rceil$. Such a coloring exists by
+independent sampling, because
+\[
+                2\binom{2^{b_j}}{t_j}^{\!2} 2^{-t_j^2}<1 .
+\]
+Use this coloring on the two words of block $j$ as $c_j$.
+
+If $c_n=c_m$ holds everywhere on the product of the two row
+supports, condition each row on its earlier word of block $n$.
+On each pair of positive-probability conditioning events, the
+two conditional supports of the block-$m$ words form a
+monochromatic rectangle. If each block-$m$ word marginal has
+total variation at most $1/4$ from fair, then its support has
+at least $(3/4)2^{b_m}$ elements. Some conditioning word at
+each row therefore leaves at least
+$(3/4)2^{b_m-b_n}>t_m$ elements in that support. Independence
+permits both conditioning choices simultaneously, a contradiction.
+
+Even the coordinatewise coupling conclusion alone would be
+impossible here. A word $Z$ coupled to a uniformly random
+$b_m$-bit word $Y$ with per-coordinate mismatch probability
+at most $1/32$ has base-two entropy at least
+$b_m(1-h_2(1/32))$, where $h_2$ is binary entropy. Indeed
+$Y$ can be reconstructed from $Z$ and the mismatch vector,
+whose entropy is at most $b_m h_2(1/32)$ by subadditivity.
+This again forces a support of size more than $2^{b_n}t_m$.
+Literal duplicate identifications across intervals do not
+affect the argument, since the ideal word of the later block
+is internally uniform. Thus the one-private-row hypothesis
+cannot simply be dropped.

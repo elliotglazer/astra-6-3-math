@@ -1,0 +1,63 @@
+\begin{lemma}[Free labels]\label{lem:free}
+Let \(\gamma\) be infinite. On a set of at least \(\gamma^{+(r+1)}\)
+labels, assign to each \(r\)-element subset at most \(\gamma\) forbidden
+labels. There are \(r+1\) labels such that none is forbidden by the other
+\(r\).
+\end{lemma}
+\begin{proof}
+For \(r=0\) choose one label outside the given set. Otherwise take a subset
+of size \(\gamma^{+r}\) and a point outside it and all forbidden sets from
+its \(r\)-subsets. Apply induction in the subset to the rule adjoining
+that point to each input. For finitely many ordered rules one may unite
+the forbidden sets over all orders and rules.
+\end{proof}
+
+In both transfers a contrary condition fixes a list length \(l>0\).
+Choose a finite integer \(N\) so large that
+\begin{equation}\label{eq:margin}
+               nm/N<1/(l\,2^m).
+\end{equation}
+Every score belongs to \((1/l)\mathbb Z\). The least possible score
+strictly above \(c=n/2^m\) is at least \(c+1/(l\,2^m)\). Thus an average
+at most \(c+nm/N\) suffices to find one deal of score at most \(c\).
+
+\begin{lemma}[First family]\label{lem:initial}
+For an infinite cardinal \(T_0\ge\aleph_n\), forcing with
+\(\Fn_{<\omega}(T_0,2)\) gives a family on \(T_0\) of size at most
+\(\aleph_n\) having \(\good\).
+\end{lemma}
+\begin{proof}
+Fix \(\aleph_n\) disjoint copies of \(T_0\) in \(T_0\). Use the generic
+bits on each copy as one candidate stack. Suppose a condition forces a
+contrary list and discard labels touched by that condition. For each
+ordered tuple of distinct visible labels and each possible missing seat,
+read all announcements on maximal antichains. The forcing is ccc, so
+only countably many copies are touched for each tuple. Lemma~\ref{lem:free}
+with \(r=n-1,\gamma=\aleph_0\) gives one label per seat such that each
+output name on these stacks is supported off the missing seat's copy.
+Indeed an antichain lying in the subproduct on the remaining coordinates
+is maximal there below the original condition, and it reads the same name
+in the whole product.
+
+Give each seat a mask in \(N=\{0,\ldots,N-1\}\). Assign a fresh fair bit
+to every new position on a chosen copy, with a fixed overwrite allowed for
+one value of the mask of that seat. Outside the chosen copies make common
+fixed assignments. Visit the finitely many mask tuples \(z\in N^n\) in
+turn. At a tuple, run through all settings of the fair bits introduced in
+earlier rounds. For each such setting extend to decide every announcement,
+keeping all new assignments on fresh positions for subsequent settings in
+this round. New positions on copy \(j\) in this round receive those fixed
+bits as overwrites for mask \(z_j\), and independent fair bits for all other
+masks. These choices realize the decisions made for this tuple. They only
+extend the partial conditions already used at earlier tuples. After the
+last round give every as yet untouched position mentioned by any decision
+a fair bit without overwrite.
+
+Now sample the masks and fair bits independently and uniformly. Given the
+data of the other copies, each announcement for the missing seat is fixed.
+The finite deciding conditions agree off its copy in this comparison.
+At most \(m\) masks overwrite any queried bit, and otherwise the \(m\)
+queried bits are independent and fair. Thus the expected score is at most
+\(c+nm/N\). By \eqref{eq:margin} one of our finite conditions contradicts
+the original condition. The only probability space used here is finite.
+\end{proof}

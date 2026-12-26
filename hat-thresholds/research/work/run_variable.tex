@@ -1,0 +1,245 @@
+\section{A polynomial guess bound for a prescribed run}
+
+The construction in \emph{Consecutive thresholds in the hat game}
+can be run with
+\[
+ m=r+1\ge2,\qquad \ell=\lceil\log_2(2m)\rceil,\qquad
+ D=2^{16}m^2\ell,\qquad d=2^D .
+\]
+In one ccc extension (depending on \(r\)) the result is
+\[
+ M(K,j)=d+1+j\qquad
+ (1\le j\le m,\quad K\ge 2^{97}m^6\ell^3).
+\]
+The proof replaces the tournament and the request lemma of
+Section 1 of that note. Sections 2 onward only need the changes
+specified at the end. The larger team size pays for the smaller
+guess count.
+
+\subsection{States}
+
+Retain \(A=2m\), \(I=[d]\), \(N=d+m\), the missing sets
+\(\mathcal M=[I]^{\le r}\), \(g=|\mathcal M|\), the addresses
+\(Y=\{0,1\}^8\), and the original random marking of
+\((A-1)\)-sets of seats. Thus each such set is unmarked with
+probability at least \(3/32\), while every \(A\)-set has at
+least \(m\) marked deletions. Put
+\[
+ c=2^{22}mD=2^{38}m^3\ell,\qquad p=c/d,\qquad
+ t=16c,\qquad B=256mt\ell,\qquad s=16B/D,
+ \qquad \eta=\frac{1}{256s},\qquad \pi=2^{-B-2}.
+\]
+Take \(V_M=I\setminus M\) for every \(M\in\mathcal M\).
+Independently for every pair \(M,i\) with \(i\in V_M\), choose
+inactivity with probability \(1-p\) and each of the 256 active
+states with probability \(p/256\). The active state specifies
+the forbidden address \(b_{M,i}\). Write \(C_M\) for the set
+of active labels at \(M\). Its cardinality may vary.
+The product law is denoted by \(\mu\).
+
+A request \((M,y)\) from \(i\in V_M\) succeeds when
+\(i\in C_M\) and \(b_{M,i}\ne y\).
+Call \(M\) heavy when some forbidden address occurs at least
+\(c/64\) times there. For each \(U\subseteq I\) of size at
+most \(m\), fix a bit \(\chi(U)\) and a marking \(D_U\)
+as in the earlier note. Admissibility requires the two
+original properties
+\begin{align*}
+ \#\{i\in C_M:\ \chi(M\cup\{i\})=a,\quad
+       D_{M\cup\{i\}}(F)=0\}&\ge c/48,\\
+ \#\{i\in C_M:\ M\cup\{i\}\in\mathcal M\text{ is heavy}\}
+       &\le c/256
+\end{align*}
+for each \(M\), bit \(a\), and \((A-1)\)-set \(F\).
+Here \(D_U(F)=0\) means unmarked.
+
+Choose the bits and markings so that with probability at
+least \(15/16\) all the following initial requirements hold:
+every first count is at least \(c/32\), every \(|C_M|\le 2c\),
+and no group is heavy. Indeed, take independent fair bits and
+independent markings for the different \(U\). Each first count
+has independent summands and mean at least
+\((1-r/d)3c/64\ge 9c/200\). Its lower tail at \(c/32\)
+is at most \(e^{-c/1000}\). The active count has mean at most
+\(c\), and an address count at most \(c/256\), so their upper
+tails at the indicated bounds are each at most \(e^{-c/1000}\)
+by the binomial bounds. There are at most
+\(g(2N^{2m-1}+257)\) tests. The union bound is below \(1/16\),
+using \(N\le2d\), \(g\le(2d)^r\), and \(c=2^{22}mD\).
+Average over the bits and markings to fix them.
+
+\begin{lemma}
+At label \(i\), assign nonnegative weights of total at most
+one to the allowed requests as a function of the states at all
+groups \(U\) containing \(i\). With \(\mu\)-probability
+at least \(\pi\) the vector is admissible and each label either
+has a failing request of weight at least \(\eta\), or has
+total weight less than \(1/2\) on groups in which it is active.
+\end{lemma}
+\begin{proof}
+At each label with a group of weight at least \(1/s\),
+designate a most heavily weighted address in one such group,
+using fixed tie rules. Its weight is at least \(\eta\).
+A label with no such group designates nothing.
+An error is a successful designation. The expected number
+of errors is at most \(dp=c\), since each label sees none
+of its eligible groups. Start only on initial vectors meeting
+the preceding requirements and having at most \(4c\) errors.
+Their measure is at least \(11/16\).
+
+\paragraph{Repairing an error.}
+Take the first current error in label order, say
+the request of \(i\) at group \(M\). Recompute all
+designations after each operation. A group becomes protected
+as soon as \(c/256\) erasures have been made there and stays
+protected. Let \(S\) be the union of the currently protected
+groups. Use one of the following operations.
+\begin{itemize}
+\item If \(M\) is unprotected or \(i\in S\), erase the
+activity of \(i\) at \(M\).
+\item Otherwise change just \(b_{M,i}\) to the designated
+address, leaving the label active.
+\end{itemize}
+Stop at zero errors or at \(t\) erasures. Each operation at
+\(M\) leaves the requester's view unchanged and corrects its
+error. Only the labels in \(M\) can have changes in their views.
+Since only the requester can change the status or address of
+its own cell, it has no further error until its view changes.
+
+For each operation take as its parent the last previous
+operation whose group contained its requester. When there
+is none, the requester was an initial error, and it has
+not been repaired previously. Thus there are at most \(4c\)
+roots. An operation has at most \(r\) children, one per label
+in its group. An address change cannot have an address change
+as a child, since everyone in its group is now permanently in
+\(S\). It follows that after \(k\le t\) erasures there have
+been at most \(4c+rk\) address changes. In particular the
+algorithm terminates within \(L=(m+1)t\) operations.
+
+There are at most \(H=t/(c/256)=4096\) protected groups.
+Write \(S_*\) for their final union. Then \(|S_*|\le Hr\le c/256\).
+After a group becomes protected it can lose at most another
+\(|S_*|\) labels. Every first count therefore stays at least
+\(c/32-c/128>c/48\). Only protected groups can become heavy,
+and \(H\le c/256\), giving the second admissibility bound too.
+This argument includes histories stopped at the erasure limit.
+
+\paragraph{A reversible record.}
+Fix an output vector and a history ending there. An erasure
+is called stable if there is no later operation at a group
+containing its requester. Otherwise call it unstable. For a
+stable erasure the group of its designation can be computed
+from the output once its requester is known.
+
+Record the list of protected groups padded to \(H\) entries
+and a chronological log padded to \(L\) entries. Keep the
+old address at every operation. Encode the operations as
+follows.
+\begin{enumerate}
+\item For an address change, give the protected group by
+its index in the list and the requester by its index in
+\(C_M^{\mathrm{out}}\cup S_*\). This set has size at most
+\(3c\), since the cell was active then and any later erasure
+there has requester in \(S_*\).
+\item For an unstable erasure, give a pointer to a later
+operation and the position of the requester in that
+operation's group, in increasing order.
+\item For a stable erasure whose parent is a stable erasure,
+give a pointer to that parent and the position of the
+requester in its group. For a stable erasure whose parent
+is an address change, give the requester by its index in
+\(S_*\).
+\item For any other stable erasure, give its requester
+directly in \([d]\). These cases are roots and children of
+unstable erasures.
+\end{enumerate}
+The operation type includes the corresponding subcase.
+First read all stable requesters in chronological order.
+Their groups are computable immediately from the output,
+so all pointers to stable parents can be followed.
+Next undo the log in reverse order. An unstable erasure
+gets its requester from a later group already recovered.
+For any erasure the designation at its requester can be read
+just after the erasure, because the operation itself did not
+affect that view. Restore activity with the old address in
+the specified group. Address changes are undone directly.
+Thus the output and log recover the input uniquely.
+
+If there were \(k\) erasures, \(u\) of them unstable,
+and \(a\) directly named requesters, then
+\[
+        a\le4c+ru,\qquad a+u\le k,\qquad
+        a\le k-\frac{k-4c}{m}.
+\]
+In the last inequality add the first bound to \(r\) times
+the second. Apart from the \(a\) direct names each log entry
+has at most \(2^{24}c^3\) options, including its type,
+padding, old address, and the indices just specified.
+Indeed the index ranges are bounded by \(3Hc\), \(Lr\)
+or \(Hr\), and \(Lr\le16(m+1)rc\le c^3\).
+The ratio of input to output mass is exactly
+\[
+       \left(\frac{p}{256(1-p)}\right)^k\le(c/d)^k .
+\]
+
+The total mass of inputs mapping to a given output is
+therefore at most \(2^B\) times its mass. To see this, first
+specify the padded list and the padded log without the direct
+names, which determine \(a,k\). Sum over at most \(d^a\)
+direct names, using \(d^{a-k}\le1\) and \(c^k\le c^t\).
+The remaining numerical bound is
+\[
+ H\log_2(1+g)+L(24+3\log_2 c)+t\log_2 c\le B .
+\]
+Indeed \(\log_2(1+g)\le 2mD\), \(\log_2 c\le23\ell\),
+\(L\le 3mt/2\), and \(t=2^{26}mD\).
+
+For inputs reaching \(k=t\) an extra factor
+\(d^{-3t/(4m)}\) is available from the bound on \(a\).
+Summing over outputs shows that their total probability is
+at most
+\[
+       2^{B-3Dt/(4m)}<1/16 .
+\]
+Consequently admissible outputs with no errors have total
+measure at least \((10/16)2^{-B}\).
+
+\paragraph{Labels with no designation.}
+Return to the original product law \(\mu\). Conditional on
+the view of such a label, its group weights \(w_M\) satisfy
+\(0\le w_M<1/s\) and \(\sum_M w_M\le1\). Its activity
+indicators \(X_M\) are independent with mean \(p\).
+Writing \(W=\sum_Mw_MX_M\), convexity on \([0,1]\) gives
+\[
+ \mathbb E p^{-s W}
+   =\prod_M\big(1+p(p^{-s w_M}-1)\big)
+   \le \exp\Big(\sum_M s w_M\Big)\le e^s .
+\]
+Thus \(\Pr(W\ge1/2)\le e^s p^{s/2}\le2^{-sD/4}\),
+since \(\log_2 c\le23\ell\) and \(D=2^{16}m^2\ell\).
+The union over labels costs at most \(2^{D-4B}\).
+Subtracting this from \((10/16)2^{-B}\) leaves more
+than \(\pi\). Every remaining designation fails with
+weight at least \(\eta\), as required.
+\end{proof}
+
+\subsection{Substitution in the construction}
+
+In Section 2 take the finitely many possible states on each
+factor with their above product probabilities, followed by
+a uniform edge of that state. The edge selection proof gives
+its factor of two conditionally on every fixed state vector,
+so averaging with the new law is valid. The signs proof of
+Section 3 uses only the two admissibility inequalities and
+\(c/48-c/256-5A-5-m>c/64\). These still hold, including
+with variable active set sizes. The subsequent iteration,
+finite diagrams and independent splitting argument for the
+single run are unchanged. Finally
+\[
+ B=2^{50}m^4\ell^2,\qquad s=2^{38}m^2\ell,\qquad
+ \eta K\ge2B>\log_2(2(d+1)/\pi)
+\]
+for every \(K\ge512sB=2^{97}m^6\ell^3\). This gives
+\(2^{-K}+d\,2^{-\eta K}<\pi/2\), exactly the inequality
+needed to defeat the smaller strategy.

@@ -1,0 +1,181 @@
+% Uses the conditional Walsh energy estimate in run_coding_grid.tex.
+\section{A relative information bound for one shared state}
+
+Fix \(k\ge1\), \(0<\alpha<1\) and \(\epsilon>0\).
+Let \(R=(R_1,\ldots,R_k)\) be independent finite fair binary
+rows of arbitrary lengths. A centered test at \(i\) is the
+indicator of a prediction of two distinct bits of \(R_i\),
+minus \(1/4\), or is identically zero. The choice, positions
+and targets are arbitrary functions of all other rows. For
+each \(b\subseteq[d]\) of size at most \(\alpha d\) choose
+one such test \(T_{i,b}\) at each \(i\). Put
+\[
+             F_b=\sum_{i=1}^k(T_{i,b}-T_{i,\varnothing}).
+\]
+Thus \(F_\varnothing=0\), \(|F_b|\le k\), and
+\({\mathbb E}F_b=0\). An incoming set \(A(R)\subseteq[d]\)
+can depend arbitrarily on \emph{all} the rows.
+
+\begin{theorem}\label{thm:relative-list}
+For all sufficiently large \(d\), depending only on
+\(k,\alpha,\epsilon\), if \(|A(R)|\le\alpha d\) then
+\[
+       {\mathbb E}\min_{\substack{b\supseteq A(R)\\ |b|\le\alpha d}}
+                      F_b(R)\ \le\ \epsilon\,{\mathbb E}|A(R)|.
+\]
+There is no bound on the lengths of the rows, and the estimate
+applies even when the incoming set is almost always empty.
+\end{theorem}
+
+\begin{proof}
+Put \(L=\lceil2k/\epsilon\rceil\). We first prove the stronger
+bound \(\epsilon\Pr(A\ne\varnothing)\) when \(|A|\le L\).
+It is enough to prove this for any real-valued demand \(g\)
+bounded above by every \(F_b\) with \(b\supseteq A\). We may
+replace \(g\) by \(\max\{g,-k\}\). For the general case make
+the incoming set empty when its size exceeds \(L\), subtracting
+\(2k\) from the original demand on this event. The modified demand
+satisfies the required pointwise inequalities even there. Adding
+back \(2k\Pr(|A|>L)\) gives the claimed result.
+
+Write \(E=\{A\ne\varnothing\}\), \(p=\Pr(E)\). Assume
+\({\mathbb E}g>0\), since otherwise there is nothing to prove.
+The demand is nonpositive off \(E\). In particular \(p>0\)
+and \({\mathbb E}g_-\le kp\). On the complement of \(E\)
+we have \(F_b\ge g\) for all \(b\). The zero mean now implies
+\[
+   \|F_b\|_1=2{\mathbb E}(F_b)_-\le4kp,\qquad
+   \|F_b\|_2\le2k\sqrt p .
+   \tag{3}
+\]
+
+\paragraph{Regions determined by some rows.}
+Use positive thresholds \(\tau_0<\cdots<\tau_k=1\)
+to be chosen from the top down. For \(S\subseteq[k]\)
+set
+\[
+ D_S=\{\Pr(E\mid R_S)\ge\tau_{|S|}\},\qquad
+ C_S=D_S\setminus\bigcup_{U\subsetneq S}D_U .
+\]
+The sets \(C_S\) cover \(E\), since \(D_{[k]}=E\).
+For \(j=|S|\), \(C_S\) depends only on \(R_S\) and has
+measure at most \(p/\tau_j\). On every line varying one
+row \(i\in S\) its density is at most
+\(\zeta_j=\tau_{j-1}/\tau_j\), by Markov's inequality
+conditional on \(R_{S\setminus\{i\}}\).
+
+Comparable distinct sets of indices give disjoint regions.
+For incomparable \(S,U\) with \(|S|\le |U|\), use a row of
+\(S\setminus U\) to obtain
+\[
+         \Pr(C_S\cap C_U)\le\zeta_{|S|}p/\tau_{|U|}.
+         \tag{4}
+\]
+We can therefore bound \({\mathbb E}g\) from above by
+\(\sum_S{\mathbb E}[\mathbf1_{C_S}g]\) plus \(k\) times the
+sum of (4) over incomparable pairs. This follows from
+\(g\le0\) off the union and \(g\ge-k\) on overlaps.
+
+\paragraph{Removing the tests on the fixed rows.}
+Fix \(S\) with \(|S|=j\). At each \(i\in S\), assign each bit
+position independently and uniformly to one of four classes.
+For \(u_i\subseteq\{1,2,3\}\) flip the bits of the classes in
+\(u_i\), leaving the fourth class untouched. Write \(R^u\)
+for the resulting rows, where \(u=(u_i)_{i\in S}\). The
+empty tuple of flips is denoted by 0 and \(|u|=\sum_i|u_i|\).
+For every fixed \(b\),
+\[
+ \sum_{u}(-1)^{|u|}F_b(R^u)
+     =\sum_u(-1)^{|u|}\sum_{i\notin S}
+           (T_{i,b}(R^u)-T_{i,\varnothing}(R^u)).
+     \tag{5}
+\]
+Indeed at fixed other rows each test at \(i\in S\) ignores
+at least one of the three class flips on its row. The identity
+is pointwise, so we may choose \(b\) after seeing the original
+rows and then use the \emph{same} \(b\) in every term.
+
+If \(u\ne0\), one row \(i\in S\) is independently flipped
+in each position with probability \(1/4,1/2\) or \(3/4\).
+Consequently
+\[
+ {\mathbb E}\big[\mathbf1_{C_S}(R)|F_b(R^u)|\big]
+     \le 2kp\,\zeta_j^{1/4}/\sqrt{\tau_j}.
+     \tag{6}
+\]
+To see this let \(T_\rho\) average independent flips with
+probability \((1-\rho)/2\) in one row. For \(|\rho|\le1/2\)
+we have \(\|T_\rho f\|_4\le\|f\|_2\). Indeed, splitting off
+one sign, write \(f=a\pm b\), and let \(A,B\) be the averages
+of \(a,b\) on the remaining signs. Then the mean of
+\((A\pm\rho B)^4\) over that sign is at most
+\((A^2+B^2)^2\). The triangle inequality in \(L^2\) and
+induction give the assertion. By duality
+\(\|T_\rho f\|_2\le\|f\|_{4/3}\). On a line of density
+\(v\le\zeta_j\) the squared norm of the smoothed indicator
+is thus at most \(v^{3/2}\le\zeta_j^{1/2}v\).
+The other rows' averaging operators are contractions in \(L^2\).
+Applying Cauchy--Schwarz with (3) and
+\(\Pr(C_S)\le p/\tau_j\) proves (6).
+
+\paragraph{Choosing one list over a grid.}
+Fix a positive integer \(s\), to depend on \(j\), and put
+\(n=k-j\). Partition \([d]\) into
+\(q=\lceil 2Ls^n/\alpha\rceil\) blocks as equally as possible.
+For \(d\ge q\), the union of any \(Ls^n\) blocks has size
+at most \(\alpha d\). Fix \(R_S\) and the random classes,
+and sample \(s\) independent copies of each of the \(n\) free
+rows. Take \(b\) to be the union of all blocks meeting the
+incoming sets at the \(s^n\) grid tuples, using the original
+rows before any flips. Then \(g\le F_b\) at every such tuple.
+Only \(2^q\) different lists can result, independently of \(d\).
+When \(n=0\) the grid has just one tuple.
+
+For \(n\ge1\), put
+\[
+ D=\sum_{a=0}^{\min(q,L)}\binom qa,\qquad
+ V=36e^2(1+s^{n-1}\log D)^2,\qquad
+ \xi_s=\frac32\sqrt{\log(2V)/s},
+\]
+where the first expression denotes the number of subsets of
+\([q]\) of size at most \(L\). The grid argument of
+Theorem~\ref{thm:grid-list} bounds the absolute expectation
+of the grid average of each \(T_{i,b}(R^u)\), \(i\notin S\),
+by \(\xi_s\). Indeed the messages are precisely the lists of
+blocks met at each grid tuple. The argument uses only that
+the common choice \(b\) is determined by these messages and
+that the tests at a fixed \(b\) are legal on the free rows.
+Neither condition is affected by evaluating the tests on
+\(R^u\) while choosing \(b\) on \(R\). The expectation of
+the term with fixed \(\varnothing\) is zero. For \(n=0\)
+set \(\xi_s=0\). For fixed \(j\), \(\xi_s\to0\) as
+\(s\to\infty\), since \(q=O(s^n)\).
+
+Solve (5) for \(F_b(R)\), average over the grid, and then
+integrate on \(C_S\). This last indicator depends only on the
+fixed rows. For the terms on the left with \(u\ne0\), sum
+the bound (6) over all possible block unions to allow for the
+grid-dependent choice. Each grid tuple has the original marginal
+law. We obtain
+\[
+ {\mathbb E}[\mathbf1_{C_S}g]
+ \le p\left(
+        \frac{8^j n\xi_s}{\tau_j}
+       +(8^j-1)2^q\,\frac{2k\zeta_j^{1/4}}{\sqrt{\tau_j}}
+       \right).
+       \tag{7}
+\]
+Omit the second term when \(j=0\).
+
+\paragraph{Order of the parameters.}
+Start at \(j=k\) with \(\tau_k=1\) and decrease \(j\).
+After \(\tau_j\) is fixed, take \(s=s_j\) large enough to
+make the first coefficient in (7) arbitrarily small, fixing
+\(q=q_j\). If \(j>0\), take \(\tau_{j-1}\) small enough for
+the second coefficient and for every overlap bound (4) with
+smaller index size \(j\). Their other thresholds have already
+been chosen. There are only finitely many terms, so the sum
+of the coefficients including the \(k\)-weighted overlaps can
+be made at most \(\epsilon\). Taking \(d\ge\max_jq_j\)
+finishes the proof.
+\end{proof}

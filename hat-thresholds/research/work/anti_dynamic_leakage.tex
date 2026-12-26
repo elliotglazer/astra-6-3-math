@@ -1,0 +1,1371 @@
+% Requires amsmath, amssymb, amsthm and the theorem environment.
+\section{Information bounds for corrections chosen from a shared mask}
+
+There are \(d\) actors with independent finite fair binary rows
+\(R=(R_j)_{j\in[d]}\). A mask \(V\subseteq[d]\), \(|V|\le2\),
+has one bit for each address \(i\in[d]\). Its viewers are the
+members of \(V\). Write \(X\) for the raw masks and \(Y\) for the
+corrected masks. The score \(T_j\) is a centered two-bit test at \(j\).
+Its positions and prediction can depend on \(R_{-j}\) and every
+corrected mask containing \(j\). It can also be identically zero
+on any specified view. The positions tested in a pair are distinct.
+
+\paragraph{Two kinds of insertions.}
+Start with independent Bernoulli bits of parameter \(0<\beta<1\).
+An insertion sets a bit to one. Independent coins implement the
+insertion probabilities below, with all insertions combined by union.
+Conditional on the rows, static insertions are independent over
+bits, giving the raw array \(X\).
+
+For \(i\ne j\) let \(W=\{i,j\}\). An additional rule at \(j\)
+can read \(X_W\) and insert \(i\) in \(V\) with
+\(j\in V,\ i\notin V\), with probability
+\[
+             D_{jiV}(R,X_W)\in[0,1].
+\]
+Call \(j\) the direct viewer. If \(V=\{j,k\}\), call \(k\)
+the indirect viewer. A label used as input to such a rule will
+be called a source mask. The rules can use all the rows. At each
+row tuple and each \(j\), suppose at most \(H\) indices \(i\)
+can give a nonzero rule, and for each such \(i\) and each input
+state at most \(B\) labels \(V\) give a nonzero rule.
+In the continuous version one can use majorants
+\[
+      D_{jiV}(R,x)\le \lambda_{ji}(R)\le1,\qquad
+      |\{i:\lambda_{ji}(R)>0\}|\le H .
+\]
+Taking the maximum of the finitely many \(D\)'s suffices.
+
+\begin{theorem}\label{thm:dynamic-mask-information}
+Fix \(\beta,H,B\) and a tolerance \(\epsilon>0\).
+There are continuous additional insertion rules with the properties
+below. They can be used at a fixed point, so the original rules
+and static requests can themselves be functions of the proposed
+raw laws.
+\begin{enumerate}
+\item At \(j\) the additional rules use only a set \(C_j(R_{-j})\)
+of at most \(H/\gamma\) indices, with \(\gamma>0\) depending only
+on the fixed parameters. They use the same format as \(D\), have
+at most \(B/\gamma\) outputs per index and input state, and as
+functions of the input state are independent of \(R_j\).
+Write \(D^+\) for the insertion probabilities after combining
+the original and additional rules.
+\item Choose a sufficiently small \(\sigma>0\) after \(\gamma\).
+Allow arbitrary static requests \(a_{Vi}(R)\in[0,1]\) with
+\[
+        \sum_{V,i}a_{Vi}(R)\le Cd,\qquad
+        \sum_i a_{Vi}(R)\le C \quad\text{for each }V.
+\]
+Here \(C\) can be any fixed constant chosen after \(\sigma\).
+The static insertions include these requests. Their total
+probability at each mask is bounded by a constant depending only
+on the parameters and \(C\), apart from the initial Bernoulli bits.
+\item Suppose that a directed correction into a source mask is
+always redundant, since the addressed raw entry is already one
+almost surely. Count all \(W=\{i,j\}\) with \(i\in C_j\)
+as source masks, whether or not the additional rule is used at
+the given row tuple. Also require
+\[
+ \mathbb E_{X_W}D^+_{jiV}(R,X_W)\le\sigma
+ \quad\text{whenever the addressed raw entry has mean less than one}.
+ \tag{D1}
+\]
+Then
+\[
+                    \sum_j|\mathbb E T_j|\le\epsilon d .
+\]
+One can suppress all directed corrections made by selected
+viewers \(j\), chosen separately at each row tuple. If their set
+is \(J_0(R)\), the right side increases by
+\(\mathbb E|J_0(R)|\). The hypotheses on source masks and (D1)
+refer to the system before this suppression.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{The interface with static requests.}
+Conditions on source masks and (D1) can be enforced by static
+requests of the indicated size. For each \(j\)
+use a list of at most \(H+H/\gamma\) possible applicants covering
+the original and additional rules. There are at most
+\((H+H/\gamma)d\) source masks. At each such label, preinsert
+every possible applicant at its one or two viewers. The same
+argument allows preinsertion whenever an entry might be written
+by both its viewers, provided the number of such pairs is
+\(O(d)\). Indeed each applicant \(i\) is then on lists at
+both viewers, so this last count follows if the undirected graph
+of possible writers has bounded degree. For (D1), preinsert
+whenever the probability on its left is at least \(\sigma\),
+using a ramp from \(\sigma/2\) to \(\sigma\). The total number
+of positive requests is bounded by
+\[
+            2(H+H/\gamma)(B+B/\gamma)d/\sigma.
+\]
+The per-mask bound follows from the two viewer lists.
+For continuous applications, use a wider continuous majorant equal
+to one on the support of each original writer, with a bounded number
+of positive majorants per viewer. The threshold defining \(C_j\)
+below likewise has a wider ramp. This makes preinsertion at source
+masks continuous.
+
+\begin{proof}
+The estimates are uniform in the row lengths.
+We give the static construction first. Its numerical thresholds
+will be chosen last.
+
+\paragraph{Static projections.}
+For a number \(0<t<1/2\), let \(h_t\) be zero up to \(t\),
+one from \(2t\) on, and linear in between. For each raw entry
+\(e=(V,i)\) use the original probability \(a_e\), together
+with
+\[
+ b_e^j=h_{t_0}(\mathbb E_{R_j}a_e)\quad(j\in V),\qquad
+ c_e^{jk}=h_{t_1}(\mathbb E_{R_k} b_e^j)
+                       \quad(j,k\in V,\ j\ne k).
+\]
+The averaging holds all other rows fixed. Both second projections
+are independent of both viewer rows. The sum of these insertion
+probabilities per label is at most
+\(C(1+2/t_0+2/(t_0t_1))\).
+
+Fix \(j\) and \(R_{-j}\), and write \(r=R_j\).
+Consider only the entries visible at \(j\). Incorporate the
+initial bits, \(b_e^j\) and the second projections in an independent
+baseline of means \(p_e\ge\beta\), independent of \(r\).
+The remaining static insertions are two random sets \(H_0,H_1\),
+using respectively \(a_e\) and \(b_e^k\) at the other viewer.
+Omit entries with \(p_e=1\). For each entry
+\[
+          \Pr(e\in H_0)\le2t_0,\qquad
+          \Pr(e\in H_1)\le2t_1.                         \tag{D2}
+\]
+The probabilities include the row and the static coins.
+The expected total sizes, summed over \(j\) and averaged over
+the other rows, are at most \(2Cd\) and \(2Cd/t_0\).
+For this proof only, discard outcomes of the row and the coins
+when \(|H_0|>K_0\) or \(|H_1|>K_1\). Denote the retained event
+by \(G\). By taking \(K_0\) sufficiently large, then \(t_0\)
+small, then \(K_1\) large and \(t_1\) small, the total lost
+probability can be made as small a multiple of \(d\) as desired.
+Below we use the auxiliary set \(H_* = H_0\cup H_1\) on \(G\)
+and \(H_*=\varnothing\) otherwise. Put \(K=K_0+K_1\).
+
+Write \(x\) for the independent baseline at \(j\).
+For a set \(A\) of source indices, \(x_A\) denotes the masks
+\(\{j,i\}\), \(i\in A\). Use \(x_{\rm all}=x\), including
+the singleton at \(j\). Define
+\[
+ Z_e(x)=x_e/p_e-1,\qquad
+ L_A(x_A)=\prod_{e\in H_*:\ e\text{ in }x_A}(1+Z_e(x)).
+\]
+Each \(L_A\) is also a function of \(r\) and the static coins.
+It is the conditional density on those masks after forcing \(H_*\).
+Use a prime for an independent copy of the row and coins.
+The number
+\[
+                 \Delta=\mathbb E\big[\beta^{-|H_*\cap H_*'|}-1\big]
+                                                               \tag{D3}
+\]
+can be made arbitrarily small uniformly at every fixed \(j,R_{-j}\).
+Indeed a common entry from the two first sets has probability
+at most \(2K_0t_0\) after taking the union over entries. The chance
+of any common entry supplied on either side by the second set is
+at most \(4Kt_1\). Thus
+\(\Delta\le2K_0t_0\beta^{-K_0}+4Kt_1\beta^{-K}\).
+
+\paragraph{Two projection estimates.}
+Use \(\chi\) for Walsh characters of the fair row \(r\), and
+write \(\mathbb E_*\) for averaging over \(r\) and its static
+coins. For a nonnegative random variable \(L\), put
+\[
+ w(L)=\left(\sum_{\deg\chi\le8}(\mathbb E_*\chi L)^2\right)^{1/2}.
+\]
+There is an absolute constant \(c\) such that whenever
+\(0\le q\le1\),
+\[
+  \sum_{\deg\chi\le2}(\mathbb E_* \chi L q)^2
+       \le c(\mathbb E_*Lq)^{3/2}w(L)^{1/2}.              \tag{D4}
+\]
+Indeed test a degree-two polynomial \(P\) with \(\|P\|_2=1\).
+Then \(\mathbb E_* LP^4\le w(L)\|P^4\|_2\),
+and the last norm is absolutely bounded.
+Apply H\"older to \(\mathbb E_* LPq\) with exponents four and
+\(4/3\), and square. We use also
+\(\sum_{\deg\chi\le8}(\mathbb E_*\chi q)^2
+\le c'\,(\mathbb E_* q)^{3/2}\), by the same argument.
+For the norm bounds one can use
+\(\|P\|_4\le 3^{m/2}\|P\|_2\) in degree \(m\), applying it
+also to \(P^2\). The inequality follows by separating a sign
+as \(a\pm b\), averaging the fourth powers and using
+\(a^4+6a^2b^2+b^4\le(a^2+3b^2)^2\), followed by induction
+and the triangle inequality in \(L^2\).
+
+The second estimate is
+\[
+  \mathbb E_x
+    \sum_{\deg\chi\le8}
+      |\mathbb E_* \chi(L_{\rm all}-1)|^2 = o(1).          \tag{D5}
+\]
+Here and below \(o(1)\) in a static estimate means arbitrarily
+small in the stated order of the static choices. Expand \(L_{\rm all}\)
+in the orthogonal products \(Z_T=\prod_{e\in T}Z_e\), of
+squared norms at most \(\beta^{-|T|}\).
+For nonempty \(T\) split \(\{T\subseteq H_*\}\) into its part
+with \(T\subseteq H_0\) on \(G\) and the remainder.
+The probabilities of the two events are at most \(2t_0\)
+and \(2Kt_1\) by (D2). Their sums over \(T\) are at most
+\(2^{K_0}\) and \(2^K\). The preceding degree-eight bound gives
+an upper bound for (D5) of
+\[
+       2c'\big((2/\beta)^{K_0}\sqrt{2t_0}
+                        +(2/\beta)^K\sqrt{2Kt_1}\big).
+\]
+Consequently \(\|w(L_{\rm all})\|_{L^2(x)}\le2\) for the
+choices in question, and
+\(w(L_A)\le\mathbb E_x[w(L_{\rm all})\mid x_A]\), by convexity.
+The same estimate as (D5) holds with an extra multiplier
+\(\mathbf1_G\) inside \(\mathbb E_*\), since
+\(L_{\rm all}=1\) off \(G\).
+
+\paragraph{Direct projections.}
+In this construction use the actual proposed raw laws
+\(\mu_{W,R}\) on a single source mask, before the auxiliary
+discarding in the proof. Let \(\nu\) be the product of the initial
+Bernoulli laws on that mask. Write \(W=\{i,j\}\).
+The additional rule at \(j\) writes the same entry as the original
+one, with probability
+\[
+ g_{jiV}(x_W)=
+ h_\gamma(\mathbb E_{r}\lambda_{ji})
+ h_\gamma\left(
+  \frac{\mathbb E_{r}\big[\mu_{W,R}(x_W)D_{jiV}(R,x_W)\big]}
+       {\gamma^4\nu(x_W)+\mathbb E_{r}\mu_{W,R}(x_W)}\right).
+                                                               \tag{D6}
+\]
+This continuous expression depends on the other rows and on the
+state, independently of the private row. Use
+\(C_j=\{i:\mathbb E_r\lambda_{ji}>\gamma\}\).
+The size and output bounds in the theorem follow by summation.
+The combined probability is \(D^+=1-(1-g)(1-D)\).
+
+For the direct view we can apply \(g\) as a final randomized
+transformation, independent of the private row. All the source
+masks it reads are unchanged, by hypothesis. Before this
+transformation retain the original probabilities only where
+\(g<1\), calling the resulting probabilities \(D^0\).
+For a fixed \(x\) and \(r\) there are at most \(M=HB\)
+nonzero original probabilities. Define their residual masses
+\[
+ P_{iV}(x)=\mathbb E_*\mathbf1_G L_{\rm all}
+                          D^0_{jiV}(R,x_W),\qquad
+ Q_{iV}(x_W)=\mathbb E_*\mathbf1_G L_{\{i\}}
+                          D^0_{jiV}(R,x_W).
+\]
+We claim that
+\[
+  \sum_{i,V}\mathbb E_x P_{iV}^2
+      \le O_{H,B}\big(\gamma+(\Delta+\Pr(G^c))/\gamma\big). \tag{D7}
+\]
+First,
+\(\sum_{i,V}\mathbb E_x(P_{iV}-Q_{iV})^2\le M\Delta\).
+Indeed in the independent-copy expression integration over
+the other masks gives the factor
+\(\prod_{e\in H_*\cap H_*'\text{ outside }W}p_e^{-1}-1\).
+At \(W\), sum the product of the two \(D^0\)'s over \(V\)
+by bounding it by \(B\) before integrating the two densities.
+Only \(H\) indices can occur at either row, giving the assertion.
+
+For \(\mathbb E_r\lambda_{ji}<2\gamma\), integrating the two
+copies at \(W\) gives
+\[
+ \sum_{i:\,\mathbb E_r\lambda_{ji}<2\gamma}\sum_V
+    \mathbb E_x Q_{iV}^2
+       \le B\sum_{i:\,\mathbb E_r\lambda_{ji}<2\gamma}
+                          (\mathbb E_r\lambda_{ji})^2+M\Delta
+       \le 2M\gamma+M\Delta .
+\]
+For the other indices let \(m_i,n_i\) be the ratios of
+\(\mathbb E_r\mu_{W,R}\) and \(\nu\), respectively, to the
+baseline law of \(x_W\) on its support. Both have integral
+at most one. Where \(g<1\), (D6) gives
+\(Q_{iV}\le 2\gamma(m_i+\gamma^4 n_i)\).
+Also \(\sum_V Q_{iV}\le B q_i\) with
+\(q_i=\mathbb E_* L_{\{i\}}\), and
+\(\mathbb E_x(q_i-1)^2\le\Delta\).
+The measure with density \(m_i\) is dominated by that with
+density \(q_i\) plus a measure of mass at most \(\Pr(G^c)\),
+since the good part is identical. Outside the exceptional event
+\(m_i+\gamma^4 n_i>3\) use \(Q_{iV}^2\le6\gamma Q_{iV}\).
+The exceptional event has baseline probability at most
+\(\Delta+2\Pr(G^c)+2\gamma^4\).
+Its contribution for one \(i\) is therefore at most
+\(2B^2(2\Delta+2\Pr(G^c)+2\gamma^4)\), by
+\(q_i^2\le 2+2(q_i-1)^2\).
+There are at most \(H/\gamma\) indices under consideration.
+Together with \(\sum_{i,V}\mathbb E_x Q_{iV}\le M\)
+these estimates prove (D7).
+
+\paragraph{The expansion for direct corrections.}
+We bound the nonconstant row Walsh energy of the joint law
+at the direct viewer. Use the good subprobability law and the
+residual rules \(D^0\), before the final transformation by \(g\).
+Conditional on \(r\) and the static coins, its density relative
+to the baseline \(x\), apart from \(\mathbf1_G\), is
+\[
+ L_{\rm all}(x)\!
+ \prod_{\substack{e=(V,i)\notin H_*\\p_e<1}}
+       (1+D^0_{jiV}(R,x_{\{j,i\}})Z_e(x)).
+                                                               \tag{D8}
+\]
+Use zero for nonexistent rules. An update into a source mask
+is redundant, so a nonconstant update always reads an unchanged
+input. This proves the density formula by conditioning on the
+source masks. It applies also when an update is redundant because
+of a static coin realization.
+
+The term without updates has small nonconstant energy by (D5),
+with an additional \(O(\Pr(G^c))\) for the multiplier
+\(\mathbf1_G\), by Parseval in the row.
+For a nonempty set \(S\) of selected update entries let \(A\)
+be the set of their applicant indices \(i\). The labels in \(S\)
+avoid the source masks \(x_A\). Keep \(L_A\) unexpanded and
+expand the static factors on the other masks. Each term is
+\[
+ Z_{S\cup T}(x)L_A(x_A)\,q_{S,T}(r,\text{coins},x_A),
+ \quad
+ q_{S,T}=\mathbf1_G\mathbf1_{\{S\cap H_*=\varnothing,\
+                          T\subseteq H_*\}}
+                     \prod_{(V,i)\in S}D^0_{jiV}(R,x_{\{j,i\}}),
+                                                               \tag{D9}
+\]
+where \(S,T\) are disjoint and \(T\) avoids the source masks
+in \(x_A\). Split into three classes, namely \(T=\varnothing\),
+nonempty \(T\subseteq H_0\), and the remaining terms with some
+entry in \(H_1\). The respective size bounds on \(T\) are
+\(b=0,K_0,K\). Include the relevant indicator in \(q_{S,T}\).
+
+For each class the orthogonal supports of these terms have
+multiplicity bounded by a constant depending only on \(M,b\).
+Use the product basis given by the centered
+single bits, omitting deterministic coordinates. Regard the bit
+\((\{j,k\},i)\) as an arrow from \(i\) to \(k\), with a dummy
+destination for the singleton. At a fixed basis support \(\Gamma\),
+its arrows outside the rows \(x_A\) must be precisely \(S\cup T\).
+All but at most \(b\) arrows of \(\Gamma\) meet \(A\), and
+every member of \(A\) starts an arrow leaving \(A\).
+To enumerate \(A\), repeatedly take the first arrow not covered
+or discarded. Either include one of its endpoints or discard
+the arrow. For any desired \(A\) use the discard option only for
+arrows disjoint from it. At most \(M+b\) steps are needed,
+and no member of \(A\) can be missed since its crossing arrow
+cannot have been covered by another chosen member.
+There are at most \(3^{M+b+1}\) paths, followed by at most
+\(2^{M+b}\) splittings of the outside arrows. This proves the
+multiplicity assertion, also for coefficients after averaging in
+the row and coins.
+
+Put \(v_{S,T}=\mathbb E_* L_A q_{S,T}\).
+By orthogonality with this bounded multiplicity, (D4) and
+Cauchy--Schwarz, the total energy through degree two in each
+class is at most a constant depending only on \(\beta,M,b\)
+times
+\[
+ \left(\sum_{S,T}\mathbb E_x v_{S,T}^2\right)^{1/2}
+ \left(\sum_{S,T}\mathbb E_x v_{S,T}w(L_A)\right)^{1/2}.
+                                                               \tag{D10}
+\]
+Indeed \(Z_{S\cup T}\) has squared norm at most
+\(\beta^{-(M+b)}\) and uses no coordinates in \(x_A\).
+For the second factor use \(w(L_A)\le
+\mathbb E_x[w(L_{\rm all})\mid x_A]\). At fixed row and coins
+there are at most \(2^H\) possible \(A\)'s. For a given \(A,x_A\)
+there are at most \(2^{M+b}\) choices of \(S,T\) with nonzero
+summand. Hence
+\[
+ \left\|\sum_{S,T}v_{S,T}\right\|_2^2
+       \le 2^{2(H+M+b)}(1+\Delta).
+\]
+This follows by integrating \(L_A L_{A'}'\) for each pair of
+allowed sets, using (D3). This proves the required constant
+bound for the second factor of (D10).
+
+For the first factor enlarge \(L_A\) to \(L_{\rm all}\) inside
+each \(v_{S,T}\), using conditional expectation in \(x_A\) and
+Jensen's inequality to bound the original squared norm.
+When \(T=\varnothing\), each nonempty common selection \(S\)
+in the independent-copy expression uses at least one common
+residual correction. Summing over \(S\) therefore costs at most
+\(2^M\sum_{i,V}\mathbb E_x P_{iV}^2\), by (D7).
+For the second class a common selection needs a common entry
+in \(H_0,H_0'\). Its contribution before the square root is
+at most \(2^{M+K_0}(2K_0t_0+\Delta)\), by (D2) and (D3).
+For the last class a common selection needs an entry in
+\(H_1\cap H_*'\). The analogous bound is
+\(2^{M+K}2Kt_1\beta^{-K}\).
+This proves that all three classes have arbitrarily small energy
+on average, in the indicated order of choices.
+
+The energy bounds imply the direct score bound. For a fixed
+state the centered two-bit score is a linear combination of
+three nonconstant characters of degree at most two with
+coefficients of modulus \(1/4\), or zero. Cauchy--Schwarz over
+the baseline state thus bounds its absolute expectation by
+the square root of the nonconstant energy. The final transformation
+by \(g\) can be included in the choice of test, conditioning on
+its independent coins. The originally discarded outcomes cost
+at most their probability.
+
+\paragraph{Indirect corrections.}
+At \(k\) all indirect updates come from source masks disjoint
+from \(k\), independent of its raw visible masks given the rows.
+Ignore redundant updates. Each viewed bit is subject to at most
+one indirect rule, since the other endpoint and applicant are
+fixed by the bit. By (D1) its chance of insertion is at most
+\(\sigma\). The expected total number of indirect insertions
+over all \(k\) at each row tuple is bounded by
+\((H+H/\gamma)(B+B/\gamma)d\).
+At each \(k\) replace the incoming set by the empty set if its
+size exceeds \(N\), costing this last bound divided by \(N\)
+in total. Given the rows, the truncated random set \(I\) is
+independent of the raw view at \(k\). Relative to that raw
+product law the density after forcing \(I\) has squared distance
+from one at most
+\[
+        \mathbb E[\beta^{-|I\cap I'|}-1]
+                    \le \beta^{-N}N\sigma ,
+\]
+where \(I'\) is an independent copy. All inputs of the direct
+rules at \(k\) remain unchanged. Consequently applying those
+rules to both experiments cannot increase their total variation
+distance. This also proves the asserted estimate when other
+writers are suppressed. On tuples where \(k\)'s own corrections
+are suppressed, charge the difference of its two test scores
+by one.
+
+\paragraph{Order of constants.}
+Take \(\gamma\) small enough for the first class in (D10)
+with the \(O_{H,B}(\gamma)\) term in (D7). Next choose \(N\)
+large and \(\sigma\) small for the indirect comparison.
+After the static budget \(C\) is fixed, choose \(K_0\) large
+for the first exceptional probability, \(t_0\) small for all
+the first-tier estimates, then \(K_1\) large and \(t_1\)
+sufficiently small for the second tier. In particular the
+average \(\Pr(G^c)/\gamma\) can be made as small as needed.
+This completes the proof.
+\end{proof}
+
+\section{Sparse triggers and two stages of corrections}
+
+Here we extend the preceding estimates to a setting where many
+different masks can initiate a correction, with only a bounded
+expected number doing so. There are two different issues. First,
+a correction into a source mask can change the next decision.
+Second, masks which can often initiate a correction can themselves
+depend on the private row. We use two extra families of insertions.
+
+\paragraph{Channels and original rules.}
+Give each entry several independent initial Bernoulli bits, called
+channels. Its displayed value is their Boolean OR. Reserve separate
+channels for the original corrections at either viewer and for
+each of the two additional families at either viewer. Static
+insertions act on a different channel. All rules and tests inspect
+only displayed values. Additional independent channels of any
+parameters are harmless. The six correction channels and the static
+channel have initial parameters bounded below by a fixed
+\(\beta>0\). The parameters can be small enough to make the initial
+display probability less than any specified capacity fraction.
+Raw masks include the static insertions.
+Each correction channel can instead be a pair of independent
+channels of the same parameter, with the high source using the
+first and the low source using the second. Conditional on the
+selectors, permute the channels so the one used is always the
+first. This preserves the raw product law, all displayed values
+and the decisions using them. The unused copy becomes just an
+additional independent channel.
+
+For each \(j\), label its pair masks by \(i\ne j\), so that the
+input for rule \(D_{jiV}\) is the displayed mask \(\{j,i\}\).
+Assume \(D\) has at most \(B\) possible positive outputs at a
+single input, and
+\[
+                 \sum_i \mathbb E_{\mu_{i,r}}
+                            \sum_V D_{jiV}(R,X_i)\le M .       \tag{S1}
+\]
+Here and in a single-view calculation \(r=R_j\), the other rows
+are fixed, and \(\mu_{i,r}\) is the actual raw product law of
+the mask labeled \(i\) at \(j\).
+For triggering and counting we assume the same hypotheses for
+continuous upper bounds taking value one on every potentially
+positive output, with fixed bounds possibly enlarged.
+A trigger at a pair mask can concern either of its two viewers.
+The probability of the union of the triggers can be majorized
+by the sum of these bounds. Extra triggers are allowed if their
+probability summed over masks is \(O(d)\) for each row tuple.
+The choices of the two families below are continuous in the raw
+laws, the original rules and the static request probabilities.
+All hypotheses involving raw probabilities and the displayed
+conclusions are required at the fixed point.
+
+\begin{theorem}\label{thm:sparse-trigger-information}
+Given the above bounds and any \(\epsilon>0\), there are the
+following choices of rules and thresholds.
+\begin{enumerate}
+\item Add a family \(g\) of corrections and take the union of
+the original and first additional triggers. Call these the
+nominal triggers. At each viewer the expected number of its
+own positive original and first additional outputs, under raw
+inputs, is bounded by a constant \(M_1\). There is a constant
+\(B_1\) bounding their total number at a given source and input.
+\item Choose \(\theta>0\) sufficiently small after these bounds.
+A nominal high mask is selected by a probability ramp in a
+majorant of its raw nominal trigger probability from \(\theta\)
+to \(2\theta\). The selectors are independent, conditional on
+the rows. This includes the deterministic case with a gap.
+All unselected masks have nominal trigger probability at most
+\(2\theta\). The number of possible nominal high masks is at most
+a constant times \(d\), uniformly in the rows.
+One may also designate a mask nominal high by a ramp from
+\(\delta/2\) to \(\delta\) in the raw expected number of
+incoming original and first-family insertions at either of
+its viewers. Here \(\delta>0\) can be chosen arbitrarily
+small after \(M_1,B_1,\theta\), before the second family.
+Combine the chances by union. This adds only
+\(O(M_1d/\delta)\) possible nominal high masks.
+\item Add a second family \(g'\). At viewer \(j\) it has a bounded
+set \(C_j\) of possible input labels, independent of \(R_j\).
+It also has a constant bound on the number of outputs at one input.
+Promote all masks in these sets to high, including a mask selected
+at its other viewer. Call the resulting masks high and the rest low.
+The second family does not initiate any low trigger.
+\item Take \(\theta'>0\) sufficiently small after the second
+family. Require all corrections from high to high to be redundant
+by static preinsertion, and similarly all \(g'\) corrections to
+any mask of nominal trigger probability at least \(\theta'\).
+Take \(\sigma>0\) sufficiently small after these choices.
+Require (D1) for every original or additional rule, using the
+raw input and ignoring entries that are one almost surely.
+Additional static requests with any fixed budget \(C\) as in
+Theorem~\ref{thm:dynamic-mask-information} are allowed.
+Use the static projections there, with their parameters chosen last.
+\end{enumerate}
+
+Perform two stages. At the first, all low sources use their raw
+masks, writing to any label. At the second, high sources read
+their masks after the first stage and write to low labels.
+At a low destination that triggered on its raw input, one can keep
+the raw state. At a nontriggering low destination which would now
+trigger, one can replace the result by a fresh raw state conditional
+on not triggering. A trigger can use independent auxiliary coins
+at its own mask, included when sampling this conditional law.
+There is also the following version. Preselect the trigger flag
+with its raw probability and on a positive flag use the conditional
+trigger state, ignoring incoming writes. On a negative flag there
+are no outgoing writes. Use an independent \emph{unconditional}
+raw state to receive the incoming writes, replacing the result
+by an independent conditional nontrigger state if it triggers.
+Then
+\[
+                        \sum_j |\mathbb E T_j|\le\epsilon d .
+\]
+Use a fixed upper bound \(D_*\) on high incidence at any
+viewer still making corrections. Suppress the other viewers
+as described below. More generally one may suppress the
+outgoing rules of selected viewers, depending only on the
+rows and selectors. Allow an additional error of twice the
+expected number of such viewers, with the same classifications.
+The high-to-high preinsertion requirement is needed only at
+viewers still writing. All numerical bounds are independent of \(d\)
+and the lengths of the rows.
+\end{theorem}
+
+\paragraph{Preinsertion counts.}
+A possible high label need not have boundedly many possible
+high neighbors. To preinsert at high destinations from high
+sources using a bounded-degree graph, first suppress viewers
+incident to more than a large constant number of possible high
+labels, using a slightly wider activation ramp for the count.
+There are as few such viewers as desired in proportion to \(d\).
+Only the remaining direct viewer at each endpoint must preinsert
+its own list of potential high applicants. More explicitly,
+it suffices that the high-to-high preinsertions hold for
+unsuppressed writers. The proof below uses that variant, and
+also allows a smooth partial suppression charged as a suppression
+at every viewer where it is not identically one. The same
+preinsertion count for \(g'\) uses \(C_j\) in place of the
+high-neighbor set. For (D1) the total number of requests made
+by thresholding is \(O(d/\sigma)\), and per label the bound is
+\(O(1/\sigma)\) because the direct viewer counts are bounded.
+Ramps of twice the width for the possible high masks, and
+majorants for membership in \(C_j\) described below, permit
+continuous preinsertions. A suppressed direct viewer need not
+satisfy the high-to-high preinsertion condition when it writes
+nothing. A partially suppressed viewer needs the preinsertions.
+The controls use only row and selector data, independent of the
+mask realizations.
+
+\begin{proof}
+We give the projection, the Fourier estimate it yields, and
+then the comparison with the actual two stages.
+For each fixed \(j,R_{-j}\) use the static construction (D2)--(D5)
+on the static channels. The baseline \(x\) now contains all the
+channels, with independent additional coins if needed.
+To keep every formula continuous, count also static insertions
+on baseline entries of probability one in the two cutoffs
+\(K_0,K_1\). Omit these entries from \(H_*\) whenever computing
+likelihoods or overlaps. The size bounds used to discard outcomes
+remain valid. In addition to (D3) we have, for any predetermined
+finite number \(s\),
+\[
+               \mathbb E(\beta^{-s|H_*\cap H_*'|}-1)=o(1).
+                                                               \tag{S2}
+\]
+This follows by using \(\beta^s\) in the proof there. In particular
+\(s\) can depend on the dynamic parameters but is fixed before
+the static choices.
+
+\paragraph{The common rules.}
+Use bars to denote displayed states, let \(P_i\) be the
+baseline law of \(\bar x_i\), and take any fixed strictly
+positive law \(\nu_i\) on its finite displayed state space.
+Write \(x^{H_*}\) for the baseline with the specified
+static bits set to one. For a positive number \(\gamma\) take
+\[
+ u_{iV}(y)=
+ \frac{\mathbb E_*\big[\mathbf1_G \Pr(\bar x_i^{\,H_*}=y\mid H_*)
+                          D_{jiV}(R,y)\big]}
+ {P_i(y)+\mathbb E_*\Pr(\bar x_i^{\,H_*}=y\mid H_*)
+                                +d^{-3}\nu_i(y)} .
+                                                               \tag{S3}
+\]
+These are continuous expressions in probabilities of finite
+coin experiments. In particular setting a bit already one
+to one again does not create a discontinuity.
+Set \(g_{jiV}=h_\gamma(u_{iV})\), except for a possible
+viewer suppression described next. Before suppression these
+rules, for each fixed \(j,R_{-j}\), are independent of \(r\).
+At each input there are at most \(B/\gamma\) positive rules.
+Their support indicators are bounded by \(h_{\gamma/2}(u_{iV})\).
+The sum of these latter bounds, integrated either in the
+baseline or in the good part of the raw law averaged over \(r\),
+is at most
+\(2M/\gamma\). This follows by multiplying through by the
+denominator in (S3). Whenever the conditional raw expectation
+of the total at a viewer exceeds a large fixed constant, we can
+charge that viewer's score by one at that tuple. Taper its
+additional rules to zero between this constant and twice the
+constant. Use a wider suppression cutoff on the support majorant.
+The average proportion charged can be made as small as
+desired, as verified below.
+We obtain the bounds \(M_1,B_1\), and the corresponding
+bounds on expected counts of trigger majorants. Their values
+depend on \(\gamma\). Write \(g\) without the suppression
+when testing the score at a viewer on a tuple where it was
+not charged.
+
+Let \(\lambda_i(R)\in[0,1]\) denote the nominal high probability
+of the label \(\{j,i\}\). For another small number \(\gamma'\)
+use
+\[
+       g'_{jiV}(y)=h_{\gamma'}(\mathbb E_r\lambda_i)
+                            h_{\gamma'}(u_{iV}(y)).
+                                                               \tag{S4}
+\]
+Use all \(i\) with \(\mathbb E_r\lambda_i>\gamma'\)
+as \(C_j\), except that a viewer with
+\(\sum_i\mathbb E_r\lambda_i\) above a sufficiently large bound
+can be charged as before. Suppress the second family smoothly
+to zero there, using the same opportunity to bound the sizes
+of the candidate lists uniformly. This is possible since
+\(\mathbb E_R\sum_{j,i}\mathbb E_r\lambda_i=O(d)\).
+This suppression is independent of \(r\). For a continuous
+majorant use \(h_{\gamma'/2}(\mathbb E_r\lambda_i)\) and a
+wider suppression cutoff. Include all labels on the resulting
+lists among the high masks, or promote with probability one
+on the relevant support and a wider ramp outside it.
+The extra promotions can depend on the rows and independent
+selectors. None of these choices changes the nominal trigger.
+The numbers of possible indices and outputs for \(g'\)
+are bounded after \(\gamma'\) is chosen.
+
+\paragraph{A static estimate for the common rules.}
+To justify the suppression bound for the first family, let
+\(Z\) be the sum of its support majorants obtained from (S3)
+under the original raw law at a fixed \(r\). It is
+a sum of independent nonnegative variables bounded by
+\(b=2B/\gamma\), one per source mask. Its variance is at most
+\(b\,\mathbb E Z\). When \(\Pr(G\mid r)\ge1/2\),
+\[
+  \mathbb E[Z\mathbf1_G\mid r]
+       \ge \tfrac12\mathbb E[Z\mid r]
+                           -\sqrt{b\mathbb E[Z\mid r]} .
+                                                          \tag{S5}
+\]
+Thus the average fraction where the suppression for \(g\)
+is needed is arbitrarily small on taking the raw
+expectation cutoff large, with an additional cost at most
+\(2\Pr(G^c)\) on average. This requires no change in the order of
+choices, as the bounds preceding the static choices are uniform
+in every static parameter.
+
+Write \(D^{(1)}=D\mathbf1_{\{g<1\}}\) for the residual
+first probabilities. At nominal high sources use
+\(D^{(2)}=D^{(1)}\mathbf1_{\{g'<1\}}\).
+A deletion of this kind preserves the displayed bit when the
+corresponding common insertion is made. Use the unsuppressed
+rules on tuples where their viewer was not charged.
+The following estimates allow any extra restrictions on the
+residual probabilities depending on the rows or selectors.
+In the second estimate include the nominal high selection
+in the event, with its randomness averaged along with the row.
+With \(a=1,2\) put
+\[
+       P^{(a)}_{iV}(x)=\mathbb E_*\mathbf1_G L_{\rm all}
+                             D^{(a)}_{jiV}(R,\bar x_i)
+\]
+including the indicated restrictions. Then
+\[
+ \sum_{i,V}\mathbb E_x(P^{(1)}_{iV})^2=O_{M,B}(\gamma)+o(1),
+ \qquad
+ \sum_{i,V}\mathbb E_x(P^{(2)}_{iV})^2=O_{M,B}(\gamma')+o(1).
+                                                               \tag{S6}
+\]
+The \(o(1)\) terms here and below can be made arbitrarily small
+in the static choices and for large \(d\). When suppression
+would have changed the tested viewer, include the indicator
+that the tuple was not charged.
+
+Here are some moment details for this assertion and later use.
+Let
+\[
+              F(r,x)=\sum_{i,V}D_{jiV}(R,\bar x_i).
+\]
+All fixed exponential moments of \(F\) in the actual raw law
+are bounded in terms of \(M,B\) and the exponent, since the
+sums at the different inputs are independent, bounded by \(B\),
+and have total expectation at most \(M\). The same holds for
+a baseline forced at \(H_*\cup H_*'\), with a multiplier
+\(\mathbf1_G\) on the first row. Indeed average first over
+the second row and coins. The density of \(x^{H_*'}\)
+has norm two at most two by (D3). Apply Cauchy--Schwarz to
+the function \(\exp(c F(r,x^{H_*}))\), then average the
+first row and coins on \(G\), where the forced experiment
+is a subprobability of the actual raw experiment. This also
+bounds joint moments for the two rows on \(G\cap G'\), by
+Cauchy--Schwarz. The same estimates hold with an additional
+factor \(\beta^{-m|H_*\cap H_*'|}\) for fixed \(m\), by
+(S2). With this last factor replaced by its excess over
+one they are \(o(1)\).
+
+To prove (S6) replace \(L_{\rm all}\) in \(P^{(a)}_{iV}\)
+by \(L_{\{i\}}\), and then by its conditional mean on the
+displayed state \(\bar x_i\) at fixed row and coins.
+The sum of squared errors in these two conditional averages
+is \(o(1)\). For the first, subtract the squared norms in
+the independent-copy formula. Integration over the omitted
+masks gives the excess of their overlap product over one,
+as in (D7). For the second, conditional on the displayed
+state, different entries at the mask use independent channels.
+If neither copy forces the same static entry as the other
+their densities have zero conditional covariance. In general
+the unaveraged pair of densities contributes at most the
+product of \(p_e^{-1}\) over the shared forced entries times
+the expectation with their union forced. The conditional
+covariance is nonnegative, since at a shared entry the two
+factors are identical. The sum of either error is thus bounded
+by
+\[
+ \mathbb E\left[\mathbf1_{G\cap G'}
+   \big(\beta^{-|H_*\cap H_*'|}-1\big)
+   \mathbb E_x F(r,x^{H_*\cup H_*'})\right]
+\]
+for the first average. For the second one may instead use
+\(\beta^{-|H_*\cap H_*'|}\mathbf1_{\{H_*\cap H_*'\ne\varnothing\}}\)
+in place of the excess. Both bounds tend to zero by the
+moment estimates.
+
+For the remaining displayed-state masses \(Q_{iV}\), put
+\(q_i=\mathbb E_* \mathbb E_x[L_{\{i\}}\mid\bar x_i]\).
+By orthogonality on distinct masks
+\(\sum_i\mathbb E_x(q_i-1)^2\le\Delta\).
+For (S4), if \(\mathbb E_r\lambda_i<2\gamma'\), the
+nominal high indicator alone gives a square-sum bound
+\(2BM\gamma'+o(1)\). To verify this, use \(q_i^{\,h}=\mathbb E_*[
+   \lambda_i\mathbb E_x(L_{\{i\}}\mid\bar x_i)]\).
+Then \(Q_{iV}\le q_i^{\,h}\) and
+\[
+  \sum_i\mathbb E_x(q_i^{\,h}-\mathbb E_r\lambda_i)^2
+                     \le \Delta .
+\]
+Indeed each covariance in its two-copy formula is nonnegative
+and bounded by the corresponding full overlap excess.
+Consequently the contribution is at most
+\(2M\gamma'+\sqrt{\Delta\sum_i\mathbb E_x(\sum_V Q_{iV})^2}\).
+
+In the other cases put \(t=\gamma\) or \(\gamma'\) as
+applicable. The residual inequality (S3) gives
+\(Q_{iV}\le 2t(1+q_i+d^{-3}\nu_i/P_i)\)
+on the support of \(P_i\).
+On the exceptional set \(d^{-3}\nu_i/P_i>1\) bound
+\(\sum_V Q_{iV}^2\le B^2 q_i^2\). Its total contribution
+is at most \(2B^2(d^{-2}+\Delta)\). Elsewhere multiply the
+inequality by \(Q_{iV}\) and sum, using
+\(\sum_{i,V}\mathbb E_x Q_{iV}\le M\).
+The error from \(q_i-1\) before multiplying by \(2t\)
+and the preceding error from nominal high selection are each
+bounded by
+\[
+     \sqrt{\Delta\sum_i\mathbb E_x(\sum_V Q_{iV})^2}
+           \le \sqrt{\Delta(2BM+4B^2\Delta)} .
+\]
+For this, on \(q_i\le2\) use \(\sum_V Q_{iV}\le2B\),
+and on \(q_i>2\) use \(q_i^2\le4(q_i-1)^2\).
+This proves (S6).
+
+\paragraph{A density estimate for the two stages.}
+For the direct viewer, at fixed rows and selectors, let
+\(L\) denote the nominal low indices and \(U\) the nominal
+high ones. Ignore corrections into entries already forced
+almost surely at those rows. An original correction has a
+dedicated channel denoted by \(e(i,V)\), and the centered
+channel variable is \(Z_e=x_e/p_e-1\) as before. Define
+\[
+    B_L(x)=\prod_{i\in L,V}(1+D^{(1)}_{jiV}(R,\bar x_i)Z_{e(i,V)}),
+    \qquad
+    B_U(x)=\prod_{i\in U,V}(1+D^{(2)}_{jiV}(R,\bar x_i)Z_{e(i,V)}).
+\]
+These expressions are evaluated at the output variables \(x\).
+Write \(A_1(x)\) for the analogous product using every first
+common rule \(g\) on its own channels, including any whose
+displayed entry is already statically forced. At a fixed \(j,R_{-j}\)
+this is independent of \(r\) on using the unsuppressed rules.
+In the independent baseline
+\[
+                     \|A_1\|_2\le C_{\gamma,M,B,\beta}          \tag{S7}
+\]
+by the exponential moment bound, since the sum of the \(g\)'s
+is bounded per input and bounded in expectation over all inputs.
+We need two estimates for the score:
+\begin{enumerate}
+\item the expectation of a centered test against \(B_L\)
+and the actual raw law is small,
+\item the same holds against \(A_1B_L(B_U-1)\).
+\end{enumerate}
+The tests in these two assertions may use arbitrary randomized
+functions of the visible channels and \(R_{-j}\), with no
+dependence on the selectors or \(r\). Both assertions allow
+a common indicator, depending on rows and selectors, that the
+viewer was not charged. In the term with no dynamic insertions split the static
+density into \(1\) and its difference from one. For the first
+part average the test over the full independent row and
+subtract the excluded outcomes, at cost at most their probability.
+For the second part the proof of (D5) still applies, since the
+indicator only reduces the probabilities of the selected subsets.
+The other estimates are uniform in this indicator.
+In the second assertion (S7) will cost only a fixed factor
+after the first estimate has been settled.
+
+We give details since counting a bounded number of potential
+sources at a row would give a false bound here. First restrict
+to \(G\). The cost is arbitrarily small on average by
+Cauchy--Schwarz using the exponential moments in the actual raw
+law of \(F\) and of the sum of the \(g\)'s on uncharged tuples.
+Expand the \(B\) factors and keep at most \(m\) selected
+entries in all. The terms above \(m\) are bounded absolutely
+by
+\[
+               2^{-m}\exp(2\beta^{-1}F(r,x)).
+\]
+In the second estimate include also \(A_1\) before taking
+expectations. Thus \(m\) for the first estimate depends only
+on the desired tolerance and \(M,B,\beta\). For the second it
+can depend on \(\gamma,M_1,B_1\). In the first estimate with
+no selected entries use (D5) and the constant term as in (D8).
+The second estimate uses at least one nominal high selection.
+
+For a nonempty selection \(S\) let \(A\) be the set of its
+source indices. Keep \(L_A\) unexpanded and expand the
+remaining static factors. Use the same three classes of static
+selections \(T\) and their size bounds \(b=0,K_0,K\) as
+in (D9). The static channels are distinct from correction
+channels. An arrow in \(S\) from \(i\) to \(k\) represents
+the correction at \(\{j,k\}\) and the singleton uses the
+dummy destination. An arrow ending in \(A\) is called internal.
+An external arrow has its channel outside the source masks.
+The following argument discards terms in which an arrow ends
+at a selected nominal low source.
+For the first estimate its error will be small on taking
+\(\theta\) sufficiently small after \(\gamma,m\).
+For the second estimate one must take \(\theta\) small also
+after the second truncation and the bound on \(A_1\).
+All these choices precede \(\gamma'\).
+
+Indeed the sum of absolute values of the original terms before
+expanding any static factors on this event is at most
+\(C_m(1+F)^m\) times the indicator of two positive successive
+arrows, the second from a nominal low source. Under the actual
+raw law the probability of such a pair is \(O(M_1\theta)\).
+The source masks are distinct and independent, and after fixing
+the first arrow the second input triggers with probability at
+most \(2\theta\). One may sum over the first arrows using the
+support bound in (S1). Apply Cauchy--Schwarz with the exponential
+moments, including \(A_1\) when needed.
+After this omission every remaining second-estimate term has
+an external selected high arrow, since high to high entries
+are statically forced. In the first estimate all selected arrows
+are external.
+
+For every term project its dependence on \(x_A\) onto the
+parts with exactly a specified set \(E\subseteq A\) of
+nonconstant mask variables. These are the usual orthogonal
+projections for independent masks. First integrate \(x_{A\setminus E}\)
+and then center in every mask in \(E\).
+Group before centering by \(E\), by the external correction
+arrows, and by the static selection \(T\).
+At a fixed product Fourier support \(\Gamma\) the total number
+of mask labels in that support is at most \(2m+b\). The set
+\(E\) is a subset of these labels. Outside \(E\) the support
+must be exactly the external correction and static channels
+of the group. The channels distinguish these two types.
+Thus at most \(2^{2m+b}\) groups can contribute at any
+frequency. The internal arrows need not be recovered from
+\(\Gamma\).
+
+For precision, after integrating \(x_{A\setminus E}\)
+the group coefficient, before centering, is of the form
+\[
+    Z_{\rm ext}Z_T\,\mathbb E_* \chi L_E\,q(r,\text{coins},x_E),
+                                                               \tag{S8}
+\]
+where the first product uses just the external correction
+channels. Here \(q\) includes the indicator of \(G\), the
+row and selector restrictions and the static selection condition.
+It sums the corresponding products of insertion probabilities
+and internal \(Z\)'s, integrated in the omitted source masks
+with their forced static bits. Write \(q^+\) for the same
+sum using absolute values of the internal \(Z\)'s.
+Let \(v=\mathbb E_* L_E q^+\) and
+\(v_2=\mathbb E_* L_E(q^+)^2\) for each group.
+By testing a polynomial \(P\) of row norm one as in (D4),
+\[
+ \sum_{\deg\chi\le2}|\mathbb E_*\chi L_E q|^2
+     \le c\,v\,v_2^{1/2}w(L_E)^{1/2}.                       \tag{S9}
+\]
+In fact H\"older with exponents \(2,4,4\) applies to
+\((q^+)^{1/2},(q^+)^{1/2},|P|\) under the measure with
+density \(L_E\). Centering in the masks of \(E\) is a
+contraction. The external squared norms and the Fourier
+multiplicity cost at most a constant depending on \(\beta,m,b\).
+The total energy is therefore bounded by such a constant times
+\[
+ \left(\sum_{\rm groups}\mathbb E_x v^2\right)^{1/2}
+ \left(\sum_{\rm groups}\mathbb E_x v_2 w(L_E)\right)^{1/2}.
+                                                               \tag{S10}
+\]
+
+We record the summation details for (S10).
+For a fixed row and static coins on \(G\), put
+\[
+   F_i(x_i)=\sum_V D_{jiV}(R,\bar x_i),\qquad
+   N_*= \mathbb E_x(1+F(r,x^{H_*}))^{2m+2}.
+\]
+Every fixed moment of \(\mathbf1_G N_*\) is bounded by the
+raw moment bound and Jensen's inequality. For fixed \(E\),
+\[
+  \sum_{\text{groups with }E} (q^+)^2
+       \le C_{\beta,m,b,B}\,\mathbf1_G N_*^2
+                                  \prod_{i\in E}F_i(x_i).
+                                                               \tag{S11}
+\]
+To verify this, first sum the \(q^+\)'s. For each omitted
+source the integration is precisely in its raw mask with the
+static coins fixed. Complete the integration to all masks
+outside \(E\). The product of internal centered variables
+costs at most \(\beta^{-m}\). There are at most \(2^b\)
+possible static selections. Each source of \(E\) has a
+nonempty selection, whose sum of absolute weights is at most
+\(C_{m,B} F_i(x_i)\). All choices of the other sources
+together cost at most the integral of \((1+F)^{m}\) with
+those inputs forced, bounded by \(N_*\).
+Square the resulting bound and use \(F_i\le B\). This proves
+(S11), including the case of empty \(E\).
+
+As in (D10), use \(w(L_E)\le
+\mathbb E_x[w(L_{\rm all})\mid x_E]\). The squared norm of
+\(\sum v_2\) is bounded by a constant depending only on
+\(\beta,m,b,M,B\). Indeed by (S11) expand its independent-copy
+bound as a sum over \(E,E'\) of size at most \(m\).
+For \(i\in E\setminus E'\), integration uses just the first
+forced mask, and summing its \(F_i\) integrals over \(i\)
+costs at most \(N_*\). The reverse difference costs \(N_*'\).
+For \(i\in E\cap E'\) integration uses the union of forced
+entries and the shared likelihood factor. The product of these
+latter factors is at most \(\beta^{-|H_*\cap H_*'|}\);
+the sum of the integrals of \(F_i F_i'\) with the union forced
+is at most \(B\mathbb E_x F(r,x^{H_*\cup H_*'})\).
+Dropping distinctness constraints bounds the three sums by
+polynomials of fixed degree in these quantities, with the
+shared likelihood factor used just once. The moment estimates
+following (S5) prove the assertion. This bounds the second
+factor of (S10).
+
+For the first factor of (S10), enlarge to \(L_{\rm all}\)
+by Jensen as in (D10). More explicitly, for a fixed group
+use the sum of its products evaluated on the full \(x\), with
+absolute internal weights, before integrating the omitted
+source labels. Conditional expectation onto \(x_E\) of this
+sum with \(L_{\rm all}\) gives \(v\).
+At fixed row, coins and \(x\), summing the full positive
+weights over the groups costs at most
+\[
+              C_{\beta,m,b}(1+F(r,x))^m,
+\]
+since each selection occurs for at most \(2^m\) choices of \(E\).
+In the independent-copy expression for two identical groups
+with \(T=\varnothing\), the copies must share an external
+residual correction. In the second estimate they must share
+an external nominal high correction, provided we
+\emph{include the nominal stage of each external arrow in
+the grouping}, as we now stipulate. This increases the multiplicity by
+at most \(2^m\) and gives the claimed common high arrow.
+Charge its probability in both copies and sum over all other
+arrows. With the two likelihoods \(L_{\rm all}L_{\rm all}'\)
+as weight, this bounds the sum of squares by a constant times
+the integral of
+\[
+   (1+F(r,x))^m(1+F(r',x))^m
+   \sum_{i,V}\mathbf1_G\mathbf1_{G'}
+        D^{(a)}_{jiV}(R,\bar x_i)D^{(a)}_{jiV}(R',\bar x_i)
+\]
+with the restrictions in (S6), using \(a=1\) or \(2\).
+The integral of the last sum alone is exactly the left side
+of (S6). Higher moments of all the factors with the two good
+indicators are bounded by the union-forcing estimates.
+Cauchy--Schwarz, taking half a power of the sum as the first
+factor, now makes this bound arbitrarily small.
+For the other two static classes there must again be a common
+static entry, from the first tier for \(b=K_0\), or using the
+second tier for \(b=K\). Cauchy--Schwarz and (S2) give bounds
+\(C_{\beta,m,b,M,B}\sqrt{2K_0t_0}\) and
+\(C_{\beta,m,b,M,B}\sqrt{2Kt_1}\) respectively.
+The moment bounds multiplying the first expression are
+independent of \(K_1\).
+
+This proves the two density estimates by the score argument
+following (D10), using (S7) only in the second estimate.
+In particular first take \(m\) for the first estimate, then
+\(\gamma\) small for its use of (S6), then the first suppression
+bound large. Take the second \(m\) and \(\theta\) as indicated,
+then \(\gamma'\) small for the second use of (S6).
+
+\paragraph{Comparison with the two-stage experiment.}
+We supply the probability details. All comparisons may be
+summed over viewers. In each one the total error can be made
+an arbitrarily small multiple of \(d\). A change at a final
+mask costs at most two scores, since it has at most two viewers.
+A comparison of an intermediate view will instead be made in
+total variation before applying the remaining decisions.
+In the remainder write \(q_V\) for the nominal trigger
+probability of a mask \(V\) under its raw law. Fix the rows
+and all high selectors. Suppressed viewers are charged in the
+score comparisons. We can assume a bounded number \(D_*\)
+of possible high masks at each unsuppressed viewer, by charging
+and suppressing viewers of larger degree as in the preinsertion
+paragraph. Equivalently, for the application one makes this
+suppression part of the law. The numerical constant \(D_*\) may depend on all choices before
+the choice of \(\sigma\).
+
+We use repeatedly a simple observation about updating independent
+bits by a random set \(I\) of insertions independent of them.
+If \(|I|\le n\) and each individual bit is inserted with chance
+at most \(v\), the squared density distance from the original
+law is at most \(\beta^{-n}nv\), by the last comparison in
+Theorem~\ref{thm:dynamic-mask-information}. For a general
+set truncate by replacing sets of size greater than \(n\)
+by the empty set. In addition, changing at most \(r\) specified
+bits to one multiplies the probability of any event by at
+most \(\beta^{-r}\). All these facts apply to the channels.
+
+First, at any viewer with high degree at most \(D_*\), the
+joint high inputs at stage two are arbitrarily close in total
+variation to their raw product law. Indeed the first-stage
+insertions are independent of the raw high masks. Each high
+destination receives at most \(2M_1\) insertions in expectation
+and each correction channel has insertion chance at most
+\(\sigma\) by (D1). Use the preceding observation with a large
+fixed cutoff, then take \(\sigma\) sufficiently small.
+Consequently the expected number of original and first-family
+outputs at stage two at such a viewer is at most \(M_1+1\),
+using the deterministic bound \(D_*B_1\) for the total variation
+comparison. Denote the bound for the second family by \(M_2\),
+which can just be the deterministic bound from (S4).
+Thus in expectation the total number of first-stage and
+second-stage writes outside the second family is at most
+\((2M_1+1)d\), independently of the later constants.
+Here and below already redundant writes can always be omitted.
+
+We justify ignoring the two optional changes at low destinations.
+A write from a low source to a triggering low destination costs
+at most \(2\theta\) times its use probability, by independence.
+A write from a high source requires a separate check.
+Ignore for this check sources with more than \(l\)
+first-stage incoming insertions. There are in expectation at
+most \(M_1d/l\) such masks, each with a bounded number of outputs,
+and \(l\) can be taken arbitrarily large before \(\sigma\).
+Condition on all raw low masks, their flags, and their first-stage
+choices. For each remaining high source, the conditional chance
+of a specified nonredundant output is at most
+\(\beta^{-l}\sigma\). Since each triggering low destination
+has at most \(2D_*\) potential high writers, up to a fixed
+factor for the channel types, the expected total of such
+writes is \(O(D_* M_1 d\,\beta^{-l}\sigma)\), using the
+global trigger-count bound in place of \(M_1\) for any extra
+triggers.
+
+Now condition on all low trigger flags, on the states and
+decisions of all triggering low masks, and on the raw high
+masks and all decisions there. The unused low states remain
+independent with their raw laws conditional on no trigger.
+If the new state of an initially nontriggering low mask with
+at most \(n\) incoming corrections triggers, its conditional
+probability is at most
+\(\beta^{-n}q_V/(1-q_V)\).
+Ignore destinations with more than \(n_1\) writes outside
+the second family or more than \(n_2\) writes from that family.
+The total cost is at most
+\[
+            2(2M_1+1)d/n_1 + 2 M_2d/n_2 .
+\]
+For other destinations with no second-family write use
+\(n=n_1\), \(q_V\le2\theta\), and at most \((2M_1+1)d\)
+touched destinations in expectation. For those with a second-family
+write use \(n=n_1+n_2\), \(q_V\le\theta'\), and at most
+\(M_2d\) such destinations in expectation.
+This shows why \(\theta\) is chosen after \(n_1\), and
+\(\theta'\) after \(n_2\). It proves the comparison to
+the experiment with unconditional writes at the final low masks.
+
+For the version with preselected flags, couple the unconditional
+input \(X\) at a negative flag to a conditional nontrigger input
+by using \(X\) itself when it does not trigger, and using the
+independent conditional replacement otherwise. These two
+experiments agree at every untouched mask and every positive
+flag. At a touched negative flag the extra discrepancy is
+at most \(q_V\), since incoming decisions are independent of
+the unconditional sample there given the flags, the positive
+low inputs and the high decisions. Summing this bound costs
+at most \(2\theta(2M_1+1)d+\theta'M_2d\) changed masks in
+expectation, omitting redundant writes throughout.
+
+\paragraph{Removing indirect updates.}
+Fix a tested viewer \(j\). First remove its indirect
+second-stage arrivals. Condition on the flags and active low
+states and first-stage choices as above, but keep the high masks
+random. The incoming second-stage sources for \(j\) are high
+masks disjoint from \(j\). They are independent of the remaining
+visible high masks and of all inactive low masks at \(j\).
+Discard arrivals at already triggering destinations and those
+from overloaded sources as in the estimates above. Truncate
+the two types of incoming sets at \(n_1,n_2\) per tested
+viewer. The sum of the discarded probabilities over viewers
+obeys the same bounds as before, with a possible absolute
+constant factor. Each individual incoming channel now has
+conditional insertion probability at most \(\beta^{-l}\sigma\).
+
+Here we compare the inactive raw masks after forcing the
+truncated arrivals with their unmodified conditional laws.
+Restrict to outcomes still in the support of those laws.
+For a given set \(I\) of forced channels the density on that
+support is at most the unconditional insertion density
+\(\prod_{e\in I}x_e/p_e\). Indeed the normalizing probabilities
+of the nontrigger event cancel, and the restriction on the
+preimage can only decrease the resulting mass.
+The missing probability is bounded by
+\[
+  n_1\beta^{-n_1}\frac{2\theta}{1-2\theta}
+   +(n_1+n_2)\beta^{-(n_1+n_2)}
+                           \frac{\theta'}{1-\theta'}.
+\]
+For two independent incoming sets, the second-moment integral
+of their density product is bounded by
+\[
+  (1-2\theta)^{-2n_1}(1-\theta')^{-2n_2}
+      \big(1+\beta^{-(n_1+n_2)}(n_1+n_2)\beta^{-l}\sigma\big).
+\]
+To see this, the price of conditioning the touched masks on no
+trigger is at most the first two factors. The last is the usual
+overlap bound. The subprobability density therefore has mean
+close to one and second moment at most one plus a small error.
+Cauchy--Schwarz bounds the total variation error, including
+the missing mass. All already specified direct transformations
+of this view can be made after the comparison. This removes
+the second-stage indirect inputs.
+
+There remain indirect first-stage writes into masks seen by
+\(j\). The set of such writes is a function of low sources
+disjoint from \(j\), independent of the entire original raw
+view of \(j\). Move these writes before the direct low
+decisions at \(j\). The only possible error is at a touched
+low source which triggers either before or after the move.
+The earlier bounds apply with \(n_1,2\theta\), by independence:
+truncate at \(n_1\) per viewer, and use at most
+\(n_1(1+\beta^{-n_1})2\theta\) for the chance of a changed
+trigger on the retained tuples. One such change costs at most
+one score for this viewer. The resulting modification of
+the original raw view can be removed by the independent-set
+density comparison with \(n_1,\sigma\). All later decisions
+at \(j\) can now be made just with its own direct rules.
+
+\paragraph{Using the nominal order in the direct experiment.}
+At a promoted source which was nominally low, move the evaluation
+of the original and first-family rules to the first stage.
+If a first-stage incoming insertion could change either decision,
+the source must trigger before or after that insertion.
+This event is small by exactly the same estimate as in the
+preceding paragraph. For a given promoted source its incoming
+first-stage set is independent of its original input, and the
+expected number of first-stage writes per viewer is at most
+\(M_1\). One can truncate their total at \(n_1\) by Markov
+and apply the preceding estimate with the individual incoming
+sets truncated at \(n_1\). Moving these evaluations cannot
+affect a high input, because the promoted sources were included
+in the high-to-high preinsertions. The second family still reads
+the updated high inputs. It can be applied as the final
+transformation on the displayed state: sources in its support
+are all high, and all its attempted writes into high labels
+are redundant. This last transformation at \(j\) is independent
+of \(r\) when using the rule without viewer suppressions.
+For a suppressed viewer we already charged the score.
+A first or second family correction made with probability one
+makes the corresponding original insertion redundant, as all
+later choices depend only on displayed values. In the first
+stage use the deletion for the first family alone. At nominal
+high sources use both deletions.
+
+We give two elementary comparisons to finish the passage to
+\(B_L,B_U,A_1\). Work at fixed rows and selectors in the direct
+experiment with the nominal order. All bounds here use the
+first-stage and nominal high original and first-family rules
+only. The second family is part of the bounded final test.
+The probabilities of insertions on the different channels
+will be denoted by \(u_e(x)\). Each depends on one source mask
+different from its destination. Under the raw product law
+their sum has bounded exponential moments of all fixed orders,
+with constants depending on the first-family parameters.
+The same holds for the sum of their support majorants.
+For a chosen insertion set \(I\), put
+\[
+  p_I(x)=\prod_{e\in I}u_e(x)\prod_{e\notin I}(1-u_e(x)).
+\]
+The measure that first uses the output \(x\) to evaluate these
+probabilities and has density
+\[
+                \sum_I p_I(x)\prod_{e\in I}x_e/p_e
+                                                               \tag{S12}
+\]
+is precisely the product of the indicated \(1+u_e Z_e\).
+The actual ordered experiment evaluates the low rules on
+the preimage and the high rules on the updated state. In its
+joint density for \(I,x\), the low source masks therefore
+have the original values of overwritten coordinates restored
+by independent resampling from their original channel laws.
+The high decision probabilities use \(x\), since high inputs
+receive only first-stage writes. This follows by summing over
+the overwritten input coordinates. All correction channels
+are independent of the static channels given the rows.
+
+The two densities coincide unless a touched nominal low mask
+triggers on its input or its output. More precisely this is
+an identity on the expanded space including the restored
+coordinates. For (S12) bound the exceptional mass by first
+ignoring the density factors \(x_e/p_e\). The mass of the
+event that an input or output triggers at a touched low mask
+is then \(O(M_1\theta)\). Indeed for each such mask \(V\)
+the entire set of attempted insertions into \(V\) depends
+only on the other masks and independent coins. Thus both the
+original and independently restored values at \(V\) have
+trigger probability \(q_V\). Cauchy--Schwarz absorbs the
+factors \(x_e/p_e\), since the sampled cardinality of \(I\)
+has bounded exponential moments. For the actual ordered experiment
+the analogous exceptional event is small by the earlier
+direct estimates: low writes are independent of the targeted
+raw mask, high writes hitting an active low input are rare by
+(D1) after truncating overloaded high sources, and inactive
+low masks remain independent conditional on the flags and
+the high decisions. Use these estimates also after disabling
+all residual original high rules. Their constants involve
+only the first-family parameters in the choice of \(\theta\);
+the overload and \(\sigma\) cutoffs can be taken later.
+For the high-output count in this direct version, the first-stage
+total is bounded in expectation by \(M_1\). Thus by truncating
+the total first-stage count and using (D1) the high-input vector
+is close to the raw vector in total variation. Use the degree
+bound for the count as before. This justifies (S12) for either
+version. Their difference has density \(B_L A_1(B_U-1)\)
+for purposes of the displayed test. In this formula one can
+include the first-family likelihoods at statically forced
+entries even when those writes were omitted in the experiment.
+Their dedicated channels are unused by the other likelihoods
+and the displayed test, since the OR is already one. Integrating
+such a channel gives exactly one.
+
+It remains to justify using just \(B_L\) in the version with
+residual original high rules disabled. Starting with just the
+original residual low writes, apply the following common
+transformation. Given their outcome \(x\), sample the coins
+for all first-family decisions, make their proposed writes
+to get \(z\), then reevaluate the same rules on \(z\) with the
+same coins. Apply the reevaluated writes to \(x\).
+The transformation is independent of \(r\) and of all the
+selectors. It agrees with the nominal order outside two
+exceptions. First a low mask touched by the original residual
+writes might trigger before or after these writes. This costs
+the preceding low estimates. Second a nominal low mask touched
+on the preliminary pass from \(x\) to \(z\) might trigger
+before or after that pass. To bound this event, replace the
+law of \(x\) by (S12) for the residual low writes alone.
+This replacement has already been justified and its density
+is bounded in norm two by the exponential moment estimate.
+Under the raw law the preliminary writes to each target are
+independent of that target's state. Truncate the total number
+of those writes at \(n_1\), and bound the remaining trigger
+probability by the same \(2\theta(1+\beta^{-n_1})\) per
+touched destination as above. Use Cauchy--Schwarz for the
+density of \(x\), increasing \(n_1\) before decreasing
+\(\theta\) if needed. Off the two exceptions, the low rules
+do not change, and on the preliminary pass the high masks
+receive exactly the intended low writes. The high decisions
+on the second pass are therefore the correct ones. Any
+attempted high-to-high insertion is redundant throughout.
+Now \(B_L\) alone with this common transformation and the
+last one by \(g'\) gives the first density estimate. Combining
+the two estimates proves the result.
+
+\paragraph{Order of choices.}
+Choose the first truncation \(m\), then \(\gamma\), the
+first suppression cutoff and \(M_1,B_1\), then the second
+truncation \(m\) and \(n_1\). Take \(\theta\) small enough
+for every use above. Choose \(\gamma'\) small enough for
+the second estimate, then bound the sizes of \(C_j\) by
+the second suppression and choose \(M_2,n_2\). Fix \(\theta'\)
+small enough for its comparisons. Choose the degree cutoff
+and the high-source overload cutoff sufficiently large, then
+\(\sigma\) sufficiently small. The final fixed static budget
+determines \(K_0,t_0,K_1,t_1\), in that order. Any small
+errors in the suppression estimates using \(G^c\) and in
+(S6) are absorbed at this last step. These choices make each
+of the finitely many averaged errors as small a multiple of
+\(d\) as desired.
+\end{proof}
+
+\paragraph{Other bounded degrees.}
+Both information bounds also hold for a centered polynomial
+of any fixed degree \(r_0\) in the viewer's private signs,
+chosen on the stated view, with values in a common interval
+of length one. Replace degree two in the test estimates by
+\(r_0\) and degree eight in the auxiliary estimates by
+\(4r_0\). For a polynomial \(P\) of degree \(r_0\)
+and norm \(\|P\|_2=1\), the same two applications of the
+fourth-norm inequality give \(\|P^4\|_2\le C_{r_0}\).
+The proof of (D4) and (S9) therefore applies, and the final
+score pairing uses Cauchy--Schwarz with the coefficient vector
+of the chosen test, of norm at most one. No bound on its
+number of coefficients is required.

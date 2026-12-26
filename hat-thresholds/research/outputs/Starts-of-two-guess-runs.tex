@@ -1,0 +1,908 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Where a two-guess run can start},pdfsubject={Score transfers and consecutive thresholds}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Where a two-guess run can start}
+\fancyhead[R]{\small\sffamily\color{quiet}Research note\quad 26 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\tcf}{\operatorname{tcf}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Win}{\mathsf{Win}}
+\newcommand{\img}{\mathbin{''}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH NOTE\hfill 26 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Where a two-guess run can start\par}
+\vspace{4pt}
+\noindent{\large\color{quiet}Lower bounds for the starting score, uniform across models\par}
+\medskip
+% Body only. Requires amsmath, amssymb, amsthm and the environments
+% theorem, lemma, corollary. All cross-reference labels begin with ro:.
+\section{The starting score and team size}\label{ro:intro}
+
+Each player sees all the binary stacks except their own. The positions
+are indexed by \(\omega\). Each player predicts the bits at two distinct
+positions of their own choice and earns one point if both are correct.
+The moves are simultaneous and the strategies are arbitrary functions.
+Write \(G(j)\) for the best guaranteed score on \(j\) seats, with
+\(G(0)=0\), and \(M(w)\) for the least team size guaranteeing \(w\).
+
+A run of length \(r\ge1\) starts at \(M(w)=n\) if
+\[
+                 M(w+j)=n+j \qquad (0\le j\le r).
+\]
+We use two distances from the elementary bounds,
+\[
+        d=n-2w-r,\qquad e=4w-n,\qquad d+e=2w-r.
+\]
+Thus \(d\) is the size of the last team minus twice its score,
+and \(e\) counts the seats saved at the first threshold compared
+with using \(w\) disjoint teams of four.
+
+\begin{theorem}\label{ro:main}
+Every sufficiently long run satisfies
+\[
+                         w>\frac{16}{15}r .
+\]
+At every length one has
+\[
+                       64w(e+4)\ge r^2 .
+\]
+Along any sequence of runs with \(r\to\infty\) and \(e=o(r)\),
+\[
+              \liminf\frac{4w(e+1)}{r^2}\ge1 .
+\]
+In particular a run starting at \(M(w)=4w\) requires
+\(w\ge(1-o(1))r^2/4\). All these bounds are uniform over
+models of \(\mathsf{ZFC}\).
+\end{theorem}
+
+The linear bound comes from using a smaller team's own strategy to
+correct a list of predictions on the other seats. The quadratic
+bounds need finer control of the corrections. In the last proof
+the margin in expected score can be less than one point even as
+the number of seats tends to infinity.
+
+\checkpt{Elementary comparisons}
+Adding a player cannot hurt. Fixing a player's stack and deleting
+that player costs at most one point. In particular,
+\[
+             G(n-1)=w-1,\qquad G(n+r)=w+r .
+\]
+For the second equality, a better score would give at least \(w\)
+after deleting \(r+1\) seats. Complementing or retaining each stack
+independently bounds the mean score of any strategy on \(j\) seats
+by \(j/2\), since at each seat the two orientations give at most
+one hit. Four players guarantee one point on the first two positions.
+Assign the four words in \(\mathbb F_2^2\) to distinct seats and let
+each predict the word making the sum of all four words equal to
+its target. Exactly one player scores. Thus
+\[
+          \lfloor j/4\rfloor\le G(j)\le j/2,\qquad d,e\ge0 .
+\]
+The stronger bound \(d\ge2\) follows from the two-seat averaging
+argument in \emph{Runs of adjacent thresholds with two guesses},
+Proposition~3. We will indicate where that refinement is used.
+
+\section{Restricting a strategy and assigning corrections}
+
+All random choices below are on finite sets. They prove existence
+of deterministic instructions. When several players must choose
+the same feasible plan, they use fixed orders agreed in advance.
+We write \([q]=\{1,\ldots,q\}\) and use natural logarithms unless
+the base is displayed.
+
+\begin{lemma}[Restriction tables]\label{ro:tables}
+Suppose \(b\) players can guarantee \((b-d)/2\). Keep \(p\)
+ordinary seats, \(1\le p\le b\), and fix the other \(b-p\) stacks
+to constants in all \(R=2^{b-p}\) possible ways. At any fixed
+ordinary deal let \(A_i(y)\) be the indicator of success at seat
+\(i\) using restriction \(y\). Then
+\begin{equation}\label{ro:mean}
+        \frac1R\sum_{i=1}^p\sum_{y=1}^R A_i(y)\ge\frac{p-d}{2}.
+\end{equation}
+Choose a uniform \(s\)-subset of the ordinary seats, \(0\le s\le p\),
+and give each selected seat an independent uniform restriction.
+For the selected score \(X\) and any \(t>0\),
+\[
+     \mathbb E X\ge\frac{s(p-d)}{2p},\qquad
+     \Pr\bigl(|X-\mathbb E X|\ge t\bigr)
+          \le 2\exp\bigl(-t^2/(8s)\bigr)\quad (s>0).
+\]
+\end{lemma}
+
+\begin{proof}
+Changing only one frozen constant makes that seat miss at least
+once in the pair of deals. Subtract the resulting upper bound
+\((b-p)/2\) from the original guarantee. This is the averaging
+argument of \emph{Runs of adjacent thresholds with two guesses},
+Proposition~2, with an arbitrary number of frozen seats.
+
+The expectation follows by linearity. Reveal the selected seats
+in random order, together with their restrictions, one at a time.
+Two possible choices at a step change the current score by at
+most one. Couple the remaining samples by transposing the two
+possible indices and using the same restrictions in corresponding
+places. At most one later score changes. The martingale of
+conditional expectations therefore has increments bounded by two.
+The Azuma--Hoeffding inequality gives the claim.
+\end{proof}
+
+Call a binary \(p\)-by-\(R\) table \emph{admissible} if it satisfies
+\eqref{ro:mean}. We can test all such tables, at most \(2^{pR}\)
+possibilities, without imposing any measurability condition on the
+original strategy. A selected player uses the actual stacks of all
+other ordinary players in the restriction, including the unselected
+players. The unselected players may play a separate strategy.
+
+\checkpt{Coordinate lines}
+In \([q]^k\) a line in direction \(i\) fixes all words except
+word \(i\). Two vertices are neighbors if they are distinct and
+on a common line. Write \(\pi_{-i}\) for deletion of word \(i\).
+If \(U\) is a nonempty set of vertices and \(\ell_L=|U\cap L|\),
+then
+\begin{equation}\label{ro:entropy}
+        \sum_{L:\,\ell_L>0}\ell_L\log\ell_L
+                    \le |U|\log|U|.
+\end{equation}
+Indeed, for a uniform vertex of \(U\), the conditional entropy of
+word \(i\) given all the others is the sum of
+\(\ell_L\log\ell_L/|U|\) over occupied \(i\)-lines. The sum of
+these conditional entropies is at most the joint entropy by the
+chain rule, since further conditioning cannot increase entropy.
+
+\begin{lemma}[Assigning lines]\label{ro:lines}
+Let \(E\subseteq[q]^k\), and let \(C>0\) and \(0<\eta<1\).
+If each connected component of \(E\) has at most \(2^{Ck}\)
+vertices, every vertex of \(E\) can be assigned to
+\(\lfloor(1-\eta)k\rfloor\) distinct incident lines with at most
+\(s_0=\lceil 2^{C/\eta}\rceil\) assignments on any line.
+\end{lemma}
+
+\begin{proof}
+For a subset \(U\) of one component, \eqref{ro:entropy} gives
+\(\sum_{\ell_L>s_0}\ell_L\le\eta k|U|\). Hence
+\[
+        \sum_L\min(s_0,\ell_L)\ge(1-\eta)k|U|.
+\]
+The inequality holds for every \(U\subseteq E\) because different
+components share no line. Send flow from a source to each vertex
+with capacity \(\lfloor(1-\eta)k\rfloor\), from vertices to their
+incident lines with capacity one, and from each line to a sink
+with capacity \(s_0\). For a fixed source-side vertex set \(U\)
+the smaller cut cost at line \(L\) is \(\min(s_0,\ell_L)\).
+The displayed inequalities therefore suffice to saturate all
+source edges. Integral flow gives the assignments.
+\end{proof}
+
+\section{Keeping the controllers' own strategy}\label{ro:transfer}
+
+\begin{theorem}[Transfer]\label{ro:transferthm}
+Suppose \(b\) players guarantee \((b-d)/2\). For \(k+p\le b\),
+\(p>0\) and \(0\le s\le p\), one has
+\begin{equation}\label{ro:transferineq}
+ G(k+p)\ge G(p-s)+
+        \min\left\{\frac k2,\ G(k)+\frac{s(p-d)}{2p}\right\}-o(k)
+\end{equation}
+as \(k\to\infty\) with \(b=O(k)\). For each fixed bound on \(b/k\),
+the error is uniform in all the other parameters and in the model.
+\end{theorem}
+
+The \(k\) extra players, called controllers, usually play their
+own strategy for \(G(k)\). When the selected ordinary players score
+too little, the controllers need almost \(k/2\) points. A controller
+cannot see whether the actual deal needs help. We choose the lines
+on which to change predictions so that at any deal outside the
+region receiving help, few controllers change their play.
+
+\begin{proof}
+Fix \(0<\eta<1/10\) and an integer \(C_0\) with \(b\le C_0 k\).
+Take the first \(m\) bits of each controller as one of \(q=2^m\)
+words. We specify the constant \(m\) below.
+
+\checkpt{Choosing the ordinary instructions}
+At each vertex of \([q]^k\), independently make the choices in
+Lemma~\ref{ro:tables}. All ordinary players see the actual vertex.
+The selected seats use their indicated restrictions and the other
+\(p-s\) play for \(G(p-s)\). For any admissible table let \(E\)
+consist of the vertices where the selected score is below
+\[
+                       \frac{s(p-d)}{2p}-\eta k .
+\]
+At fixed table the membership events are independent across
+vertices and each has probability at most \(\exp(-c_0 k)\) for
+some \(c_0>0\) depending only on \(C_0,\eta\), for all large \(k\).
+
+Put \(D=\lceil\eta k\rceil\). Let \(F\) consist of the vertices
+with at least \(D\) neighbors in \(E\). We can fix the ordinary
+instructions so that for \emph{every} admissible table,
+\begin{equation}\label{ro:centers}
+                    |F|\le 2^{Ck},\qquad C=C_0+2 .
+\end{equation}
+For one vertex the probability of belonging to \(F\) is at most
+\((kq)^D\exp(-c_0 kD)\le\exp(-c_1 k^2)\) eventually, with
+\(c_1>0\). At vertices of pairwise graph distance at least three
+the tests are independent. Put \(L=2^{(C_0+1)k}\). The probability
+that some admissible table has \(L\) such vertices in \(F\) is
+at most
+\[
+                  2^{pR}q^{kL}\exp(-c_1 k^2 L)<1
+\]
+eventually, since \(R=2^{b-p}\le2^{C_0 k}\) and \(q\) is fixed.
+For the resulting instructions, a maximal family of such vertices
+in \(F\) covers \(F\) by fewer than \(L\) balls of radius two.
+Thus \(|F|\le L(1+kq)^2\), proving \eqref{ro:centers}.
+
+\checkpt{Enlarging the set of centers}
+Starting with \(F\), adjoin a vertex whenever at least \(D\)
+different directions from it lead to neighbors in the current
+set. Stop when no further addition is possible and call the result
+\(C_*\). For any \(D-1\) coordinates the projection never changes.
+At every addition some witnessing direction is outside those
+coordinates, so the projected point is already present.
+Cover all coordinates by \(\lceil k/(D-1)\rceil\) sets of
+\(D-1\) coordinates. A point is determined by these projections,
+whence eventually
+\[
+        |C_*|\le 2^{C'k},\qquad C'=C\lceil 2/\eta\rceil .
+\]
+The constants \(C,C'\) are independent of \(q\). We may therefore
+take \(s_0=\lceil 2^{C'/\eta}\rceil\) and \(m=2^{s_0}+1\)
+from the outset.
+
+\checkpt{Changing the predictions}
+Apply Lemma~\ref{ro:lines} to \(C_*\) with constant \(C'\).
+Outside \(C_*\), fewer than \(D\) directions lead to \(C_*\),
+and fewer than \(D\) neighbors belong to \(E\). Consequently each
+vertex of \(E\setminus C_*\) has at least \(k-2D\) incident lines
+meeting \(E\cup C_*\) only at that vertex. Assign all those lines
+to it. No assignments conflict. Each vertex outside \(E\cup C_*\)
+lies on fewer than \(2D\) lines touching the union.
+
+The controllers keep their strategy for \(G(k)\) on lines disjoint
+from \(E\cup C_*\), using the actual full stacks of the other
+controllers. On each line touching the union choose two positions
+among the first \(m\) whose columns on its assigned words agree.
+There are at most \(2^{s_0}<m\) different columns. Predict one
+fair bit at both positions, independently from line to line.
+
+At each vertex of the union at least \(k-2D\) assigned lines
+give independent chances \(1/2\) of scoring. By Hoeffding's
+inequality the chance of fewer than \(k/2-3\eta k\) hits on the
+assigned lines is exponentially small in \(k\). The event is
+independent of the collection of events at nonneighbors, since
+they use disjoint line variables. The dependency degree is at
+most \(k(q-1)\), so the symmetric Lov\'asz local lemma gives a
+simultaneous choice of all predictions for large \(k\).
+
+All controllers see the ordinary stacks and can compute the entire
+table and the same plan. Each knows its line. Inside the union
+the controllers alone supply \(k/2-3\eta k\) points. Outside it,
+the controllers lose at most \(2D\) from \(G(k)\) and the selected
+ordinary score falls short of its mean bound by at most \(\eta k\).
+The unselected players always supply \(G(p-s)\). This proves
+\eqref{ro:transferineq} by letting \(\eta\) tend to zero.
+\end{proof}
+
+\section{A linear lower bound for the starting score}\label{ro:linear}
+
+Consider a sequence of runs with \(r\to\infty\) and \(w/r\to u\)
+finite. Passing to a subsequence, write
+\[
+             d/r\to z,\qquad e/r\to v,\qquad
+             A=2u+1+z=4u-v .
+\]
+Here \(v+z=2u-1\) and \((n-1)/r\to A\). Measure team sizes in
+units of \(r\). Pass to another subsequence on which the limits
+\[
+       \mathcal D(x)=
+       \lim\frac{\lfloor xr\rfloor-2G(\lfloor xr\rfloor)}{r}
+\]
+exist for all \(x\in[0,A]\). Indeed, take a diagonal subsequence
+on rational arguments and use the fact that \(j-2G(j)\) changes
+by one in absolute value at each step. Thus \(\mathcal D\) is
+continuous, and changing any team size by \(o(r)\) has no effect
+on the limit. In particular
+\[
+      0\le\mathcal D(x)\le x/2,\qquad \mathcal D(A)=1+z.
+\]
+Apply Theorem~\ref{ro:transferthm} to the original \(b=n+r\)
+seats with their guarantee \(w+r=(b-d)/2\). For \(x,p>0\),
+\(x+p\le A\) and \(0\le s\le p\), its conclusion becomes
+\begin{equation}\label{ro:scaled}
+  \mathcal D(x+p)\le
+       \mathcal D(p-s)+\max\{s,\mathcal D(x)+zs/p\}.
+\end{equation}
+The symbols \(x,p,s\) in \eqref{ro:scaled} denote the limiting
+numbers of controllers, ordinary seats and selected seats, respectively,
+after division by \(r\).
+
+\begin{lemma}\label{ro:fromends}
+One has \(u\ge1\). For \(v<K<2u\), put \(a=2u+1-K\).
+Then
+\begin{equation}\label{ro:lowerD}
+        \mathcal D(K)\ge
+            \frac{(K-v)(2u+1-K)}{A-K}
+            =\frac{a(2-a+z)}{a+z}.
+\end{equation}
+For any \(0<K\le A\), put \(p'=K-x\). Whenever
+\(0<x\le2(p'-z)\),
+\begin{equation}\label{ro:upperD}
+        \mathcal D(K)\le
+             \frac K2-\frac{x(p'-2z)}{4(p'-z)} .
+\end{equation}
+For \(x=0\) use the bound \(K/2\).
+\end{lemma}
+
+\begin{proof}
+If \(u<1\), choose \(2u<x<2\) and take \(s=p=A-x\) in
+\eqref{ro:scaled}. Both \(p\) and \(x/2+z\) are less than
+\(\mathcal D(A)=1+z\), a contradiction.
+
+Next take \(x=K,\ p=A-K\) and \(s<K-v\), so \(s<p\).
+The first choice in the maximum gives at most \((p+s)/2\),
+strictly below \(1+z\). Thus
+\[
+       1+z\le(p-s)/2+\mathcal D(K)+zs/p.
+\]
+Let \(s\) increase to \(K-v\) to obtain \eqref{ro:lowerD}.
+For \eqref{ro:upperD} apply \eqref{ro:scaled} at \(x+p'=K\)
+with \(s=xp'/(2(p'-z))\). This satisfies \(s\le p'\) and
+\(x/2+zs/p'=s\). Hence \(\mathcal D(K)\le(p'+s)/2\), as claimed.
+\end{proof}
+
+\checkpt{Excluding \(u\le16/15\)}
+Suppose \(1\le u\le16/15\). Take \(K=15/8\). Since
+\(0\le v,z\le17/15\), we have \(v<K<2u\), and
+\(9/8\le a\le151/120\). In each row below the indicated \(x\)
+is legal throughout the interval. The last column gives a lower
+bound on the difference of the right sides of
+\eqref{ro:lowerD} and \eqref{ro:upperD}.
+\[
+\begin{array}{c|c|c}
+  z & x & \text{lower bound}\\ \hline
+  {[0,1/4]}          &1     &1/30\\
+  {[1/4,1/2]}        &5/8   &1/400\\
+  {[1/2,3/5]}        &7/16  &1/600\\
+  {[3/5,4/5]}        &5/16  &1/3000\\
+  {[4/5,17/15]}      &0     &1/250
+\end{array}
+\]
+Only four substitutions per row are needed. The lower expression
+is concave separately in \(z\) and \(a\), as seen from the forms
+\[
+         a-\frac{2a(a-1)}{a+z},
+         \qquad
+         2+2z-a-\frac{2z(1+z)}{a+z}.
+\]
+The upper expression is convex in \(z\) and independent of \(a\).
+The difference therefore attains its minimum at a corner of each
+rectangle. Substituting the two endpoints of the row and the two
+endpoints of the \(a\)-interval gives the displayed positive bounds.
+This contradicts Lemma~\ref{ro:fromends}. An unbounded sequence of
+lengths with \(w\le16r/15\) would have a subsequence of the kind just
+excluded. This proves the linear assertion of Theorem~\ref{ro:main}.
+
+\begin{corollary}\label{ro:region}
+In the limiting notation above, \(v,z>0\). Moreover
+\[
+  \begin{aligned}
+       4uz&\ge1+z+2z^2,\\
+       4uv&\ge1+v+\tfrac94v^2 &&\text{when }v\le2/3 .
+  \end{aligned}
+\]
+\end{corollary}
+
+\begin{proof}
+For \(v\le2/3\) take \(K=1+3v/2\) in \eqref{ro:lowerD}
+and use \(\mathcal D(K)\le K/2\). After multiplication by
+\(2(A-K)\) this gives
+\[
+         0\le K^2-(2+3v)K+4uv+2v
+             =4uv-1-v-\tfrac94v^2 .
+\]
+In particular \(v=0\) is impossible.
+
+With all ordinary seats selected, \eqref{ro:scaled} gives
+\[
+       \mathcal D(x)\le\max\{x-y,z+\mathcal D(y)\}
+                                   \qquad(0<y<x\le A).
+\]
+If \(\mathcal D(x)\ge t>0\), then \(x\ge2t\). Letting \(y\)
+decrease to \(x-t\) from above gives
+\(\mathcal D(x-t)\ge t-z\). Starting with \(\mathcal D(A)=1+z\)
+and iterating, for every integer \(j\ge1\) with \((j-1)z<1\)
+we obtain
+\[
+   \mathcal D\left(2u-(j-1)+\tfrac12(j-1)(j-2)z\right)
+                       \ge 1-(j-1)z .
+\]
+The upper bound on \(\mathcal D\) now gives
+\(2u\ge j+1-(j-1)(j+2)z/2\). This excludes \(z=0\).
+For \(0<z\le1\), set \(j=\lfloor1/z\rfloor\) and
+\(\theta=1/z-j\). Substitution gives
+\(4uz\ge1+z+(2+\theta-\theta^2)z^2\). For \(z>1\) it suffices
+that \(2u\ge1+z\), since \(v\ge0\).
+\end{proof}
+
+\section{Matching demands on a cube of four words}\label{ro:walsh}
+
+For the quadratic bounds we use some controllers who always predict
+their first two bits. If there are \(h\) such controllers, the
+possible words form \(V=[4]^h\). A line in direction \(i\) lets
+controller \(i\) put one point at any of its four vertices.
+Suppose the controllers can compute the nonnegative integer demand
+\(D(\alpha)\) at every possible \(\alpha\in V\), without needing
+to know the actual \(\alpha\). They can meet the demands exactly
+or exceed them if
+\begin{equation}\label{ro:hall}
+       \sum_{\alpha\in U}D(\alpha)
+               \le\sum_{i=1}^h|\pi_{-i}U| \qquad(U\subseteq V).
+\end{equation}
+Indeed, match \(D(\alpha)\) copies of each vertex to incident lines.
+These are Hall's inequalities. Each controller knows the actual
+line it must use.
+
+The next lemma reduces the number of tests needed to establish
+\eqref{ro:hall}. It will be used first for a single random score
+table and then for a sum of two tables chosen at different stages.
+
+\begin{lemma}[Weighted tests]\label{ro:tests}
+Put \(N=4^h\). Fix \(0<A\le B\), an integer \(L\ge0\)
+with \(L+1\ge3(A+B)\), and \(P>0\). Write
+\[
+         Q=N(3/4)^{3P},\qquad
+         J=\sum_{j=0}^{\min(L,h)}\binom hj3^j\le 3^L2^h.
+\]
+There is a family of at most \((2N+1)^J\) tests
+\((F,l)\), where \(F:V\to[0,1]\), \(l\ge Q\), and
+\(\sum F^2\le2l\). Say that \(Y:V\to\mathbb R\) passes at
+tolerance \(\lambda>0\) if every test satisfies
+\(\sum_\alpha F(\alpha)Y(\alpha)\ge-\lambda l\).
+\begin{enumerate}
+ \item If \(-A\le Y\le B\), \(P\ge4(A-\lambda)\), and
+ \(Y\) passes at tolerance \(\lambda\), then
+ \[
+       \sum_{\alpha\in U}(h/4-\lambda-Y(\alpha))
+             \le \sum_{i=1}^h|\pi_{-i}U| \qquad(U\subseteq V).
+ \]
+ \item If the entries of \(Y\) are independent with nonnegative
+ means, each in an interval of length at most \(S>0\), the
+ probability of failing at tolerance \(\lambda\) is at most
+ \[
+                (2N+1)^J\exp(-\lambda^2 Q/S^2).
+ \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For \(U\subseteq V\), put \(l=|U|\) and
+\[
+        H=4\sum_i|\pi_{-i}U|-hl
+           =\sum_{\text{occupied lines }L'}(4-\ell_{L'}).
+\]
+The first assertion is automatic if \(H\ge Pl\).
+Otherwise \eqref{ro:entropy} gives
+\[
+ l\log(N/l)
+     \le\sum_{\text{occupied lines }L'}
+               \ell_{L'}\log(4/\ell_{L'})
+     \le 3\log(4/3)H .
+\]
+The last inequality follows by checking the four line sizes.
+Thus \(l\ge Q\).
+
+Identify the word cube with \((\mathbb F_2^2)^h\), and use
+its Walsh characters. The degree is the number of word coordinates
+on which the character is nonconstant. Let \(u=1_U\), and let
+\(f\) be its orthogonal projection onto degrees at most \(L\).
+Write \(E_i\) for averaging on \(i\)-lines and use the sum norm
+\(\|g\|_2^2=\sum_{\alpha\in V}|g(\alpha)|^2\). Each character
+contributes its degree times its squared norm to the sum of the
+coordinate variances. Hence
+\begin{equation}\label{ro:variance}
+   (L+1)\|u-f\|_2^2\le\sum_i\|u-E_i u\|_2^2
+     =\sum_{\text{occupied lines }L'}
+              \frac{\ell_{L'}(4-\ell_{L'})}{4}\le\frac{3H}{4}.
+\end{equation}
+There are \(J\) characters of the indicated degrees. Each coefficient
+is a multiple of \(1/N\) in \([-1,1]\), and the constant coefficient
+is \(l/N\).
+
+Take one test per distinct projection, using
+\[
+                     F=\min\{1,(A+B)f^2/B\}.
+\]
+Then \(\sum F^2\le\sum F\le2\|f\|_2^2\le2l\). The key pointwise
+inequality is
+\[
+               Y(u-F)\ge -(A+B)(u-f)^2 .
+\]
+For \(u=0\) use \(Y\le B\). For \(u=1\) use \(Y\ge-A\) and
+\(
+ f^2/B+(1-f)^2/A\ge1/(A+B)
+\).
+By \eqref{ro:variance} the total loss in replacing \(F\) by \(u\)
+is at most \(H/4\). A passing table therefore satisfies
+\(\sum_{\alpha\in U}Y(\alpha)\ge-\lambda l-H/4\), as required.
+Finally, Hoeffding's inequality for a fixed test bounds its failure
+probability by \(\exp(-\lambda^2 l/S^2)\), since
+\(\sum F^2\le2l\). Take the union bound over the tests.
+\end{proof}
+
+\section{Bounds at explicit finite parameters}\label{ro:finite}
+
+Here is a common application of Lemma~\ref{ro:tests}. Reserve \(h\)
+controllers using four words, take \(p=n-1-h\) ordinary players,
+and freeze the \(b-p=h+r+1\) other seats of the original
+\(b=n+r\) strategy. At each controller vertex choose a uniform
+\(s\)-subset of the ordinary seats and a \emph{single} uniform
+restriction for all selected seats there. Different vertices
+make independent choices. The selected score \(X(\alpha)\)
+lies in \([0,s]\) and, by linearity,
+\begin{equation}\label{ro:finiteexpect}
+          \mathbb E X(\alpha)
+                 \ge\frac{s}{p}\left(w+\frac{r-h-1}{2}\right).
+\end{equation}
+The unselected seats give \(f=\lfloor(p-s)/4\rfloor\) guaranteed
+points. Set \(W=w-f\) and \(P=4W-h\).
+
+Suppose \(W\ge s,\ P>0\), and
+\[
+          \mathbb E X(\alpha)\ge\mu=(P+1)/4,\qquad \mu\le s/2 .
+\]
+Use the weighted tests with \(A=\mu,\ B=s-\mu,\ L=3s-1\)
+and \(\lambda=1/4\). For \(Y=X-\mu\), the required controller
+score \(W-X\) is \(h/4-\lambda-Y\). Hence any passing table
+allows the assignment \eqref{ro:hall}. The controllers see the
+ordinary deal and can compute \(X\) at every vertex. If at most
+\(T\) input tables need testing, we can choose the public
+instructions to work on all deals provided
+\begin{equation}\label{ro:finitecondition}
+       \frac{16s^2}{Q}\bigl(\log T+J\log(2N+1)\bigr)<1,
+       \qquad
+       \begin{aligned}
+        N&=4^h,\quad Q=N(3/4)^{3P},\\
+        J&\le3^{3s-1}2^h .
+       \end{aligned}
+\end{equation}
+This follows by a union bound. It would give \(w\) points on
+\(n-1\) seats, contradicting the run.
+
+\checkpt{The finite quadratic bound}
+Suppose \(64w(e+4)<r^2\). Since \(2w\ge r\), this gives
+\(e+4<r/32\), so \(r>128\). Choose
+\[
+        h=\lfloor3r/2\rfloor,\quad p=n-1-h,\quad
+        s=\lfloor h/8\rfloor,\quad R=2^{h+r+1}.
+\]
+Then \(h\ge193,\ p>s,\ s\ge r/6\). The floor in \(f\) gives
+\[
+        s+e+1\le P\le s+e+4\le3h/20 .
+\]
+In particular \(W>s\) and \((P+1)/4\le s/2\).
+By \eqref{ro:finiteexpect},
+\[
+   4\mathbb E X(\alpha)\ge s+\frac{s}{p}(2r-h+e-1).
+\]
+Here \(2r-h+e-1\ge15r/32\) and \(p\le4w\), giving
+\[
+    \frac{s}{p}(2r-h+e-1)\ge\frac{5r^2}{256w}>
+                  \frac54(e+4)\ge e+5 .
+\]
+Thus the required mean bound holds.
+
+Use \(T=2^{pR}\). From \(3\log_2(4/3)<5/4\) and the
+bound on \(P\),
+\[
+      Q/N\ge2^{-3h/16},\qquad
+      R/N=2^{r+1-h}\le2^{-5h/16},\qquad
+      J/N\le2^{5s-h}\le2^{-3h/8}.
+\]
+Both \(p<4w<r^2/64\) and \(\log(2N+1)\le2h\) are at most
+\(h^2/64\). Consequently the left side of
+\eqref{ro:finitecondition} is at most
+\(h^4 2^{-h/8}/128<1\) for \(h\ge193\). This proves the
+finite assertion of Theorem~\ref{ro:main}.
+
+\begin{corollary}[An explicit linear comparison]\label{ro:explicit}
+Every run satisfies
+\[
+       2r-3<6P+3\log_2 P+3,\qquad P=4w-2r+3 .
+\]
+In particular \(w>7r/12-1-\frac18\log_2(r/3+3)\).
+\end{corollary}
+
+\begin{proof}
+Here we use \(d\ge2\) from Proposition~3 of
+\emph{Runs of adjacent thresholds with two guesses}, so that
+\(P=2(d+e)+3\ge7\). Suppose \(h=2r-3\ge H_0=6P+3\log_2P+3\).
+Take \(s=p=n-1-h=2d+e+2\le P-1\). Then
+\(W=w=(h+P)/4>s\) and \((P+1)/4\le s/2\).
+By \eqref{ro:finiteexpect}, \(\mathbb E X(\alpha)\ge(P+1)/4\).
+Since all ordinary players use one restriction, only its total
+score is needed. Thus \(T=(s+1)^R\) suffices with \(R=2^{h+r+1}\).
+
+In \eqref{ro:finitecondition} the first term is at most
+\(32P(8/27)^P<1/2\). Indeed use \(R/N=2^{-(h-5)/2}\),
+\(h\ge H_0\), and \(\log(P+1)\le\sqrt P\).
+For the second, \(J\le3^{3P-4}2^h\) and
+\(\log(2N+1)\le2h\) give the bound
+\[
+       \frac{32}{81}P^2 h\,2^{6P-h}
+       \le\frac{32}{81}P^2 H_0\,2^{6P-H_0}\le\frac{32}{81},
+\]
+since \(H_0\le8P\). This proves the strict comparison. Its last
+consequence follows by substituting \(P<r/3+3\) if \(2w-r<r/6\).
+Otherwise \(w\ge7r/12\) already.
+\end{proof}
+
+\section{Quadratic growth near the four-player bound}\label{ro:hybrid}
+
+We finish the proof of Theorem~\ref{ro:main}. Suppose along a
+sequence with \(k=r\to\infty\) that \(e=o(k)\) and
+\begin{equation}\label{ro:contradiction}
+                    4w(e+1)\le(1-\gamma)k^2
+\end{equation}
+for a fixed \(0<\gamma<1/2\). Our ordinary score will have a
+margin bounded below by a positive constant. We reserve a small
+group of controllers to turn this margin into a deterministic
+guarantee by matching on four words. The remaining controllers
+work in blocks. Their task is to cover the large downward
+fluctuations while costing very little on other deals.
+
+\subsection{How the two groups share the work}
+
+Keep \(p=n-1-k\) ordinary seats. Use the restriction tables of
+Lemma~\ref{ro:tables} with \(R=2^{2k+1}\). Take the largest
+integer \(s\le(1-\gamma/4)k\) with \(s\equiv p\pmod4\).
+We have \(s<p\) for large \(k\), since \(p=2w+d-1\ge k-1\).
+The unselected seats give \(f=(p-s)/4\) points. Put
+\[
+       W=w-f=\frac{k+s+e+1}{4},\qquad
+       \mu=W-k/4=\frac{s+e+1}{4},\qquad
+       a=\gamma/64,\qquad \delta=1/1024.
+\]
+For the selected score \(X\) when using independent restrictions,
+\(\mathbb E X\ge s(w-1/2)/p\). Thus
+\begin{align}
+ 4(\mathbb E X-\mu)
+   &\ge \frac{s(k+e-1)}p-(e+1) \notag\\
+   &\ge\left(\frac{1-\gamma/4+o(1)}{1-\gamma}-1\right)(e+1)
+            \ge \gamma/2,                                      \label{ro:margin}
+\end{align}
+by \(p\le4w\) and \eqref{ro:contradiction}. In particular
+\(\mathbb E X\ge\mu+8a\). Lemma~\ref{ro:tables} gives exponentially
+small tails for deviations by any fixed positive multiple of \(k\).
+
+Choose a fixed positive multiple \(B\) of four sufficiently large.
+Let \(h/k\to\gamma/32\) with \(K=k-h=Bb_0\) divisible by \(B\).
+Reserve \(h\) controllers for the four-word matching, with vector
+\(\alpha\in[4]^h\). Split the remaining \(K\) controllers into
+\(b_0\) blocks of size \(B\). Choose \(B\) large enough that
+\(2b_0\le\delta h\) eventually. For \(\beta=\gamma/256\),
+\begin{equation}\label{ro:blocksize}
+        \lfloor(1-\beta)b_0\rfloor B/2\ge W
+\end{equation}
+eventually, because \((K/2-W)/k\to3\gamma/64\).
+
+\checkpt{The tests for the four-word controllers}
+Use Lemma~\ref{ro:tests} with
+\[
+       A=B_{\rm test}=3\delta h,\qquad
+       L=\lfloor h/4\rfloor,\qquad P=12\delta h ,
+\]
+where \(B_{\rm test}\) is the lemma's upper bound on a table entry.
+There are two consequences we will need.
+
+\begin{enumerate}
+\item Suppose \(|Z|,|T|\le\delta h\) on \([4]^h\). If \(Z-4a\)
+and \(T+a\) both pass at tolerance \(a/2\), then \(Y=Z+T-a\)
+passes at tolerance \(a\) because the test weights are nonnegative.
+For large \(h\) we have \(|Y|\le3\delta h\). The first assertion of
+the lemma therefore gives
+\begin{equation}\label{ro:finalcut}
+         \sum_{\alpha\in U}(h/4-Z(\alpha)-T(\alpha))
+                     \le\sum_i|\pi_{-i}U| .
+\end{equation}
+\item For independent entries of nonnegative means bounded by
+\(2\delta h\) in absolute value, the probability of failing
+at tolerance \(a/2\) is at most \(\exp(-2^h)\) eventually.
+Indeed \(Q\ge N2^{-h/4}\), \(J\le 3^{h/4}2^h\le N2^{-h/2}\),
+and \(S=4\delta h\) suffices. The negative term in the logarithm
+of the probability bound has magnitude at least a positive constant
+times \(2^{7h/4}/h^2\), whereas \(J\log(2N+1)=O(h2^{3h/2})\).
+\end{enumerate}
+
+\subsection{Covering the deals with low ordinary scores}
+
+Set
+\[
+     R_0=\lceil 2^{6B/\beta}\rceil,\qquad
+     m_0=1+\lceil k^{2/B}\rceil,\qquad
+     m=2^{BR_0}m_0,\qquad q=2^{Bm}.
+\]
+The first \(m\) bits of each of the \(B\) members of a block
+form a single word in \([q]\). Write \(v\in[q]^{b_0}\) for
+the block vector. Here \(\log q=O(k^{2/B})=o(k)\).
+Make the ordinary random choices independently at every pair
+\((v,\alpha)\). These choices are to be fixed publicly.
+
+For fixed admissible ordinary tables let \(X(v,\alpha)\) be the
+selected score and put
+\[
+      Z(v,\alpha)=
+       \max\{-\delta h,\min\{\delta h,X(v,\alpha)-\mu\}\}.
+\]
+Each entry has mean at least \(4a\) eventually. To see this,
+first replace \(X-\mu\) by the smaller variable
+\(8a+X-\mathbb E X\), using \eqref{ro:margin}. The upper truncation
+then loses at most \(O(k)\exp(-c k)\) in expectation for some
+\(c>0\), by the deviation bound. The lower truncation only helps.
+
+Call \(v\) exceptional if \(Z(v,\cdot)-4a\) fails at tolerance
+\(a/2\). For each \(\alpha\), put \(v\) in \(E_\alpha\) if
+it is exceptional or \(X(v,\alpha)<\mu-\delta h\). For fixed
+tables and \(\alpha\), these events are independent over \(v\).
+Their probabilities are at most \(\exp(-c'k)\) eventually, by
+the second consequence of the tests and another use of the
+deviation bound.
+
+We can fix the ordinary choices so that every component of every
+\(E_\alpha\), for all admissible tables, has fewer than
+\(L_0=2^{3k}\) vertices. A larger component contains a connected
+subset of size \(L_0\). By walking around a spanning tree from a
+chosen root there are at most \(q^{b_0}(b_0q)^{2L_0}\) such subsets.
+The union bound over tables and \(\alpha\) is therefore at most
+\[
+      2^{pR}4^h q^{b_0}(b_0q)^{2L_0}\exp(-c'kL_0)<1
+\]
+eventually, since \(p\le k^2\), \(R=2^{2k+1}\), and
+\(\log(b_0q)=o(k)\).
+
+Apply Lemma~\ref{ro:lines} at each \(\alpha\) to assign each vertex
+of \(E_\alpha\) to \(\lfloor(1-\beta)b_0\rfloor\) incident lines
+in the block cube, with at most \(R_0\) assigned block words per
+line. Indeed \(\log_2 L_0=3k\le6B b_0\) eventually. A block knows
+its own line from the other block words. In the at most \(BR_0\)
+binary strings in its assigned words there are at least \(m_0\)
+positions with identical columns. On those positions every member
+of an assigned block word has a constant bit.
+
+\subsection{A lottery for one block}
+
+\begin{lemma}\label{ro:block}
+Fix \(B\) divisible by four, and a common set of \(m_0\) positions.
+Call a player special if their stack is constant on those positions.
+For all sufficiently large \(m_0\) there is a finite lottery of
+strategies on the block of \(B\) players with the following properties.
+\begin{enumerate}
+\item If everyone is special, every strategy scores exactly \(B/2\).
+\item Otherwise the score differs from \(B/4\) by at most two,
+and its mean is at least
+\[
+                     \frac B4-\frac{B}{4(m_0-1)^B}.
+\]
+\end{enumerate}
+All the predictions and decisions use only the indicated positions.
+\end{lemma}
+
+\begin{proof}
+On two fixed positions from the set, start with the four-word sum
+strategy in disjoint teams of four. Translate the target words by
+a common uniform word. The total score is exactly \(B/4\) and
+each member's mean is \(1/4\). Make all decisions to change this
+strategy independently of the translation.
+
+Let \(j\) be the number of nonspecial peers a member sees.
+When \(j=0\), change to predicting a common bit on two uniform
+distinct positions from the set. The predicted bit is the sum
+modulo two of all the peers' constant bits, a fixed seat bit,
+and one shared fair bit. Give each seat bit to half the block.
+If everyone is special, the total parity and the shared bit
+determine which half wins. Otherwise at most one member sees
+\(j=0\).
+
+For \(0\le j\le B-1\), put
+\[
+             a_j=\left(\binom{B-1}{j}(m_0-1)^j\right)^{-1}.
+\]
+Designate one uniform member of the block. For \(j\ge1\) only
+the designated member may change, with conditional probability
+\(B a_j\), at most one for large \(m_0\). On a change, predict
+a fair common bit at a uniform pair from the set. Thus the chance
+of a change is \(a_j\) for each member seeing \(j\), including
+\(a_0=1\). With at least one nonspecial member, at most two
+players change.
+
+At a special member the new prediction has success probability
+\(1/2\). At a nonspecial member it is at least
+\(1/4-1/(4(m_0-1))\), since at most \(m_0^2/4\) unordered
+pairs of positions have different bits. If there are \(l\)
+nonspecial members, \(1\le l<B\), the total mean gain is therefore
+at least
+\[
+        \frac{(B-l)a_l}{4}-\frac{l a_{l-1}}{4(m_0-1)}=0 .
+\]
+When \(l=B\), only the second term remains, with magnitude
+\(B/(4(m_0-1)^B)\). This proves both assertions.
+\end{proof}
+
+\subsection{Making all choices simultaneously}
+
+Fix the ordinary stacks, visible to all controllers. For every
+\(\alpha\) and every block line, independently choose an outcome of
+Lemma~\ref{ro:block} on the \(m_0\) positions already chosen for that
+line. At \(v\in E_\alpha\), the assigned blocks alone score at
+least \(\lfloor(1-\beta)b_0\rfloor B/2\ge W\) by
+\eqref{ro:blocksize}, whatever the outcomes.
+
+Set \(T(v,\alpha)=0\) if \(v\in E_\alpha\). Elsewhere define
+\(T(v,\alpha)\) by summing the block score minus \(B/4\) over
+the blocks in which at least one member is nonspecial. The omitted
+blocks contribute a positive bonus over \(B/4\). We have
+\[
+       |T|\le2b_0\le\delta h,\qquad
+       \mathbb E T\ge-\frac{K}{4(m_0-1)^B}\ge-a
+\]
+eventually. At fixed \(v\) the entries over \(\alpha\) are
+independent. The second consequence of the four-word tests now
+shows that we can choose the block strategies so that
+\(T(v,\cdot)+a\) passes at tolerance \(a/2\) for every \(v\).
+Indeed the probability of any failure is at most
+\(q^{b_0}\exp(-2^h)<1\) eventually.
+
+For an exceptional \(v\) every \(\alpha\) is already covered.
+For any other \(v\), the selected ordinary score plus the block
+scores is at least
+\[
+                 W-h/4+Z(v,\alpha)+T(v,\alpha).
+\]
+When \(v\notin E_\alpha\), the lower truncation in \(Z\) is
+inactive and \(\mu+K/4=W-h/4\). When \(v\in E_\alpha\),
+the blocks alone give \(W\), and \(T=0\). Thus the remaining
+integer demand, taken to be zero if the target has already been
+met, is at most \(h/4-Z-T\), which is positive. Since both
+tests pass, \eqref{ro:finalcut} gives every inequality in
+\eqref{ro:hall}. Matching meets the remaining demand.
+
+\checkpt{Information used by each player}
+The ordinary players see \((v,\alpha)\) and use the public
+instructions fixed before play. A member of a block sees the
+ordinary stacks, \(\alpha\), the other block words and all peers
+in the block. These determine the assigned line, its positions,
+the common plan and that member's move. A four-word controller sees
+the ordinary stacks and \(v\). Using the same fixed orders, this
+controller computes the entire plan and the demands for all
+hypothetical \(\alpha\), then uses the line determined by the
+other four-word controllers. In particular, a block member does
+not need to know whether the actual \(v\) belongs to \(E_\alpha\).
+
+The resulting score on \(n-1\) seats is at least \(f+W=w\), a
+contradiction. This rules out \eqref{ro:contradiction} and completes
+the proof of Theorem~\ref{ro:main}.
+
+The bounds restrict how soon a run can occur as the prescribed
+length grows. They leave open whether runs of arbitrarily large
+prescribed finite length are possible in different models, or even
+whether a two-step run is possible.
+\end{document}

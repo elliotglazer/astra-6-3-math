@@ -1,0 +1,426 @@
+% Insert after the seven-packet construction. Uses the same notation.
+\section{Balancing the nominations on selected groups of actors}
+\label{sec:coding-group-nominations}
+
+We give the rounding argument explicitly, since both the sign
+dependence and the number of groups are important here.
+Let $\mathcal A$ be a family of sets of actors, including
+the whole set, with at most $t_0$ sets through any one actor.
+The number $t_0$ is an absolute constant. The sets can be
+intersected with the surviving actors. In particular we may
+use the blocks, the batches which are unions of these blocks,
+and the full set. The error bounds below do not involve
+the number of blocks or batches. To avoid confusion call
+the vertices of the tournament \emph{label blocks}.
+
+In each label block divide the fourteen-label clusters into
+$g$ comparable gate groups. The open clusters in a label block
+will be one of its gate groups. The rounding is simultaneous
+for all these choices and is independent of them. In particular,
+neither $g$ nor the open fraction $p=1/g$ enters the bound.
+
+\paragraph{A rounding observation.}
+Suppose each of finitely many variables chooses one of finitely
+many vectors, with a specified probability distribution. Suppose
+all vectors for a given variable are supported on a common set
+of at most $T$ rows, and every entry has absolute value at
+most $B$. We may select one vector per variable with the sum
+within $4BT$ of the mean in every row. Begin with the given
+probabilities and keep every variable sum one. Drop a row
+once at most $2T$ unfixed variables can affect it. If $f>0$
+variables are still unfixed, at least $2f$ coordinates of
+probability are positive there, while fewer than $f$ row sums
+and $f$ variable sums must be preserved. Move in a nonzero
+null direction up to the first vanishing coordinate. Never
+restore a zero probability. This terminates with whole choices,
+and after dropping a row its sum can change by at most $4BT$.
+
+
+\paragraph{The corrected rule in the range of many discards.}
+Prepare an auxiliary table in the range $b+a>D$ when $a\le A$,
+the apparent missing size is at most $H$, and the apparent
+number of repeated labels is at most $C$. Here the thresholds
+are fixed integers. The table itself is independent of the
+gate choices. Its use alongside the ordinary tables is
+specified below. The construction for $b+a\le D$ is kept
+as before.
+
+In a visible profile retain the missing set $N$, and keep the
+label and seat of each singleton. Regard all other seats as
+blank. Retain the visible signs on all seats. In particular,
+identities of carriers of repeated labels are not recorded.
+The set of repeated labels is recovered by taking the
+complement of $N$ and the singleton labels in the publicly
+remaining labels. The omission of a true singleton adds its
+label to $N$. The omission of an $F$ actor outside a doubleton
+leaves the singleton list unchanged and $N=M$.
+
+If $j\in N$ points to every other member of $N$, insert it
+at the hole. There is at most one such candidate. Whenever
+the fourteen labels of its cluster $C'$ are singletons in
+this filling $L$, use the following rule, regardless of
+whether the gate is open. All other visible profiles in this
+range use a free variable, one for each retained visible
+profile including the hole and the visible signs. This
+variable nominates a bit and starts with equal probabilities.
+
+A cluster variable is indexed by the filled list $L$, the
+cluster $C'$, and the signs \emph{outside} its fourteen seats.
+It supplies a bit $u_i$ at each of these fourteen labels.
+Let $E_{C'}$ consist of the seven labels with $\alpha_i=0$.
+Choose uniformly from the vectors satisfying
+$\bigoplus_{i\in E_{C'}}u_i=0$. Every coordinate is fair.
+Choose two distinguished labels in $E_{C'}$ by public order,
+at seats $v_1,v_2$. The first nominates $u_i$ plus the XOR of
+all signs except that at $v_1$. The second nominates $u_i$
+plus the sign at $v_1$. All other nominations are $u_i$.
+Each nomination uses only the available signs.
+
+
+For a true full singleton cluster in a block pointing to every
+member of $M$, every member of the cluster uses this same
+variable when the singleton rule is in range. The XOR of the
+seven nominations on $E_{C'}$ equals the total parity $P$.
+Writing the successful prediction indicators as bits, their
+XOR on $E_{C'}$ is therefore one. The old seven-packet rule
+has exactly this property on every genuine full open cluster.
+Indeed the XOR of the seven winning $\alpha$ values is
+$P\oplus P=0$, and the success indicator on the $\alpha=0$
+member of a pair is one plus its winning $\alpha$ value.
+
+\paragraph{Rows used in the rounding.}
+At every actual retained profile and every assignment of
+\emph{all} its signs take the following rows, summing $+1$
+for a correct parity prediction and $-1$ for an incorrect one.
+Each row can be restricted to any set of $\mathcal A$.
+Include only nominations in the indicated range.
+\begin{enumerate}
+\item Take the sum on all actual singleton seats.
+\item Take the sum for the formal $F$ deletions. These are
+the deletions of one blank seat from the retained profile
+without any other change to that profile.
+\item Separately for each gate group in each label block,
+take the sum on all singleton labels in that group. Include
+the shorter terminal cluster in some gate group.
+\item Separately for each label block pointing to $M$ and
+each gate group in that block, take the sum on all its full
+singleton clusters.
+\end{enumerate}
+For the second item we may include the formal deletions
+even if no actual occurrence at a seat would yield that view.
+
+Every row has mean zero. Consider first a free variable.
+Fix the full sign at the hole in either of the two possible
+ways. It may come from one formal $F$ deletion, or from
+one singleton deletion per choice of the missing singleton
+in $N$. Thus at most $H+1$ actual retained lists need be
+considered. In each case the actor belongs to at most $t_0$
+of the group restrictions, and at most one specific gate
+group is relevant to that actor.
+
+
+For a cluster variable first restore the fourteen omitted
+signs, in at most $2^{14}$ ways, and choose the acting
+member $j$ of the cluster. The actual list can again be
+reconstructed in at most $H+1$ ways. Namely remove $j$
+at its seat, adding $j$ to the missing set. The seat can
+then be blank or filled with one of the now missing labels.
+This argument includes every false insertion at a blank or
+at a singleton with a different actual label. It does not
+assume that the other signs are constant across seats.
+
+Consequently we can take
+\[
+                 T=2^{14}\cdot14\cdot(H+1)\cdot3t_0,
+                 \qquad B=14
+\]
+in the rounding observation. Each variable has at most
+fourteen summands in any fixed row. Fix the resulting choices
+once and for all. The signed discrepancy of each displayed
+row is at most $4BT$. When all actual $F$ predictions are in
+range, the formal $F$ row may differ from the actual one
+on at most $2c$ doubleton seats, changing the discrepancy
+bound by at most $4c$. On $c\le C+1$ this costs a fixed
+constant. In particular the signed sums on the $S$ and
+$F$ seats remain bounded after deleting any fixed number
+of disjoint members of $\mathcal A$, with a bound depending
+only on that number, $t_0,H,C$. A union with overlaps can
+also be used if its indicator is a bounded integer linear
+combination of the group indicators.
+
+\paragraph{Intersecting two pools.}
+For each of two closed supported programs choose the same
+label block pointing to both missing sets. Take its open gate
+group. Write $R$ for the number of full fourteen-label
+clusters there, before excluding any labels unavailable
+in the two programs. At most
+\[
+                V=4\delta d+2(2+A+H+C+1)
+\]
+clusters are lost in total if $b\le\delta d$. Suppose that
+in each program at most $\lambda d$ actors are removed by
+activation. At most $2\lambda d$ further clusters are lost
+in the two programs combined.
+
+
+Let $u\ge R-V-2\lambda d$ be the number of remaining common
+clusters. In each of them the two success vectors on the
+seven distinguished members have odd sum. Since seven is
+odd they cannot be complementary, so the entire vectors
+agree in at least one place per cluster. In the old rule
+there are exactly $7u$ winners on these clusters. In the
+corrected rule the gate-group row gives at least
+$7u-7(V+2\lambda d)-2BT$ winners, by removing at most
+$V+2\lambda d$ whole clusters from the row.
+For two binary words of length $14u$ with $w_1,w_2$ ones
+and $a_0$ agreements, the number of common ones is
+$(a_0+w_1+w_2-14u)/2$. Hence there are at least
+\[
+               u/2-7(V+2\lambda d)-2BT
+\]
+common winners. The possible single change to a closed
+table cannot change a genuine open winner.
+
+For example, partition into $n$ comparable label blocks and
+then into comparable gate groups. For large $d$ each has
+$R\ge pd/(40n)$ clusters. Taking
+$\delta,\lambda\le p/(10^5n)$ leaves at least $pd/(200n)$
+common winners even after deleting one additional winner
+in each pool. In particular the intersection coefficient
+is independent of $p,g$ and of the number of actor groups.
+The same row estimate gives the corresponding lower bound
+on each single pool, including a nonclosed program in the
+range of the corrected singleton rule. For two different
+programs common winning labels have distinct addresses
+under the insertion convention.
+
+
+\paragraph{Two useful refinements of the ordinary rule.}
+We use Theorem~\ref{thm:coding-ordinary-block} both as
+stated and in a version in which every label has a public
+color, zero or one. In the latter version the singleton
+estimate holds separately for both colors. Indeed sort the
+singletons by actor block, then color, then label. Store
+the singleton counts separately for the two colors and
+give each repeated letter its color bit. The bits $p_{jA}$
+now count only preceding singletons of the color of $j$
+in $A$. A singleton deletion changes the suffix entries
+in that color only. A doubleton deletion moves its mate
+to the rank computed within its color, with the preceding
+colors in its block included in the starting rank. For
+equal deletion keys the intervening repeated letters have
+identical occurrence vectors and colors. The same
+alternation proof applies. There are at most twice as
+many column incidences in the inverse counts. The theorem
+therefore holds with absolute changes in the constants.
+
+In either version we can store exact singleton and blank
+counts per actor block in place of their parities. Every
+inverse change is still determined by the same data.
+Furthermore, the unions of actor blocks used as row
+restrictions may be specified separately for each full
+record. The proof used only the bound on the number of
+restrictions through a given actor block at that record.
+This permits adding a fixed number of special unions
+to each record, as used below. For any interval of seats
+inside one actor block the ordinary $F$ signed sum is
+bounded by $3c+1$. Indeed the blank signs there alternate,
+as do the signs for each single label of multiplicity at
+least three, and at most $2c$ doubleton seats remain.
+
+\paragraph{The actual table before one designation.}
+Keep the old construction for $b+a\le D$.
+For $b+a>D$ use the following rule on a line with
+apparent missing set $N$ and apparent repetition count $c'$.
+\begin{enumerate}
+\item If $a\le A$, $|N|\le H$, $c'\le C$, and $N$ is closed,
+use the two-color ordinary rule, with gate membership as color.
+\item Under the same three numerical conditions, if $N$
+is not closed, use the auxiliary rounded table.
+\item Otherwise use the ordinary rule without colors.
+\end{enumerate}
+The first case may use the entire gate pattern. Whenever
+an open observer is in $N$, all data used by this rule
+are independent of the other gates. No rule in this range
+uses the bit $z$.
+
+The estimates below also apply after removing the designated
+groups of actors, when their indicator is a bounded integer
+linear combination of the group indicators.
+The notation $s',f'$ in this paragraph denotes the
+\emph{remaining} singleton and $F$ populations, respectively.
+Write $W'$ for the remaining $F$ wins plus half the remaining
+singleton wins.
+Suppose first that $a\le A,h<H,c\le C$.
+At a closed $M$, all $F$ nominations are the colored
+ordinary ones. Singleton seats with a closed label use that
+same colored table. The open singleton labels use the
+auxiliary table. The latter are exactly one gate group per
+label block intersected with the singleton seats, so their
+signed discrepancy is bounded by the sum of $n$ gate-group
+bounds. At a nonclosed $M$ all seats use the auxiliary
+table. The formal $F$ row there costs at most $4c$ extra
+on the doubleton actors. Thus throughout this range the
+singleton discrepancy is at most
+\[
+                  E_0=O_{t_0,k_0}\big(n(H+1)+\sqrt{C+1}\big)
+\]
+when the number of removed groups and coefficients in the
+linear combination are bounded by a fixed $k_0$.
+
+We have
+\[
+          W'\ \ge\ f'/2+s'/4
+                    -O_{t_0,k_0}\big(n(H+1)+C+1+\log(2G)\big).
+\]
+On every genuine full cluster used for the movable pool,
+the label of a singleton is open. Its apparent set is
+nonclosed, so it uses the auxiliary table. This verifies
+the premises of the pool intersection calculation.
+
+There are two boundaries. For $h=H$ or $c=C+1$ all
+singletons use the uncolored ordinary rule. On the $F$
+actors at a closed $M$, when $a\le A,h\le H,c\le C+1$,
+the non-doubletons use one ordinary rule and the
+doubletons use one ordinary rule. These two rules
+may differ at $c=C+1$. The discrepancy proof gives a
+separate estimate for each of those two groups, so
+combining them costs only an absolute factor. At a
+nonclosed $M$ follow the same argument for the
+non-doubletons, using the auxiliary formal row if needed,
+and charge all doubletons. The preceding bound on $W'$
+continues to hold in this case. The pool for a nonclosed
+boundary program still has linear size. Indeed, in a fixed
+actor block a contiguous interval of singleton labels in
+the uncolored rule has discrepancy at most $c+1$, by
+the alternating gap argument. Choose the gate groups
+consecutively in the public label order. The discrepancy
+on an entire gate group is then at most $G(c+1)$,
+which is $o(d)$ here since $G,C$ are fixed before $d$.
+Discarding incomplete clusters and activated actors
+costs at most $O(\delta d+\lambda d+A+H+C+1)$ as in the
+intersection argument. These boundary programs need only
+the single-pool estimate.
+
+
+In all cases outside the support specified by (J), both
+roles are covered by the ordinary estimates, allowing
+the indicated two different rules on the parts of $F$.
+Consequently for any fixed $\eta>0$ one has
+\[
+                W'\ge f'/2+s'/4-\eta c
+                                      -K_\eta(1+\log(2G)),
+\]
+where $K_\eta$ depends also on the fixed group bounds,
+but not on the numerical cutoffs or on the tournament.
+In particular, when the other component of the score
+replaces the deleted populations at a cost bounded by
+a constant plus $c/8$, one may use $\eta=1/16$.
+The identity $f/2+s/4=q+m/2+(a+h+c)/4$ then covers
+all the ordinary losses, with a fixed further margin,
+provided $A,H,C$ are sufficiently large compared with
+$m+1+\log(2G)$ and the fixed cost of the replacement.
+This last assertion states the parameter requirement
+of the ordinary estimate.
+
+
+
+\paragraph{A spatially distributed change at the designated table.}
+Assume the erasure consists of at most $k_0$ seat intervals
+with combined length at most $\lambda d$, and the actor
+blocks are consecutive. We use the change in the range
+$b+a>D$, $a\le A$, for the apparent missing set $N=M_*$,
+where $M_*$ is closed and $|M_*|<H$. Write $p_*$ for
+the parity to be favored. Use the change only for
+apparent $c'\le C/2$.
+
+Set $j_0=2k_0+2$. When the true count $f$ exceeds $2j_0b_0$,
+use $j_0$ windows of length $b_0$, starting at the following
+ranks in the seat-ordered $F$ list,
+\[
+                1+\lfloor tf/j_0\rfloor,\qquad 0\le t<j_0 .
+\]
+The integer $b_0$ will be fixed below. Nominate $p_*$
+inside these windows and keep the ordinary nominations
+elsewhere. For $f\le 2j_0b_0$ take $p_*$ everywhere.
+The calculation at a hole inserts a blank at that seat.
+At every $F$ seat except a doubleton this gives the exact
+sizes and ranks. At a doubleton it may miss that actor's
+partner. The change can only improve a nomination at the
+favored parity.
+
+In the colored ordinary rule add to the row restrictions
+the $j_0$ unions of actor blocks whose $F$ occupants are
+entirely inside each window, ignoring blocks with no such
+occupants. These restrictions are known from the exact
+counts in the record. At most two further blocks meet any
+one window. Hence before any change the absolute discrepancy
+in one whole window is at most
+\[
+                  E_1=O_{t_0,k_0}(C+1+\log(2G))
+\]
+
+for $c\le C$, using the two partial-block estimates as
+well. Increase $E_1$ to cover the discrepancy on all
+unremoved $F$ seats in this range.
+
+In the application we require that either there is no
+erasure or $f\ge\beta_0d$ with $\lambda\le\beta_0/(10j_0)$.
+For $f>2j_0b_0$ and large $d$, at most $k_0$ windows meet
+any erased interval in total, since an interval of length
+at most $\lambda d$ cannot meet two windows. At $c\le C/2$,
+one untouched window therefore provides at least
+$(b_0-E_1)/2-2C$ new correct $F$ nominations when $P=p_*$.
+This counts the ordinary unfavorable nominations, except
+possibly all the doubletons. Take $b_0$ larger than
+$20(E_0+E_1+C+m+H+j_0+10)$. The gain pays the prior
+$F$ discrepancy, the singleton loss, and any required
+additional margin $m/2+H+10$ over the nominal half
+and quarter contributions. When $f\le2j_0b_0$, all $F$
+actors are favorable, and there can be no erasure.
+Here $f\ge m+b+a$, so we obtain the same margin by choosing
+$D$ sufficiently large compared with $E_0+m+H+10$.
+
+For $C/2<c\le C$ the change, even when only a doubleton
+sees the cutoff, cannot decrease the number correct at
+the favorable parity. Before the change the $F$ loss
+is at most $c/32+O_{t_0,k_0}(1+\log(2G))$, by the
+colored ordinary estimate on both parts. The singleton
+loss is at most $E_0/4$. Thus the original $c/4$ surplus
+suffices, even allowing a further debit $c/8$ and a
+fixed constant, for $C$ sufficiently large relative to
+$n(H+1)+m+1+\log(2G)$.
+
+
+At the unfavorable parity at most $2j_0 b_0+2C+2$
+correct $F$ nominations can be lost. The change cannot
+affect $F$ at $c>C$ at all. At $M\ne M_*$ it affects at
+most one singleton, since $M\cup\{i\}=M_*$ prescribes
+its label. It cannot affect a genuine open singleton.
+As before the flag table at any predecessor stays
+unchanged and its potential one-point loss is charged.
+
+\paragraph{Choice of constants.}
+Under the preceding relation between $H$ and $\log(2G)$,
+first enlarge $A,H$ for the ordinary margin, then take
+the tournament and its number $n$ of label blocks.
+Choose $C$ large compared with $n(H+1)+m+\log(2G)+1$.
+One may then arrange
+\[
+       E_0+m+H+10\ll D,\qquad m+D+H+10\ll C
+\]
+by increasing $C$ and taking an intermediate $D$,
+because $E_0=O_{t_0,k_0}(n(H+1)+\sqrt{C+1})$.
+Finally fix $b_0$. In the old range $b+a\le D$,
+the larger $D$ only changes the fixed error bound at
+an unfavored parity. For $h\le H$ the bound
+$c\le m+D+H$ still excludes a repetition boundary there.
+No erasure is needed in that range in the application.
+The restored nominal margins and all the other losses
+are bounded in terms of these constants, so the
+supplementary budget can be set accordingly. The
+ordinary discrepancy and window constants contain no
+factor polynomial in $G$. If $\log(2G)$ has already
+been bounded by a fixed multiple of $H$, that upper
+bound can be substituted throughout these choices.
+

@@ -1,0 +1,1709 @@
+% Requires amsmath, amssymb, amsthm and a lemma environment.
+\section{Selecting actors with one private matched label}
+\label{sec:repeat-reserve}
+
+Work with $N\le2d$ actors, $D=O(d)$ labels, and tags of size at
+most two. The public order is used for greedy matching. A tag is
+matched when it adds two uncovered labels, and both are then
+covered. A private label occurs on just one actor. Let $Z$ be the
+actors with no private label, $S$ the unmatched actors with one
+private label, and $B_i$ the matched actors with $i$ private
+labels, for $0\le i\le2$. In particular $B_0\subseteq Z$.
+Use $e,h$ for the numbers of repeated and absent labels, and
+write $j=e+h$. Write $X-v$ for the graph obtained by replacing
+the tag at $v$ by a blank, leaving the position in place.
+Let $j_v$ denote the value on this graph.
+
+The first record $K(X)$ retains the tags and positions of all
+actors in $Z$ and $B_1$. It distinguishes these two kinds, with
+the repeated endpoint specified at each retained $B_1$ position.
+It does not distinguish the matching status of actors in $Z$.
+The second record $K^-(X)$ retains the same $Z$ data. It retains
+a $B_1$ actor only when its repeated label occurs at no earlier
+actor in $Z$. In each record every other position is a placeholder.
+For either record on a view $X-v$, put a placeholder at the hole
+$v$ itself. The hole carries no label and cannot be an earlier
+witness. The two kinds of record have separate tables.
+
+\begin{lemma}\label{lem:repeat-reserve}
+Fix $0<\alpha<1$ and $\beta>0$. For all sufficiently large $d$,
+one can assign to each record $L$ of either kind a set $A(L)$ of
+at most $\alpha d$ actor positions. Write $P_v$ for the test
+\[
+           v\in A(K(X-v))\cup A(K^-(X-v)).
+\]
+The following statements hold simultaneously for all graphs.
+\begin{enumerate}
+\item At every $v\in S$ whose deletion leaves $e$ unchanged,
+the records on its view are exactly $K(X)$ and $K^-(X)$.
+Thus at most $2\alpha d$ such actors pass the test.
+\item If $|B_1|\ge\beta d$, at least $\beta' d$ of these
+matched actors have $j_v=j+1$ or have $j_v=j$ and pass the
+test. Here $\beta'>0$ depends only on $\alpha,\beta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+An actor in the first assertion is unmatched, so deleting it
+preserves the matching. Its private label disappears, and any
+other label it carries remains repeated. Thus all other actors
+retain their sets of private labels. Both records are unchanged.
+
+For $v\in B_1$ write $x$ for its private label and $y$ for its
+other label. If $y$ has at least three carriers then $j_v=j+1$.
+Otherwise $j_v=j$ and there is a unique other carrier $w$ of $y$.
+We analyze this last case. The two cases in the analysis need
+not themselves be recognizable from the records.
+
+\paragraph{Displacement after deleting a matched tag.}
+Only one change can propagate beyond $v$. At first the scan
+without $v$ leaves the two labels $x,y$ uncovered. The label
+$x$ cannot be used again. If a later decision changes, the first
+change is to accept a formerly rejected pair containing $y$.
+After this the two covered sets, ignoring $x$, differ on just
+one label, the other endpoint of that pair. Inductively, a
+changed decision must use the currently differing label, and
+then the difference passes to its other endpoint. In particular
+a changed decision involving a private label ends the process.
+This argument compares the covered sets at each prefix, including
+cases where a differing label never causes a later decision
+to change.
+
+Call the case \emph{direct} if no old member of $S$ becomes
+matched, or if $w$ itself belongs to $S$. In the latter event
+$w$ has its own private label besides $y$. It must be later
+than $v$, since both labels would have been free at an earlier
+$w$. On omitting $v$ it becomes a member of $B_2$ and the
+displacement ends. In this case the first record loses just
+the position $v$.
+
+In the other direct cases $w\in Z$. All old actors in $Z$
+except $w$ still have no private label, while $w$ has acquired
+the private label $y$. All old members of $B_1$ other than $v$
+keep their label multiplicities as far as privacy is concerned.
+At most one of them can lose its match, since that ends the
+displacement. The record $K(X-v)$ is obtained by running the
+scan on the retained tags of $K(X)$ with $v$ blank. The omitted
+old $S$ tags are all rejected in both scans. Old $B_2$ tags
+are disjoint from every other tag. Thus neither kind affects
+the retained decisions. Keep the changed status of $w$ if
+it is matched, erasing it otherwise. This gives a prediction
+$L_v$ from $K(X)$ alone. For this prediction, if $y$ has no
+other retained carrier, use the preceding case $w\in S$.
+The prediction changes at most three positions.
+
+\paragraph{Displacement ending at a previously hidden actor.}
+In the remaining case $w\in Z$ is later than $v$ and becomes
+matched on deleting $v$. Its tag is $\{y,z\}$ for some other
+label $z$. The process ends at an old $S$ actor $u$ becoming
+matched. There was no earlier change involving a private
+endpoint, so no old $B_1$ actor other than $v$ loses a match.
+In particular $z$ had been owned by a later matched $B_0$
+actor whose match is lost. Otherwise the process could not
+have continued beyond $w$ to reach $u$.
+
+Write $t$ for the nonprivate endpoint of $u$ in the original
+graph. It had been covered by an earlier matched actor, since
+the other endpoint at $u$ was private. This earlier actor
+has lost its match. It belongs to $B_0$ by the preceding
+displacement argument, and it still belongs to $Z$ after
+deleting $v$, since only $w$ acquires a private label.
+Thus $u$ is absent from the second record even after becoming
+matched, owing to its earlier $Z$ witness.
+
+The actor $v$ was present in $K^-(X)$, since its unique
+other witness was later. The loss of $w$ from $Z$ cannot
+change the earlier-witness test at any other old $B_1$ actor.
+Indeed $y$ was owned by $v$ and $z$ by an actor in $B_0$.
+We can therefore predict $K^-(X-v)$ from $K^-(X)$ by erasing
+$v$ and removing $w$ from the list of $Z$ actors, then retaining
+$w$ as a matched actor with repeated label $z$ precisely if
+$z$ has no earlier $Z$ witness. Call this prediction $L^-_v$.
+It changes only the two positions $v,w$.
+
+\paragraph{Predictions without knowing the case.}
+For a second record let $H$ be the set of retained $B_1$
+positions $v$ whose repeated endpoint has exactly one recorded
+$Z$ witness $w$, later than $v$ and carrying two labels.
+All positions in the preceding, nondirect case belong to $H$.
+Make the second prediction for every member of $H$, whether
+or not it is actually needed. The predictions from a single
+record are distinct, since each loses exactly its own original
+retained $B_1$ position and no other such position.
+
+The first record determines the second. Make the first
+prediction for every $v$ in the first record's $B_1$ list.
+When the prescribed calculation does not have its indicated
+form, use the record obtained just by erasing $v$. In particular,
+do this if it would change more than three positions or erase
+an earlier $B_1$ position. No such exception is needed in
+the direct case with two carriers of $y$. The first predictions
+from any single first record are distinct because the earliest
+lost $B_1$ position is the predicting actor. We may include
+formal records in the tables, as only actual views are used
+to make choices during play.
+
+\paragraph{Choosing the two tables.}
+Use independent uniform sets of $\lfloor\alpha d\rfloor$
+positions at all second-record keys, or all positions when
+there are fewer. The probability of hitting any specified
+position is at least $p=\alpha/4$ for large $d$. For every
+second record with $|H|\ge\beta d/2$, require
+\[
+       \#\{v\in H:v\in A(L_v^-)\}\ge p\beta d/4.
+\]
+The failure probability is exponentially small in $d$ by
+independence across the distinct keys and the binomial
+lower-tail estimate. A key can occur in only polynomially
+many such events, since the original record and the key
+differ at at most two positions, each with a polynomial
+alphabet. Here and below the public data are fixed.
+Each event uses $O(d)$ keys. The symmetric local lemma
+fixes these choices simultaneously.
+
+Now at a first record with $|B_1|\ge\beta d$, if
+$|H|<\beta d/2$ let $J=B_1\setminus H$. Otherwise take
+$J=\{v\in H:v\in A(L_v^-)\}$ using the second table just fixed.
+In either case $|J|\ge p\beta d/4$. Independently choose the
+first-record sets by the same law, and require
+\[
+             \#\{v\in J:v\in A(L_v)\}\ge p^2\beta d/8.
+\]
+The same argument applies with three changed positions.
+Freezing the second table first avoids counting preimages of
+the map from the first record to the second.
+
+Every success in this last count either has $j_v=j+1$,
+or it passes the test. Indeed the first prediction suffices
+in the direct case. A nondirect position lies in $H$, and
+membership in $J$ then guarantees success of the needed
+second prediction. This proves the lemma with
+$\beta'=p^2\beta/8$.
+\end{proof}
+
+\paragraph{Use at a threshold.}
+For an integer $C$ consider the indication
+\[
+          j_v>C\quad\text{or}\quad (j_v=C\text{ and }P_v).
+\]
+At $j=C-1$, a true singleton actor can get the indication
+only if deleting it leaves $e$ unchanged, in which case its
+two records are the public ones from the lemma. At $j=C$
+the indication targets at least $\beta'd$ matched actors
+when $|B_1|\ge\beta d$. At $j>C$ it targets every member of
+$B_1$. These statements concern the selection of actors,
+independently of any later assignment of columns, guesses
+or the treatment of the other roles.
+
+\section{A reserve using the matching threshold}
+\label{sec:matching-reserve}
+
+Here the threshold variable is $l=b+2h$, where $b$ counts all
+greedy matches and $h$ counts missing labels. The same notation for
+actor types is used as in Section~\ref{sec:repeat-reserve}.
+There is only one record $R(X)$. Keep the positions and raw
+tags of \emph{all} actors except the members of $S$, replacing
+each of the latter by a placeholder. The record itself contains
+no private-label or matching status. Its greedy scan reproduces
+the original matching, since the omitted actors are rejected.
+The hole in a view $X-v$ always gets a placeholder.
+Write $l_v$ for the value of $l$ in $X-v$.
+
+Fix $0<\alpha<1$, $\beta>0$ and a public partition of the actor
+positions into $G=O_\alpha(1)$ batches of size at most $\alpha d$.
+These can for instance be consecutive intervals with $G=\lceil
+4/\alpha\rceil$ when $N\le 2d$, using empty batches if necessary.
+
+\begin{lemma}\label{lem:matching-reserve}
+For all sufficiently large $d$ there is an assignment of one
+of the $G$ batches $A(R)$ to each record, with the following
+properties. Set $\rho=\beta/(8G)$.
+\begin{enumerate}
+\item For each $v\in S$, $R(X-v)=R(X)$ and $l_v=l+2$.
+At every $v\in Z$ which is unmatched, $l_v=l$.
+\item If $|B_1|\ge\beta d$, then either $|B_0|\ge\rho d$ or
+at least $\rho d$ members of $B_1$ have
+\[
+      l_v=l+2\quad\text{or}\quad
+      \bigl(l_v=l+1\ \text{and}\ v\in A(R(X-v))\bigr).
+\]
+\end{enumerate}
+In particular, if $|B_0|$ is below this cutoff, a linear number
+of the one-private matches are targeted on the first required
+level.
+\end{lemma}
+
+\begin{proof}
+A singleton actor's other label, if present, is covered by a
+matched actor. Deleting the singleton preserves all matches,
+and it may make this other label private only on a matched actor,
+whose raw record is kept regardless. Thus the first assertion
+for $S$ holds. An unmatched actor with no private label changes
+neither the greedy scan nor the number of missing labels on
+deletion.
+
+At a $B_1$ actor $v$ write the tag as $\{x,y\}$, with $x$
+private. Deletion increases $h$ by one. Apart from $x$,
+the two scans initially differ on the label $y$. Whenever the
+next decision changes, one differing covered label is exchanged
+for another. The changed decisions after $v$ therefore alternate
+between adding a new match and losing an old one, starting
+with an addition. If a changed decision involves a private
+label the alternating sequence stops, since the differing
+private label has no later occurrence. Thus $l_v$ is $l+1$
+or $l+2$. If $l_v=l+1$, the new matching has size $b-1$,
+so the sequence is empty or ends with the loss of an old
+match. In particular no old $S$ actor acquires a match.
+
+For every record $R$ let $T(R)$ consist of the matched actors
+with precisely one label appearing just once in $R$. This
+excludes all members of $B_2$. It includes each $v\in B_1$
+with $l_v=l+1$. Indeed $x$ appears only once. If $y$ also
+appeared just once in $R$, then its other occurrences would
+all be at old $S$ actors. The first of them would have to
+be later than $v$, and would take the newly free $y$ together
+with its own private label, contrary to the preceding paragraph.
+
+For a position $v\in T(R)$ predict a new record $R_v$ as follows.
+Blank $v$, scan the retained tags greedily and erase every
+unmatched retained position with a label occurring only once
+in this blanked list. The erasures are simultaneous. For each
+true $v\in B_1$ with $l_v=l+1$, this is exactly $R(X-v)$.
+Indeed the old $S$ actors remain unmatched so the simulated
+scan gives the new matching. An unmatched retained position
+with a label unique on the blanked list must have that label
+uncovered. No hidden old $S$ actor can carry it, since that
+actor would then have added the label and its private label.
+Thus the test for erasure is precisely the test for a new
+unmatched actor with a private label.
+
+The same prediction, applied even at positions of $T(R)$
+where exactness is not needed, changes only a bounded number
+of positions. Every unmatched retained actor originally had
+both its labels, if any, repeated on the record: each was
+covered by a matched actor, or was repeated outside the matching,
+in which case none of its carriers could belong to $S$.
+Indeed a label carried by an $S$ actor other than its private
+label must be covered. Thus among previously unmatched positions
+only a sole remaining carrier of $y$ can be erased. Among
+previously matched positions other than $v$ only the last lost
+match of the alternating sequence can be erased. Every earlier
+lost match has both endpoints repeated in the blanked list,
+one on the preceding new match and the other on the next new
+match. In fact the two possible erasures besides $v$ cannot
+occur together: if a new match takes $y$, an unmatched position
+carrying $y$ cannot be its sole remaining carrier. Hence the
+prediction erases just $v$ and at most one other position.
+Its earliest erased originally matched position is $v$ itself.
+The predictions at distinct $v\in T(R)$ therefore use distinct
+keys.
+
+We may also require a lower cutoff on $|T|$ at the observed
+record. Indeed
+\[
+                    \bigl||T(R_v)|-|T(R)|\bigr|\le 10 .
+\]
+To see this, first compare the two scans before the final
+erasures. Every interior changed match in the alternating
+sequence has both endpoints shared with adjacent matches.
+Only the first and last changed matches, as well as $v$,
+need be charged. A change of singleton status from erasing
+a label occurrence can affect at most one other matched
+position per label. The at most two erased tags therefore
+cost at most four more. Final erasures of unmatched positions
+do not themselves change the scan.
+
+Choose $A(L)$ independently and uniformly among the $G$ batches
+at each key $L$. At every record with $|T(R)|\ge\beta d/2$ require
+\[
+            \#\{v\in T(R):v\in A(R_v)\}\ge\beta d/(4G).
+\]
+For fixed $R$ these tests use distinct keys and independent
+choices, so the failure probability is exponentially small.
+Each key occurs in only polynomially many events, since $R$
+differs from the key by filling at most two positions with
+tags of size at most two. Each event uses $O(d)$ keys.
+The symmetric local lemma fixes a table working for every
+record at once.
+
+If at least $\beta d/2$ members of $B_1$ have $l_v=l+2$,
+the desired alternative already holds. Otherwise $T(R)$
+contains at least $\beta d/2$ members of $B_1$. Of the
+$\beta d/(4G)$ successes just obtained, at most $|B_0|$
+can lie outside $B_1$. The predictions are exact whenever
+$l_v=l+1$ at a member of $B_1$, which completes the proof.
+\end{proof}
+
+\paragraph{Optional cutoff and threshold use.}
+For any fixed $0<\tau<\beta/2$ one may use the indication
+\[
+ l_v>C
+ \quad\text{or}\quad
+ \bigl(l_v=C,\ |T(R(X-v))|\ge\tau d,\
+                 v\in A(R(X-v))\bigr).
+\]
+At $l=C-2$ the indicated $S$ actors comprise either the whole
+intersection of $S$ with one public batch or the empty set.
+At $l=C-1$ the second conclusion of the lemma applies to the
+indicated members of $B_1$. In the case
+using $|T(R)|\ge\beta d/2$ the estimates above give
+$|T(R_v)|\ge\beta d/2-10\ge\tau d$ for large $d$.
+In particular the cutoff at the observed record cannot
+invalidate the count. At $l\ge C$ every $B_1$ actor is indicated.
+Finally, every member of $T(R)$ has a matched endpoint which
+is repeated in the full graph, and these endpoints are distinct.
+Thus $|T(R)|\le e$, including on graphs obtained by a deletion.
+
+\subsection{Control on free actors and four ordinary colors}
+\label{subsec:matching-reserve-colors}
+
+We may distinguish a retained empty tag from a placeholder.
+In particular the set of placeholders on the full record is
+exactly $S$. Put $F=Z\setminus B_0$. Give each key $L$ a
+rotation $r(L)$ modulo four. Color the placeholders of $L$
+in the chosen batch $A(L)$ by their ranks in that batch
+among placeholders, plus $r(L)$ modulo four. Use this as the
+ordinary color for an indicated actor with $l_v=C$. If the
+successful color is determined by a common raw checksum, each
+of the four colors is tested separately below.
+
+\begin{lemma}\label{lem:matching-reserve-colors}
+The assignment in Lemma~\ref{lem:matching-reserve} and the
+rotations may be chosen so that all of the following also hold,
+where $\rho_*=\beta/(64G)$ and $0<\tau<\beta/2$.
+\begin{enumerate}
+\item At $l=C-2$, for each color the number of successes
+among the indicated members of $S$ is at least the floor
+of one quarter of their number.
+\item At $l=C-1$ with $|B_1|\ge\beta d$, either
+$|B_0|\ge\rho_*d$, or at least $\rho_*d$ members of $B_1$
+have $l_v=C+1$, or each of the four colors occurs on
+at least $\rho_*d$ indicated members of $B_1$ with $l_v=C$.
+\item At $l=C$ at most $4d/G$ members of $F$ are indicated.
+If there is one such member, then
+$|B_0|+|B_1|\ge\tau d-6$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The first claim holds for every choice of the tables by the
+common record on $S$. For the second choose independent
+uniform rotations in addition to the independent batch choices.
+At every $R$ with $|T(R)|\ge\beta d/2$ impose for each color
+the lower bound $\beta d/(16G)$ on the number of $v\in T(R)$
+lying in $A(R_v)$ with that color at $R_v$. Each test has
+mean at least $\beta d/(8G)$ and uses distinct keys. The
+same exponential tail therefore applies. If fewer than
+$\rho_*d$ members of $B_1$ have $l_v=C+1$, the lower cutoff
+on $T$ holds. There are fewer than $2\rho_*d$ positions
+to discard from the test when $|B_0|<\rho_*d$. At all the
+remaining successes the prediction is exact and the cutoff
+on the observed record holds.
+
+For $v\in F$ its observed record is obtained from $R$ by
+erasing $v$ and erasing any unmatched tag which now has
+a label unique in the remaining list. The matching does
+not change. Each label causing a further erasure is
+uncovered, so it cannot occur in any hidden $S$ tag.
+Thus this calculation is exact. At most two additional
+positions can be erased, and only the labels at the at
+most three erased tags can change singleton status.
+Consequently the observed $|T|$ differs by at most six.
+Here $F$ consists exactly of the retained unmatched
+positions of $R$, so the entire list of tests for $F$
+is determined by $R$.
+
+At each record require that at most $4d/G$ positions
+$v\in F$ belong to $A(R(X-v))$, ignoring the cutoff.
+Their mean number is at most $2d/G$. A key is repeated
+at most three times since it erases each of its proposing
+positions. The contributions after grouping by keys are
+independent, bounded by three, so the upper tail is
+$\exp(-\Omega(d/G))$. The lower tails above have
+this same form for fixed $\beta$. For the joint local lemma
+each key has only polynomially many preimages by filling
+at most three erased positions. Finally $T(R)\subseteq
+B_0\cup B_1$, giving the last claim.
+\end{proof}
+
+These two matching lemmas also allow a growing number $G$
+of batches whenever $d/G\gg\log d$. In this case the lower
+bounds involving $\rho,\rho_*$ are of order $d/G$.
+The proof uses only the uniform polynomial bound on
+the number of neighboring events and the indicated tails.
+
+\subsection{Simultaneous estimates on prescribed sets of actors}
+\label{subsec:matching-reserve-parts}
+
+Use the same graphs, with a bit common to all occurrences of each
+label. We assume the common-column operation on a list in which
+after removing labels of a fixed center every tag has size at
+most one. There are two choices of a bit $u$ and a parity
+nomination $t$. An actor whose remaining tag is empty is always
+eligible. An actor whose remaining label is $i$ is eligible
+when $u=\xi_i$. In either case a credit is earned when eligible
+and $t=\tau_u$ for the successful parity on this list.
+All entries of the list contribute to the parity, regardless
+of the actions they ultimately take.
+
+\begin{lemma}\label{lem:private-parts}
+Fix $0<\epsilon<1/4$ and $B>0$. At each graph prescribe at most
+$d^B$ subsets of actors and give each actor in a subset a
+specified weight in $[0,1]$. Write $a_v$ for the weights of any
+one such test, extended by zero elsewhere, and let $i_v$ count
+the private labels at $v$. Put $q_v=1/2$ if $i_v=0$, $q_v=1/4$
+if $i_v=1$ and $q_v=0$ otherwise. For sufficiently large $d$
+one rule has a credited vector $Y$ such that
+\[
+ \sum_v a_v Y_v\ \ge\
+        (1-2\epsilon)\sum_v a_v q_v-O_{\epsilon,B}(\sqrt{d\log d})
+\]
+for every test on every graph. At each graph the possible
+credited vectors form a family of size polynomial in $d$.
+The rule uses only the acting position and the visible graph.
+\end{lemma}
+
+\begin{proof}
+Use $k=\lceil C_\epsilon\log d\rceil$ public partitions into
+$g=\lceil 4/\epsilon\rceil$ parts, chosen so that each pair of
+actors lies together in at most $\epsilon k$ partitions. Indeed
+independently assigning uniform parts to the actors in each
+partition gives this for some choice by the binomial tail
+bound and the union bound over pairs.
+
+For a part $A$ put in the center all labels present outside
+$A$. Within $A$ use the list of actors having at most one
+label left upon removal of this center. The acting position
+assumes its own inclusion, and knows the status of every other
+position in $A$. The actual members thus use a single well-defined
+operation for this part. We give no credit to actors outside the
+list or to actors with two private labels.
+
+At each key consisting of an acting position and the graph
+with that tag blanked, independently choose a uniform partition
+index and two independent fair bits $u,t$. Include in the
+blanked graph bits only at labels still visible. Apply the
+operation in the corresponding part. For each actor with at
+most one private label fix, for purposes of analysis, another
+carrier for each of its nonprivate labels. There are at most
+two such witnesses. On a fraction at least $1-2\epsilon$ of
+the partitions all of these witnesses are outside its part.
+Its remaining tag then consists precisely of its private labels.
+It belongs to the list and receives credit with probability
+$q_v$ over the two bits, for any fixed successful parities.
+
+For a fixed graph there are at most $2^{2gk}$ joint successful
+parity patterns, polynomial in $d$. With each pattern fixed,
+the credited indicators at distinct actors are independent over
+the random keys. For each prescribed test Bernstein's inequality
+gives the displayed bound with failure probability at most
+$d^{-B'}$ for arbitrarily large fixed $B'$, by increasing the
+constant in the error. A key occurs on only polynomially many
+graphs, by filling one tag and the bits of at most two labels.
+Consequently the symmetric local lemma fixes all choices at
+once, including the polynomially many tests and parity patterns.
+After the choices are fixed those patterns still determine
+all credited vectors at the graph.
+\end{proof}
+
+In particular a test may select only actors of one privacy
+class whose observed $l_v$ takes a specified value. Other
+actors may run entirely different rules. For this use the
+score on the indicated subset alone is counted.
+
+\subsection{A statistic preserved at the upper of the two levels}
+\label{subsec:matching-reserve-step}
+
+An apparent private pair is a matched tag with both its labels
+occurring just once on $R$, counting the retained tags only.
+Define
+\[
+      U(R)=b-\#\{\text{apparent private pairs on }R\}.
+\]
+Then
+\[
+             |T(R)|\le U(R)\le |B_0|+|B_1|\le e .
+\]
+Every actual private pair is an apparent private pair, proving
+the second inequality. Each of the other actual matches
+accounts for a distinct repeated label.
+
+\begin{lemma}\label{lem:matching-reserve-step}
+Write $U=U(R(X))$ and $U_v=U(R(X-v))$. Then
+\[
+\begin{array}{c|c|c}
+ \text{role of }v &l_v-l& U_v-U\\ \hline
+ S&2&0\\
+ F&0&[-6,6]\\
+ B_1&2&0\\
+ B_1&1&[-10,10].
+\end{array}
+\]
+The two $B_1$ rows exhaust the possibilities for that role.
+\end{lemma}
+
+\begin{proof}
+The assertion for $S$ follows from the common record. For
+$F$ the matching is unchanged and the deletion erases at
+most three positions on the record, affecting singleton
+status at at most six labels. For $B_1$ with $l_v=l+1$
+the prediction above applies. Every interior changed
+match shared both endpoints with the adjacent matches
+on the retained list. Thus it was not an apparent private
+pair if lost, and cannot be one if gained before the final
+erasures, apart from the first change involving the removed
+tag. Counting the two ends, $v$, the change in $b$ and at
+most four labels on the erased positions gives the last
+row.
+
+Consider a $B_1$ actor $v$ with tag $\{x,y\}$ as in the
+preceding proof and $l_v=l+2$. Here the matching size
+is unchanged, and the alternating sequence after $v$
+is nonempty and ends with a new match. Every old match
+lost after $v$ is interior. It shares an endpoint with
+the preceding new match and the other with the next new
+match. Its preceding new match cannot be an old $S$,
+since reaching an old $S$ would end the sequence.
+
+The new record removes $v$ and adds the final new match
+if this was an old $S$. There are no further changes.
+Indeed every old lost match after $v$ has both labels
+repeated, and among the old $F$ actors only a sole other
+carrier of $y$ could acquire a private label. If this
+happens, that carrier is the first new match. Old $S$
+actors other than a possible final match remain in $S$.
+
+A matched tag surviving both scans cannot carry $x$ or
+$y$. If the last new match is an old $S$, its private
+label is new to the record, and its other label was
+owned by a lost match. Consequently all common matches
+retain their apparent private-pair status. None of the
+old lost matches after $v$ was an apparent private pair,
+by its preceding new match. A new match from the old
+$F$ list cannot be one either, since both its labels
+were repeated on $R$ and only $y$ could lose a carrier.
+If the last new match is an old $S$ and is not the
+first change, its repeated endpoint is still carried
+by the preceding lost match. Finally, if an old $S$
+is itself the first change, it takes $y$ together with
+its own private label. It is an apparent private pair
+precisely when $v$ was one. If $v$ was an apparent
+private pair, all other carriers of $y$ were old $S$
+actors and this last case must occur. The number of
+apparent private pairs is therefore unchanged.
+\end{proof}
+
+\subsection{The transition at the first two matching levels}
+\label{subsec:matching-transition}
+
+The next statement separates the finite transition from the
+rule used when there are many matches without private labels.
+The letter $L$ in this subsection is a large fixed integer,
+independent of the logarithmic parameters of other constructions.
+
+Fix $0<\kappa<1/10$. For concreteness choose integers
+$L,G$ and positive parameters as follows.
+\[
+ \begin{gathered}
+ \tau=\kappa/100,\qquad L\ge 10^{12}/\tau^2,\qquad
+ G\ge 10^9 L/\tau,\\
+ \nu=\epsilon=\tau/(10^8G),
+ \qquad \beta=\tau/4,\qquad \rho_*=\tau/(256G).
+ \end{gathered}
+\]
+Use the $G$ public batches and four colors of
+Lemma~\ref{lem:matching-reserve-colors} for this $\beta$.
+Set
+\[
+ \begin{split}
+ t_j&=\max\{\tau d-(L+100)j,\tau d/2\},\\
+ P(w,j,k)&=\left(\left[\frac{w-t_j-20(k-C)}{L}\right]_{0}^{1}\right)^2,
+ \qquad D(x)=\left[\frac{x-\kappa d}{\kappa d}\right]_0^1 .
+ \end{split}
+\]
+Here the square in $P$ is taken after clipping to $[0,1]$.
+Use $h_v,e_v$ for the apparent values. The following instructions
+apply on the corresponding visible lines.
+\begin{enumerate}
+\item If $l_v<C$, leave the old action unchanged.
+\item If $l_v=C$, use the ordinary color of the chosen
+batch exactly when $U_v\ge t_{h_v}$ and the actor belongs
+to $A(R(X-v))$. Otherwise keep the old action.
+\item If $l_v>C$, switch to the rule of
+Lemma~\ref{lem:private-parts} with probability
+\[
+             p_v=\max\{P(U_v,h_v,l_v),D(e_v)\}.
+\]
+The old rule may specify protected actions, which are
+retained irrespective of the switch in this third case.
+\end{enumerate}
+All switches are fixed as deterministic functions of the
+position and its visible graph in the proof below.
+
+\begin{lemma}\label{lem:matching-transition}
+Suppose the old rule on a family of graphs with
+$l\ge C-1$ and $|B_0|\le\nu d$ has the following properties.
+Let $c$ count repeated labels outside the matched pairs,
+so $e=2|B_0|+|B_1|+c$. Assume
+\[
+                  f/2+s/4\ge Q+(h+c)/4-O(1)
+\]
+with $f=|F|,s=|S|$. At each graph the possible lower credit
+vectors $Y$ of the old rule belong to a family of polynomial
+size, with credits in $[0,1]$. For $l=C-1,C$ the $F$ credits
+may be given just as an aggregate $Y_F$. Write $Y_\Sigma$
+for the total. Let $K=(\log d)^{O(1)}$ bound the number
+of protected actions. All positive old credits at matched
+actors with $l_v>C$ are on protected actions. At matched
+actors with $l_v=C$ the old credits are zero. Suppose
+\[
+\begin{aligned}
+ Y_F &\ge f/2-c/16-K,\\
+ Y_\Sigma &\ge Q+(h+c)/16-K,\\
+ Y_\Sigma &\ge Q+\gamma(\log d)^3
+                         &&\text{if }e\le2\kappa d
+\end{aligned}
+\]
+for some fixed $\gamma>0$. The new rule gives
+$Q+\Omega((\log d)^3)$ on this family. In fact it
+gives $Q+\Omega(d)$ if $e\ge2\kappa d$.
+At $l=C-2$ the only possible changes on survivors are
+on the intersection of $S$ with one public batch, or the
+empty set. The new credit there is at least the floor of
+one quarter of the number changed. At lower levels no
+survivor changes its action.
+\end{lemma}
+
+\begin{proof}
+On $S$ the observed $h$ increases by one and the observed
+$l$ by two. Since the record is common, the assertions
+below $C-1$ follow immediately.
+
+Put
+\[
+ \begin{aligned}
+ p&=\max\{P(U,h+1,l+2),D(e)\},\\
+ q&=\begin{cases}
+  0& l\le C,\\
+  \min\{p,\max(P(U,h,l),D(e))\}&l>C .
+ \end{cases}
+ \end{aligned}
+\]
+Let $J$ be the subset of $B_1$ with $l_v>C$. For $S$
+the probabilities are $p+O(1/(\kappa d))$ since
+$|e_v-e|\le2$. On $J$ they are at least
+$p-O(1/(\kappa d))$. Indeed the upper row for $B_1$ in
+Lemma~\ref{lem:matching-reserve-step} gives the same
+statistic as on $S$. In the other row the shift by
+twenty in the threshold compensates for a possible drop
+of ten in the statistic.
+
+\paragraph{Free actors.}
+Let $E_F=\sum_{v\in F}|p_v-q|$ when $l>C$ and put
+$E_F=0$ otherwise. Let $E_0$ be the number of free actors
+taking the ordinary color, which can occur only at $l=C$.
+The upper test in Lemma~\ref{lem:matching-reserve-colors}
+gives $E_0\le4d/G$, since that test ignored the cutoff.
+Moreover $E_0>0$ implies $U\ge t_h-6$.
+
+First suppose $h<\tau d/(3L)$. Then
+$t_h-t_{h+1}=L+100$ for large $d$. At $l>C$ the
+clipping of the free probability at $p$ in the definition
+of $q$ has no effect. Any difference at a free actor in
+the $P$ term due to changing $U$ by at most six costs
+at most $12/L$, and requires $U\ge t_h+20(l-C)-6$.
+If this occurs, $p=1$ and $U\ge\tau d/2-6$.
+The same conclusions hold if $E_0>0$, using $l=C$ for
+this case. Thus in this range
+\[
+ E_F+E_0\le O_\kappa(1)+
+ \begin{cases}
+ (24/L+4/G)d &p=1,\ U\ge\tau d/2-6,\\
+ 0&\text{otherwise}.
+ \end{cases}                                                    \tag{1}
+\]
+
+For $h\ge\tau d/(3L)$ compare square roots of clipped
+probabilities. Before clipping at $p$ the square root of
+the $P$ term in the formula for $q$ is at most
+$\sqrt p+40/L$, since $t_{h+1}\le t_h$. Replacing $U$
+by $U_v$ moves that square root by at most $6/L$.
+Taking the maximum with the same $D(e)$ cannot increase
+the absolute difference. Including the error from $e_v$
+gives
+\[
+ E_F\le 200d\sqrt p/L+5000d/L^2+O_\kappa(1).
+\]
+By $2xy\le x^2+y^2$ and the choices of $L,G$,
+\[
+        E_F+E_0\le \tau p d/1000+h/1000+O_\kappa(1).             \tag{2}
+\]
+
+\paragraph{Available credits at one-private matches.}
+Whenever $p>0$ and $l\ge C$, either $c\ge\kappa d/4$
+or $|J|=|B_1|\ge\tau d/4$. Indeed either
+$U\ge\tau d/2$ or $e>\kappa d$, and
+$|B_0|\le\nu d$. In the exceptional case of (1) we
+also have $|B_1|\ge\tau d/4$ independently of $c$.
+
+Suppose $p>0$ and $l=C-1$. If
+$U>t_{h+1}+20$, then $|B_1|\ge\beta d$. Each member
+of $B_1$ with $l_v=C$ has $U_v\ge t_{h+1}$, so the
+actual cutoff at the ordinary color does not remove
+any such candidate. Apply the color count for the
+batches before the optional cutoff on $|T|$.
+Since $|B_0|<\rho_*d$, either $|J|\ge\rho_*d$ or
+the ordinary colors give at least $\rho_*d$ successes
+on $B_1$ for every checksum. If $U\le t_{h+1}+20$ then
+$e>\kappa d$. Unless $c\ge\kappa d/4$, we have
+$|B_1|\ge\kappa d/2$. The members with $l_v=C$ lie
+in $T(R)$ and therefore number at most $U\le\tau d+20$.
+This again gives $|J|\ge\rho_*d$.
+
+\paragraph{Combining the two rules.}
+Apply Lemma~\ref{lem:private-parts} with tests $F,S,J$
+and call its credited vector $Z$. Fix those actions.
+Use independent switch decisions indexed by the position
+and the graph with that position blanked. Write $A_0$
+for the guaranteed successes at $B_1$ using the ordinary
+colors at $l=C-1$, and put $A_0=0$ at other levels.
+For fixed credited vectors take a lower bound by retaining
+all old credits outside the switches, charging the $E_0$
+ordinary changes on $F$ in full, and counting among new
+credits only $A_0$ and those from $Z$ on $F,S,J$.
+Protected matched actors retain their old credits.
+On $J$ it suffices to count each unprotected success of
+$Z$ with probability $\max(0,p-2/(\kappa d))$, since
+the actual switched sum there stochastically dominates
+this sum. One may equivalently use these smaller cutoffs
+on the same uniform random variables for purposes of the
+test. The hypothetical switches at protected $F,S$
+actors are discarded, with a debit of at most $O(pK)$
+in the mean apart from the changes in probabilities.
+
+It follows that the mean of this lower estimate is at least
+\[
+ \begin{split}
+ &(1-p)Y_\Sigma+(p-q)Y_F+
+             q f/2+p s/4+p|J|/4+A_0\\
+ &\qquad -E_F-E_0-4\epsilon p d
+       -O\bigl(1+pK+p\sqrt{d\log d}\bigr).
+ \end{split}                                                     \tag{3}
+\]
+Indeed on $F$ the cost of replacing all probabilities by
+$q$ is at most $E_F$ since credits are in $[0,1]$.
+On $S,J$ the corresponding debit with the lower test
+on $J$ is $O_\kappa(1)$. All $O$ constants may depend
+on the fixed parameters. In deriving (3) any unprotected
+matched actor with $l_v>C$ had zero old credit. At
+$l=C-1,C$ there are no random switches on $F$, so
+only the aggregate $Y_F$ is needed.
+
+For these tests the variance is at most $O(pd+E_F+1)$.
+Bernstein's inequality and the symmetric local lemma
+permit the simultaneous debit
+\[
+       O\left(\log d+\sqrt{(pd+E_F+1)\log d}\right).             \tag{4}
+\]
+Indeed the possible $Y,Z$ and checksums give polynomially
+many tests per graph and a key extends to only polynomially
+many graphs by filling one tag with its bits. Protection
+is part of the fixed old actions, or can be included in
+the polynomially many original vectors.
+
+\paragraph{Paying the debits.}
+Apart from the errors in (3) and (4), the surplus over $Q$
+is at least
+\[
+      (1-p)(Y_\Sigma-Q)+3p c/16+p h/4+
+                 p|J|/4+A_0-O(pK+p).                           \tag{5}
+\]
+When $p>0$, the terms $3pc/16+p|J|/4+A_0$ give at least
+$\rho_* p d/4$ at $l=C-1$, and at least $\tau p d/16$
+at $l\ge C$. At $p=0$ both lower bounds still hold.
+At $l=C-1$ the errors $E_F,E_0$ are zero. At $l\ge C$,
+(1) costs at most $\tau p d/1000+O_\kappa(1)$ before
+the terminal range. In that range use (2), paying
+$h/1000$ from
+\[
+      (1-p)(Y_\Sigma-Q)+ph/4\ge h/16-K .
+\]
+Here $h\ge\tau d/(3L)$, so a positive multiple of $d$
+remains from these terms alone.
+
+Outside the terminal range the errors proportional to
+$p$ in (3) and (5), apart from $E_F,E_0$, cost less
+than $\rho_* p d/16$ for large $d$. The debit (4)
+is bounded by an arbitrarily small fixed multiple of
+$pd$ plus $O(\log d)$ by (1), and in the terminal
+range is $o(d)$. If $p<1$ then $e<2\kappa d$, so
+the first term of (5) supplies a further
+$(1-p)\gamma(\log d)^3$. If $p=1$ the terms involving
+the old total vanish. These estimates give the stated
+surplus in all cases.
+\end{proof}
+
+\subsection{Using the sparse rules with the new threshold}
+\label{subsec:matching-sparse-adapt}
+
+Here is the change of variables for the sparse ordinary rule,
+the parity correction and the imbalance estimate. In this
+subsection return to their notation
+\[
+ z=\log d,\quad L=z^3,\quad T=d/z^5,\quad R=z^{10},\quad H=z^{24}.
+\]
+The fixed width of the preceding subsection is no longer
+denoted by $L$. Use the sparse rule with cutoff
+$C\ge 2\beta_0 d$, where $\beta_0>0$ is the constant for the
+large matching estimate. Its blocks have size at most
+$\beta_0d/8$. Work on $l\ge C-1$.
+Allow an external rule on $F$ at both $l=C-1$ and $l=C$,
+providing a total at least
+\[
+                        f/2-c/16-O(1).
+\]
+On lines with $l_v>C$ keep the original common-column
+action as the default. On matched seats give that default
+zero credit. The action at $l_v=C$ on a matched seat also
+has zero credit until the separate ordinary batch rule is applied.
+
+\paragraph{Ordinary guesses.}
+Put
+\[
+      x=\min(h,l-C+1),\qquad
+      \widehat x_v=\min(h'-2,b'+2h'-C-2),
+\]
+where $h',b'$ are the counts in the graph with $v$ blank.
+Use $\widehat x_v$ as the primary index and in the cutoff
+for the additional ordinary guesses. As before a primary or
+additional guess requires $h'\ge2$. In the conservative
+version substitute $b-\mathbf1_{v\in B}$ for $b'$.
+The indices on $F,S$ and private pairs are now respectively
+\[
+ i_F=\min(h-2,l-C-2),\qquad
+ i_S=\min(h-1,l-C),\qquad i_2=x .
+\]
+For other matched actors the conservative index is at least
+$i_F-1$. The old prefix comparison gives $|b'-b|\le1$
+and for discarded actors $b'-b\le1-i_v$ where $i_v$ counts
+private labels. Thus the actual choices contain the
+conservative ones, with any additions confined to matched
+actors. We have
+\[
+     x-i_F\in\{2,3\},\qquad i_S-i_F\in\{1,2\},\qquad
+                      |\widehat x_v-x|\le4 .
+\]
+The index computed with $b+1$ everywhere is at most $x+2$.
+For $h'<2$ the primary probability is zero by the index
+itself. If $l_v\le C$ the primary index is at most $-2$.
+
+The proof of the sparse ordinary estimates now has the
+same probability bounds. To detail the uses of the index,
+the enlarged probabilities are at most
+$L\min(L,x+3)/d$ and change by at most $L/d$ per unit of
+the auxiliary parameter $b$. The random indices of the
+projection arrays are unchanged. In the two-label test
+the new $h$ is constant across all removals of two distinct
+internal labels, and no incidence count changes. In the
+drift test the number of newly anonymous pairs is unchanged.
+In the additional ordinary guesses replacement of
+$\chi(\widehat x_v)$ by $\chi(x)$ costs at most $4/z$
+times a total rate $O(z^{7/2})$, still $o(L)$.
+In the final mean comparison use $i_F,i_S$ above.
+The singleton rate remains constant per block, so the
+singleton mean still cancels against its ordinary quarter.
+The gain at the private pairs uses
+$P_x-P_{i_F}\ge L/d$ when $h\le L/2$. The debit for other
+discarded actors is still at most $eL/(4d)$. At each of
+the two mixed levels $x\le1$, the $F$ primary rate is
+zero, and the primary fluctuations are $o(L)$ without
+any correction. The external aggregate therefore suffices.
+The extra loss $c/16+O(1)$ leaves $c/16$ of the original
+$c/8$ surplus, up to an additive constant.
+
+\paragraph{Parity correction.}
+Use $x=\min(h,l-C+1)$ in the signed test multiplying
+$D_{J,u}$ by $\chi(x)$. Contact deletions leave $x$
+unchanged and an ideal singleton erasure increases it by
+one or two. In particular the factor $\chi(x)$ remains
+common to the pair sum. In the unsigned rate replace
+$\chi(\widehat x+3t+3)$ by $\chi(\widehat x+4t+5)$,
+where here $\widehat x$ is $x$ on the graph with the actor
+blank and $t=\lceil10\log_2 z\rceil$. This controls
+every term obtained in at most $2t$ steps. The unsigned
+rate is still constant on $F$ and separately on $S$,
+and is zero for bounded $x$ or when $l_v\le C$.
+All sup norm, rounding, and exceptional-seat estimates
+of the parity correction are otherwise unchanged.
+
+\paragraph{Imbalance adjustment.}
+For this adjustment alone use
+\[
+               y=\min(h,(l-C)_+).
+\]
+On $l\ge C-1$ one has $y\le x\le y+1$, so
+$L\min(L,x+1)\le2L\min(L,y+1)$. Insert $y$ in
+the functions $u_J,p_J$ of the imbalance adjustment.
+Then no switch is taken on $l_v\le C$. The apparent
+value of $y$ on $F$ is $y$, on $S$ is in $[y+1,y+2]$,
+and on a private pair is in $[y+1,y+3]$. On every other
+discard it lies in $[y-1,y+3]$. These statements follow
+from $l_v=l+3$ on private pairs, $l_v=l+2$ on $S$,
+and $l-1\le l_v\le l+3$ in general. At $l=C-1$
+one can also check directly that on $F,S$ and private
+pairs the three apparent values are $0,1,2$.
+The values are constant within each survivor class.
+
+In the proof of the adjustment take
+$P_*=\sum_Jp_J(y+3)$ and $U_J=u_J(y+3)$.
+Use the relaxed deficit bound
+\[
+       E\le C_0L\min(L,y+1)+3(r+h+c)/16
+\]
+for a suitable fixed $C_0$. At both mixed levels use the
+aggregate $F$ deficit. The free switch probability there
+is zero and its coefficient in the mean is common to
+all blocks. The mean comparison with differences
+$p_J(y+1)-p_J(y)$, $p_J(y)-p_J(y-1)$ is unchanged.
+Indeed only the lower bound $y+1$ is used for private
+pairs, only the lower bound $y-1$ for the other discarded
+actors, and the singleton switch cancels on the mean
+quarter. The deviation estimate now uses
+$U_J\le u_J(y)+3$. Thus it is still $O(z^2)$ per block
+when $u_J(y)=0$, and is absorbed by the same positive
+increment when $0<u_J(y)<R/2$. The large-$u_J$ estimate
+uses only $U_J\le R$. In the large-slack case
+$r+h+c>H/2$ we still have a surplus of at least
+$(r+h+c)/16-O(L^2+1)$ before the $O(LR^2)$ changes.
+In the remaining case $y\le h\le H/2$, so the same
+convexity argument and the same high-imbalance estimate
+apply. These changes give $Q+\Omega(L)$ when $e\le2\kappa d$
+for sufficiently small fixed $\kappa$. The private-pair
+count used here follows from $b\ge C-1-2h\ge\beta_0 d$
+whenever $r+h+c\le H/2$.
+
+\paragraph{Protection and total credit.}
+Use the simultaneous count estimates on all graphs, including
+$e>2\kappa d$. The ordinary, parity and imbalance changes
+then occupy $O(LR^2)$ lines, all with $l_v>C$. The estimates
+for large $e$ here concern counts only, using the bounded
+rates and clipping in the correction step. Include the
+count tests on all graphs in the same local lemma. Protect
+every changed line. Credit zero on all other matched
+actors. Before these changes the separate estimates on
+survivors give
+\[
+ \begin{split}
+             Y_F&\ge f/2-c/16-O(1),\\
+             Y_\Sigma&\ge f/2+s/4-3c/16-O(1)
+                     \ge Q+(h+c)/16-O(1).
+ \end{split}
+\]
+Each protected change decreases these lower bounds by at
+most one. The protected choices depend only on the actor
+and visible graph. There are just two parity outcomes
+per common column and four ordinary checksums, with the
+external $F$ total used as a single guaranteed bound.
+This verifies the old-rule hypotheses of
+Lemma~\ref{lem:matching-transition}. At $l=C-2$ the
+ordinary and parity changes cannot alter any survivor.
+This last observation allows private pairs to take an
+extra ordinary guess there, without charging any loss
+in the analysis of singleton or free actors.
+
+\subsection{Selecting a label interval in place of a seat interval}
+\label{subsec:matching-label-batches}
+
+For joining with the original nomination and grant tables
+it is useful to select a whole interval of labels. Its
+identity is recovered at the level of the full program.
+An individual actor needs only the decision to participate.
+
+Suppose there are at most $2d$ available labels.
+Use the public label order of the nomination rule and
+partition the available labels into $G$ consecutive
+intervals of size at most $3d/G$, respecting fixed
+cluster boundaries if desired. Write $\pi(i)\in\mathbb Z/G$
+for the interval of label $i$, and put
+\[
+                \Pi(N)=\sum_{i\in N}\pi(i)\pmod G .
+\]
+Let $V(R)$ be the available labels occurring nowhere on the
+retained tags of $R$. For the true record it is the disjoint
+union of $M$, the set of missing labels, and the private
+labels of $S$. In fact every covered label is on a retained
+match, every other repeated label is on retained unmatched
+actors, and every omitted actor has one private label with
+at most one further, covered label.
+
+Use a four-color rule $g_R(N)\in\mathbb F_2^2$ for
+$N\subseteq V(R)$. For some $0<\sigma<1/4$ and fixed $K_0$,
+for every $M\subseteq V(R)$ and public interval $I$,
+each color should occur among
+\[
+          \bigl(g_R(M\cup\{i\}):i\in I\cap(V(R)\setminus M)\bigr)
+\]
+at least
+\[
+       |I\cap(V(R)\setminus M)|/4-(1/4-\sigma)|M|-K_0
+\]
+times. One may construct the rule on each interval
+separately by taking the XOR of the colors on $N$
+restricted to the intervals. The unaffected terms are
+a common translation for any one of the displayed tests.
+The octet construction gives this input with $\sigma=1/64$.
+Only the public intervals, $R$ and $N$ enter the color rule.
+
+\begin{lemma}\label{lem:matching-label-batches}
+Use the parameters of Lemma~\ref{lem:matching-transition},
+allowing any larger fixed $G$. After fixing $G$ choose
+$\zeta>0$ sufficiently small relative to $\tau/G$, then
+decrease $\epsilon$ so that
+$\epsilon\le\min\{\nu,\zeta/10^4\}$, keeping $\nu$ unchanged.
+The conclusion of that lemma still holds with the following
+replacement for the instruction on $l_v=C$.
+Use one residue $a(R)\in\mathbb Z/G$ and one translation
+$r(R)\in\mathbb F_2^2$ per record. At the observed record
+$R'=R(X-v)$ and apparent missing set $N$ use the ordinary
+color
+\[
+                      g_{R'}(N)\oplus r(R')
+\]
+precisely when $U_v\ge t_{h_v}$ and $\Pi(N)=a(R')$.
+At $l=C-2$ the changed survivors are all $S$ actors
+in one public label interval, or none. Their replacement
+credit is at least one quarter of their number less
+$(1/4-\sigma)h+K_0$.
+\end{lemma}
+
+\begin{proof}
+At each $v\in S$ with private label $i$ the apparent
+missing set is $M\cup\{i\}$ and the record is exactly $R$.
+Thus the selected interval, when the common cutoff holds,
+has index $a(R)-\Pi(M)$. The lower bound follows from
+the property of $g_R$. It is unnecessary to infer $i$
+from the apparent missing set.
+
+Choose $a(R),r(R)$ independently and uniformly, also
+independently across records. For every $R$ require at
+most $4d/G$ successes of
+$a(R(X-v))=j$ among $v\in F$, for each fixed residue $j$.
+The calculation of these records and the upper tail are
+those of Lemma~\ref{lem:matching-reserve-colors}. The
+correct residue is $\Pi(M)$, independently of $v\in F$.
+
+For every $R$ with $|T(R)|\ge\beta d/2$ and every
+$M\subseteq V(R)$ of size at most $\zeta d$, make
+the following four tests. For $v\in T(R)$ write $x_v$
+for its endpoint occurring once in $R$, and put
+$N_v=M\cup\{x_v\}$. It is a subset of $V(R_v)$ since
+the prediction erases $v$ and does not insert any tag.
+For each fixed color $z$ require at least $\beta d/(16G)$
+successes of the simultaneous conditions
+\[
+        a(R_v)=\Pi(N_v),\qquad
+        g_{R_v}(N_v)\oplus r(R_v)=z .
+\]
+The keys are distinct. The mean is at least
+$\beta d/(8G)$ and the lower-tail probability at most
+$\exp(-\beta d/(64G))$ for each test. For large $d$ the
+number of possible $M$ is at most
+\[
+          \sum_{j\le\zeta d}\binom{2d}{j}
+                        \le\exp(\zeta d\log(6/\zeta)).
+\]
+Choose $\zeta$ so the
+coefficient in the exponent is below $\beta/(128G)$.
+Use a single bad event per record, taking the union of
+all its tests. Its probability is exponentially small
+and its set of keys has not grown. The polynomial
+dependency estimate of the earlier proof therefore
+still applies.
+
+At a true $B_1$ actor with $l_v=l+1$ the endpoint $x_v$
+is its private label and $N_v$ is the actual apparent
+missing set. Thus at $l=C-1$ and $h\le\zeta d$ the
+ordinary color count applies exactly as in the earlier
+proof. The estimates at $l\ge C$ used only the upper
+test on $F$ and the cutoff at $U_v$, both preserved.
+
+Finally consider $l=C-1$ with $h>\zeta d$. Then
+$E_0=E_F=0$ and one may discard every new success
+at a matched actor in (5). The remaining terms include
+\[
+           (1-p)(Y_\Sigma-Q)+ph/4\ge\zeta d/16-K .
+\]
+This pays $4\epsilon p d$ and every sublinear error,
+giving a linear surplus. This proves the replacement.
+\end{proof}
+
+\paragraph{Separate singleton estimate for a further change.}
+In the application of Lemma~\ref{lem:matching-label-batches}
+to the sparse rules above, require also for $l\ge C-1$ that
+the resulting credits $\widetilde Y$ obey
+\[
+  \sum_{v\in S}\widetilde Y_v\ge
+               s/4-c/8-2\epsilon d-o(d).
+\]
+Here the rule, its protection set and its restriction to
+$S$ have only polynomially many credited patterns at each
+graph. Indeed before the switches with probabilities $p_v$
+the estimate on $S$ was at least
+$s/4-c/8-O((\log d)^{O(1)})$ by the sparse construction.
+At these levels the ordinary label interval cannot replace
+a true singleton. Include a separate test in (4) for the sum
+on $S$, whose expectation is at least
+\[
+ (1-p)\sum_{v\in S}Y_v+p\sum_{v\in S}Z_v-O(K+1).
+\]
+The error here allows for all protected lines. The additional
+test costs $O(\sqrt{d\log d})$ and does not alter any other
+estimate. This proves the assertion, also at the two mixed
+levels with the external aggregate on $F$.
+
+The same lower bound holds on all one-private actors
+together, since the additional credits are nonnegative.
+At $l=C-1,C$ the free-seat bound in (3) can be recorded
+as the external bound on the hypothetical nominations
+before any ordinary color substitutions, less exactly
+$E_0$. The latter is a deterministic count on the graph.
+In particular the proof bounds the total using just this
+free-seat entry and polynomially many possible entries
+on all other actors. For a subsequent switch of some
+free actors, continue to compare with the hypothetical
+nominations on the remaining free actors, debiting one
+only for each of the $E_0$ substitutions still remaining.
+The count of these remaining substitutions is itself
+a test of one fixed subset of the graph.
+
+When $E_0>0$ the total estimate already after the debit
+is linear above $Q$. Before the terminal range, $p=1$
+and $|B_1|\ge\tau d/4$, so (3)--(5) leave at least
+$\tau d/32$ for large $d$. In the terminal range the
+same estimates leave at least $h/32\ge\tau d/(96L)$
+above $Q$. These formulas use the fixed width $L$ from
+the matching transition. They hold when $|B_0|\le\nu d$,
+as in the transition lemma.
+
+\section{Putting the finite matching rules together}
+\label{sec:k2-matching-integration}
+
+We record how the numerical and visibility conventions fit
+together. The choices of local states and the bound on
+their lower scores are separate. Here we use valid grant
+tables with the stipulated quotas and restrictions on
+changes, including the bounds needed in the switch for
+matches with no private labels.
+
+\paragraph{The public reductions.}
+There are $d=4q+2$ labels and initially $4q+m$ acting
+positions, in addition to three reserved positions. Two
+labels and their masks are already public from the reserved
+positions. Remove these labels from all the tags. Repeatedly
+discard a position adding the most uncovered labels if
+it adds at least three, breaking ties by public order.
+Cover all the labels it adds. Every position surviving
+these steps can recover them by blanking its own tag.
+Indeed each selected actor is still available and still
+first among those adding the maximum number. The later
+scan for pairs is likewise unchanged at every survivor.
+In particular these
+calculations on surviving positions never need a
+hypothetical value of an unseen label.
+
+If $a$ positions are removed in this first scan and the
+number of labels removed is $2a+r$, then $r\ge a$. Keep
+the two public labels and all labels from this first
+scan in every center below. Their masks are visible
+to every remaining actor. The new list has
+\[
+                 N=4q+m-a,\qquad D=4q-2a-r
+\]
+positions and available labels respectively. Residual
+tags have size at most two. Use the matching notation
+$b,W,F,S,h,c,e$ on this list. In particular
+\[
+ \frac f2+\frac s4=q+\frac m2+\frac{r+h+c}{4},
+ \qquad Q=q+m .
+\]
+If $r\ge 2m+40$, simply take the common-column rule on
+the survivors of the pair scan with the covered labels
+added to the center. Its lower bound
+$f/2+s/4-c/8-10$ is at least $Q$. This decision is public
+already after the first scan.
+
+\paragraph{Counts used by the nomination table.}
+For the rest of the construction $a,r$ are bounded.
+The discards and excess labels in the nomination rule
+are respectively $a+b$ and $r$. It thus acts on
+$4q+m-(a+b)$ survivors with $4q-2(a+b)-r$ labels,
+and its $h,c$ are exactly the current $h,c$. Write
+$C_{\rm match}$ for the cutoff denoted by $C$ in the
+matching transition. This cutoff is different from the
+fixed repetition cutoff in the nomination rule. Take
+\[
+                  C_{\rm match}=\lceil 3\beta_0 d\rceil
+\]
+for a sufficiently small fixed $\beta_0>0$.
+Use $l=b+2h$ with $b$ counting only the pair scan.
+Use low nominations on apparent lines $l_v\le C_{\rm match}$,
+including the interval replacement of
+Lemma~\ref{lem:matching-label-batches} at equality.
+Every other line has the common-column default with
+the sparse and imbalance changes and the subsequent
+matching switch. A position omitted by its own view
+is always treated as a possible survivor, with the
+apparent counts and record calculated on that view.
+The sparse support change is made on the indicated low
+lines $l_v<C_{\rm match}$ and included in the external
+free-seat estimate. The final change for zero-private
+matches is made last, comparing against these procedures
+evaluated on the original profile. No change in the action actually
+taken removes a position from any earlier parity calculation.
+
+For clarity, the distinct credit requirements on the
+underlying rule before the final switch
+are as follows.
+\begin{enumerate}
+\item At $l\le C_{\rm match}-2$ all surviving free
+actors use the low table. Surviving singleton actors
+also use it except on at most one label interval, and
+only at equality. For any applicable supported program,
+$a+b\le 3\beta_0 d+O_m(1)$, so the uniform low pools
+are available. When $h$ is bounded at the interval
+boundary, $b\ge C_{\rm match}-2-2h$ tends to infinity,
+so the preferred bounded-discard case is unchanged.
+At unbounded $h$ the interval debit has coefficient
+$1/4-1/64$, leaving $h/64$ of the nominal surplus.
+\item At $l=C_{\rm match}-1,C_{\rm match}$ the
+hypothetical free nominations are the low nominations.
+Since $b$ tends to infinity when $h$ is bounded,
+their total before the support change is at least $f/2-O(1)$ from the
+many-discard estimate, with its possible designation.
+At large $h$ this follows directly from the ordinary
+cofactor. The support change can cost $c/16+O(1)$,
+as permitted by the external free-seat input of
+the sparse rule. At $l=C_{\rm match}$ continue
+to debit the actual ordinary substitutions separately.
+Every surviving singleton now has $l_v>C_{\rm match}$.
+\item At $l>C_{\rm match}$ all survivors are on
+the large-matching side. The separate singleton estimate,
+the total estimate and the polynomial families of
+credited vectors given above apply on the mixed and
+large-matching sides for $|B_0|\le\nu d$. A matched
+actor still using a default low nomination is given
+zero credit, irrespective of its observed program.
+\end{enumerate}
+
+Consequently the required score on the acting positions
+is at least $Q-2=q+m-2$. Indeed, before the last switch
+the only exception to the target $Q$ in the nominal
+estimates is the absolute loss of at most two on a
+preferred bounded-discard program. Such a program has
+$b_0$ bounded and is unaffected by either change for
+zero-private matches. For $b_0$ in the range of those
+changes use the combined estimate of
+Section~\ref{sec:b0-bridge}. We need no credit from the
+three reserved positions.
+
+\paragraph{Center and column conventions.}
+Use separate public purposes for separate common-column
+operations. For the common-column rule on all survivors
+use the full common covered center, even when the roles
+are calculated separately in the ordered blocks.
+For the partition rule in Lemma~\ref{lem:private-parts},
+use the labels of the exterior of the indicated part
+in addition to the labels already public from the first
+scan. Here use the original tags after the first scan,
+without first removing the labels of the pair scan.
+The list in the part consists of all actors adding at
+most one label to this center. All members of this list
+see the same center and determine membership of all other
+positions. For the operation on the full visible support
+used by actors without private labels, every actor with
+no private label sees the full support, and all tags
+are central. The operation there uses the entire list
+after the first scan.
+
+More explicitly, for a common-column operation with
+completion bit $u$, complete the public label bits
+$\xi_i$ outside its center by filling missing entries
+with $u$. The acting position forms this word from
+the visible tags. At any fixed full profile there are
+two intended words, formed by filling its absent labels
+with zero or with one. Every eligible actor using $u$
+recovers the intended word for $u$. At an actor without
+a private label this works for either value. At an actor
+with one private label $i$ it works when $\xi_i=u$.
+For each word use one two-column operation requiring
+equality at an outside label whenever its public bit
+has the prescribed value. Give the two choices of
+$u$ separate purposes even when the completed words
+agree. All central tags have equality automatically.
+The successful parity $\tau_u$ is the XOR of the first
+column on the indicated full list. The acting position
+predicts its own first bit by subtracting the other
+first bits from its nominated parity, and repeats the
+same prediction at the second column. This implements
+the common-column credits exactly as lower bounds.
+The operation requiring full visible support needs just
+one such parity and no outside agreement.
+
+The low nomination operation uses one common first
+column on all survivors with the full covered center.
+At every displayed residual label use a singleton test
+at its displayed mask. This makes equality automatic
+for any actual free actor carrying a residual label,
+including either occurrence of a doubleton.
+At an unseen possible private label the line lookup
+uses the grant table described for the low rule.
+An ordinary color always refers to the XOR of the
+initial two positions over the full $N$-actor list.
+All such ordinary guesses, including those on the
+selected label interval, can therefore be tested
+against a single checksum. Positions whose assumed
+role is false need no credit. If a proposed operation
+cannot be used on an irrelevant view, arbitrary
+guesses there suffice.
+
+All these constructions are finite. Column purposes
+and possible centers may be listed for every public
+history before choosing any first-column outcomes.
+A mask in a center is always obtained from a visible
+tag. A common-column guess uses only the first bits
+of tags adding at most one label each to its center.
+In particular it never needs an arbitrary simultaneous
+reading at two new labels. All the random choices
+made by the finite existence proofs have been fixed
+in the ground model. They are functions of bounded
+data, independent of the eventual sizes of the
+mask and slot sets.
+
+\paragraph{Order of the fixed parameters.}
+The following order prevents the estimates for small
+programs from depending on the size of the label
+partition. Start with $m$ and the absolute interval
+cost in the octet estimate. Allow also the fixed
+exception cost for a sparse support change, with
+the coefficient of $c$ less than $1/16$. Choose the
+support cutoffs, the designation allowance and the
+tournament as in the low nomination and interval
+estimates, before the gate probability. The support
+and excess cutoffs can be enlarged since the leftover
+coefficient of $h$ at the interval boundary is $1/64$.
+The loss of the sparse support change on exceptional
+free positions uses only fixed-size groups and an
+absolute additive allowance. It does not use the size
+of the later physical blocks for the density change.
+The bounded-discard preferred programs never undergo
+these changes because their number of matched pairs
+is bounded.
+
+Now fix the supplementary budgets, the gate probability
+and the light and heavy load parameters with the original
+pool estimates weakened by a fixed factor of two.
+Choose $\beta_0$ small enough that $a+b\le3\beta_0d+O_m(1)$
+lies in the low pool range for large $d$. Fix the ordered
+blocks and the small $\kappa$ for the ordinary and parity
+corrections. The matching transition then allows $G$ to
+be arbitrarily large and fixed. In particular make $6d/G$
+less than half each original linear pool lower bound.
+This accounts even for two programs using different
+intervals. Choose $\nu,\zeta$ as in the matching lemmas,
+and take $\epsilon$ sufficiently small also for the final
+zero-private change. Its remaining block sizes, widths
+and rounding constants may now depend on all these
+parameters. Finally take $d=4q+2$ sufficiently large.
+Nothing in the choice of the finite addressing alphabet
+requires the mask size or the number of later physical
+positions to have been fixed.
+
+\section{A stronger finite endpoint}
+\label{sec:k2-strong-endpoint}
+
+We give a variant which needs at most one flat step. Its extra
+ingredients are three distinguished labels, several independent
+parity bits in the nomination tables, and a correction on the
+immediate predecessors of a designated table.
+
+\begin{theorem}\label{thm:k2-strong-endpoint}
+Fix a positive integer $m$. For every sufficiently large $q$
+there is a ccc extension with
+\[
+ d=4q+3,\qquad G(d)=q,\qquad G(d+m+1)\ge q+m .
+\]
+In particular $m=2R+1$ suffices to obtain $R+1$ consecutive
+least thresholds. The extension can depend on $q$ and $m$.
+\end{theorem}
+
+\begin{proof}
+We describe the changes to the proof, including the information
+available to open labels. Throughout this section the target is
+$Q=q+m$.
+
+\paragraph{Three distinguished labels.}
+Take the table size $N=d+m=4q+m+3$ and gain one more player
+by the highest-rank construction. There are again $N-3=4q+m$
+acting seats. In the full lifting lemma consider a profile
+requiring a new check, at a stage with common nonempty label
+set $S_\alpha$. If its tag union has at least three labels,
+we can take three witness seats which also display at least
+three labels. Indeed if a single vertex already witnesses being
+outside the prescribed subcomplex, take it and a new vertex.
+Their tags together have at least two labels, since a union
+consisting of the common stage label alone would be inside.
+If necessary take a further seat displaying a third label.
+Otherwise two outside slots are required to witness being
+outside a star. In this case the common stage labels are in
+the center, since a common outside slot and any other outside
+slot would already give a single witness. Thus the two tags
+together display at least three labels. Add a new vertex if
+necessary. In each case pad to three seats.
+
+Use the first such triple, falling back to the old witness
+criterion when no such triple is visible. Every seat outside
+the chosen triple finds that same triple, including the
+choice between these two cases, on its own view. In the
+first case take the first three labels of the triple as
+distinguished labels. In the fallback case the union contains
+exactly two labels, displayed by the witnesses. Use these
+two labels as a center and alternate parity nominations on
+all the acting seats, which are central. This gives at least
+$\lfloor(4q+m)/2\rfloor\ge Q$ for large $q$.
+The remainder of the lifting uses $2Q\le N-3$.
+
+\paragraph{Pairs and public parameters.}
+After the three distinguished labels are removed there are
+$4q$ available labels as before. All role counts, the sparse
+corrections and the matching transitions apply with these
+same numbers of actors and available labels. One can use
+$4q+2$ as the large size parameter in those estimates and
+absorb the difference of one in the final pool comparisons.
+Use the notation of Section~\ref{sec:coding-nominations}
+for the low rule, in particular $b$ is its combined discard
+count and $a$ its excess. Take the fixed threshold $H$ odd,
+increasing it and the subsequent constants as needed.
+
+Give the first $4q+2$ original labels the usual twins,
+clusters and bits, and put the last label alone in a short
+cluster. For the set $P$ of three distinguished labels, remove
+$P$ from this pairing. Let $E_P$ consist of the remaining
+unpaired labels, including the last label if present.
+The cardinality is even and at most four. Pair them in a
+fixed order and move them to the end of the ordinary sorting
+order. Write $\beta_i$ for complementary bits on each of
+these new pairs, retaining the original $\alpha_i$ everywhere
+else. No label of $E_P$ is in a full cluster of singleton
+survivors, since its cluster is short or contains a
+distinguished label. The ordinary interval and block
+discrepancies still have absolute endpoint errors, allowing
+four moved labels. At most three clusters are removed by
+the distinguished labels and one further cluster is short.
+The original simultaneous pool lower bounds still hold for
+large $d$, decreasing their fixed constants if necessary.
+
+\paragraph{Parity bits indexed by sets of clusters.}
+For each $P$ and each set $\mathcal D$ of clusters use an
+independent uniform bit $z_{P,\mathcal D}$, independent also
+of the gates. Define
+\[
+ \mathcal D_P(A)=\{\text{clusters meeting }A\setminus E_P\},
+ \qquad
+ p_P(A)=z_{P,\mathcal D_P(A)}
+                 \oplus\bigoplus_{i\in A}\beta_i .
+\]
+Replace (P) by $p_P(A)$ at the apparent missing set $A$,
+on both open and closed sets in its original range.
+The seven-packet exception still takes priority over this
+nomination. Keep the ordinary rule, the exceptional packets
+and the many-discard designation outside this range.
+
+For an intact singleton pair $i,j$ the keys for $M\cup\{i\}$
+and $M\cup\{j\}$ agree. In fact the twins lie in the same
+cluster, or both new mates are ignored by $\mathcal D_P$.
+Their nominations are opposite. This also holds for the
+ordinary rule when $h=H-1$ in a closed supported profile.
+Every genuine replacement on a complete cluster affects both
+members of each pair and keeps one winner. The replacement
+proof for open profiles is unchanged. Before the potential
+false insertion every intact pair balances, including on
+sets meeting open clusters. The false insertion still acts
+on unions of blocks apart from the bounded exclusions, and
+the same pairs or quartets in the moving-marker proof
+balance there. Thus the bounded discrepancy estimates
+used for the low quotas still apply. The preferred rule
+remains confined to bounded discard counts.
+
+\paragraph{Two quotas at a closed bounded-discard program.}
+Let $h=|M|<H$ on such a supported program. The original
+preferred parity is $p_P(M)$. On designating $M$ we may
+reverse this nomination at $M$ for all the bounded-discard
+programs, keeping their singleton nominations unchanged.
+Write $W_+$ for the nominal weight at the original preferred
+parity and $W_-$ for that at the opposite parity after
+this reversal. In both estimates all $f$ free actors win.
+At most $2b+a+h+c$ singleton labels lack a singleton
+mate. Therefore
+\[
+    W_+,W_-\ \ge\
+          f+\frac{t-(2b+a+h+c)}4
+           = Q+\frac{a+h+c}{2}.
+\]
+We claim there is an integer $r$ depending only on the
+paired labels and public program, independent of all parity
+bits, with
+\[
+       0\le r\le h,\qquad
+       W_+\ge Q+r,\qquad W_-\ge Q+h-r .                 \tag{S1}
+\]
+For even $h$ use $r=h/2$. For odd $h$ use
+$r=\lceil h/2\rceil$ if $a+c>0$ or if the number of
+unpaired singletons is strictly less than $2b+a+h+c$.
+In the latter case the difference is at least two,
+since unpaired singletons count pairs with exactly one
+nonsingleton member among the $4q$ labels.
+
+In the remaining odd case choose the first $i\in M$.
+Its mate $j$ is a singleton, by equality in that count.
+Since $H$ is odd, $h+1<H$. The nomination at $j$ is
+$p_P(M)\oplus\beta_j$, since adding it does not change
+the key. No member of $M$ is open, and the cluster of $j$
+is incomplete on filling $j$, because either $i$ belongs
+to it or $j\in E_P$. Hence no packet exception applies.
+This singleton gives an extra half in $W_+$ if $\beta_j=0$
+and in $W_-$ otherwise. Choose $r=\lceil h/2\rceil$ in
+the first case and $r=\lfloor h/2\rfloor$ in the second.
+This proves (S1).
+
+At the preferred parity require a grant count at least
+$l_B/2-r$ on the movable list of the bucket $B$, and at
+the favored parity after reversal require at least
+$l_B/2-(h-r)$. The complementary pairs outside the
+movable list lose at most half a point from the nominal
+half count. The actual integer score therefore reaches
+$Q$ by (S1). These calculations refer to programs without
+a change at a child. We address the one possible changed
+child below. At the unfavored parity use the usual fixed
+positive surplus quota. For a second-kind bucket retain
+the old quotas and large-discard tilt. Those estimates
+already give $Q$, as do the low unsupported estimates,
+the interval rule and both matching changes with their
+specified margins. Increase the fixed surplus budget for
+the bounded changes to ordinary discrepancies.
+
+\paragraph{Information in the new tables.}
+Keep the rule that only the resulting nominations and
+actual flags are displayed. No list of parity bits or
+indices of open clusters is displayed. Before any heavy
+change the data seen by an open label $i$ at an observed
+resource $A\ni i$ can involve a parity bit for $P$ only
+at a key $\mathcal D_P(A)$ or $\mathcal D_P(A\cup\{j\})$
+for a child label $j$. This follows from constructing
+its nominal lists from child nominations and using local
+seeds for its own flags. A program whose bucket contains
+an editable entry of $i$ has $i\notin E_P$ and has every
+label in its cluster present as a singleton. Its true
+missing set $M$ therefore satisfies
+\[
+       \text{cluster}(i)\notin\mathcal D_P(M).
+\]
+But the cluster occurs in both kinds of observed keys
+for this $P$. Thus every parity bit controlling the
+reference shift of an editable entry at $i$ is independent
+of the whole provisional observation at $i$, conditional
+on fixed gates. This statement holds jointly for the
+set of such bits. The identities of editable addresses
+are independent of the parity bits, by the genuine
+seven-packet nominations on full predecessor clusters.
+
+Use reference shift $-r$ when the original preferred
+parity is the program's parity and $+r$ otherwise. A
+single queried bias therefore cancels upon averaging
+over its fair bit, even for an adaptively chosen query.
+For two distinct queries at one label, condition first
+on the whole parity vector. The unobserved closed signs
+are sampled on independent flags or complementary pairs,
+with distinct flags at the querying label independent.
+The reference choices are independent between buckets.
+As before the product of the two possible biases is
+$O_L((\gamma p d)^{-2})$. This proves the same reference
+estimate. Gates in blocks to which an open observer
+points are still hidden, since the new keys use no gates
+and the same predecessor condition controls packet and
+movable-list choices. Hence the estimate for $Q_0$ is
+unchanged. The centered closed-label and two-menu arguments
+apply with the whole parity vector fixed. These checks replace
+the former requirement of a single bit independent of all
+open observations.
+
+\paragraph{Heavy buckets and the direct predecessors.}
+For the heavy comparison condition on the entire parity
+vector as well as the gates, base rows and data at the
+fixed resources. The open probes and the heavy set can
+now depend on this vector. They are fixed before the
+independent closed basal flags, apart from the fixed
+large-count resources already exposed. The estimates
+(H2)--(H7) conditional on these data use only the bounded
+sizes of shifts, so the linear-saving argument and its
+chunk interpolation apply unchanged. When (H1) holds,
+the choice of its bucket $B_*$ can likewise depend on
+the parity vector. The following bounds hold for each
+value of that vector.
+
+As before let $M_*$ be its resource, $h=|M_*|$. In
+the first-kind case when already favored, leave that
+resource unchanged and use the same small bound for
+hits from other menus. In the other first-kind case
+reverse the preferred parity at $M_*$. Deny exactly
+$h$ of the granted pure probes, changing the reference
+count there from $l_{B_*}/2+r$ to $l_{B_*}/2-(h-r)$.
+In the second-kind case use the old designation and
+likewise deny $h$. These changes pay for all observers
+in $M_*$. In the other buckets of this resource use
+the same bounded promotions on unqueried entries as
+before. Their number and the number of changed flags
+in any chunk remain bounded by fixed constants.
+
+Whenever a designation or reversal is made, require
+one further grant at each originally preferred first-kind
+bucket of every direct predecessor $M_*\setminus\{i\}$.
+On these resources start with the selected provisional
+flags and promote one unqueried denied movable entry
+in each indicated bucket. This is always possible.
+There is only one heavy resource in (H1), and at most
+$2\delta d$ queried entries away from the pure probes
+of $B_*$. Every movable list has at least $\gamma p d$
+entries and its provisional denials differ from half
+its size by a bounded amount. We may take
+$\delta<\gamma p/8$. The additional grant is made on
+an entry used by no surviving open probe and therefore
+does not alter the comparison even with the light-menu
+charge. Its observers belong to $M_*$ and have already
+been charged. There is only one extra edit per bucket,
+which respects the chunk bound with a larger additive
+constant. This operation works for every provisional
+selector value. When $h=0$ it is vacuous.
+
+For the upper guarantee, the one possible singleton
+affected at a predecessor is at a closed label, so it
+is outside the movable list. The extra grant compensates
+its possible loss in precisely the programs relying on
+(S1). The other programs already allow that loss.
+The allowed finite states require this additional quota
+in the designated case. They remain nonempty, and use
+only the same local observations. This verifies both
+score calculations with the new quotas.
+
+\paragraph{Conclusion.}
+The private-mask and lifting arguments now give the
+lower-team estimate with total error strictly less
+than $1/4$ above $d/4$, by taking the error in (P2)
+strictly below $1/8$. Since $d/4=q+3/4$, the resulting
+integer score is at most $q$. The ordinary strategy
+on $q$ groups of four gives the reverse inequality.
+The upper strategy gives $G(N+1)\ge Q$. Of the $m+1$
+steps after $d$, at least $m$ have size one. At most
+one flat step divides them into two strings, so one
+string has at least $\lceil m/2\rceil$ increments.
+This proves the theorem.
+\end{proof}

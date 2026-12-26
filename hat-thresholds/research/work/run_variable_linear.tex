@@ -1,0 +1,390 @@
+\section{A linear guess bound for a prescribed run}
+
+Let \(m=r+1\ge2\), \(D=2^{28}m\), \(d=2^D\). A ccc forcing
+over ZFC gives a model satisfying
+\[
+        M(K,j)=d+1+j\qquad
+       (1\le j\le m,\quad K\ge 2^{83}m).
+\]
+This uses the construction of \emph{Consecutive thresholds
+in the hat game} with the following replacement of Section 1.
+The adjustments to later sections are listed at the end.
+The forcing depends on the prescribed length.
+
+\subsection{A fixed set of marking rules}
+
+Use the labels \(I=[d]\), \(A=2m\), \(N=d+m\) seats,
+the missing sets \(\mathcal M=[I]^{\le r}\) and addresses
+\(Y=\{0,1\}^8\). Every \(i\notin M\) is eligible at \(M\),
+so \(V_M=I\setminus M\). Set
+\[
+ c=2^{24}D,\qquad T=129c/128,\qquad h=T/8,\qquad
+ t=512c,\qquad H=2^{14},\qquad
+ B=2^{20}c,\quad \eta=2^{-10},\quad \pi=2^{-B-1}.
+\]
+All logarithms in the counting estimates are to base two.
+
+Choose \(h\) colorings of the \(N\) seats by \(\mathbb Z/4\)
+such that for any \(F\) of \(2m-1\) seats, at least \(h/4\)
+of the colorings have each color occurring fewer than \(m\)
+times in \(F\). Call these colorings balanced on \(F\).
+To check existence use independent uniform colorings.
+For any fixed color its majority probability is at most
+\(5/32\), the value at \(m=2\). Indeed on adding two trials
+to \(2m-1\) trials of success probability \(1/4\), a majority
+is gained from \(m-1\) with probability \(1/16\) and lost
+from \(m\) with probability \(9/16\). The mass at \(m-1\)
+is three times that at \(m\). Thus a coloring is balanced
+with probability at least \(3/8\), and the probability that
+fewer than \(h/4\) are balanced is at most \(\exp(-h/32)\)
+by Hoeffding's inequality. For \(m\ge100\) the chance a
+single coloring fails is at most
+\(4\exp(-(2m-1)/8)\le\exp(-m/8)\), also by Hoeffding.
+So the failure probability for the family in this range
+is at most \(2^h\exp(-3mh/32)\). In all cases failure at
+\(F\) has probability at most \(\exp(-mh/4096)\).
+The union bound over at most \(N^{2m-1}\) sets works since
+\(N\le2d\) and \(h\ge 2^{21}D\).
+
+Identify the \(T\) residues modulo \(T\) with triples
+consisting of a coloring, a residue modulo four and a bit.
+At \(U\subseteq I\) of size at most \(m\) use the triple
+indexed by \(\sum_{i\in U}i\bmod T\), called its type.
+Write \(\chi(U)\) for its bit. Set \(D_U(F)=0\), meaning
+unmarked, when the coloring is balanced on \(F\) and the
+color sum of \(F\) equals the specified residue.
+Use \(D_U(F)=1\) otherwise. Every \(A\)-set has at least
+\(m\) marked deletions. Indeed an unmarked deletion must
+remove a seat of a prescribed color, and if any such
+deletion exists there were at most \(m\) seats of that
+color originally.
+
+\subsection{States and the product law}
+
+For the group \(M\in\mathcal M\), give each eligible label
+\(i\) the type of \(M\cup\{i\}\). Every type has at least
+\(d/(2T)\) such labels by the residue rule. Choose an active
+set \(C_M\) uniformly among the \(c\)-subsets of eligible
+labels with all types distinct. At each active \(i\) choose
+an independent uniform forbidden address \(b_{M,i}\in Y\).
+Do this independently across groups, writing \(\mu\) for the
+product law. All states at a given group are equiprobable.
+Each eligible label has activity probability at most
+\(2T/d\le4c/d\), by symmetry within its type.
+
+As in the original proof, a request \((M,y)\) from \(i\) is
+allowed if \(i\notin M\) and succeeds precisely when
+\(i\in C_M\) and \(b_{M,i}\ne y\).
+A group is heavy if some forbidden address occurs there
+at least \(c/64\) times. Keep the original admissibility tests
+\begin{align*}
+ \#\{i\in C_M:\ \chi(M\cup\{i\})=a,\
+       D_{M\cup\{i\}}(F)=0\}&\ge c/48,\\
+ \#\{i\in C_M:\ M\cup\{i\}\in\mathcal M\text{ is heavy}\}
+       &\le c/256
+\end{align*}
+for every \(M\), bit \(a\) and \((A-1)\)-set \(F\).
+The first is automatic because at least \(h/4=T/32\)
+types work for \(a,F\) and at most \(T-c\) are absent,
+leaving \(T/32-(T-c)>c/48\).
+
+Initially with probability at least \(15/16\), every \(M\)
+has at most \(c/512\) heavy neighbors \(M\cup\{i\}\)
+in \(\mathcal M\), even counting all eligible \(i\).
+Indeed a fixed group is heavy with probability at most
+\(256\exp(-c/256)\), by the binomial upper tail at four
+times the mean. The neighbor states at each \(M\) are
+independent. The union bound for failure is at most
+\[
+ (2d)^r d^{c/512}\big(256\exp(-c/256)\big)^{c/512}<1/16 .
+\]
+For example its base-two logarithm is at most
+\(2mD+(c/512)(D+8-c/256)\).
+
+\begin{lemma}[Defeating weighted requests]
+Let each label \(i\) assign nonnegative weights of total at
+most one to its allowed requests as a function of its view,
+the states at the groups containing \(i\). With probability
+at least \(\pi\) under \(\mu\) the vector is admissible and
+every label has either total weight at least \(\eta\) on
+failing requests or total weight below \(1/2\) on groups
+in which it is active.
+\end{lemma}
+\begin{proof}
+Write \(w_{i,M}\) for the sum of the weights on group \(M\)
+at label \(i\), taking zero for ineligible labels.
+In the initial sample the expected total active weight
+summed over labels is at most \(4c\), since no label sees
+any group on which it can put weight. Call a label initially
+large if its active weight is at least \(1/8\).
+Restrict to inputs with at most \(128c\) initially large
+labels and with the initial heavy-neighbor bound above.
+Their probability is at least \(11/16\) by Markov's inequality.
+
+\paragraph{Protected groups.}
+Protect every group \(M\) at which at least \(d/2048\)
+labels initially have \(w_{i,M}\ge1/8\). There are at most
+\(H=2^{14}\) such groups, since each label has at most
+eight such weights. Write \(S\) for their union, so
+\(|S|\le Hr\). Keep this family fixed. Resample the active
+set of each protected group independently by its usual law
+conditioned on avoiding \(S\). This costs a factor of at
+most two in probability per group, since \(4cHr/d<1/2\).
+At every active label \(j\) of a protected group \(M\)
+take as \(b_{M,j}\) an address of maximum weight there,
+with a fixed tie rule. Recompute these protected addresses
+after every step below, always keeping the resampled active
+sets. This operation is well-defined since each such \(j\)
+lies outside \(S\) and hence sees only unprotected groups.
+Thus these addresses depend only on the unprotected states
+and on the resampled sets.
+
+Call \(i\) an error if
+\[
+        W_i=\sum_{\substack{M\text{ unprotected}\\ i\in C_M}}
+                       w_{i,M}\ \ge\ 1/4 .
+\]
+At zero errors, a label with total active weight at least
+\(1/2\) has weight above \(1/4\) active at protected groups.
+At least a fraction \(1/256\) of this is failing, as desired.
+
+\paragraph{Swapping activity.}
+Stop at zero errors or after \(t\) steps. At a step choose
+uniformly one of the current errors \(i\), called the requester.
+Choose an unprotected group \(M\) in which \(i\) is active
+with probability \(w_{i,M}/W_i\le4w_{i,M}\).
+Replace \(i\) in \(C_M\) by a uniformly chosen label \(j\)
+of a type currently unused there. Transfer the old address
+of \(i\) to \(j\). In choosing \(j\), exclude
+\begin{itemize}
+\item all initially large labels and all members of \(S\),
+\item all labels in groups chosen at earlier steps, and all
+labels previously used as replacements,
+\item all labels with initial weight at least \(1/8\)
+on \(M\).
+\end{itemize}
+There are at least \(d/512\) choices. Indeed unused types
+offer at least \((T-c)d/(2T)=d/258\) candidates, and the
+exclusions number at most
+\[
+       128c+Hr+tr+t+d/2048\le d/1024 .
+\]
+The last term uses that \(M\) is unprotected.
+These inequalities use only \(D=2^{28}m\) and \(d=2^D\).
+
+The replacement has unchanged view from the initial sample
+and has gained no unprotected activity so far. It therefore had
+\(W_j<1/8\) just before the step. As its weight on \(M\)
+is below \(1/8\), it is not an error just after the step.
+For a label outside \(S\), the only possible changes to its
+view are steps at groups containing that label. The protected
+address updates are invisible to it.
+
+The first admissibility test always holds by distinctness
+of the active types. The swaps preserve address multiplicities
+in unprotected groups. At most \(H\le c/512\) other groups
+could have become heavy, so the second test also holds,
+including at the step limit.
+
+\paragraph{Which errors persist.}
+Fix an output vector and a history leading to it, of length
+\(k\le t\). Call a step stable if its requester lies outside
+\(S\) and no later step has a group containing this requester.
+Otherwise call the step unstable. At a stable step the weights
+of its requester are computable from the output view, because
+the step itself does not change that view.
+
+For each stable step take as parent the last earlier step,
+if any, which either had the same requester or took place
+at a group containing this requester. If the parent had
+the same requester, the parent too was stable. When the
+parent was unstable its group must therefore contain the
+present requester. It has at most \(r\) such children, one
+per member of its group.
+
+A stable requester was continuously an error from just
+after its parent to its own step, or from the start of the
+swaps if it had no parent. Indeed there were no intervening
+changes in its view and no intervening steps at which it
+was requester. Receiving activity cannot produce an error,
+by the replacement rule. Thus a parentless stable step has
+an initially large requester, since it saw no change on
+resampling the protected groups, and it was already an
+error just after resampling. There are at most \(128c\)
+such steps.
+
+Call the parentless stable steps and the stable children
+of unstable steps direct. Let \(u\) count unstable steps
+and \(a\) count direct steps. Put \(q=k-a\). Then
+\[
+        a\le128c+ru,\qquad u\le q,\qquad
+        q\ge (k-128c)/m .
+\]
+Partition the direct steps into \(u+1\) families, the
+parentless family and one family for each unstable parent.
+Let the sizes be \(a_0,\ldots,a_u\). The requesters in a
+family are distinct. At each direct step all the remaining
+requesters of that family are current errors, including the
+one just chosen. Thus the product of the probabilities
+for selecting the requesters along this history is at most
+\[
+       \frac{1}{\prod_{\nu=0}^u a_\nu!}
+          \le\frac{(u+1)^a}{a!}.
+\]
+The second inequality follows from the multinomial theorem.
+This estimate is made on an actual history and involves
+no conditioning on which steps will be stable.
+
+\paragraph{Recording the history.}
+We give a weighted count of histories sending mass to a
+fixed output. First specify the protected groups by a list
+padded to \(H\) entries. Each has a label which initially
+gave it weight at least \(1/8\) and lies outside \(S\) and
+every group used in a swap. Indeed \(Hr+tr<d/2048\).
+Such a label still gives it the same weight at the output.
+Give the label's name and the index of the group among
+the at most eight with weight at least \(1/8\) there,
+in a fixed order. This uses at most \((1+8d)^H\) choices.
+
+Keep a chronological log padded to \(t\) entries. At each
+step give the index of its replacement in the ordered
+active set of its group just after the swap, costing at
+most \(c\) choices. Encode its requester as follows.
+\begin{enumerate}
+\item For a direct step give the requester's name in \([d]\).
+\item For any other stable step give a pointer to its stable
+parent and either say it has the same requester or give the
+requester's position in the parent's group.
+\item For an unstable step with requester in \(S\) give
+the requester's index in \(S\). For any remaining unstable
+step give a pointer to a later step and the position of the
+requester in that later group.
+\end{enumerate}
+This costs at most \(8^t\) type words including padding,
+\(d^a\) names, and \((2tm)^q\) choices of pointers and
+indices beyond the replacement indices.
+
+At an unstable step with group \(M\) also record the old
+normalized addresses that might change. Only labels of
+\(M\) can see a change in the unprotected states. Give the
+subset of \(M\) in the union of the resampled active sets
+of the protected groups, by its indices in that union.
+For each listed label give all its previous protected
+addresses, padded by zeros to \(H\) entries. This record
+has at most
+\[
+  \Big(\sum_{b=0}^r\binom{cH}{b}\Big)256^{Hr}
+       \le (ecH/r)^r 2^{8Hr}\le 2^{2^{18}m}
+\]
+possibilities. The binomial sum bound follows by using
+\((1+r/(cH))^{cH}\le e^r\). Here \(c=2^{52}m\)
+and \(m/r\le2\).
+
+\paragraph{Decoding with weights.}
+The records leave choices of groups unspecified. At each
+such choice branch over eligible groups at the recovered
+requester \(i\), giving the branch for \(M\) weight \(w_{i,M}\)
+at its recovered view. These weights sum to at most one.
+Discard inconsistent branches.
+
+First obtain the stable requesters and their groups in
+chronological order. The output gives their views, and
+the group branches already chosen allow pointers to stable
+parents to be followed. Next undo the log in reverse order.
+At an unstable step its requester is identified from \(S\)
+or from a later group already obtained. Restore the old
+protected addresses using its extra record. The requester's
+view is now exactly its view just before the step, since
+the unprotected swap was at a group omitting the requester.
+Use that view for the branch over its possible groups.
+At a stable step the group is already available.
+
+Having found the group, recover the replacement from its
+post-swap active set by the recorded index. Undo the swap,
+moving the same address back. Recompute all protected
+addresses from the recovered unprotected states. Thus the
+branch recovers the unprotected input and all the swap
+choices. We do not need to recover the initial states of
+the protected groups.
+
+For any fixed output and records the sum of the products
+of the branch weights is at most one. Every actual history
+has such a branch. Conditional on the input and resampling,
+the probability of its swap sequence is at most
+\[
+          (2^{11}/d)^k\frac{(u+1)^a}{a!}
+                    \prod_{\text{branches taken}}w_{i,M},
+\]
+by the requester bound, the group weights and the choice
+of replacements. The product comparison uses the same
+weights in different orders.
+
+\paragraph{Counting mass.}
+Fix the protected family in the records. The recovered
+unprotected input and the unprotected output have the
+same product mass, by uniformity. Sum over the possible
+initial protected states using their entire product
+probability, at most one. This upper bound permits dropping
+all restrictions on these states, including the requirement
+that they lead to this protected family. The resampled
+protected active sets are specified by the output. Their
+probability is at most \(2^H\) times their usual mass.
+Their normalized addresses cost at most \(256^{cH}\) in
+comparing with the product law. Hence the protected states
+contribute an inflation of at most \(2^{H(1+8c)}\).
+
+Fix a padded type word so that \(k,u,a,q\) are specified.
+Combine the count of records with the preceding weighted
+bound, and pay for all type words by \(8^t\) times the
+maximum over such words. The ratio of mass sent to a fixed
+output to its product mass is bounded by the maximum of
+\[
+  2^{H(D+5+8c)+14t}\,
+  (2tm)^q 2^{2^{18}mu}\,
+  d^{-q} c^q\,\frac{(c(u+1))^a}{a!}.
+\]
+For clarity, \(d^{-q}=d^{a-k}\) uses the names of the
+direct requesters against the probabilities of the
+replacements.
+
+Here \(\log_2(2tm c)+2^{18}m\le D/8\). Also
+\[
+ \frac{(c(u+1))^a}{a!}
+   \le e^c (u+1)^t
+   \le 2^{2c+40t+Dq/64}.
+\]
+For the last inequality use
+\(u+1\le 2^{40}\exp(q/2^{40})\) and \(t=2^{33}D\).
+As \(H(D+5+8c)+54t+2c\le B\), the resulting bound is
+\[
+                          2^{B-Dq/2}.
+\]
+In particular total incoming mass is at most \(2^B\)
+times output mass. For histories reaching the limit
+\(k=t\) we have \(q\ge384c/m\), so summing over all
+outputs their total probability is at most
+\(2^{B-192Dc/m}<1/16\).
+Since starting inputs had mass at least \(11/16\),
+admissible outputs with zero errors have product measure
+at least \((10/16)2^{-B}>\pi\). This proves the lemma.
+\end{proof}
+
+\subsection{Substitution in the construction}
+
+Section 2 of the earlier note uses precisely the above
+independent uniform group states, with the possible active
+sets restricted to distinct types. Its edge selection proof
+is unchanged. In the last paragraph of that proof, failing
+local requests of \emph{total} weight at least \(\eta\)
+give at least \(\eta K\) omissions. Section 3 uses the two
+admissibility inequalities, the marked deletion property,
+and \(c/48-c/256-5A-5-m>c/64\), all verified here or
+immediate from \(c=2^{52}m\). The iteration, finite diagrams
+and independent splitting argument for the single run
+are unchanged. Finally \(B=2^{72}m\), and
+\[
+     \eta K\ge2B>\log_2(2(d+1)/\pi)
+       \qquad\text{for } K\ge 2048B=2^{83}m .
+\]
+Thus \(2^{-K}+d\,2^{-\eta K}<\pi/2\), precisely what is
+needed to defeat the smaller strategy.

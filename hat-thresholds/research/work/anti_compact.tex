@@ -1,0 +1,152 @@
+\section{Covering bounded requests with small sets}
+
+There are \(d\) actors and \(M\) resources. Each resource \(U\) has
+a set \(V_U\) of at most \(k\) actors who see its state. The state
+\(b_U\) can be any subset of \([d]\) of size at most \(m\).
+Whether actor \(i\) requests \(U\) is an arbitrary function of
+the states visible to \(i\). One actor may request several resources.
+Write \(A_U(b)\) for the actors requesting \(U\).
+
+\begin{theorem}\label{thm:small-request-covers}
+Suppose \(|A_U(b)|\le L\) for every resource and every legal
+assignment of states, with \(k,L\ge1\). Choose any integer \(r>L\).
+If
+\[
+ m\ \ge\
+ \max\left\{r-1,\ 1+
+ \frac{(k-1)(r-1)}{\log(r/L)}\log(4dM)\right\},
+\]
+there is a legal assignment with \(A_U(b)\subseteq b_U\)
+simultaneously for all \(U\).
+\end{theorem}
+
+Taking \(r=\lceil eL\rceil\) gives
+\(m=O(kL\log(4dM))\). For \(k=1\) take \(r=L+1\), giving \(m=L\).
+For fixed \(k,L\) and resources \(U\subseteq[d]\) of size at most
+\(k\), with \(V_U=U\), a capacity of \(O_{k,L}(\log d)\) suffices.
+In particular every fixed positive capacity fraction works for all
+sufficiently large \(d\).
+
+\begin{proof}
+Choose any independent laws for the states, allowing degenerate laws.
+Fix a resource \(U\) and let \(E_i\) be the event that actor \(i\)
+requests \(U\). For \(0<\tau<1\) set \(I=\{i:\Pr(E_i)\ge\tau\}\),
+\(s=|I|\). We claim
+\[
+ s\le \max\left\{r-1,\ 1+
+     \frac{(k-1)(r-1)}{\log(r/L)}\log(1/\tau)\right\}.        \tag{1}
+\]
+Suppose \(s\ge r\). For each \(r\)-subset \(A\) of \(I\)
+and \(i\in A\), let \(J_{i,A}\) be the resources visible to \(i\)
+and another member of \(A\). Let \(F_{i,A}\) be the event that the
+inputs on \(J_{i,A}\) admit a completion in the individual supports
+on the other resources visible to \(i\) making \(E_i\) true.
+
+At most \(L\) of the events \(F_{i,A}\) for \(i\in A\) can occur together.
+Their still-unassigned private resources are pairwise disjoint,
+so all actors whose projected events hold have simultaneous
+completions. Consequently \(\sum_{i\in A}\Pr(F_{i,A})\le L\).
+
+Write \(\mu\) for the product law and \(\nu_i=\mu(\,\cdot\mid E_i)\).
+A subscript on a law denotes a coordinate marginal. By convexity,
+\[
+ \sum_{i\in A}D\big((\nu_i)_{J_{i,A}}\Vert\mu_{J_{i,A}}\big)
+ \ \ge\ -\sum_{i\in A}\log\Pr(F_{i,A})\ \ge\ r\log(r/L).
+\]
+Indeed each first marginal is supported on its projected event, so
+the first inequality follows by conditioning the reference marginal
+on that event and using nonnegativity of relative entropy.
+
+If every coordinate occurs in at most \(r\) members of an indexed
+family \(\mathcal J\) of coordinate sets, then for a product
+reference law \(\mu\),
+\[
+ \sum_{J\in\mathcal J}D(\nu_J\Vert\mu_J)
+       \le rD(\nu\Vert\mu).                                  \tag{2}
+\]
+To see this, order the coordinates. In the chain rule for relative
+entropy on \(J\), each coordinate contributes the expected divergence
+of its conditional law given the preceding coordinates in \(J\) from
+its marginal under \(\mu\). By convexity this is at most its
+contribution when conditioning on all preceding coordinates. Sum.
+
+Fix \(i\). Each visible resource has at most \(k-1\) other viewers,
+so it belongs to at most \((k-1)\binom{s-2}{r-2}\) of the sets
+\(J_{i,A}\). Apply (2) with
+\(D(\nu_i\Vert\mu)=\log(1/\Pr(E_i))\le\log(1/\tau)\).
+Summing the projection bounds over \(A\) gives
+\[
+ r\log(r/L)\binom{s}{r}
+ \le s(k-1)\binom{s-2}{r-2}\log(1/\tau).
+\]
+Cancellation gives (1).
+
+Finally put \(\tau=1/(4dM)\). On the product of the \(M\)
+probability simplices on legal states, compute
+\(p_{i,U}=\Pr(i\in A_U)\) using the corresponding product law.
+These probabilities are polynomials in the simplex coordinates.
+Define a new law at each \(U\) by independently including \(i\)
+with probability
+\[
+          \min\{1,\max\{0,p_{i,U}/\tau-1\}\}.
+\]
+By (1) at most \(m\) actors at any resource have positive inclusion
+probability. The new laws are legal and give a continuous self-map
+of the compact convex product of simplices. At a Brouwer fixed point,
+any actor requesting a resource with probability at least \(2\tau\)
+is included there almost surely. For every remaining actor and
+resource the probability of an uncovered request is at most
+\(2\tau\), by the probability of making the request. The chance of
+any uncovered request is therefore at most \(2\tau dM=1/2\).
+Some assignment covers all requests.
+\end{proof}
+
+The order \(L\log(1/\tau)\) for the count in (1) cannot
+be reduced even with two viewers per resource. Partition
+\(Ls_0\) actors into \(L\) blocks of size \(s_0\).
+For every pair within a block take a separate resource visible
+only to the pair, whose state selects one of its endpoints.
+Use independent fair selections. An actor requests the same
+unobserved target whenever selected by every incident pair.
+At most one actor per block requests the target under any
+assignment, and every actor requests it with probability
+\(2^{1-s_0}\). Thus for \(L=1\) the count at these probabilities
+is exact in (1) with \(r=2\). This example concerns the count
+under a product law only.
+
+\subsection{A bound when overload is rare}
+
+There is a quantitative version of the projection argument that
+does not assume a cap. Fix a product law and a resource, with
+\(s\) applicants whose request probabilities \(p_i\) are at least
+\(\tau>0\). If \(A\) is a uniformly random \(r\)-subset of these
+applicants, with \(2\le r\le s\), then
+\[
+ \mathbb E_A
+ \frac{\Pr(\bigcap_{i\in A} E_i)}{\prod_{i\in A}p_i}
+ \ \ge\ 1-r\sqrt{\frac{(k-1)(r-1)\log(1/\tau)}{2(s-1)}} .
+\]
+Indeed, for each \(i\in A\) put
+\(g_i=\Pr(E_i\mid J_{i,A})/p_i\), where the conditioning is on
+the indicated coordinates. After fixing all coordinates shared
+among members of \(A\), the remaining private coordinates are
+independent. Hence the ratio on the left equals
+\(\mathbb E\prod_{i\in A}g_i\) for fixed \(A\). Pointwise
+\(\prod_i g_i\ge 1-\sum_i(1-g_i)_+\) by truncation at one.
+The mean of each deficit is the total variation distance between
+the two marginals in the projection argument, since \(g_i\) is
+their likelihood ratio. Its square is at most half their relative
+entropy. This last inequality follows by projecting to the set on
+which \(g_i>1\) and using that binary relative entropy as a function
+of its first probability has second derivative at least four.
+Now apply Cauchy--Schwarz and (2), using the same projection
+count for \(r\)-subsets.
+
+In particular if
+\[
+ s-1\ \ge\ 2r^2(k-1)(r-1)\log(1/\tau),
+\]
+some \(r\) applicants request the resource together with probability
+at least \(\tau^r/2\). This is a bound for a given product law.
+A global rule discarding overcrowded resources need not preserve
+the original visibility of each request predicate.

@@ -1,0 +1,497 @@
+% Requires amsmath, amssymb, amsthm, theorem and lemma environments.
+\section{Two matching columns with control of low moments}
+
+We give the matching result for a color vector depending on one
+private row. It permits an arbitrary fixed common environment.
+The number of colors and the lengths of the individual blocks
+do not enter the moment estimates.
+
+Let $H_j$ be the history of the first $j$ of a sequence of
+independent finite random blocks. Each block carries finitely
+many designated bits. All designated bits in the whole sequence
+are independent and fair. The blocks may contain other data.
+Write $\chi_T$ for the product of the signs $(-1)^x$ on a set
+$T$ of designated positions. Let $c_j$ be a function of $H_j$
+with values in a fixed finite set.
+
+\begin{theorem}\label{t:private-two}
+Given $L\ge1$ and $\epsilon>0$, there are $n<a<m$ and a law
+on histories through $m$, supported on old possible histories,
+with the following properties.
+\begin{enumerate}
+\item We have $c_n=c_m$ everywhere on the support.
+\item The marginals on $[1,a]$ and $(a,m]$ each differ from
+their original laws by at most $\epsilon$ in total variation.
+\item Some distinct designated positions in $[1,n]$ are paired
+bijectively with some distinct positions in $(a,m]$. The bits
+in each pair agree everywhere on the support. After discarding
+the second member of each pair, every nonempty set of at most
+$L$ remaining positions has $|\mathbb E\chi_T|\le\epsilon$.
+\item The law of the remaining designated bits has density $D$
+relative to their fully independent fair law $\lambda$ with
+$\mathbb E_\lambda D^2\le2|\mathcal C|$, where $\mathcal C$ is
+the original color palette, independently of $L,\epsilon$.
+\end{enumerate}
+For any finite collection of such rows with individual color
+functions, the same $n,a,m$ can be used simultaneously, with
+independent laws at the rows. Any prescribed finite lower bound
+on $n$ is allowed.
+\end{theorem}
+
+\begin{proof}
+Fix a nonprincipal ultrafilter on the positive integers and use
+it for all limits below. All quantities in the limits are bounded.
+We write successive limits in the order
+$\lim_n\lim_a\lim_m$, so that $m$ is taken first. The proof
+gives the conclusions on a set of triples large in this iterated
+ultrafilter. This gives the simultaneous assertion by finite
+intersection.
+
+\paragraph{Selecting moving bits.}
+A moving set $S_j$ is a sequence of sets of designated positions
+through $j$, of uniformly bounded finite size, lying strictly
+after every fixed block in the ultralimit. We can suppose its
+size constant on an ultrafilter-large set. Denote the vector of
+its bits in a fixed order by $X_{S_j}$. Use natural logarithms
+in the mutual information $I$. Consider the finite supremum
+\[
+    M=\sup_{r,S}\lim_j I(c_j;H_r,X_{S_j})\le\log|\mathcal C|,
+\]
+where the right side uses the common palette. Here $r$ ranges
+over fixed integers and $S$ over all moving sets, with no common
+bound on their sizes. Take $r,S$ giving a value within $\eta$ of
+$M$, where $\eta>0$ is small. Set
+\[
+                d_j=(c_j,X_{S_j}),\qquad d_j\in{\cal D},
+                  \qquad N=|{\cal D}|.
+\]
+Ignore exceptional indices when choosing the ordered moving sets.
+For any fixed $b\ge r$ and any nonempty moving set $T_j$ disjoint
+from $S_j$, the chain rule gives
+\[
+       \lim_j I(c_j;X_{T_j}\mid H_b,X_{S_j})\le\eta .
+       \tag{M1}
+\]
+Indeed the enlarged set $S_j\cup T_j$ is still moving, and
+conditioning on the additional history in the second term can
+only increase its information about $c_j$.
+
+\paragraph{Moving Walsh coefficients.}
+In $L^2$ of the original infinite history define
+\[
+       f_{T,d}=\mathop{\rm weak\,lim}_j
+          \mathbf1_{\{d_j=d\}}\chi_{T_j},\qquad q_d=f_{\varnothing,d}.
+\]
+The weak ultralimits exist by the Hilbert space representation
+of bounded linear functionals. They are bounded in absolute
+value by one. The $q_d$ form a probability vector almost surely.
+For every nonempty moving $T$ as above,
+\[
+                  \sum_d\mathbb E |f_{T,d}|\le\sqrt{2\eta}.
+                  \tag{M2}
+\]
+To check this, fix $b\ge r$. The prior sign $\chi_{T_j}$ is
+fair given $H_b,X_{S_j}$ for almost all indices in the
+ultrafilter. A sign of conditional mean $t$ has relative
+entropy from fair at least $t^2/2$, by differentiating the
+binary relative entropy twice. Information cannot increase
+under taking a function. Thus (M1) and Cauchy--Schwarz bound
+the limiting expectation of
+$|\mathbb E(\chi_{T_j}\mid H_b,d_j)|$ by $\sqrt{2\eta}$.
+Expand this expectation as the sum over $d$ of the first
+absolute moments of
+$\mathbb E(\mathbf1_{\{d_j=d\}}\chi_{T_j}\mid H_b)$.
+The history $H_b$ is finite, so the limit gives the same
+bound for $\sum_d\mathbb E|\mathbb E(f_{T,d}\mid H_b)|$.
+Let $b\to\infty$ by cylinder approximation.
+
+There is also a compactness property. Identify moving sets
+equal on an ultrafilter-large set of indices. For each $d$,
+\[
+                         \sum_T\|f_{T,d}\|_2^2\le1 .
+                         \tag{M3}
+\]
+It suffices to check finite sums. For finitely many distinct
+moving sets and any fixed $b$, the characters $\chi_{T_j}$
+are orthonormal conditionally on $H_b$ for ultrafilter-almost
+all $j$, including the empty character if used. Apply Bessel's
+inequality to $\mathbf1_{\{d_j=d\}}$ on each atom, average,
+take the limit in $j$ and then let $b$ increase. This proves
+(M3). In particular for every $\gamma>0$ only finitely many
+$T$ have $\sum_d\|f_{T,d}\|_2>\gamma$.
+
+\paragraph{The matching law.}
+Choose $\rho>0$ so small that $N\rho$ is small, \emph{after}
+choosing the moving set. Write
+\[
+    q_{b,d}=\mathbb E(q_d\mid H_b),\qquad
+    h_{n,d}=\frac{\mathbf1_{\{d_n=d\}}}{q_{n,d}\vee\rho},
+    \qquad r_d=\frac{q_d}{q_d\vee\rho}.
+\]
+The $h_{n,d}$ converge weakly to $r_d$. Indeed the denominators
+converge in $L^2$ after inversion, and the indicators have weak
+limit $q_d$. Weight the original law through $m$ by
+\[
+                    W=\sum_d h_{n,d}\mathbf1_{\{d_m=d\}}.
+\]
+We normalize at the end. On its support the colors agree, as
+do the respective bits of $S_n,S_m$. Take $m$ with $S_m$
+strictly after $a$. Pair these bits in their fixed order.
+
+For the first marginal,
+\[
+       \lim_n\lim_a\lim_m
+       \mathbb E|\mathbb E(W\mid H_a)-1|
+          =\mathbb E\sum_d q_d(1-r_d)\le N\rho .
+          \tag{M4}
+\]
+For fixed $a$, the inner limit replaces
+$\mathbb E(\mathbf1_{\{d_m=d\}}\mid H_a)$ by $q_{a,d}$.
+Then $a\to\infty$ replaces $q_{a,d}$ by $q_d$. In the final
+limit one can replace $q_{n,d}\vee\rho$ by $q_d\vee\rho$ in
+the denominators with vanishing error. Exactly one indicator
+$\mathbf1_{\{d_n=d\}}$ is one, giving the stated limit.
+
+\paragraph{The second marginal.}
+Take a uniformly bounded sequence $B_n$ tending weakly to zero,
+with each term measurable in $H_n$. For $|g_{n,a,m}|\le1$ depending
+only on blocks $(a,m]$, we have
+\[
+       \lim_n\lim_a\lim_m
+           \mathbb E B_n g_{n,a,m}\mathbf1_{\{d_m=d\}}=0 .
+           \tag{M5}
+\]
+Otherwise, reversing signs if needed, choose arbitrarily many
+$n_1,\ldots,n_s$ for which the two remaining limits are bounded
+below by a fixed positive number and
+$|\mathbb E B_{n_j}B_{n_l}|<1/s$ for $j\ne l$. This is possible
+by weak convergence. Choose a common $a$ beyond all these
+indices and a common $m>a$ retaining half the lower bound.
+The average of the $B_{n_j}g_{n_j,a,m}$ has squared norm
+$O(1/s)$ since the prefix and the later blocks are independent.
+Its inner product with $\mathbf1_{\{d_m=d\}}$ gives a contradiction.
+This is the purpose of the extra gap between $n$ and $a$.
+
+Apply (M5) with $B_n=h_{n,d}-\mathbb E(r_d\mid H_n)$, taking
+$g_{n,a,m}$ to be the sign of the second-marginal density
+minus one. Thus for this test every $h_{n,d}$ may be replaced
+by $\mathbb E(r_d\mid H_n)$ in the iterated limit. These
+replacements lie in $[0,1]$. Their total loss of mass tends to
+$\mathbb E\sum_d q_d(1-r_d)$, by first taking $m\to\infty$
+and then $n\to\infty$. Hence
+\[
+       \lim_n\lim_a\lim_m
+       \mathbb E|\mathbb E(W\mid\text{blocks }(a,m])-1|
+                           \le N\rho .
+                           \tag{M6}
+\]
+
+\paragraph{Mixed moments.}
+In fact for every bounded first-interval multiplier $|A|\le1$
+and every nonempty set $U$ of at most $L$ positions in $(a,m]$
+disjoint from $S_m$, we have in the iterated limit
+\[
+  \lim_n\lim_a\lim_m\sup_{A,U}
+          |\mathbb E W A\chi_U|\le\sqrt{2\eta}.
+          \tag{M7}
+\]
+For fixed $n,a$ choose maximizing sets $U_m$ after bounding
+the expression by
+\[
+   \sum_d\mathbb E h_{n,d}
+      \left|\mathbb E(\mathbf1_{\{d_m=d\}}\chi_{U_m}\mid H_a)\right|.
+\]
+If there is no available set use zero. In the ultralimit split
+$U_m=B\cup T_m$ where $B$ is fixed strictly after $a$ and $T$
+is moving, possibly empty. This follows by considering each of
+the at most $L$ positions separately. The inner conditional
+expectation tends to $\mathbb E(\chi_B f_{T,d}\mid H_a)$.
+
+When $B\ne\varnothing$, its first absolute moment is at most
+$\|f_{T,d}-\mathbb E(f_{T,d}\mid H_a)\|_1$, because $\chi_B$
+is centered given $H_a$. This tends to zero uniformly in $T$
+by (M3) and finite approximation, including $T=\varnothing$.
+The multipliers are bounded by $1/\rho$.
+
+When $B=\varnothing$, $T$ is nonempty. The bound is at most
+\[
+                   \sup_{T\ne\varnothing}
+                       \sum_d\mathbb E h_{n,d}|f_{T,d}|.
+\]
+Here only moving sets disjoint from $S$ are included.
+By (M3), terms outside a finite family are uniformly arbitrarily
+small, since $\rho$ is fixed. Within any finite family take
+the weak limit of $h_{n,d}$. The resulting bound is at most
+$\sup_T\sum_d\mathbb E r_d|f_{T,d}|\le\sqrt{2\eta}$ by (M2).
+This proves (M7). In particular no factor depending on the
+number of matched colors multiplies $\sqrt{2\eta}$.
+
+Finally, take $b=|S_j|$ on the selected indices. Since at most
+one summand of $W$ is nonzero, the same successive limits as
+in (M4) give
+\[
+  \lim_n\lim_a\lim_m\mathbb E W^2
+      =\mathbb E\sum_d\frac{q_d^2}{(q_d\vee\rho)^2}
+      \le N=2^b|\mathcal C| .
+      \tag{M8}
+\]
+Let $U$ be the event that the $b$ matched pairs of designated
+bits agree. Under the original law $\Pr(U)=2^{-b}$, and the
+remaining designated bits after deleting the second copies
+still have joint law $\lambda$ given $U$. The weight $W$ is
+supported on $U$. By conditional Jensen, after normalizing
+the weight and retaining just those remaining bits, the density
+$D$ satisfies
+\[
+       \mathbb E_\lambda D^2\le
+                    2^{-b}\mathbb E W^2/(\mathbb E W)^2 .
+\]
+This cancels the entire dependence on the number of paired bits.
+
+Choose $\sqrt{2\eta}<\epsilon/10$ at the start and
+$N\rho<\epsilon/10$ afterwards, taking $\epsilon<1$ without
+loss. The estimates hold with slack at a finite choice of
+$n,a,m$. By (M4) the mass is close to one. Dividing by this
+mass gives the stated marginal bounds. The first-interval-only
+moments follow from (M4) and the remaining ones from (M7).
+Use (M8) with the same slack for the density bound.
+\end{proof}
+
+\section{A coupling to fully independent bits}
+
+\begin{lemma}\label{l:coordinate-coupling}
+Let $\mu$ be a probability on finitely many bits, with density
+$D$ relative to the independent fair law $\lambda$, and
+$\mathbb E_\lambda D^2\le B$. Suppose all nonempty Walsh
+characters through order $L$ have absolute mean at most
+$\theta$ under $\mu$. There is one coupling of $X\sim\mu$
+and $Y\sim\lambda$ satisfying simultaneously at every position
+\[
+          \Pr(X_i\ne Y_i)
+             \le 2^L\theta+\sqrt{\frac{\log B}{2L}} .
+             \tag{M9}
+\]
+\end{lemma}
+\begin{proof}
+By finite minimax it suffices to bound
+$\sum_i w_i\Pr(X_i\ne Y_i)$ for every fixed vector of
+nonnegative weights of sum one, allowing the coupling to
+depend on those weights. Order the positions by decreasing
+weight. Couple the first $L$ bits, or all bits if fewer,
+by maximal coupling. Fourier inversion on these positions
+bounds their total variation distance by $2^L\theta$, so
+this bounds the total contribution of the initial bits.
+
+Continue one position at a time, coupling the next bit of
+$X$ conditional on its own past to a fair bit by maximal
+coupling, given the whole joint past. This gives the two
+required marginals. Let $u_i=\Pr(X_i=1\mid X_{<i})$.
+The conditional mismatch probability is $|u_i-1/2|$.
+The chain rule for relative entropy and the binary entropy
+inequality give
+\[
+   2\sum_i\mathbb E (u_i-1/2)^2
+       \le \mathbb E_\mu\log D
+       \le \log\mathbb E_\mu D\le\log B .
+\]
+The remaining weights are at most $1/L$ and their sum is at
+most one, so Cauchy--Schwarz bounds the remaining contribution
+by $\sqrt{\log B/(2L)}$. Minimax proves (M9).
+\end{proof}
+
+\begin{corollary}\label{c:private-ideal}
+For any $\delta>0$, in Theorem~\ref{t:private-two} one can
+couple all designated bits to an ideal row of independent
+fair bits with the same stipulated duplicate identifications,
+with probability of disagreement at most $\delta$ at each
+individual position. Independent batches may use independent
+couplings, without an increase of this bound.
+\end{corollary}
+\begin{proof}
+After seeing the original finite palette, take
+$B=2|\mathcal C|$, then $L$ so large that the second term
+of (M9) is at most $\delta/2$, and finally
+$\epsilon\le\delta 2^{-L-1}$. Apply the theorem and lemma.
+After coupling the reduced bits, copy the corresponding
+ideal bit back into each discarded position. Use the
+conditional law of the rest of the actual history given
+its reduced bits to complete the coupling. Per-position
+errors are unchanged by independent products of couplings.
+\end{proof}
+
+\paragraph{Transfer of finite families of tests.}
+Multiply the second-interval signs in the actual and ideal
+rows by the same independent hidden sign $\xi$. A single
+$\xi$ may serve all batches of a row. After this change the
+ideal signs are monomials of degree at most two in the
+independent signs. Products at distinct positions are
+nonconstant monomials of degree at most three. Indeed on
+a duplicate pair their product is $\xi$. With independent
+signs per batch, degree four suffices instead.
+
+Take $k$ independent rows with independent couplings. For
+each player $i$ and state $b$ in a fixed finite family
+$\mathcal B$, suppose the request for a pair of positions
+and its predicted values use only the other actual rows and
+$b$. The actual histories can be generated from their ideal
+rows with independent auxiliary random variables sampled
+separately at each row. Include these variables in the
+corresponding independent ideal rows. The original requests
+are still legal, with the other actual
+rows computed from their ideal counterparts. Arbitrary
+constraints on the admissible states that depend on the
+actual rows can be computed by the same simulation.
+
+If the ideal theorem requires finite fair binary rows, approximate
+each conditional simulation by dyadic probabilities, realized
+with finitely many additional independent fair bits in that row.
+The actual and ideal spaces here are finite, so the joint laws
+converge in total variation. The same holds for every fixed finite
+family of independently resampled rows. In particular, when a row
+is resampled the simulation variables in that row are resampled
+as well. All bounded expectations on these finite experiments
+pass to the limit. This preserves terms involving witnesses on
+two tuples sharing only a specified subset of their rows.
+
+For each fixed $i,b$ the request is independent of the
+coupling at $i$. The probability that either queried bit
+disagrees is at most
+$2\delta$. Thus the expected maximum, over \emph{all} states,
+of the absolute difference in total test scores is at most
+$2k|\mathcal B|\delta$, by summing the error indicators.
+In particular an adaptive minimum over admissible states
+changes its expectation by at most this amount. One need
+only fix $k$ and the state family before choosing $\delta$.
+The palette, number of batches and row lengths need no
+advance bounds. This is additive error, so an application
+requiring a relative estimate must allow a separate absolute
+error budget or supply a lower bound on its normalization.
+
+\section{Using the matched rows in a grid}
+
+Call a finite vector of signs $\theta$-biased through order $t$
+if every product of at least one and at most $t$ distinct signs
+has absolute expectation at most $\theta$. Repeated factors cancel.
+
+Apply Theorem~\ref{t:private-two} to independent batches. For
+each batch, keep the first interval and multiply the signs of
+the second interval by a fair sign $\xi$ independent of the
+matched histories. The same $\xi$ may be used on every batch
+in one row. In the base vector use all unpaired signs and one
+sign per matched pair, before this multiplication, together
+with $\xi$. The union of independent base vectors with bias
+at most $\theta$ through order $t$ still has that bound,
+regardless of the number of batches, by factoring the expectation
+of each product. Shared signs such as $\xi$ are included just
+once, independently of the other base signs.
+
+Each actual sign is now a base sign or $\xi$ times a base
+sign, up to fixed multipliers. Every product of two distinct
+actual signs is a nonconstant monomial of degree at most three.
+For the two members of one matched pair the product is exactly
+$\xi$ up to a fixed multiplier. Thus each two-bit test is
+$1/4$ plus a quarter of the sum of three signed nonconstant
+monomials of degree at most three. A different independent
+sign per batch would allow degree four by the same argument.
+The requirement that the multiplier remain hidden is essential.
+
+\begin{lemma}\label{l:short-grid}
+Let $R_1,\ldots,R_k$ be independent rows. Suppose each admits
+a base vector $\theta$-biased through order $rp$, and that
+every two-bit test on the row has the three-monomial form
+above with degrees at most $r$. Let $\mathcal W$ be a family
+of $D$ possible requests, each a subset of at most $\ell$
+elements of a finite address set. Let $\mathcal B$ consist
+of all lists of at most $h$ addresses. At state $b\in\mathcal B$,
+let $Z_i(b,R)$ be a two-bit test on row $i$ chosen using
+$b$ and the other rows, or a constant zero test.
+
+Choose a positive integer $s$ with $\ell s^k\le h$, take
+$p$ to be the least even integer at least
+$2(1+s^{k-1}\log D)$, and suppose
+\[
+                 \theta\le (3|\mathcal B|)^{-p/2}.
+\]
+Put $C_r=\sum_{j=1}^r j^j/j!$ and $V=e(C_r+1)^2p^r$.
+Then
+\[
+ \mathbb E\max_{A\in\mathcal W}\min_{b\in\mathcal B:\,A\subseteq b}
+             \sum_{i=1}^k Z_i(b,R)
+       \le \frac{k}{4}+\frac{3k}{4}\theta
+                      +3k\sqrt{\frac{\log(2V)}{s}} .
+\]
+In the conclusion $\log V=O_r(1+k\log s+\log(1+\log D))$.
+\end{lemma}
+
+\begin{proof}
+First consider any family of $m\le3|\mathcal B|$ distinct
+nonconstant base monomials of degree at most $r$ in a single
+row. For $P=\sum_\chi a_\chi\chi$ with $\sum a_\chi^2=1$,
+its $p$-norm under fully independent fair signs is at most
+$C_r p^{r/2}$. Indeed for homogeneous degree $j$ partition
+the variables independently and uniformly into $j$ groups
+and keep only monomials crossing all groups. Averaging recovers
+$j!/j^j$ of the polynomial. For a fixed partition the norm of
+the retained part is at most $p^{j/2}$ by successive use of the
+linear sign bound $\|\sum a_i X_i\|_p\le\sqrt p\,\|a\|_2$ and
+the triangle inequality in $L^{p/2}$ for the sums of squares.
+The linear bound follows by expanding the even moment and
+counting pairings. Sum the bounds over $j$.
+
+Expansion and cancellation of repeated signs bound the difference
+between the actual and independent $p$-th moments by
+\[
+              \theta(\sum |a_\chi|)^p\le\theta m^{p/2}\le1 .
+\]
+Therefore
+$\|P\|_p\le(C_r+1)p^{r/2}$ under that law. For a message $A$
+with at most $D^{s^{k-1}}$ values, on any atom of probability
+$u>0$ the Euclidean norm of the vector of conditional monomial
+means is at most $(C_r+1)p^{r/2}u^{-1/p}$ by H\"older and
+duality. Squaring and averaging gives
+\[
+               \sum_\chi \mathbb E
+                  \big(\mathbb E(\chi\mid A)\big)^2\le V ,
+\]
+since $\sum u^{1-2/p}\le (D^{s^{k-1}})^{2/p}\le e$.
+
+Choose a maximizing witness $A(R)$ deterministically. Take
+$s$ independent copies of each row and use the union of the
+witnesses over the $s^k$ tuples in this grid as $b$. That
+list is legal and the expected grid average bounds the left
+side of the desired inequality from above.
+
+Fix a row $i$ and condition on all copies of every other row.
+Each sample $R_i^j$ sends a message $A_j$ of all its witnesses
+over the $s^{k-1}$ choices of the other samples. The messages
+are independent, with the same law as one another and at
+most $D^{s^{k-1}}$ values each. Fix a grid line in direction
+$i$. As $b$ varies, the possible tests for this line involve
+at most $3|\mathcal B|$ distinct monomials. This is the only
+family needed in the moment estimate, even if the row has
+arbitrarily many positions.
+
+For these monomials put
+$g_\chi(A)=(\mathbb E(\chi\mid A)-\mathbb E\chi)/2$ and
+$v_\chi=\mathbb E g_\chi^2$. They are centered, bounded by
+one in absolute value, and $\sum v_\chi\le V$. For $0<t\le1$,
+the exponential series and independence give
+\[
+     \mathbb E\exp\left(\pm t\sum_jg_\chi(A_j)\right)
+       \le \exp(st^2v_\chi)
+       \le 1+v_\chi(\exp(st^2)-1).
+\]
+Writing $X_\chi=\sum_jg_\chi(A_j)$, use
+$\exp(t\max_\chi|X_\chi|)\le
+  2+2\sum_\chi(\cosh(tX_\chi)-1)$.
+Jensen's inequality bounds the expected maximum divided by
+$s$ by $\log(2V)/(st)+t$. Use $t=\sqrt{\log(2V)/s}$ when
+that is at most one, and the trivial bound otherwise.
+
+Conditional on all messages, the selected list is fixed
+and the conditional expectations of the monomials on the
+line are determined by the individual messages. The expected
+line average of each selected signed monomial is therefore
+at most $\theta+4\sqrt{\log(2V)/s}$. Use the three-monomial
+form of the test and average over lines and rows.
+\end{proof}

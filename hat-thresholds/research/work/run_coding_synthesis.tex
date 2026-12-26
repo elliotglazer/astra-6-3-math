@@ -1,0 +1,312 @@
+% Include after the common masks and before the forcing.
+\section{The finite state space and the two score estimates}
+\label{sec:coding-synthesis}
+
+We specify the factors of Section~\ref{sec:private-masks}
+and check both uses of their states. The hypotheses in the
+information estimates concern the entire response functions of
+the players. In particular, states on faces missing a label
+can be fully disclosed to that label.
+
+\paragraph{One-bit factors and operations.}
+Take a separate two-valued factor on each singleton face
+$\{i\}$ to supply the label bit $\xi_i$. For probabilistic
+estimates draw the bits independently and treat $\xi_i$ as
+one additional private coordinate of row $i$. A guessed value
+of $\xi_i$ at a missing label is implemented by a line on
+this face, with no visible entries on the line, and grant
+for equality with the guessed value. An operation of this
+kind has just one later column. Its multiplier is the same
+private sign, with a fixed offset for the desired value.
+The same singleton factor can be used in different operations
+because their first sources are distinct. In particular one
+does not add a second later column in this family for the
+opposite guess. The public completion words and centers are
+as in Section~\ref{sec:k2-matching-integration}.
+An operation needing agreement only on central tags can use
+a single later column with empty tests outside the center.
+
+\paragraph{The low operation.}
+Use a common first column for all the survivors of the two
+scans. Its center is the union of the two distinguished
+labels and both sets of covered labels. Thus the residual
+label of every survivor is either absent or unique at that
+seat, though it may occur at other seats. Interpret the
+first bits as the signs of the nomination rule. The public
+purpose and center are fixed without using these signs.
+
+Let $A$ be the apparent missing set on the acting view, and
+$u$ the tuple of masks on all labels outside $A$. These
+include the masks from the witnesses and the two scans.
+When $A$ is nonempty the actor can read the state on the
+face $I\setminus A$ and hence the nomination table at $A$.
+The same holds for $A=\varnothing$ when all labels are visible.
+Use the nomination and the other first bits to predict the
+actor's own bit. The finite key $Y$ records the acting seat,
+the public program parameters, the residual list and first
+bits at the other survivors, and the predicted bit. At the
+interval boundary also include the common selector data
+of Section~\ref{sec:coding-matching-interval}. One may record
+the raw record $R$ there, since every true singleton computes
+it. Include all hypothetical values of this information.
+No key contains numerical mask or column indices, names
+of vertices, slots or forcing stages. All visible bits of
+label data, if needed as indices, are represented by listing
+both possible values in advance.
+
+For each distinct $(A,u,Y)$ use one later column in this
+operation. At an outside label $i$ use the following test.
+\begin{itemize}
+\item If $i\notin A$, require agreement at the single mask
+$u_i$. This covers an actor with a repeated residual label
+on the actual profile.
+\item If $i\in A$, use the factor at $M=A\setminus\{i\}$
+with line $u$ and key $Y$. Its value is the grant flag
+at $i$ described below.
+\end{itemize}
+Consequently the test at the actual private label of a
+singleton is on its true line. The actor need not determine
+that label. For fixed $i$ the line triples in this family are
+distinct, since $A=M\cup\{i\}$. Two distinct local line tests
+within a family therefore always have different $(M,Y)$.
+A pair of guesses using just one flag in different families
+imposes a single requirement after revealing the first bits,
+or is impossible.
+
+
+\paragraph{Programs and flags.}
+At a fixed $i,M,Y$, insert $i$ and the predicted bit at
+the acting seat. This gives at most one full program,
+consisting of the public parameters, the residual labels
+and signs and the common interval data if required.
+We use the same grant lookup for all numerical lines
+with those indices. A correct singleton nomination is
+therefore associated with its actual program. The program
+need not recover an unrecorded contact in the covered set
+of an omitted singleton. Any address not used among the
+nominal winners has its own independent fair basal flag.
+In particular there are no identifications of unused
+addresses within a label. There are finitely many slots
+for these flag entries, fixed before the masks are chosen.
+
+At each $M$ with $I\setminus M$ nonempty use one factor
+on this latter face for the local nomination data and the
+actual grant flags. A table supplies the numerical nomination
+for each possible visible program on the face, as opposed to
+the random seeds generating those entries. Tuple consistency
+conditions imposed below concern only the permitted joint
+states. Factors on the same face may be grouped together.
+Sets with at most one remaining label need no editable grant
+bucket, and unused grant lookups can again be fair. Our
+two public labels ensure that any actual nomination has a
+nonempty face.
+
+Form nominal winning lists before a designation, omitting the
+ordinary replacement interval when applicable. A designation
+changes nominations at just one closed $M_*$. All lists are
+kept as originally formed. At a different $M$, a change is
+possible for at most the singleton $i$ with
+$M\cup\{i\}=M_*$. It suffices to charge one point for that
+seat even if it now uses another key. At $M=M_*$ the
+singleton list does not change. None of these alterations
+affects a winning address on a full open cluster in the
+movable lists.
+
+Use a bucket for each supported program of the low rule with
+$\ell=b+2h\le C_{\rm match}-2$, where $b$ counts the matches
+in the scan of pairs. List only internally consistent public
+counts and apply the public cutoff on the preliminary excess.
+Hypothetical
+programs for the interval selector range over all its common
+data at that level. The movable entries are the winners in
+the common predecessor clusters, trimming at most one to make
+their number even. All other entries are noneditable. Each
+entry at a label belongs to at most one winning list since
+the label and its address reconstruct the program.
+
+Take independent complementary pairs on the movable list
+and separately on its complement among the winners, in chunk
+order as in Section~\ref{sec:b0-bridge}, with an unpaired
+entry fair. Use this also on programs without movable entries
+at bounded missing counts. At the large missing counts in
+that section use instead the alternating common sign there.
+Those resources are fixed, have no designation or editable
+entries, and can be exposed with the other fixed resources
+before classifying any probes. In particular a closed resource
+with this convention is included among the fixed data whenever
+the proof of Lemma~\ref{lem:heavy-flow} conditions on the data
+at resources with open observers. Its flags involve no $z$.
+The remaining closed flags then still have only single entries
+and complementary pairs. The private endpoint product in
+Section~\ref{sec:b0-bridge} applies to this alternating convention
+even when the number of participating labels is unbounded.
+
+
+\paragraph{Quotas.}
+Use good gates, meaning that all tournament blocks have the
+stated number of open clusters. By the common predecessor
+estimate and the interval deletion, every bucket has
+$l_B\ge\gamma p d$ with $\gamma=1/(600n)$ when the tournament
+has $n$ blocks. Any two closed buckets have intersection
+at least $\gamma p d$, with distinct flags at each common
+label. These assertions are simultaneous over the distinct
+hypothetical values of all public parameters. In particular
+changing those values cannot create different programs with
+a common winning address. The constants in the single-table
+estimates are independent of $p$, the number of intervals
+and the chunk length.
+
+Use the following lower quotas, stated relative to $l_B/2$.
+At a closed bounded-discard bucket of the first kind,
+at the preferred parity use $-\lceil h/2\rceil$.
+At a closed second-kind bucket that is designated and
+favored use $-h$. In every other case allow a fixed positive
+surplus $L_+$ sufficient for all losses in the nomination
+and interval estimates. Equivalently we require at least
+this surplus in those other cases. We may increase $L_+$
+to account for the exceptional groups of the sparse
+support change. To see that this is sufficient, consider
+the following details.
+\begin{itemize}
+\item At a preferred first-kind program the sparse changes
+are absent and the interval replacement does not arise.
+The estimate $q+m+h/2-1/2$ before grant rounding permits
+the indicated demotion. Rounding the residual list loses
+at most half a point. If the program is a predecessor of
+the single change, the original stronger estimate
+$q+m+h/2$ applies before the one possible singleton loss.
+Both cases give at least $w$.
+\item At a favored second-kind program with the sparse
+support change or the interval replacement possible, $b$
+is linear in $d$. The favorable tilt in the notation of
+Section~\ref{sec:coding-nominations} thus uses $f>B_*$.
+After the interval, the $c/16+O(1)$ free-actor debit,
+and rounding, the lower bound before the demotion is at least
+\[
+   q+m/2+B_*/2+3c/16+h/64-O(1).
+\]
+Here the missing count is below $H$, and the constant in
+the ordinary interval estimate is independent of $B_*$.
+In the sparse estimate one may include the fixed
+exceptions from the ends of the tilt among the
+$C_1(c+1)$ positions. Its additive loss is independent
+of $C_1$. Thus the choice of $B_*$ in the interval
+calculation gives the needed margin $h$, on increasing
+that fixed constant if necessary. When neither change
+is possible the original tilt estimate suffices.
+\item Outside support the same free-actor debit at
+$F$ leaves $3c/16$ of the growth with $c$. The interval
+leaves $h/64$ of the growth with $h$. Thus choosing the
+cutoffs as in the interval calculation still pays for
+all fixed losses. Inside support all losses, including
+this debit and the possible predecessor loss, are
+bounded in terms of the previously fixed constants.
+They are paid by $L_+$ whenever the preceding favorable
+estimates do not apply.
+\end{itemize}
+These are the estimates for the initial credits used in the
+zero-private switch. Its subsequent debit for sparse actions
+on singleton seats and the change to the local operations are
+accounted for separately in Section~\ref{sec:b0-bridge}.
+In particular the bound on edits in a chunk used there is
+available by Section~\ref{subsec:coding-hall-balanced}.
+
+
+\paragraph{The allowed states.}
+Let $\Omega$ consist of actual table and flag data admitting
+the construction above. Require the good gates, the prescribed
+basal pairings and alternating signs, the quotas with at most
+one designation, and the indicated bounds on edits in chunks.
+All one-bit factors may have arbitrary values. The underlying
+gates, common bit $z$, pairing seeds, shifts, choices of
+selectors, designation decisions and certificates are not
+included as additional observations. The local data contain
+exactly the required entries. These are finite conditions on
+a product with finite alphabets, independent of mask sizes.
+There are good gate patterns for large $d$, and each quota
+can be met by bounded changes, so the allowed set is nonempty.
+For every allowed state the preceding verification and
+Section~\ref{sec:k2-matching-integration} give $w$ credited
+points in the finite rule.
+
+\paragraph{The ideal lower experiment.}
+Draw the cluster gates with the original independent laws.
+Use any local fallback at an undersized bucket, before
+conditioning on good gates. The exceptional probability is
+exponentially small, and on this event one may evaluate an
+arbitrary permitted state at total cost at most $d$. All
+claims involving independence of gates are made before such
+a replacement.
+
+At each closed bucket of the first kind perform the preliminary
+shift of magnitude $\lceil h/2\rceil$ with negative direction
+at the preferred parity and positive direction otherwise.
+Its direction reverses with $z$. At the preferred parity
+no additional changes are made there. Use no preliminary
+shift at a second-kind bucket. At all other closed buckets
+top up to the required surplus by the two alternative menus.
+At resources with open observers use the single menu for
+the same purpose. Take the bound $L$ on shifts and promotions
+larger than $L_++2H+10$. The heavy procedure is permitted
+to choose any flags meeting the quotas and the chunk bounds
+there. In particular, changing the table at a saturated
+resource is allowed simultaneously with refilling its
+other buckets, without any revision of predecessor states.
+
+The observations at an open label can include any tables
+on faces missing that label. At such a face the apparent
+missing set contains this open label, so the nominal
+nomination and its children's nominal winning lists are
+independent of $z$. A gate actually consulted is at this
+label or at a predecessor of it. To determine an editable
+list the additional gates are at common predecessors.
+Hence these data never use gates in blocks to which the
+open label points. Here it matters that the table reveals
+the applicable answers and actual flags only. There is no
+public disclosure of a list of all the open labels. The
+independent one-bit factors and the fixed large-count
+alternating signs also respect this condition.
+At a closed resource the movable entries are independent
+of $z$ by the packet rule, although the complementary
+pairing on the nonmovable list can depend on $z$.
+
+
+Treat all one-bit factors as additional private coordinates
+of their owners. They can be exposed for the preprocessing
+of open probes. Indeed the nomination and grant tables are
+formed on \emph{all} hypothetical finite keys. No table is
+restricted to keys consistent with the realized one-bit
+factors. Thus these extra private coordinates are independent
+of tables generated in the experiment. No label observes
+its own such coordinate. For fixed other rows and selectors
+a tested position using it is a first sign times this single
+private coordinate, with a possible fixed offset. Distinct
+families have distinct first signs. The template separation
+and the endpoint products therefore give exactly the
+closed-label centering in Section~\ref{sec:coding-interface}.
+For open labels the one-bit factors give ordinary unbiased
+signs independent of the other grants. If two copies in
+different families reuse the same label bit, their first
+sources are distinct and their product still has mean zero.
+
+This checks the hypotheses of the light and heavy estimates
+for every system of templates from Theorem~\ref{t:private-masks}.
+They apply to the same rows simultaneously over all selector
+values. Use $\eta,\eta'\le 1/64$ and choose the gate
+probability $p$ small enough that $2C_Lkp/\gamma\le1/64$,
+where $k$ bounds the editable missing sets. The remaining
+load parameters are then fixed as there. The interpolation
+constant can be chosen later, since it changes only the
+minimum size required of $d$. For sufficiently large $d$
+we obtain
+\[
+        \mathbb E_y\min_{b\in\Omega}
+           \sum_{i\in I}\widehat Z_i(b,y)
+                        \le d/4+1/8 .
+\]
+In passing from the random construction to this minimum we
+may minimize also over the independent one-bit factors and
+all permitted auxiliary choices. This can only reduce the
+score. The estimate is uniform in the finite cube length,
+which may therefore be fixed after the state space.
+

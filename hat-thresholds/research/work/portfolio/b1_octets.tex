@@ -1,0 +1,104 @@
+% Requires amsmath, amssymb, amsthm and a lemma environment.
+\section{Four ordinary targets on a label interval}
+\label{sec:b1-octets}
+
+A missing-set coloring is useful when a common record of
+the visible graph hides all singleton labels. This lemma
+has an absolute constant and no restriction on the size
+of the missing set. Write $G_4=\mathbb F_2^2$ with the
+elements encoded as $0,1,2,3$ in binary.
+
+\begin{lemma}\label{lem:b1-octets}
+For every finite ordered set $V$ there is a function
+$Q_V:\mathcal P(V)\to G_4$ such that for all $U\subseteq V$
+and $a\in G_4$,
+\[
+   \#\{i\in V\setminus U:Q_V(U\cup\{i\})=a\}
+    \ \ge\ \frac{|V\setminus U|}{4}
+                     -\frac{|U|}{4}+\frac{|U|}{64}-O(1).
+\]
+The implied constant is absolute.
+\end{lemma}
+
+\begin{proof}
+Divide $V$ into consecutive octets, ignoring the last fewer
+than eight elements. Ignoring them costs at most two points.
+We give the entire local table $q:\mathcal P(\{0,\ldots,7\})
+\to G_4$. Set $q(\varnothing)=0$. In increasing order of
+the masks $\sum_{i\in X}2^i=1,\ldots,255$, concatenate the
+following five lines.
+\begin{verbatim}
+001110110203231223030200230123322320301312310221312
+313023110123331320232112230213213123003110130200121
+131233033030303132203233333222312132001300133231111
+210003103123000200100300222113323333330201302333102
+123120032032223133312321203031333331313033333333333
+\end{verbatim}
+For each $X$ of size $r$ and $a\in G_4$, the number of
+$i\notin X$ with $q(X\cup\{i\})\oplus q(X)=a$ is at least
+the entry $b_r(a)$ in the following table.
+\[
+\begin{array}{c|rrrr}
+ r\backslash a&0&1&2&3\\ \hline
+ 0&2&2&2&2\\
+ 1&1&2&2&2\\
+ 2&1&2&1&1\\
+ 3&1&1&1&1\\
+ 4&0&1&0&0
+\end{array}
+\]
+Use zeroes for $5\le r\le8$. For clarity the finite
+verification is reproduced here in Python, with
+\texttt{digits} the concatenation above.
+\begin{verbatim}
+q = [0] + list(map(int, digits))
+b = [[2,2,2,2], [1,2,2,2], [1,2,1,1],
+     [1,1,1,1], [0,1,0,0]]
+assert len(q) == 256
+for x in range(256):
+    r = x.bit_count()
+    if r < 5:
+        v = [q[x | (1 << i)] ^ q[x] for i in range(8)
+             if (x & (1 << i)) == 0]
+        assert all(v.count(a) >= b[r][a] for a in range(4))
+\end{verbatim}
+
+List the nonempty intersections of $U$ with octets in
+their original order and let $r=(r_1,\ldots,r_t)$
+be their sizes. Use the coloring
+\[
+           Q_V(U)=m(r)\oplus\bigoplus_I q(U\cap I),
+\]
+where each octet $I$ is identified with the eight slots
+in order. The value $m(r)$ will be chosen on size words
+only. An insertion in an empty octet gives all four
+colors twice, since the new size word is the same for
+all eight positions of that octet.
+
+For the other octets write $a'$ for the desired color
+translated by the old sum of the $q$ terms. The number
+giving this color is at least
+\[
+      \sum_{j:r_j<8} b_{r_j}(a'\oplus m(r+e_j)).
+\]
+We can make this expression at least
+\[
+       \sum_{j=1}^t\left(2-\frac{r_j}{2}+
+                              \frac{r_j}{64}\right)-O(1)
+                                                        \tag{O}
+\]
+for all $r,a'$. Indeed for a fixed length $t$ take all
+values of $m$ independently uniform. The terms are
+independent and bounded by two. The mean of each,
+including a zero term when $r_j=8$, exceeds
+$2-r_j/2+r_j/64$ by at least $1/8$, by the table.
+The probability of falling below the sum without the
+constant in (O) is $\exp(-\Omega(t))$. A variable occurs
+only for predecessor words formed by subtracting a
+single unit, and there are four choices of $a'$. Thus
+the dependency degree is at most $4t^2$. The symmetric
+local lemma gives (O) for all sufficiently large $t$.
+For bounded $t$ any choices work with an absolute
+constant. Since $2-r_j/2=(8-r_j)/4-r_j/4$, summing
+the octets proves the lemma.
+\end{proof}

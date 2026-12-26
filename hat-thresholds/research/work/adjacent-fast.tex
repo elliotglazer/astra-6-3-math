@@ -1,0 +1,252 @@
+\section{A large team with a nine-player excess}\label{sec:upper}
+
+We use the priority assignment of Section~\ref{sec:priority-iteration}.
+Set
+\[
+\begin{gathered}
+ s=17,\quad b=63,\quad
+ a=19\cdot2016+151\cdot31+2589=45\,574,\\
+ N=2a+1=91\,149,\qquad w_*=a-4=45\,570 .
+\end{gathered}
+\]
+Thus \(N=2w_*+9\). With more columns take just the first \(63\).
+
+\subsection{Initial predictions}
+
+Normalize \(x_j=z_j+\alpha_j\) over \(\mathbb F_2\), with
+\(\alpha_j\) the ultrafilter limit bit. The vertex at seat \(j\)
+is \((z_j,j)\). Let \(D\) be the greatest \(s\)-edge of the full
+profile. Call the seats outside \(D\) survivors. Deleting a survivor
+preserves \(D\), so each survivor obtains \(D\) by finding the
+greatest edge of the visible profile. All the normalized survivor
+stacks vanish on the columns \(\Phi_D\).
+
+Index the seats of \(D\) in seat order by \(i=1,\ldots,17\).
+Write \(D_i\) for the greatest edge after omitting the \(i\)-th
+such seat. To estimate \(D_i\), a survivor omits that seat
+as well as itself. The estimate is correct except possibly for
+survivors in
+\[
+                  J_i=D_i\setminus D,\qquad |J_i|\le17 .
+\]
+We make a separate calculation for each \(i\), with at most
+one uncertain transfer per survivor in each calculation.
+
+Use \(G=\mathbb F_2^{12}\) with first bit \(P\), first unit
+vector \(e\), and a six-dimensional subspace \(C\) containing
+\(e\). Call its elements centers and the remaining elements
+leaves. Write \(C_0=\ker(P)\cap C\), of size \(32\). Fix distinct
+\(d_1,\ldots,d_{17}\in C_0\). Calculation \(i\) uses two
+distinguished centers \(d_{i,p}=d_i+p e\), \(p=0,1\).
+
+Seat \(j\) carries a public vector \(v_j\) with \(P(v_j)=1\)
+and a public bit \(\epsilon_j\). For each bit give every vector
+outside \(C\) exactly \(19\) seats, every vector of \(C\) other
+than \(e\) exactly \(151\) seats, and \(e\) exactly \(2589\)
+seats. There are \(2016,31,1\) vectors of these types, respectively.
+Give the extra seat vector \(e\) and bit zero. Write
+\(A_0=a+1,\ A_1=a\) for the two totals.
+
+The mask \(u=\sum_j\alpha_jv_j\) has \(P(u)=\sum_j\alpha_j\).
+Each seat \(j\) knows the coset \(\{u,u+v_j\}\). On a pair
+of columns selected by this coset from the edge it computed,
+it initially predicts \(\epsilon_j+\sum_{k\ne j}\alpha_k\)
+at both positions. A survivor scores precisely when
+\(P(u)=\epsilon_j\). For a survivor, flipping the predictions
+on one coset transfers a point from its endpoint of parity
+\(\epsilon_j\) to the other endpoint. Every seat follows the
+same prescription using the greatest edge in its own view.
+
+\subsection{The available points}
+
+We specify which cosets can be used for corrections at a seat
+with vector \(v\) and bit \(p\).
+\begin{itemize}
+\item For \(v\notin C\), allow the \(32\) cosets with center of
+      parity \(p\), and those with center \(d_{i,1-p}\) for
+      \(1\le i\le17\).
+\item For \(v\in C\), allow all \(32\) cosets contained in \(C\).
+\end{itemize}
+At most \(49\) of the \(2048\) cosets are allowed. Select
+\(1999\) of the others by a fixed public rule. On these cosets
+use once each pair from the \(63\) ordered columns, then repeat
+the pairs on the first ten and repeat once more the first pair.
+Indeed \(\binom{63}2+\binom{10}2+1=1999\). Assign arbitrary
+pairs of distinct columns elsewhere.
+
+Fix all normalized stacks. For calculation \(i\), use its
+seat's actual edge \(D_i\) in this rule. Let \(b_i(u)=1\)
+if the coset is one of the selected \(1999\) and both normalized
+bits of this seat on its selected pair equal
+\(\epsilon_j+P(u)\), where \(j\) is that seat. Otherwise
+\(b_i(u)=0\). This is a lower bound on the seat's point, since
+no correction can affect the selected cosets. At most
+\(31\cdot32+5^2+1=1018\) entries have unequal bits. Each equal
+pair gives a point at one endpoint, so
+\[
+                             \sum_{u\in G} b_i(u)\ge981 .
+\]
+
+Put
+\[
+ H_0(u)=w_*-A_{P(u)}
+                 +\#\{j\in D:\epsilon_j=P(u)\}.
+\]
+The required net gain of the survivors at \(u\) is at most
+\(H_0(u)-\sum_i b_i(u)\). This integer \(H_0\) is constant
+on parity classes, lies between \(-5\) and \(13\), and
+\(\sum_u H_0(u)=4\cdot4096=16384\).
+Split \(H_0(u)=\sum_{i=1}^{17} h_i(u)\), where
+\(h_i(u)\in\{-1,0,1\}\), as follows. List the odd leaves
+consecutively and the other masks in any fixed order. Start a
+pointer at \(0\) on the integers. For each \(u\) move the pointer
+by \(H_0(u)\) steps, assigning a positive or negative unit for
+crossing between \(k\) and \(k+1\) to \(i=1+(k\bmod17)\).
+No index is repeated at a single mask. The total for each index
+is \(963\) or \(964\), since opposite crossings cancel.
+Each odd leaf has \(H_0\ge-4\), so also
+\[
+         \sum_{\text{odd leaves }u}(1-h_i(u))
+              \le2016+\left\lceil4\cdot2016/17\right\rceil
+              =2491 .
+\]
+Calculation \(i\) will supply the demand
+\(H_i(u)=h_i(u)-b_i(u)\). Its total is at most
+\(964-981=-17\).
+
+\subsection{The rule for an uncertain transfer}
+
+In calculation \(i\), a transfer of a known amount uses that many
+survivors of the required vector and source bit. A known amount
+is determined by \(D\) and public data. A variable transfer
+depending also on \(D_i\) uses a designated ordered group of
+\(R+17\) survivors for an amount \(r\in\{0,\ldots,R\}\).
+The intended contributors are the first \(r\) group members
+outside \(J_i\). A group member uses its estimates of \(D_i\),
+\(J_i\) and \(r\) in this rule. Members outside \(J_i\) act
+exactly as intended, and there are at least \(R\) of them.
+Other members can only add transfers. For one-unit transfers
+the candidates may have different sources if the destination
+is the same. The intended source is then the one belonging to
+the first member outside \(J_i\) when the unit is required.
+
+All groups and their potential source and destination at each
+member are fixed from \(D\) and public data before any amounts
+are evaluated. Use disjoint variable groups within each calculation.
+Their sources are always centers. For each center \(c\), let
+\(E_{i,c}\) count the members of \(J_i\) assigned to a variable
+group with potential source \(c\), whether or not that transfer
+is requested. Thus
+\[
+                      \sum_{c\in C}E_{i,c}\le17 .
+\]
+The computation reserves these points at their possible sources.
+
+\subsection{Supplying the leaves}
+
+On a leaf \(u\) of parity \(p\), transfer \(1-h_i(u)\) known
+units to \(d_{i,1-p}\). Use the first required survivors of
+vector \(u+d_{i,1-p}\) and bit \(p\), in seat order. At most
+two are needed and at least \(19-17=2\) are available.
+We also send \(1-b_i(u)\) variable units from a center to \(u\).
+Thus its intended net gain is \(H_i(u)\).
+
+Here is the allocation of the one-unit variable groups. Identify
+\(C_0\) additively with the field of \(32\) elements. Choose a
+linear map \(L\) on \(C_0\) for which both \(L\) and \(I+L\)
+are invertible, for instance multiplication by a field element
+other than \(0,1\). In each of the \(63\) noncentral cosets of
+\(C\), fix a representative \(t\) of parity zero. For each leaf
+parity \(p\), use the \(32\) vectors \(t+x+e\), \(x\in C_0\),
+with source bit \(1-p\). Arrange their survivors into \(32\)
+groups of \(18\), indexed by \(x\). Keep the first up to \(18\)
+of each vector and fill any shortfalls from surpluses in seat
+order. There are enough seats since \(19\cdot32-17\ge18\cdot32\),
+and at most \(17\) members are assigned away from their own
+vector across all these groups together, since every shortfall
+is caused by removals.
+
+In calculation \(i\), the group indexed by \(x\) targets
+\[
+                              u=t+Lx+d_i+p e .
+\]
+This runs through the leaves of this parity in the coset. A
+member of vector \(v\) has potential source \(u+v\). For the
+group's own vector it is
+\((I+L)x+d_i+(1-p)e\), giving distinct centers for the different
+groups. Hence the intended variable outflow \(V_{i,c}\) from
+any center \(c\) to leaves is bounded by
+\[
+                             V_{i,c}\le63+17=80 .
+\]
+Write \(K_{i,c}\) for its known inflow from leaves. This is zero
+except at the two distinguished centers. In particular
+\(K_{i,d_{i,0}}\le2491\).
+
+The same member can be reused in different calculations because
+the target leaves of its group are distinct as \(i\) varies.
+Its known transfers also have distinct center endpoints as \(i\)
+varies. The two types of transfers use opposite center parities
+at that member, so never use the same coset. All their cosets
+are allowed by the announced rule.
+
+\subsection{Balancing the centers}
+
+After the intended leaf transfers the demand on \(c\), including
+the reserve, is
+\[
+                 R_{i,c}=H_i(c)+V_{i,c}-K_{i,c}+E_{i,c}.
+\]
+Each member outside \(J_i\) can compute these numbers exactly,
+including the intended sources of the leaf transfers. Conservation
+of the intended transfers and the bound on the reserve give
+\[
+                   \sum_{c\in C}R_{i,c}
+                        =\sum_{u\in G}H_i(u)+\sum_c E_{i,c}
+                        \le0 .
+\]
+For each nondistinguished center \(c\) we have
+\(-2\le R_{i,c}\le1+80+17=98\). Move \(R_{i,c}\) units from
+the distinguished center of opposite parity to \(c\), reversing
+direction for negative amounts. For each vector in \(C\) of
+first bit one other than \(e\), and each source bit, designate
+two disjoint groups of survivors, in seat order. The group
+of \(98+17=115\) handles outward transfers from the distinguished
+center of that bit. The group of \(2+17=19\) handles transfers
+toward the distinguished center of the opposite bit. Each
+uses the rule for variable transfers on its one edge in this
+calculation. There are at least \(151-17=134\) survivors of
+the required type. Within either group the distinguished
+endpoints are distinct across the calculations, so the
+corrections are on distinct cosets.
+
+Finally put
+\[
+     T_i=R_{i,d_{i,0}}+
+                  \sum_{\substack{c\in C,\ P(c)=1\\c\ne d_{i,1}}}
+                          R_{i,c}.
+\]
+Transfer \(T_i\) from \(d_{i,1}\) to \(d_{i,0}\), again reversing
+for negative amounts. The sum defining \(T_i\) has \(32\)
+terms. Its known inflow from leaves is at most \(2491\). Its
+variable outflow to leaves is at most \(2016+80\), since all
+odd centers together send at most one unit per even leaf and
+the one even center sends at most \(80\). Thus
+\[
+       -2555=-64-2491\le T_i
+              \le32+2016+80+17=2145 .
+\]
+For each source bit give vector \(e\) a group of \(2555+17\)
+survivors for these variable transfers. At least that many
+are available. Its cosets \(\{d_{i,0},d_{i,1}\}\) are distinct.
+All corrections within \(C\) use allowed cosets.
+
+The intended transfers now meet all the center demands with
+the reserve included. The excess at the last distinguished
+center is \(-\sum_cR_{i,c}\ge0\). Extra transfers can only
+help at their destinations and take at most \(E_{i,c}\)
+at each source \(c\). Thus the actual net gain at every
+mask is at least \(H_i\) in calculation \(i\). Summing all
+seventeen calculations is valid because the transfers at each
+seat use distinct cosets. Together with the contribution
+guaranteed by the \(b_i\)'s, this gives \(w_*\) points.

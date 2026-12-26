@@ -1,0 +1,538 @@
+\section{A priority assignment on all the stacks}
+\label{sec:priority-iteration}
+
+Here \(s=17\) and \(h=s+1=18\). We use finite-support iterations.
+For this version of the label selection assume a weakly compact
+cardinal \(\kappa\) in the ground model. Fix integers \(b\ge2\) and \(N>s\) in advance.
+
+\subsection{The iteration}
+
+Let \(P_\alpha\), \(\alpha\le\kappa\), be the iteration.
+At stage \(\alpha<\kappa\) choose a name for a nonprincipal
+ultrafilter \(U_\alpha\) on \(\omega\) extending all the ones at
+earlier stages. This is possible because every finite subfamily of
+the accumulated filter belongs to one earlier stage. Normalize
+each available stack \(x\) by adding its \(U_\alpha\)-limit bit to
+every bit. Call the normalized stacks \(z\), and let \(\rho(z)\)
+be the first \(\beta\le\alpha\) at which \(z\in V[G_\beta]\).
+The normalization and this rank persist at later stages.
+
+The stage forcing is the product of one Cohen real \(r_\alpha\)
+and the following forcing on the normalized stacks. A vertex is
+a normalized stack with a seat index in \(\{1,\ldots,N\}\).
+The index distinguishes repeated stacks and we suppress it when
+evaluating bits or ranks. A condition has a finite vertex set
+\(Z\). It assigns to every \(D\in[Z]^s\)
+of maximum rank \(\alpha\) a rational priority and a \(b\)-element
+set of columns \(\Phi_D\). Order such edges by priority, breaking
+ties by a fixed absolute rule, for instance lexicographic comparison
+of their sorted lists of indexed stacks.
+For every \(V\subseteq Z\) of size between \(s\) and \(N\) and
+maximum rank \(\alpha\), require that its greatest edge \(D\)
+of maximum rank \(\alpha\) satisfy
+\[
+             z\restriction\Phi_D=0\qquad(z\in V\setminus D).
+\]
+An extension enlarges \(Z\) and preserves the existing assignments.
+Vertex bookkeeping that records no assignment may be dropped up
+to forcing equivalence.
+
+To add finitely many vertices assign all the new edges priorities
+above all the old ones, using common zero columns of the enlarged
+finite set. These columns exist by the ultrafilter property. Every
+new profile has an edge containing both a new vertex and a vertex
+of maximum rank. For the countable chain condition take an uncountable delta system of finite vertex sets and thin to
+agreement on the root. When merging two conditions, a profile
+meeting both petals contains a new edge through both petals and a
+vertex of maximum rank, since \(s\ge3\). The same choice of high
+priorities and common zero columns gives compatibility. Thus the
+whole iteration is ccc.
+
+In the extension every stack first appears at some stage below
+\(\kappa\), since nice names have countable support. Order all
+\(s\)-edges first by maximum rank and then by their stage order.
+The greatest edge of every profile \(V\) of size \(s,\ldots,N\)
+has the displayed zero property. Indeed apply the dense vertex
+requirements at the maximum rank of \(V\). This gives the property
+on all final stacks, with no additional player removed for the
+stage.
+
+\subsection{Coordinate suborders and labels}
+\label{sec:priority-labels}
+
+We record the selection of coordinates in some detail. Work in a
+Skolemized \(H(\Theta)\) large enough to contain the iteration,
+the names for its ultrafilters, the proposed strategy and the
+condition asserting that it works. Include these data among the
+fixed parameters. Use standard dense presentations of the iteration
+with nice names for stacks and decided finite assignment tables.
+For \(\gamma<\kappa\) the presentation of \(P_\gamma\) and its
+nice names for reals have size at most
+\((|\gamma|+2^{\aleph_0})^{\aleph_0}\). This follows by induction,
+using the ccc and the finite stage support. These sizes are below \(\kappa\) by strong inaccessibility. Fix coding maps by ordinals below \(\kappa\), with
+a bound below \(\kappa\) for the codes used through each given
+stage. Include the maps and bounds among the parameters.
+
+For a countably closed elementary model \(M\) let \(P^M\) be the
+suborder in \(M\), at any cut taking only its stages below the cut.
+It is regular by the ccc and elementarity. At a cut not in \(M\)
+this follows by taking the directed union of the smaller cuts in
+\(M\), using finite supports. More explicitly, a reduction of a
+condition at a cut containing its support remains a reduction at
+later cuts, by extending with the remaining tail of the smaller
+iteration. The same argument at a limit applies to the embeddings
+of iterations below. Every real of the small extension has a nice
+name in \(M\) by countable closure. For such a name its first rank
+in the ambient iteration agrees with its first rank in the small
+iteration and belongs to \(M\). To see this, take in \(M\) a
+maximal antichain deciding the first rank and witnessing a name
+at that rank. The antichain is countable, hence contained in \(M\),
+and is maximal in the ambient forcing too. The same argument for
+membership in \(U_\gamma\) shows that the orientation of every
+stack in the small extension is read there at its first rank.
+Thus the small order uses the induced stage tables on its own
+vertices. At a stage outside \(M\) there are no vertices of that
+first rank in the small extension.
+
+Choose a countably infinite supply of copies of each of \(h\)
+actors, using only finitely many at any one time.
+A transversal is a set of slots containing at most one copy of
+each actor. We obtain a different Cohen coordinate for each slot,
+and countably closed elementary models \(M_I\) indexed by the
+transversals \(I\), including the empty one, with the following
+properties.
+\begin{enumerate}
+\item The designated coordinates in \(M_I\) are exactly the slots of
+      \(I\), and \(M_I\cap M_J=M_{I\cap J}\).
+\item Replacing any slots by other copies of the same actors induces
+      coherent isomorphisms of the models, fixing all their common
+      parts. These isomorphisms preserve the iteration, the designated
+      names, and the fixed parameters.
+\item Every stage in the empty model is earlier than any stage
+      private to a nonempty transversal. For an increasing tuple
+      of slots, any stage in its model that is lost on deleting
+      the last entry is later than every stage in the model of
+      its initial segment. Consequently a stack genuinely
+      requiring the last entry has rank greater than all ranks
+      in the initial-segment model.
+\end{enumerate}
+
+Here is a construction. Put \(\mu=2^{\aleph_0}\) in the ground
+model. For every increasing \(h\)-tuple \(u\) below \(\kappa\)
+take a countably closed elementary model \(N_u\) of size \(\mu\)
+containing the parameters and those labels, with an enumeration
+of length \(\mu\). Such models exist since
+\(\mu^{\aleph_0}=\mu\). Color tuples of at most \(2h\) labels
+by the enumerated structures for the indicated \(h\)-subtuples,
+all pairwise equality relations between their enumerations,
+and the incidences of the labels with these enumerations.
+There are at most \(2^\mu<\kappa\) colors. By the finite-exponent
+partition property of a weakly compact cardinal, thin to a set of
+size \(\kappa\) homogeneous for these finitely many arities.
+These colorings include the marked positions of the labels
+in their own enumerations.
+
+For the partition property, one can use the tree property at
+\(\kappa\). For a coloring of \(d+1\) entries, at level
+\(\xi<\kappa\) take the functions on \([\xi]^d\) obtained by
+appending a last entry \(\eta\ge\xi\). There are fewer than
+\(\kappa\) such functions by strong inaccessibility. A cofinal
+branch in the restriction tree gives an end-homogeneous sequence
+of length \(\kappa\), by at each step taking a witness for the
+branch above all entries already chosen. Apply the result for
+\(d\) entries to the branch coloring on this sequence. Induction
+starting with one entry and finitely many thinnings suffice.
+
+Choose \(h\) successive blocks in the homogeneous set, each
+with an interior interval for completions and with more than
+\(\mu\) spare points on either side of that interval. Designate
+the slots inside the intervals. For a partial tuple \(I\) take
+the intersection of all the full models completing it within these
+intervals. The intersections are elementary by the Skolem functions
+and are countably closed. If an element occurs at positions \(p,q\)
+of two full enumerations, it occurs at position \(p\) on every
+tuple agreeing on their common slots. Indeed first hold the second
+tuple fixed and vary the first preserving the pattern of comparisons.
+To reach an arbitrary first tuple, move each differing entry of
+the second tuple beyond both the original and the desired first
+entries in the appropriate direction, using spare points of
+their respective blocks as temporary entries.
+Homogeneity preserves the equality at each move. Taking the new
+first tuple to be the original second also shows \(p=q\).
+This proves the intersection and coherence assertions, by taking
+completions agreeing exactly on the common slots. The extra
+alternatives and the size bound \(\mu\) exclude unintended
+designated labels.
+
+To verify the ordinal assertion, fix the earlier entries and consider
+an ordinal \(\delta<\kappa\) that occurs at the same position
+on every completion of these entries. It continues to do so when
+the later entries range over the whole homogeneous sequence above
+the fixed entries, by the pair color for changing one entry.
+Indeed any two increasing completions are connected by such
+changes, first moving to a common higher completion from the
+last entry backwards. Suppose an ordinal
+\(\gamma\le\delta\) occurs at another position in one completion.
+The ordinal at that position is then at most \(\delta\) on every
+completion. For each later slot place the surrounding entries so
+as to leave more than \(|\delta|+\aleph_0\) possible values of
+that slot. This is possible by strong inaccessibility. Two choices
+give the same ordinal. The pair color implies that changing this
+slot never changes the ordinal. Doing this for every later slot
+proves that \(\gamma\) already belongs to the earlier model.
+For an initial segment of a partial tuple one may first fill the
+gaps before its last entry, then intersect over all those fillings.
+For a stack of rank \(\gamma\) in the larger model, use the
+bounded code of a name at that rank. If \(\gamma\) belongs to
+the earlier model then the corresponding code bound does too.
+The same ordinal argument puts every smaller code in the earlier
+model, proving the assertion for stacks.
+
+\subsection{Auxiliary partial grids}
+\label{sec:priority-grids}
+
+Write \(P_I=P^{M_I}\), using a superscript \(\alpha\) when a
+stage cut is needed. Take a finite grid of slots. Let
+\(\mathcal D\) consist of all its transversals of size at most
+\(s-1\). Every subgrid has the analogous family. The auxiliary
+forcing \(B=B_{\mathcal D}\) has one copy of the information in
+each \(P_I\), \(I\in\mathcal D\), with agreement on all overlaps.
+We give the construction and the precise meaning of agreement.
+
+At a stage cut, write \(X_I\) for the normalized stacks in the
+extension by \(P_I\) up to that cut. We will have
+\[
+                      X_I\cap X_J=X_{I\cap J}.
+\]
+The tag of a vertex is the least \(I\) with the vertex in \(X_I\).
+The tag of a list is the union of the tags of its vertices.
+Say that a list is supported in a downward closed family
+\(\mathcal C\) if its tag belongs to \(\mathcal C\).
+In an ambient extension, a vertex outside the union of the given
+fields is unsupported by itself. All the assertions apply to
+indexed vertices as well.
+
+For a downward closed family \(\mathcal C\) of transversals the
+auxiliary stage order is as follows. Use the Cohen coordinate once
+if it belongs to at least one of the models for \(\mathcal C\).
+The table is on a finite vertex set in \(\bigcup_{I\in\mathcal C}X_I\).
+Assign all the edges supported in \(\mathcal C\) of maximum rank
+the current stage, and test the zero requirement only on profiles
+supported in \(\mathcal C\). In particular a profile tested by
+this order lies in a single field \(X_I\). One can keep isolated
+vertices as bookkeeping, or forget them when taking a restriction
+to a family with no active table at that stage. Iterate with finite
+supports. The principal family of all subsets of \(I\) gives the
+small iteration \(P_I\).
+
+\begin{lemma}\label{lem:priority-grids}
+The auxiliary forcing exists and has the following properties.
+\begin{enumerate}
+\item It has a dense presentation by finite coherent systems of
+      tables on the individual fields. Restriction to any subgrid
+      is a reduction. Given a condition \(p\) on the grid and a
+      stronger condition on the subgrid than its restriction,
+      one may amalgamate the two while also prescribing any finite
+      extensions of the Cohen bits of slots outside the subgrid,
+      consistent with \(p\).
+\item On each single transversal \(I\), \(|I|\le s-1\), the order
+      on all proper subsets is regular in \(P_I\). The individual
+      \(P_I\)'s are regular in the grid. Their extensions intersect
+      in exactly the extension on their common slots.
+\item Duplicating a slot, or several slots, and copying a finite
+      coherent system to all its images gives a legal system.
+      If two finite systems have compatible Cohen entries and,
+      stage by stage over a common extension of their lower parts,
+      their tables agree on all edges of common vertices, their
+      tables at that stage can be amalgamated. In particular it
+      suffices to control the shared vertices separately in each
+      supported field.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We detail the induction that justifies the use of suborders.
+Call a family small for this proof if failure of support of a
+profile is always witnessed by at most \(s-2\) of its vertices.
+Examples are a principal family, the union of two principal
+families, and the following families for \(T\in\mathcal D\),
+\[
+ \mathcal C_T=\{I\in\mathcal D:
+             |I\setminus T|\le \min(2,s-1-|T|)\}.
+\]
+For the last example the size bound on \(I\) follows already
+from the bound on extras. A duplicate actor is witnessed by two
+vertices and excess extra slots by at most three. We need just
+these examples and their restrictions to subgrids.
+
+Use simultaneous induction on the stage. The orders for the small
+families embed regularly in the ambient iteration and, whenever
+included, in the auxiliary grids. We also maintain the subgrid
+and principal-boundary reductions in the statement. At a previous
+cut the induction hypothesis supplies the intersection assertion.
+Indeed the order on the union of two principal families is the
+product of their quotients over the common part. At a stage this
+follows because all its requirements lie in one of the two
+fields and the entries on the shared part agree. Equivalently,
+over a generic common part take a pair of finite conditions with
+common restrictions in the filter, strengthen those restrictions
+to agree, and use their union. Here the two separate extensions
+over a fixed strengthening of the common part can leave that
+common part unchanged. At each stage give the missing mixed
+edges in each principal field high priorities and common zero
+columns as names in that field. No additional entry is needed
+on the intersection, since its table was already saturated.
+This works successively over the earlier parts, with no new
+decision on the common part. These pairs are dense in the
+quotient product, by the restriction reductions. The same
+description works at a limit by finite supports. Mutually generic
+extensions have no new common real over their common ground:
+if a pair of conditions forces two real names equal, neither side
+can have two extensions deciding a bit differently. This proves
+the intersection assertion and makes the tags at the next stage
+well-defined. The orientation and first rank agree on overlaps
+by the small-order argument above.
+
+First consider a small family inside the ambient order at the
+current stage. Every finite set of vertices there has common zero
+columns by the ambient ultrafilter. Inside the small extension
+the same assertion holds by absoluteness of the finite-column
+test. Restricting a table to the family means retaining the
+vertices belonging to it and all its supported edges. Suppose a
+stronger table on the family is given. Fill the unassigned ambient
+edges on the union by high priorities and common zero columns.
+An old profile is already valid, as is a profile supported in
+the smaller family. Any other profile contains a new vertex,
+a maximum-rank vertex, and a witness of nonsupport with at most
+\(s-2\) vertices. An edge containing these vertices is new and
+was not assigned in the small table. Its presence makes the
+profile valid. This proves the reduction. It works also for
+restricting to a principal field. The Cohen factor is simply
+restricted to the coordinates present in the suborder.
+
+In the auxiliary grid we do not assume that all the fields carry
+one joint ultrafilter. Instead, by the induction hypothesis for
+\(\mathcal C_T\), every finite collection of vertices supported
+individually in this small family has common zero columns.
+Indeed the earlier forcing for this family embeds regularly both
+in the grid and in the ambient order. This is the only joint
+ultrafilter assertion needed for the grid.
+
+The following rule completes finite tables in the grid. Give
+every still unassigned supported edge a priority above the old
+ones, increasing strictly with tag size. For such an edge of
+tag \(T\), choose columns zero on every vertex of the finite
+union whose individual tag belongs to \(\mathcal C_T\).
+Suppose a profile of tag \(F\in\mathcal D\) requiring a check
+has an unassigned edge through a maximum-rank vertex whose
+tag covers at least \(|F|-2\) slots of \(F\). Its winning edge
+is then new and has tag \(T\subseteq F\) with
+\(|F\setminus T|\le2\). Since \(|F|\le s-1\), all the vertices
+of the profile belong to the small family for this \(T\), as
+required.
+
+For clarity, here are the applications of the rule.
+\begin{itemize}
+\item When adding new vertices, include a new vertex and one of
+      maximum rank. Use the remaining places to cover as many
+      slots of \(F\) as possible, choosing one witness vertex
+      per slot. This misses at most one slot.
+\item When merging two tables that agree on all shared edges,
+      a profile in neither original vertex set uses a vertex
+      from either difference. Include both of these and one of
+      maximum rank. The remaining \(s-3\) places suffice to
+      miss at most two slots. This proves the stage amalgamation
+      assertion, including when the tables are restrictions of
+      two larger systems. It also proves the ccc of the grid
+      stage by the finite delta-system argument.
+\item When extending a restriction to a subgrid, a profile that
+      needs a new check has a new vertex and a vertex outside
+      the subgrid. Include these and a maximum-rank vertex.
+      The same count works. For a small subfamily, choose
+      at most \(s-2\) slots witnessing nonsupport and one vertex
+      for each chosen slot, as well as the new vertex and a
+      maximum-rank vertex. Fill the remaining places with
+      witnesses for other slots of \(F\), missing at most one.
+      A vertex witnessing forbidden individual membership can
+      instead be treated as the outside vertex. Thus all these
+      restrictions are reductions.
+\end{itemize}
+
+One more reduction is used for the boundary of an individual
+field \(I\), \(|I|\le s-1\). This is the family of all proper
+subsets of \(I\). In \(X_I\) there are common zero columns without
+any restriction on the finite list. For a profile not supported
+on the boundary, its vertices collectively witness all the
+slots of \(I\). We need an edge witnessing all those slots,
+including a new vertex and a maximum-rank vertex. If the
+witnesses use at most \(s-2\) vertices there is room. Otherwise
+\(|I|=s-1\) and every vertex has either empty tag or singleton
+tag. A maximum-rank vertex has nonempty tag, since a required
+private slot contributes a rank later than every empty-tag
+vertex. Choose that vertex as its slot's witness and include
+the new vertex as well. This proves the boundary reduction.
+
+We spell out how the stage descriptions give the asserted
+iteration reductions. In a dense presentation strengthen the
+earlier part to decide the finite table, the first ranks of
+its vertices, their exact tags, and a name in the least field
+for each vertex. For a given stage cut one can do this for
+finitely many vertices by the forcing theorem and the intersection
+assertion there. Equality of two names in the same field can also
+be decided. The decisions about exact rank and tag of a vertex
+in its least field are decisions in that field: absence from a
+different field is equivalent to absence from their intersection.
+Thus they persist on projecting the earlier condition to the
+least field, by the already proved reduction there. Equivalently,
+if the projection could be strengthened to force the opposite,
+the reduction would yield a common extension contradicting
+the decision. Repeating this normalization on the earlier
+part is legitimate by induction on the stage cut. All individual
+conditions have finite support.
+
+Now restrict these tables and their earlier parts. Given a
+stronger condition on the restricted system, amalgamate the
+earlier parts by induction. Over that amalgamation, the old and
+the stronger tables have the required agreed entries, by the
+rank and tag decisions. Apply the corresponding stage rule.
+The new entries may be names over the earlier amalgamation,
+with normalization postponed until after this operation. The
+Cohen bits of outside slots can be prescribed at their own
+stages because they are independent factors there. At a limit
+any two finite conditions are bounded in an earlier stage,
+and a tail of a strengthening in the smaller order is appended
+unchanged. This proves the induction, including the case of
+arbitrary finite extensions of outside bits.
+
+Finally a normalized system is equivalently the collection of
+its individual tables agreeing on common parts. Conversely such
+a finite system is legal by stage induction, because every
+required profile is checked within one of its fields. This
+description avoids any presumption that the ordinal order of
+incomparable stages is preserved on interchanging copies. On
+each individual field the model isomorphism preserves its
+internal order. A duplicated system is legal by this description:
+each supported profile uses at most one copy of each actor and
+therefore is the image of a single old profile. The shared entries
+agree by the fixed-intersection property. This proves the lemma.
+\end{proof}
+
+\begin{lemma}[Preserving the unused bits]\label{lem:priority-pure}
+In the subgrid extension of Lemma~\ref{lem:priority-grids} one
+can leave all the Cohen coordinates outside the subgrid exactly
+as prescribed, making no further decisions on them. The extended
+system can again be used for this operation.
+\end{lemma}
+\begin{proof}
+Allow a finite table to have its edge entries given by names over
+the earlier part of the least field containing the edge. Keep
+the vertex sets saturated, with names, tags, first ranks and
+identifications as above, and require that all the entries and
+checks are forced in the individual fields. This presentation
+contains the dense presentation with decided entries. Restricting
+to a subgrid keeps the names of its entries. In particular a
+stronger subgrid condition includes the old vertices in that
+subgrid and their assigned entries. Any new vertex there is
+distinct from an old vertex outside it by its tag.
+
+Merge at the successive finitely many stages without deciding
+new names. At one stage write \(Z\) for the old vertex set and
+\(Z'\) for the enlarged subgrid set. A profile \(V\) requiring
+a new check contains a vertex outside the subgrid and a vertex
+of \(Z'\setminus Z\). Let \(F\) be its tag. A vertex of maximum
+rank has nonempty tag, since a vertex outside the subgrid is
+private to a nonempty set of slots. Choose one witness per slot
+of \(F\), using the maximum-rank vertex as a witness for one
+of its slots. This includes some vertex outside the subgrid.
+Adjoin one vertex of \(Z'\setminus Z\) if needed. There are
+at most \(|F|+1\le s\) vertices, which can be extended to an
+edge of tag exactly \(F\) in \(V\). This edge has no previous
+entry on either side.
+
+For every unassigned edge of tag \(T\), give it an entry in its
+own field, proceeding in increasing order of tag size. Its
+priority is above all old priorities on edges of tags contained
+in \(T\) and all new ones on strict subtags. Its columns are
+the first \(b\) columns simultaneously zero on the current
+finite list of vertices of tags contained in \(T\). All these
+data are names in the field indexed by \(T\), and such columns
+exist there. In \(V\) the winning edge is new and has full
+tag \(F\), so the zero requirement holds. This calculation
+uses only names and no extra information about Cohen bits.
+At each stage the Cohen components themselves are simply the
+requested extensions. This gives a saturated named system of
+the same kind, as asserted.
+\end{proof}
+
+\subsection{Lifting a boundary and gluing decisions}
+\label{sec:priority-lift}
+
+For an \(s\)-slot transversal \(A\), write \(B\restriction A\)
+for the grid of its proper subsets. A condition of \(P_A\)
+has a finite system of restrictions to these proper subsets,
+after the normalization above. These restrictions agree and
+hence give a condition of \(B\restriction A\). We make no
+claim that the latter order is a regular suborder of \(P_A\).
+
+\begin{lemma}\label{lem:priority-lift}
+Every finite condition of \(B\restriction A\) can be extended
+in \(P_A\), in the sense of simultaneously extending all its
+proper-field tables. Given one slot of each of the \(h\) actors,
+let \(A_j\) omit actor \(j\), and let \(i<h\). Choose one
+condition \(q_j\) in each \(P_{A_j}\), \(j\ne i\), in order,
+with \(q_h\) last. Require each later condition \(q_j\) to
+extend the incoming restrictions of all earlier conditions
+\(q_k\) to \(A_k\cap A_j\). Then all the \(q_j\)'s have a
+common extension in the ambient iteration.
+\end{lemma}
+\begin{proof}
+For the first assertion build the extension by stage induction,
+respecting all the prescribed earlier restrictions. At a given
+stage, regard the proper tables as tables in \(X_A\). They
+agree on their common entries since the restrictions are
+coherent. A profile already contained in a proper field has
+its required entries there. A profile not so contained
+collectively witnesses all \(s\) slots. If it needs at most
+\(s-1\) vertices to witness them, adjoin a maximum-rank vertex.
+Otherwise every vertex has at most one slot in its tag and
+a maximum-rank vertex has a nonempty tag, by the rank property
+for the empty model. Use it as one of the \(s\) witnesses.
+In either case an edge witnessing all slots and containing a
+maximum-rank vertex has no prescribed entry. Assign all the
+missing edges high priorities and common zero columns in the
+field \(X_A\). This verifies every profile. The stage choices
+can be given by names over the earlier extension.
+
+For the second assertion work similarly in the ambient iteration.
+The Cohen commitments agree by their common restrictions.
+For the stage tables, let \(Z_j\) be the finite vertex set of
+\(q_j\) there. Over a common extension of the lower parts,
+each common vertex has a name in the intersection field by
+its tag. Every entry on common vertices from the earlier table
+is included in its restriction to the intersection. The later
+table extends that restriction, so agrees with it, including
+when the entries are names.
+
+Consider a profile \(V\) not contained in any \(Z_j\),
+\(j\ne i\). For each of these \(s\) indices, choose
+\(v_j\in V\setminus Z_j\). If fewer than \(s\) vertices
+can do this, include a maximum-rank vertex and complete to
+an edge in \(V\). Otherwise no vertex of \(V\) is absent
+from two of the \(Z_j\)'s. Every vertex absent from one
+table belongs to all the others. Any maximum-rank vertex
+absent from one table can thus be chosen as its witness.
+It remains to exclude the case that all the maximum-rank
+vertices belong to all the tables.
+
+Such a common vertex would belong to \(X_{\{i\}}\). On the
+other hand \(v_h\) belongs to all the \(Z_j\) for \(j\ne i,h\),
+so belongs to \(X_{\{i,h\}}\). It cannot belong to
+\(X_{\{i\}}\), since then it would have been included in
+an incoming restriction to \(A_h\) and hence in \(Z_h\).
+By the initial-segment rank property, its rank is greater
+than every rank in \(X_{\{i\}}\), a contradiction.
+We have therefore found in each case an unassigned edge of
+maximum rank. Giving all unassigned edges high priorities and
+common zero columns in the ambient field completes the stage.
+Finite supports finish the induction.
+\end{proof}

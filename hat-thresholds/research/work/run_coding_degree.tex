@@ -1,0 +1,200 @@
+% Append after run_coding_grid, run_coding_aggregate and run_coding_binary.
+\section{Bounded degree and a finite approximation to independent bits}
+
+These information estimates also apply when a physical bit is
+represented by a product of several independent signs. The
+constants controlling the number of addresses and the penalty
+for incompatible alternatives remain independent of the number
+of positions.
+
+\begin{theorem}\label{thm:degree-aggregate}
+Fix a degree \(r\ge1\) and a bound \(A\ge1\).
+Theorems~\ref{thm:aggregate} and~\ref{thm:binary-pair}
+and Lemma~\ref{lem:binary-color} hold with the following
+more general centered tests. For fixed visible information
+a test on the private row is
+\[
+       T=\sum_{1\le |S|\le r}a_S\chi_S,\qquad
+       \sum_S|a_S|\le A.
+\]
+The tests take values in a common interval of length one
+containing zero. The constants of the theorems can additionally
+depend on \(r,A\). A bounded common range of any other length
+is allowed by rescaling.
+\end{theorem}
+
+\begin{proof}
+We detail the two changes in the earlier arguments.
+
+\paragraph{A grid for bounded degree.}
+On independent fair signs and for even \(p\ge2\), every
+polynomial \(Q\) of degree at most \(r\) satisfies
+\[
+                   \|Q\|_p\le(p-1)^{r/2}\|Q\|_2.              \tag{1}
+\]
+Indeed the average of \((a+b)^p,(a-b)^p\) is at most
+\((a^2+(p-1)b^2)^{p/2}\). Compare coefficients using
+\[
+       \frac{\binom{p}{2j}}{\binom{p/2}{j}}
+          =\prod_{u=0}^{j-1}\frac{p-2u-1}{2u+1}
+                     \le(p-1)^j .
+\]
+Split \(Q\) at its last sign into \(Q_0\pm Q_1\), with the
+coefficient \(Q_1\) of degree at most \(r-1\). The scalar
+inequality and the triangle inequality in \(L^{p/2}\) give
+\(\|Q\|_p^2\le\|Q_0\|_p^2+(p-1)\|Q_1\|_p^2\).
+Induction on the number of signs proves (1).
+
+For any message \(Y\) with at most \(L\) values, this yields
+\[
+  \sum_{1\le |S|\le r}
+       {\mathbb E}\left({\mathbb E}[\chi_S\mid Y]\right)^2
+               \le V_r(L):=C_r(1+\log L)^r                   \tag{2}
+\]
+with \(C_r\ge1\) depending only on \(r\).
+On a message atom of mass \(u>0\) the Euclidean norm of the
+vector of conditional means is bounded by applying H\"older
+to (1) with \(\|Q\|_2=1\). Take the least even \(p\ge2\)
+at least \(\log(1/u)\), obtaining at most
+\(e(2+\log(1/u))^{r/2}\). For \(t\ge0\), atoms of mass at
+most \(e^{-t}/L\) have total mass at most \(e^{-t}\).
+This tail estimate bounds the mean of the squared norm by (2).
+
+The exponential series argument of Theorem~\ref{thm:grid-list}
+therefore bounds the absolute expectation of a centered test on
+an exchangeable line with \(s\) copies and \(L\) possible
+messages per copy by
+\[
+                 2A\sqrt{\frac{\log(2V_r(L))}{s}}.             \tag{3}
+\]
+In the applications \(L\le D^{h s^{k-1}}\), where \(h\ge1\)
+is the number of qualifying active indices and \(D\) is the
+single-setting alphabet. Thus (3) is at most \(h\gamma_s\)
+with
+\[
+      \gamma_s=2A\sqrt{
+          \frac{\log(2C_r(1+s^{k-1}\log D)^r)+r}{s}} .
+\]
+For fixed \(k,r,A\) this still tends to zero when \(D\)
+is polynomial in \(s\).
+
+\paragraph{Differences on fixed rows.}
+At each fixed player assign the sign positions independently
+and uniformly to \(r+2\) classes. Use the alternating sum
+over all subsets of the first \(r+1\) classes of flips.
+Each monomial in that player's test misses at least one of
+these classes, so the alternating sum vanishes. This changes
+the previous factor \(8^k\) to \(2^{(r+1)k}\).
+
+For each nonempty choice of classes at a row, the noise
+parameter has absolute value at most \(r/(r+2)\). Write
+\(\beta=\min\{1,\log_2((r+2)/r)\}\). For an indicator \(a\)
+of density \(u\) on this row, orthogonality, H\"older, and
+the estimate at noise \(1/2\) from
+Theorem~\ref{thm:aggregate} give
+\[
+ \begin{split}
+  \|T_\lambda a\|_2^2
+     &=\sum_S|\lambda|^{2|S|}\widehat a(S)^2\\
+     &\le\|T_{1/2}a\|_2^{2\beta}\|a\|_2^{2(1-\beta)}
+        \le u^{1+\beta/2}.
+ \end{split}
+\]
+For \(\beta=1\) the intermediate inequality is direct.
+At line density at most \(\zeta\), the final expression is
+at most \(\zeta^{\beta/2}u\). Thus each occurrence of
+\(\zeta^{1/4}\) in the noise estimates can be replaced by
+\(\zeta^{\beta/4}\). This positive power suffices in the same
+order of choices. All other steps use just centering, the
+range bound and the prescribed visibility.
+\end{proof}
+
+\begin{lemma}\label{lem:private-coordinate-transfer}
+For each \(\xi>0\) and \(D\ge1\) there are \(l\) and \(\theta>0\)
+with this property. On an arbitrary finite sign cube with uniform
+law \(\pi\), let \(d\mu=W\,d\pi\),
+\({\mathbb E}_\pi W^2\le D\), and
+\[
+      |{\mathbb E}_\mu\chi_S|\le\theta\qquad(1\le|S|\le l).
+\]
+There is a coupling of \(X\sim\mu\) and \(Y\sim\pi\) for which
+\(\Pr(X_j\ne Y_j)\le\xi\) for every position \(j\).
+The same conclusion holds for any independent product of such
+blocks by taking independent couplings.
+\end{lemma}
+\begin{proof}
+By finite minimax it suffices, for any nonnegative weights
+\(w_j\) summing to one, to find a coupling with weighted mean
+mismatch at most \(\xi\). Order the positions by decreasing
+weight and couple the first \(l\), or all if fewer, with
+disagreement probability at most \(2^l\theta\), by the
+Walsh expansion of their marginal and maximal coupling.
+Continue sequentially, coupling the next conditional bit of
+\(X\) to a fresh fair bit of \(Y\) with minimum disagreement.
+The squared conditional disagreement is at most half the
+binary relative entropy from fair. Indeed the second derivative
+of that entropy with respect to the success probability is at
+least four. The chain rule and Jensen give
+\[
+       D(\mu\Vert\pi)={\mathbb E}_\mu\log W
+                 \le\log{\mathbb E}_\pi W^2\le\log D.
+\]
+Since \(\sum_{j>l} w_j^2\le 1/l\), Cauchy--Schwarz bounds
+the total expected weighted disagreement by
+\(2^l\theta+\sqrt{\log D/(2l)}\). Choose \(l\) and then
+\(\theta\) to obtain the claim.
+\end{proof}
+
+\paragraph{Applying the coupling to a finite family of masks.}
+Allow the row of each player to be an independent product of
+the blocks of Lemma~\ref{lem:private-coordinate-transfer},
+with additional finite private data of arbitrary conditional
+law. The address and bit choices have a fixed finite state
+space \(\mathcal B\). At each fixed state the player's
+chosen polynomial and coefficients must be determined without
+using its own private data. The state may be optimized after
+the data are sampled. There can also be finite external data
+conditioned on which the indicated independent laws hold.
+
+Realize each complete actual row as a function of its ideal
+fair signs and independent auxiliary signs in the same private
+row. To do this first approximate the conditional probabilities
+of the actual row given its ideal signs by dyadic probabilities
+and pass to the limit at the end. Keep all decisions, all
+information shown to other players, and all required or
+forbidden sets computed from the actual rows. Only evaluate
+a player's own chosen polynomial on its ideal signs. This is
+the setting of Theorem~\ref{thm:degree-aggregate}. In every
+row resampling replace the auxiliary signs along with the
+ideal signs. Thus the two-tuple laws in
+Theorem~\ref{thm:binary-pair} are preserved in the limit.
+The dyadic approximation is valid because all expectations
+are finite sums of bounded terms and the additional signs are
+used only to generate the actual data.
+
+At any fixed state and player, the expected absolute score
+change in the limiting coupling is at most \(2Ar\xi\).
+Condition on all other players' data. Each selected monomial
+can change only on a mismatch in one of at most \(r\) selected
+positions, and each such mismatch has probability at most
+\(\xi\). Summing over the finite state space and players bounds
+the expected maximum total error by
+\[
+                        2Ar\xi\,|I|\,|\mathcal B|.
+\]
+Thus any desired additive accuracy is available by choosing the
+coupling precision after the finite state space. This order
+allows \(D\) to depend on the earlier choices while keeping
+the information constants independent of \(D\). The number
+of positions and the number of independent blocks can be
+chosen later.
+
+For example, if each physical sign is a signed monomial of degree
+at most two and the two selected signs always correspond to
+distinct nonempty monomials, a successful prediction indicator
+minus \(1/4\) is a sum of three signed nonconstant monomials
+with coefficients of absolute value \(1/4\). The degree is at
+most four. A common auxiliary sign multiplying an entire second
+interval is allowed, provided the two formal monomials remain
+distinct. Identified positions must be accounted for before
+checking this condition.

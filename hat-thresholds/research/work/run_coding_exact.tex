@@ -1,0 +1,54 @@
+% Requires amsmath, amssymb, amsthm and a lemma environment.
+\section{Exact information bound with one observer}
+
+Let \({\cal W}\) be a family of \(D\) possible requests, and
+let a state be said to block a request according to any fixed
+relation. Define
+\[
+      B_0=\lceil \log_2(4D)\rceil,\qquad
+      t=3+\left\lceil 2\log_{4/3}(B_0+1)\right\rceil .
+\]
+Suppose that every set of at most \(t\) requests can be
+blocked by a single state. Give each state \(b\) a test
+\(Z_b\) predicting two distinct positions of one finite
+independent fair row \(R\). A constant zero test is also allowed.
+
+\begin{lemma}\label{lem:exact-observer}
+Under these assumptions
+\[
+   \Pr\{\exists A\in{\cal W}\ \forall b\text{ blocking }A,\
+                       Z_b(R)=1\}\le 1/4 .
+\]
+\end{lemma}
+\begin{proof}
+Call the displayed event \(E\) and suppose \(\Pr(E)>1/4\).
+Choose one witness for each row in \(E\), and let \(F\) be
+the largest witness class. Then \(\Pr(F)>1/(4D)\).
+At most \(B_0\) individual bits are fixed throughout \(F\).
+Any test succeeding throughout \(F\) specifies the fixed
+values on two of these positions, leaving at most \(B_0^2\)
+distinct candidate cylinders.
+
+Among distinct candidates at most one can have conditional
+probability greater than \(3/4\) given \(E\). Otherwise their
+intersection has probability greater than
+\(\Pr(E)/2>1/8\), whereas distinct two-position cylinders
+intersect in mass at most \(1/8\). If there is such a
+candidate, choose a row in \(E\) outside it, possible since
+its probability is \(1/4\). Also choose \(t-2\) independent
+rows conditional on \(E\). With positive probability no other
+candidate contains them all, by \(B_0^2(3/4)^{t-2}<1\).
+
+Block the witness of \(F\) and the witnesses of all these
+rows simultaneously. The resulting test must succeed on
+\(F\) and on all the rows chosen, which is impossible.
+\end{proof}
+
+For example the states may consist of many lists, with a
+request prescribing at most \(L\) elements that must occur
+on each list. It suffices that each list can hold \(tL\)
+elements, by taking coordinatewise unions. Even when there
+are polynomially many lists on an alphabet of size \(d\),
+the bound on \(t\) is \(O(\log d)\). The lemma applies after
+fixing other rows, provided the tests use only those other
+rows and the state in choosing positions and predictions.

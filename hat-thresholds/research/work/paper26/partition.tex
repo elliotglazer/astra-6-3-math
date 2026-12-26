@@ -1,0 +1,129 @@
+\section{Selecting labels by a partition argument}\label{part:section}
+
+\subsection{The partition relation}
+
+For an infinite cardinal \(\mu\) set \(\beth_0(\mu)=\mu\) and
+\(\beth_{j+1}(\mu)=2^{\beth_j(\mu)}\). Write \([X]^n\) for the
+set of \(n\)-element subsets of \(X\). We use the elementary
+cardinal identity $\kappa\cdot\kappa=\kappa$ for infinite
+$\kappa$. Order pairs first by the larger coordinate and then
+lexicographically. By induction on the infinite cardinal every
+proper initial segment of this order has size below $\kappa$,
+so its order type is at most $\kappa$. The diagonal gives the
+reverse inequality. In particular finite products and exponent
+laws used below hold by counting functions on Cartesian products.
+
+\begin{lemma}[Erd\H{o}s--Rado]\label{part:er}
+For every positive integer \(n\) and infinite cardinal \(\mu\),
+\[
+   \beth_{n-1}(\mu)^+\longrightarrow(\mu^+)^n_\mu .
+\]
+Thus every coloring of the \(n\)-element subsets of the cardinal
+on the left with at most \(\mu\) colors is constant on the
+\(n\)-element subsets of some set of size \(\mu^+\).
+\end{lemma}
+
+\begin{proof}
+For \(n=1\) this follows by counting. Assume the result for \(n\),
+put \(\kappa=\beth_{n-1}(\mu)\) and \(\Lambda=(2^\kappa)^+\),
+and fix \(c:[\Lambda]^{n+1}\to\mu\).
+
+Build a tree of nonempty subsets of \(\Lambda\) on levels
+\(\alpha<\kappa^+\), starting with \(\Lambda\). At each node \(A\)
+select \(v=\min A\). Let \(P\) consist of \(v\) and the points
+selected at its ancestors. The children of \(A\) are the nonempty
+classes in \(A\setminus\{v\}\) cut out by equality of the maps
+\[
+       [P]^n\longrightarrow\mu,\qquad s\longmapsto c(s\cup\{x\})
+       \qquad (x\in A\setminus\{v\}).
+\]
+At limit levels take the nonempty intersections along branches.
+Since \(|P|\le\kappa\), each node has at most
+\(\mu^\kappa\le 2^\kappa\) children. Numbering the children at each
+node, the sequence of choices leading to a node on level \(\alpha\)
+determines it uniquely. Hence each level has size at most
+\((2^\kappa)^{|\alpha|}\le 2^\kappa\), and the whole tree has size
+at most \(2^\kappa\).
+
+Choose \(x\in\Lambda\) never selected. It belongs to a unique node
+on each level. Their selected points form a strictly increasing
+sequence of length \(\kappa^+\) below \(x\). For any \(n\)-set \(s\)
+of these points and any later point \(y\) of the sequence,
+\[
+                        c(s\cup\{y\})=c(s\cup\{x\}),
+\]
+since \(y\) and \(x\) lie in the same child at the step selecting
+\(\max s\). Apply the induction hypothesis to
+\(s\mapsto c(s\cup\{x\})\) on the sequence. The resulting set
+of size \(\mu^+\) is homogeneous for \(c\).
+\end{proof}
+
+\subsection{Intersections of elementary submodels}
+
+\begin{lemma}\label{part:labels}
+Let \(I=\{1,\ldots,d\}\) with \(d\ge1\) finite and
+\(\lambda=\beth_{d-1}(\aleph_0)^+\). Fix a sufficiently large
+regular \(\Theta>\lambda\) and countably many parameters in
+\(H(\Theta)\). There are labels
+\(\alpha_1<\cdots<\alpha_d<\lambda\) and elementary submodels
+\(M_J\) of \(H(\Theta)\), for \(J\subseteq I\), containing all
+the parameters. We have \(M_I=H(\Theta)\), the other models are
+countable, and
+\begin{equation}\label{part:tags}
+ M_J\cap M_K=M_{J\cap K},\qquad
+ \alpha_i\in M_J\ \Longleftrightarrow\ i\in J,\qquad
+ M_\varnothing\cap\lambda\subseteq\alpha_1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each existential formula choose a function on \(H(\Theta)\)
+selecting a witness whenever one exists. Every set closed under
+these functions is elementary, by induction on formulas. For each
+\(u\in[\lambda]^{d-1}\) close its entries and the parameters under
+the same functions to obtain \(L_u\). This takes countably many
+rounds of countably many finitary operations, so we can fix
+enumerations \(e_u:\omega\to L_u\).
+
+Choose an increasing sequence of labels of length \(\lambda\) so
+that each label \(\xi\) exceeds \(\sup(L_u\cap\lambda)\) for
+every \(u\) of earlier labels. At each step there are fewer than
+\(\lambda\) such tuples. Here \(\lambda=\nu^+\) is regular since
+a union of at most \(\nu\) bounded subsets of \(\lambda\) has
+size at most \(\nu\).
+
+For a \(d\)-tuple \(a\) of sequence labels in increasing order
+write \(a-i\) for the tuple omitting entry \(i\). Color \(a\)
+by the first applicable rule below, breaking ties in a fixed way.
+\begin{enumerate}
+\item Record \((1,i,p)\) if \(e_{a-i}(p)=a_i\).
+\item Record \((2,p_1,\ldots,p_d)\) if all \(e_{a-i}(p_i)\)
+      equal the same ordinal in \([a_1,\lambda)\).
+\item Give \(a\) the good color.
+\end{enumerate}
+There are only countably many colors. By Lemma~\ref{part:er}
+we can take two successive blocks of \(d\) labels from a homogeneous
+set. The first rule cannot apply throughout. Omitting the \(i\)-th
+or the \((i+1)\)-st of the first \(d+1\) labels varies only entry
+\(i\), leaving \(e_{a-i}(p)\) fixed. For the second rule pass
+from the first block to the second by replacing entries from right
+to left. At the change of entry \(i\), the value \(e_{a-i}(p_i)\)
+is unchanged, so the common ordinal stays fixed throughout. In the
+first block it lies below the first label of the second block by
+our choice of sequence. In the second block it must be at least
+that label.
+
+Thus a good tuple \(a=(\alpha_1,\ldots,\alpha_d)\) exists. Put
+\(M_J=\bigcap_{i\notin J}L_{a-i}\), taking the empty intersection
+inside \(H(\Theta)\). The intersections are closed under the same
+witness functions. The two excluded colors give the label and
+ordinal assertions in \eqref{part:tags}, and the intersection
+identity follows from the definition.
+\end{proof}
+
+Each \(M_J\) is closed under forming finite tuples and evaluating
+functions it contains on arguments it contains, by elementarity.
+Also, if a countable set \(B\) belongs to \(M_J\), then
+\(B\subseteq M_J\). Indeed, for \(B\ne\varnothing\) an enumeration
+of \(B\) by \(\omega\) belongs to \(M_J\) by elementarity, and
+every natural number belongs to \(M_J\).

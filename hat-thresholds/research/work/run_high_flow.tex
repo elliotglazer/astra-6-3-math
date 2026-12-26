@@ -1,0 +1,224 @@
+\section{The cost of a heavily requested resource}\label{sec:heavy-flow}
+
+We prove (H). Two copies of the same first sign may refer
+to different resources. Use the setup of Section~\ref{sec:coding-interface}.
+The resources with an open observer keep their provisional
+states. Every editable bucket has $l_B$ even and at least
+$\gamma p d$. Assume for some $\lambda>0$
+\[
+                  |W_B\cap W_{B'}|\ge\lambda d
+                      \qquad (B\ne B')
+\]
+for editable buckets of closed resources. A common label
+has different flags in those buckets. Keep $p,\gamma,\lambda,
+k,L$ fixed as $d$ increases. The lists of editable addresses
+and their membership in buckets are independent of $z$ and
+the closed resources' random flags. The signs assigned at closed
+resources before the menu operations are independent fair signs
+or complementary pairs as above, conditional on the gates, $z$,
+the open resources and the original base rows. Thus one can
+expose the open probes \emph{before} drawing the closed resources'
+basal signs. The auxiliary factors $\xi$ used in proving (L)
+are never supplied individually to a probe.
+
+Allow two kinds of closed buckets. Write $h=|M(B)|$ and
+$D_h=\lceil h/2\rceil$.
+\begin{enumerate}
+\item At the first kind, one value of $z$ favors $B$. Then the
+reference shift removes $D_h$ grants from the balanced basal
+list and there are no further promotions there. At the other
+value of $z$ the shift adds $D_h$ grants, with further
+promotions permitted. At one chosen closed resource the preferred
+parity may be flipped. It changes the local table and the quota
+rules at that resource, and leaves the noneditable flags fixed.
+After the flip one may refill any other bucket at that resource
+to its new quota.
+\item At the second kind there is no reference shift. At one
+chosen closed resource, favoring the parity of a specified
+second-kind bucket permits $h$ fewer grants than the balanced
+count at this bucket.
+\end{enumerate}
+At every heavy resource we may freely specify the editable flags
+subject to the applicable lower quotas on the number of grants
+in each bucket. In particular $l_B/2+L$ grants suffice at
+ordinary buckets, also after a flip. We may enlarge $L$ by
+a fixed factor here. The state retains only the local table
+and actual flags. One changed resource costs at most $h$
+on its observers, including all its buckets together.
+
+\begin{lemma}\label{lem:heavy-flow}
+Under these assumptions for any fixed $\rho>0$ and any
+$\eta'>0$, (H) holds for all sufficiently large $d$.
+\end{lemma}
+
+\begin{proof}
+In the comparison at light resources keep the reference flags.
+Repeated appearances of a flag in one probe give one
+requirement, or make it impossible if inconsistent.
+
+\checkpt{Preparing the probes}
+Condition on gates, base rows and full data at all
+resources that contain an open label. Freeze the resulting
+templates at all open actors. Substitute every known sign,
+including all private fallback signs at those actors. Discard
+constant probes from the comparison and those made impossible
+by these substitutions. Each remaining probe asks for one or two
+specified values of as yet unseen flags of closed resources.
+At a fixed actor these distinct flags are independent fair bits
+before the reference shifts, even if one is not editable.
+The probes and the heavy resources are now known without $z$.
+There are at most $2/\rho$ heavy resources.
+If none is heavy, (H) follows without any action.
+
+Call a probe \emph{pure at $B$} if at this point it asks just
+for a grant at one editable flag of $B$. Let $u_B$ count such
+probes. Write $n_H$ for the number of probes meeting heavy
+editable flags, so that $n_H\ge\rho d$ when the heavy set is
+nonempty. For a small constant $\delta>0$ distinguish the case
+in which some heavy bucket $B_*$ satisfies both
+\[
+        l_{B_*}-u_{B_*}\le\delta d,\qquad
+        n_H-u_{B_*}\le\delta d .                         \tag{H1}
+\]
+We require $\delta<\min(\lambda/4,\rho/4,\gamma p/8)$.
+There is at most one such bucket since pure probes are disjoint
+between buckets and two label sets intersect in at least
+$\lambda d$ positions. If (H1) holds, the only heavy resource
+is $M(B_*)$. Another heavy resource would have at least
+$\rho d$ probes other than the pure ones at $B_*$. This case,
+including the choice of $B_*$, is independent of $z$.
+
+\checkpt{When (H1) fails}
+First fix $z$ and work with the unshifted basal flags throughout
+the closed resources. At light flags also use the unshifted values
+temporarily. The expected number of individual queried flags affected
+by any reference shift is $O_{L,\gamma,p}(1)$, since each fixed
+entry is affected with probability at most $2L/(\gamma p d)$.
+This count bounds the cost of returning to the shifted values
+in both sides of the comparison, uniformly over all the new
+heavy choices. A linear saving will absorb this cost.
+
+Among the $n_H$ probes substitute all basal flags other than
+editable heavy ones. Remove those already impossible. Of the
+remaining probes, let $s_B$ be the number asking for a single
+positive flag at $B$, let $e$ count probes asking for two
+positive flags at heavy buckets, and let $n_-$ count the
+remainder, which require at least one denial. Two positive
+flags use distinct buckets since each probe is at a single
+label. Put $s=\sum_B s_B$. Let $H_{\rm base}$ be the
+number of hits among the $n_H$ probes at the unshifted
+basal values. For every fixed $\zeta>0$ the following
+hold except with probability $\exp(-\Omega_\zeta(d))$,
+uniformly in the conditioned data, for large $d$:
+\begin{align}
+ H_{\rm base}&\ge s/2+e/4+n_-/4-\zeta d,                   \tag{H2}\\
+ s+e+n_-&\ge \rho d/2-\zeta d,                             \tag{H3}\\
+ s_B&\le (l_B+u_B)/2+\zeta d.                              \tag{H4}
+\end{align}
+In (H4) one needs only buckets touched by a probe.
+Moreover, for each such $B$ with $n_H-u_B>\delta d$,
+\[
+        s-u_B+e+n_-\ge\delta d/2-\zeta d .                \tag{H5}
+\]
+
+Indeed each originally counted probe survives with probability
+at least $1/2$, as it needs at most one substitution at this
+step. Each nonpure probe that can become a single positive at
+$B$ does so with probability $1/2$. The originally pure probes
+persist. These give the expectations for (H3)--(H5). Given
+the substitutions, (H2) has the stated lower bound in mean by
+independence of distinct flags at a fixed actor. In each case
+the indicators use independent fair bits or their complements,
+each such bit appearing in at most two probes and each probe
+using at most two bits. The dependence graph has degree at
+most two. Split into three independent subfamilies and apply
+the bounded independent sum tail estimate to each. A union
+bound over at most $2d$ touched buckets suffices. No count of
+all possible programs enters the error.
+
+\checkpt{Assigning denials}
+Give each heavy bucket $B$ capacity $l_B/2-L$ for denials.
+Match each all-positive probe to one of its buckets, up to
+these capacities, maximizing the number matched. Deny its
+entry at that bucket. Grant all other entries. No flag used
+by one probe is used by another, since it belongs to a specified
+label. Thus a probe requiring a denial does not hit.
+By the deficiency form of Hall's theorem, the number of
+hits after the change is
+\[
+     \max_{\mathcal S}
+     \left\{\sum_{B\in\mathcal S}s_B+e_{\mathcal S}
+           -\sum_{B\in\mathcal S}(l_B/2-L)\right\},        \tag{H6}
+\]
+where $e_{\mathcal S}$ counts two-positive probes having both
+ends in $\mathcal S$. Indeed a worst obstruction can include
+all probes supported on its bucket set. The empty set is
+allowed and we can omit buckets unused by the probes.
+
+Let $s_{\mathcal S}=\sum_{B\in\mathcal S}s_B$ and
+$R_{\mathcal S}=\sum_{B\in\mathcal S}l_B-s_{\mathcal S}
+-2e_{\mathcal S}$. The latter counts entries not used by
+positive probes fully supported in $\mathcal S$ and is
+nonnegative. By (H2) the saving over the expression for
+$\mathcal S$ in (H6) is at least
+\[
+     (s-s_{\mathcal S})/2+e/4+n_-/4+R_{\mathcal S}/2
+                           -\zeta d-L|\mathcal S| .       \tag{H7}
+\]
+A maximizing set has bounded size. In fact each of its
+buckets costs at least $\gamma p d/3$ and there are at most
+$d$ probes. We now get a linear saving in all cases.
+\begin{itemize}
+\item For the empty set use (H3).
+\item For at least two buckets take two of them. Every
+common label accounts for an unused entry in $R_{\mathcal S}$
+or a two-positive probe. Different labels give different
+witnesses. Hence $R_{\mathcal S}+e\ge\lambda d$.
+\item For $\mathcal S=\{B\}$ and $l_B-u_B>\delta d/4$,
+(H4) gives $R_{\mathcal S}\ge\delta d/8-\zeta d$.
+Otherwise $n_H-u_B>\delta d$ by failure of (H1), and
+$s_B-u_B\le l_B-u_B\le\delta d/4$. Thus (H5) gives
+$s-s_B+e+n_-\ge\delta d/4-\zeta d$.
+\end{itemize}
+Choosing $\zeta<\delta/100$, the saving absorbs the observer
+cost at most $2k/\rho$, the expected shift cost and the
+exceptional probability times $2d$. This gives a nonpositive
+conditional upper bound in (H) for $d$ large. The edits just
+described work regardless of the provisional selectors.
+
+\checkpt{When (H1) holds}
+Here use the reference flags without passing to the basal
+experiment. Write $h=|M(B_*)|$. There are at least
+$l_{B_*}/2-D_h-\delta d$ granted pure probes at $B_*$.
+If we elect to edit the single heavy resource, we may meet
+any new quota in each other bucket by promoting unqueried
+entries. In fact at most $\delta d$ probes use the other
+buckets, leaving more than enough unqueried denials. We take
+no action at any other resource.
+
+If $B_*$ is of the second kind, favor it and deny exactly
+$h$ of its granted pure probes. This meets the relaxed
+quota and saves $h$, paying for all observers.
+
+Suppose $B_*$ is of the first kind. When $z$ does not favor
+it, switch the parity table, and deny $2D_h$ of its granted
+pure probes. The reference count $l_{B_*}/2+D_h$ becomes
+$l_{B_*}/2-D_h$, and the saving $2D_h$ again pays for all
+observers. When $z$ favors it already, leave the entire
+resource unchanged. Its own provisional flags at $B_*$
+are the reference flags. At other buckets, regardless of
+the selectors, an additional hit requires one of the two
+provisional menus to promote a queried flag. At most
+$2\delta d$ queried entries are relevant. Given the
+reference vectors, each such entry is promoted by either
+menu with probability at most $6L/(\gamma p d)$ in total.
+This gives the conditional upper bound $12\delta L/(\gamma p)$.
+Choosing $\delta$ sufficiently small after $\rho$ proves (H).
+\end{proof}
+
+\noindent
+The two uses of the hidden bit are distinct. It cancels the
+linear bias in the initial reference score and allows a
+change in a saturated resource to save twice the shift.
+A bound on the expected observer score conditional on
+saturation would be unjustified.

@@ -1,0 +1,422 @@
+% Requires amsmath, amssymb and an existing theorem environment.
+% The only probabilistic inputs are Bernstein's inequality and the
+% symmetric Lovasz local lemma. No external lemma labels are required.
+\section{Two common columns with repeated labels}
+\label{sec:common-column-roles}
+
+In a publicly ordered list of seats each tag is empty or carries
+one label with a bit common to all occurrences of that label.
+Fix a public order on the labels. Let $S$ consist of the unique
+occurrences and $F$ of all other seats. Write $s=|S|$, $f=|F|$
+and let $e$ count distinct labels occurring at least twice.
+At seat $v$ use only the other seats to choose two bits $u_v,t_v$.
+Every $F$ seat is eligible. An $S$ seat with label $i$ is eligible
+if $u_v$ equals the bit $\xi_i$ of that label.
+
+\begin{theorem}\label{thm:common-column-roles}
+One rule works simultaneously for all lists and pairs of successful
+parities $\tau_0,\tau_1$. Crediting an eligible seat when
+$t_v=\tau_{u_v}$ gives at least
+\[
+                f/2-8\quad\text{on }F,\qquad
+                s/4-e/8-3/2\quad\text{on }S .
+\]
+In particular with $n=f+s$ seats and $U=s+e$ distinct labels the
+total is at least $n/2-U/4+e/8-10$.
+\end{theorem}
+
+\begin{proof}
+Give a singleton weight four. In each repeated label give weight
+one to the first two occurrences, called its markers. All other
+seats have weight zero. Call a repeated label pure if it occurs
+twice and heavy if it occurs at least three times.
+Cut the list just after the first seat where the cumulative weight
+reaches or exceeds half the total. Take the left side empty for a
+zero total. Number the left and right sides $0,1$.
+
+\paragraph{The rule.}
+At $v$ temporarily insert a new singleton in the hole. Perform the
+cut and put
+\[
+        u_v=r_v\oplus\bigoplus_{i\text{ visible}}\xi_i ,
+\]
+where $r_v$ is the side of the hole and the XOR uses each distinct
+visible label once. A repeated label crosses a cut if its two
+markers are on opposite sides. Using the temporary cut, order the
+visible seats in the following five groups, always omitting the hole.
+\begin{enumerate}
+\item Singletons on side $r_v$, sorted by bit and then label.
+\item The marker on side $r_v$ of each crossing pure label, in
+label order.
+\item For crossing heavy labels, use the first marker if $r_v=0$
+and all occurrences after the first if $r_v=1$. Order by label,
+breaking ties by seat.
+\item For labels with both markers on side $r_v$, those two markers,
+ordered by label and then seat.
+\item All remaining seats in seat order.
+\end{enumerate}
+Write $I_{-v}$ for the inversion count of this list relative to
+seat order. Use $t_v=v+I_{-v}\pmod2$, with one-based indices.
+
+Whenever the visible lists for certain actors are their deletions
+from one fixed list, $t_v=I+j_v\pmod2$, where $I$ is its inversion
+count and $j_v$ the rank of $v$. Indeed the sign of the permutation
+minor differs by $(-1)^{v+j_v}$. Thus the values alternate over
+consecutive ranks and still alternate after removing consecutive
+pairs. Also if the visible lists for two seats agree up to putting
+the surviving one in the same slot, their two values are opposite.
+These lists are deletions from one list with the two seats adjacent.
+
+\paragraph{The full profile.}
+Let $M=2s+e$ be half the true weight, $W_v$ the weight strictly
+before $v$, and $c_j$ the first seat reaching weight $j$. Use
+$c_j=0$ for $j\le0$ and $c_j=n$ for $j>2M$. We compare with the
+three cuts
+\[
+                  c_-=c_{M-1},\qquad c=c_M,\qquad c_+=c_{M+2}.
+\]
+A reference list for a given cut and side is the ordering above
+applied to the full profile using that cut and side.
+
+Let $p$ be the XOR of all present label bits without repetition.
+Every $F$ actor uses $u_v=r_v\oplus p$. An $S$ actor leaves the cut
+unchanged, so it is eligible precisely when on side $p$ at $c$.
+Its visible list is its deletion from the corresponding reference
+list. Each side has weight at least $M-3$. Subtracting the entire
+repeated weight $2e$ leaves at least $s/2-e/4-3/4$ singletons on
+the eligible side. Each bit class is consecutive in sorting group
+one and therefore alternates. This proves the estimate for $S$.
+
+For $F$, every alternating group on one side loses at most $1/2$
+relative to half its size, and opposite pairs on one side lose
+nothing.
+
+\paragraph{Pure labels.}
+For markers $v<w$ either actor's temporary operation increases
+both their weights by three and the half-total by three.
+If $v\le c<w$ the cut stays at $c$. On either side the promoted
+mate is on the other side and stays in group five. Hence each
+actor deletes itself from its reference list at $c$. These two
+groups of crossing markers cost at most one in total.
+If $w\le c$ both actors are temporarily left, and if $W_v\ge M+3$
+both are right. In either case the surviving singleton occupies
+the same slot in both lists, giving opposite parities. Put aside
+the remaining pairs, with $M\le W_v\le M+2$.
+
+\paragraph{Heavy labels.}
+Write $v<w<x$ for their first three occurrences. For a hole at
+$v$ or $w$ the temporary weights gain three at the hole and one
+at $x$, raising the half-total by two.
+\begin{itemize}
+\item If $w\le c_-$ the two provisional cuts agree and include
+both markers on the left. Indeed neither cumulative weight can
+reach $M+2$ before $w$, and from $w$ on they coincide.
+If $v>c_+$ both cuts equal $c_+$ with both markers on the right.
+In both cases the surviving marker occupies the same slot in the
+two visible lists. It is the first marker of the remaining label
+with second marker at $x$. Thus the two parities are opposite.
+\item If $v\le c_-<w$, the first actor uses the left side at
+$c_-$. This follows from the gain of three between $v$ and $w$.
+All later occurrences remain in group five on that side. The
+visible list is precisely the deletion of $v$ from the left
+reference list at $c_-$. All such first markers alternate.
+\item If $v\le c_+<w$, each actor after the first uses the right
+side at $c_+$. At multiplicity at least four, the visible list
+deletes the actor from group three of the right reference list
+at $c_+$. At multiplicity three either deletion puts the surviving
+right occurrence in the same slot of group two, giving opposite
+parities. Omitting all these consecutive pairs in group three
+preserves alternation there.
+\end{itemize}
+The two crossing calculations concern distinct actors and cost
+at most one in total. Every heavy marker still unaccounted for
+lies in $(c_-,c_+]$, so its prefix weight is in $[M-1,M+1]$.
+
+\paragraph{Weight-zero seats.}
+A hole at such a seat increases only that seat's weight, by four.
+If $W_v\ge M+2$, the side is right at $c_+$. Those belonging to a
+label crossing $c_+$ were counted in group three. The others are
+deletions from the right reference list at $c_+$. Removing a later
+occurrence of an internal label does not change the placement of
+its two markers. These actors form a terminal segment of group five.
+
+For $W_v\le M-2$ the side is left and the visible positive-weight
+seats on it are precisely those through $c_{M-2}$. This includes
+equality, when the temporary cut can be at the hole itself.
+Both markers of any label at the hole precede it and are on this
+side. The visible lists are deletions from the left reference list
+at $c_{M-2}$, and these actors form an initial segment of group five.
+
+For each remaining value $W_v\in\{M-1,M,M+1\}$ the provisional
+cut is at the hole. The seats of a fixed such weight lie in one
+gap between positive-weight seats, allowing an end gap. The same
+markers and singletons are selected throughout, and any label at
+the hole has both markers before the gap. These actors therefore
+alternate within the gap. The zero-weight groups not counted
+earlier cost at most $5/2$.
+
+Finally the prefix weights of distinct markers are distinct
+integers. Charge at most one for each pure pair left aside, at
+its first marker's prefix weight in $[M,M+2]$. Charge $1/2$ for
+each remaining heavy marker at its own prefix weight in
+$[M-1,M+1]$. The two charges cannot use the same integer, so their
+sum is at most $7/2$. The total loss on $F$ is at most
+$1+1+5/2+7/2=8$.
+\end{proof}
+
+\section{An imbalance switch for large matchings}
+\label{sec:large-matching-switch}
+
+Ordinary guesses can compensate for a block with many more discarded
+actors than free survivors. We make only a sparse change to the base
+rule. Its frequency increases with the apparent number of missing
+labels. This pays for simultaneous rounding even at the start of the
+transition.
+
+\paragraph{Data.}
+Let $d=4q+2$ tend to infinity, with $m$ fixed. After the two pivots
+and a fixed preliminary removal of $a$ actors covering $2a+r$ labels,
+there are
+\[
+ N=4q+m-a,\qquad D=4q-2a-r,\qquad Q=q+m
+\]
+actors, label places and required points, respectively, with $r\ge a$.
+This inequality holds when every preliminary removal covers at least
+three new labels.
+Each actor carries at most two labels. A label has the same bit at
+every occurrence. A graph is this finite list of tags and bits.
+Partition the seats in order into $g_0\ge2$ fixed consecutive blocks.
+Constant factors may depend on the fixed parameters.
+
+Greedily discard an actor when both its labels are still uncovered,
+marking them covered. Use seat order throughout. Write $b_A$ for
+the number discarded from block $A$. Among its survivors let $s_A$
+count actors with a globally unique residual label and $f_A$ all
+others. These three classes will be denoted by $B_A,S_A,F_A$.
+Write $b,s,f$ for the totals. Let $h$ count missing labels and $c$
+count repeated \emph{residual} labels. Thus
+\[
+ s=D-2b-h-c,\qquad f-b=m+a+r+h+c=:\ell,\qquad
+ \frac f2+\frac s4=Q-\frac m2+\frac{r+h+c}4 .
+\]
+A label is private if its actor is its only carrier before the greedy
+scan. Let $a_{-J}$ be the number of actors outside block $J$ carrying
+two private labels. All such actors are discarded. Every actor in
+$S_A$ has exactly one private label and every actor in $F_A$ has
+none. Indeed a covered label on a survivor also occurs on a discarded
+actor.
+
+Fix an integer threshold $C$ and positive constants $C_0,\lambda,\rho$.
+Write
+\[
+ \begin{gathered}
+  j=b+h,\quad x=\min(h,j-C+1),\quad z=\log d,\quad L=z^3,\\
+  T=d/z^5,\quad t=T/(4g_0),\quad R=z^{10},\quad H=z^{24}.
+ \end{gathered}
+\]
+A seat calculates the apparent $j,x$ by replacing its own tag with
+a blank. The case $j=C-1$ joins two regimes. Here every $F$ seat
+must keep its previous action.
+
+Suppose a legal base strategy comes with at most $d^{C_0}$ credited
+score vectors $(Y_v)_v\in[0,1]^N$ at each graph. On every deal at
+least one of these vectors lower bounds all actual scores, seat by
+seat. The choice may depend on the deal. Write $Y=\sum_vY_v$ and
+\[
+ E=\sum_A\left[
+  \left(\frac{f_A}2-\sum_{v\in F_A}Y_v\right)_+
+  +\left(\frac{s_A}4-\sum_{v\in S_A}Y_v\right)_+
+ \right].
+\]
+At $j=C-1$ one may replace the sum of the $F_A$ deficits by
+$(f/2-Y_F)_+$, where $F=\bigcup_A F_A$. In this case a single
+lower bound $Y_F$ on the total over $F$ suffices in the credited
+vector, using $Y=Y_F+\sum_{v\notin F}Y_v$.
+
+\begin{theorem}\label{thm:large-matching-switch}
+Consider a family of graphs with $j\ge C-1$. When $r+h+c\le H/2$,
+suppose $a_{-J}\ge\rho d$ for every $J$, and at most
+$\rho d/2$ discarded actors fail to carry two private labels.
+Assume all the indicated credited vectors on the family satisfy
+\begin{align}
+ E&\le C_0 L\min(L,x+1)+(r+h+c)/8,                        \tag{I1}\\
+ Y&\ge Q+\lambda L\qquad
+ \text{if }r+h+c\le H/2\text{ and }\max_A(b_A-f_A)\le T . \tag{I2}
+\end{align}
+There is a legal rule, using only the base strategy and ordinary
+two-bit guesses, that scores at least $Q+\lambda L-O((\log d)^2)$
+on this family. It changes no action on a line with apparent $j<C$.
+In particular it preserves all $F$ actions at $j=C-1$ and all actions
+at $j<C-1$. The resulting rule still has only polynomially many
+credited vectors per graph. On the family each vector changes on
+at most $O(LR^2)$ seats from the corresponding base vector.
+\end{theorem}
+
+\paragraph{Sources of the hypotheses.}
+For instance let $C\ge2\beta d$ and choose $\rho\le\beta/2$.
+When $r+h+c\le H/2$, the condition $j\ge C-1$ gives $b\ge\beta d$.
+If the blocks have size at most $\beta d/8$ and at most
+$\rho d/2$ distinct labels repeat in the initial graph, then
+$a_{-J}\ge\beta d/2$. Indeed every discarded actor failing to carry
+two private labels uses a repeated label, and all discarded tags
+are disjoint.
+
+For (I1) it suffices to have the separate common-column estimates
+on $F_A,S_A$, with total debit $c/8+O(1)$, before at most
+$O(L\min(L,x+1))$ overrides. Apply
+Theorem~\ref{thm:common-column-roles} within each block. In its role calculation
+treat residual labels also occurring in another block as blanks.
+This leaves the correct $S_A$, and each repeated label confined to
+one block costs $1/8$ on the singleton estimate. The columns themselves
+still use the common covered center and the full completed word.
+At $j=C-1$ one needs only a global estimate on $F$ from the other
+regime.
+
+\begin{proof}
+Write $\Delta_J=f_J-b_J$. For any actor deleting its tag and
+inserting a blank perturbs each $\Delta_J$ by at most eight.
+Indeed the covered sets in the two greedy scans have symmetric
+difference at most two at every prefix. At the changed seat this
+is immediate. A later edge selected by just one scan has at least
+one endpoint already in the symmetric difference, so cannot
+increase its size. Consequently the discarded counts in a prefix
+differ by at most one, and in any block by at most two.
+The globally unique residual labels are the initially private
+labels outside the final covered set. At most two labels change
+initial privacy, and at most two change coverage. Thus the
+$s_J$ change by at most four, proving the claim by
+$\Delta_J=|J|-2b_J-s_J$.
+
+At a survivor the greedy list is unchanged. Thus the apparent value
+of $x$ is $x$ on $F_A$ and $x+1$ on $S_A$. At a discarded actor
+carrying two private labels, the apparent count of discarded actors
+is $b-1$ and the missing count is $h+2$. Hence its apparent $x$
+lies in $[x+1,x+2]$. At any other discarded actor it is at least
+$x-1$ and at most $x+2$, by the prefix estimate. Also the apparent
+$j$ at \emph{any} actor is at most $j+1$. For the only remaining
+case of concern, a discarded actor with exactly one private label,
+the altered scan cannot have $b+1$ discards. Its final covered set
+omits that private label and has symmetric difference at most two
+from the original set.
+
+\paragraph{The switch.}
+For each block $J$ set
+\[
+ \begin{aligned}
+  \tau_J&=H\min\{1,\max\{0,2-\Delta_J/t\}\},\\
+  u_J(y)&=\min\{R,\max\{0,\min(y,H)-\tau_J\}\},\qquad
+  p_J(y)=A_0L\,u_J(y)^2/d ,
+ \end{aligned}
+\]
+where $A_0\ge1$ is a sufficiently large fixed constant. At a seat in
+block $A$ use probability $\sum_{J\ne A}p_J(x)$ of switching,
+with \emph{all} data evaluated on the visible graph. This is uniformly
+$o(1)$ and zero when the apparent $x\le0$. Upon switching, nominate
+a uniform word of $\mathbb F_2^2$ as the XOR of two fixed ordinary
+bits over all $N$ actors. Predict one's own two bits accordingly.
+This word is chosen once for the line. There are just four possible
+actual syndromes, irrespective of how many actors switch.
+
+Make these choices independently for each seat and graph with that
+seat omitted. A line not needed in a graph of the family may retain
+its base action. The credited vectors are specified before these
+random choices.
+
+\paragraph{The mean.}
+For a fixed graph, credited vector and actual ordinary syndrome,
+the switched lower bound is a sum of independent variables in
+$[0,1]$. Let $\mu$ be its mean. At a seat $v$ in block $A$ with
+apparent value $x_v$, use $P_v=\sum_{J\ne A}p_J(x_v)$ computed
+with the \emph{true} $\Delta_J$. The sum of absolute errors in
+this substitution is $O(A_0LRH/t)=o(1)$ by the perturbation bound.
+Put $P_*=\sum_Jp_J(x+2)$, so $0\le P_v\le P_*=o(1)$.
+The term at each seat in the mean is now
+\[
+             (1-P_*)Y_v+(P_*-P_v)Y_v+P_v/4.
+\]
+In the middle term use the separate lower bounds on $F_A,S_A$,
+losing at most $P_*E$ overall, and zero on $B_A$. At $j=C-1$
+the $P_v$ vanish on $F$, so its aggregate estimate suffices.
+On $S_A$ the $P_v$ terms cancel. For $B_A$ compare $P_v$ with
+$\sum_{J\ne A}p_J(x)$ and use the bounds on $x_v$.
+
+Write $p_J=p_J(x)$ and $p_J^\pm=p_J(x\pm1)$. Let $n_{-J}$ be
+the number of discarded actors outside $J$ with fewer than two
+private labels. Since $\sum_{A\ne J}(b_A-f_A)=\Delta_J-\ell$,
+the result is
+\begin{align*}
+ \mu\ \ge\ &(1-P_*)Y+P_*(f/2+s/4-E)-o(1)
+                          +\tfrac14\sum_J D_J ,\\
+ D_J={}&p_J(\Delta_J-\ell)+a_{-J}(p_J^+-p_J)
+                                -n_{-J}(p_J-p_J^-).
+                                                        \tag{I3}
+\end{align*}
+The last term accounts for all discarded actors whose deletion
+can change which later pairs are discarded.
+
+\paragraph{Simultaneous rounding.}
+Write $U_J=u_J(x+2)$. The variance of the switched sum is at most
+the sum of switch probabilities, hence at most
+$C_1 A_0L\sum_J U_J^2+o(1)$ for a fixed $C_1$.
+Bernstein's inequality gives a loss below the mean of at most
+\[
+               C_2\left(z+\sqrt{A_0Lz}\sum_J U_J\right)    \tag{I4}
+\]
+except with probability at most $d^{-B_0}$, where $B_0$ may
+be any fixed constant by choosing $C_2$ large enough independently
+of $A_0\ge1$. The total number switching is also $O(A_0LR^2)$ with
+the same failure bound. A line has only polynomially many completions
+to a graph, since the missing tag has size at most two and its
+label bits have boundedly many choices. Including the vector and
+the four ordinary syndromes leaves polynomial dependency degree.
+Choose $B_0$ above its exponent plus two. The symmetric local lemma
+gives all these bounds simultaneously. This use of randomness is
+only to choose a deterministic rule.
+
+\paragraph{Paying for rounding.}
+Write $K_x=C_0L\min(L,x+1)$. By (I1),
+\[
+ Y\ge f/2+s/4-E\ge Q-m/2+(r+h+c)/8-K_x .
+\]
+If $r+h+c>H/2$, even losing a point at every switched seat is
+harmless since $A_0LR^2=o(H)$. Assume henceforth $r+h+c\le H/2$.
+Then $x+2\le h+2<H$, and $r\ge a$ gives $\ell=o(t)$.
+Whenever $p_J>0$ one has $\Delta_J>t$, so the first term of
+$D_J$ is nonnegative.
+
+If $u_J(x)<R/2$, the function $p_J(y)$ is convex on $[x-1,x+1]$.
+Consequently
+\[
+ D_J\ge (\rho d/2)(p_J^+-p_J)\ge0 .
+\]
+When $u_J(x)>0$ the right side equals
+$\rho A_0L(2u_J(x)+1)/2$. This also holds at $u_J(x)=0$
+if $\tau_J=0$. Thus $D_J/8$ absorbs the corresponding summand
+of (I4) for $u_J(x)>0$, since $U_J\le u_J(x)+2$ and $z=o(L)$.
+For $u_J(x)=0$ the rounding cost is $O(z^2)$.
+When $u_J(x)\ge R/2$ the first term of $D_J$ is at least
+\[
+               A_0LR^2t/(8d)\gg A_0LR+L^2 ,
+\]
+whereas the negative term costs $O(A_0LR)$ by the unit-step
+difference of the clipped square. This absorbs the corresponding
+rounding cost and leaves a surplus much larger than $L^2$.
+
+If (I2) applies, $P_*(K_x+L+1)=o(1)$ so (I3) gives the result.
+Otherwise some block has $b_A-f_A>T$. Since
+$\sum_J\Delta_J=\ell\ge0$, some other block has
+$\Delta_J\ge T/(g_0-1)>3t$. This gives $\tau_J=0$. If $x\ge R/2$
+the preceding surplus pays for $K_x+\lambda L+m/2$. If $x<R/2$,
+we have $u_J(x)=x$ and
+\[
+                D_J/8\ge\rho A_0 L(2x+1)/16 .
+\]
+Take $A_0$ large relative to $C_0,\rho,\lambda$ to pay the same
+amount in this case, including $x=0$. This proves the claimed score.
+On any graph the final credited vector is given by the old one
+and the actual ordinary syndrome. This proves the last assertions.
+In the mixed case no random variable of the switching rule is used
+on $F$, so the proof applies unchanged with the aggregate entry
+$Y_F$. The resulting vector then retains that entry. Any separate
+guarantees for portions of $F$ remain valid as well.
+\end{proof}

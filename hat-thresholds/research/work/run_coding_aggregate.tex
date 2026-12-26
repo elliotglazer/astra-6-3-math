@@ -1,0 +1,346 @@
+% Requires work/run_coding_grid.tex and work/run_coding_variance.tex.
+\section{A relative information bound for arbitrarily overlapping groups}
+
+Let \(I\) be a finite set of players with independent finite fair
+binary rows \(R_i\). Let \({\cal M}\) be a finite indexed family
+of groups \(M\subseteq I\) of size at most \(k\). Each group
+has a state \(b_M\subseteq[d]\) with \(|b_M|\le\alpha d\).
+Each player \(i\) sees all rows except \(R_i\) and the states
+of precisely the groups containing \(i\). Based on this view
+the player chooses a centered test \(T_i\), either the constant
+zero or the indicator of correctly predicting two distinct bits
+of \(R_i\) minus \(1/4\). For every group let
+\(A_M(R)\subseteq[d]\), \(|A_M|\le\alpha d\), be required
+entries. They may depend arbitrarily on the rows, but are
+specified before the states are chosen.
+
+\begin{theorem}\label{thm:aggregate}
+Fix \(k\ge1\), \(0<\alpha<1\) and \(\epsilon>0\).
+For every sufficiently large \(d\) depending only on these
+three parameters, we have
+\[
+  \boxed{\quad
+  {\mathbb E}\min_{\substack{b_M\supseteq A_M(R)\\
+                              |b_M|\le\alpha d\ (\forall M)}}
+              \sum_{i\in I} T_i(b,R)
+       \le \epsilon\,{\mathbb E}\sum_{M\in{\cal M}} |A_M(R)|.
+  \quad}
+\]
+The number of players, the number of groups a player sees,
+the row lengths and the incidence probabilities are unrestricted.
+\end{theorem}
+
+The large address set matters. There is no requirement that
+the lists be nearly full. For example \(\alpha=1/20\) is allowed.
+The order of the moves also matters. This theorem by itself
+does not cover requirements that depend on the eventual states.
+
+\begin{proof}
+Write \(L=\lceil 2k/\epsilon\rceil\). Replace a required set
+of size greater than \(L\) by the empty set. We can restore
+every such requirement at the end by changing its state,
+at a cost of at most \(k\) per group. Thus it suffices to treat
+\(|A_M|\le L\) with bound \((\epsilon/2){\mathbb E}Q\),
+where \(Q\) counts the nonempty sets after this truncation.
+Write \(P={\mathbb E}Q\). Empty groups can be ignored.
+
+\paragraph{A single pair of thresholds for all groups.}
+Write \(E_M=\{A_M\ne\varnothing\}\). For \(S\subseteq M\) put
+\[
+       d_{M,S}=\Pr(E_M\mid R_{I\setminus(M\setminus S)}) .
+\]
+Choose \(a\) with \(k2^k/a\le\epsilon/8\) and consider
+disjoint open intervals
+\[
+    1=\theta_1>\rho_1\ge\theta_2>\rho_2
+             \ge\cdots\ge\theta_a>\rho_a>0.
+\]
+Each lower endpoint will be chosen sufficiently small after
+its upper endpoint is fixed. There is an interval \((\rho,\theta)\)
+for which
+\[
+   \sum_{M}\sum_{S\subseteq M}
+     \Pr(E_M\cap\{\rho<d_{M,S}<\theta\})\le 2^kP/a .
+\]
+Ignore the requirement at such an active group on that tuple
+when any of its conditional probabilities lies in the interval.
+Restoring all the ignored requirements costs at most
+\(\epsilon P/8\) in expectation.
+
+Use an index \(e=(M,S)\) for each \(S\subseteq M\).
+Call it active on
+\[
+       C_e=\{d_{M,S}\ge\theta\}\cap
+              \bigcap_{U\subsetneq S}\{d_{M,U}\le\rho\}.
+\]
+Every nonignored requirement lies in at least one such region:
+take a minimal set where the conditional probability is at
+least \(\theta\), using \(d_{M,M}=1\) on \(E_M\).
+Write \(Q'\) for the number of active indices. We have
+\[
+             {\mathbb E}Q'\le 2^kP/\theta .
+             \tag{1}
+\]
+At \(e=(M,S)\) call \(S\) the fixed players and \(M\setminus S\)
+the free players. The region ignores the rows of the free
+players. On every line varying the row of one fixed player
+\(i\in S\), it has density at most
+\(\zeta=\rho/\theta\), by Markov's inequality using
+\(d_{M,S\setminus\{i\}}\).
+
+\paragraph{Independent state variables and common grids.}
+Use a positive integer \(s\) chosen later. For each player take
+\(s\) independent copies of its row, the first being the actual
+row. For \(e=(M,S)\) use the grid obtained by varying the
+free players over their copies, keeping everyone else at their
+first row. Thus every player has the same samples in all grids.
+Let
+\[
+             m=\lceil 2^{k+1} Ls^k/\alpha\rceil .
+\]
+Take \(d\ge m\) and partition the addresses into \(m\)
+blocks as equally as possible. Give each index \(e\)
+its own \(m\) independent uniform signs \(x_e\).
+These encode the union of the blocks indicated by positive
+signs when their number is at most \(Ls^k\), and the empty
+set otherwise. The state of \(M\) is the union of all its
+encoded lists. It has size at most
+\(2^kLs^k\lceil d/m\rceil\le\alpha d\).
+
+For each active \(e=(M,S)\), prescribe \(x_e^*\) indicating
+all blocks that meet any \(A_M\) on the grid for \(e\), using
+the truncated sets even when the requirement was ignored.
+The prescriptions are legal and cover the nonignored
+requirements, since the actual tuple belongs to every grid.
+Leave the signs at other indices uniform.
+
+For fixed actual rows write
+\[
+   f_i(x,R)=T_i(b(x),R),\qquad F(x,R)=\sum_i f_i(x,R),
+   \qquad \overline F(R)={\mathbb E}_x F(x,R).
+\]
+Let \(g(R)\) be the minimum over all encoded states covering
+the nonignored requirements. It suffices to consider
+\({\mathbb E}g>0\). Changing at most \(Q\) groups suffices
+to meet all the requirements from any starting point, so
+\[
+        {\mathbb E}_R(\overline F-\min_xF)\le kP ,
+        \tag{2}
+\]
+using \({\mathbb E}_R\overline F=0\). Here the minimum
+without the requirements is over all sign assignments.
+
+\paragraph{Orthogonal expansion and an incidence cutoff.}
+Group the nonconstant Walsh coefficients in the signs of
+\(F\) by the nonempty set \(J\) of indices supporting their
+coordinates. Write \(F_J(x_J,R)\) for the resulting polynomial
+and \(f_{i,J}\) for the contribution at \(i\).
+By Theorem~\ref{thm:variance-read-k} and (2), for fixed \(K\)
+\[
+   \sum_{1\le |J|\le K}{\mathbb E}_{R,x}F_J(x_J,R)^2
+       \le 256 k^{5/2}(9k)^{mK}P .
+       \tag{3}
+\]
+Give \(e=(M,S)\) the vector \(z_e\in\{0,1,2\}^I\) with
+entry zero off \(M\), one on \(S\), and two on \(M\setminus S\).
+Use \(z_J=\min_{e\in J}z_e\), coordinate by coordinate.
+Only players in the support of \(z_J\) contribute to \(F_J\).
+We omit all terms with empty support.
+After the prescriptions the expectation over all remaining
+signs is
+\[
+       \overline F(R)+\sum_{J\text{ all active}}F_J(x_J^*,R).
+       \tag{4}
+\]
+For a nonzero vector \(z\), let \(r_z\) count the active
+indices with \(z_e\ge z\), and let \(n_i\) count active
+indices whose vector has a positive entry at \(i\).
+Keep a term of (4) when \(r_{z_J}\le K\). The retained
+terms have \(|J|\le K\), and there are at most
+\(3^k2^K Q'\) of them. Indeed each active index has at
+most \(3^k\) subvectors, and each retained vector has at
+most \(2^K\) possible subfamilies. At a fixed player \(i\)
+the same count is at most \(3^k2^K n_i\).
+
+\paragraph{Inverting the vector order.}
+For a fixed player \(i\) and vector \(w\) with \(w_i>0\),
+the sum of \(f_{i,J}\) over all active \(J\) with
+\(z_J\ge w\) is the change in that player's expectation
+from prescribing just the active indices with \(z_e\ge w\).
+In particular its absolute value is at most one.
+The sum over \(z_J=z\) is recovered by inclusion-exclusion
+from these sums at \(w\ge z\). Explicitly the coefficients
+are \((-1)^{\sum_i(w_i-z_i)}\) when every increment is zero
+or one, and zero otherwise. This identity also holds when
+the prescribed states are chosen at \(R\) and the tests
+evaluated at a different row tuple.
+
+There are at most \(3^k n_i\) vectors \(w\) with \(w_i>0\)
+and \(r_w>0\), each occurring in at most \(3^k\) inversions.
+Hence the retained change at \(i\) is at most \(9^k n_i\)
+in absolute value. Another bound is \(C_K\sqrt{n_i}\) with
+\[
+                C_K=(3^k2^{K+mK})^{1/2}.
+\]
+Indeed the squared value of each term is at most \(2^{mK}\)
+times its mean square in the signs. The mean squares for a
+fixed player sum to at most one. Use Cauchy--Schwarz and
+the count above.
+
+If \(n_i\le K\) we retained every term at \(i\).
+Otherwise the true change is at most one in absolute value.
+Choose a finite increasing sequence of integers
+\(1=K_0<\cdots<K_a\), using a fresh length \(a\).
+Put \(B=k2^k/\theta\), so \({\mathbb E}\sum_i n_i\le BP\).
+Take \(a\) large enough that \(B(1+9^k)/a\le\epsilon/16\),
+then take each \(K_{u+1}\) large enough that
+\(B(1+C_{K_u})/\sqrt{K_{u+1}}\le\epsilon/16\).
+Choose \(u<a\) with
+\[
+     {\mathbb E}\sum_{i:\,K_u<n_i\le K_{u+1}} n_i
+                     \le BP/a
+\]
+and use \(K=K_u\) on every tuple. The first bound on the
+retained change in this interval, and the second at
+\(n_i>K_{u+1}\), give total expected absolute error
+at most \(\epsilon P/8\) in replacing (4) by the retained sum.
+
+\paragraph{Third differences on fixed rows.}
+For a retained term write \(z=z_J\),
+\(S(z)=\{i:z_i=1\}\), \(V(z)=\{i:z_i=2\}\).
+At each \(i\in S(z)\) assign the bit positions independently
+and uniformly to four classes. For \(u_i\subseteq\{1,2,3\}\)
+flip the bits in the indicated classes. Write \(R^u\)
+for these changed rows, leaving all other rows unchanged.
+Put \(|u|=\sum_i|u_i|\) and denote the tuple without flips
+by 0. Keeping \(x_J^*\) fixed throughout, we have
+\[
+ \begin{split}
+ F_J(x_J^*,R)={}&-\sum_{u\ne0}(-1)^{|u|}F_J(x_J^*,R^u)\\
+   &+\sum_u(-1)^{|u|}\sum_{i\in V(z)} f_{i,J}(x_J^*,R^u).
+ \end{split}
+ \tag{5}
+\]
+Indeed at fixed other rows each two-bit test at \(i\in S(z)\)
+ignores at least one of its three class flips. Its alternating
+sum vanishes, and projection onto the sign coefficients is
+linear. Take the same random classes for terms of the same
+vector. With \(S(z)\) empty only the last line remains.
+
+Let \(E_J\) be the event that \(J\) is all active and retained.
+On every line varying a row \(i\in S(z)\), the event has
+density at most \(\zeta\). Some index in \(J\) has that
+player fixed, so the event lies in its sparse region.
+For each \(u\ne0\) and each fixed \(x_J\), we have
+\[
+ {\mathbb E}\big[\mathbf1_{E_J}(R)|F_J(x_J,R^u)|\big]
+ \le \zeta^{1/4}\Pr(E_J)^{1/2}
+                              \|F_J(x_J,\cdot)\|_2 .
+ \tag{6}
+\]
+
+For a proof of (6), in one changed row the bits flip
+independently with probability \(1/4,1/2\), or \(3/4\).
+The averaging operator \(T_\lambda\) of independent flips
+with probability \((1-\lambda)/2\), \(|\lambda|\le1/2\),
+satisfies \(\|T_\lambda f\|_4\le\|f\|_2\).
+Split off a sign, writing \(f=a\pm b\), and write \(A,B\)
+for the corresponding averages on the remaining coordinates.
+The mean of \((A\pm\lambda B)^4\) over the last sign is
+at most \((A^2+B^2)^2\). Induction and the triangle inequality
+in \(L^2\) prove the norm bound. By duality,
+\(\|T_\lambda f\|_2\le\|f\|_{4/3}\). On a line of density
+\(v\le\zeta\) the squared norm of the averaged indicator
+is thus at most \(v^{3/2}\le\zeta^{1/2}v\). The other
+averaging operators are contractions in \(L^2\). Moving the
+averages to the indicator and using Cauchy--Schwarz gives (6).
+
+To allow for the adaptive prescriptions, sum (6) over
+the \(2^{m|J|}\) possible values of \(x_J\), and use
+Cauchy--Schwarz on their norms. Summing also over \(J\)
+and applying Cauchy--Schwarz again bounds the expected
+absolute contribution of the first line of (5) by
+\[
+      8^k2^{mK}\zeta^{1/4}
+        \left(\sum_J\Pr(E_J)\right)^{1/2}
+        \left(\sum_{1\le |J|\le K}
+                   {\mathbb E}_{R,x} F_J^2\right)^{1/2}.
+ \tag{7}
+\]
+The first sum is at most \(3^k2^K 2^k P/\theta\)
+by the count and (1), while (3) bounds the second.
+
+\paragraph{A common grid for the free rows.}
+We bound the expectation of the last line of (5) after
+summing over all retained terms. This bound must be
+independent of \(K\). Fix a vector \(z\), a free player
+\(i\in V(z)\), and a choice of flips \(u\).
+Group all terms having \(z_J=z\), then invert as above.
+For each \(w\ge z\) that occurs, the resulting expression,
+apart from its sign, is the indicator of \(r_z\le K\)
+times the change in player \(i\)'s expected score at \(R^u\)
+from prescribing exactly the active indices with \(z_e\ge w\).
+There are \(r_w\) such prescriptions. The expectation here
+is over the signs left uniform. Both counts \(r_z,r_w\)
+and the identities of these indices are independent of all
+samples of row \(i\), since \(z_i=w_i=2\).
+
+Condition on all other rows, their copies, the random
+classes for the flips, and the uniform signs. When \(r_w=0\)
+the change vanishes. Otherwise, each copy of row \(i\)
+produces a message consisting of the required block sets
+at its settings in all these grids. The messages are
+independent and identically distributed, with at most
+\[
+              D^{r_w s^{k-1}}\quad\hbox{values},\qquad
+              D=\sum_{a=0}^{L}\binom ma .
+\]
+The prescribed signs are determined by these messages and
+are invariant under permuting the \(s\) copies. Thus by
+exchangeability the expected test at the first copy is the
+expected average over the \(s\) copies with the same
+prescriptions. The other players' first rows, including any
+flips, are fixed. The test at \(i\) sees the prescriptions but
+does not see its own row.
+
+The argument of Theorem~\ref{thm:grid-list} with this message
+bound shows that the absolute conditional expectation of the
+centered test is at most
+\[
+ \frac32\sqrt{\frac{\log(72e^2(1+r_w s^{k-1}\log D)^2)}{s}}
+       \le r_w\,\gamma_s,\qquad
+ \gamma_s=\frac32\sqrt{
+    \frac{\log(72e^2(1+s^{k-1}\log D)^2)+2}{s}} .
+\]
+The unmodified term has expectation zero. Here
+\(\gamma_s\to0\) for fixed \(k,L,\alpha\), since \(m\)
+grows polynomially in \(s\).
+
+For each \(w\) there are at most \(3^k\) subvectors \(z\),
+\(k\) choices of \(i\) and \(8^k\) choices of flips.
+Also \(\sum_{w\ne0}r_w\le3^kQ'\). Hence the absolute
+expectation of the combined last lines of (5) is at most
+\[
+           k\,8^k 9^k\,\gamma_s\,2^kP/\theta .
+           \tag{8}
+\]
+This is an estimate for the sum of the changes, with no
+absolute values taken on the individual test outcomes.
+
+\paragraph{Order of the choices.}
+For each candidate interval first fix \(\theta\), then take
+\(s\) large enough to make (8) at most \(\epsilon P/8\).
+This fixes \(m\), and we can choose the entire finite
+sequence of incidence cutoffs. Now take \(\rho\)
+sufficiently small that (7) is at most \(\epsilon P/8\)
+for every cutoff in that sequence. Use this \(\rho\) as
+the next upper endpoint and continue. Finally require \(d\)
+at least the largest \(m\) used. All bounds are uniform
+in the input data.
+
+The estimates (7), (8) and the discarded-term error
+together show \({\mathbb E}g\le 3\epsilon P/8\).
+Restoring the ignored requirements costs at most
+\(\epsilon P/8\), as required before the initial truncation.
+This completes the proof.
+\end{proof}

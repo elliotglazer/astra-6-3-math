@@ -1,0 +1,330 @@
+% Requires amsmath, amssymb, amsthm, theorem and lemma environments.
+\section{A linear variance bound for sums with few readers per variable}
+
+Let \(X_1,\ldots,X_n\) be independent random variables with arbitrary
+finite laws. Coordinate \(t\) is visible to a set \(R_t\) of at most
+\(k\) readers from a finite set \(I\). For \(A\subseteq I\) put
+\(V_A=\{t:A\subseteq R_t\}\). The number of coordinates visible
+to any one reader is unrestricted.
+
+\begin{theorem}\label{thm:linear-read-k}
+Suppose
+\[
+     F=\sum_{\varnothing\ne B\subseteq I} f_B(X_{V_B}),
+          \qquad |f_B|\le1 .
+\]
+Set \(H=F-{\mathbb E}F\) and \(v={\mathbb E}H^2\).
+There is a positive \(c_k\), depending only on \(k\), such that
+\[
+     \log{\mathbb E}e^{-H}\ge c_k v .
+\]
+In particular \(\operatorname{Var}(F)\le
+ c_k^{-1}({\mathbb E}F-\min F)\).
+More generally, for every real random variable \(Q=Q(X)\),
+\[
+        \min(F+Q)\le {\mathbb E}F-c_k v+\log{\mathbb E}e^Q .
+\]
+All minima are over the support of the product law.
+\end{theorem}
+
+The usual setting of one summand per reader is the case of
+singleton \(B\). Allowing additional summands on intersections
+will be useful in the induction.
+
+We will use the following form of the product inequality. If
+nonnegative functions \(g_j\) of independent coordinates each
+read a set of coordinates and no coordinate is read more than
+\(m\) times, then
+\[
+          {\mathbb E}\prod_j g_j\le
+              \prod_j({\mathbb E}g_j^m)^{1/m}.
+\]
+Indeed integrate one coordinate at a time, using H\"older for
+the at most \(m\) functions that use it, adding factors of one
+if needed.
+
+Use the filtration obtained by revealing the \(X_t\) in order,
+and write \({\mathbb E}_t\) for expectation conditional on the
+first \(t\) coordinates. Write
+\[
+   D_t Y={\mathbb E}_tY-{\mathbb E}_{t-1}Y,\qquad
+   S(Y)=\sum_{t=1}^n (D_tY)^2 .
+\]
+We use the identity \({\mathbb E}S(Y)=\operatorname{Var}(Y)\),
+also valid on every conditional continuation of the filtration
+for the sum over the remaining times.
+
+\paragraph{Decomposition by the set of common readers.}
+Use a real orthonormal basis on each coordinate containing the
+constant one. Every nonconstant product basis term of \(H\)
+with nonzero coefficient has a nonempty support \(T\), the set
+of coordinates using nonconstant basis elements.
+Its set of common readers \(A=\bigcap_{t\in T}R_t\) is nonempty.
+Write \(H_A\) for the sum of terms with exactly that common
+reader set, and \(v_A={\mathbb E}H_A^2\). Then
+\[
+                  H=\sum_{A\ne\varnothing}H_A,
+                   \qquad v=\sum_{A\ne\varnothing}v_A .
+\]
+Each \(D_tH_A\) keeps just the terms of \(H_A\) with latest
+coordinate \(t\). Put \(m=2^k\). Each coordinate belongs to
+at most \(m\) of the \(V_A\).
+
+For \(1\le |A|\le k\) put
+\[
+        T_A=\sum_{\varnothing\ne B\subseteq A} f_B,\qquad
+        P_A={\mathbb E}[T_A\mid X_{V_A}] .
+\]
+Only the summands in \(T_A\) can contribute to \(H_A\).
+Thus \(v_A\le m^2\), and by inclusion-exclusion
+\[
+ \begin{split}
+ H_A&=P_A-{\mathbb E}P_A+G_A-{\mathbb E}G_A,\\
+ G_A&=\sum_{\varnothing\ne U\subseteq I\setminus A}
+          (-1)^{|U|}{\mathbb E}[T_A\mid X_{V_{A\cup U}}].
+ \end{split}                                                     \tag{1}
+\]
+Every summand of \(G_A\) has absolute value at most \(m\).
+On the coordinates in \(V_A\), with the new reader sets
+\(R_t\setminus A\), this sum divided by \(m\) has the form in
+Theorem~\ref{thm:linear-read-k} with parameter \(k-|A|\).
+This remains true on fixing any initial segment of coordinates.
+
+\begin{lemma}\label{lem:read-k-square-upper}
+There are numbers \(c,C>0\) depending only on \(k\) with
+\[
+       {\mathbb E} e^{c S(H_A)}\le e^{C v_A}
+       \quad\text{for all }A,\qquad
+       {\mathbb E} e^{c S(H)}\le e^{C v}.
+\]
+\end{lemma}
+\begin{proof}
+For any \(Y\) with \(|Y|\le m\), the exponential moment of
+\(S(Y)\) at a sufficiently small positive parameter is uniformly
+bounded in terms of \(m\). Indeed, starting at any time, stop
+when the sum of subsequent squared differences first reaches
+\(2m^2\). Its conditional probability of reaching that level is
+at most \(1/2\) by the conditional variance identity. The overshoot
+is at most \(4m^2\). Restarting at each stop gives a geometric
+tail for the number of completed intervals.
+
+We induct on \(k\), the case of zero immediate. For \(H_A\)
+in (1), stop when either its accumulated sum of squared differences
+reaches one or its conditional standard deviation reaches \(m+1\).
+The total probability of stopping is at most \(2v_A\). For the
+first criterion use the variance identity. For the second, sum
+the conditional second moments over first stopping nodes, whose
+events are disjoint. The initial standard deviation is at most \(m\).
+
+Changing one coordinate of \(H_A\) changes its value by at most
+\(2m^2\), by (1) and the bound \(m\) on the number of terms using
+that coordinate, counting \(P_A\). Thus at the stop the accumulated
+sum is at most \(1+4m^4\). The conditional standard deviation is
+at most \(m+1+2m^2\). Indeed averaging over the newly revealed
+coordinate gives a function of the later coordinates with standard
+deviation at most the previous conditional standard deviation.
+Its uniform distance from the new function is at most \(2m^2\).
+
+Consequently the conditional variance of \(G_A\) is bounded in
+terms of \(k\) at every stopping node, since \(|P_A|\le m\).
+Apply induction to the continuation of \(G_A/m\), and the
+bounded-function estimate to \(P_A\). Using
+\(S(Y+Z)\le2S(Y)+2S(Z)\) on this continuation and applying
+Cauchy--Schwarz shows that the conditional exponential moment
+of the full \(S(H_A)\), at some parameter depending only on
+\(k\), is bounded by a constant depending only on \(k\).
+On paths without a stop use \(e^{c x}-1\le(e^c-1)x\) for
+\(0\le x\le1\). The stopping probability bound and
+\({\mathbb E}S(H_A)=v_A\) now give
+\({\mathbb E}e^{c S(H_A)}\le1+C v_A\).
+
+Finally \(S(H)\le m\sum_A S(H_A)\), since only \(A\subseteq R_t\)
+can contribute at time \(t\). Apply the product inequality with
+multiplicity \(m\) to the functions \(e^{c S(H_A)/m}\).
+Decreasing \(c\) by a factor of \(m^2\) as needed proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:read-k-square-lower}
+For positive \(\delta,c\) depending only on \(k\),
+\[
+                      -\log{\mathbb E}e^{-\delta S(H)}\ge c v .
+\]
+\end{lemma}
+\begin{proof}
+Assume \(k\ge1\). Constants in this proof are positive and
+depend only on \(k\). For \(1\le a\le k\) put
+\[
+       w_a=\sum_{|A|=a}v_A,\qquad w_{<a}=\sum_{b<a}w_b .
+\]
+
+\paragraph{Several partial duplications.}
+Choose sets \(B_1,\ldots,B_k\subseteq I\), for now fixed.
+For each coordinate \(t\) let
+\[
+       J_t=\{j\in[k]:R_t\cap B_j=\varnothing\}.
+\]
+Take an independent family of copies of \(X_t\) indexed by
+\(\{0,1\}^{J_t}\), independently for different \(t\).
+For \(\epsilon\in\{0,1\}^k\) use the copy indexed by
+\(\epsilon|_{J_t}\) at each \(t\) to form \(X^\epsilon\).
+For every nonnegative \(g\),
+\[
+       ({\mathbb E}g(X))^{m}\le
+                      {\mathbb E}\prod_{\epsilon}g(X^\epsilon).
+                                                                  \tag{2}
+\]
+Indeed duplicate successively for \(j=1,\ldots,k\). At step
+\(j\) keep all current copies of coordinates visible to some
+reader of \(B_j\), and make an independent duplicate of all
+other copies. The new expectation of the product is the second
+moment of the conditional expectation of the previous product
+given the kept coordinates. This is at least the square of its
+previous expectation.
+
+For a function \(Y\) write
+\[
+    \Delta Y=\sum_{\epsilon}(-1)^{|\epsilon|}Y(X^\epsilon),
+                  \qquad L_t=R_t\setminus\bigcup_{j=1}^k B_j .
+\]
+If \(A\) meets any \(B_j\), then \(\Delta D_tH_A=0\).
+Indeed every coordinate used by this function is visible to
+a member of \(B_j\), so the two choices at bit \(j\) cancel.
+Also \(D_tH_A=0\) unless \(A\subseteq R_t\). Consequently
+\[
+              \Delta D_tH=\sum_{\varnothing\ne A\subseteq L_t}
+                                  \Delta D_tH_A .
+\]
+Put
+\[
+     Y_A=\sum_{t:\, L_t=A}(\Delta D_tH_A)^2,\qquad
+     Z=\sum_{\epsilon}S(H)(X^\epsilon).
+\]
+For every \(a\), Cauchy--Schwarz and
+\((u+w)^2\ge u^2/2-w^2\) give
+\[
+ \begin{split}
+ Z&\ge m^{-1}\sum_{t:\,|L_t|=a}(\Delta D_t H)^2\\
+  &\ge (2m)^{-1}\sum_{|A|=a}Y_A
+           -m\sum_{\epsilon}\sum_{0<|A|<a}S(H_A)(X^\epsilon).
+ \end{split}                                                       \tag{3}
+\]
+For the second line separate the summand \(A=L_t\) and bound
+the squared remainder by \(m^2\) times the sum of the other
+squared differences over all copies.
+
+\paragraph{The exponential estimate.}
+Choose a small positive \(\delta\) depending only on \(k\).
+With \(L=-\log{\mathbb E}e^{-\delta S(H)}\), (2) and (3)
+followed by Cauchy--Schwarz give
+\[
+ \begin{split}
+ e^{-mL}&\le {\mathbb E} e^{-\delta Z}\\
+ &\le
+ \left({\mathbb E}\exp\left(-\frac{\delta}{m}\sum_{|A|=a}Y_A\right)
+                                                        \right)^{1/2}
+ \left({\mathbb E}\exp\left(2\delta m\sum_\epsilon
+         \sum_{0<|A|<a} S(H_A)(X^\epsilon)\right)\right)^{1/2}.
+ \end{split}                                                        \tag{4}
+\]
+In the second factor apply H\"older over the \(m\) copies,
+then the product inequality with multiplicity \(m\) over \(A\).
+Taking \(2\delta m^3\) at most the upper lemma's parameter
+bounds the logarithm of this factor by \(C w_{<a}\).
+For the first factor each \(Y_A\) uses only the copies of
+coordinates in \(V_A\), so the product inequality applies
+with the same multiplicity. Using
+\(1-e^{-\delta y}\ge(1-e^{-\delta})\min(1,y)\) for \(y\ge0\)
+in the resulting individual expectations gives
+\[
+             mL\ge c\sum_{|A|=a}{\mathbb E}\min(1,Y_A)-Cw_{<a}.
+                                                                     \tag{5}
+\]
+
+\paragraph{Recovering each support.}
+Now choose the \(B_j\) independently, including each reader
+with probability \(1/2\) independently. Write
+\({\mathbb E}_*\) for the expectation over these choices and
+the sampled coordinates. We claim
+\[
+          {\mathbb E}_*Y_A\ge m\,2^{-k(k+1)} v_A,\qquad
+          {\mathbb E}_*Y_A^2\le C v_A .                              \tag{6}
+\]
+For the first inequality take one product basis term of \(H_A\),
+with support \(T\) and latest coordinate \(t\).
+List the readers in \(R_t\setminus A\) as \(b_1,\ldots,b_r\).
+For each \(j\le r\) some coordinate \(u_j\in T\) is invisible
+to \(b_j\), since \(A\) is the exact common reader set.
+Require \(b_j\in B_j\) and \(R_{u_j}\cap B_j=\varnothing\).
+For \(r<j\le k\) require \(B_j\cap R_t=\varnothing\).
+These requirements have probability at least \(2^{-k(k+1)}\).
+They imply both \(L_t=A\) and
+\(\bigcup_{u\in T}J_u=[k]\).
+Thus any two different copies of this basis term are orthogonal,
+because they differ at some coordinate carrying a nonconstant
+basis element. The squared second norm of the alternating sum
+of these copies is \(m\). Different product basis terms remain
+orthogonal across arbitrary copies, since for at least one
+coordinate their basis elements differ. This proves the first
+bound by summation.
+
+For the second bound of (6), use
+\(Y_A\le m\sum_\epsilon S(H_A)(X^\epsilon)\).
+Lemma~\ref{lem:read-k-square-upper} gives
+\({\mathbb E} S(H_A)^2\le C v_A\) since \(v_A\le m^2\).
+This proves the claim, and also
+\({\mathbb E}_*Y_A\le m^2v_A\) by the variance identity.
+Cauchy--Schwarz yields
+\[
+  ({\mathbb E}_*Y_A)^2
+    \le {\mathbb E}_*\min(1,Y_A)\,
+                        {\mathbb E}_*(Y_A+Y_A^2),
+\]
+so \({\mathbb E}_*\min(1,Y_A)\ge c' v_A\).
+Average (5) over the choices of sets. We have
+\(mL\ge c''w_a-C w_{<a}\) for \(a=1,\ldots,k\).
+Induction on \(a\) now gives \(\sum_{a=1}^k w_a\le C' L\)
+for a constant depending only on \(k\). This is the desired
+lower estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:linear-read-k}]
+Write \(\mu\) for the product law. Since changing one
+coordinate changes \(H\) by at most \(2m\), we have
+\(|D_tH|\le2m\). Put \(\eta=1/(4m)\) and define a new law
+\(\nu\) by multiplying the conditional law of \(X_t\) at each
+step by \(1-\eta D_tH\). These factors are positive and their
+conditional means under \(\mu\) are one. With
+\(V=\sum_t{\mathbb E}_{t-1}[(D_tH)^2]\), this gives
+\[
+ \begin{split}
+     {\mathbb E}_\nu H&=-\eta{\mathbb E}_\nu V,\qquad
+     {\mathbb E}_\nu S(H)\le\tfrac32{\mathbb E}_\nu V,\\
+     D(\nu\Vert\mu)&={\mathbb E}_\nu\sum_t\log(1-\eta D_tH)
+                           \le\eta^2{\mathbb E}_\nu V .
+ \end{split}
+\]
+The first identity follows by integrating each \(D_tH\)
+against its conditional density. This density is at most
+\(3/2\), which gives the inequality for the squared differences.
+
+For every \(Y\), Jensen applied under \(\nu\) gives
+\({\mathbb E}_\nu Y\le D(\nu\Vert\mu)+\log{\mathbb E}_\mu e^Y\).
+Using \(Y=-\delta S(H)\) and
+Lemma~\ref{lem:read-k-square-lower} gives
+\[
+        c v\le\delta{\mathbb E}_\nu S(H)+D(\nu\Vert\mu)
+               \le(3\delta/2+\eta^2){\mathbb E}_\nu V .
+\]
+In particular
+\[
+   {\mathbb E}_\nu H+D(\nu\Vert\mu)
+             \le-(\eta-\eta^2){\mathbb E}_\nu V
+             \le-c_k v .
+\]
+Apply the same Jensen inequality to \(-H\) for the logarithmic
+moment conclusion, or to \(Q\) for
+\(\min(F+Q)\le{\mathbb E}_\nu(F+Q)
+ \le{\mathbb E}_\mu F-c_k v+\log{\mathbb E}_\mu e^Q\).
+This proves the theorem.
+\end{proof}
+

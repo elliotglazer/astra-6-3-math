@@ -1,0 +1,819 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Adjacent winning thresholds},pdfsubject={Consecutive team sizes in a random real extension}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Adjacent winning thresholds}
+\fancyhead[R]{\small\sffamily\color{quiet}Working note\quad 19 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\Good}{\mathsf{Good}}
+\newcommand{\Win}{\mathsf{Win}}
+\newcommand{\img}{\mathbin{''}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\score}{\operatorname{score}}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\coll}{\mathsf C}
+\newcommand{\ot}[2]{\vec{#1}_{-#2}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Cp}{\mathcal C}
+\newcommand{\om}{\omega}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\htop}{\mathsf{H}}
+\newcommand{\LP}{\mathsf L}
+\newcommand{\XP}{\mathsf E}
+\newcommand{\Masks}{\mathcal A}
+\begin{document}
+
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH NOTE\hfill 19 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Adjacent winning thresholds\par}
+\vspace{5pt}
+\noindent{\large\color{quiet}Three guesses suffice in a model with continuum \(\aleph_4\)\par}
+\medskip
+
+\noindent Each player wears a binary stack on \(\omega\), sees every
+other stack, and predicts the colors of \(k\) distinct positions of
+their own choosing on their own stack. The choices are simultaneous.
+A player scores one point if the whole prediction is correct. Strategies
+are arbitrary functions. Let \(M(k,w)\) be the least team size
+guaranteeing at least \(w\) points on every deal.
+
+\begin{theorem}\label{thm:main}
+Fix \(k\ge3\) and set \(d=2^{k-1}\). Start from GCH and add
+\(\aleph_d\) independent random reals. In this extension,
+\[
+ \begin{aligned}
+ M(k,1)&=d+3,\\
+ M(k,w)&=2w+d &&\text{for all sufficiently large }w.
+ \end{aligned}
+\]
+In particular some \(w\ge1\) satisfies
+\[
+ \boxed{\qquad M(k,w)=2w+d+1,\qquad M(k,w+1)=2w+d+2 .\qquad}
+\]
+This consistency result uses no large cardinal hypothesis.
+\end{theorem}
+
+\checkpt{The example at three guesses}
+Add \(\aleph_4\) random reals. Six players cannot force one point,
+and seven can. For large \(w\) a team of \(2w+4\) can force \(w\)
+points. Let \(t\) be the first positive integer with
+\(M(3,t)\le 2t+4\). Then \(t\ge2\). Freezing one stack and removing
+its player loses at most one point, so
+\[
+             M(3,t)\ge M(3,t-1)+1\ge 2t+4 .
+\]
+Both inequalities are equalities, giving the example
+\(w=t-1\), \(n=2w+5\). This describes the witness by a minimum.
+Section~\ref{sec:bound} gives \(w\le16\,391\). The exact minimum remains undetermined.
+
+\checkpt{Where the extra player comes from}
+Average over two orientations of one stack. On the other \(d+1\)
+seats each orientation has success probability close to \(2^{-k}\).
+Their summed probabilities can exceed one by \(2^{1-k}\), so an
+ordinary union bound falls short. Replacing one stack at a time by
+a test stack forces enough overlap with the first three players'
+successes to close this gap for \(k\ge4\). At \(k=3\), a Fourier argument rules out equality.
+\newpage
+\section{Selecting the random labels}
+
+All selection in this section takes place in the ground model.
+Let \(s=d+1\) and \(n=s+1\). Call \(1,2,3\) the early seats,
+\(4,\ldots,s\) the late seats and \(n\) the last seat.
+A subscript \(-i\) deletes coordinate \(i\) from a tuple of labels.
+
+\begin{lemma}\label{lem:triangle}
+Assume CH. Let \(U\) have size \(\aleph_2\), and let
+\(c:[U]^2\to\omega\). For each \(m\in\omega\) let
+\(B_m:[U]^2\to[U]^{<\omega}\). There are a triangle \(T\) and a
+color \(m\) such that all its edges have color \(m\) and
+\[
+                    t\notin B_m(T\setminus\{t\})
+                                    \qquad(t\in T).
+\]
+\end{lemma}
+\begin{proof}
+Take a countably closed elementary submodel \(P\) of a sufficiently
+large \(H(\Theta)\), of size \(\aleph_1\), containing the displayed
+data. Here countably closed means that countable sequences of elements
+of \(P\) belong to \(P\). Such a model is obtained by an elementary
+chain of length \(\omega_1\) closing under countable sequences from
+each previous stage, since CH gives \(\aleph_1^\omega=\aleph_1\).
+Fix \(z\in U\setminus P\).
+
+Choose distinct \(u_\xi\in U\cap P\) for \(\xi<\omega_1\) with
+\[
+           c(\{u_\eta,u_\xi\})=c(\{u_\eta,z\})
+                                  \quad(\eta<\xi).
+\]
+The list of preceding points and required colors belongs to \(P\)
+by countable closure. The point \(z\) witnesses existence, so
+elementarity gives the next point in \(P\).
+On some uncountable subsequence \(c(\{u_\xi,z\})\) has a single
+value \(m\). All edges within the subsequence have that value too.
+
+On this subsequence choose \(x,y\) with
+\(x\notin B_m(\{y,z\})\) and \(y\notin B_m(\{x,z\})\).
+Indeed apply the finite delta-system lemma to the sets
+\(\{u\}\cup B_m(\{u,z\})\), discard the finitely many indices in
+the root, and choose any two remaining indices.
+Also \(B_m(\{x,y\})\subseteq P\) by finiteness, so it misses \(z\).
+This proves the claim.
+\end{proof}
+
+\noindent The exclusion on an edge is allowed to depend on its color.
+There is no step taking a countable union of finite sets and treating
+the result as finite.
+\newpage
+\begin{lemma}\label{lem:selection}
+Let \(n=s+1\). Let the label set have size \(\aleph_{s-1}\), \(s\ge4\), and assume CH.
+Given the following data, with all exclusions finite,
+\begin{itemize}
+\item \(F_j(\vec x_{-j})\) for \(1\le j\le s\),
+\item \(H_e(\vec x_{-e})\in\omega\) for early \(e\),
+\item \(G_{i,j,m}(\vec x_{-i,-j})\) for late \(i\), any \(j\ne i\)
+including \(n\), and \(m\in\omega\),
+\end{itemize}
+there are distinct labels \(x_1,\ldots,x_n\) and a natural number \(m\)
+such that
+\[
+ \begin{split}
+   x_j&\notin F_j(\vec x_{-j})\quad(1\le j\le s),\\
+   H_e(\vec x_{-e})&<m\quad(e\le3),\\
+   x_j&\notin G_{i,j,m}(\vec x_{-i,-j})\quad(i\text{ late},\ j\ne i).
+ \end{split}
+\]
+\end{lemma}
+
+\begin{proof}
+Reserve disjoint pools \(U\) of size \(\aleph_2\) for the three
+early labels and \(X_j\) of size \(\aleph_{j-1}\) for each late
+label \(x_j\). For the last label reserve a separate pool with an
+injection from \(\prod_{j=4}^s Y_j\), where \(|Y_j|=\aleph_{j-1}\).
+Write \(x_n\) for the code of \((y_4,\ldots,y_s)\).
+
+Proceed downwards from \(j=s\) to \(4\). First choose \(y_j\) so
+that \(x_n\) avoids every \(G_{j,n,m}\) for every choice of lower
+parameters and every natural \(m\). This is possible because the
+exclusion sees neither \(x_j\) nor \(x_n\). Each forbidden code
+rules out at most one \(y_j\) by injectivity, and at most
+\(\aleph_{j-2}\) codes are forbidden in total.
+Then choose \(x_j\) outside \(F_j\) and every applicable \(G_{i,j,m}\)
+for all lower choices and all \(m\). This includes the possible
+completions of the last code, and again excludes at most
+\(\aleph_{j-2}\) labels. The last code has no dependence on \(x_j\).
+
+Only the three early labels remain. Color each pair in \(U\) by
+one plus the maximum of all \(H_e\) obtained by placing that pair
+in the two visible early seats in either order, for all \(e\le3\).
+For each possible color \(m\), combine on the pair the finite exclusions
+\(F_j\) and \(G_{i,j,m}\) for a missing early \(j\), in every placement.
+Lemma~\ref{lem:triangle} supplies the required triple and \(m\).
+\end{proof}
+\newpage
+\section{Why \texorpdfstring{\(s+1\)}{s+1} seats cannot force one point}\label{sec:random}
+
+Use the product probability algebra of \(\aleph_d\) independent
+fair binary stacks over a ground model of GCH. Its conditions are
+measurable sets of positive measure modulo null sets. Each condition
+has countable support, and antichains are countable by finite measure.
+The continuum becomes \(\aleph_d\), since the generic stacks are
+pairwise distinct and there are at most \(\aleph_d\) countable names
+for reals up to equivalence. Here we use
+\((\aleph_d)^\omega=\aleph_d\) in the ground model and preservation
+of cardinals by the countable chain condition.
+
+\checkpt{Approximating a proposed strategy}
+Suppose a condition \(P\) forces that a strategy on \(n=s+1\) seats
+wins. Fix a name for the strategy. Work in the ground model with
+probability conditioned on \(P\). Reserve all labels outside its
+countable support as the label set in Lemma~\ref{lem:selection}.
+Write \(X_j\) for the random stack at label \(x_j\). In normal play,
+use \(X_1,\ldots,X_s\) and \(X_n+\sigma\), for
+\(\sigma=0,1\), with addition modulo two throughout the stack.
+
+Fix \(\varepsilon>0\). Given any specified visible labels and
+orientation, the name for a seat's announcement can be read as a
+measurable countable-valued random variable by a deciding antichain.
+Approximate it to error probability at most \(\varepsilon\) by a legal
+announcement depending on finitely many individual bits of the forcing
+space. Indeed truncate the range off a set of small measure and
+approximate the remaining finitely many events by finite unions of
+cylinders, breaking ties by a fixed rule. The cylinder algebra is
+dense in measure by the monotone class theorem. No regularity of a
+strategy as a function on real inputs is assumed.
+
+For each \(j\le s\) put in \(F_j\) all reserved labels read by these
+approximations, for either orientation. For early \(e\) let \(H_e\)
+bound the indices of all bits read by its two approximations, on any
+label. Use zero for an empty list. These choices depend only on the
+visible labels.
+
+\checkpt{Tests}
+For each late \(i\), substitute for its stack a word of length \(m\)
+followed by a constant infinite tail. Do this for every \(m\), every
+word and both tail bits. For \(j\ne i\), including the last seat,
+approximate the announcement in these deals as above. For a fixed
+\(m\), collect the finitely many labels used over all words, tail
+bits and orientations in \(G_{i,j,m}\). These data require neither
+\(x_i\) nor \(x_j\).
+\newpage
+Apply Lemma~\ref{lem:selection} to obtain the labels and a single
+cutoff \(m\). Write \(q=2^k\) and \(p=1/q\), so \(s=q/2+1\).
+For each orientation every normal approximation on the first \(s\)
+seats is independent of its own fair stack and scores with
+probability \(p\). The same is true of every seat other than \(i\)
+in the test at \(i\), with the test word and tail held fixed.
+
+\checkpt{The effect of replacing one stack}
+In the test at \(i\), sample the prefix uniformly and the tail bit
+fairly, independently of each other and of the entire forcing space.
+The original random stack \(X_i\) is still present in the forcing
+space. Only the input deal changes. The visible input of \(i\)
+is unchanged, so we keep its normal approximation with the same
+error bound. For every other seat the error averaged over the
+independent tests is at most \(\varepsilon\).
+
+Fix one orientation. Let \(D\) be the probability of success of the
+approximation at \(i\) on the test stack, conditional on the forcing
+space. Since some seat must win and there are \(s\) other seats,
+\begin{equation}\label{eq:test}
+       \E D\ge 1-sp-n\varepsilon
+                     =\tfrac12-p-n\varepsilon .
+\end{equation}
+Here we used a union bound on the announcement errors and the
+successes of the other seats. We average over test inputs, so the
+error term is independent of the number of prefix words.
+
+\checkpt{A certificate of overlap}
+In normal play let \(A\) be the event that some early approximation
+wins in at least one orientation. Write \(a=\Prob(A)\le6p\) and
+\(R=A^c\). Fix a late seat \(i\). Condition on every bit of the
+forcing space outside \(X_i\). Its two approximations are fixed, and
+\(A\) depends on \(X_i\) through its first \(m\) bits alone.
+
+For either orientation let \(r\) be the number of predicted positions
+at indices at least \(m\), and put \(u=2^{-(k-r)}\). A random prefix
+matches the early part of this prediction with probability \(u\).
+If \(r=0\) then \(D=p\). If \(r>0\) then \(D\le u/2\), since the
+common tail bit must match every remaining prediction. In particular,
+a large test success probability leaves little room for requiring
+a particular prefix in normal play.
+\newpage
+Let \(S_{i,\sigma}\) be the normal success event of the approximation
+on late seat \(i\) in orientation \(\sigma\). Put \(S_i=S_{i,0}\cup
+S_{i,1}\). Write \(D_\sigma\) for the corresponding test probability.
+We claim
+\begin{equation}\label{eq:joint}
+ \Prob(S_i\cap R)\le 2p\Prob(R)
+         +2p\sum_{\sigma=0,1}\E(\tfrac12-D_\sigma).
+\end{equation}
+To see this, retain the conditioning outside \(X_i\). Call a
+prediction old if \(r=0\). Let \(O\) be the union of the prefix events
+on which an old prediction wins, over the two orientations.
+
+On \(R\cap O\) allow success with probability one. Above a baseline
+of \(2p\), this costs at most \(p(1-2p)\) per old prediction since
+each such event has measure \(p\). This is exactly \(2p(1/2-D_\sigma)\)
+per old prediction.
+
+On \(R\setminus O\), use the union bound over predictions with
+\(r>0\). For such a prediction let \(C\) be its prefix match event.
+Conditional on the prefix its normal success probability is
+\((p/u)\mathbf 1_C\), by independence of the remaining bits.
+The integral of this function over any prefix event in excess of
+the baseline \(p\) on that event is at most
+\[
+        (p/u-p)u=p(1-u)\le 2p(1/2-D_\sigma).
+\]
+The two baselines together cost at most \(2p\) per prefix. Averaging
+over the conditioning gives \eqref{eq:joint}.
+
+\checkpt{Finishing the lower bound}
+The last seat has the same view in both orientations. Its prediction
+cannot be correct in both, so one of the first \(s\) seats must win
+in at least one. Outside \(A\), apart from errors, this requires a
+late success. By \eqref{eq:test} and \eqref{eq:joint},
+\[
+ \Prob(R)\le 2s\varepsilon+
+             (s-3)\big[2p\Prob(R)+4p(p+n\varepsilon)\big].
+\]
+Use \(2p(s-3)=1-4p\) and \(\Prob(R)\ge1-6p\), then let
+\(\varepsilon\) decrease to zero. We get
+\[
+              4p(1-6p)\le 2p(1-4p),\qquad\text{hence }p\ge1/8 .
+\]
+This contradicts \(k\ge4\). All estimates are uniform in the selected
+labels and cutoff. At \(k=3\) this last comparison allows equality.
+\newpage
+\section{Excluding equality at three guesses}\label{sec:three}
+
+We first prove a fact about two independent fair binary words. Word
+lengths may be arbitrarily large. A Boolean function is \(0,1\)-valued.
+
+\begin{lemma}\label{lem:fourier}
+Fix \(L<\omega\). There is no sequence of pairs \(f(x,y),g(x,y)\)
+of Boolean functions with all the following properties.
+\begin{enumerate}
+\item For every \(y\), \(f(\cdot,y)\) depends on at most \(L\) bits
+of \(x\). For every \(x\), \(g(x,\cdot)\) depends on at most \(L\)
+bits of \(y\). The bits may vary with the fixed argument.
+\item \(\Prob_y[f(0,y)=1]\to1\) and
+\(\Prob_x[g(x,0)=1]\to1\), with \(0\) the all-zero word.
+\item \(\Prob[f+g\ne1]\to0\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write \(\chi_S(x)=(-1)^{\sum_{j\in S}x(j)}\) and take the Fourier
+coefficients in \(x\)
+\[
+     a_S(y)=\E_x f(x,y)\chi_S(x),\qquad
+     b_S(y)=\E_x (1-g(x,y))\chi_S(x).
+\]
+Every nonzero \(a_S(y)\) has \(|S|\le L\) and magnitude at least
+\(2^{-L}\), by averaging on the relevant bits. Every \(b_S\) has
+degree at most \(L\) in \(y\), since this holds before averaging
+over \(x\). By Parseval,
+\[
+    \sum_S\|a_S-b_S\|_2^2=o(1),\qquad
+    \sum_S\|b_S\|_2^2\le1 .
+\]
+For a real polynomial \(B\) of degree at most \(L\) on a fair cube,
+\(\E B^4\le 9^L(\E B^2)^2\). Indeed write \(B=U+\chi_{\{j\}}V\)
+in the last coordinate. Expanding the fourth power and using
+Cauchy--Schwarz gives
+\[
+       \|B\|_4^2\le\|U\|_4^2+3\|V\|_4^2 .
+\]
+Induction on the number of coordinates gives
+\(\|B\|_4^2\le\sum_T 3^{|T|}\widehat B(T)^2\), proving the bound.
+
+Put \(\eta=2^{-L-1}\). The probability over \(y\) that any
+\(|a_S(y)-b_S(y)|\ge\eta\) is \(o(1)\). For any \(\tau>0\), the
+probability that some \(S\) with \(\|b_S\|_2^2<\tau\) has
+\(|b_S(y)|\ge\eta\) is at most
+\[
+        \eta^{-4}9^L\sum_{\|b_S\|_2^2<\tau}\|b_S\|_2^4
+                            \le \eta^{-4}9^L\tau .
+\]
+\newpage
+Choose \(\tau>0\) so that the last bound is below \(2^{-L-2}\).
+Let \(J\) be the union of those \(S\) with \(|S|\le L\) and
+\(\|b_S\|_2^2\ge\tau\). Then \(|J|\le L/\tau\).
+Except on a set of \(y\)'s of probability at most \(2^{-L-2}+o(1)\),
+all nonzero coefficients of \(f(\cdot,y)\) are supported on \(J\)
+and \(f(0,y)=1\). For each \(x\) vanishing on \(J\), it follows that
+\(\Prob_y[f(x,y)=1]\ge1-2^{-L-2}-o(1)\).
+Such \(x\)'s have probability at least \(2^{-L/\tau}\), uniformly
+in the sequence. For all but \(o(1)\) of the total \(x\)-measure,
+\(g(x,0)=1\), giving \(\Prob_y[g(x,y)=1]\ge2^{-L}\). Thus \(f=g=1\)
+with probability bounded away from zero, a contradiction.
+\end{proof}
+
+\checkpt{Consequences of equality}
+Suppose \(k=3\) and let \(\varepsilon\to0\) in the preceding
+construction. We have \(p=1/8\), \(s=5\), with only two late seats.
+The bounds used on the two sides of \eqref{eq:joint} now give
+\[
+  \tfrac14\le\Prob(R)\le\sum_{i=4,5}\Prob(S_i\cap R)+o(1)
+       \le\tfrac12\Prob(R)+\tfrac18+o(1).
+\]
+Hence \(\Prob(R)\to1/4\), and the slack in each instance of
+\eqref{eq:joint} tends to zero. Since the probability of missing
+both late successes on \(R\) tends to zero, so does that of having
+both. In particular
+\begin{equation}\label{eq:exclusive}
+  \Prob\big[R\ \text{and}\ \mathbf1_{S_4}+\mathbf1_{S_5}\ne1\big]=o(1).
+\end{equation}
+
+For \(i=4,5\) write \(S_i^0\) for success in at least one orientation
+when we evaluate the same two approximate predictions on \(X_i\)
+with its tail from position \(m\) set to zero. The predictions of
+\(i\) do not see that stack. We claim
+\begin{equation}\label{eq:zero}
+                     \Prob(R\setminus S_i^0)=o(1).
+\end{equation}
+This statement concerns the fixed predictions on the original deal.
+It requires no change in the announcement of any other seat.
+\newpage
+\noindent\textbf{Proof of \eqref{eq:zero}.} Use the conditional
+calculation proving \eqref{eq:joint}, with the exterior of \(X_i\)
+fixed. On \(R\cap O\) an old prediction already wins. On
+\(R\setminus O\), the following sources of slack are nonnegative.
+
+\begin{enumerate}
+\item For an old prediction the baseline \(p\) is unused everywhere
+on \(R\setminus O\). For a prediction with \(r>0\), the baseline
+\(p\) is unused on \((R\setminus O)\setminus C\). Indeed, writing
+\(E=R\setminus O\), the exact excess on \(E\) over the baseline is
+\[
+        (p/u-p)\Prob(E\cap C)-p\Prob(E\setminus C),
+\]
+where these probabilities are conditional on the exterior. Thus,
+apart from total probability \(o(1)\), on \(R\setminus O\) both
+predictions use tail positions and match the prefix.
+\item If a prediction with \(r>0\) specifies both colors on its
+tail positions, then \(D_\sigma=0\). The slack in
+\(p(1-u)\le2p(1/2-D_\sigma)\) is then \(pu\ge2p^2\).
+Consequently we may discard another set of probability \(o(1)\)
+and assume each tail prediction is monochromatic.
+\item If the two matched predictions demand the same tail color,
+their joint success probability given the prefix and exterior
+is at least \(2^{-6}\), since they use at most six tail positions
+in total. This is lost in the union bound on \(R\setminus O\).
+Hence this case too has total probability \(o(1)\).
+\end{enumerate}
+
+This proves \eqref{eq:zero}. \hfill\(\square\)
+
+\checkpt{Application to the two remaining stacks}
+Condition on everything except the two tails of \(X_4,X_5\). The
+event \(R\) is determined by this conditioning. On \(R\) the two
+tails remain independent fair stacks, since \(P\) uses neither
+label. By \eqref{eq:exclusive} and \eqref{eq:zero}, and since
+\(\Prob(R)\to1/4\), choose a value of the conditioning in \(R\)
+where the sum of the three conditional error probabilities tends to
+zero. This choice is made separately for each \(\varepsilon\).
+
+Let \(x,y\) be the tails and \(f=\mathbf1_{S_4}\), \(g=\mathbf1_{S_5}\).
+These are functions of finite words by the finite approximations,
+which have finite range. Each uses at most six bits of its own tail
+for fixed other tail. The three errors contradict
+Lemma~\ref{lem:fourier} with \(L=6\). This finishes the proof that
+six players cannot guarantee a point.
+\newpage
+\section{The bounds for other team sizes}
+\begin{proposition}\label{prop:avg}
+In the same random extension a team of size \(N\ge s\) cannot
+guarantee more than
+\[
+                        V(N)=(N-s)/2+sp .
+\]
+In particular \(M(k,w)\ge 2w+d\) for every \(w\ge1\).
+\end{proposition}
+\begin{proof}
+As before, fix a name under a positive condition. Give \(N-s\)
+seats constant stacks, with a separate fair choice of constant for
+each. Their individual success probabilities are at most \(1/2\)
+by conditioning on everything except that choice.
+
+For the other \(s\) seats use random labels. Approximate each
+announcement as before, taking all constant choices into account.
+We need \(s\) labels free of the finite exclusions on their visible
+\((s-1)\)-tuples. This is possible on a pool of size \(\aleph_{s-1}\).
+For \(s=1\) avoid one finite set. Otherwise take a subpool of size
+\(\aleph_{s-2}\), choose the last label outside that subpool and
+all exclusions it generates for this last seat, and use induction
+in the subpool with that label fixed.
+
+Every one of these approximations scores with probability \(p\).
+Take expectations and let the approximation error tend to zero.
+Finally \(V(2w+d-1)=w-1/2+p<w\). Larger teams can ignore extra
+players, which proves the lower bound.
+\end{proof}
+
+\begin{proposition}\label{prop:rank}
+If \(2^{\aleph_0}\le\aleph_d\) for a finite \(d\ge1\), then
+\(M(k,1)\le d+3\) for every positive integer \(k\).
+\end{proposition}
+\begin{proof}
+Assign distinct labels below \(\aleph_d\) to the stacks. For each
+\(j=d,\ldots,1\), remove the seat with largest current label
+\(\alpha<\aleph_j\), breaking ties by seat number. Relabel the remaining
+stacks using a fixed injection of \(\alpha+1\) into \(\aleph_{j-1}\).
+Finally remove the seat with largest natural label \(m\).
+The two surviving stacks lie in a finite set of at most \(m+1\)
+candidates obtained by reversing the injections on the labels
+\(0,\ldots,m\).
+
+Each player performs these removals on the visible seats. The two
+survivors of the full calculation see all removed seats, so compute
+the same removals and candidate set. Pick \(k\) positions with identical
+columns on this finite candidate set, using a fixed rule. Both survivors
+are constant there. The earlier survivor copies the other's bit
+throughout, and the later one predicts the complement throughout.
+One succeeds.
+\end{proof}
+\newpage
+\begin{theorem}\label{thm:round}
+Fix \(k\ge2\), \(d\ge1\), \(s=d+1\) and \(q=2^k\). If
+\(2^{\aleph_0}\le\aleph_d\), all sufficiently large teams of size
+\(N\) can guarantee the greatest integer strictly below
+\[
+                      V(N)=\frac{N-s}{2}+\frac{s}{q}.
+\]
+\end{theorem}
+
+\checkpt{Consequence for adjacency}
+Specialize again to \(k\ge3\) and \(d=q/2\).
+In the random extension, Sections~\ref{sec:random}--\ref{sec:three} and
+Proposition~\ref{prop:rank} give \(M(k,1)=d+3\). Moreover
+\[
+                 V(2w+d)=w+1/q.
+\]
+So Theorem~\ref{thm:round} and Proposition~\ref{prop:avg} give
+\(M(k,w)=2w+d\) for all sufficiently large \(w\). Take the least
+\(t\) where this equality holds. It exceeds one. By freezing one
+stack in a strategy witnessing \(M(k,t)\), we have
+\[
+   2(t-1)+d+1\le M(k,t-1)\le M(k,t)-1=2(t-1)+d+1 .
+\]
+Hence \(w=t-1\) witnesses Theorem~\ref{thm:main}.
+
+\checkpt{Idea of the large-team strategy}
+After normalizing each stack up to complementation and removing
+\(s\) players as in Proposition~\ref{prop:rank}, every survivor can
+identify a large supply of positions where their normalized bits
+are zero. Only a single unknown bit remains on those positions.
+A parity rule can therefore make roughly half of the survivors score.
+
+To get the extra \(s/q\) term, we arrange a finite family of choices
+of positions. Across this family a removed player contributes a
+controlled average even if their list of positions is unreliable.
+We transfer survivor points between different cases to compensate
+for the variation. A survivor may lack information about a few
+removed players' guesses because the survivor cannot see their own
+stack. The construction bounds how many such survivors can occur
+and reserves enough players to handle the discrepancy.
+
+The next three pages prove Theorem~\ref{thm:round}. The final section
+gives finite bounds on the location of an adjacent pair.
+\newpage
+\section{A deterministic strategy for large teams}\label{sec:mask}
+
+\noindent\textbf{Proof of Theorem~\ref{thm:round}.}
+Put \(w=\lceil V(N)\rceil-1\). Fix a nonprincipal ultrafilter on
+\(\omega\). Write each stack \(x_i=z_i+a_i\) over \(\mathbb F_2\),
+where \(a_i\) is a constant bit and the zero set of \(z_i\) belongs to
+the ultrafilter.
+
+\checkpt{Finding usable positions}
+Apply the \(s\) successive maxima of Proposition~\ref{prop:rank} to
+the normalized stacks \(z_i\). Let \(D\) denote the ordered list of
+removed seats and their normalized stacks, also using \(D\) for the
+set of their indices. Call the rest survivors. Using \(D\), choose the
+first \(b\) columns on which all finitely many possible surviving
+normalized stacks vanish. There are infinitely many such columns by
+the ultrafilter property. The constant \(b\ge k\) is fixed below.
+
+Every seat carries out the removals on the visible stacks. Each
+survivor obtains \(D\) since its absence preserves all successive
+maxima. For \(i\in D\) let \(D_i\) be the removals that \(i\) actually
+computes. A player need not know which case applies.
+
+\checkpt{Encoding the signs}
+Let \(G=\mathbb F_2^\ell\) have size \(m=2^\ell\), let \(e\) be the
+first unit vector, and write \(P(u)\) for the first bit of \(u\).
+Give each seat a public vector \(v_i\) with \(P(v_i)=1\) and a public
+bit \(\epsilon_i\). Balance the two bit counts \(A_0,A_1\) to within
+one. We will want enough of each vector with each bit.
+Define the actual mask \(u=\sum_i a_i v_i\), so \(P(u)=\sum_i a_i\).
+Seat \(i\) knows the edge \(\{u,u+v_i\}\), a coset of \(\langle v_i\rangle\).
+
+For every such vector \(v\), map its \(m/2\) cosets to \(k\)-subsets
+of the \(b\) columns, as evenly as possible. Seat \(i\) applies the
+map to its edge and predicts the same bit \(\epsilon_i+\sum_{j\ne i}a_j\)
+on all selected columns from its own removal calculation.
+A survivor scores exactly when \(P(u)=\epsilon_i\).
+
+\checkpt{Moving a point}
+Flipping all predictions on a specified edge transfers one survivor
+point from the endpoint of parity \(\epsilon_i\) to the other.
+All such corrections will use only edges contained in
+\[
+                   B_i=\{0,e,v_i,e+v_i\}.
+\]
+This restriction holds even when a seat computes the wrong removals.
+\newpage
+\noindent\textbf{Proof of Theorem~\ref{thm:round}, continued.}
+
+\checkpt{How many points to move}
+Fix all normalized stacks for the analysis. For each formal mask
+\(u\in G\) and each \(i\in D\), put \(b_i(u)=1\) if \(u\notin B_i\)
+and the \(k\) bits of \(z_i\) selected using \(D_i\) and the coset
+of \(u\) are all equal to \(\epsilon_i+P(u)\). Otherwise put
+\(b_i(u)=0\). This is a lower bound on the actual contribution of
+\(i\), regardless of its corrections.
+
+For a binary word of length \(b\), the fraction of monochromatic
+\(k\)-subsets is at least
+\[
+                  2/q-\binom{k}{2}/b .
+\]
+Indeed sampling with replacement gives at least \(2/q\) by convexity,
+and repetition has probability at most \(\binom{k}{2}/b\). Each
+monochromatic coset choice gives a point at one of the two endpoints
+before excluding \(B_i\). Thus
+\[
+     \sum_{u\in G} b_i(u)
+       \ \ge\ \frac m2\left(2/q-\binom{k}{2}/b\right)
+                        -\binom bk-4.
+\]
+Choose \(b\) and then \(m\) large enough that this bound is at least
+\(m(1/q-1/(2sq))\).
+
+The net change needed from the survivors at \(u\) is
+\[
+ H(u)=w-A_{P(u)}+
+       \sum_{i\in D}\left(\mathbf 1_{\{\epsilon_i=P(u)\}}-b_i(u)\right).
+\]
+Clearly \(|H|\le 2s+2\). Since \(V(N)-w\ge1/q\) and the average
+of \(A_{P(u)}\) is \(N/2\), we have
+\[
+        \sum_{u\in G}H(u)\le -m/(2q)\le-2h,\qquad h=s(s+1)/2,
+\]
+by increasing \(m\) if needed.
+
+\checkpt{What a survivor can compute}
+Put \(W=(\bigcup_{i\in D}D_i)\setminus D\). The \(j\)-th removed
+seat sees the first \(j-1\) removals unchanged, so
+\(|W|\le s+(s-1)+\cdots+1=h\).
+Each survivor \(l\) knows \(D\). In place of \(D_i\) it makes the
+removals omitting both \(i\) and \(l\). Use these lists in the same
+formulas for \(W_{-l}\) and \(H_{-l}\), with \(D,N\) and all formal
+masks unchanged. For \(l\notin W\) the lists are correct, giving
+\(W_{-l}=W\) and \(H_{-l}=H\).
+\newpage
+\noindent\textbf{Proof of Theorem~\ref{thm:round}, continued.}
+
+\checkpt{Transferring a variable number of units}
+To transfer \(r(H)\in\{0,\ldots,R\}\) points on an edge in a specified
+direction, assign \(R+h\) distinct survivors of the edge vector and
+source parity bit. The allocation depends only on the indices in
+\(D\) and the public assignments. In this ordered group, seat \(l\)
+flips on this edge if
+\[
+   1+\#\{\text{earlier group members outside }W_{-l}\}\le r(H_{-l}).
+\]
+The members outside \(W\) transfer exactly \(r(H)\) points, because
+they use the correct count and there are at least \(R\) of them.
+Other members may give extra transfers. Use disjoint groups for
+these variable transfers. Then at most \(h\) extra transfers occur
+in total. A known fixed transfer needs just one survivor per unit,
+with no error.
+
+\checkpt{Balancing the masks}
+Use \(0,e\) as centers. Join every other vertex \(u\), called a leaf,
+to the center \(c\) of opposite parity. The vector of this edge is
+\(u+c\). Write \(H(u)=H_0(u)-\sum_{i\in D} b_i(u)\), where \(H_0\)
+is known from \(D\) and public data. Transfer \(s-H_0(u)\) units from
+\(u\) to \(c\) and \(s-\sum_{i\in D} b_i(u)\) variable units from \(c\)
+to \(u\). Here \(H_0(u)\le s\) since \(w\le\lfloor N/2\rfloor\).
+Thus the leaf gains \(H(u)+\delta_u\) with \(\delta_u\ge0\).
+
+For each center put \(L_c=H(c)+\sum_{u\text{ joined to }c}H(u)\).
+Set \(T=L_0+h\). Transfer \(\max(T,0)\) variable units from \(e\) to
+\(0\), and \(\max(-T,0)\) in the reverse direction. The actual net
+gain at \(0\) on this edge is \(T+\eta\), where
+\(|\eta|+\sum_{\text{leaves}}\delta_u\le h\). At \(0\) the gain in
+excess of demand is \(h+\eta-\sum_{u\text{ joined to }0}\delta_u\ge0\).
+At \(e\) it is
+\[
+           -\sum_{u\in G}H(u)-h-\eta-
+                         \sum_{u\text{ joined to }e}\delta_u\ge0 .
+\]
+All transfers use edges in the prescribed \(B_i\).
+
+The number of needed seats per vector and bit is bounded in terms
+of \(s,m\) alone, since \(|T|\le (2s+2)m+h\). Provide \(s\) spare
+seats per type for the removals and allocate in seat order.
+Every seat follows the rules with its own removal list.
+Unallocated seats keep their initial guesses. This proves the
+theorem. \hfill\(\square\)
+\newpage
+\section{Finite bounds for the first adjacent pair}\label{sec:bound}
+
+The bounds below use small lists of subsets in place of the even
+distribution of Section~\ref{sec:mask}. Write \(B=m/2\). A list of
+\(B\) subsets works for all vectors if every binary word on the \(b\)
+columns makes enough list entries monochromatic. Use the same list
+in any fixed order on the cosets for each vector.
+
+\checkpt{Three guesses}
+Take \(s=5\), \(h=15\), \(m=1\,024\) and \(B=512\). We construct
+a family of triples on \(55\) positions in which each pair appears
+exactly once.
+
+Use the \(27\) points of \(\mathbb F_3^3\) and the \(28\) points of
+\(\{\infty\}\cup\mathbb Z/27\mathbb Z\), as disjoint sets.
+Take all affine lines in the first set. Match its \(27\) points
+bijectively with the residues \(a\) modulo \(27\). For each such point
+adjoin triples consisting of that point and one of the pairs
+\[
+              \{\infty,a\},\qquad\{a-j,a+j\}\quad(1\le j\le13).
+\]
+These pairs partition the second set for each \(a\), and each pair
+of distinct residues has a unique midpoint modulo \(27\). This
+proves the required property.
+
+There are \(\binom{55}2/3=495\) triples. Each nonmonochromatic
+triple uses two bichromatic pairs, and there are at most \(27\cdot28\)
+such pairs. Thus at least \(495-27\cdot28/2=117\) triples are
+monochromatic. Pad the list to length \(512\) by repetitions.
+After excluding the four exceptional masks,
+\(\sum_u b_i(u)\ge113\) for every removed seat. For even \(N\)
+with \(w=N/2-2\) this gives
+\[
+                   \sum_u H(u)\le512-5\cdot113=-53<-2h.
+\]
+
+\checkpt{Counting seats}
+Here \(-2\le H_0\le3\) and \(-7\le H\le3\).
+Each vector of first bit one other than \(e\) has two leaf edges,
+with opposite center parities. Per bit at most seven known transfers
+and \(5+15=20\) seats for a variable transfer are needed on opposite
+edges. These groups may share seats, since the edges are disjoint
+and known transfers have no error. Add five spares per bit. For
+\(e\), \(|T|\le7B+15\), so \(7B+35\) seats per bit suffice.
+Thus \(N=2[25(B-1)+7B+35]=32m+20\) works, and the witness in
+Theorem~\ref{thm:main} can be taken with
+\[
+               \boxed{\quad 1\le w\le N/2-3=16\,391 .\quad}
+\]
+\newpage
+\noindent\textbf{Four guesses}
+For \(k=4,d=8\) the preceding proof can be made quantitative. Take
+\(s=9\), \(h=45\), \(m=2^{17}\) and \(B=m/2=65\,536\). We give a
+list of \(B\) four-subsets of \(b=120\) positions to use instead of
+the even distribution in Section~\ref{sec:mask}. It works for every
+word, so use the same list in any fixed coset order for every vector.
+
+\checkpt{A finite list of four-subsets}
+Index the positions by \(U=\mathbb F_2^7\setminus J\), where \(J\)
+is a three-dimensional linear subspace. Take all affine planes
+contained in \(U\). For each nonzero direction \(a\), the pairs
+\(\{x,x+a\}\) in \(U\) are disjoint. There are \(60\) pairs for each
+of the seven nonzero \(a\in J\) and \(56\) for the other \(120\)
+directions. Two pairs give a plane, counted once for each of its
+three nonzero directions. Thus the number of planes is
+\[
+          \big[7\tbinom{60}2+120\tbinom{56}2\big]/3=65\,730 .
+\]
+Delete any \(194\) planes.
+
+For any binary coloring let \(t_{a,c}\) count pairs of color \(c\)
+in direction \(a\). Their sum is at least \(2\binom{60}2\), by
+convexity in the color class sizes. Put \(z=\binom{60}2/127\).
+Again by convexity, the number of monochromatic planes before deletion is
+\[
+   \tfrac13\sum_{a,c}\tbinom{t_{a,c}}2
+          \ge 127z(z-1)/3>7\,632 .
+\]
+After deletion and excluding the four exceptional masks per seat,
+\(\sum_u b_i(u)\ge 7\,434\). For even \(N\) with \(w=N/2-4\)
+this gives \(\sum_u H(u)\le B-9\cdot7\,434<-2h\).
+
+\checkpt{Counting seats}
+Here \(-4\le H_0\le5\) and \(-13\le H\le5\). Each vector other
+than \(e\) with first bit one has two leaf edges, with opposite
+center parities. Per bit it needs at most \(13\) known transfers
+and \(9+45=54\) seats for a variable transfer on the other edge.
+These groups can share seats since the edges are disjoint and
+the known transfers have no error. Add nine spares per bit.
+For \(e\), \(|T|\le13B+45\), so \(13B+99\) seats per bit suffice.
+Thus \(N=2[63(B-1)+13B+99]=76m+72\) works. Consequently there is a witness with
+\[
+                      1\le w\le38m+31=4\,980\,767 .
+\]
+This is an upper bound only. The argument does not settle two guesses.
+\end{document}
+

@@ -1,0 +1,145 @@
+\section{Uniform transfer from nearly constant total scores}
+
+The number of active roles below is fixed. Their bit sets may be
+finite or countably infinite, with no bound on the finite sizes.
+We use the product law on the independent fair bits of these roles.
+For a set of roles \(S\), let \(E_S\) denote averaging over their bits
+alone. On a single role the Walsh characters are
+\(\chi_P(x)=(-1)^{\sum_{p\in P}x(p)}\) for finite sets \(P\) of bit
+positions. Write \(L_j\) for orthogonal projection on Walsh degrees
+\(1,\ldots,d\) in role \(j\), leaving all other variables as parameters.
+
+\begin{lemma}\label{lem:adjacent-sparse-transfer}
+Fix \(r,d,B,K\). On a product of \(r\) independent bit blocks let
+\((a_p)_{p\in\mathcal P}\) be a finite or countable family of measurable
+real functions bounded in absolute value by \(K\). At each point at
+most \(B\) of the functions are nonzero. Put
+\[
+                    \Pi=\prod_{j=1}^r (I-L_j).
+\]
+Uniformly over the bit sets and the family,
+\[
+          \sum_p\|\Pi a_p\|_2^2\longrightarrow0
+          \quad\Longrightarrow\quad
+          \sum_p|\mathbb E a_p|\longrightarrow0 .
+\]
+\end{lemma}
+
+\begin{proof}
+First, for an event \(A\) in one bit block, its low-degree projection
+satisfies
+\[
+                         \|L1_A\|_2^2\leq3^d\Pr(A)^{3/2}.
+\]
+Indeed \(\|f\|_4\leq3^{d/2}\|f\|_2\) for every polynomial of degree
+at most \(d\). For finitely many bits this follows by induction on
+their number. Writing \(f=g+\chi_{\{i\}}h\) in the last bit,
+the fourth moment formula and Cauchy--Schwarz give
+\(\|f\|_4^2\leq\|g\|_4^2+3\|h\|_4^2\), and \(h\) has degree at most
+\(d-1\). The bound passes to countably many bits by truncation.
+Apply it to \(f=L1_A\) in
+\(\|f\|_2^2=\mathbb E(f1_A)\leq\|f\|_4\Pr(A)^{3/4}\).
+
+Set \(A_p=\{a_p\ne0\}\), so \(\sum_p\Pr(A_p)\leq B\).
+Choose thresholds \(1=t_0>t_1>\cdots>t_r>0\) and enlarge each
+support to
+\[
+       H_p=\bigcup_{S\subseteq\{1,\ldots,r\}}
+                         \{ E_S 1_{A_p}\geq t_{|S|}\}.
+\]
+The empty set of roles ensures \(A_p\subseteq H_p\), and Markov's
+inequality gives
+\[
+                       \sum_p\Pr(H_p)\leq 2^rB/t_r .
+\]
+We show that the \(1_{H_p}\)'s have arbitrarily small total
+low-degree projection in every one of the \(r\) blocks.
+
+Fix \(j\) and hold all the other blocks fixed. If any term indexed by
+\(S\ni j\) is present, the entire fiber belongs to \(H_p\) and
+the projection vanishes there. On the remaining fibers, for each
+\(S\not\ni j\), \(k=|S|\), we have
+\(E_{S\cup\{j\}}1_{A_p}<t_{k+1}\). Thus the fiber probability
+\[
+             u_{p,S}=E_{\{j\}}1_{\{E_S1_{A_p}\geq t_k\}}
+\]
+is at most \(t_{k+1}/t_k\). Apply the one-block inequality and
+\((\sum u)^{3/2}\leq 2^{r/2}\sum u^{3/2}\) on these fibers.
+After integration, use
+\(\mathbb E u_{p,S}\leq\Pr(A_p)/t_k\) to obtain
+\[
+       \sum_p\|L_j1_{H_p}\|_2^2
+       \leq 3^d 2^{r/2}B
+               \sum_{k=0}^{r-1}\binom{r-1}{k}
+                    \left(\frac{t_{k+1}}{t_k^3}\right)^{1/2}.
+\]
+For fixed \(r,d,B\) the right-hand side can be made as small as
+desired by choosing each \(t_{k+1}\) sufficiently small after \(t_k\).
+Since the projections commute, this also makes
+\(\sum_p\|(I-\Pi)1_{H_p}\|_2^2\) arbitrarily small.
+
+Put \(b_p=\operatorname{sgn}(\mathbb E a_p)1_{H_p}\).
+In the Hilbert space direct sum of the \(L^2\) spaces,
+\[
+ \begin{split}
+ \sum_p|\mathbb E a_p|
+ &=\langle a,b\rangle\\
+ &\leq (2^rB/t_r)^{1/2}
+                  \left(\sum_p\|\Pi a_p\|_2^2\right)^{1/2}
+        + K\sqrt B\left(\sum_p\|(I-\Pi)b_p\|_2^2\right)^{1/2}.
+ \end{split}
+\]
+First choose the thresholds to control the second term and then
+take the projected norm in the first term sufficiently small.
+\end{proof}
+
+\begin{lemma}\label{lem:adjacent-transfer}
+Fix the number \(m\) of independent fair bit blocks, as well as
+\(d,B,K\). Suppose each bounded measurable function \(f_i\),
+\(|f_i|\leq K\), has the form
+\[
+           f_i(x)=\sum_{1\leq|P|\leq d}
+                         a_{i,P}(x_{-i})\chi_P(x_i),
+\]
+with at most \(B\) nonzero terms for each fixed \(x_{-i}\).
+If \(\|\sum_i f_i\|_2\to0\), then, uniformly in the bit set sizes,
+\[
+        \max_i\sup_{z_i}
+          \bigl|\mathbb E_{x_{-i}} f_i(z_i,x_{-i})\bigr|\longrightarrow0 .
+\]
+The same conclusion holds after replacing \(z_i\) by an arbitrary
+independent random input. Extra independent background variables are
+allowed, and the replacement may depend on those variables alone.
+\end{lemma}
+
+\begin{proof}
+Fix \(i\). Project the sum onto degrees \(1,\ldots,d\) in block \(i\),
+and away from those degrees in every other block. This kills every
+\(f_j\) for \(j\ne i\). By Parseval in block \(i\),
+\[
+      \sum_P\left\|\left(\prod_{j\ne i}(I-L_j)\right)
+                     a_{i,P}\right\|_2^2
+      \leq \left\|\sum_j f_j\right\|_2^2.
+\]
+The preceding lemma gives \(\sum_P|\mathbb E a_{i,P}|\to0\).
+This bounds the expectation at every fixed replacement since each
+character has modulus one. Interchanging the sum and expectation is
+valid by pointwise sparsity and boundedness. The result for random
+replacements follows by averaging. For independent background data
+condition on those data first, apply the uniform bounds on the event
+where the conditional squared norm is small, and use Markov's
+inequality on its complement.
+\end{proof}
+
+\paragraph{Use with two guesses.}
+A two-bit hit indicator minus its fair mean has at most three
+nonconstant Walsh characters in its own block. Averaging over a fixed
+number of orientations of a separate seat keeps their number bounded.
+A test stack consisting of a long fair prefix followed by one repeated
+fair bit can itself be treated as an active block. Conditional on all
+other blocks its centered hit still has degree at most two, even if
+both guesses use the repeated bit. If the probability of both guesses
+falling in the tail tends to zero, the error from replacing its
+conditional mean by \(1/4\) tends to zero in \(L^2\). Keeping its
+bits in the product allows the length of the test prefix to grow
+without affecting the bounds.

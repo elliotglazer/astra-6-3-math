@@ -1,0 +1,176 @@
+% Low matching boundary for the label-interval version.
+% Include after the small-discard nomination rule and the matching selector.
+\section{Maintaining the grant quotas at the lower matching boundary}
+\label{sec:coding-matching-interval}
+
+Here $C_{\rm match}$ denotes the matching cutoff on
+$\ell=b+2h$, where $b$ counts the matched pairs after
+the preliminary removals. The count used to estimate
+the pool of movable winners includes any earlier
+discards as well. Use Lemma~\ref{lem:matching-label-batches}
+with $G$ consecutive intervals of labels modulo $G$.
+Write $\pi(i)$ for the interval index of $i$. Order
+the labels as in the small-discard rule and cut only
+between complete fourteen-label clusters, allowing
+the terminal remainder. The intervals can have at
+most $3d/G$ labels each. Moving the two pivot mates
+in the ordinary order causes an error of at most
+two seats in restricting an alternating sum to an
+interval.
+
+\paragraph{The changed seats.}
+At $\ell=C_{\rm match}-2$ every singleton survivor
+has apparent $\ell_v=C_{\rm match}$, while every free
+survivor has $\ell_v=C_{\rm match}-2$. At lower levels
+no survivor reaches the selector. At the boundary
+the matching record $R$ of the selector is common
+to all singleton survivors. It retains the raw tags
+except for placeholders at the singleton survivors.
+Indeed omitting a singleton preserves the matching,
+and any covered contact becoming private does so
+on a matched actor, whose raw tag is retained either
+way. The numerical cutoff at the selector is also
+common. Write $a(R)$ for the selected residue. The
+apparent missing set at a singleton with label $i$
+is $M\cup\{i\}$, so the change applies either nowhere
+or on exactly the singleton labels in the interval
+\[
+                  I=a(R)-\sum_{j\in M}\pi(j)\pmod G .
+\]
+The replacement on these seats gives at least
+$|S_I|/4-\theta h-E$ hits, where $S_I$ consists
+of the changed seats, $\theta=1/4-\sigma<1/4$ and $E=K_0$ is fixed
+independently of $G$. Only this estimate on the
+ordinary colors is needed.
+
+\paragraph{Balancing the remaining singleton predictions.}
+Use the original cofactor and seven-packet rule of
+Section~\ref{sec:coding-nominations}. Whenever
+$h\le H$ at this mixed level, the matching size
+is at least $C_{\rm match}-2-2H$, so the bounded
+discard range cannot occur for large $d$. When
+$h>H$ all roles are ordinary. For the ordinary rule,
+the signed singleton count in $I$ has magnitude at
+most three, by the label order and the two possible
+pivot mates. The same estimate holds after genuine
+full-cluster replacements, since each such cluster
+is wholly inside or outside the interval and the
+seven pairs have seven winners both before and after
+replacement. At a closed $M$ these are all the
+replacements. On the complement the signed count
+is therefore bounded by four.
+
+In a nonclosed supported program the false insertion
+calculation of Section~\ref{sec:coding-nominations}
+also restricts to $I$. In the singleton part of that
+calculation simply exclude pairs or groups of four
+straddling either additional interval endpoint.
+At most eight further labels are excluded, and the
+same moving-marker comparison applies to each
+remaining eligible pair or group. The number of
+blocks in that argument is the number of
+label blocks of the tournament, fixed before $G$.
+No free actor is changed by the selector.
+Consequently the singleton discrepancy on the
+unchanged part of every supported program is bounded
+independently of $G$. Outside support the bound is
+absolute, since the closed boundary programs have
+only genuine replacements and all other unsupported
+programs are ordinary.
+
+
+\paragraph{Recording the interval in the grants.}
+The actual interval need not be inferred at the
+singleton's line. Append just the common residue
+$a(R)$ and the common cutoff indicator to the
+finite address used for a singleton guess, with
+a dummy value outside this selector level. At the
+actual label $i$, the missing set $M$ is recovered
+by deleting $i$ from the visible missing set.
+The grant program can therefore recover $I$ and
+omit its changed seats \emph{before} forming the
+movable list and its quota. This is important when
+a heavy resource is allowed to reassign arbitrary
+denials. An interval bound on the original paired
+basal grants alone would not control that operation.
+The two extra entries are functions of the graph
+of public tags and the finite selector table, not
+of the gate choices, the hidden parity bit or the
+grant flags. They can be included before selecting
+the private masks. When forming hypothetical
+programs, include all values of these two entries,
+not only the ones arising in actual lists. Within
+a fixed visible program and actual label there is
+still just one restored singleton program for a
+correct sign. Distinct programs sharing a movable
+winner still have distinct addresses at that label.
+No hidden contact of the acting singleton is needed.
+
+For a predecessor program a change of the table
+at one other closed missing set still affects at
+most one singleton. The ordinary selector itself
+does not use this changed table. It is harmless
+to leave the predecessor's flags unchanged and
+charge that one loss.
+
+The single-program pool loses at most $3d/G$
+labels and the intersection of two programs at most
+$6d/G$. Choose $G$ so large that this is less
+than half the original linear lower bounds. The
+argument applies also when only one of the two
+programs is at the boundary. It does not increase
+the required constants for supplementary grants.
+
+\paragraph{The numerical margin.}
+On the mixed level the nominal half and quarter
+count before any errors is
+\[
+                q+m/2+(a+h+c)/4 ,
+\]
+where $a$ denotes the extra labels of preliminary
+removals in Section~\ref{sec:coding-nominations}.
+The preceding calculation changes the loss outside
+support by at most $\theta h+E+O(1)$. Before any
+designation the available margin over $q+m$ there
+is therefore at least
+\[
+          (a+c)/4+(1/4-\theta)h-m/2-E-O(1).
+\]
+Choose $H,A$ large enough to pay the required
+rounding and predecessor costs when $h\ge H$
+or $a>A$. Keep the original small-discard preferred
+rule, which is never mixed at $h\le H$. At a closed
+designated program with $h<H$ in the many-discard
+range, the original free-seat tilt can be increased
+by a fixed amount. More explicitly, put the favored
+prediction on the first
+\[
+             \min\{f',\lceil(f'+B_*)/2\rceil\}
+\]
+apparent free ranks as before. At the mixed level
+$f\ge b\to\infty$ when $h\le H$, so the favorable
+gain over $f/2$ is at least $B_*/2-2$. Take $B_*$
+large compared with $m+H+E+1$ to leave the required
+demotion margin even after the selector loss.
+The opposite cost is at most $B_*/2+2$.
+Choose the bounded-discard cutoff $D$ sufficiently
+large for the original favorable estimate when
+$f\le B_*$ off the mixed level, and the repeated
+cutoff $C$ last, large compared with
+$m+D+H+E+B_*+1$. This also pays for a designation
+on a closed program with $c>C$. All remaining losses
+inside support are bounded by fixed constants, so
+the original supplemental calculation applies after
+an increase of its constant budget.
+
+Finally, on $\ell=C_{\rm match}-1,C_{\rm match}$
+the external free-seat rule before any further
+switch gives at least $f/2-O(1)$ hits uniformly in
+$h,c$. The exceptional packet range on such lines
+has bounded $h,c$, the free tilt has fixed cost,
+and the ordinary cofactor otherwise has discrepancy
+at most one. This verifies the lower free-seat
+requirement of the sparse matching estimates without
+any dependence on $G$.
+
+

@@ -1,0 +1,426 @@
+\section{Forcing facts used in the proofs}\label{forc:section}
+
+We give the set forcing arguments needed here, including their
+relative consistency interpretation.  We work in ZFC, with
+stronger conditions smaller.  All orders are nonempty sets with a
+largest element, which may be adjoined.  A preorder suffices.
+Two conditions are compatible if they have a common extension.
+An antichain consists of pairwise incompatible conditions.  A set
+is dense if every condition has an extension in it, and predense
+if every condition is compatible with a member.  Thus an antichain
+is maximal precisely when it is predense.
+
+\subsection{Boolean values}\label{forc:values}
+
+For an order $P$ let $D^\perp$ consist of the conditions incompatible
+with every member of $D$.  The sets $D=D^{\perp\perp}$ form a
+complete Boolean algebra $B$ under inclusion.  Indeed, double
+perpendicular is a closure operation, and for a downward closed
+set $D$ its closure consists of those $p$ below which $D$ is dense.
+Meets are intersections, joins are closures of unions, and
+complement is perpendicular.  Intersection with a closed set
+commutes with closing a downward closed set, by the density test.
+This gives distributivity, and the complement laws follow directly.
+Write $e(p)=\{p\}^{\perp\perp}$.  Then
+\[
+ p\in b\ \Longleftrightarrow\ e(p)\le b,\qquad
+ e(p)\wedge e(q)=\bigvee_{r\le p,q}e(r).
+\]
+For the second equality, below any member of the intersection
+one can refine first below $p$ and then below $q$.  The $e(p)$
+are dense among the nonzero elements.
+
+A name is a function $a$ on a set of earlier names with values in
+$B$, built by recursion on ordinal ranks.  Its rank is
+$\sup\{\operatorname{rank}(t)+1:t\in\operatorname{dom}a\}$.
+At every ordinal the names of smaller rank form a set by
+power set and replacement. The recursions below on these sets
+agree on overlaps by uniqueness and define the Boolean value
+for each fixed formula. We understand axiom schemes and
+references to formulas instance by instance.
+Use zero for missing coefficients and write $D_a$ for its domain.
+Put $u\Rightarrow v=\neg u\vee v$ in $B$.  Define the values of
+membership and equality by
+\begin{align*}
+ M(a,b)&=\bigvee_{t\in D_b} b(t)\wedge E(a,t),\\
+ E(a,b)&=\bigwedge_{s\in D_a}\bigl(a(s)\Rightarrow M(s,b)\bigr)
+     \wedge\bigwedge_{t\in D_b}\bigl(b(t)\Rightarrow M(t,a)\bigr).
+\end{align*}
+Here and below, the sorted ranks in decreasing order decrease
+lexicographically in the atomic recursions.  Use the Boolean
+operations for connectives and the join over all names for an
+existential quantifier.  For each fixed formula this is a set
+join, by separation of the realized values in $B$.  Denote the
+result by $\|\varphi\|$, and write $p\Vdash\varphi$ if
+$e(p)\le\|\varphi\|$.
+
+Equality is reflexive by induction and symmetric by definition.
+For transitivity and substitution, prove simultaneously
+\begin{align*}
+ E(a,b)\wedge E(b,c)&\le E(a,c),\\
+ E(a,b)\wedge M(a,c)&\le M(b,c),\\
+ E(a,b)\wedge M(c,a)&\le M(c,b).
+\end{align*}
+In the first line test each argument of $a$ using the third line
+at smaller ranks, then reverse $a,c$.  In the second expand
+$M(a,c)$ and use the first line.  In the third expand $M(c,a)$,
+use $E(a,b)\wedge a(t)\le M(t,b)$ and apply the second line.
+This proves the induction.  Substitution extends to all formulas
+by induction on formulas.  In particular
+\[
+ \|\exists x\in a\ \varphi(x)\|
+    =\bigvee_{t\in D_a}a(t)\wedge\|\varphi(t)\|.
+\]
+The canonical name $\check A$ lists $\check x$ for $x\in A$
+with coefficient one.  Ground membership and equality on these
+names have their ordinary values by induction on ranks.
+The displayed rule therefore preserves every bounded formula
+on checked parameters.
+
+\begin{lemma}[Decisions and witnesses]\label{forc:decide}
+Conditions deciding any given formula are dense.
+For each formula $\varphi(x)$ with name parameters there is a name
+$a$ with $\|\varphi(a)\|=\|\exists x\,\varphi(x)\|$.
+If a condition forces membership in $\check A$, extensions
+deciding an individual value $\check x$ with $x\in A$ are dense
+below it.
+\end{lemma}
+
+\begin{proof}
+For the density assertions use the density of $e[P]$, the
+membership formula, and common extensions.  For witnesses choose
+a maximal disjoint family of nonzero $b\in B$ each below some
+$\|\varphi(a_b)\|$.  Their join is the existential value.  The
+witnesses can be chosen in a set by first taking the least possible
+rank for each $b$, then using choice.  Mix them into a name on
+the union of their domains with coefficients
+$a(t)=\bigvee_b b\wedge a_b(t)$.  On $b$ the coefficients agree
+with those of $a_b$, so $b\le E(a,a_b)$.  Substitution gives
+the result.
+\end{proof}
+
+\begin{proposition}[The consistency interpretation]\label{forc:metatheorem}
+Every axiom of ZFC has value one.  If a theory $T$ extending ZFC
+proves that some condition in a set forcing forces a sentence
+$\psi$, consistency of $T$ implies consistency of
+$\mathrm{ZFC}+\psi$.
+\end{proposition}
+
+\begin{proof}
+The Boolean rules validate first-order deduction.  More precisely,
+a lower bound on the values of the hypotheses is preserved by a
+derivation.  This follows for propositional tautologies by the
+finite Boolean laws, for equality by substitution, and for
+quantifiers by the meet and join rules, allowing all assignments
+of names to free variables.
+
+Here are the set axioms.  Extensionality follows by testing the
+arguments in the equality formula.  An empty list gives the empty
+set.  Listing two names with coefficient one gives their pair.
+For the union of $a$ list the arguments $t$ of its arguments with
+coefficients $\bigvee_{s\in D_a}a(s)\wedge s(t)$.  The checked
+$\omega$ witnesses infinity.  Separation on $a$ uses the
+coefficients $a(t)\wedge\|\varphi(t)\|$.  For the power set list
+with coefficient one all functions on $D_a$ bounded pointwise by
+$a$.  Each is a subset of $a$, and wherever $x\subseteq a$ the
+function with coefficients $a(t)\wedge M(t,x)$ equals $x$, by
+the separation calculation.
+
+For collection choose, for each $t\in D_a$, a witness name $v_t$
+from Lemma~\ref{forc:decide} for $\exists y\,\varphi(t,y)$.
+Again use least ranks to make a set of choices.  Listing the
+$v_t$ with coefficient one supplies the collecting set by the
+bounded quantifier rule.  Separation then gives replacement.
+If foundation failed on a nonzero value $b$ for a nonempty $a$,
+take a name $x$ of least rank with $b\wedge M(x,a)>0$.
+On this intersection some member of $x$ lies in $a$, giving an
+argument of $x$ of smaller rank with the same positivity property.
+
+Finally enumerate $D_a$ bijectively as $(t_\xi:\xi<\gamma)$.
+List the ordered pairs $(\check\xi,t_\xi)$ with coefficients
+$a(t_\xi)$, using the pair construction.  The resulting relation
+is a function on a subset of $\check\gamma$ onto $a$.
+Checked ordinals are ordinals by bounded absoluteness and
+foundation.  Least preimages thus well-order $a$, proving choice.
+
+If there were a proof of contradiction from ZFC and $\psi$, this
+calculation for the finitely many formulas and axioms of that proof
+would give $\|\psi\|=0$ in ZFC for every such forcing, contradicting
+the asserted condition in $T$.  This is a proof transformation
+for each finite proof.
+It requires no assumption of a transitive model.
+\end{proof}
+
+There are no new ordinals in the following precise sense.  On the
+value where a name of rank $\gamma$ is an ordinal, each of its
+members is below $\check\gamma$ by induction and the bounded
+quantifier rule.  Hence the ordinal is at most $\check\gamma$,
+and a ground value can be decided densely.  In particular the
+checked $\omega$ is still $\omega$, since it is a nonzero limit
+ordinal all of whose nonzero members are successors.
+
+\subsection{Generic notation and restriction}\label{forc:restriction}
+
+Write $G$ for the name listing $\check p$ with coefficient $e(p)$.
+It is forced to be a filter, upward closed and directed, by the
+two identities for $e$.  It meets each ground dense set since
+the corresponding join is one.  The upward closure $U$ of
+$e[G]$ in the checked algebra satisfies
+$\|\check b\in U\|=b$.  For each ground family of Boolean values,
+its join belongs to $U$ exactly when some member belongs to $U$.
+Indeed both events have that join as their value, and the latter
+implies the former.  The same argument gives the filter and
+complement laws.  Evaluate a ground name $a$ recursively by
+collecting the evaluations of the arguments whose coefficients
+belong to $U$.  This evaluation of $\check a$ equals $a$ with
+value one.  Indeed, by induction the value for membership of $x$
+in the evaluated set is
+$\bigvee_{t\in D_a} a(t)\wedge E(x,t)=M(x,a)$.
+Thus, for each fixed formula with
+name parameters, its truth in $V[G]$ means equivalently that
+$G$ meets the ground set of conditions forcing it.  Both events
+have value $\|\varphi\|$, and the latter implies the former.
+These conventions also apply below a fixed condition.  In
+particular, finite lists of ground elements are old, as one
+can decide their length and then all their entries successively.
+
+A regular inclusion $Q\subseteq P$ has the induced order, preserves
+incompatibility and makes every maximal antichain of $Q$ predense
+in $P$.  A projection $\pi:P\to Q$ is order preserving, takes
+top to top and satisfies
+\[
+   q\le\pi(p)\ \Longrightarrow\
+           (\exists r\le p)\ \pi(r)\le q .
+\]
+In particular the lift may strengthen the prescribed restriction.
+If $\pi$ retracts an inclusion and $p\le\pi(p)$ in $P$, the
+inclusion is regular.  Restrict a common extension to check
+incompatibility, and lift a common refinement in $Q$ to check
+predensity.
+
+\begin{lemma}[Reading in a smaller order]\label{forc:regular}
+A regular inclusion induces a generic filter $G\cap Q$ and a
+projection induces the upward closure of $\pi[G]$.  In either
+case the Boolean values of bounded formulas about smaller names
+are carried to the corresponding values in the larger order by
+a complete Boolean embedding.  This applies in particular to
+the values read from ground deciding antichains.
+\end{lemma}
+
+\begin{proof}
+For a regular inclusion send $b$ in the algebra of $Q$ to
+\[
+                 h(b)=\bigvee_{q\in b}e_P(q).
+\]
+Disjoint elements have disjoint images by preservation of
+incompatibility.  If a downward closed $D\subseteq Q$ is dense
+below $q$, take a maximal antichain in $Q$ contained in the dense
+set $D\cup\{r:r\perp q\}$.  Its predensity in $P$ gives
+$e_P(q)\le\bigvee_{r\in D}e_P(r)$.  Thus closing $D$ does
+not change that join.  This proves preservation of arbitrary
+joins and of the top, hence also of complements.  Nonzero
+elements have nonzero images, and $h(e_Q(q))=e_P(q)$.
+
+For a projection use instead
+$h(b)=\bigvee_{\pi(p)\in b}e_P(p)$.  The preimage of a
+downward closed set dense below $\pi(p)$ is dense below $p$,
+by lifting.  Thus the same closure calculation proves preservation
+of joins.  Disjointness follows by monotonicity and injectivity
+by lifting at the top.  In fact
+$e_P(p)\le h(b)$ exactly when $\pi(p)\in b$, since otherwise a
+refinement of $\pi(p)$ in $b^\perp$ lifts below $p$.
+
+Translate names recursively by applying $h$ to the coefficients,
+taking joins at repeated arguments.  The atomic formulas and the
+bounded quantifier rule then commute with $h$ by induction.
+The smaller generic name translates to the stated filter. For
+an inclusion this follows from $h(e_Q(q))=e_P(q)$. For a
+projection observe that $\{r:\pi(r)\le q\}$ is dense below
+every $p$ with $\pi(p)\in e_Q(q)$. Indeed, after any
+strengthening, take a common refinement of its image and $q$,
+then lift. Thus the value of $q$ belonging to the upward
+closure of $\pi[G]$ is $h(e_Q(q))$.  Being a filter and meeting each given
+ground dense set are bounded assertions.  A maximal antichain
+below a given condition is likewise met whenever the condition
+belongs to the filter, by predensity below it.
+\end{proof}
+
+Thus a winning strategy on a particular set of stacks still
+works on that set in a larger extension.  Indeed, quantify over
+that set, its finite powers and the specified numerical data.
+In particular, take the ground set of all nice codes of the
+smaller order, and the smaller name listing those names with
+coefficient one. Its image lists their translated evaluations.
+Every finite tuple from that set is evaluated from a tuple of
+the codes. That set of stacks need not exhaust the stacks in
+the larger extension.
+
+\subsection{Countable antichains and finite supports}
+
+An order is ccc if each antichain is countable.  We use the
+following elementary selection.  From an uncountable indexed
+family of finite sets one can select uncountably many with a
+common pairwise intersection, the root of a delta system.
+Restrict to a fixed size and induct on it.  If one point occurs
+uncountably often, remove it there and use induction.  Otherwise
+choose $\omega_1$ disjoint members successively, as each
+countable union excludes only countably many indices.
+
+\begin{lemma}\label{forc:ccc}
+A ccc forcing preserves cardinals and cofinalities.
+Every real has a nice name consisting of a maximal deciding
+antichain for each bit with its bit labels.  The antichains may
+be chosen in any fixed dense presentation.
+\end{lemma}
+
+\begin{proof}
+For a forced ground value use Lemma~\ref{forc:decide} to take
+a maximal antichain of deciding conditions in the presentation,
+below the given condition.  There are only countably many
+possible values on this antichain.  Thus a function on an infinite
+ground ordinal $\eta$ into ground ordinals has range covered by
+a ground set of size at most $|\eta|$, by taking the union of
+the possible values for each argument.  This precludes a
+surjection onto a larger ground cardinal, or a cofinal map into
+an ordinal of larger ground cofinality.  Finite sizes and
+finite cofinalities are absolute, and old cofinal maps persist.
+In particular a countable set of ground ordinals is covered
+by a ground countable set, using an enumeration if nonempty.
+
+Identify a binary stack with a subset of $\omega$.  For each
+$n$ give $\check n$ the join of the $e(p)$ from the antichain
+for bit $n$ labelled one.  This name represents the required
+stack.  If the stack was given only under a condition, first
+mix with a fixed default off its Boolean value.  In a dense
+presentation of infinite size $\theta$ there are at most
+$\theta^{\aleph_0}$ such codes.
+\end{proof}
+
+For clarity we describe the finite-support iteration in the
+presentation needed here.  At cut $\alpha$ let $P_\alpha$
+force that the next order $Q_\alpha$ has its elements in a
+fixed ground set of possible records, with a fixed top.
+Membership and comparison can depend on the earlier generic.
+A condition at cut $\beta$ has finitely many entries at stages
+$\alpha<\beta$, with omitted entries equal to top.  Its prefix
+at $\alpha$ must force the entry to belong to $Q_\alpha$.
+For $p\le q$ each prefix of $p$ must force its entry to extend
+the corresponding entry of $q$.  This recursively defines the
+decided presentation.  If names for entries are allowed, decide
+the last entry by an earlier strengthening and then apply prefix
+density by induction.  The finite support is bounded at a
+limit, so the decided presentation is dense.
+
+\begin{proposition}\label{forc:iteration}
+Initial segments are regular, and restriction to a prefix is a
+projection.  The generic at a successor gives a stage filter
+meeting every dense set named in the preceding order.
+If each stage is forced ccc, every cut is ccc. In that case,
+at a cut of
+uncountable cofinality every real has a nice name from some
+strictly earlier cut.
+\end{proposition}
+
+\begin{proof}
+Replace a prefix by a strengthening, retaining the suffix.
+An induction up the suffix shows that all later membership
+and order tests persist.  This gives the projection and the
+regular inclusion.  At a successor take the upward closure of
+the stage entries of the generic.  It is directed by the
+definition of extension.  If the prefix forces that a named
+subset of the stage order is dense, strengthen the prefix
+to decide a ground entry in that subset below the current
+entry, and use it at the stage.  This proves the assertion
+about the stage filter.  Here the comparisons and the membership
+in the named set are bounded statements about preceding names.
+
+Induct for the chain condition.  At a successor, given an
+antichain $(p_i,x_i)$, $i<\omega_1$, the preceding order forces
+that the $x_i$ with $p_i$ in its generic form an indexed
+antichain.  Otherwise an earlier common refinement of two such
+$p_i$ could be strengthened to decide a common lower entry,
+contradicting incompatibility.  The index set is thus forced
+countable.  By Lemma~\ref{forc:ccc} it is covered by one ground
+countable set, whereas each $p_i$ forces its own index into it.
+At a limit thin the finite supports to a delta system.  Take
+a cut above the root and strictly below the limit.  Some two
+prefixes there are compatible by induction.  Append their
+disjoint tails to a common refinement.  Each subsequent
+membership test holds since the corresponding earlier prefix
+has only been strengthened.
+
+Finally all the finite supports of a nice name together use
+only countably many stages.  At a cut of uncountable cofinality
+they are bounded below a smaller cut.  The same antichains are
+maximal there, since any common extension restricts to one in
+that segment.  Conversely earlier maximal antichains remain
+maximal by regularity, so nice names lift to later cuts.
+\end{proof}
+
+\subsection{Cohen coordinates and the continuum}\label{forc:coordinates}
+
+For a ground set $A$ let $\mathbb C(A)$ consist of finite partial maps
+$A\times\omega\to 2$, ordered by extension.  It is ccc by the
+delta-system argument on domains, thinning to agree on the root.
+For $S\subseteq A$ in the ground there is a direct factorization
+\[
+          \mathbb C(A)=\mathbb C(S)\times\mathbb C(A\setminus S)
+\]
+by restriction, so $\mathbb C(S)$ is regular.  The generic union gives
+a total binary stack at each coordinate by density.  If
+$i\notin S$, that stack differs from every stack named on $S$.
+Given a condition, choose a fresh position at $i$, decide the
+other stack's bit by strengthening on $S$, and set the opposite
+bit at $i$.  In particular the coordinate stacks are distinct.
+Finite partial maps on any ground set of individual bits have
+the same restriction and chain condition properties.
+
+\begin{lemma}\label{forc:cohen}
+Each real in a $\mathbb C(A)$ extension is supported by a countable
+ground subset of $A$.  For each infinite ground cardinal
+$\theta$, any family of at most $\theta$ reals is contained in
+the reals of a common coordinate extension on a ground set of
+size at most $\theta$.  Sentences with checked parameters are
+decided by the top condition.
+\end{lemma}
+
+\begin{proof}
+A nice name uses only countably many coordinates, and its
+antichains remain maximal on those coordinates by restriction.
+For a family take a name for a list covering it, indexed by
+$\theta$, below the condition in question.  Choose nice names
+with defaults for the individual entries and take the union of
+their supports, also including the coordinates of the condition.
+For the last assertion, given $p,q$ flip finitely many bits to
+send $p$ to a condition compatible with $q$.  This automorphism
+acts on Boolean values and names by recursion, commuting with
+the formula rules and fixing checked parameters.  Thus $p,q$
+cannot force opposite answers.  Use the density of decisions.
+\end{proof}
+
+\begin{corollary}\label{forc:ch}
+Relative to consistency of ZFC one may begin with CH.  In a
+ground with CH, for every positive finite $d$ the extension by
+$\mathbb C(\aleph_d)$ has continuum $\aleph_d$.
+\end{corollary}
+
+\begin{proof}
+To arrange CH use countable partial maps from $\omega_1$ to
+the ground set of reals, ordered by extension.  A decreasing
+sequence of length $\omega$ has a lower bound given by its
+union.  Deciding successive terms and then taking such a bound
+shows that every countable sequence of ordinals is old.
+Thus $\omega_1$ is preserved and there are no new reals.
+The generic union maps $\omega_1$ onto all old reals, since
+every domain position and every range requirement can be
+included densely.  Apply Proposition~\ref{forc:metatheorem}.
+
+Under CH, $\aleph_1^{\aleph_0}=\aleph_1$.  Inductively
+$\aleph_d^{\aleph_0}=\aleph_d$ for positive finite $d$, since
+countable sequences in a successor cardinal are bounded there
+and each proper initial segment has size at most the preceding
+cardinal.  Now count nice names in the ccc order of size
+$\aleph_d$ and use the distinct coordinate stacks for the reverse
+inequality.
+\end{proof}
+

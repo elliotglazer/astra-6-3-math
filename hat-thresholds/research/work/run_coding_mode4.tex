@@ -1,0 +1,125 @@
+% Standalone section. Uses amsmath, amssymb, amsthm and the theorem environment.
+\section{Choosing one mode at each seat}
+
+Write \(V=\mathbb F_2^2\) and suppose \(d\) is a multiple of three.
+Give each of the three nonzero directions \(v\) exactly \(d/3\)
+seats. At a seat of direction \(v\) the four possible modes are
+the pairs \(e\subset V\) containing one point from each coset of
+\(\{0,v\}\). Mark each mode either \(H\), \(F\), or with a request
+at one of its two vertices. The safe set \(R(e)\) is \(e\) itself
+for either letter and \(e\) minus the requested vertex otherwise.
+
+\begin{theorem}\label{thm:four-mode-selector}
+Assume \(d\ge 960\) and that among all \(4d\) modes there are
+at least three times as many \(F\)'s as \(H\)'s.
+Choose one mode per seat. Write \(H\) for the number of chosen
+\(H\)'s, \(C_s\) for the number of chosen pairs containing \(s\),
+and \(S_s\) for the number with \(s\) safe.
+There is a choice with
+\[
+ C_s\ge d/3-20\quad(s\in V),\qquad
+ \sum_{s\in V}\min\{d/4,S_s\}\ge 3d/4+H .
+\]
+\end{theorem}
+
+\begin{proof}
+First allow a probability distribution on the four modes at
+each seat, and use the same symbols for expected counts.
+For \(U\subseteq V\) put \(S_U=\sum_{s\in U}S_s\).
+We will get the simultaneous fractional bounds
+\[
+ C_s\ge d/3,\qquad H\le d/4,\qquad
+ S_U-H\ge (|U|-1)d/3\quad(\varnothing\ne U\subseteq V).
+ \tag{1}
+\]
+The first ingredient handles nested sets. Fix any ordering
+of \(V\), write \(a\) for the first vertex and \(U_j\)
+for the first \(j\). We establish (1) for these prefixes,
+including the same coverage and \(H\) bounds.
+For a single mode its contribution to \(S_U-H\) is at least
+\[
+ \mathbf1_{\{e\subseteq U\}}
+ +\mathbf1_{\{F,\ e\cap U\ne\varnothing\}}
+ -\mathbf1_{\{H,\ e\cap U=\varnothing\}} .
+ \tag{2}
+\]
+This is exact for letter modes. For a request the one safe
+vertex belongs to \(U\) whenever both endpoints do.
+
+Let \(h,f\) count the two letters over all modes.
+Since \(f\ge3h\), we have \(h\le d\).
+When \(h\le d/2\), choose uniformly among the two modes containing
+\(a\) at every seat. Then \(H\le h/2\le d/4\). Each other
+vertex is chosen as the second endpoint on average \(d/3\)
+times, since two of the three directions allow this pair.
+Every selected mode meets every nonempty prefix, so (2) gives
+the desired prefix bounds.
+
+Now suppose \(h>d/2\), so \(f>3d/2\).
+Start with the uniform distribution on all four modes.
+Then \(H=h/4\le d/4\) and \(C_s=d/2\) for each vertex.
+Each of the six pairs occurs as a mode at exactly \(2d/3\)
+seats. For \(U_2\), only the complementary pair is disjoint.
+Thus (2) gives
+\[
+ S_{U_2}-H\ge d/6+(f-2d/3)/4=f/4>3d/8 .
+\]
+Likewise \(S_{U_3}-H\ge d/2+f/4\).
+For \(U_1\) let \(f_+\) count \(F\)'s containing \(a\),
+and \(h_-\) count \(H\)'s avoiding \(a\).
+The lower bound in (2) sums to \((f_+-h_-)/4\).
+If this is negative, move mass \((h_--f_+)/4\) from
+\(H\)'s avoiding \(a\) to their complementary modes at the
+same seats. These are legal modes and contain \(a\).
+Each unit moved raises the lower bound for \(U_1\) by at
+least one and cannot increase \(H\). Since there are just
+\(2d\) modes avoiding \(a\), the mass moved is at most
+\((2d-f)/4<d/8\).
+An \(H\) avoiding \(a\) contributes at most zero to \(S_{U_2}-H\),
+and its replacement contributes at least zero.
+The bound for \(U_3\) loses at most \(d/8\), and coverage
+stays at least \(3d/8\). The full set always has
+\(S_V-H\ge d\). This proves the prefix claim in both cases.
+
+To deduce (1), work in the compact convex set of fractional
+choices with \(C_s\ge d/3\). By finite minimax, it suffices
+to satisfy every convex combination of the remaining
+inequalities. Include the empty set with right side \(-d/4\).
+For weights \(\lambda_U\) summing to one let
+\(p_s=\sum_{U\ni s}\lambda_U\) and order the vertices by
+decreasing \(p_s\). Use the prefix choice just proved.
+Decomposing the prices into the successive differences of
+this decreasing sequence, including weight \(1-p_a\) on
+the empty set, gives
+\[
+ \sum_U\lambda_U(S_U-H)
+ =\sum_s p_s S_s-H
+ \ge \frac d3\left(\sum_s p_s-p_a\right)
+          -\frac d4(1-p_a).
+\]
+This exceeds or equals the weighted right side in (1), since
+\(p_a\le 1-\lambda_\varnothing\). This proves (1).
+
+Take an extreme point satisfying (1). There are \(d\)
+normalizations and twenty global inequalities, so at most
+\(d+20\) positive mode weights. At most twenty seats
+are fractional. For distinct \(s,t\) we have
+\[
+ (S_s-H)+(S_t-H)\ge d/3-H\ge d/12 .
+\]
+Thus at most one singleton has slack below \(d/24\).
+Choose that vertex \(s\), or any vertex if there is none.
+At each fractional seat prefer a mode without \(H\) and,
+subject to this, one with \(s\) safe. This weakly decreases
+\(H\) and weakly increases \(S_s-H\). Indeed a mode without
+\(H\) contributes at least zero to this difference, and an
+\(H\) contributes at most zero. Each other singleton loses
+at most forty, so still has \(S_t-H\ge0\).
+For \(2\le |U|\le4\) the loss in \(S_U-H\) is at most sixty,
+which is at most \((|U|-1)d/12\). Coverage loses at most
+twenty. The resulting integral choice therefore satisfies
+\[
+             S_U-H\ge(|U|-1)d/4\quad(U\subseteq V).
+\]
+Minimizing \(S_U+(4-|U|)d/4\) over \(U\) proves the claim.
+\end{proof}

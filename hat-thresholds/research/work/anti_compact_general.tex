@@ -1,0 +1,79 @@
+\section{Extension under a conditional probability hypothesis}
+
+Fix an arbitrary constant \(k\ge2\) and allow all resource labels of
+size at most \(k\). The proof after (4) extends unchanged in conclusion
+if a product law on legal states has the following properties, with
+some sequence \(\zeta\to0\) and fixed \(\beta>0\).
+\begin{enumerate}
+\item There are \(r_{U,i}\in[\beta,1]\) such that each index with
+\(r_{U,i}=1\) is absent with probability at most \(\zeta\).
+Any product of at most \(2^{k+1}L\) factors \(Z_{U,i}\) at one
+resource, with some applicant index occurring exactly once, has
+absolute mean at most \(\zeta\).
+\item For a set \(J\) of all but \(o(d)\) actors and every distinct
+\(i,j\in J\),
+\[
+ \Pr\big(j\in f_i,\ r_{f_i,i}<1\ \big|\ (b_V)_{i,j\in V}\big)
+                           \le \zeta
+\]
+almost surely.
+\end{enumerate}
+These assumptions imply \(o(d)\) misses after disregarding resources
+with more than \(L\) applicants. For example they apply if each
+pair of actors sees at most a fixed constant number of common masks,
+provided the second condition can be enforced for those masks.
+
+Here are the changes. Each resource is read by at most \(k\) actors,
+so the repeated intersection bound now takes the product of the
+\(k\)-th roots of the individual probabilities by H\"older's
+inequality. The directed graph has outdegree at most \(k\). Use
+\(k\) observer colors, each of probability \(u=1/R_0\), with
+\(R_0\) sufficiently large depending only on \(k,\epsilon\).
+Require all members of \(U_i\) to have distinct observer colors and
+\(i\) to be passive. Eligibility then has probability at least
+\(u^k/2\).
+
+Use \(\eta=\zeta^{1/(2k)}\). In the local test for the part H,
+if \(j\in H\), condition on all common masks of \(i,j\).
+If \(j\notin H\), condition on nothing. Distribute the remaining
+vertices into \(R_0\) disjoint random parts as in the proof. Each
+mask containing \(i\), other than the conditioned ones, belongs to
+the observations of at most \(k-1\) of those parts. Conditional
+on the partition the test failures of \(k\) specified parts thus
+have joint probability at most
+\((p/\eta)^{k/(k-1)}\), by the intersection bound, since each
+individual conditional chance is at most \(p/\eta\). Summing over
+\(j\), this is at most \(k(\zeta/\eta^k)^{1/(k-1)}=o(1)\) after
+averaging over the common masks. The number of failing parts is at
+most \(k-1\) plus the number of failing \(k\)-tuples of distinct
+parts. The exclusion of at most \(k-1\) other endpoints costs at
+most \((1-u)^{-(k-1)}\). This gives the local estimate with
+\(O_k(1/R_0)\) in place of \(10/R_0\).
+
+The reciprocal and spoiled-slot estimates only use bounded
+outdegree and the read bound. Replace \(R\) by any diverging
+integer \(o(\log(1/\zeta))\), and \(r\) by
+\(\lfloor u^k R/6\rfloor\). Use \(ku\) for the observer chance
+and decrease \(u\) until this is below \(\epsilon/(40k)\).
+In the spoiling estimate the designated arrow can be required to
+spoil at least \(\epsilon r/(20k)\) slots. The thinning omits at
+most \(k+1\) prescribed vertices for each starting vertex.
+
+Remove the \(k\) observer factors by \(k\) successive
+Cauchy--Schwarz steps, duplicating all masks that touch A and
+avoid the part being removed. This leaves \(2^k\) copies of the
+two passive factors. Two copies at a source share precisely the
+intersection of the \(W_{i,H}\) corresponding to the duplication
+steps on which they differ. This intersection is contained in
+any one of the indicated \(W_{i,H}\). Conditional on that smaller
+intersection, the probability that the first copy passes its test
+and names a particular active target is at most \(\eta\), by
+averaging the same statement given the larger \(W_{i,H}\).
+The second copy's inputs are conditionally independent of the
+first outside the shared coordinates. Summing over its target
+therefore still bounds the chance of a qualifying match by
+\(\eta\). The remaining estimates give
+\(\exp(-\Omega(d\log(1/\zeta))+O(dR))=\exp(-\omega(d))\).
+
+This extension does not itself construct the required product law
+when a pair has many common masks.

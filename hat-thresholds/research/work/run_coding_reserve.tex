@@ -1,0 +1,854 @@
+% Requires amsmath, amssymb, amsthm and a lemma environment.
+\section{A reserve for balancing the weighted score}
+\label{sec:coding-reserve}
+
+Use the residual list of seats after the public greedy discards.
+A tag is now blank or carries one label. A seat is in $S$ if
+its label occurs just once, and in $F$ otherwise. Give an
+$S$ seat weight one and an $F$ seat weight two. The sign
+$x_v\in\{-1,1\}$ nominated at seat $v$ may depend only on
+the tags at other seats and public data. For a set $A$ put
+\[
+                 D(A)=\sum_{v\in A} w_v x_v .
+\]
+When the successful parity corresponds to sign $p$, the
+contribution of the actors in $A$, counting a singleton win
+as half a point, is
+\[
+         |F\cap A|/2+|S\cap A|/4+pD(A)/4.
+\]
+
+\begin{lemma}\label{lem:coding-reserve}
+Partition the seats publicly into $G$ groups and a reserve
+$R$ of size at least $3G$. There are nominations with
+\[
+ |D(\text{all})|\le 17,\qquad
+ \left|\sum_{v\in F\cap A}x_v\right|\le1,\qquad
+ \left|\sum_{v\in S\cap A}x_v\right|\le1
+\]
+for every nonreserve group $A$. Thus deleting any $k$
+whole nonreserve groups costs at most $(17+3k)/4$ relative
+to the half and quarter contributions of the survivors.
+All bounds hold with arbitrarily many repeated labels.
+\end{lemma}
+
+\begin{proof}
+In a nonreserve group $A$, replace every label seen anywhere
+outside $A$ by a blank. Use the ordinary cofactor nomination
+on the resulting list in $A$. The singleton and other roles
+in this list are precisely the global roles restricted to
+$A$. To recall the calculation, sort the singletons by label,
+then the repeated labels by label and seat, then the blanks
+by seat. With $v$ the rank in the original group and $I_{-v}$
+the inversion count of this sorting after deletion, use
+$(-1)^{v+I_{-v}}$. Away from doubletons this is the
+alternating sign of the sorted rank times a common sign.
+For a doubleton the two successive ranks have opposite signs
+and the extra move of the surviving partner has the same
+parity in both deletions. This proves both group estimates.
+
+Write $D_0$ for the sum of the nonreserve group scores $D(A)$.
+At a reserve seat $v$ compute $\widehat D_0$ by blanking the
+tag of $v$ and evaluating those very same group scores.
+At most one group is affected. Indeed removing the label of
+$v$ can change the projected list of $A$ only if the label
+occurs in $A$ and nowhere outside $A$ except at $v$. There
+cannot be two such groups. Since each score is bounded by
+three, $|\widehat D_0-D_0|\le6$.
+
+Order the reserve publicly. Put $W=\sum_{u\in R}w_u$ and
+$P_v=\sum_{u\in R,\ u<v}w_u$. The same blanking operation
+gives $\widehat W,\widehat P_v$ with
+\[
+                   |\widehat W-W|\le 2,\qquad
+                   |\widehat P_v-P_v|\le1 .
+\]
+Only the acting seat and possibly one doubleton partner
+change roles. Use the sign $+1$ exactly when
+\[
+                  \widehat P_v<(\widehat W-\widehat D_0)/2 .
+\]
+The true threshold $t=(W-D_0)/2$ belongs to $[0,W]$ since
+$W\ge3G$. All seats with $P_v<t-5$ are positive and all
+with $P_v\ge t+5$ are negative. Since weights are at most
+two, the weight $W_+$ of positive seats is between $t-5$
+and $t+7$. Thus
+\[
+             |D_0+D(R)|=|2W_+-(W-D_0)|\le14 .
+\]
+This proves the stated estimate with room to spare.
+\end{proof}
+
+The reserve can have exactly $3G$ seats. If the groups were
+fixed before the discards, it suffices that a public region
+known not to be erased contains $3G$ surviving seats. Choose
+those seats in public order and take the remaining seats
+of that region as an ordinary group. The rule then has
+individual role discrepancies $O(G)$ on the full set.
+The weighted estimate itself does not imply a constant
+bound for each role separately on the full set.
+
+
+\section{Weighted balance with individual role and label estimates}
+\label{sec:coding-reserve-strong}
+
+We strengthen the preceding calculation. All label sets in
+this section are finite and publicly ordered. Fix any public
+partition of the label alphabet into classes. In the application
+these are the individual gate groups, before one of them is
+opened in each label block.
+
+\begin{theorem}\label{thm:coding-reserve-strong}
+Fix a nonnegative integer $k$ and $\eta>0$. There exist
+integers $K,H_0$ and a constant $J$, depending only on
+$k,\eta$, with the following property. Take $H\ge H_0$.
+Use any partition of the seats into $G$ ordinary groups
+and a public ordered set $Z$ of at least $K(H+G+1)$ seats.
+There is a single rule independent of all gate choices.
+For any $k$ or fewer erased whole ordinary groups, write
+$U$ for the remaining seats, including $Z$. Let $h$ be
+the number of absent labels and $c$ the number of labels
+occurring at least twice, measured before the erasures.
+Then
+\begin{align}
+ |D(U)|&\le \eta(H+h+c),\label{eq:res-weight}\\
+ \left|\sum_{v\in U\cap F}x_v\right|
+ +\left|\sum_{v\in U\cap S}x_v\right|
+ &\le J(H+h+c).\label{eq:res-roles}
+\end{align}
+The singleton estimate holds also on each prescribed label
+class separately. None of the constants depends on $G$ or
+on the number of label classes. The same rule works for
+all $h,c$.
+\end{theorem}
+
+Throughout the proof a label on a seat is regarded as one
+indivisible datum. A deletion in a view always means replacing
+the acting tag by a blank, or equivalently leaving a hole
+whose seat is public. In a cofactor the hole itself is omitted.
+
+\paragraph{The signing calculation.}
+For the moment take any fixed ordered main list with a
+partition into groups. Project every label meeting two or
+more groups to a blank everywhere. The $S,F$ roles of the
+main list do not change. In each group sort the singleton
+labels by class, then label, the repeated labels by label
+and seat, and the blanks by seat. Use the concatenation of
+these group orders. Denote by $I$ its inversion count from
+the public order.
+
+For an ideal nomination delete a seat from the
+\emph{already projected} list, redoing the ordering and
+recomputing singletons within that list. For a hole in
+group $A$ use
+\[
+                (-1)^{v+I_{-v}}\ m(A,Y).
+\]
+Here $Y$ records the absent labels $N$ before projection
+in the visible main list, and the sets of singleton labels
+in the visible projected list, one set per group. For
+the ideal deletion of a projected blank the absent set
+is unchanged, including when the original label met another
+group. For a true singleton deletion add its label to the
+absent set. These two conventions agree with the actual
+absent set before projection. Every other deletion keeps
+the absent set unchanged.
+
+There are signs $m(A,Y)$ for which the ideal nominations
+have discrepancy $O(\sqrt{n+1})$ separately on $F$, on $S$,
+and on $S$ of each label class, over the entire main list
+and on each individual group, where $n$ is the actual
+number of absent main labels before projection.
+Here and below one may add restrictions to unions of
+groups chosen separately for each full record, as long
+as the number of extra restrictions \emph{through any
+one group} is bounded. The constants depend only on
+that bound.
+
+To see this, divide all signs of the same list by
+$(-1)^I$. For a singleton or an actor other than a
+doubleton the remaining cofactor is the alternating sign
+of the full sorted rank. Both members of an internal
+doubleton give the same visible key and opposite signs,
+since the move of the surviving singleton has equal
+parity in the two deletions. Thus for $F$ the coefficient
+in each group is the alternating sum on its final
+segment of $F$ seats, of magnitude at most one, with
+the common key having unchanged absent and singleton
+sets. For $S$, the actual singleton label determines
+the rank, and different labels in a group have distinct
+visible keys. All coefficients are determined by the
+full record, since the group lengths are fixed.
+A column with $|N|=j$ is used for $F$ at a single full
+record and for $S$ at at most $j$ full records, obtained
+by restoring one label of $N$ in the specified group.
+Each such use gives a bounded number of rows through
+that group and that label. The column norm is
+$O(\sqrt{j+1})$. Treat each $j$ separately, since each
+row uses just one such value. Apply
+Lemma~\ref{lem:coding-asymmetric} with empty second
+matrix after normalizing by the column bound. This proves
+the assertion. In fact the $F$ discrepancy in a single
+group before additional restrictions is at most one.
+All these signs are fixed before the gate choices.
+
+
+\paragraph{Size and stability of the reserve.}
+The parameters in the proof are chosen at its end. For
+each possible $t$ omit the first $t$ seats of $Z$, giving
+a main list with the ordinary groups and the remaining
+tail of $Z$ as one extra group $T$. Fix the preceding table
+separately for every $t$. Put
+\[
+ u(t)=\min\bigl\{G+1,\ 
+ \#\{\text{labels meeting at least two main groups}\}\bigr\}.
+\]
+Take $R$ to be the first $t$ satisfying $t\ge K(H+u(t))$.
+Write $u=u(R)$, and call the first $R$ seats of $Z$ the
+reserve. We have
+\[
+       K(H+u)\le R\le K(H+u+1),\qquad u\le c,
+\]
+because $u(t)$ is nonincreasing and drops by at most one
+at a step. A blanking lowers each $u(t)$ by at most one.
+Consequently it lowers $R$ by at most $K$. Indeed at
+every $t<R-K$, the inequality still fails after blanking,
+by applying its original failure at $t+K$ and monotonicity.
+Blanking a reserve seat of rank at most $R-K$ preserves $R$
+exactly, since its tag is already excluded in all remaining
+tests. A seat of rank at most $R-2K$ enjoys the same
+property even after any one other blanking.
+
+Every actor computes $R$ in its own view. We write $R_v$
+for that value. The following observations will be useful.
+\begin{enumerate}
+\item Let $a_A$ count labels meeting $A$ and exactly one
+other main group, evaluated at $R$. Then
+$\sum_A a_A\le 2u$ whenever the uncapped count is at most $G+1$.
+\item If $R_v<R$, the blanking must lower the uncapped
+crossing count at some $t\in[R-K,R)$ where that count is
+at most $G+1$. Thus the omitted label is carried only
+by $v$ in its main group at $t$ and meets exactly one
+other main group there. In particular the uncapped count
+at $R$ then equals $u$.
+\item In ordinary groups call a seat exceptional if
+$R_v<R$ or its tag is the sole carrier in its group
+of a label meeting exactly two main groups at $R$.
+There are at most $a_A$ such seats per group, apart
+from at most $K$ additional seats in total. Indeed,
+any further label reducing $R$ must lose its other
+group on passing from $t$ to $R$, since the acting
+group has not changed. The label therefore occurs
+on one of the last $K$ reserve seats and has only one
+possible ordinary carrier. Among the actual tail seats
+there are at most $u$ with $R_v<R$, since the other
+group in their case is unchanged and each affected
+crossing label has only one carrier in the tail.
+\end{enumerate}
+
+\paragraph{A local rule and the reference nominations.}
+On any ordinary group we may use the following purely
+local cofactor. Keep the full raw exterior of that group
+fixed, including the reserve. Sort labels occurring just
+once in the group into two successive parts, first those
+absent from the exterior, then those also present outside.
+Within either part sort by label class and label. Follow
+these with repeated labels grouped by label and seat,
+then blanks in seat order. Use the cofactor without any
+multiplier. The true singleton discrepancy is at most
+one on that group and on each label class. The true
+$F$ discrepancy is at most one as well, since the
+second part and everything following it form a single
+segment, and each doubleton still contributes zero.
+In particular this calculation is independent of where
+the boundary of the reserve is put.
+
+Each main actor uses its own value $R_v$ in the following
+instructions. A tail actor uses the local cofactor on
+the resulting tail, this time with exterior restricted
+to the rest of the \emph{main} list. An ordinary group
+actor has two possibilities, selected below.
+The ordinary local cofactor is one possibility. The
+other is to project the visible main list, then use
+the ideal signing formula on that visible list, with
+the absent set taken before projection. In particular
+the latter computation ignores all tags in the
+apparent reserve.
+
+At fixed $R$, on a nonexceptional actor the formula using
+the visible projection gives exactly the ideal nomination.
+Indeed a label originally in at least three groups stays
+in at least two on omission. A label confined to its group
+causes no change in the projection of other groups,
+and a projected blank with the same label remaining in
+the acting group has no effect on any group.
+
+\paragraph{The threshold calculation.}
+At fixed $R$, let $p_A$ count labels appearing in the
+reserve and meeting just one main group, namely $A$.
+Use this definition for the tail also. Put
+\[
+                 P_0=\sum_A p_A\le R .
+\]
+Every counted label has a distinct representative in
+the reserve that belongs to $F$. Thus the total weight
+$W_R$ of reserve seats is at least $R+P_0$.
+For each ordinary group the discrepancy calculated with
+the ideal signs on main roles differs from that on true
+roles by at most $p_A$. The sole possible changes are
+main singletons also meeting the reserve. The same
+comparison holds for the tail.
+
+Choose an integer $s$ and a number $\delta>0$.
+Write $L=\lfloor\delta R\rfloor$ and take $H$ large
+enough that $L\ge 2^{2s}$ and $L\ge\delta R/2$.
+We specify an integer $t_A\in[L,2L)$ for each ordinary
+group. It uses only the numbers $p_B$ for $B\ne A$.
+In the public order of ordinary groups retain those
+with $p_B\ge L$ and insert $A$ if necessary.
+Reserve $2s$ distinct low binary digits of an integer,
+named $(+,r),(-,r)$ for $1\le r\le s$. In $t_A$, set
+digit $(+,r)$ to digit $(-,r)$ of $p_B$ for the
+$r$-th successor $B$ in the retained order. Set digit
+$(-,r)$ to the complement of digit $(+,r)$ of $p_B$
+for the $r$-th predecessor. Use zero for a missing
+neighbor. Choose the least integer in the indicated
+interval satisfying these prescriptions.
+
+A group is pivotal if $p_A=t_A$. No two pivotal groups
+can be within $s$ ranks in the retained order. In fact
+the two prescriptions on their facing digits would
+require equality and inequality simultaneously.
+There are at most $R/L$ retained groups. In particular
+\[
+            \sum_{A\ \mathrm{pivotal}} p_A
+                      \le 2L+2R/(s+1).
+\]
+Changing one number $p_B$ by one can change the
+thresholds of at most $2s$ other retained groups, since only
+the first $s$ neighbors on either side in the retained
+order can see the change.
+
+Fix also $0<\lambda<\delta$ and put $L_0=\lfloor\lambda R\rfloor$.
+In an ordinary group use the local cofactor if at least
+one of the following conditions holds in the visible list:
+\[
+             u=G+1,\qquad a_A\ge L_0,\qquad p_A\ge t_A .
+\]
+Use the projected signing formula otherwise.
+All these quantities are calculated by blanking the
+acting tag and using $R_v$. A nonexceptional deletion
+in $A$ affects no $p_B$ with $B\ne A$, nor $u$ or $a_A$.
+A label originally meeting three or more main groups
+continues to meet at least two. The value of $p_A$
+itself is unchanged or goes down by one. Thus, apart
+from exceptional seats, the whole group follows the
+test made on the true list, except at equality
+$p_A=t_A$, where at most $p_A$ further seats need
+be charged, one per label losing its sole carrier
+in the group.
+
+
+\paragraph{The main-list estimates.}
+Let $D_0$ be the actual weighted signed sum on the main
+list, with roles in the full list. In the following bounds
+implicit constants are absolute, unless a fixed number
+of extra unions is used in the signing calculation.
+Put $B=\sqrt{h+R+1}$. The main missing count is at most
+$h+R$, so the ideal signing estimates use $O(B)$.
+
+First, for each ordinary group one has
+\begin{equation}
+                   |D(A)|=O(B+L+K).                 \label{eq:res-ind}
+\end{equation}
+In fact when $a_A>L_0+K+1$ every actor of that group
+uses the local rule. Reducing $R$ by at most $K$
+can change the status of at most $K$ labels and
+removing the acting tag can lose at most one more.
+The threshold $L_0$ cannot increase. The same argument
+applies to $p_A>2L+K+1$. In the remaining case there
+are $O(L+K)$ exceptions to either the uniform local
+rule or the uniform ideal rule. The change of roles costs
+at most $p_A=O(L+K)$ for the latter.
+
+The aggregate estimate is
+\begin{equation}
+ |D_0|\le P_0+O\bigl(u+K+1+L+R/s
+                   +(1+\lambda^{-1}+\delta^{-1})B\bigr).
+                                                        \label{eq:res-all}
+\end{equation}
+Increase $H$ so $L_0\ge\lambda R/2$.
+If $u<G+1$, start with the ideal signed sum on all
+groups. Replace the ideal signs on the tail and on
+the ordinary groups passing either of the last two
+tests by their local cofactor signs. There are at most
+$1+2u/L_0+R/L$ groups to treat. The removed ideal sums
+cost $O(B)$ each on main roles. The inserted local sums
+cost at most three each, on true roles for the ordinary
+groups and main roles for the tail. Converting the
+remaining main roles to true roles costs at most $P_0$.
+The size exceptions on the tail and the exceptional and
+pivotal actors in the ordinary groups together cost
+$O(u+K+L+R/s)$, since one sign change costs at most
+four. If $u=G+1$, start instead with the local rule
+everywhere. When the uncapped count equals $G+1$ the
+exceptional seats are still bounded by $2u+K$.
+When it exceeds $G+1$, every apparent count is capped
+and the size is unchanged, so there are no departures
+from the local rule. This proves \eqref{eq:res-all}.
+
+The same proof separately for the signed counts on
+$F$, on $S$, and on any singleton label class gives
+\eqref{eq:res-roles} on the main list. A single erased
+group costs $O(B+L+K)$ in these estimates as well.
+Inserting arbitrary nominations on the reserve costs
+at most $R=O_K(H+c+1)$, as permitted in
+\eqref{eq:res-roles}.
+
+\paragraph{What a reserve seat can estimate.}
+At a reserve seat $v$ of rank at most $R-2K$, blank
+its tag and calculate the main-list score anew, with
+the new full roles. Denote the result by $\widehat D_0$.
+We claim
+\begin{equation}
+ |\widehat D_0-D_0|
+  =O\bigl((1+s+\delta^{-1})(B+K+1)
+              +sL+R/s+\delta^{-1}L_0\bigr).
+                                                         \label{eq:res-stab}
+\end{equation}
+Indeed $R$ and every main actor's $R_w$ are unchanged.
+Every main-list projection at these sizes is unchanged,
+so the ideal signs, all projected formulas used on
+exceptional lines, and all tail signs stay fixed.
+The full role of at most one main actor changes.
+The full-exterior local cofactor can change in at most
+one ordinary group. As in Lemma~\ref{lem:coding-reserve},
+that group must be the only one containing the label
+in question after the blanking, with no other exterior
+occurrence. Its aggregate change is $O(B+K+L)$ by
+\eqref{eq:res-ind} in the two lists.
+
+Consider the remaining ordinary groups. For nonexceptional
+actors compare first the decisions made on the true
+lists. At most one $p_A$ changes, and then only by one.
+Only that group and at most $2s$ other retained
+groups can change decisions. Charge the entire sums
+on those groups by \eqref{eq:res-ind}. A nonretained
+group cannot pass its last test. Possible departures
+from these decisions on nonexceptional actors cost
+$O(L+R/s)$ in the two lists by the pivotal bound.
+
+For exceptional actors, the tests on $u$ and $a_A$
+stay unchanged in the two views. If either test passes,
+the sign stays unchanged outside the single group
+already treated. If both fail, the group has
+$a_A\le L_0+K+1$. Thus there are at most $L_0+2K+1$
+exceptional actors in it. A change due to the last test
+requires the group's true $p_A$ to be at least
+$L-2K-3$. Indeed changing the reserve by at most $K$
+positions, blanking the acting seat and blanking $v$
+affect this count by at most $K+2$, and the threshold
+floor $L$ by at most $K+1$. Take $H$ large enough
+that $L-2K-3\ge L/2$. Only $2R/L=O(\delta^{-1})$
+groups can then be involved. This proves
+\eqref{eq:res-stab}.
+
+
+\paragraph{Choosing the reserve signs.}
+Every actor apparently in the reserve uses the prefix
+threshold of Lemma~\ref{lem:coding-reserve}, with the
+recomputed $D_0$, on the apparent reserve. It can simulate
+all the apparent main nominations on this blanked list,
+including their own size choices. This is a finite rule
+without recursion. In any list, a main actor's omission
+cannot enlarge the reserve, so the simulated actors always
+use main formulas.
+
+For clarity write $E$ for the bound in
+\eqref{eq:res-stab}. On actual reserve ranks at most
+$R-2K$ the computed weight of the reserve differs by
+at most two and the computed earlier weight by at most
+one. Thus a positive sign is forced when the true
+earlier weight is below $(W_R-D_0)/2-E/2-2$ and a
+negative sign is forced when it exceeds
+$(W_R-D_0)/2+E/2+2$. The last $2K$ actors cost at most
+$8K$ in signed weight. Comparing the true threshold
+with its truncation to $[0,W_R]$, and using steps of
+size at most two, gives
+\[
+       |D(\text{all})|
+              \le (|D_0|-W_R)_+ + E+8K+8 .
+\]
+This comparison also covers thresholds outside the
+interval. At most $k$ erasures add $O(k(B+L+K))$.
+
+Choose $K$ large enough that the term in $u$ in
+\eqref{eq:res-all} is at most $R/4$. Put $V=H+h+c$.
+Then $R\le 2KV$ and $B=O_K(\sqrt V)$.
+Choose $s$ sufficiently large, then $\delta$ sufficiently
+small, then $\lambda$ sufficiently small. In that order
+the terms proportional to $R/s$, $(s+k+1)L$ and
+$\delta^{-1}L_0$ in the preceding estimates can all
+be made smaller than any prescribed fraction of
+$\eta V$. All other errors apart from $P_0$ and the
+term already paid by $R/4$ are now $O_{k,K,s,\delta,\lambda}(1+B)$.
+Increase $H_0$ so that these errors fit in the remaining
+allowance and all earlier size conditions hold.
+Since $W_R\ge R+P_0$, this proves \eqref{eq:res-weight}
+and the theorem.
+
+\paragraph{Extra interval estimates.}
+One may impose a fixed number of interval estimates
+on the signed sum on $F$, with error $O(H+h+c)$ as
+in \eqref{eq:res-roles}, when ordinary groups and
+the buffer are intervals in a common order.
+Specifically, test windows of fixed length starting at
+ranks $1+\lfloor yf\rfloor$ in the
+ordered $F$ list, for fixed $0\le y<1$ and $f=|F|$.
+The estimates are uniform in the lengths and positions
+and in the number of disjoint windows. For the latter
+statement use disjoint main windows too, for example
+by imposing these restrictions only when each consecutive
+spacing of the main starting ranks exceeds the window length.
+If the main test is omitted for this reason, one should
+only invoke the estimate on lists with the required
+main spacings.
+For the ideal table impose the unions of whole main
+groups of positive $F$ count lying entirely in the
+corresponding windows computed on main $F$ ranks.
+Those choices depend only on the ideal full record.
+At most two partial groups remain per window.
+Inside an ordinary group the ideal multiplier is common
+on all $F$ seats except the internal doubletons. For
+a contiguous interval of seats, the projected blanks
+in it form a consecutive sequence in the blank order.
+The occurrences of any repeated label there likewise
+form a consecutive sequence in that label's seat
+order. The absolute signed sum is therefore at most
+$1+3c$, allowing all doubleton actors. For the local
+cofactor, singletons of a group visible outside the
+group can add at most $c$ more terms, one per such
+label. The same estimates apply on the tail.
+Use the proof of \eqref{eq:res-roles} for the whole
+groups, with the same exceptions charged in the
+partial groups. The true $F$ list differs from the
+main list by inserting at most $R$ reserve actors
+and changing at most $P_0$ main roles, so moving
+back to the true windows costs $O(R)$. This proves
+the extra estimates.
+
+
+\section{The transition to the auxiliary table}
+\label{sec:coding-reserve-join}
+
+We detail the application of Theorem~\ref{thm:coding-reserve-strong}.
+This version of the transition replaces the two-color ordinary
+rule and the logarithmic size condition in the preceding group
+construction. We keep its auxiliary rounded table, with its
+rows restricted to the whole list and each individual actor
+group. In this section $b,a,m,q$ have the meanings in
+Section~\ref{sec:coding-nominations}. In particular
+\[
+ f=m+b+a+h+c,\qquad t=4q-2b-a-h-c,\qquad
+ f/2+t/4=q+m/2+(a+h+c)/4 .
+\]
+Here $t$ counts the singleton seats. We state precisely the
+assumptions on the other part of the strategy.
+
+\begin{enumerate}
+\item The lists under consideration have at most $k$ erased
+whole groups. The ordinary groups and the ordered buffer
+form a public partition of the surviving actors. For the
+order used below we concatenate the groups in public order
+and put the buffer last. The erasure must avoid the buffer.
+The observed choice of whether to erase a group need not
+be entered in the nomination table.
+\item When the list is used for its ordinary score bound,
+the replacements supply at least the sum of the removed
+half and quarter contributions less $E+c/8$, for a fixed $E$.
+The total size of the erasures is at most $\nu d$.
+There is no erasure when $b+a\le D$. If an erasure occurs
+then $f\ge\beta_0d$, with $\nu$ sufficiently small relative
+to $\beta_0$ and $k$ as specified below.
+\item At each supported list, the supply calculation uses
+the movable open cluster winners described in
+Section~\ref{sec:coding-group-nominations}. Any further loss
+by demotion on a designated favored list will be at most $H$.
+The score bounds here concern nominations and paired basal
+grants. As before, supplying additional grants on the movable
+winners requires the separate state construction.
+\end{enumerate}
+
+We first record a choice of windows to keep changes harmless
+at the upper repetition boundary. It is useful because
+deleting an actor on a doubleton decreases the apparent
+number of repeated labels by one.
+
+\begin{lemma}\label{lem:coding-window-avoidance}
+Fix integers $C,k$. Take $r$ sufficiently large depending
+only on these two integers. On an ordered list of $f$
+positions mark disjoint windows of length $b_0\ge1$ at ranks
+\[
+                1+\lfloor jf/r\rfloor,\qquad 0\le j<r,
+                   \qquad f\ge 10r(b_0+2).
+\]
+Up to $C+1$ disjoint pairs of positions may carry labels,
+one label per pair. A table on the visible pairs can
+choose $k+1$ windows for each list with at most $C$ pairs.
+The windows never meet a visible pair. Moreover when there
+are at most $C+1$ actual pairs the following happens for at most
+two pair labels. At an endpoint erase its partner from
+the list and forget the label at both endpoints. The
+acting endpoint, which remains in the list, falls in one
+of the windows chosen on this shorter list.
+\end{lemma}
+
+
+\begin{proof}
+Record each labeled position by the index of its nearest
+window start, breaking ties downwards. The key is the
+ordered word of these pairs of indices in label order,
+with endpoints ordered by position. No label names occur
+in the key. Make the table avoid every index occurring
+in the key. There are at least $r-2C$ choices. The assertion
+about actual lists with at most $C$ visible pairs follows
+immediately from the spacing.
+
+Deleting one position moves any remaining rank by at most
+one and any start by at most one. Thus an index changes
+by at most one. An endpoint falling in a selected window
+on a shorter list has this same nearest index in the
+original list and in every other list obtained by deleting
+one different pair's partner. Indeed its distance to that
+start in all these lists is at most $b_0+3$, less than
+half the minimum spacing. Thus if three different labels
+suffer the indicated occurrence, their three apparent
+keys are distinct. Each key excludes the selected index
+of its own endpoint from its word, whereas the two other
+keys have that index in their words.
+
+Choose the $k+1$ indices for every key independently
+and uniformly among the permissible subsets. For each
+word of one through $C+1$ pairs take a bad event as follows. For
+three different letters, delete the respective letter
+and perturb each remaining index by at most one, obtaining
+three distinct keys. The event is that such a choice
+exists in which each of these keys selects one of the
+two original indices of its deleted letter. There are
+only $O_C(1)$ possible choices per full word. The bad
+event has probability $O_{C,k}(r^{-3})$ by independence.
+It mentions $O_C(1)$ keys, and each key occurs in
+$O_C(r^2)$ events, by reversing the perturbations and
+inserting a letter of two indices. The symmetric local
+lemma therefore avoids all the bad events for large $r$.
+The preceding observation about distinct keys proves
+the claim.
+\end{proof}
+
+
+\paragraph{The combined rule.}
+Take $\eta=1/32$ and fix $H$ sufficiently large relative
+to $m,E,k$ and the constants of
+Theorem~\ref{thm:coding-reserve-strong}. Take $A,C\ge H$.
+Fix the tournament for $H$ and its number $n$ of label
+blocks as in the earlier construction. Take $r$ from
+Lemma~\ref{lem:coding-window-avoidance}. All these numbers
+are fixed before the fraction of open gates or the number
+of actor groups is specified.
+
+For $b+a>D$ use the auxiliary rounded table precisely
+when the apparent missing set $N$ contains an open gate,
+$a\le A$, $|N|\le H$ and the apparent repeated count
+is at most $C$. On all other lines use the ordinary rule
+of Theorem~\ref{thm:coding-reserve-strong}. Define the
+supported programs by (J) with these thresholds.
+An apparent count below the true repeated count occurs
+only for an actor on a doubleton, when the difference is
+one. On a closed program with $h=H$ or $c=C+1$, every
+actor therefore uses the ordinary rule, as does every
+other program outside (J). In particular no change from
+a colored to an uncolored rule is needed at the boundary.
+
+For a closed supported program all $F$ seats use the
+ordinary rule. The only replaced singletons are the
+open ones. There is one open gate group per label block.
+Replacing their ordinary signed sums by the corresponding
+auxiliary signed sums costs $O_{m,H,C,k,n}(1)$ by the
+label-class estimate and the auxiliary rows. For a
+nonclosed supported program every singleton uses the
+same kind of table. The $F$ actors outside the doubletons
+also use one kind of table. The auxiliary formal $F$ row
+is valid for the latter actors, allowing a further charge
+of $O(C+1)$ on the doubletons. Thus after the allowed
+erasures all the signed role discrepancies are bounded by
+a constant independent of $G,D$ and of the gate fraction.
+The whole open singleton pool required in the auxiliary
+intersection calculation survives as before. At a nonclosed
+boundary where the singleton table is ordinary, its
+single-pool bound follows from the ordinary label-class
+estimate by discarding incomplete clusters and erased seats.
+
+For a designated closed $M_*$ with $|M_*|<H$ make the
+following change at $N=M_*$ and $a\le A$ only when
+the apparent repeated count is at most $C$. Insert the
+acting seat as a blank, use the order on the apparent
+$F$ list, and apply Lemma~\ref{lem:coding-window-avoidance}
+to the visible doubletons. Inside the selected windows
+set the nomination to the favored parity. On any view
+where the spacing is too small keep the original rule.
+The latter case does not arise on the $F$ lines in the
+supported range if $D$ is chosen sufficiently large.
+
+Indeed choose the window length $b_0$ sufficiently
+large using the preceding discrepancy bounds and the
+extra interval estimate. Impose its $r$ disjoint candidate
+windows as described there. Then take
+\[
+           D\gg r(b_0+2)+K(H+C+2) .
+\]
+This ensures the true, apparent and main spacings required
+on every supported program with $b+a>D$, since
+$f\ge m+b+a$ and the main $F$ count differs by
+$O(K(H+C+2))$. We also impose $\nu<\beta_0/(10r)$
+in the erasure case.
+
+At a supported program with $M=M_*$ and $c\le C$,
+except for seats on doubletons or tripletons every
+$F$ actor computes the exact $F$ list and exact
+doubleton list. A tripleton may give a new apparent
+doubleton, whence the additional exception. Each
+erased group meets at most one of the candidate
+windows, by the spacing and size hypotheses. One
+of the $k+1$ selected windows is untouched. Its
+signed sum on $F$ was bounded by a constant
+independent of $b_0,D,G$ and the number of gate
+groups. At the favored parity we gain at least
+$b_0/2-O_{m,H,C,k,n}(1)$ correct $F$ nominations,
+allowing all $5C$ possible exceptional actors. On
+the other seats the change cannot decrease the score
+at that parity. Hence $b_0$ can pay every supported
+loss and leave a further margin $H+10$ above $q+m$,
+including the replacement cost. At the other parity
+at most $(k+1)b_0+5C$ hits are lost.
+
+
+At $M=M_*$ and $c=C+1$ only the doubleton actors
+can have an altered nomination. This is precisely the
+hidden-pair case of Lemma~\ref{lem:coding-window-avoidance},
+so at most four actors are affected. At $c>C+1$ no
+$F$ nomination changes. At $M\ne M_*$ there is at most
+one singleton change and it is never a genuine open
+winner. No earlier grant table has to change.
+
+Consequently outside (J) the surviving half and quarter
+score together with the replacements is at least
+\[
+ q+m/2+(a+h+c)/4 - E-c/8
+                     -\eta(H+h+c)/4 - 5 .
+\]
+Here $a+h+c\ge H$. This exceeds $q+m$ by any required
+fixed additional margin on taking $H$ sufficiently
+large, for example to cover rounding of basal grants.
+To keep the erasure cost of the basal pairing bounded,
+pair first inside each actor group, with movable and
+other winners separate, then pair the leftovers within
+each of those two classes. Each erased group cuts at
+most two such pairs.
+
+For $b+a\le D$ keep the small-discard rule and its
+preferred-parity calculation of
+Section~\ref{sec:coding-nominations}, with the same
+$A,H$ and with its own repeated cutoff
+$C_{\rm old}>m+D+H+1$. This separate cutoff is legal
+since $a,b$ are public. In that range there is no
+erasure. The count $c\le m+b+a+h$ when $h\le H$
+still excludes a repetition boundary. The estimate
+for an open member of $M$ used only a fixed bound
+on $m,D,H,A,C_{\rm old}$ and the number of label blocks.
+In particular this order of choices avoids needing
+$C$ to dominate $D$. The seven-bit odd-parity identity
+is the same in both ranges, so the common-winner
+argument for two closed supported programs is unchanged
+even when they belong to different ranges. This
+establishes bounds for the required supplementary
+budgets independent of the number of actor groups
+and of the gate fraction.
+
+
+\section{A switch on a whole batch of singleton seats}
+\label{sec:coding-matching-threshold}
+
+For a selector acting on a whole batch of actors rather
+than one interval of labels, we give two useful refinements
+of Theorem~\ref{thm:coding-reserve-strong}.
+
+First, either signed role sum separately on one
+ordinary group is bounded by
+\[
+                  O(\sqrt{h+R+1}+L+K).
+\]
+This is exactly the proof of \eqref{eq:res-ind},
+applied to one role. Thus for any fixed number of
+groups one can erase the $S$ seats only, the $F$ seats
+only, or both roles, and keep \eqref{eq:res-weight}
+and \eqref{eq:res-roles}. The choices at the end of
+the proof already allow this, increasing $H_0$ if needed.
+
+Second, the absolute signed sum on \emph{all} $F$ seats
+is $O_K(H+G+1)$, uniformly in the true numbers $h,c$.
+Indeed both the ideal signs and the local signs have
+$F$ discrepancy at most one on any single group in
+their respective roles. Changes of roles cost at most
+$R$, the tail departures cost at most $2u$, the
+ordinary exceptions cost at most $2(2u+K)$ unless
+the uncapped count exceeds $G+1$, in which case all
+ordinary groups are local. The pivotal labels cost
+at most $2R$. The reserve itself costs at most $R$.
+This proves the assertion since $u\le G+1$ and
+$R\le K(H+G+1)$. In the combined rule the same bound
+holds up to further fixed constants. The only
+auxiliary $F$ lines require $h\le H$ and $c\le C+1$,
+where one uses the formal $F$ estimate and charges
+the doubletons. All costs of a designation are fixed
+constants as well.
+
+\paragraph{Spreading the buffer.}
+Suppose the original public partition consists of
+$G\ge H+1$ batches of size at most $c_1d/G$, and at
+least $c_0d$ survivors remain after the greedy removals,
+for absolute $c_0,c_1>0$. For example these conditions
+hold for comparable batches when $N\sim d$ and the
+matching removes at most $d/2+O(1)$ actors.
+At least $c_0G/(2c_1)$ batches have at least
+$c_0d/(2G)$ survivors. Using the public matching list,
+take $K(H+G+1)$ survivors in round-robin order from
+these batches, choosing a public order inside each.
+For large $d$ this is possible, with
+$O_{c_0,c_1}(K)$ actors from each batch. Use this
+set as $Z$, leaving the rest of each batch as its
+ordinary group. An erasure of one original batch can
+now also cost $O_{c_0,c_1}(K)$ actors of $Z$.
+Since $H_0$ is chosen after $K$, this cost can be
+absorbed in the desired $\eta(H+h+c)$ allowance.
+The assertion holds for erasing either role separately.
+
+\paragraph{The lower mixed level.}
+Take $\ell=b+2h$ and let $C_{\rm match}$ be the matching
+cutoff. At $\ell=C_{\rm match}-2$ suppose the switch
+leaves $F$ unchanged and replaces the $S$ actions
+inside one chosen batch, or nowhere. If the batch
+changes, a cyclic assignment of the four ordinary
+colors by rank on the singleton placeholders pays
+at least $\lfloor |S_{\rm changed}|/4\rfloor$ there.
+Taking $E=1$ for this loss, the preceding role erasure
+estimate applies verbatim. The chosen batch and the
+common numerical cutoff bit can be appended to the
+finite program, since every singleton survivor knows
+them. Omit the affected seats before forming the
+movable lists. At the two upper mixed levels
+$\ell=C_{\rm match}-1,C_{\rm match}$ before further
+changes, the separate $F$ bound just proved gives
+at least $f/2-O_{K,H,G,C,D,n,k}(1)$ on those lines.
+Here $G$ is fixed before $d$, so this fits any
+polylogarithmic loss allowance.
+

@@ -1,0 +1,287 @@
+\section{A polynomial guess bound for a prescribed run}
+
+The construction in \emph{Consecutive thresholds in the hat game}
+can be run with
+\[
+ m=r+1\ge2,\qquad \ell=\lceil\log_2(2m)\rceil,\qquad
+ D=2^{14}m\ell,\qquad d=2^D .
+\]
+In one ccc extension (depending on \(r\)) the result is
+\[
+ M(K,j)=d+1+j\qquad
+ (1\le j\le m,\quad K\ge 2^{95}m^3\ell^3).
+\]
+The proof replaces the tournament and the request lemma of
+Section 1 of that note. Sections 2 onward only need the changes
+specified at the end. The larger team size pays for the smaller
+guess count.
+
+\subsection{States}
+
+Retain \(A=2m\), \(I=[d]\), \(N=d+m\), the missing sets
+\(\mathcal M=[I]^{\le r}\), \(g=|\mathcal M|\), the addresses
+\(Y=\{0,1\}^8\), and the original random marking of
+\((A-1)\)-sets of seats. Thus each such set is unmarked with
+probability at least \(3/32\), while every \(A\)-set has at
+least \(m\) marked deletions. Put
+\[
+ c=2^{18}mD=2^{32}m^2\ell,\qquad p=c/d,\qquad
+ t=16c,\qquad B=4096t\ell,\qquad s=16B/D,
+ \qquad \eta=\frac{1}{256s},\qquad \pi=2^{-B-2}.
+\]
+Take \(V_M=I\setminus M\) for every \(M\in\mathcal M\).
+Independently for every pair \(M,i\) with \(i\in V_M\), choose
+inactivity with probability \(1-p\) and each of the 256 active
+states with probability \(p/256\). The active state specifies
+the forbidden address \(b_{M,i}\). Write \(C_M\) for the set
+of active labels at \(M\). Its cardinality may vary.
+The product law is denoted by \(\mu\).
+
+A request \((M,y)\) from \(i\in V_M\) succeeds when
+\(i\in C_M\) and \(b_{M,i}\ne y\).
+Call \(M\) heavy when some forbidden address occurs at least
+\(c/64\) times there. For each \(U\subseteq I\) of size at
+most \(m\), fix a bit \(\chi(U)\) and a marking \(D_U\)
+as in the earlier note. Admissibility requires the two
+original properties
+\begin{align*}
+ \#\{i\in C_M:\ \chi(M\cup\{i\})=a,\quad
+       D_{M\cup\{i\}}(F)=0\}&\ge c/48,\\
+ \#\{i\in C_M:\ M\cup\{i\}\in\mathcal M\text{ is heavy}\}
+       &\le c/256
+\end{align*}
+for each \(M\), bit \(a\), and \((A-1)\)-set \(F\).
+Here \(D_U(F)=0\) means unmarked.
+
+Choose the bits and markings so that with probability at
+least \(15/16\) all the following initial requirements hold:
+every first count is at least \(c/32\), every \(|C_M|\le 2c\),
+and no group is heavy. Indeed, take independent fair bits and
+independent markings for the different \(U\). Each first count
+has independent summands and mean at least
+\((1-r/d)3c/64\ge 9c/200\). Its lower tail at \(c/32\)
+is at most \(e^{-c/1000}\). The active count has mean at most
+\(c\), and an address count at most \(c/256\), so their upper
+tails at the indicated bounds are each at most \(e^{-c/1000}\)
+by the binomial bounds. There are at most
+\(g(2N^{2m-1}+257)\) tests. The union bound is below \(1/16\),
+using \(N\le2d\), \(g\le(2d)^r\), and \(c=2^{18}mD\).
+Average over the bits and markings to fix them.
+
+\begin{lemma}
+At label \(i\), assign nonnegative weights of total at most
+one to the allowed requests as a function of the states at all
+groups \(U\) containing \(i\). With \(\mu\)-probability
+at least \(\pi\) the vector is admissible and each label either
+has a failing request of weight at least \(\eta\), or has
+total weight less than \(1/2\) on groups in which it is active.
+\end{lemma}
+\begin{proof}
+At each label with a group of weight at least \(1/s\),
+designate a most heavily weighted address in one such group,
+using fixed tie rules. Its weight is at least \(\eta\).
+A label with no such group designates nothing.
+An error is a successful designation. The expected number
+of errors is at most \(dp=c\), since each label sees none
+of its eligible groups. Start only on initial vectors meeting
+the preceding requirements and having at most \(4c\) errors.
+Their measure is at least \(11/16\).
+
+\paragraph{Protecting groups.}
+Start with no protected groups. Write \(S\) for the union of
+the currently protected groups. Always normalize those groups
+as follows.
+\begin{itemize}
+\item In each protected group \(M\), remove all activity at
+labels in \(S\), keeping the other activities.
+\item Each remaining active label \(j\) sees only unprotected
+groups, since \(j\notin S\). Thus its designation can be
+computed using the unprotected states alone. Set \(b_{M,j}\) to
+its designated address if it designates this group, and to the
+zero address otherwise.
+\end{itemize}
+This gives a well-defined simultaneous operation. In particular
+there is no error at a protected group.
+
+For each step take the first current error in label order, say
+the request of \(i\) at the unprotected group \(M\).
+Erase the activity of \(i\) there. If this is the \(c/256\)-th
+step at \(M\), protect \(M\) permanently, adding all of \(M\)
+to \(S\). Normalize the protected groups and recompute all
+designations. Only steps at unprotected groups count towards
+the step limit. Stop at zero errors or at \(t\) steps.
+
+There are at most \(H=t/(c/256)=4096\) protected groups.
+Write \(S_*\) for their final union. Then \(|S_*|\le Hr\le c/256\).
+After a group becomes protected it can lose at most another
+\(|S_*|\) labels. Every first count therefore stays at least
+\(c/32-c/128>c/48\). Only protected groups can become heavy,
+and \(H\le c/256\), giving the second admissibility bound too.
+This argument includes histories stopped at the step limit.
+
+\paragraph{Coding the requesters.}
+Fix an output vector and a history ending there.
+Call a step stable if its requester is outside \(S_*\)
+and no later step has a group containing this requester.
+Otherwise call it unstable. For a stable step its group
+can be computed from the output once the requester is known,
+since it sees no normalization and its own step does not
+affect its view.
+
+For a stable step take as parent the last previous step whose
+group contained its requester. A stable requester with no
+parent had an error initially. No earlier repair at that
+requester is possible, since it had the same designation
+throughout and a step there erases the chosen activity.
+Likewise any step has at most \(r\) stable children, at most
+one per member of its group.
+
+Record the protected groups in order of protection, including
+their step numbers, padded to \(H\) entries. Record the
+following additional data for each such group \(M\).
+\begin{enumerate}
+\item Give the subset of \(S_*\) still active in \(M\) just
+after the erasure at the protection step and before normalization.
+Together with \(C_M^{\rm out}\) these are all the labels
+active then, since later losses are exactly the active members
+of \(S_*\).
+\item Record all forbidden addresses on this set of at most
+\(2c\) labels in increasing order, at that same instant.
+\end{enumerate}
+It follows that at every step we can recover the active sets
+of all currently protected groups. Just remove from their
+recorded sets the members of the relevant current \(S\).
+
+Keep a chronological log padded to \(t\) entries, with the
+old address of the erased cell at each step. For each requester
+give its type and the information below.
+\begin{enumerate}
+\item For an unstable requester in \(S_*\) give its index in
+\(S_*\). For any other unstable requester give a pointer to a
+later step and the requester's position in that step's group.
+\item For a stable requester with a stable parent give a
+pointer to that parent and the requester's position in its group.
+\item For any other stable requester, give its name directly
+in \([d]\). These are the roots and children of unstable steps.
+\end{enumerate}
+If there were \(k\) steps, \(u\) of them unstable, and \(a\)
+directly named requesters, then
+\[
+        a\le4c+ru,\qquad a+u\le k,\qquad
+        k-a\ge\max\{u,(k-4c)/m\}.
+\]
+
+\paragraph{Undoing the normalization.}
+One extra record is needed only at unstable steps that do not
+protect a new group. At such a step with group \(M\), only
+labels in \(M\) can have changes to their normalized addresses:
+the unprotected states changed only at \(M\), and \(S\) was
+unchanged. For each \(j\in M\) active in at least one protected
+group, give its index among the union of the active sets of the
+protected groups and specify its old normalized addresses.
+At most one of those addresses was nonzero, so a group index
+and an address, or a blank, suffice. Pad the record to \(r\)
+entries. It has at most
+\[
+       \big(1+2cH(1+256H)\big)^r \le 2^{40m\ell}
+\]
+possibilities, using \(\log_2 c\le19\ell\).
+
+Here is the complete decoding. First obtain all stable
+requesters and their groups in chronological order from the
+output, following pointers to stable parents. Now undo the
+log in reverse order. An unstable requester's identity is
+available from \(S_*\) or a later group already recovered.
+At a protection step the group is given by the protected-group
+list. At a stable step it is already known as well. In the
+remaining case restore the old normalized addresses using the
+extra record. The requester's view is then exactly its view
+just before the step, because the erased cell is at a group
+omitting it. Compute its designation to find the group.
+
+Once the group is known, restore its state immediately after
+the erasure and before normalization, using the protection
+record when this step protected it. Restore the erased activity
+with its old forbidden address. This recovers every unprotected
+group as it stood before the step. Restore the previously
+protected groups by using their active sets from the records
+and normalizing with these recovered unprotected states.
+Thus the output and the records recover the input uniquely.
+
+\paragraph{Counting the records.}
+Except for the direct names and the extra records, each log
+entry has at most \(2^{24}c^3\) options, including its type,
+padding, old address, and any indices. Indeed the index
+ranges are bounded by \(Hr\) or \(tr\). The ratio of input
+to output mass is at most
+\[
+       \left(\frac{p}{256(1-p)}\right)^k\le(c/d)^k ,
+\]
+since every erasure in normalization gives an additional
+factor at most one and address changes preserve mass.
+
+Fix the protection records and the padded log without direct
+names or extras. This fixes \(a,k,u\). Summing over the
+missing data costs at most \(d^a2^{40m\ell u}\). Together
+with the mass ratio this contributes at most
+\[
+       c^t\,2^{-(D-40m\ell)(k-a)} .
+\]
+The logarithmic cost of the remaining records together with
+the factor \(c^t\) is at most
+\[
+ H\big(\log_2(1+g)+\log_2(t+1)+Hr+16c\big)
+       +t(24+4\log_2 c)\le B .
+\]
+Indeed \(\log_2(1+g)\le 2mD\), \(\log_2 c\le19\ell\),
+and the parenthesis multiplying \(H\) is at most \(17c\).
+The total input mass mapping to any given output is hence
+at most \(2^B\) times its mass.
+
+For inputs reaching the step limit \(k=t\), use the additional
+bound \(k-a\ge3t/(4m)\). Summing over outputs shows that their
+total probability is at most
+\[
+       2^{B-(D-40m\ell)3t/(4m)}<1/16 .
+\]
+Consequently admissible outputs with no errors have total
+measure at least \((10/16)2^{-B}\).
+
+\paragraph{Labels with no designation.}
+Return to the original product law \(\mu\). Conditional on
+the view of such a label, its group weights \(w_M\) satisfy
+\(0\le w_M<1/s\) and \(\sum_M w_M\le1\). Its activity
+indicators \(X_M\) are independent with mean \(p\).
+Writing \(W=\sum_Mw_MX_M\), convexity on \([0,1]\) gives
+\[
+ \mathbb E p^{-s W}
+   =\prod_M\big(1+p(p^{-s w_M}-1)\big)
+   \le \exp\Big(\sum_M s w_M\Big)\le e^s .
+\]
+Thus \(\Pr(W\ge1/2)\le e^s p^{s/2}\le2^{-sD/4}\),
+since \(\log_2 c\le19\ell\) and \(D=2^{14}m\ell\).
+The union over labels costs at most \(2^{D-4B}\).
+Subtracting this from \((10/16)2^{-B}\) leaves more
+than \(\pi\). Every remaining designation fails with
+weight at least \(\eta\), as required.
+\end{proof}
+
+\subsection{Substitution in the construction}
+
+In Section 2 take the finitely many possible states on each
+factor with their above product probabilities, followed by
+a uniform edge of that state. The edge selection proof gives
+its factor of two conditionally on every fixed state vector,
+so averaging with the new law is valid. The signs proof of
+Section 3 uses only the two admissibility inequalities and
+\(c/48-c/256-5A-5-m>c/64\). These still hold, including
+with variable active set sizes. The subsequent iteration,
+finite diagrams and independent splitting argument for the
+single run are unchanged. Finally
+\[
+ B=2^{48}m^2\ell^2,\qquad s=2^{38}m\ell,\qquad
+ \eta K\ge2B>\log_2(2(d+1)/\pi)
+\]
+for every \(K\ge512sB=2^{95}m^3\ell^3\). This gives
+\(2^{-K}+d\,2^{-\eta K}<\pi/2\), exactly the inequality
+needed to defeat the smaller strategy.

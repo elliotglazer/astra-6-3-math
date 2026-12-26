@@ -1,0 +1,192 @@
+% Independent note. Requires amsmath, amssymb, amsthm,
+% theorem, lemma, corollary environments.
+\section{Finite menus and a sharper visibility bound}
+
+Let $n>4$ players predict two bits each on binary stacks indexed
+by $\omega$. Suppose a strategy or a finite lottery guarantees
+mean score $n/2-1$ on every deal. For every seat $i$ let $T_i$
+be a set of other seats whose stacks determine a finite list
+containing the positions that $i$ can request. The list may
+depend arbitrarily on those stacks and have unbounded finite
+length. The actual query within the list and the predictions
+may depend on everything visible. Put
+\[
+                O_i=[n]\setminus(T_i\cup\{i\}).
+\]
+Thus the stacks at $O_i$ are omitted when forming the list.
+
+\begin{theorem}\label{t:visibility-sharp}
+Under these assumptions
+\[
+       \boxed{\quad \sum_i |O_i|^2\le n(n-1),\qquad
+             \frac1n\sum_i |T_i|\ge n-1-\sqrt{n-1}.\quad}
+\]
+For ten players guaranteeing four points, at least six stacks
+are needed on average even to form the lists. Equality forces
+the sets $O_i$ to be the neighborhoods of the Petersen graph.
+\end{theorem}
+
+We use two restrictions. First, each pair belongs to at most
+one $O_i$. This is the common-pair restriction of
+\emph{Two guesses with 224 players}. Second, if $i,j\in O_b$
+then $i\notin O_j$ and $j\notin O_i$. The second restriction
+uses one more round of choosing the finite sets of possible
+stacks. For completeness we provide both proofs.
+
+\subsection{Finite distributions}
+
+Write $\mu$ for fair product measure on $2^\omega$. A nonzero
+centered polynomial $f$ of degree at most two in finitely
+many independent fair signs is positive on a set of measure
+at least $1/324$, and negative on a set of at least that
+measure. Indeed, for a multilinear polynomial $P=U+XV$
+where $X$ is the last sign, the fourth-moment expansion and
+Cauchy--Schwarz give
+\[
+          \|P\|_4^2\le\|U\|_4^2+3\|V\|_4^2.
+\]
+Induction bounds the squared fourth norm by the sum of squared
+coefficients weighted by $3^j$ at degree $j$. Thus
+$\|f\|_4\le 3\|f\|_2$. By H\"older's inequality,
+$\|f\|_1\ge\|f\|_2^3/\|f\|_4^2\ge\|f\|_2/9$. The positive
+part has half this first moment and second norm at most
+$\|f\|_2$. Cauchy--Schwarz proves the assertion for each sign.
+
+Consequently if $\mu(\overline E)>1-1/324$ then any such
+centered polynomial nonnegative on $E$ must vanish identically.
+Also, on any finite set of positions there is a finite probability
+distribution on $E$ making the bits fair and pairwise independent,
+with positive probability at any prescribed member of $E$.
+For the latter assertion project the stacks to their vectors of
+single signs and pair products on these positions. The origin is
+in the interior of the convex hull by the two sign tests above.
+Thus a small negative multiple of the prescribed vector belongs
+to the hull, and mixing with the prescribed point gives the
+origin. This is exactly the desired collection of moments.
+
+\subsection{A two-seat observation}
+
+If $A_y(x),B_x(y)$ are success probabilities in a finite
+lottery on two seats with $A_y(x)+B_x(y)\ge1/2$ for all $x,y$,
+then equality holds everywhere. Here is the short argument.
+Put $P_x(y)=1/4-B_x(y)$ and $Q_y(x)=A_y(x)-1/4$.
+These are centered and continuous in their displayed arguments
+and $P_x(y)\le Q_y(x)$. For each possible $Q$ the condition
+$P_x(y)\le Q(x)$ for every $x$ is closed in $y$. Choose
+the first eligible $Q$ from the countably many possibilities
+to obtain a jointly Borel $Q'_y(x)$ satisfying the inequality.
+The continuous function $x\mapsto\int Q'_y(x)\,d\mu(y)$ is
+nonnegative with integral zero, hence identically zero. For
+each $x$ we have $P_x(y)=Q'_y(x)$ for almost every $y$.
+Dominated convergence gives continuity of $x\mapsto P_x$ in
+$L^1$. The distinct possible functions have a common positive
+minimum separation, since they take values in a fixed finite
+set and use boundedly many bits. Hence this map is locally
+constant. In particular $P_x(y)$ is jointly measurable and
+its integral over $x$ is continuous in $y$. That integral is
+zero almost everywhere by the equality with $Q'$ and therefore
+zero everywhere. For each $y$, comparison of the two continuous
+functions of $x$ with equal integrals gives equality everywhere.
+
+\subsection{The two forbidden patterns}
+
+For any four distinct free seats, choose a fifth seat and a
+deal where that fifth seat predicts the wrong parity in one
+strategy of positive weight. One can first fix its entire
+view and then choose the two actual bits. Give all seats
+outside the four independent uniform choices between their
+original stacks and the complements. The four free seats
+have mean score at least one at every choice of their stacks,
+and strictly greater than one when all four use their
+original stacks. Indeed every other seat contributes at most
+one half in the orientation average. At the original free
+stacks the fifth seat misses on both orientations in the
+specified strategy with the other seats in their original
+orientations.
+
+\paragraph{A pair cannot belong to two omitted sets.}
+Suppose $i,j\in O_a\cap O_b$. Free $i,j,a,b$. For each stack
+at $a$, the queries possible at $b$ as $i,j$ vary are confined
+to a finite set, including all outside orientations and lottery
+entries. The same holds with $a,b$ exchanged. Let $E_a(h)$ be
+the stacks at $a$ for which all these queries at $b$ use positions
+below $h$. These sets increase to the whole stack space. Choose
+$h_a$ with $\mu(\overline{E_a(h_a)})>1-1/324$ and the original
+stack at $a$ in $E_a(h_a)$. Make the same choice $h_b$ for $b$.
+
+Use the finite distributions above on $E_a(h_a)$ for positions
+below $h_b$ and on $E_b(h_b)$ for positions below $h_a$, with
+positive weight at the original stacks. Take them independently.
+Each of $a,b$ earns mean $1/4$ for all stacks at $i,j$.
+The resulting finite lottery at $i,j$ therefore earns at least
+$1/2$ everywhere and strictly more at their original stacks.
+This contradicts the two-seat observation.
+
+\paragraph{A transitive triangle is impossible.}
+Suppose $i,j\in O_b$ and $i\in O_j$. Free $i,j,b$ and one
+more seat $a$ with no conditions on its rule. Write $x$ for
+the stack of $a$, with original value $x_0$. Begin with the
+whole space of possible $x$ as $E$. Write $\mu^*$ for outer
+measure. We maintain
+\[
+             x_0\in E,\qquad \mu^*(E)>1-1/324 .
+\]
+Choose distributions at $b,j,i$ in that order.
+
+At $b$, for each fixed $x\in E$ there is a finite bound on
+all possible query positions as $i,j$ vary arbitrarily.
+At $j$, after the support at $b$ is chosen, there is a finite
+bound for each $x\in E$ as $i$ varies arbitrarily and $b$
+ranges over that finite support. At $i$, after both preceding
+supports have been chosen, there is again a finite bound for
+each $x\in E$. Every bound includes all lottery entries and
+outside orientations.
+
+At each step let $E(h)$ be the subset of the current $E$ on
+which the bound is at most $h$. The sets $E(h)$ increase to $E$.
+Outer measure from a probability space is continuous from below
+on arbitrary increasing sets. To see this, take measurable
+hulls of the sets of measure equal to their outer measures.
+Each earlier hull lies in every later one up to a null set.
+The union of the hulls covers the union of the sets and has
+measure equal to the limit of their outer measures. Thus at
+each step choose $h$ retaining the invariant and
+$x_0\in E(h)$, then replace $E$ by $E(h)$. At the current seat
+take all assignments on positions through $h$ uniformly, filling
+the other positions from its original stack. This includes
+the original stack with positive probability.
+
+Use the three distributions independently. For every $x$ in
+the final $E$, each of $b,j,i$ earns mean $1/4$, conditionally
+on every choice of the other two stacks. The mean score of
+$a$ minus $1/4$ is therefore nonnegative on $E$, and strictly
+positive at $x_0$. It is a centered polynomial of degree at
+most two in finitely many signs of $x$. This contradicts the
+sign test. The other direction $j\in O_i$ is excluded by
+interchanging $i,j$.
+
+\subsection{Counting and the ten-seat case}
+
+Each pair inside one of the sets $O_i$ is used just once.
+Every directed omission $j\in O_i$ uses an unordered pair
+$\{i,j\}$ outside those pairs, by the triangle restriction.
+At most two directed omissions use the same unordered pair.
+It follows that
+\[
+    \sum_i\binom{|O_i|}{2}+\tfrac12\sum_i |O_i|
+                         \le\binom n2 .
+\]
+This is the squared bound in Theorem~\ref{t:visibility-sharp}.
+The mean assertion follows by Cauchy--Schwarz.
+
+For $n=10$, equality in the mean bound requires every omission
+set to have size three and every omission to be reciprocal.
+Form the undirected graph of these omissions. It has no triangle
+by the transitive restriction and no four-cycle by the common-pair
+restriction. Fix a vertex and its three neighbors. The six
+additional neighbors of those three are distinct, exhausting
+the remaining vertices. Each of the six has exactly two neighbors
+among the six. They form a six-cycle since there are no triangles.
+The two with a common parent must be opposite on the cycle,
+since distance one or two would give a triangle or four-cycle.
+This describes the Petersen graph uniquely.

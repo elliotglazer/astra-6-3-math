@@ -1,0 +1,107 @@
+\subsection{Selecting one tuple and two stage cuts}
+\label{sec:priority-cuts}
+
+Set \(s=17\), \(h=s+1=18\), and \(H=\{1,\ldots,h\}\).
+All cardinal arithmetic in the selection is in the ground model.
+Put \(\mu=2^{\aleph_0}\), \(\chi=2^\mu\), and use iteration length
+\[
+                 \lambda=\beth_{h-1}(\chi)^+ ,
+ \qquad \beth_0(\chi)=\chi,\qquad
+        \beth_{j+1}(\chi)=2^{\beth_j(\chi)} .
+\]
+This is a regular cardinal. Work in a sufficiently large
+Skolemized \(H(\Theta)\) with the iteration, the ultrafilter
+names, the proposed strategy name and the condition asserting
+that it works among the fixed parameters. We write \(P^M\)
+for the original suborder in a countably closed elementary
+model \(M\).
+
+For every increasing \((h-1)\)-tuple \(v\) below \(\lambda\)
+choose a countably closed elementary model \(N_v\) of size
+\(\mu\) containing the labels of \(v\) and the fixed parameters.
+Such models are obtained by closing over countable sequences
+along an elementary chain of length \(\omega_1\), since
+\(\mu^{\aleph_0}=\mu\). Fix enumerations
+\(e_v\colon\mu\longrightarrow N_v\). Before taking a homogeneous
+set, recursively choose an increasing sequence of labels of
+length \(\lambda\) such that
+\[
+           \sup(N_v\cap\lambda)<\xi
+           \quad\text{whenever \(\xi\) is a sequence label
+           and \(v\) uses earlier labels.}
+\]
+At each step there are fewer than \(\lambda\) earlier tuples,
+each contributing fewer than \(\lambda\) ordinals.
+
+Color each increasing \(h\)-tuple \(u\) of sequence labels by
+the following data, writing \(u-j\) for deletion of entry \(j\).
+\begin{itemize}
+\item Record all equalities between entries of the enumerations
+      \(e_{u-j}\), with their enumeration positions.
+\item For each entry of each enumeration record whether it is
+      an ordinal below \(\lambda\), and if so its comparison
+      with each of the \(h\) labels.
+\end{itemize}
+There are at most \(\chi\) colors. By the Erd\H{o}s--Rado
+relation
+\(\beth_{h-1}(\chi)^+\longrightarrow(\chi^+)^h_\chi\),
+there is a homogeneous set \(L\) of size \(\chi^+\).
+
+Choose \(\alpha_1<\cdots<\alpha_h\) in \(L\) with ample spare
+labels before, between and after them. More than \(\mu\) spare
+labels in each gap suffice. Choose further labels of \(L\)
+so that
+\[
+       \delta_0<\alpha_1<\cdots<\alpha_{h-1}
+                 <\delta_1<\alpha_h ,
+\]
+leaving at least \(h-2\) labels strictly between \(\delta_1\)
+and \(\alpha_h\). The designated Cohen stacks are
+\(r_{\alpha_i}\). Abbreviate the chosen tuple by \(a\), and put
+\[
+          N_j=N_{a-j},\qquad
+          M_J=\bigcap_{j\in H\setminus J}N_j
+                                      \quad(J\subsetneq H).
+\]
+For \(M_H=M_{\mathrm{full}}\) take a countably closed elementary
+model of size \(\mu\) containing \(\bigcup_j N_j\) as a subset.
+The intersections are elementary by the common Skolem functions
+and are countably closed. We have
+\[
+             M_J\cap M_K=M_{J\cap K},
+       \qquad \alpha_j\in M_J\ \Longleftrightarrow\ j\in J .
+\]
+Indeed \(\alpha_j\) belongs to every \(N_k\) for \(k\ne j\).
+If it occurred in \(N_j\) at a position \(p\), varying just
+the \(j\)-th label would keep the entire enumeration \(e_{a-j}\)
+fixed but force its entry \(p\) equal to each alternative,
+by homogeneity. This is impossible.
+
+The two cut properties are
+\begin{equation}\label{eq:priority-cuts}
+           M_{H\setminus\{h\}}\cap\lambda\subseteq\delta_1,
+       \qquad M_{\{h\}}\cap\delta_1\subseteq\delta_0 .
+\end{equation}
+The first follows from \(M_{H\setminus\{h\}}=N_h\) and the
+initial thinning, since all entries of \(a-h\) precede
+\(\delta_1\). For the second, take
+\(\gamma\in M_{\{h\}}\cap\delta_1\). For each \(j<h\)
+choose a position \(p_j\) with \(e_{a-j}(p_j)=\gamma\).
+For every increasing \(h\)-tuple \(u\) from \(L\) ending
+at \(\alpha_h\), the entries \(e_{u-j}(p_j)\), \(j<h\),
+are equal by homogeneity. Their common value is unchanged
+when the \(j\)-th label alone varies, since the enumeration
+omitting that label is unchanged. Any two increasing
+\((h-1)\)-tuples below \(\alpha_h\) are connected by such
+single-entry changes: first move to their coordinatewise
+minimum from left to right, then to the destination from
+right to left. Thus the common value is always \(\gamma\).
+Use first a tuple beginning at \(\delta_1\), then a tuple
+beginning at \(\delta_0\), both ending at \(\alpha_h\).
+The comparison with the first entry is the same. Since
+\(\gamma<\delta_1\), we obtain \(\gamma<\delta_0\).
+
+In particular these are bounds on the actual stage ordinals,
+even when an ordinal occurs at different enumeration positions
+in different models. The argument uses only the stated
+finite-exponent partition theorem of ZFC.

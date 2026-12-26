@@ -1,0 +1,124 @@
+\section{Sampling small sets of colors for two players}
+
+Here is a stronger variant for finite lotteries, under a hypothesis on
+joint distributions of finite stacks of observations. It does not
+require a measurable coloring.
+
+\paragraph{The hypothesis.}
+For every \(R,D\in\mathbb N\), suppose that whenever the first
+observer sees a tuple \(\boldsymbol x\in X^R\) and specifies at most
+\(D\) bit positions in a tuple \(\boldsymbol y\in Y^R\), and the other
+observer makes an analogous specification from \(\boldsymbol y\) to
+\(\boldsymbol x\), there is a finitely supported joint law of these
+tuples with the following property. In each direction the expected
+total variation distance, conditional on the observed tuple, of the
+bits in the specified positions from independent fair bits is as small
+as desired. This is the finite-law hypothesis for two players applied
+to the two products.
+
+\begin{lemma}\label{lem:adjacent-grid}
+Under this hypothesis, for every \(0<\epsilon<1\) and every coloring
+\(c:X\times Y\to[L]\), some nonempty set \(S\) of
+\[
+                 O_\epsilon\bigl((1+\log\log(2L))^2\bigr)
+\]
+colors has the following property. Every finite lottery of two-player
+strategies guessing two positions has a deal in \(c^{-1}(S)\) of
+expected score at most \(1/2+\epsilon\).
+\end{lemma}
+
+\begin{proof}
+Let \(r\geq2\) be chosen later. Suppose that for each nonempty
+\(S\subseteq[L]\) of size at most \(r^2\) we have a finite lottery
+beating \(1/2+\epsilon\) on every deal of its colors. For each
+\(x\in X\) let \(D(x)\) be all positions requested on the second
+stack by any of these lists on seeing \(x\), and similarly for
+\(D(y)\). Their cardinalities have a common finite bound \(d\), which
+may depend on all the lists.
+
+\paragraph{A finite array.}
+For any \(\eta>0\) there are tuples of length \(R\) such that every
+row \(x_i\) sees the empirical law of \((y_j|_{D(x_i)})_{j=1}^R\)
+within total variation \(\eta\) of uniform, and conversely for
+every column. Indeed, let the first observer request all
+\(D(x_i)\) positions on every column, and conversely. This uses at
+most \(dR^2\) positions per observer. Under a conditionally uniform
+law, for each row and word the empirical frequency deviates by more
+than \(\eta 2^{-d}\) with probability at most
+\(2\exp(-2R\eta^2 2^{-2d})\), by Hoeffding's inequality.
+Take \(R\) sufficiently large for the union bound over both directions,
+all rows and columns and all words to be less than \(1/2\).
+The two expected conditional distances in the hypothesis can then be
+taken smaller than \(1/8\) each, so some array has the claimed property.
+
+Freeze such an array. Choose \(r\) rows and \(r\) columns independently
+from its two empirical laws, with replacement. Take \(S\) to be the
+set of colors of this sampled square. On every cell the selected
+lottery scores in expectation more than \(1/2+\epsilon\).
+
+\paragraph{What observing the colors reveals.}
+Fix the sampled rows \(x_1,\ldots,x_r\) and consider a particular
+row \(x_i\). Each sampled column gives a pair \((U,Z)\), where
+\(U=y|_{D(x_i)}\) and \(Z=(c(x_j,y))_{j=1}^r\). The \(r\) pairs
+are independent with the same law. Replace the marginal law of \(U\)
+by uniform, keeping the conditional law of \(Z\) given \(U\)
+(arbitrarily extended on null atoms). The total variation cost for all
+\(r\) samples is at most \(r\eta\).
+
+In this modified law, for any nonempty subset \(P\) of one or two
+positions let
+\[
+ b_P(z)=\mathbb E\left[(-1)^{\sum_{p\in P} U(p)}\mid Z=z\right].
+\]
+These variables lie in \([-1,1]\) and have unconditional mean zero.
+Fix \(0<\delta<1/4\). With \(\Delta_z=\log_2(1/\Pr(Z=z))\), the
+number of \(P\)'s with \(|b_P(z)|>\delta\) is at most
+\[
+   \frac{m_z(m_z+1)}2,\qquad
+   m_z=\left\lfloor\frac{\Delta_z}{1-h_2((1+\delta)/2)}\right\rfloor ,
+\]
+where \(h_2\) denotes binary entropy. To see this, choose a basis from
+their indicator vectors over \(\mathbb F_2\). Unconditionally the
+corresponding parities are independent and fair. Conditional on \(z\)
+the entropy of \(U\) falls by at most \(\Delta_z\), since each word
+has conditional probability at most \(2^{-|D(x_i)|}/\Pr(Z=z)\).
+Completing the parity basis to a basis of all linear forms and using
+subadditivity of entropy yields the asserted rank bound. Projection to
+pivot coordinates is injective on the span and takes weight at most
+two to weight at most two. This proves the count.
+
+Let \(\rho>0\). Except with probability at most \(\rho\), every
+sampled value \(z\) has
+\(\Delta_z\leq r\log_2 L+\log_2(r/\rho)\), by the union bound over
+the at most \(L^r\) possible values per sample. With this upper bound
+in place of \(\Delta_z\), write \(K\) for the displayed bound on
+the number of biased parities. Conditional on one sample \(Z_j=z\),
+the other \(r-1\) samples remain independent. For each of these at
+most \(K\) parities, the probability that its average conditional bias
+on the other samples has magnitude greater than \(\delta\) is at most
+\(2\exp(-(r-1)\delta^2/2)\).
+Outside an exceptional event of probability at most
+\[
+                  \rho+2rK\exp(-(r-1)\delta^2/2),
+\]
+every parity has average conditional bias of magnitude at most
+\(\delta+1/r\). Indeed, one exceeding this bound must have appeared
+among the biased parities of at least one sample.
+
+The color set \(S\) is determined by the \(Z_j\)'s. A guess on this
+row is now a fixed two-bit test, or a mixture of such tests. Expanding
+its indicator in the two sign bits and their product bounds its mean
+success over the columns, in the original law, by
+\[
+  \frac14+\frac34(\delta+1/r)
+      +\rho+2rK\exp(-(r-1)\delta^2/2)+r\eta .
+\]
+Take \(\delta=\rho=\epsilon/16\), then
+\(r=\lceil C_\epsilon(1+\log_2\log_2(2L))\rceil\) for a sufficiently
+large \(C_\epsilon\). This suffices since \(K\) is bounded by a fixed
+quadratic polynomial in \(r\log_2 L+\log_2(r/\rho)\) for fixed
+\(\delta\). Finally take \(\eta<\epsilon/(16r)\). The displayed
+bound is less than \(1/4+\epsilon/2\). The same estimate holds after
+interchanging rows and columns. Their sum contradicts the scores on
+the sampled square.
+\end{proof}

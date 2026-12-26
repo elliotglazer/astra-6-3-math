@@ -1,0 +1,77 @@
+% Include immediately after the proof of the heavy-resource estimate.
+\subsection{Preserving balancing on the label chunks}
+\label{subsec:coding-hall-balanced}
+
+For one further modification of the finite rule it is
+useful to bound the number of changes in each consecutive
+chunk of labels. The heavy-resource estimate continues to
+hold with the following extra requirement. Prescribe any
+partition of the labels into chunks and fix $\theta>0$.
+In every bucket $B$, for every chunk $I$, the final flags
+differ from their unshifted basal values on at most
+\[
+                       \theta |W_B\cap I|+O(1)
+\]
+entries in $I$. The additive constant can be taken independent
+of $\theta$, and may depend on the original promotion bound
+$L$ and the maximum number of observers. In particular the
+size of the chunks can be chosen afterwards. The provisional
+menus, their sizes, and the light-resource estimate stay
+unchanged.
+
+In case (H1) the conclusion is immediate. Apart from its
+possible change to the parity table, the operation uses
+only boundedly many edits per bucket, including the
+changes needed for other buckets in the same resource.
+It suffices to give the argument in the linear-saving
+case. We can assume $0<\theta<1$. In the Hall calculation
+only, replace $L$ in the denial capacities by the larger
+fixed integer
+\[
+                        L'=\lceil(L+10)/\theta\rceil .
+\]
+The linear saving in (H7) is unchanged up to a fixed
+additive constant, since the maximizing set has bounded
+size. Call this assignment $x^1$ and the unshifted basal
+one $x^0$ on the editable heavy flags.
+
+Group the flags that differ between $x^0,x^1$ by probe,
+putting the at most two such flags queried by one probe
+together. Unqueried flags get individual groups. Distinct
+probes cannot query the same flag, since a flag belongs
+to just one label and there is just one probe there.
+Introduce a binary variable for each group, selecting
+between its two assignments. The total number of hits
+in the comparison is affine in these variables. Indeed
+each probe's unfixed entries are controlled by at most
+one variable. The total number of grants in any bucket,
+and the number of edits in any given bucket and chunk,
+are affine as well. Each column affects at most five
+rows of this system, namely one hit row and at most
+two rows of each other kind. Its coefficients have
+magnitude at most one, since the two queried flags
+are never in the same bucket.
+
+Give each variable fractional value $\theta$. Round to
+binary values with additive error at most five on all
+rows. For completeness, while there are $n>0$ fractional
+variables retain exactly the row sums involving more
+than five such variables. There are fewer than $n$
+of these constraints by counting incidences. Move in a
+nonzero null direction through the fractional variables
+until one reaches an endpoint. A dropped row can change
+by at most five in total. Iteration gives the assertion.
+
+Before rounding each bucket has at least $l_B/2+\theta L'$
+grants and the expected number of edits in its chunk $I$
+is at most $\theta |W_B\cap I|$. Thus the rounding keeps
+all required quotas, and the edit bound follows. The
+saving over the unshifted baseline is at least $\theta$
+times the original linear saving less five. It still
+pays the same fixed observer cost, reference shifts and
+exceptional errors. The stronger quota $L'$ is used only
+to compute $x^1$, so it does not enter the earlier choice
+of the gate fraction or the provisional menu sizes.
+The argument applies simultaneously for all selector
+values as required in (H).
+

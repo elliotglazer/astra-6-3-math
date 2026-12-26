@@ -1,0 +1,56 @@
+\section{The game and its quantitative obstruction}\label{sec:game}
+
+For a set \(W\subseteq 2^K\) a strategy on \(W\) is a tuple of \(n\)
+functions. Function \(j<n\) takes the ordered tuple of stacks in the other
+\(n-1\) seats and returns an injection \(u:m\to K\) and a word \(v\in 2^m\).
+It succeeds if \(x_j\circ u=v\). No definability, regularity or measurability
+is imposed. For a list of \(l>0\) strategies, allowing repetitions, the
+\emph{score} of a deal is the total number of successes divided by \(l\).
+Write \(c=n/2^m\).
+
+\begin{definition}
+A nonempty \(W\) has property \(\good_{n,m}\) if every nonempty finite
+list of strategies on \(W\) has a deal in \(W^n\) of score at most \(c\).
+We suppress the subscripts when the integers are fixed.
+\end{definition}
+
+
+A family with \(\good\) on a set of positions gives \(\good\) for all
+stacks there, by restricting strategies. It gives the conclusion for
+every smaller admissible set of positions as well. Simply ignore the
+extra positions in the visible stacks and make the same announcements
+on the chosen subset. A single-strategy score is an integer, giving the
+upper bound on guarantees in the main claim. Conversely, partition
+\(\lfloor n/2^m\rfloor\,2^m\) players into groups of size \(2^m\).
+Fix \(m\) positions, view the word on them as an element of
+\(\mathbb Z/2^m\mathbb Z\), and assign each player in a group a different
+target for the group sum. Each guesses the unique word giving their
+target. One player per group succeeds. The finite-list bound itself is
+sharp, since a list of the \(2^m\) constant-word strategies has score
+\(c\) everywhere.
+\subsection{The positive model}
+Here is the positive argument from \cite[Sections 1--2]{notes}.
+Assume \(\lambda\) is infinite strong limit and \(2^\lambda=\lambda^+\).
+List all stacks as \(x_\alpha\) for \(\alpha<\lambda^+\). For each
+\(\alpha\), list the stacks through \(\alpha\), with repetitions, in
+length \(\lambda\). For \(\xi<\lambda\) choose \(m\) positions
+\(t_{\alpha,\xi}\) with identical columns on the first \(\xi\) entries
+of this second list. There are at most \(2^{|\xi|}<\lambda\) columns
+of different types. This gives the \(m\) positions even for singular
+\(\lambda\).
+
+A stack \(x\) has index \(a(x)\) in the first list. For \(\alpha\ge a(x)\),
+let \(b_\alpha(x)\) be one past its first occurrence on the second list.
+Thus \(x\) is constant on \(t_{\alpha,\xi}\) whenever
+\(\xi\ge b_\alpha(x)\). A player takes the visible maximum of \(a\),
+say \(\alpha\), removes that player, and takes the visible maximum of
+\(b_\alpha\) among the remaining two, say \(\xi\). All ties use the same
+seat order. Looking at the last visible player, guess that player's bit
+at the first of \(t_{\alpha,\xi}\) throughout this tuple if one's own
+seat is earlier, and its complement throughout otherwise.
+
+The two seats left over when the same maxima are taken on all four
+stacks compute the same pair of maxima. Their stacks are each constant
+on the chosen tuple. The earlier seat wins on equality and the later
+seat on inequality. Taking \(\lambda=\omega\) proves the CH assertion.
+This is the only positive hypothesis needed for independence.

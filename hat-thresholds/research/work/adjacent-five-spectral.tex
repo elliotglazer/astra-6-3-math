@@ -1,0 +1,207 @@
+\section{A large team with a three-player excess}\label{sec:upper}
+
+Use the priority assignment of Section~\ref{sec:priority-iteration}
+with
+\[
+           s=5,\qquad b=16,\qquad N=1337,\qquad w_*=667 .
+\]
+We will guarantee \(w_*\) points with \(N=2w_*+3\) seats.
+If more than \(16\) columns are available, use the first \(16\).
+
+\subsection{The players and the masks}
+
+Write \(x_j=z_j+\alpha_j\) over \(\mathbb F_2\), with
+\(\alpha_j\) the ultrafilter limit bit. The vertex at seat \(j\)
+is \((z_j,j)\). Let \(D\) be the greatest \(5\)-edge of the full
+profile. Call the seats outside \(D\) survivors. Deleting a survivor
+preserves \(D\), so each survivor can find \(D\) by taking the
+greatest edge in its view. The normalized survivor stacks vanish
+on the columns \(\Phi_D\).
+
+Index the seats of \(D\) in seat order by \(j_1,\ldots,j_5\).
+Write \(D_i\) for the greatest edge after omitting \(j_i\). To
+estimate \(D_i\), a survivor omits \(j_i\) as well as itself.
+The estimate is correct except possibly for survivors in
+\[
+                   J_i=D_i\setminus D,\qquad |J_i|\le5 .
+\]
+We make five calculations, one for each \(i\).
+
+Let \(G=\mathbb F_2^8\) with first bit \(P\) and standard basis
+\(e_1,\ldots,e_8\). Fix the following ten vectors of first bit one.
+\[
+ V=\{e_1\}\ \cup\ \{e_1+e_j:2\le j\le8\}\
+       \cup\ \{e_1+e_2+e_3,\ e_1+e_4+e_5+e_6+e_7+e_8\}.
+\]
+These vectors span \(G\) and sum to zero. Give each seat a
+public vector \(v_j\in V\), with \(134\) seats for each of
+seven vectors and \(133\) for each of the other three. The
+mask \(u=\sum_j\alpha_jv_j\) has \(P(u)=\sum_j\alpha_j\).
+Each seat knows its pair of masks \(\{u,u+v_j\}\).
+
+Each seat uses the greatest edge in its view as \(D\), treating
+itself as a survivor. We describe how to assign a bit
+\(\epsilon_j\) to each survivor, using only the seat indices of
+\(D\) and public data. For each vector take its first \(128\)
+survivors in seat order. These exist since \(133-5=128\).
+Call them the base seats. Assign bit zero to the base seats of
+five specified vectors and bit one to the base seats of the
+other five. There remain \(1337-5-1280=52\) extra survivors.
+Give the first \(26\) bit zero and the remaining \(26\) bit one.
+
+On two columns from the greatest edge in its view, each seat
+initially predicts \(\epsilon_j+\sum_{k\ne j}\alpha_k\) at both
+positions. For a survivor this gives a point precisely when
+\(P(u)=\epsilon_j\), for a total of \(5\cdot128+26=666\)
+survivor points at each mask. Flipping both predictions on one
+pair of masks transfers a point from its endpoint of parity
+\(\epsilon_j\) to the other endpoint. We specify the possible
+transfers first, then the column pairs, and finally which
+transfers to perform.
+
+\subsection{The possible transfers}
+
+Partition \(G\) into five sets \(S_1,\ldots,S_5\), each with
+\(51\) or \(52\) elements and at most \(26\) of either parity.
+For instance, give each set \(25\) elements of each parity,
+then give the remaining even masks to sets \(1,2,3\) and the
+remaining odd masks to sets \(3,4,5\), one apiece. Put
+\(h_i=\mathbf 1_{S_i}\). Thus \(\sum_i h_i(u)=1\), the
+shortfall of the initial survivor score at every mask.
+
+In calculation \(i\), a directed graph on \(G\) assigns each
+survivor at most one possible transfer, called its arc. Keep
+parallel arcs distinct. For the base seats of vector \(v\)
+and bit \(p\), biject them in a fixed order with the \(128\)
+masks \(a\) of parity \(p\). Their arcs are
+\[
+                 a+d_i\ \longrightarrow\ a+d_i+v ,
+\]
+where \(d_1,\ldots,d_5\) are fixed distinct elements of
+\(\ker P\). Thus each calculation has the same base graph,
+with one orientation of each edge \(\{x,x+v\}\) for \(v\in V\).
+Every vertex has five incoming and five outgoing base arcs.
+
+For each parity \(p\), assign a distinct extra seat of bit
+\(1-p\) to each \(x\in S_i\) of parity \(p\), in fixed orders.
+Its arc is \(x+v_j\longrightarrow x\). Leave any unused extra
+seats without arcs in this calculation. The arc assignments
+use only the seat indices of \(D\) and public data. At any
+single seat the assigned pairs of masks are distinct across
+the five calculations. For a base seat this follows from the
+different sources of its own parity. For an extra seat it
+follows from the disjointness of the sets \(S_i\) containing
+the targets of the opposite parity.
+
+\subsection{The points from the omitted seats}
+
+At each seat exclude from its \(128\) pairs of masks the at most
+five pairs where it has an assigned arc. Select \(123\) of the
+remaining pairs by a fixed rule. Assign to these all
+\(\binom{16}{2}=120\) pairs of distinct columns once, then
+repeat each pair from the first three columns once. On the
+other pairs of masks use any two distinct columns.
+
+Fix the normalized stacks. For \(j=j_i\), its actual visible
+greatest edge is \(D_i\). Compute its assigned bit and column
+rule from \(D_i\), including the arc assignments made with
+that edge in place of \(D\). Let \(b_i(u)=1\) if its pair of
+masks containing \(u\) is selected and both normalized bits
+of \(j\) on its assigned columns equal \(\epsilon_j+P(u)\).
+Otherwise put \(b_i(u)=0\). No transfer can affect a selected
+pair, so this is a lower bound on its point. Every survivor
+outside \(J_i\) can compute \(b_i\) on all of \(G\).
+
+At most \(8\cdot8+2=66\) of the \(123\) column pairs have
+unequal bits, and each equal pair gives a point at one endpoint.
+In particular, for \(H_i=h_i-b_i\),
+\[
+           \sum_{u\in G} b_i(u)\ge57,\qquad
+           \sum_{u\in G} H_i(u)\le52-57=-5 .
+\]
+We need net gain at least \(H_i(u)\) from the survivor
+transfers in calculation \(i\).
+
+\subsection{An estimate on cuts}
+
+Write \(H_i(U)=\sum_{u\in U}H_i(u)\) for \(U\subseteq G\),
+and let \(c_i(U)\) count all arcs entering \(U\) from its
+complement in calculation \(i\). We claim that
+\[
+           c_i(U)\ \ge\ H_i(U)+5
+                    \qquad(\varnothing\ne U\subseteq G).
+ \tag{*}
+\]
+For a singleton, there are five incoming base arcs and an
+additional arc if its element belongs to \(S_i\), as required.
+Writing \(t=|U|\), we have
+\[
+       H_i(U)+5\le\min\{t+5,57,256-t\}.
+\]
+The last bound uses \(H_i(G)\le-5\) and \(H_i\ge-1\).
+For \(2\le t\le5\), the base arcs alone give at least
+\(5t-\lfloor t^2/4\rfloor\ge t+5\) incoming arcs, by
+simplicity and bipartiteness of the underlying base graph.
+
+For larger sets, let \(A\) be the adjacency matrix of the
+undirected base graph. Its eigenvectors are the characters
+\(\chi_\ell(x)=(-1)^{\ell(x)}\) for linear forms \(\ell\)
+on \(G\), with eigenvalues \(\sum_{v\in V}\chi_\ell(v)\).
+Every nonzero \(\ell\) takes the value one on at least one
+vector of \(V\), and on an even number since their sum is
+zero. Its eigenvalue is therefore at most six. Applying
+\(10I-A\) to the centered indicator of \(U\) gives the
+following estimate for the number of crossing edges.
+\[
+ |\partial U|=\langle\mathbf 1_U,(10I-A)\mathbf 1_U\rangle
+             \ \ge\ 4t(1-t/256),
+\]
+where the inner product uses counting measure. Exactly half
+these edges enter \(U\), since the base indegrees equal the
+base outdegrees. For \(6\le t\le52\), the resulting bound
+\(2t(1-t/256)\) is at least \(t+5\), by concavity and the two
+endpoints. For \(52\le t\le128\) it is at least \(57\).
+For \(128\le t\le256\) it is at least \(256-t\).
+This proves \((*)\).
+
+\subsection{Choosing the transfers}
+
+Delete the arcs of members of \(J_i\) and reserve one point
+at each deleted arc's source for a possible erroneous transfer
+there. Write \(E_i(u)\) for the number of such reservations
+at \(u\) and \(c'_i(U)\) for the remaining incoming cut size.
+Each deleted arc can either remove an incoming arc at \(U\)
+or require a reservation inside \(U\), with the two possibilities
+disjoint. Since there are at most five deletions, \((*)\) gives
+\[
+             c'_i(U)\ge\sum_{u\in U}(H_i(u)+E_i(u))
+                           \qquad(U\subseteq G).
+\]
+This also holds for the empty set.
+
+It follows that some subset of the remaining arcs has incoming
+minus outgoing count at least \(H_i(u)+E_i(u)\) at each \(u\).
+Indeed, give each arc capacity one. For the integer demand
+\(r(u)=H_i(u)+E_i(u)\), add arcs from a new source to the
+negative-demand vertices of capacities \(-r(u)\) and from
+positive-demand vertices to a new sink of capacities \(r(u)\).
+The displayed inequalities, with \(U\) the original vertices
+on the sink side, are exactly the cut conditions for saturating
+the arcs to the sink. An integral maximum flow gives the
+required subset.
+
+Choose the first such subset in a fixed order. Each survivor
+uses its estimate of \(D_i\) to perform this calculation and
+flips on its assigned pair of masks if its arc is chosen.
+Survivors outside \(J_i\) know the correct \(D_i\), so all the
+chosen transfers occur. Any other transfers can only help at
+their destinations and take at most the reserved units at
+their sources. The net gain is therefore at least \(H_i\)
+everywhere. At any seat the five calculations use distinct
+pairs of masks, so their gains add. Together with the omitted
+seats this gives at least
+\[
+       666+\sum_{i=1}^5(H_i(u)+b_i(u))
+               =666+\sum_{i=1}^5 h_i(u)=667
+\]
+points at every mask, as required.

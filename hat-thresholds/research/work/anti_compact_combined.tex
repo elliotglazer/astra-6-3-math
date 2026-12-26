@@ -1,0 +1,1731 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\title{Covering simultaneous requests with two viewers\\and tests of private rows}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Each resource has a state that can cover a fixed positive
+fraction of the actors. At most two actors can see any given
+state. Each actor names a resource outside its view and tests
+two hidden bits of a private row. Its choices may use all
+other rows. We prove that the expected minimum of the total
+centered score plus the number of uncovered applicants at
+resources of bounded load has a sublinear upper bound.
+This holds uniformly in the row lengths and in the number
+of resources. The proof
+also applies to bounded centered tests of fixed Walsh degree.
+\end{abstract}
+\tableofcontents
+
+\section{Statement and plan}
+
+There are \(d\) actors with independent finite fair binary rows \(R_i\).
+A label \(V\subseteq[d]\), \(|V|\le2\), carries a mask
+\(b_V\subseteq[d]\) of size at most \(\lfloor\alpha d\rfloor\).
+Actor \(i\) sees the other rows and precisely the masks containing
+\(i\) in their label. From these data it may request a label
+\(Y_i=V\) with \(i\notin V\), or abstain. It also selects a
+centered test \(T_i\), either zero or the indicator of a correct
+prediction of two distinct bits of \(R_i\), minus \(1/4\).
+
+\begin{theorem}\label{thm:two-transfer}
+Fix \(0<\alpha<1\) and a positive integer \(L\). Uniformly in
+the rules and the row lengths,
+\[
+   \mathbb E_R\min_{(b_V)}
+       \left(\sum_{i=1}^d T_i+
+             \sum_{V:\,|A_V|\le L}|A_V\setminus b_V|\right)
+                    \le o(d),\qquad A_V=\{i:Y_i=V\}.
+\]
+The same bound holds if, at each label, one counts at most
+\(L\) applicants chosen arbitrarily after the requests are known.
+These conclusions still hold with any finite number of resources
+per viewer set, counting the load separately at each resource.
+They also hold for bounded centered tests of any fixed degree
+in the independent signs of the private row.
+\end{theorem}
+
+Here the minimum is over legal states at the realized rows.
+The rule for each actor is fixed before the rows are drawn.
+A centered test has mean zero in the private row when the other
+rows and the observed masks are fixed. For the degree extension
+we fix a common bound on all test values in advance.
+The estimates below first use one resource per viewer set.
+A missing resource can be introduced and ignored.
+The last section treats the two extensions.
+
+\paragraph{Proof strategy.}
+Give each potential request an independent score.
+A product of linear factors in these scores detects missed
+applicants by its order of vanishing at one. Section~\ref{sec:primary}
+bounds the coefficients from requests that remain unlikely
+after revealing the input shared with any one target viewer.
+For more predictable requests we use auxiliary proposals.
+These give positive weights, which we handle using the
+transfer estimates of Section~\ref{sec:vector}. The proposals
+can depend on the rows, so they might also convey information
+about the hidden bits. Section~\ref{sec:local} constructs
+additional proposals that bound this effect on the test scores.
+Section~\ref{sec:application} combines these estimates.
+
+All input spaces are finite. The independent inputs used
+in Sections~\ref{sec:primary} and~\ref{sec:vector} will later
+be sampled conditionally on the rows.
+
+We will repeatedly use the following form of H\"older's inequality.
+Suppose each independent coordinate is used in at most \(r\) members of
+a family of random variables \(F_i\). Then
+\[
+      \mathbb E\prod_i|F_i|\le\prod_i(\mathbb E|F_i|^r)^{1/r}.
+\]
+Integrate one coordinate at a time, applying H\"older to the at most
+\(r\) dependent factors. Call this the read-\(r\) bound. It also bounds
+joint exponential moments of sums by taking exponential factors.
+
+\section{Primary scores with local exceptions}
+\label{sec:primary}
+Let independent primitive data be grouped into masks \(V\) of at most \(k\ge2\) viewers each. At mask \(V\) there is an independent Bernoulli \(\beta\) bit for each possible applicant \(i\notin V\), among the independent primitive coordinates of the mask. Only the ordinary viewers in \(V\) observe it. Write \(Z_{V,i}=B_{V,i}/\beta-1\).
+
+Take disjoint sets \(M,N\subseteq[d]\), put \(S=M\cup N\), and suppose \(|M|\ge\lambda d\) for a fixed \(\lambda>0\). Consider
+\[
+ \mathbb E\prod_{i\in M}\left(\sum_{V\not\ni i}h_{i,V}(x_i)Z_{V,i}\right)
+           \prod_{j\in N}g_j(x_j).
+\]
+Here \(x_i\) comprises the primitive inputs visible to \(i\), and all kernels and multipliers are local. At all but \(\gamma d\) actors of \(M\), the kernels are nonnegative, sum to at most one, and satisfy
+\[
+ \mathbb E(h_{i,V}\mid x_i\cap x_j)\le a
+                \qquad (j\in V\cap S).
+ \tag{P1}
+\]
+The other kernels may be signed, with all fixed moments of their total absolute mass uniformly bounded. The same moment bounds hold for the \(g_j\), with at most \(\gamma d\) of them allowed absolute value greater than one. A good kernel may also be multiplied entrywise by complex numbers of modulus at most one, chosen from its local data. Sample the original nonnegative kernel in this case and keep the multiplier at the sampled entry.
+
+For any fixed \(C>0\) the expression above has absolute value at most \(\exp(-Cd)\), for large \(d\), by choosing \(a>0\) sufficiently small depending only on \(k,\beta,\lambda,C\), and \(\gamma>0\) sufficiently small after the moment bounds are given.
+
+\subsection{Proof}
+
+Sample a label at each source \(i\in M\) using an additional private independent coin, with null outcome for missing mass. At an exceptional source normalize the absolute masses, keeping the total absolute mass times the sign of the sampled coefficient as a local multiplier. Use a zero multiplier if all masses vanish. Cap the absolute value of an ordinary score by \(\beta^{-1}\). Every fixed moment of the product of absolute exceptional multipliers and \(g_j\)'s is at most \(\exp(O(\gamma d))\), by read-\(k\) Hölder. The implicit constant may depend on the indicated moment bounds. This remains true for each fixed number of duplicated copies below, grouping all copies of any primitive together. Choose \(\gamma\) small enough that the moment costs used are at most \(\exp(d)\), and also \(\gamma<\lambda/10\). We may keep only non-null labels meeting \(S\). Otherwise the resulting contribution vanishes after conditioning on every mask meeting \(S\), by the independent centered bit of any target avoiding the set. These are local restrictions.
+
+Choose \(k\) observer colors of small probability \(u=1/R_0\) each, with the remaining probability passive. Use independent random colors on the vertices of \(S\). For each observer group \(H\) take also an independent random set \(T_H\) of primary bit indices, including each with probability \(u\). A good source \(i\), with label \(v\) and \(v\cap S\ne\varnothing\), is eligible if \(i\) is passive and the members of \(v\cap S\) have distinct observer colors. Its probability of eligibility is at least \(p_0=(1-ku)u^k\). For each observer color \(H\) let \(D_{i,H}\) be the inputs of \(i\) visible to \(H\), augmented with the bits among these inputs whose indices belong to \(T_H\). Here the augmentation ranges over all of \(i\)'s ordinary inputs, including those invisible to \(H\). Test
+\[
+                  \Pr(Y_i=v\mid D_{i,H})\le\eta
+ \tag{P2}
+\]
+at the actual label, using a prescribed fixed label to compute the conditional probability first. Assume \(\eta\) small and \(a\) still smaller.
+
+Except for a set of arbitrarily small probability of local inputs at each good actor, at least half of the eligible placements and random sets pass all tests. Here and below colors and index sets are sampled independently of the inputs until the conditioning step. To verify the assertion fix \(i,v\) and one prescribed eligible placement of the endpoints. For color \(H\), if \(j\in H\cap v\) fix the inputs common to \(i,j\), and otherwise fix nothing. The resulting conditional probability \(p\) of label \(v\) is at most \(a\), also in the second case by integrating (P1). Make \(R_0\) trials by randomly partitioning the other vertices into \(R_0\) equiprobable classes and partitioning the bit indices independently into \(R_0\) classes, using one of each per trial, with the prescribed endpoint included in every trial where applicable. The remaining independent coordinates are read by at most \(k\) of these trial observations, at most \(k-1\) from their viewers and once from their own bit index. Thus the chance that \(k+1\) specified trials fail simultaneously is at most \((p/\eta)^{1+1/k}\). There are at most \(k\) failures plus the number of failing \((k+1)\)-tuples. After multiplying the constant term \(k\) by the indicator of the actual label and summing over labels, the resulting mean failure fraction is at most
+\[
+                 k/R_0+O_{R_0,k}\big(a^{1/k}\eta^{-1-1/k}\big).
+\]
+The same reasoning bounds the conditional expected excess above \(k\) failures by the expected tuple count. Apply Markov to that excess, summing over labels and the bounded number of possible prescribed placements. Take \(R_0\) large depending on \(k\), and \(a\) sufficiently small for the desired exceptional probability.
+
+Repeat the placements for \(R\) independent rounds. For each locally typical good actor the probability of fewer than \(p_0R/4\) eligible successful rounds is \(\exp(-\Omega_{p_0}(R))\). For labels null or not meeting \(S\) declare the local test successful for the purpose of this failure estimate only. By averaging choose a deterministic schedule of vertex colors with arbitrarily small average local failure probability over inputs and the still independent index sets. This uses large fixed \(R\) and then small \(a\). Each such failure is local, with every bit-index membership read by at most \(k\) actors, so the read-\(k\) bound shows that a fixed positive fraction of failures has probability at most \(\exp(-C'd)\) for any prescribed constant \(C'\). Indeed discard the small exceptional set of actors with individually large failure probability and sum the intersection bound over at most \(2^d\) subsets.
+
+Now, for an input and label profile, force \(T_H\) to include all the indices \((Y_j,j)\) of sources \(j\in M\cap H\) in the round. This has precisely the law of the random sets conditioned on these inclusions. The number of newly revealed bits at actor \(i\) is at most the number of incoming arrows \(j\to i\) with \(i\in Y_j\). At most \(kd/K_0\) actors have more than \(K_0\) such arrows. At all other actors the conditional probability in (P2) increases by at most the factor \(\min(\beta,1-\beta)^{-K_0}\), since the extra bits are independent primitives. This pointwise conditional probability bound holds for every choice of added indices, so it applies to adaptive choices as well. Choose \(K_0\) sufficiently large in terms of \(k,\lambda,p_0\). With the enlarged threshold \(\eta'=\eta\min(\beta,1-\beta)^{-K_0}\), the forced rounds therefore have a round with at least \(c d\) qualifying actors, for some \(c>0\) depending only on \(k,\lambda,u\), outside probability \(\exp(-C'd)\). The probability estimate uses the coupling by adding bits to the original independent sets. The test for the first successful round only uses the forced sets and the enlarged threshold. We may discard the failure event by Cauchy--Schwarz and the moment costs, choosing \(C'\) sufficiently large.
+
+Return to independent index sets by inserting for every round and color the density
+\[
+ u^{-|H\cap M|}\prod_{j\in H\cap M}\mathbf1_{\{(Y_j,j)\in T_H\}} .
+\]
+In a contributing profile every label is non-null, and the indices are distinct even for identical targets. The density costs at most \(\exp(O_u(Rd))\). Freeze the index sets. Select the first successful round and its exact qualifying set \(A\). The indicators expand as a sum of \(\exp(O(Rd))\) products of local indicators by specifying the success patterns and expanding complements. Keep the affirmative tests for actors in \(A\). Thus all targets from \(A\) avoid the passive part \(P\), and all hidden bits in any observer group \(H\) have indices in \(T_H\).
+
+For each group \(H\) in turn, duplicate the primitive coordinates touching \(A\) that are invisible to \(H\) and whose bit indices do not belong to \(T_H\), treating private coins in the natural way and earlier copies as a vector. The \(H\) factor is independent of these coordinates. For the hidden score this follows by writing its local expression as a sum over permitted indices. Conditional Cauchy--Schwarz removes that group, costing at most \(\exp(O_{k,\beta}(d))\) including the already bounded exceptional moment costs. After \(k\) steps the passive factors occur in \(2^k\) copies.
+
+Fix everything except masks avoiding \(P\). Every passive request and local multiplier is now fixed. A source \(i\in A\) whose first target never recurs in another copy of that source gives a unique independent centered bit. The other sources use their own separate indices even when they name the same mask. Thus a nonzero contribution requires every \(i\in A\) to repeat its first target. For any other copy the shared source inputs lie in \(D_{i,H}\) for a step \(H\) at which the copies differ. Conditional on these shared coordinates, the chance of a specified qualifying first target is at most \(\eta'\), by averaging the corresponding bound given \(D_{i,H}\). The copies' remaining source inputs are independent. Summation against the second-copy probabilities gives a matching probability at most \(\eta'\). By the union bound and read-\(k\) Hölder the chance that all the sources match is at most \((2^k\eta')^{|A|/k}\). A further Cauchy--Schwarz absorbs the exceptional multipliers. Take the \(k\) square roots and pay the expansion cost. Choosing \(\eta\) small after \(R\), then \(a\) sufficiently small, gives the desired bound. All estimates use only finitely many moment orders fixed by \(k\).
+\section{Transferring vectors of scores}
+\label{sec:vector}
+\subsection{Setting}
+
+Primitive independent variables have at most \(r\) viewers each among \(d\) actors, where \(r\) is constant. At actor \(i\) the enlarged observation is denoted by \((x_i,z_i)\). The \(x_i\) are the ordinary inputs. The \(z_i=(Z_{i,v}:v\in V_i)\) are independent, centered, variance-one, real Bernoulli scores, bounded in absolute value by \(B\). They are independent of \(x_i\), and may be part of other actors' ordinary inputs. Each actor gets a color in a fixed set of \(b\ge2\) colors.
+
+Write \(M_i\) for the portion of the enlarged observation seen by another actor of its own color. For each other color \(\ell\), let \(D_{i,\ell}\) be \(M_i\) together with the portion of the observation seen by anyone of color \(\ell\). A cylinder test is a product of one function of absolute value at most one on each \(D_{i,\ell}\). Its ordinary version omits all the \(z_i\)'s. The cut norm is the supremum of the absolute correlation with such tests.
+
+Let \(G_i(x_i)\ge0\) have uniformly bounded moments of each fixed order. Suppose the ordinary cut norm of \(G_i-1\) is \(o(1)\), uniformly in \(i\). For any nonnegative functions \(H_{i,v}(x_i)\) with \(\sum_v H_{i,v}\le G_i\) and any fixed tolerance \(\delta>0\), there are \(h_{i,v}\ge0\) with \(\sum_v h_{i,v}\le1\) and
+\[
+ \sup_{|c_v|\le1}
+ \left\|\sum_v c_v(H_{i,v}-h_{i,v})Z_{i,v}\right\|_{\rm cut}
+ \le\delta .
+\]
+Here the coefficients and tests may be complex by splitting into real and imaginary parts and decreasing the initial tolerance.
+
+\subsection{Proof of the vector transfer}
+
+Fix one actor and omit its index. If the approximation fails, finite-dimensional separation or minimax gives a convex combination of real tests with coefficients
+\[
+ a_v(x)=\mathbb E_\lambda c_v^\lambda
+            \mathbb E_z g^\lambda(x,z) Z_v
+\]
+such that
+\[
+   \mathbb E\sum_v H_v a_v >
+       \mathbb E\max(0,\max_v a_v)+\delta .
+\]
+Signs may be incorporated into the tests. Bessel's inequality and convexity give
+\(\sum_v a_v(x)^2\le1\). The displayed gap therefore implies a correlation exceeding \(\delta\) between \(G-1\) and \(m(a)=\max(0,\max_v a_v)\).
+
+For every fixed integer \(p\ge2\), the power sum \(\sum_v a_v^p\) is uniformly approximable by a linear combination of ordinary cylinder tests with bounded sum of absolute coefficients, independently of the number of labels. To see this, first fix \(p\) independent choices of the tests in the convex combination. For each \(v\) take \(p\) independent copies of its score with joint density tilted by
+\[
+      1+\rho\left(\prod_{q=1}^p c_v^{\lambda_q}\right)
+                          \prod_{q=1}^p Z_v^q
+\]
+relative to the original product, independently over \(v\). This is a probability density for \(0\le\rho\le B^{-p}\). The expectation \(F(\rho)\) of \(\prod_q g^{\lambda_q}(x,z^q)\) under this law is a convex average of ordinary cylinder tests, since the scores can be fixed before evaluating them. The coefficient of \(\rho\) in \(F\) is the desired power sum before averaging over \(\lambda_q\). The sum of absolute values of all coefficients of \(F\) is at most one. Indeed each coefficient of degree \(s\) sums over \(s\)-subsets \(U\) of labels, and its summand is bounded by \(\prod_q|\widehat g_q(U)|\) where the Fourier functions are \(\prod_{v\in U}Z_v\). Apply Cauchy--Schwarz to two copies, Bessel to each, and the unit bound to the remaining copies. Consequently \((F(\rho)-F(0))/\rho\) has uniform error at most \(\rho\) as an approximation to the coefficient of \(\rho\).
+
+Finally, for \(p>2\),
+\[
+ m(a)\le \left(\sum_v(a_v)_+^p\right)^{1/p}
+                 \le m(a)^{1-2/p}.
+\]
+The endpoints are uniformly close for large \(p\). Approximate the continuous function \(s\mapsto(s_+)^p/s^2\) (value zero at zero) by a polynomial on \([-1,1]\), then use \(\sum a_v^2\le1\). Approximate the final root by a polynomial on a fixed compact interval, extending it continuously to negative inputs by the positive part. Products of cylinder tests remain cylinder tests. This uniformly approximates \(m(a)\) by combinations as above. Since \(\mathbb E|G-1|\) is bounded, the claimed correlation contradicts ordinary cut pseudorandomness. This proves the transfer.
+
+\subsection{Many residuals can be discarded at exponential accuracy}
+
+For each \(i\) use any factor with uniformly bounded moments of all fixed orders. If a positive fraction of the factors have enlarged cut norm at most \(\delta\), their joint product has expectation at most \(\exp(-Cd)\) in absolute value for any prescribed \(C\), by choosing \(\delta\) sufficiently small depending on the fraction, \(C,b,r\), and the moment constants.
+
+Indeed choose one color with a linear number \(A\) of such actors, and hold fixed all variables except the coordinates private to a single member of \(A\) among its whole color. These private blocks are disjoint. Other actors of the chosen color are now constant. Remove the remaining colors one at a time by Cauchy--Schwarz, duplicating all unfixed coordinates not seen by the color being removed, with earlier copies treated together. All removed factors and their copies cost \(\exp(O(d))\) altogether by moment bounds and read-\(r\) Hölder. For unbounded factors the conditional moment estimate is given below.
+
+The surviving \(2^{b-1}\)-vertex box factors at \(A\) integrate independently over their private blocks. The conditional box expectation \(Q_i\) is nonnegative by the iterated square identity. In the unconditional expectation of \(Q_i\), freeze every variable in copies other than the first except coordinates shared with the first copy. Each other vertex is then a function of a subset of some \(D_{i,\ell}\), as there is a duplication step at which the two copies differ. With original factors bounded by \(K\), the enlarged cut test gives \(\mathbb E Q_i\le K^{2^{b-1}-1}\delta\). For general factors, clipping at a sufficiently large fixed \(K\) \emph{only at the other vertices of this single box} costs \(o_K(1)\) by Hölder, uniformly in \(d\), and leaves the first factor unchanged. All fixed moments of \(Q_i\) are bounded uniformly.
+
+For clarity, conditional Cauchy--Schwarz bounds the absolute conditional product by
+\[
+  \left(\prod_{i\in A} Q_i\right)^{1/2^{b-1}}
+              \prod_{\ell} C_\ell ,
+\]
+where the \(C_\ell\)'s are the bounded-number-of-copies conditional square costs of the removed color factors, with their appropriate positive root powers, together with the absolute values of the frozen same-color factors. Their product has bounded fixed moments of size \(\exp(O(d))\) by Jensen and Hölder, since each original primitive (all its copies grouped together) is used by at most \(r\) actors. Apply Cauchy--Schwarz to separate these costs from the \(Q_i\)'s. Each \(Q_i\) uses only the frozen coordinates of its actor, so ordinary read-\(r\) Hölder bounds the remaining product by the corresponding product of powers of \(\mathbb E Q_i^{2r/2^{b-1}}\). Each such expectation can be made arbitrarily small by interpolation with the fixed moment bounds and the estimate for \(\mathbb E Q_i\).
+
+\subsection{Preserving conditional prediction bounds}
+
+Suppose actor \(i\) can name a target \(v\) of at most \(k\) viewers, each of whom sees \(Z_{i,v}\), and \(W_{ij}\) denotes the intersection of the ordinary input sets of \(i,j\). Suppose
+\[
+ \mathbb E[H_{i,v}\mid W_{ij}]\le a\qquad (j\in v)
+\]
+for some fixed \(a>0\). For one \(j\), list all \(v\ni j\) for which \(\mathbb E[h_{i,v}\mid W_{ij}]>2a\). Its length is at most \(1/(2a)\), and the sum of the expected lengths over all \(j\) is at most \(k/(2a)\). These lengths have uniformly bounded exponential moments after summing, by read-\(r\) Hölder over \(j\). Group the lists by color \(j\). Use \(M_i\) for \(j\) of \(i\)'s color. A sum of \(Z_{i,v}\) over the lists in one group, trimmed to a sufficiently large constant number of entries, is a bounded cylinder function. The \(Z_{i,v}\)'s are orthonormal independently of \(x_i\). Pairing with the vector discrepancy above proves that the total mass of \(h\) on listed entries can be made arbitrarily small, by first choosing the trim level and then \(\delta\). Deleting all listed entries gives the conditional bound \(2a\) and costs arbitrarily little in any fixed \(L^p\) norm for the linear score sum, since the removed masses are bounded by one.
+
+For the same-color group, \(M_i\) in this argument includes all ordinary coordinates of \(i\) individually shared with any other actor of its color and the corresponding shared score entries. It is included in every cylinder sigma algebra.
+
+
+\section{An information bound for a local product of weights}
+\label{sec:local}
+
+We now make the dependence on the private rows explicit.
+At a mask with viewers \(V\), the address \(i\) is the bit
+that says whether applicant \(i\) is covered. An insertion
+sets a bit to one. Independent coins implement the insertion
+probabilities, taking unions for simultaneous insertions.
+
+\paragraph{Channels and original rules.}
+Give each entry several independent initial Bernoulli bits, called
+channels. Its displayed value is their Boolean OR. Reserve separate
+channels for the original corrections at either viewer and for
+each of the two additional families at either viewer. Static
+insertions act on a different channel. All rules and tests inspect
+only displayed values. Additional independent channels of any
+parameters are harmless. The six correction channels and the static
+channel have initial parameters bounded below by a fixed
+\(\beta>0\). The parameters can be small enough to make the initial
+display probability less than any specified capacity fraction.
+Raw masks include the static insertions.
+
+A proposal through viewer \(j\) on behalf of applicant \(i\ne j\)
+reads the display at \(\{i,j\}\) and designates the entry for
+\(i\) at \(V\), where \(j\in V,\ i\notin V\).
+The proposal has amplitude \(D_{jiV}(R,y)\in[0,1]\).
+Its input \(y\) is the displayed vector at the source
+mask \(\{i,j\}\). Thus the destination is different from
+the source. Proposals of the original family \(D\) and the
+two additional families \(g,g'\) have separate channels.
+Each proposal \(e\) with amplitude \(c_e\) contributes the
+nonnegative factor \(1+c_e Z_e\), where \(Z_e\) is the
+destination channel bit divided by its initial probability,
+minus one. Define
+\[
+                 G_j=\prod_{e\ \text{through }j}(1+c_e Z_e).
+\]
+For a fixed amplitude this factor is the density from inserting
+with that probability. In the product, the amplitudes depend
+on other masks, so its mean has to be checked separately.
+A proposal is active if its amplitude is positive. We omit
+proposals to entries that are already certain in the raw law.
+Their channels integrate to one against any function of the
+displays, since the displays are independent of those channels.
+
+For each \(j\), label its pair masks by \(i\ne j\), so that the
+input for rule \(D_{jiV}\) is the displayed mask \(\{j,i\}\).
+Assume \(D\) has at most \(B\) possible positive outputs at a
+single input, and
+\[
+                 \sum_i \mathbb E_{\mu_{i,r}}
+                            \sum_V D_{jiV}(R,\bar X_i)\le M .       \tag{S1}
+\]
+Here and in a single-view calculation \(r=R_j\), the other rows
+are fixed, and \(\mu_{i,r}\) is the actual raw product law of
+the mask labeled \(i\) at \(j\).
+For triggering and counting we assume the same hypotheses for
+continuous upper bounds taking value one on every potentially
+positive output, with fixed bounds possibly enlarged.
+
+Here \(\bar X_i\) is the display at source \(i\).
+We call such upper bounds support majorants. In particular
+their values belong to \([0,1]\). We require the bounds on
+the sum and number of outputs for the majorants themselves.
+
+\begin{theorem}\label{thm:local-product}
+Given \(M,B,\beta\) and a tolerance \(\epsilon>0\), there
+are continuous rules for two additional families \(g,g'\)
+and for static insertions, with the following properties for
+all sufficiently large \(d\).
+\begin{enumerate}
+\item The three families together have fixed bounds as in
+(S1), including their support majorants. These bounds are
+independent of any later parameters.
+\item After these bounds are fixed, choose a sufficiently
+small constant \(\zeta>0\). Say \(i\) is large at \(j\) if
+the expected sum of all the support majorants at source \(i\)
+there is at least \(\zeta\). There are two classes of
+entries that the static insertions make certain.
+\begin{itemize}
+\item An entry is certain if any proposal writing there has
+expected support majorant at least \(\zeta\).
+\item Applicant \(i\) is certain at \(\{j,k\}\) if \(i,k\)
+are both large at \(j\).
+\end{itemize}
+The expected number of static insertions per label at any
+row tuple is bounded by a constant that may depend on \(\zeta\).
+\item With all expectations taken in the actual raw product
+law conditional on the rows, uniformly over \(j,R\),
+\[
+          \mathbb E G_j=1+o_\zeta(1),
+          \qquad
+          \sum_j\big|\mathbb E_R\mathbb E[G_jT_j]\big|
+                     \le\epsilon d.
+\]
+Here \(o_\zeta(1)\) tends to zero as \(\zeta\) decreases.
+Each \(T_j\) is a centered test as in the main theorem,
+chosen using only the displays at \(j\) and \(R_{-j}\).
+\end{enumerate}
+All the equations can be imposed simultaneously at a fixed
+point. It suffices that the hypotheses hold there.
+\end{theorem}
+
+\begin{proof}
+We first give an averaging procedure for static insertions,
+then construct the additional proposals and estimate the
+low-degree dependence of their product on \(R_j\).
+A final comparison converts these estimates into the claimed
+test bound. Constants in the static procedure will be chosen
+last.
+
+Allow static requests \(a_e=a_{V,i}(R)\in[0,1]\) satisfying
+\[
+    \sum_{V,i} a_{V,i}\le Cd,\qquad \sum_i a_{V,i}\le C
+                         \quad\text{at each } V.
+                                                             \tag{D1}
+\]
+The budget \(C\) can be fixed after \(\zeta\).
+In (D1)--(D5) the index \(e\) denotes a static channel.
+
+\paragraph{Static projections.}
+For a number \(0<t<1/2\), let \(h_t\) be zero up to \(t\),
+one from \(2t\) on, and linear in between. For each raw entry
+\(e=(V,i)\) use the original probability \(a_e\), together
+with
+\[
+ b_e^j=h_{t_0}(\mathbb E_{R_j}a_e)\quad(j\in V),\qquad
+ c_e^{jk}=h_{t_1}(\mathbb E_{R_k} b_e^j)
+                       \quad(j,k\in V,\ j\ne k).
+\]
+The averaging holds all other rows fixed. Both second projections
+are independent of both viewer rows. The sum of these insertion
+probabilities per label is at most
+\(C(1+2/t_0+2/(t_0t_1))\).
+
+Fix \(j\) and \(R_{-j}\), and write \(r=R_j\).
+Consider only the entries visible at \(j\). Incorporate the
+initial bits, \(b_e^j\) and the second projections in an independent
+baseline of means \(p_e\ge\beta\), independent of \(r\).
+The remaining static insertions are two random sets \(H_0,H_1\),
+using respectively \(a_e\) and \(b_e^k\) at the other viewer.
+Omit entries with \(p_e=1\). For each entry
+\[
+          \Pr(e\in H_0)\le2t_0,\qquad
+          \Pr(e\in H_1)\le2t_1.                         \tag{D2}
+\]
+The probabilities include the row and the static coins.
+The expected total sizes, summed over \(j\) and averaged over
+the other rows, are at most \(2Cd\) and \(2Cd/t_0\).
+For this proof only, discard outcomes of the row and the coins
+when \(|H_0|>K_0\) or \(|H_1|>K_1\). Denote the retained event
+by \(G\). By taking \(K_0\) sufficiently large, then \(t_0\)
+small, then \(K_1\) large and \(t_1\) small, the total lost
+probability can be made as small a multiple of \(d\) as desired.
+Below we use the auxiliary set \(H_* = H_0\cup H_1\) on \(G\)
+and \(H_*=\varnothing\) otherwise. Put \(K=K_0+K_1\).
+
+Write \(x\) for the independent baseline at \(j\).
+For a set \(A\) of source indices, \(x_A\) denotes the masks
+\(\{j,i\}\), \(i\in A\). Use \(x_{\rm all}=x\), including
+the singleton at \(j\). Define
+\[
+ Z_e(x)=x_e/p_e-1,\qquad
+ L_A(x_A)=\prod_{e\in H_*:\ e\text{ in }x_A}(1+Z_e(x)).
+\]
+Each \(L_A\) is also a function of \(r\) and the static coins.
+It is the conditional density on those masks after forcing \(H_*\).
+Use a prime for an independent copy of the row and coins.
+The number
+\[
+                 \Delta=\mathbb E\big[\beta^{-|H_*\cap H_*'|}-1\big]
+                                                               \tag{D3}
+\]
+can be made arbitrarily small uniformly at every fixed \(j,R_{-j}\).
+Indeed a common entry from the two first sets has probability
+at most \(2K_0t_0\) after taking the union over entries. The chance
+of any common entry supplied on either side by the second set is
+at most \(4Kt_1\). Thus
+\(\Delta\le2K_0t_0\beta^{-K_0}+4Kt_1\beta^{-K}\).
+
+\paragraph{Two projection estimates.}
+Use \(\chi\) for Walsh characters of the fair row \(r\), and
+write \(\mathbb E_*\) for averaging over \(r\) and its static
+coins. For a nonnegative random variable \(L\), put
+\[
+ w(L)=\left(\sum_{\deg\chi\le8}(\mathbb E_*\chi L)^2\right)^{1/2}.
+\]
+There is an absolute constant \(c\) such that whenever
+\(0\le q\le1\),
+\[
+  \sum_{\deg\chi\le2}(\mathbb E_* \chi L q)^2
+       \le c(\mathbb E_*Lq)^{3/2}w(L)^{1/2}.              \tag{D4}
+\]
+Indeed test a degree-two polynomial \(P\) with \(\|P\|_2=1\).
+Then \(\mathbb E_* LP^4\le w(L)\|P^4\|_2\),
+and the last norm is absolutely bounded.
+Apply H\"older to \(\mathbb E_* LPq\) with exponents four and
+\(4/3\), and square. We use also
+\(\sum_{\deg\chi\le8}(\mathbb E_*\chi q)^2
+\le c'\,(\mathbb E_* q)^{3/2}\), by the same argument.
+For the norm bounds one can use
+\(\|P\|_4\le 3^{m/2}\|P\|_2\) in degree \(m\), applying it
+also to \(P^2\). The inequality follows by separating a sign
+as \(a\pm b\), averaging the fourth powers and using
+\(a^4+6a^2b^2+b^4\le(a^2+3b^2)^2\), followed by induction
+and the triangle inequality in \(L^2\).
+
+The second estimate is
+\[
+  \mathbb E_x
+    \sum_{\deg\chi\le8}
+      |\mathbb E_* \chi(L_{\rm all}-1)|^2 = o(1).          \tag{D5}
+\]
+Here and below \(o(1)\) in a static estimate means arbitrarily
+small in the stated order of the static choices. Expand \(L_{\rm all}\)
+in the orthogonal products \(Z_T=\prod_{e\in T}Z_e\), of
+squared norms at most \(\beta^{-|T|}\).
+For nonempty \(T\) split \(\{T\subseteq H_*\}\) into its part
+with \(T\subseteq H_0\) on \(G\) and the remainder.
+The probabilities of the two events are at most \(2t_0\)
+and \(2Kt_1\) by (D2). Their sums over \(T\) are at most
+\(2^{K_0}\) and \(2^K\). The preceding degree-eight bound gives
+an upper bound for (D5) of
+\[
+       2c'\big((2/\beta)^{K_0}\sqrt{2t_0}
+                        +(2/\beta)^K\sqrt{2Kt_1}\big).
+\]
+Consequently \(\|w(L_{\rm all})\|_{L^2(x)}\le2\) for the
+choices in question, and
+\(w(L_A)\le\mathbb E_x[w(L_{\rm all})\mid x_A]\), by convexity.
+The same estimate as (D5) holds with an extra multiplier
+\(\mathbf1_G\) inside \(\mathbb E_*\), since
+\(L_{\rm all}=1\) off \(G\).
+
+To keep every formula continuous, count also static insertions
+on baseline entries of probability one in the two cutoffs
+\(K_0,K_1\). Omit these entries from \(H_*\) whenever computing
+likelihoods or overlaps. The size bounds used to discard outcomes
+remain valid. In addition to (D3) we have, for any predetermined
+finite number \(s\),
+\[
+               \mathbb E(\beta^{-s|H_*\cap H_*'|}-1)=o(1).
+                                                               \tag{S2}
+\]
+This follows by using \(\beta^s\) in the proof there. In particular
+\(s\) can depend on the dynamic parameters but is fixed before
+the static choices.
+
+\paragraph{The common rules.}
+Use bars to denote displayed states, let \(P_i\) be the
+baseline law of \(\bar x_i\), and take any fixed strictly
+positive law \(\nu_i\) on its finite displayed state space.
+Write \(x^{H_*}\) for the baseline with the specified
+static bits set to one. For a positive number \(\gamma\) take
+\[
+ u_{iV}(y)=
+ \frac{\mathbb E_*\big[\mathbf1_G \Pr(\bar x_i^{\,H_*}=y\mid H_*)
+                          D_{jiV}(R,y)\big]}
+ {P_i(y)+\mathbb E_*\Pr(\bar x_i^{\,H_*}=y\mid H_*)
+                                +d^{-3}\nu_i(y)} .
+                                                               \tag{S3}
+\]
+These are continuous expressions in probabilities of finite
+coin experiments. In particular setting a bit already one
+to one again does not create a discontinuity.
+Set \(g_{jiV}=h_\gamma(u_{iV})\), except for a possible
+viewer suppression described next. Before suppression these
+rules, for each fixed \(j,R_{-j}\), are independent of \(r\).
+At each input there are at most \(B/\gamma\) positive rules.
+Their support indicators are bounded by \(h_{\gamma/2}(u_{iV})\).
+The sum of these latter bounds, integrated either in the
+baseline or in the good part of the raw law averaged over \(r\),
+is at most
+\(2M/\gamma\). This follows by multiplying through by the
+denominator in (S3). Whenever the conditional raw expectation
+of the total at a viewer exceeds a large fixed constant, we can
+charge that viewer's score by one at that tuple. Taper its
+additional rules to zero between this constant and twice the
+constant. Use a wider suppression cutoff on the support majorant.
+The average proportion charged can be made as small as
+desired, as verified below.
+We obtain the bounds \(M_1,B_1\), and the corresponding
+bounds on expected counts of trigger majorants. Their values
+depend on \(\gamma\). Write \(g\) without the suppression
+when testing the score at a viewer on a tuple where it was
+not charged.
+
+
+
+At source \(i\) through \(j\) say there is a nominal trigger
+when some \(D\) or \(g\) output is positive, including redundant
+outputs. Let \(s_i\) be the expected sum of their support
+majorants under the actual raw law at fixed rows.
+Put \(\lambda_i=h_\theta(s_i)\) for a small fixed \(\theta>0\).
+For the proof only, take independent selector coins at fixed
+rows. The nominal high set \(U\) includes \(i\) with probability
+\(\lambda_i\). Its complement is the nominal low set \(L\).
+Each low source has trigger probability at most \(2\theta\).
+At most \(M_1/\theta\) sources can be selected high at
+this viewer. The selectors affect none of the actual rules.
+
+For another small constant \(\gamma'>0\) use
+\[
+       g'_{jiV}(y)=h_{\gamma'}(\mathbb E_r\lambda_i)
+                            h_{\gamma'}(u_{iV}(y)).
+                                                               \tag{S4}
+\]
+Use \(C_j=\{i:\mathbb E_r\lambda_i>\gamma'\}\). This set
+depends only on \(R_{-j}\), has size at most
+\(M_1/(\theta\gamma')\), and contains all possible sources
+of the second common rule \(g'\). The number of its positive
+outputs at one source and input is at most \(B/\gamma'\).
+For support majorants use the two ramps of (S4) with threshold
+\(\gamma'/2\). All three families therefore have fixed bounds
+\(M_*,B_*\) for the total expected support majorants at one
+viewer and the sum at a single source input, respectively.
+The number of possible positive outputs of \(g'\) on any
+one profile at \(j\) is bounded by a fixed \(M_2\).
+
+\paragraph{Static requests and the mean of the product.}
+After fixing the preceding bounds, take \(0<\zeta<\theta\).
+Request all the certainties in the theorem, using continuous
+ramps from \(\zeta/2\) to \(\zeta\) at each threshold.
+Also request \(i\) at \(\{j,k\}\) whenever \(i\in C_j\)
+and \(k\) is large or belongs to \(C_j\), using the wider
+ramp \(h_{\gamma'/2}(\mathbb E_r\lambda_i)\) for membership
+in \(C_j\). Combine requirements for the same entry by union.
+There are only a bounded number of possible positive requests
+at a viewer. Indeed a list of indices with expected support
+above \(\zeta/2\) has size at most \(2M_*/\zeta\), as does
+the list of individual proposals with expected support that
+large. The wider lists for \(C_j\) also have bounded sizes.
+This proves (D1) since at most two viewers can request
+a given label. In particular every proposal from one nominal
+high index to another is redundant. Every nonredundant
+\(g'\) destination avoids \(C_j\) and at a pair destination
+\(\{j,k\}\) its source index \(k\) has \(s_k<\zeta\).
+
+We will use the mean estimate also after deleting any proposals
+by tests on their own input masks at fixed rows and selectors.
+For any such product the number of active factors has bounded
+exponential moments of every fixed order, uniformly in
+\(\zeta\). Indeed the counts at different sources are
+independent, bounded by \(B_*\), and their means sum to at
+most \(M_*\). Expand the product of \(1+c_e Z_e\) into
+nonempty selections and the constant one. A nonzero term
+requires every selected destination \(\{j,k\}\) to be a
+source of a selected factor, since otherwise its centered
+bit integrates to zero. A singleton destination is impossible
+for the same reason. Some selected destination has \(k\)
+not large, since otherwise every selected source is large
+and every selected proposal is redundant. The expected
+number of interactions at such a \(k\) is at most
+\(M_*\zeta\). To see this, fix the first proposal's input
+and use the independent mask at \(k\). The sum of absolute
+terms has bounded second moment by the count estimate.
+Cauchy--Schwarz on the exceptional event proves the mean
+estimate \(1+O(\sqrt{\zeta})\) for all these products.
+
+\paragraph{A static estimate for the common rules.}
+To justify the suppression bound for the first family, let
+\(Z\) be the sum of its support majorants obtained from (S3)
+under the original raw law at a fixed \(r\). It is
+a sum of independent nonnegative variables bounded by
+\(b=2B/\gamma\), one per source mask. Its variance is at most
+\(b\,\mathbb E Z\). When \(\Pr(G\mid r)\ge1/2\),
+\[
+  \mathbb E[Z\mathbf1_G\mid r]
+       \ge \tfrac12\mathbb E[Z\mid r]
+                           -\sqrt{b\mathbb E[Z\mid r]} .
+                                                          \tag{S5}
+\]
+Thus the average fraction where the suppression for \(g\)
+is needed is arbitrarily small on taking the raw
+expectation cutoff large, with an additional cost at most
+\(2\Pr(G^c)\) on average. This requires no change in the order of
+choices, as the bounds preceding the static choices are uniform
+in every static parameter.
+
+Write \(D^{(1)}=D\mathbf1_{\{g<1\}}\) for the residual
+first probabilities. At nominal high sources use
+\(D^{(2)}=D^{(1)}\mathbf1_{\{g'<1\}}\).
+A deletion of this kind preserves the displayed bit when the
+corresponding common insertion is made. Use the unsuppressed
+rules on tuples where their viewer was not charged.
+The following estimates allow any extra restrictions on the
+residual probabilities depending on the rows or selectors.
+In the second estimate include the nominal high selection
+in the event, with its randomness averaged along with the row.
+With \(a=1,2\) put
+\[
+       P^{(a)}_{iV}(x)=\mathbb E_*\mathbf1_G L_{\rm all}
+                             D^{(a)}_{jiV}(R,\bar x_i)
+\]
+including the indicated restrictions. Then
+\[
+ \sum_{i,V}\mathbb E_x(P^{(1)}_{iV})^2=O_{M,B}(\gamma)+o(1),
+ \qquad
+ \sum_{i,V}\mathbb E_x(P^{(2)}_{iV})^2=O_{M,B}(\gamma')+o(1).
+                                                               \tag{S6}
+\]
+The \(o(1)\) terms here and below can be made arbitrarily small
+in the static choices and for large \(d\). When suppression
+would have changed the tested viewer, include the indicator
+that the tuple was not charged.
+
+Here are some moment details for this assertion and later use.
+Let
+\[
+              F(r,x)=\sum_{i,V}D_{jiV}(R,\bar x_i).
+\]
+All fixed exponential moments of \(F\) in the actual raw law
+are bounded in terms of \(M,B\) and the exponent, since the
+sums at the different inputs are independent, bounded by \(B\),
+and have total expectation at most \(M\). The same holds for
+a baseline forced at \(H_*\cup H_*'\), with a multiplier
+\(\mathbf1_G\) on the first row. Indeed average first over
+the second row and coins. The density of \(x^{H_*'}\)
+has norm two at most two by (D3). Apply Cauchy--Schwarz to
+the function \(\exp(c F(r,x^{H_*}))\), then average the
+first row and coins on \(G\), where the forced experiment
+is a subprobability of the actual raw experiment. This also
+bounds joint moments for the two rows on \(G\cap G'\), by
+Cauchy--Schwarz. The same estimates hold with an additional
+factor \(\beta^{-m|H_*\cap H_*'|}\) for fixed \(m\), by
+(S2). With this last factor replaced by its excess over
+one they are \(o(1)\).
+
+To prove (S6) replace \(L_{\rm all}\) in \(P^{(a)}_{iV}\)
+by \(L_{\{i\}}\), and then by its conditional mean on the
+displayed state \(\bar x_i\) at fixed row and coins.
+The sum of squared errors in these two conditional averages
+is \(o(1)\). For the first, subtract the squared norms in
+the independent-copy formula. Integration over the omitted
+masks gives the excess of their overlap product over one,
+by independence of the baseline masks. For the second, conditional on the displayed
+state, different entries at the mask use independent channels.
+If neither copy forces the same static entry as the other
+their densities have zero conditional covariance. In general
+the unaveraged pair of densities contributes at most the
+product of \(p_e^{-1}\) over the shared forced entries times
+the expectation with their union forced. The conditional
+covariance is nonnegative, since at a shared entry the two
+factors are identical. The sum of either error is thus bounded
+by
+\[
+ \mathbb E\left[\mathbf1_{G\cap G'}
+   \big(\beta^{-|H_*\cap H_*'|}-1\big)
+   \mathbb E_x F(r,x^{H_*\cup H_*'})\right]
+\]
+for the first average. For the second one may instead use
+\(\beta^{-|H_*\cap H_*'|}\mathbf1_{\{H_*\cap H_*'\ne\varnothing\}}\)
+in place of the excess. Both bounds tend to zero by the
+moment estimates.
+
+For the remaining displayed-state masses \(Q_{iV}\), put
+\(q_i=\mathbb E_* \mathbb E_x[L_{\{i\}}\mid\bar x_i]\).
+By orthogonality on distinct masks
+\(\sum_i\mathbb E_x(q_i-1)^2\le\Delta\).
+For (S4), if \(\mathbb E_r\lambda_i<2\gamma'\), the
+nominal high indicator alone gives a square-sum bound
+\(2BM\gamma'+o(1)\). To verify this, use \(q_i^{\,h}=\mathbb E_*[
+   \lambda_i\mathbb E_x(L_{\{i\}}\mid\bar x_i)]\).
+Then \(Q_{iV}\le q_i^{\,h}\) and
+\[
+  \sum_i\mathbb E_x(q_i^{\,h}-\mathbb E_r\lambda_i)^2
+                     \le \Delta .
+\]
+Indeed each covariance in its two-copy formula is nonnegative
+and bounded by the corresponding full overlap excess.
+Consequently the contribution is at most
+\(2M\gamma'+\sqrt{\Delta\sum_i\mathbb E_x(\sum_V Q_{iV})^2}\).
+
+In the other cases put \(t=\gamma\) or \(\gamma'\) as
+applicable. The residual inequality (S3) gives
+\(Q_{iV}\le 2t(1+q_i+d^{-3}\nu_i/P_i)\)
+on the support of \(P_i\).
+On the exceptional set \(d^{-3}\nu_i/P_i>1\) bound
+\(\sum_V Q_{iV}^2\le B^2 q_i^2\). Its total contribution
+is at most \(2B^2(d^{-2}+\Delta)\). Elsewhere multiply the
+inequality by \(Q_{iV}\) and sum, using
+\(\sum_{i,V}\mathbb E_x Q_{iV}\le M\).
+The error from \(q_i-1\) before multiplying by \(2t\)
+and the preceding error from nominal high selection are each
+bounded by
+\[
+     \sqrt{\Delta\sum_i\mathbb E_x(\sum_V Q_{iV})^2}
+           \le \sqrt{\Delta(2BM+4B^2\Delta)} .
+\]
+For this, on \(q_i\le2\) use \(\sum_V Q_{iV}\le2B\),
+and on \(q_i>2\) use \(q_i^2\le4(q_i-1)^2\).
+This proves (S6).
+
+\paragraph{A density estimate for the two stages.}
+For the direct viewer, at fixed rows and selectors, let
+\(L\) denote the nominal low indices and \(U\) the nominal
+high ones. Ignore corrections into entries already forced
+almost surely at those rows. An original correction has a
+dedicated channel denoted by \(e(i,V)\), and the centered
+channel variable is \(Z_e=x_e/p_e-1\) as before. Define
+\[
+    B_L(x)=\prod_{i\in L,V}(1+D^{(1)}_{jiV}(R,\bar x_i)Z_{e(i,V)}),
+    \qquad
+    B_U(x)=\prod_{i\in U,V}(1+D^{(2)}_{jiV}(R,\bar x_i)Z_{e(i,V)}).
+\]
+These expressions are evaluated at the output variables \(x\).
+Write \(A_1(x)\) for the analogous product using every first
+common rule \(g\) on its own channels, including any whose
+displayed entry is already statically forced. At a fixed \(j,R_{-j}\)
+this is independent of \(r\) on using the unsuppressed rules.
+In the independent baseline
+\[
+                     \|A_1\|_2\le C_{\gamma,M,B,\beta}          \tag{S7}
+\]
+by the exponential moment bound, since the sum of the \(g\)'s
+is bounded per input and bounded in expectation over all inputs.
+We will bound the contribution to the score from two products.
+Each bound is on the sum over viewers of the absolute value
+of the expectation over rows, selectors and masks.
+\begin{enumerate}
+\item For \(B_L\), the expectation of a centered test against
+the weighted raw law has this sum arbitrarily small compared to \(d\).
+\item The same holds for \(A_1B_L(B_U-1)\).
+\end{enumerate}
+The tests in these two assertions may use arbitrary randomized
+functions of the visible channels and \(R_{-j}\), with no
+dependence on the selectors or \(r\). Both assertions allow
+a common indicator, depending on rows and selectors, that the
+viewer was not charged. In the term with no dynamic insertions split the static
+density into \(1\) and its difference from one. For the first
+part average the test over the full independent row and
+subtract the excluded outcomes, at cost at most their probability.
+For the second part the proof of (D5) still applies, since the
+indicator only reduces the probabilities of the selected subsets.
+The other estimates are uniform in this indicator.
+In the second assertion (S7) will cost only a fixed factor
+after the first estimate has been settled.
+
+We give details since counting a bounded number of potential
+sources at a row would give a false bound here. First restrict
+to \(G\). The cost is arbitrarily small on average by
+Cauchy--Schwarz using the exponential moments in the actual raw
+law of \(F\) and of the sum of the \(g\)'s on uncharged tuples.
+Expand the \(B\) factors and keep at most \(m\) selected
+entries in all. The terms above \(m\) are bounded absolutely
+by
+\[
+               2^{-m}\exp(2\beta^{-1}F(r,x)).
+\]
+In the second estimate include also \(A_1\) before taking
+expectations. Thus \(m\) for the first estimate depends only
+on the desired tolerance and \(M,B,\beta\). For the second it
+can depend on \(\gamma,M_1,B_1\). In the first estimate with
+no selected entries use (D5) and the constant term as above.
+The second estimate uses at least one nominal high selection.
+
+For a nonempty selection \(S\) let \(A\) be the set of its
+source indices. Keep \(L_A\) unexpanded and expand the
+remaining static factors. For the static
+selection \(T\) outside the masks of \(A\), use the three
+classes \(T=\varnothing\), nonempty \(T\subseteq H_0\), and
+the remaining selections from \(H_*\), with size bounds
+\(b=0,K_0,K\), respectively. Include the class indicators
+in the coefficients. The static channels are distinct from correction
+channels. An arrow in \(S\) from \(i\) to \(k\) represents
+the correction at \(\{j,k\}\) and the singleton uses the
+dummy destination. An arrow ending in \(A\) is called internal.
+An external arrow has its channel outside the source masks.
+The following argument discards terms in which an arrow ends
+at a selected nominal low source.
+For the first estimate its error will be small on taking
+\(\theta\) sufficiently small after \(\gamma,m\).
+For the second estimate one must take \(\theta\) small also
+after the second truncation and the bound on \(A_1\).
+All these choices precede \(\gamma'\).
+
+Indeed the sum of absolute values of the original terms before
+expanding any static factors on this event is at most
+\(C_m(1+F)^m\) times the indicator of two positive successive
+arrows, the second from a nominal low source. Under the actual
+raw law the probability of such a pair is \(O(M_1\theta)\).
+The source masks are distinct and independent, and after fixing
+the first arrow the second input triggers with probability at
+most \(2\theta\). One may sum over the first arrows using the
+support bound in (S1). Apply Cauchy--Schwarz with the exponential
+moments, including \(A_1\) when needed.
+After this omission every remaining second-estimate term has
+an external selected high arrow, since high to high entries
+are statically forced. In the first estimate all selected arrows
+are external.
+
+For every term project its dependence on \(x_A\) onto the
+parts with exactly a specified set \(E\subseteq A\) of
+nonconstant mask variables. These are the usual orthogonal
+projections for independent masks. First integrate \(x_{A\setminus E}\)
+and then center in every mask in \(E\).
+Group before centering by \(E\), by the external correction
+arrows, and by the static selection \(T\).
+At a fixed product Fourier support \(\Gamma\) the total number
+of mask labels in that support is at most \(2m+b\). The set
+\(E\) is a subset of these labels. Outside \(E\) the support
+must be exactly the external correction and static channels
+of the group. The channels distinguish these two types.
+Thus at most \(2^{2m+b}\) groups can contribute at any
+frequency. The internal arrows need not be recovered from
+\(\Gamma\).
+
+For precision, after integrating \(x_{A\setminus E}\)
+the group coefficient, before centering, is of the form
+\[
+    Z_{\rm ext}Z_T\,\mathbb E_* \chi L_E\,q(r,\text{coins},x_E),
+                                                               \tag{S8}
+\]
+where the first product uses just the external correction
+channels. Here \(q\) includes the indicator of \(G\), the
+row and selector restrictions and the static selection condition.
+It sums the corresponding products of insertion probabilities
+and internal \(Z\)'s, integrated in the omitted source masks
+with their forced static bits. Write \(q^+\) for the same
+sum using absolute values of the internal \(Z\)'s.
+Let \(v=\mathbb E_* L_E q^+\) and
+\(v_2=\mathbb E_* L_E(q^+)^2\) for each group.
+By testing a polynomial \(P\) of row norm one as in (D4),
+\[
+ \sum_{\deg\chi\le2}|\mathbb E_*\chi L_E q|^2
+     \le c\,v\,v_2^{1/2}w(L_E)^{1/2}.                       \tag{S9}
+\]
+In fact H\"older with exponents \(2,4,4\) applies to
+\((q^+)^{1/2},(q^+)^{1/2},|P|\) under the measure with
+density \(L_E\). Centering in the masks of \(E\) is a
+contraction. The external squared norms and the Fourier
+multiplicity cost at most a constant depending on \(\beta,m,b\).
+The total energy is therefore bounded by such a constant times
+\[
+ \left(\sum_{\rm groups}\mathbb E_x v^2\right)^{1/2}
+ \left(\sum_{\rm groups}\mathbb E_x v_2 w(L_E)\right)^{1/2}.
+                                                               \tag{S10}
+\]
+
+We record the summation details for (S10).
+For a fixed row and static coins on \(G\), put
+\[
+   F_i(x_i)=\sum_V D_{jiV}(R,\bar x_i),\qquad
+   N_*= \mathbb E_x(1+F(r,x^{H_*}))^{2m+2}.
+\]
+Every fixed moment of \(\mathbf1_G N_*\) is bounded by the
+raw moment bound and Jensen's inequality. For fixed \(E\),
+\[
+  \sum_{\text{groups with }E} (q^+)^2
+       \le C_{\beta,m,b,B}\,\mathbf1_G N_*^2
+                                  \prod_{i\in E}F_i(x_i).
+                                                               \tag{S11}
+\]
+To verify this, first sum the \(q^+\)'s. For each omitted
+source the integration is precisely in its raw mask with the
+static coins fixed. Complete the integration to all masks
+outside \(E\). The product of internal centered variables
+costs at most \(\beta^{-m}\). There are at most \(2^b\)
+possible static selections. Each source of \(E\) has a
+nonempty selection, whose sum of absolute weights is at most
+\(C_{m,B} F_i(x_i)\). All choices of the other sources
+together cost at most the integral of \((1+F)^{m}\) with
+those inputs forced, bounded by \(N_*\).
+Square the resulting bound and use \(F_i\le B\). This proves
+(S11), including the case of empty \(E\).
+
+Use \(w(L_E)\le
+\mathbb E_x[w(L_{\rm all})\mid x_E]\). The squared norm of
+\(\sum v_2\) is bounded by a constant depending only on
+\(\beta,m,b,M,B\). Indeed by (S11) expand its independent-copy
+bound as a sum over \(E,E'\) of size at most \(m\).
+For \(i\in E\setminus E'\), integration uses just the first
+forced mask, and summing its \(F_i\) integrals over \(i\)
+costs at most \(N_*\). The reverse difference costs \(N_*'\).
+For \(i\in E\cap E'\) integration uses the union of forced
+entries and the shared likelihood factor. The product of these
+latter factors is at most \(\beta^{-|H_*\cap H_*'|}\), and
+the sum of the integrals of \(F_i F_i'\) with the union forced
+is at most \(B\mathbb E_x F(r,x^{H_*\cup H_*'})\).
+Dropping distinctness constraints bounds the three sums by
+polynomials of fixed degree in these quantities, with the
+shared likelihood factor used just once. The moment estimates
+following (S5) prove the assertion. This bounds the second
+factor of (S10).
+
+For the first factor of (S10), enlarge to \(L_{\rm all}\)
+by Jensen's inequality. More explicitly, for a fixed group
+use the sum of its products evaluated on the full \(x\), with
+absolute internal weights, before integrating the omitted
+source labels. Conditional expectation onto \(x_E\) of this
+sum with \(L_{\rm all}\) gives \(v\).
+At fixed row, coins and \(x\), summing the full positive
+weights over the groups costs at most
+\[
+              C_{\beta,m,b}(1+F(r,x))^m,
+\]
+since each selection occurs for at most \(2^m\) choices of \(E\).
+In the independent-copy expression for two identical groups
+with \(T=\varnothing\), the copies must share an external
+residual correction. In the second estimate they must share
+an external nominal high correction, provided we
+\emph{include the nominal stage of each external arrow in
+the grouping}, as we now stipulate. This increases the multiplicity by
+at most \(2^m\) and gives the claimed common high arrow.
+Charge its probability in both copies and sum over all other
+arrows. With the two likelihoods \(L_{\rm all}L_{\rm all}'\)
+as weight, this bounds the sum of squares by a constant times
+the integral of
+\[
+   (1+F(r,x))^m(1+F(r',x))^m
+   \sum_{i,V}\mathbf1_G\mathbf1_{G'}
+        D^{(a)}_{jiV}(R,\bar x_i)D^{(a)}_{jiV}(R',\bar x_i)
+\]
+with the restrictions in (S6), using \(a=1\) or \(2\).
+The integral of the last sum alone is exactly the left side
+of (S6). Higher moments of all the factors with the two good
+indicators are bounded by the union-forcing estimates.
+Cauchy--Schwarz, taking half a power of the sum as the first
+factor, now makes this bound arbitrarily small.
+For the other two static classes there must again be a common
+static entry, from the first tier for \(b=K_0\), or using the
+second tier for \(b=K\). Cauchy--Schwarz and (S2) give bounds
+\(C_{\beta,m,b,M,B}\sqrt{2K_0t_0}\) and
+\(C_{\beta,m,b,M,B}\sqrt{2Kt_1}\) respectively.
+The moment bounds multiplying the first expression are
+independent of \(K_1\).
+
+This proves the two density estimates. Indeed at any fixed
+state the two-bit score is a linear combination of three
+nonconstant Walsh characters of degrees at most two with
+coefficients of modulus \(1/4\), or is zero. Pair its
+coefficient vector with the row coefficients just bounded.
+Use Cauchy--Schwarz over the baseline input, multiplying by
+the norm (S7) only in the second estimate. The factor \(A_1\)
+is independent of the private row on the uncharged tuples
+when defined using the unsuppressed rules.
+In particular first take \(m\) for the first estimate, then
+\(\gamma\) small for its use of (S6), then the first suppression
+bound large. Take the second \(m\) and \(\theta\) as indicated,
+then \(\gamma'\) small for the second use of (S6).
+
+
+\paragraph{Removing the second common family.}
+Work first at fixed rows and selectors at a viewer that is
+not charged. In this comparison \(x\) denotes the actual raw
+product sample, including all the static insertions.
+In the product \(G_j\) omit original proposals where the
+first additional rule is certain and, at nominal high sources,
+also where the second additional rule is certain. This has
+no effect against a displayed test. On the support of the
+certain write the displayed bit is one and the unused original
+channel integrates out. Whether such a deletion is made
+depends only on the source, different from the destination.
+To see the assertion simultaneously even when other sources
+can inspect the affected display, delete one factor at a time.
+On the event specifying the deletion, no remaining coefficient
+or test uses that channel except through the union.
+
+Write \(B=B_LA_1B_U\) for the product omitting the
+second-family factors, with these deletions.
+The second family uses the common rules \(g'\) at the fixed
+list of sources \(C_j\). Its effective writes never land
+in those sources, by the static requests. Given the
+raw state \(x\), draw the set \(I\) of these writes by
+independent coins at their stated probabilities.
+Their dedicated channel density gives exactly
+\[
+                  \mathbb E[G_j T_j]
+                       =\mathbb E[B(x^I)T_j(x^I)]
+\]
+at these fixed rows and selectors, where \(x^I\) sets
+the selected channels to one.
+
+One may replace \(B(x^I)\) here by \(B(x)\) at cost \(o_\zeta(1)\).
+The number of second-family writes is bounded by a constant
+\(M_2\). They change no channel factors of \(B\), only possibly
+their coefficients through the union at a touched source.
+Its expected raw support is at most \(\zeta\), by the
+additional preinsertions. Conditional on the second-family
+source data and coins, the raw inputs at touched nonredundant
+destinations are fresh. Hence the probability of any touched
+source being active before or after these changes is at most
+\(M_2(1+\beta_0^{-M_2})\zeta\), where \(\beta_0>0\)
+bounds the channel probabilities from below. The change of
+variables also bounds each moment of \(B(x^I)\) by the
+corresponding absolute moment times \(\beta_0^{-M_2}\).
+Cauchy--Schwarz proves the replacement.
+
+The second family can thus be included as a common final
+transformation of the test, independent of the private row
+and the selectors. For this purpose use all its rules,
+including the redundant writes which do not affect the
+display.
+Call the transformed test \(T^\dagger\). The second density
+estimate controls the integral of
+\(B_LA_1(B_U-1)T^\dagger\) after averaging the rows and selectors.
+It remains to control \(B_LA_1T^\dagger\).
+
+\paragraph{A comparison by fixed points of the write set.}
+Here we show directly how to move \(A_1\) into the test.
+For this comparison omit redundant writes from \(A_1\), since
+they have no effect on the displayed test and integrate out.
+Use independent uniform coins \(\xi_e\), one per first common
+proposal. The coins can use finite state spaces by partitioning
+at the finitely many threshold values. Let \(J(x,\xi)\) be the set they select according
+to the amplitudes \(g_e(\bar x)\). Write
+\[
+            I_0=J(x,\xi),\qquad
+            I_1=J(x^{I_0},\xi).
+\]
+We claim
+\[
+ \mathbb E[B_L A_1 T^\dagger]
+      =\mathbb E[B_L(x) T^\dagger(x^{I_1})]
+        +O_{M_1,B_1,\beta}(\sqrt{\theta})+o_\zeta(1).
+                                                               \tag{S12}
+\]
+For any bounded function \(f\) of the raw vector,
+\[
+ \mathbb E[A_1(x) f(x)]
+     =\mathbb E_{x,\xi}
+        \sum_{I:\, I=J(x^I,\xi)} f(x^I).
+\]
+Indeed expand the density as the sum over all \(I\)
+of the conditional probability of \(J(x,\xi)=I\) times
+\(\prod_{e\in I}x_e/p_e\). Forcing the selected channels in a
+product sample gives exactly the identity.
+
+Call a solution \(I\) good if every nominal low source
+touched by its writes has no nominal trigger either at \(x\)
+or at \(x^I\). For any good solution all low decisions agree
+with those at \(x\), since untouched sources have not changed.
+High-to-high writes are redundant, so each high input used in
+\(J(x^I,\xi)\) agrees with that in \(J(x^{I_0},\xi)\).
+Thus the low writes of any good solution are determined
+by \(I_0\), and its high writes by \(I_1\). Also \(B_L(x^I)=B_L(x)\), since
+its low decisions agree and its dedicated channel bits have
+not been touched. Thus there is at most one good solution.
+
+The total mass of the bad solutions with weight \(B_L(x^I)\)
+is \(O_{M_1,B_1,\beta}(\sqrt{\theta})\).
+To see this, return to the output variable \(z=x^I\) in
+the identity, restoring the overwritten input bits by
+independent resampling from their original laws. The procedure
+now samples \(z\) in the raw law and \(I=J(z,\xi)\), with
+weight \(B_L(z)\prod_{e\in I}z_e/p_e\). Its second moment
+is bounded by the exponential count estimates for the
+original and first common families. Before including this
+weight, writes into a given nominal low source are independent
+of its raw data and the restored data there, since each
+such write reads a different source. Both states have their
+raw distribution conditional on the incoming set at this
+source. The chance of a touched low source triggering on
+either state is at most \(4M_1\theta\) by summation.
+Cauchy--Schwarz proves the mass bound.
+
+There is one more exceptional event in the forward experiment.
+Some nominal low source touched by \(I_0\) might trigger
+at \(x\) or at \(x^{I_0}\). Its incoming set under \(I_0\)
+is independent of the raw state at that source. A fixed
+incoming set of size \(a\) increases the trigger probability
+by a factor at most \(\beta^{-a}\). Summing over touched
+sources gives a bound
+\[
+           2\theta\,\mathbb E[|I_0|(1+\beta^{-|I_0|})]
+                  =O_{M_1,B_1,\beta}(\theta).
+\]
+With weight \(B_L(x)\) this costs \(O(\sqrt{\theta})\)
+by Cauchy--Schwarz. Off this event the low parts of \(I_0\)
+and \(I_1\) agree, so any good solution equals \(I_1\).
+
+Apply the identity first with \(f=B_L\). The two masses
+\(\mathbb E B_L A_1\) and \(\mathbb E B_L\) are both
+\(1+o_\zeta(1)\) by the mean estimate, including the
+source-local deletions. The contribution from good solutions
+is bounded by the latter mass, and the difference is at most
+the bad mass plus \(o_\zeta(1)\). Applying the identity to
+\(f=B_L T^\dagger\), with \(|T^\dagger|\le1\), and adding
+the forward exceptional cost proves (S12).
+
+For the transformed test in (S12) we can include every
+redundant write on both passes. This does not change a
+display or a later decision on the support of the raw law.
+We can also use \(g\) before its suppression, since a charged
+viewer was already excluded. The transformation now uses no
+private row or selectors. The first density estimate therefore
+applies with this transformed test. On charged tuples the
+original absolute integral is at most \(1+o_\zeta(1)\) by
+the mean estimate.
+
+\paragraph{Order of choices.}
+For any prescribed final accuracy, first choose the first
+truncation \(m\), then \(\gamma\) small enough in (S6).
+Set the first suppression threshold high and obtain
+\(M_1,B_1\). Choose the second truncation \(m\), then
+\(\theta\) small enough for both truncations and (S12).
+Take \(\gamma'\) small for the second estimate and obtain
+the remaining fixed count bounds. Next take \(\zeta\)
+small for the mean estimate and the comparison involving
+\(g'\). Once the static budget is fixed, choose
+\(K_0,t_0,K_1,t_1\) in that order, taking each cutoff large
+and each threshold small. This makes all static errors and
+the proportion charged small enough on average. Finally take
+\(d\) sufficiently large. Applying these choices to the
+finitely many error bounds proves the theorem.
+\end{proof}
+
+\paragraph{Other bounded degrees.}
+The information bound also holds for a centered polynomial
+of any fixed degree \(r_0\) in the viewer's private signs,
+chosen on the stated view, with values in a common interval
+of length one. Replace degree two in the test estimates by
+\(r_0\) and degree eight in the auxiliary estimates by
+\(4r_0\). For a polynomial \(P\) of degree \(r_0\)
+and norm \(\|P\|_2=1\), the same two applications of the
+fourth-norm inequality give \(\|P^4\|_2\le C_{r_0}\).
+The proof of (D4) and (S9) therefore applies, and the final
+score pairing uses Cauchy--Schwarz with the coefficient vector
+of the chosen test, of norm at most one. No bound on its
+number of coefficients is required.
+
+
+\section{Choosing the masks}
+\label{sec:application}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two-transfer}]
+For the assertion about counting up to \(L\) applicants at
+each label, first take a larger fixed load cutoff \(L'\).
+At most \(Ld/L'\) additional misses can be counted at larger
+loads. Let \(L'\) tend to infinity after \(d\).
+
+We use the local product estimate for scores, the primary score
+estimate, and the transfer lemma for vectors of scores. The
+parameters below are chosen to make the final bound at most
+a constant times \(\epsilon d\), with \(\epsilon>0\) arbitrary.
+
+\subsection*{Raw masks and auxiliary requests}
+
+At each entry of each mask take independent Bernoulli channels,
+displaying their Boolean union. Use one channel for static
+insertions and a separate one for each of three families of
+corrections at each possible direct viewer. Use also a primary
+bit and a separate filler bit, both of fixed parameter \(\beta\).
+The union before any insertions has probability less than
+\(\alpha/4\), and all unmodified parameters are bounded away
+from zero and one. Write \(Z_{V,i}\) for the primary bit
+divided by \(\beta\), minus one. Write \(Z_e\) for the
+analogous centered variable on correction channel \(e\).
+Replace any oversized display by the empty set when applying
+the given strategies. At fixed rows the raw law is a product
+over all channels, including static insertions on the static
+channels. The expected number of static insertions per label
+is bounded by a constant, so the oversize probability is
+\(\exp(-\Omega(d))\). All expectations below are in the raw
+law at fixed rows unless stated otherwise.
+
+For applicant \(i\), direct viewer \(j\) and \(j\in V\),
+\(i\notin V\), an auxiliary proposal \(e\) reads the displayed
+vector \(y\) at \(W=\{i,j\}\) and writes to its dedicated
+channel at address \(i\) of \(V\). There is one such channel
+for each of the three families. Denote the amplitude by
+\(c_e(y)\in[0,1]\). Write
+\[
+     G_j=\prod_{e:\,\text{direct viewer }j}(1+c_e Z_e).
+\]
+All amplitudes read only displayed values, before any oversize
+replacement. Omit proposals to statically certain entries.
+They can equivalently be left in the formula when integrating
+against functions of the displays only, since their channel
+then has no effect on any display and integrates out.
+
+Let \(\bar X_W\) denote the display at \(W\) and let \(\nu_W\)
+be any strictly positive probability on displayed vectors.
+The first family uses the pressure
+\[
+ q_{ij,V}(y)=
+ \frac{\mathbb E[G_i\mathbf1_{\{Y_i=V,\ \bar X_W=y\}}]}
+      {\mathbb E[(1+G_i)\mathbf1_{\{\bar X_W=y\}}]
+                                      +d^{-5}\nu_W(y)} .
+                                                               \tag{A1}
+\]
+Take a small constant \(a>0\) to be specified. The amplitude
+rises linearly from zero to one as \(q_{ij,V}\) rises from
+\(a\) to \(2a\). Taper the entire rule at viewer \(j\)
+by a factor decreasing from one to zero as
+\[
+            h_j=\sum_{i\ne j}
+                     \mathbb E[G_i\mathbf1_{\{j\in Y_i\}}]
+\]
+rises from \(D\) to \(2D\), with \(D\) large depending on
+\(\epsilon\). Use wider ramps for continuous bounds on the
+support, equal to one wherever the amplitude can be positive.
+Since \(\sum_V q_{ij,V}\le1\), the number of positive
+amplitudes at an input is at most \(1/a\).
+For these wider ramps the raw expected total number of
+positive outputs per direct viewer is \(O(D/a)\), as follows
+by multiplying (A1) by its denominator. This estimate does
+not require an a priori estimate on \(\mathbb E G_i\).
+
+Use Theorem~\ref{thm:local-product} with error tolerance
+\(\epsilon\) and with this pressure rule as its original
+family \(D_{jiV}\). In this application the scalar threshold
+\(D\) and the indexed rule \(D_{jiV}\) play different roles.
+\begin{enumerate}
+\item The number of possible positive amplitudes at one
+source input and the raw expected number of active
+proposals per direct viewer are bounded by a fixed constant
+\(M\), also for the support majorants. An active proposal
+has strictly positive amplitude.
+\item The product scores satisfy
+\[
+            \sum_j\big|\mathbb E_R\mathbb E[G_jT_j]\big|
+                           \le\epsilon d .                     \tag{A2}
+\]
+\end{enumerate}
+Write \(N_j\) for the actual count at viewer \(j\), so
+\(\mathbb E N_j\le M\). The contributions at the different
+source labels of one viewer are independent and bounded,
+so \(N_j\) has every fixed exponential moment bounded uniformly.
+In particular the same holds for every fixed ordinary moment
+of \(G_j\), or of its variant on replacing the amplitudes
+by \(s c_e\) for \(s\) in a fixed complex disk.
+
+The static requests of Theorem~\ref{thm:local-product} give
+the following properties for the large indices defined there.
+\begin{enumerate}
+\item each nonredundant proposal is active with probability
+at most \(\zeta\),
+\item if a nonredundant proposal writes at \(\{j,k\}\)
+and \(k\) is large at \(j\), its caller \(i\) is not large
+at \(j\).
+\end{enumerate}
+
+All these equations have a simultaneous solution by Brouwer.
+Use the pressure tables, raw insertion probabilities, auxiliary
+rule probabilities and thresholds implemented as continuous
+ramps on their proposed arguments, for all row tuples at once.
+The displayed-law integrals in (A1) and \(h_j\) can use
+all proposals, even redundant ones, so they are continuous.
+One may store the pressure tables and the bounded arguments
+of the ramps rather than raw activation indicators, computing
+each majorant by a wider ramp at the same argument.
+All required equations at a fixed point then hold.
+In what follows \(\zeta=o(1)\) sufficiently slowly. Formally
+one can fix successive positive \(\zeta\)'s tending to zero
+and require \(d\) large enough at each step for the score
+estimate, the static budgets and the oversize estimate.
+All moment bounds just obtained are independent of \(\zeta\).
+
+Uniformly in the rows and actors,
+\[
+                    \mathbb E G_j=1+o(1).                     \tag{A3}
+\]
+This follows from the mean estimate in
+Theorem~\ref{thm:local-product}.
+It gives \(\sum_j h_j\le(2+o(1))d\). Retain
+the actors \(J=\{j:h_j\le D\}\). Take \(D\) sufficiently
+large that at most \(\epsilon d\) are omitted.
+
+\subsection*{Cut estimates}
+
+Use the enlarged observations in the transfer lemma, with
+all raw data at incident labels as ordinary variables and
+the actor's own primary bits at potential targets added.
+Give the actors independent uniform colors among \(b\)
+colors. Delete a proposal from \(i\) at viewer \(j\)
+to \(V\) unless all vertices of \(\{i\}\cup V\) have
+distinct colors. Fix a coloring with expected number of
+active deletions \(O_M(d/b)\), which exists by averaging.
+The losses grouped by source label are independent, bounded
+by \(2M\), so loss of \(\epsilon d\) active proposals has
+probability at most \(e^{-C d}\) for any desired \(C\)
+by choosing \(b\) large. Write
+\[
+      G'_j(s)=\prod_{e:\,\text{retained at }j}(1+s c_e Z_e).
+\]
+For every fixed \(p\) we can make
+\(d^{-1}\sum_{j\in J}\mathbb E|G'_j(s)-G_j|^p\) arbitrarily
+small by increasing \(b\) and taking \(s\) sufficiently
+close to one. Indeed the probability of a deletion at a
+viewer is \(O_M(1/b)\) on average, so use Cauchy--Schwarz
+and the uniform moment bounds. For the change in \(s\),
+telescope the product, at cost bounded by
+\(|1-s|N_j C^{N_j}\) for a fixed \(C\) on the disk.
+
+For fixed \(b\), the ordinary cut norm of \(G'_j(s)-1\)
+is \(o(1)\) uniformly over the actors and \(s\) in any
+fixed disk. Expand and truncate the degree at a large
+constant using the exponential moment bound. In each
+nonempty selection choose the first proposal with a
+nonlarge target index \(k\), if present. First discard every
+selection with a singleton destination. Its auxiliary bit
+is seen by no other actor, is not a source input and integrates out.
+If all target indices are large, distinguish the first
+proposal. Group the sums by these two cases and by the
+colors of the distinguished caller \(i\) and the other
+target viewer \(k\).
+
+For each group duplicate the coordinates at \(j\) seen by
+the caller color but not in the cylinder for the target
+color, removing that latter test by Cauchy--Schwarz.
+The distinguished auxiliary bit at \(\{j,k\}\) is shared
+and no remaining cylinder sees it. Its integral is zero
+unless the same proposal recurs in the other copy or
+some selected proposal in either copy has caller \(k\).
+For a nonlarge \(k\) the latter event costs \(O(M\zeta)\)
+as in (A3), since the two source labels are different even
+across copies. In the other group all selected callers
+are nonlarge, so this possibility is excluded.
+
+The common inputs of the two caller masks \(\{i,j\}\)
+are at most a subset of the primary bits there, since the
+three colors are distinct. An activation of probability \(p\)
+depends on each of those bits only through its union with an
+independent filler. More precisely, two copies sharing
+these primary bits have repeated activation probability at
+most \(p^{1+\eta}\) for a fixed \(\eta>0\). To check this,
+let \(B,F\) be independent Bernoulli \(\beta\) variables
+and identify the shared bit with \(B\).
+The one-coordinate operator \(f\mapsto\mathbb E[f(B\lor F)\mid B]\) contracts \(L^u\) into \(L^2\) for some \(1<u<2\). To see this, it is a strict \(L^2\) contraction on the centered line, since equality in conditional Jensen would make the function constant. On the compact unit sphere away from constants strict contraction persists by continuity for \(u\) close to two. Near a nonzero constant normalize the mean to one, write the input as \(1+z\) with centered \(z\), and use \(\|1+z\|_u^2=1+(u-1)\mathbb E z^2+O(\|z\|_\infty^3)\). Take \(u-1\) larger than the squared contraction on the centered line. Tensorization follows by iterating this estimate and Minkowski for \(u\le2\). Averaging the remaining inputs first gives an input in \([0,1]\) with mean \(p\). Thus the conditional second moment after observing the strip is at most \(p^{2/u}\). This gives the required bound with \(1+\eta=2/u\).
+Summing the bounds for repeated activations over the
+proposals at a viewer gives \(O(M\zeta^\eta)\).
+Cauchy--Schwarz and the exponential moment bound absorb the
+products on both exceptional events, proving the cut estimate.
+The argument works also for complex \(s\).
+
+\paragraph{The auxiliary polynomial.}
+Put \(A(s)=\mathbb E\prod_{j\in J}G'_j(s)\).
+For each fixed \(R>1\) we have \(\sup_{|s|\le R}|A(s)|\le \exp(o(d))\). Expand \(\prod_{j\in J}(1+(G'_j(s)-1))\) over subsets of viewers. The terms involving at least \(\rho d\) viewers, for any fixed \(\rho>0\), contribute \(\exp(-\omega(d))\) in total by the many-residual conclusion of the transfer lemma. The proof there works with complex conjugates in the iterated squares. Ordinary cut pseudorandomness suffices since the extra bits at each actor can be frozen when testing a function independent of them. Smaller subsets contribute at most
+\[
+      \sum_{m<\rho d}\binom dm C_R^m
+\]
+for a fixed constant \(C_R\) by read-two Hölder and the moment bounds. Let \(\rho\) decrease to zero.
+
+Since \(A(0)=1\) and \(A(s)\ge0\) for real \(s\in[0,1]\), there exists \(s\) in any fixed closed subinterval of \((0,1)\) of positive length with \(A(s)\ge\exp(-o(d))\). To see this, write \(\ell\) for its length, take \(R>4e/\ell\), and truncate the series of \(A\) at degree \(n=\lfloor\rho d\rfloor\). The tail on the interval is at most \(\exp(o(d))R^{-n}/(R-1)\) by the coefficient estimate on that disk. Interpolating the truncation at \(n+1\) equally spaced points and evaluating at zero costs at most \((2e/\ell)^n\), by the factorial denominators in the Lagrange formula. The claimed bound follows upon letting \(\rho\) decrease to zero.
+All estimates are uniform in the row tuple.
+Take such an interval close to one, and use a corresponding
+real \(s\).
+
+\subsection*{Transferring the score categories}
+
+The possible ordinary test values form the fixed set
+\(\mathcal U=\{-1/4,0,3/4\}\). We record two consequences
+of the transfer lemma. First, there exist nonnegative
+\(d_{i,u}(x_i)\) summing to one such that
+\[
+       G'_i(s)\mathbf1_{\{T_i=u\}}-d_{i,u}
+\]
+has arbitrarily small ordinary cut norm for each \(u\).
+Indeed in the separation proof the support function of the
+probability simplex is \(\max_u a_u\) for a fixed finite
+number of averages of bounded cylinder tests \(a_u\).
+It is uniformly approximable by a polynomial in these
+averages, which suffices by ordinary cut pseudorandomness.
+Second, the vector assertion applies with coefficients
+indexed by \((V,u)\) and the same primary score for the
+three entries with a given \(V\). The approximation yields
+nonnegative coefficients with sum at most one over both
+indices, and discrepancy as small as desired separately
+in each of the three linear score sums. In the separation
+argument the sum of squares of the dual coordinates is now
+bounded by three, by Bessel separately in each category.
+Each power sum is approximated by adding the three separate
+approximations. The remaining proof is unchanged.
+
+For \(T=\sum_{i\in J}T_i\) and
+\(m=\sum_{i\in J}\mathbb E G_iT_i\), we claim
+\[
+ \mathbb E\left[\mathbf1_{\{T>m+\epsilon d\}}
+                         \prod_{i\in J}G'_i(s)\right]
+                            \le e^{-c_\epsilon d}.             \tag{A4}
+\]
+For a small fixed \(t>0\), expand each factor of the tilted
+product into \(d_i=\sum_u e^{tu}d_{i,u}\) and an error of
+small cut norm. For any subset \(I\subseteq J\), by read
+two and Taylor's formula,
+\[
+ \mathbb E\prod_{i\in I}d_i
+ \le \prod_{i\in I}(\mathbb E d_i^2)^{1/2}
+ \le \exp\left(t\sum_{i\in I}\mathbb E G_i T_i+
+                          O(t^2d)+O(t\delta_0 d)\right),
+\]
+where \(\delta_0\) can be made arbitrarily small by the
+averaged approximation of \(G_i\) by \(G'_i(s)\) and the
+transfer accuracy. Indeed the constant test is allowed and
+\(\sum_u d_{i,u}=1\).
+The same estimate for second moments of the product, with
+\(2t\), follows identically. Terms with fewer than \(\rho d\)
+errors cost an extra \(\exp(O(\rho d)+h(\rho)d)\), by
+Cauchy--Schwarz, read two on the error factors and the
+binomial bound. Here \(h\) is binary entropy, and
+\(|\mathbb E G_i T_i|\le1+o(1)\) by (A3).
+Terms with at least \(\rho d\) errors have arbitrarily large
+exponential decay by the many-residual inequality, taking
+the transfer accuracy sufficiently small after \(b,\rho\).
+Choose \(t\) small in terms of \(\epsilon\), then
+\(\delta_0\) small and \(\rho\) small. Exponential Markov
+gives (A4).
+
+\subsection*{Conditional bounds for the primary requests}
+
+Use a primary request at \(i\in J\) only when it requests
+\(V\), its address there is not statically certain, and
+\(q_{ij,V}<2a\) for every \(j\in V\cap J\). Denote this
+event by \(I_{i,V}\). It depends only on the displayed
+inputs. For each \(j\in V\cap J\), (A1) gives
+\[
+ \mathbb E[G_i\mathbf1_{I_{i,V}}\mid\bar X_{\{i,j\}}=y]
+ \le 2a\left(1+\mathbb E[G_i\mid\bar X_{\{i,j\}}=y]
+                      +d^{-5}\nu_W(y)/\Pr(\bar X_W=y)\right).
+                                                               \tag{A5}
+\]
+To use raw inputs rather than the union in this estimate,
+write \(L_{ij,V}\) for
+\(\mathbb E[G_i\mathbf1_{I_{i,V}}\mid X_{\{i,j\}}]\)
+and \(\bar L_{ij,V}\) for the version conditioned on
+the union. Then uniformly in \(i\),
+\[
+  \sum_{j\ne i}\sum_{V\ni j}
+        \mathbb E|L_{ij,V}-\bar L_{ij,V}|^2=o(1).              \tag{A6}
+\]
+The same holds with \(G_i\) alone and just the sum over \(j\).
+To check this, fix the displayed vector at \(W=\{i,j\}\)
+and use two independent copies of the other inputs.
+Channel identities at \(W\) affect the integrand only through
+proposals writing there. Their bits are independent between
+addresses conditional on the displayed vector. Thus the
+conditional covariance in the expression for the left side
+vanishes unless some address at \(W\) is written in both
+copies. For a specified such address, the two activation
+events have the same probability \(p\le C\zeta\), independent
+of the fixed display at \(W\), and are independent across
+copies. The product in the covariance has bounded fourth
+norm, uniformly even after fixing the displayed vector,
+since only one source label is fixed and it has bounded
+outputs. For the sum over \(V\) the two indicators summed
+in the covariance cost at most one. H\"older gives a bound
+\(C p^{3/2}\) per address. The sum of \(p\)'s over all
+incoming addresses and \(W\) at \(i\) is at most \(M\),
+which proves (A6).
+
+Apply vector transfer in the three categories to
+\[
+       H_{i,V,u}=G'_i(s)\mathbf1_{I_{i,V}}\mathbf1_{\{T_i=u\}},
+\]
+obtaining \(h_{i,V,u}\), and put \(h_{i,V}=\sum_u h_{i,V,u}\).
+For \(j\in J\setminus\{i\}\)
+list all \(V\ni j\) such that
+\(\mathbb E[h_{i,V}\mid X_{\{i,j\}}]>8a\).
+Let \(L_i\) be the total list length and \(F_i\) the
+expected total listed mass of \(h_{i,V}\), with multiplicity.
+The lists have length at most \(1/(8a)\) per \(j\), their
+expected total length is bounded by \(2/(8a)\), and the
+lists at a fixed \(i\) are independent over \(j\).
+Testing the vector discrepancy against the sums of the
+listed primary bits grouped by viewer color, normalized and
+trimmed as in the transfer lemma, gives
+\[
+ F_i\le
+ \mathbb E\sum_{\rm listed} G_i\mathbf1_{I_{i,V}}+
+                         \mathrm{error}_i .
+\]
+Replacing \(G'_i(s)\) by \(G_i\) here costs arbitrarily
+little on average, by the moment and deletion estimates.
+Use (A6) and Cauchy--Schwarz with the expected list length
+to apply (A5) to these lists. The smoothing error costs
+\(O_a(d^{-4})\) since the length at a single \(j\) is
+bounded. Replacing the conditional means of \(G_i\) by
+their versions on the full raw input again costs \(o(1)\)
+by (A6) and the bounded list lengths at each \(j\).
+Return from \(G_i\) to \(G'_i(s)\) and use its ordinary
+cut estimate on the list lengths grouped by color. This yields
+\[
+     F_i\le 4a\mathbb E L_i+\mathrm{error}'_i
+                    \le \tfrac12 F_i+\mathrm{error}'_i .
+\]
+The mean absolute errors can be made arbitrarily small,
+first by taking \(b\) large and \(s\) close to one, then
+taking the transfer tolerance sufficiently small after \(b\).
+Deleting each listed entry in every category gives the bound
+\(8a\) in (P1) with arbitrarily small average deleted mass.
+
+\subsection*{A Fourier factor and the zero at one}
+
+For each fixed \(\lambda>0\) and \(C>0\), by first taking
+\(a\) sufficiently small, the construction gives uniformly
+over \(u_0\in\mathbb R\) and \(S\subseteq J\) with
+\(|S|\ge\lambda d\),
+\[
+ \left|\mathbb E e^{\mathrm i u_0 T}
+       \prod_{j\in J}G'_j(s)
+       \prod_{i\in S}\left(\sum_V\mathbf1_{I_{i,V}}Z_{V,i}\right)
+       \right|\le e^{-Cd}.                                    \tag{A7}
+\]
+Indeed use the primary estimate with size \(\lambda d\),
+conditional bound \(8a\) and rate \(C+5\). Its proof allows
+local multipliers of modulus at most one at all remaining
+actors, with only the number of unbounded multipliers
+restricted. Include all these actors in the observer
+partition. It also allows a sum with signed or complex
+coefficients absolutely dominated by a nonnegative kernel
+with the stated bounds. Sample the dominating kernel and
+keep the coefficient ratio as a local multiplier.
+
+Expand the selected
+weights into the trimmed dense terms, the deleted terms
+and the transfer errors. Multiply category \(u\) by
+\(e^{\mathrm i u_0 u}\) throughout. At unselected actors
+use the scalar category transfer with the same phases.
+Their dense factors have modulus at most one. A positive
+fraction of transfer errors costs any specified exponential
+rate by the many-residual estimate, since there are only
+three categories. A positive fraction of deleted terms
+has the same conclusion by read three and the arbitrarily
+small average deleted mass. Their third absolute moments
+are bounded by a constant times that mass, so use the
+arithmetic-geometric mean inequality. In all remaining
+terms the exceptional factors are few enough for the
+primary estimate, and have the required uniform moments.
+There are at most \(3^d\) terms. For the order of parameters,
+after \(a\), fix the moment constants, then take the
+exceptional fraction in the primary estimate. This specifies
+the accuracy needed in the average deletion bound before
+choosing \(b\) and the interval for \(s\). The many-residual
+tolerance is chosen last, after \(b\). This proves (A7).
+
+By (A4) some value \(t_0\le m+\epsilon d\) has weight at
+least \(e^{-o(d)}\) under the measure with density
+\(\prod_{j\in J}G'_j(s)\), since its total mass is
+\(A(s)\ge e^{-o(d)}\) and there are \(O(d)\) possible values.
+Use the polynomial
+\[
+ P(z)=\mathbb E\mathbf1_{\{T=t_0\}}
+        \prod_{j\in J}G'_j(s)
+        \prod_{i\in J}
+              \left(1+z\sum_V\mathbf1_{I_{i,V}}Z_{V,i}\right).
+\]
+By Fourier inversion of the integer \(4T\), (A7) controls
+the terms involving at least \(\lambda d\) primary factors.
+The others contribute on \(|z|=2\) at most
+\(A(s)\sum_{q<\lambda d}\binom dq(2/\beta)^q\).
+Choose \(\lambda\) small enough that the logarithm of this
+bound is below \(\epsilon d(\log2)/2\), then \(C\) large
+enough for the higher terms.
+
+Discard profiles with at least \(\epsilon d\) active
+deletions or at least \(\epsilon d\) counted applicants at
+oversized masks. For the latter, choose a linear set of
+applicants with distinct targets avoiding that set, using
+the load bound and the independent set bound at outdegree
+two. Condition on their visible masks. The specified
+targets have independent oversize events. Summing over all
+sets costs only \(2^d\). Thus both discarded contributions
+are negligible on the disk by Cauchy--Schwarz and the moment
+bounds, choosing \(b\) sufficiently large.
+Discard also profiles with at least \(\epsilon d\)
+amplitude-one retained proposals at viewers in \(J\)
+whose auxiliary bits are zero. They have an extra factor
+\((1-s)^{\epsilon d}\) beyond the crude exponential moment
+bound, so their contribution is negligible on taking the
+interval for \(s\) sufficiently close to one. All three
+costs can be made at most \(e^{-d}\) each.
+
+The remaining polynomial \(Q\) has constant term at least
+\(e^{-o(d)}\). Its order of vanishing \(m_0\) at one is
+at most \(\epsilon d\). Indeed
+\(Q(z)((4-z)/(2(z-1)))^{m_0}\) has a removable singularity
+at one and absolute value \(|Q(z)|\) on the circle of radius
+two. The maximum modulus principle therefore gives
+\(2^{m_0}|Q(0)|\le\max_{|z|=2}|Q(z)|\).
+Each missing primary bit contributes a factor \(1-z\).
+Thus at some remaining
+profile at most \(\epsilon d\) primary applicants have a
+zero primary bit. Any other counted miss at a retained actor
+and a nonoversized mask must have a witness
+\(q_{ij,V}\ge2a\) at a retained viewer, since a static
+certainty precludes a miss. Its original proposal has
+amplitude one, hence was deleted or has zero auxiliary bit.
+Different callers give different witnesses. The retained
+miss count is therefore at most \(4\epsilon d\).
+
+Finally \(T=t_0\le m+\epsilon d\) on this profile.
+Taking expectations of \(m\) costs at most \(\epsilon d\)
+by (A2), plus \(1+o(1)\) per omitted actor by (A3).
+Restoring the omitted actors costs at most two more per
+actor for the scores and misses. Their expected number is
+at most \(2\epsilon d\). This proves the required estimate.
+\end{proof}
+
+\section{Extensions}
+\paragraph{Bounded degree.}
+The assertion also holds for the centered polynomials of
+any fixed degree in the bounded-degree version of the score
+estimate, with the same visibility and a common bounded range.
+After applying the score estimate to the original tests,
+round their values to a fixed grid of mesh at most \(\epsilon\)
+for the analytic argument at each fixed row tuple. The set
+of categories is still finite and the transferred estimates
+are unchanged except for constants depending on that grid.
+The centering used in (A2) concerns the original tests.
+The new value of \(m\) changes by at most
+\(\epsilon\sum_i\mathbb E G_i\le(1+o(1))\epsilon d\) by (A3).
+The final measured score changes by at most \(\epsilon d\).
+
+\subsection*{Arbitrarily many resources with the same viewers}
+
+The conclusion of Theorem~\ref{thm:two-transfer} also holds
+when each viewer set of size at most two carries an arbitrary
+finite family of different resources, with the load bound
+applied separately at each resource. Here are the changes,
+including the capacity issue when many resources have the
+same viewers.
+
+Call the family with viewer set \(W\) a bundle. The input
+for proposals made by \(i\) through \(j\) is the entire
+bundle for \(\{i,j\}\). Keep independent primary, filler
+and correction channels separately at every resource and
+applicant. Give the bundle a single additional static bit
+\(C_{W,i}\) per applicant, independent between addresses
+and bundles. All static insertions into any resource of the
+bundle are made at this one bit. For the expected support
+cutoff \(\zeta\), sum the expected support majorants for the
+same applicant across the entire destination bundle before
+requesting static insertion. The bounds on the total and
+per-bundle costs persist, since every direct viewer still
+has total expected support at most \(M\). The insertion for
+a pair of large indices is made just once in the whole
+destination bundle. The static requirements at the earlier
+thresholds of the local score estimate are treated in the
+same manner.
+
+For the displayed vector used in the rules, retain the \(C\)'s
+and the unions of each \(C_{W,i}\) with each of its local
+entry displays in the bundle. This vector is a product
+over applicants before any conditioning. In particular the
+channel identities remain independent between applicants
+given this vector. A statically certain global bit makes
+every local correction channel for the same applicant
+redundant in the displayed vector.
+In computing (A1), \(h_j\) and the score estimate, use
+the following auxiliary legal masks. If the number of
+positive global bits exceeds \(\lfloor\alpha d/2\rfloor\),
+use empty masks in that bundle. Otherwise include the global
+bits in every mask and then include all other locally
+positive bits if there are at most
+\(\lfloor\alpha d/2\rfloor\) such additional bits, including
+none of the additional bits otherwise. This is a function
+of the displayed vector.
+
+The local product score argument applies to these auxiliary
+masks. To check the change of alphabets, regard each bundle
+as one input vector in (S1)--(S12), indexing the correction
+channels additionally by the actual destination resource.
+All count bounds there are bounds on the sums over outgoing
+channels. The static likelihood involves only the global bits.
+In the conditional covariance estimate at (S6), different
+global bits force distinct applicant coordinates and remain
+independent conditional on the displayed vector. In (S8)
+each selected arrow specifies the full correction channel,
+including its resource. A fixed Fourier support outside
+\(E\) still identifies all external arrows and all selected
+static bits, and still meets at most \(2m+b\) bundles.
+The summations in (S11) involve the total outgoing mass and
+therefore have unchanged bounds. The comparisons at (S12)
+use the trigger of a whole bundle. Its raw probability is
+bounded by the sum of the support majorants there. A change
+of the entire bundle can affect at most two viewers.
+All extra preinsertions are covered by the same bounds on
+total and per-bundle costs. The comparison involving the
+final common transformation above uses the same assertions.
+This proves (A2) for the auxiliary masks.
+
+There is one further change to ensure that an overflow of
+the common bits does not cost many counted misses at once.
+Use small enough initial probabilities that the mean of the
+global count and each local count before static insertions
+is below \(\alpha d/8\). In the actual legal masks, when
+the global count overflows, keep every statically certain
+global bit and no others among the global bits. Complete
+each such actual mask by all the local positives outside
+the kept set, up to the same cutoff as before, discarding
+the local positives if too many. The number of certain bits
+is bounded by the fixed static budget per bundle, so this
+is legal for large \(d\). This adjustment can be made
+after obtaining the fixed point. It need not be continuous
+in the row laws.
+
+Every actor sees at most \(d\) nonempty-viewer bundles.
+Consequently its actual request and test differ from the
+auxiliary ones only on an event of reference probability
+\(e^{-\Omega(d)}\) uniformly in the bundle sizes. This
+retains (A2) up to a negligible error by Cauchy--Schwarz.
+Use the actual requests and test values in the transfer and
+the primary polynomial, keeping (A1) and all auxiliary
+amplitudes unchanged. In the list comparison first change
+the actual request indicators to the auxiliary ones, at
+negligible cost by the moment bounds on the list length
+and \(G_i\). Now (A5) applies, and the proof of (A6) works
+unchanged thanks to the aggregate cutoff per applicant
+and destination bundle. In particular no summation of
+errors over the possibly numerous labels is required.
+
+For the cut and normalizer arguments, a source label now
+means a whole bundle. The different callers at the same
+viewer again have independent input bundles, and the
+noise estimate for shared primary bits tensorizes over all
+entries. In the primary estimate one samples the full
+resource name and uses its own score bit. In the final
+discarding argument, a counted applicant with a successful
+local bit can now miss only if the number of local positives
+at that resource exceeds \(\lfloor\alpha d/2\rfloor\).
+These local counts are independent between distinct resources
+even in the same bundle and have exponential upper tails.
+The same independent-set argument therefore applies.
+A certain global insertion is always effective. These
+observations give the asserted extension.
+
+
+
+\end{document}

@@ -1,0 +1,456 @@
+% Requires amsmath, amssymb, amsthm, theorem and lemma environments.
+\section{Hiding two-bit information in paired lists}
+
+This section proves a finite bound for a restricted pattern of missing
+labels. It does not assume that an upper-endpoint construction realizing
+that pattern exists.
+
+Fix a finite address set \(Y\) and put
+\[
+ {\cal A}=[Y]^{\le 2},\quad
+ s=1+\lfloor\log_2|{\cal A}|\rfloor,\quad
+ \ell=2s,\quad D=|[Y]^{\le\ell}|,\quad
+ {\cal B}=[Y]^{\le h},\quad k=\lfloor h/\ell\rfloor .
+\]
+We assume \(h\ge\ell\). A request is a set of up to two
+addresses. A state \(b\in{\cal B}\) blocks a request \(a\)
+when \(a\subseteq b\).
+
+\begin{lemma}[Two interacting lists]\label{lem:paired-minimax}
+Suppose \({\cal D}_1,{\cal D}_2\subseteq{\cal B}\) and every
+subset of \(Y\) of size at most \(\ell\) is contained in some
+member of each family.
+For functions \(f_1:{\cal D}_2\to{\cal A}\),
+\(f_2:{\cal D}_1\to{\cal A}\), there are \(b_j\in{\cal D}_j\)
+with \(f_1(b_2)\subseteq b_1\) and \(f_2(b_1)\subseteq b_2\).
+\end{lemma}
+\begin{proof}
+Use the zero-one matrix with rows and columns indexed by \({\cal A}\),
+having a one at \((a,c)\) just when some \(b_1\in{\cal D}_1\)
+contains \(a\) and has \(f_2(b_1)=c\).
+Any \(s\) rows have a common one-column by covering their union.
+If the conclusion fails, any \(s\) columns have a common zero-row,
+obtained by covering their union by \(b_2\) and using \(f_1(b_2)\).
+By the minimax theorem, either there is a row distribution with
+one-probability at most \(1/2\) in each column or there is a column
+distribution with zero-probability at most \(1/2\) in each row.
+Sampling \(s\) independent indices in that distribution contradicts
+the corresponding common-column or common-row assertion, since
+\(|{\cal A}|2^{-s}<1\).
+\end{proof}
+
+Let \(R\) be a row of finitely many independent fair bits.
+For each \(b\in{\cal B}\) let \(Z_b(R)\) test a specified word
+on two distinct positions. Allow a constant zero test too. Put
+\[
+ B(R)=\mathbf1\{\exists A\in [Y]^{\le\ell}\
+           \forall b\in{\cal B}\ (A\subseteq b\ \Longrightarrow\
+           Z_b(R)=1)\}.
+\]
+\begin{lemma}[Information in a blocking list]\label{lem:paired-information}
+For arbitrary tests as above,
+\[
+      {\mathbb E} B\ \le\ \beta,\qquad
+      \beta=\frac14+\frac32\sqrt{\frac{\log(2D)}{k}} .
+\]
+\end{lemma}
+\begin{proof}
+Choose a witness \(A(R)\), taking the empty set when there is
+none. Sample \(k\) independent rows. The union \(b\) of their
+witnesses belongs to \({\cal B}\), and its test succeeds on every
+row with \(B=1\). Conditional on the \(k\) witness values the
+chosen test is fixed.
+
+For any Walsh character \(\chi\) of degree one or two put
+\(g_\chi(A)={\mathbb E}[\chi(R)\mid A(R)=A]\).
+These functions have mean zero and absolute value at most one.
+Writing \(v_\chi={\mathbb E}g_\chi^2\), we have
+\(\sum_\chi v_\chi\le D\). Indeed conditional expectation is an
+orthogonal projection of rank at most \(D\) and the characters
+are orthonormal. Each word test is \(1/4\) plus one quarter of
+three signed characters. Consequently
+\[
+ {\mathbb E}B\le\frac14+\frac34\,{\mathbb E}
+     \max_\chi \left| k^{-1}\sum_{j=1}^k g_\chi(A_j)\right|.
+\]
+The constant zero test satisfies the same upper estimate.
+For \(0<t\le1\), expanding the exponential gives
+\[
+ {\mathbb E}\exp\left(\pm t\sum_jg_\chi(A_j)\right)
+ \le \exp(kv_\chi t^2)
+ \le 1+v_\chi(\exp(kt^2)-1).
+\]
+The exponential of the maximum absolute sum times \(t\) is at
+most twice one plus twice the sum of the excesses of the
+individual hyperbolic cosines over one. Taking expectations
+and logarithms bounds the displayed expected maximum by
+\(\log(2D)/(kt)+t\). Take \(t=\sqrt{\log(2D)/k}\) when this is
+at most one. Otherwise the assertion follows from \(B\le1\).
+\end{proof}
+
+Here is the immediate version with abstract states. Partition a
+finite label set \(I\) into pairs and write \(i^*\) for the
+partner of \(i\). Give each label its own independent fair row.
+After the rows are fixed suppose the request at \(i\) is a
+function only of \(b_{i^*}\). It may depend arbitrarily on all
+the rows. Suppose in addition the putative score at \(i\) is
+a two-bit test of its own row with positions and target depending
+on \(b_{i^*}\) and all \emph{other} rows.
+There are rows and states blocking all the requests with sum of
+putative scores at most \(|I|\beta\). Indeed calculate \(B_i\)
+as above, and if \(B_i=0\) restrict \(b_{i^*}\) to states with
+zero putative score at \(i\). These families have the covering
+property of Lemma~\ref{lem:paired-minimax}. Choose the states
+pair by pair. Their total score is at most \(\sum_i B_i\).
+Averaging the latter expression gives the assertion.
+
+\section{Realizing the paired lists by finite masks}
+
+There is a technical issue with applying the preceding result to
+mask diagrams. Choosing representatives for states by matching
+deletion colors may itself depend on the private row of the player
+whose score is being tested. The next argument handles this extra
+dependence.
+
+Let \(d=|I|\ge4\), with pairs as above. For \(j\in I\) put
+\(T_j=I\setminus\{j^*\}\). In factor \(j\) take a finite
+\(T_j\)-partite hypergraph with parts \(X_{u,j}\), \(u\in T_j\).
+Each edge has a state in \({\cal B}\). The masks for label \(i\)
+form \(X_i=\prod_{j:\,i\in T_j}X_{i,j}\). A tuple of masks is
+allowed when it specifies an edge in every factor. All combinations
+of edges are allowed.
+
+Besides the empty set and singletons in \(X_i\), permit the
+following exceptional sets for label \(i\). Fix a line \(u\)
+in factor \(i\), specifying its coordinates other than \(i\),
+and an address \(y\in Y\). The set contains \(x_i\) exactly
+when \((u,x_{i,i})\) is an edge of a state \(b\) with
+\(y\notin b\). Retain the descriptions of all sets.
+
+At each mask of label \(i\) there are finitely many slots
+with a probability law, each carrying a binary row on finitely
+many positions. Each position at \(i\) is assigned a permitted
+exceptional set, the same assignment across all masks. At a
+fixed mask the bits at \emph{all} positions whose exceptional
+sets omit that mask must be independent fair bits under the
+slot law. An announcement at \(i\) specifies two distinct
+positions and two predicted bits as a function of the other
+masks and slots.
+
+\begin{theorem}\label{thm:paired-masks}
+For every \(\epsilon>0\) there are finite factors for which,
+for every such system of slots, exceptional sets and announcements,
+some allowed tuple and choice of slots give total score at most
+\(d\beta+\epsilon\). The factors are chosen before the positions
+and slots, with no bound on their numbers.
+\end{theorem}
+
+Sample an independent common fair row \(R_i\) at each label.
+At each mask of label \(i\), use an auxiliary independent seed
+to sample its slot conditional on matching \(R_i\) at all the
+nonexceptional positions for that mask. This is possible by
+the hypothesis. The resulting slot at a mask depends on the
+private random data of its label alone. Extend announcements
+arbitrarily to nonallowed mask tuples, always as functions of
+the visible data.
+
+The artificial score \(Z_i\) tests the announcement on \(R_i\).
+For a fixed random sample it depends only on the masks outside
+\(i\). The request at \(i\) consists of the addresses whose
+lines in the two chosen descriptions are the actual visible
+line in factor \(i\). All other descriptions except empty sets
+are called foreign. We will avoid every foreign membership and
+block every request. The actual scores will then agree with
+the artificial ones.
+
+\subsection{A sampling step for one factor}
+
+We specify the estimate needed in the reverse-order choice of
+edge representatives. In a factor \(j\) let \(i=j^*\), the
+unique label omitted from the factor. Write \(t=d-1\)
+and take all parts to have size \(l\).
+There will be at most \(N\) settings of the other factors,
+called contexts, at this step. The bound \(N\) is fixed before
+\(l\). Fix a small error parameter \(0<\delta<1/2\).
+The step chooses a single edge \(e_b\) in each state \(b\),
+with the following properties.
+
+\begin{enumerate}
+\item In all contexts, the artificial scores and requests at
+every \(u\in T_j\) agree across the chosen edges. Foreign
+memberships charged to factor \(j\) are absent in all contexts.
+The conditional law of each chosen edge is bounded above by
+\((1-\delta)^{-1}\) times uniform on its state.
+\item At a fixed context \(y\), let \(B_i\) be the obstruction
+indicator of Lemma~\ref{lem:paired-information}, formed from the
+scores \(Z_i(e_b,y)\). Conditional on the data given to the
+step, its expected value is bounded by a nonnegative function
+\(L(y)\) of the context and the random rows and seeds. This
+bound does not depend on the other contexts offered to the step.
+For a fixed context and fixed random data outside label \(i\),
+\[
+                 {\mathbb E}_{R_i,\text{ seeds at }i}L(y)
+                      \le \beta+\delta .
+\]
+\end{enumerate}
+
+The second assertion is essential when the other contexts offered
+to the step were selected using the private row.
+
+\paragraph{Finite hypergraphs.}
+Constants in a sampling step can depend on \(N,t\),
+the address parameters and the error tolerance. Choose a small
+fixed density \(\rho>0\). On the full product \([l]^t\), include
+each tuple independently with probability \(\rho\), assigning
+a uniform independent state to each included tuple. For every
+fixed finite bound on the number of deletion colors per part
+we may arrange the following three properties at arbitrarily
+large \(l\).
+\begin{enumerate}
+\item Every state occupies at least the fraction
+\(\rho/(2|{\cal B}|)\) of the full product.
+\item Two distinct lines in the same part have at most
+\(2\rho^2l\) common completions.
+\item For every permissible coloring of each deletion tuple,
+the joint color vector on a uniform edge of each state has
+law within any prescribed positive total variation error of
+its law on the uniform product.
+\end{enumerate}
+The first two follow from binomial concentration and a union
+bound over polynomially many tests. For the last one a fixed
+coloring has an exponentially small failure probability
+\(\exp(-\Omega(l^t))\) by counting edges of each state and
+color vector. There are only \(\exp(O(l^{t-1}))\) colorings.
+The color bound used below will be independent of \(l\).
+The deletion tuple at \(j\) fixes both requested descriptions
+at that label for a given context. Thus the union of all
+foreign memberships in this factor, charging singletons to
+their own factor, removes at most
+\(2N(2\rho^2 l+1)l^{t-1}\) edges. By taking \(\rho\)
+small and then \(l\) large the fractions removed in all
+states can be made arbitrarily small.
+
+\paragraph{Frequent and infrequent positions.}
+Fix a context \(y\). At the omitted label \(i\) its two requested
+positions and predictions, as functions of the full factor tuple
+\(x\in[l]^t\), do not depend on its private random data. Use
+these functions on the entire product. The frequency of a
+position on a line is the fraction of the \(l\) completions
+on which it is one of the two requested positions.
+Choose a uniformly random stage \(r\in\{1,\ldots,J\}\) common
+to the contexts, with decreasing thresholds
+\(1=\eta_1>\eta_2>\cdots>\eta_{J+1}>0\) to be chosen below.
+For each requested position at \(x\) take the maximum frequency
+over the \(t\) lines through \(x\).
+Call it frequent at or above \(\eta_r\), infrequent below
+\(\eta_{r+1}\), and intermediate otherwise. On each state
+the expected fraction of tuples with an intermediate position
+is at most \(2/J\).
+
+Give each position of the omitted row an independent uniform
+auxiliary color in \([Q]\), freshly sampled independently of
+the data supplied to this step. Encode a frequent position by
+its first qualifying line direction and its index on the list of
+frequent positions on that line. This list has length at most
+\(2/\eta_r\). Include the auxiliary colors and the actual bits
+of \(R_i\) on every such list in the deletion colors of its
+line. A frequent code and the deletion colors therefore give the
+bit. Give each tuple a symbol \(c\) recording its two predictions
+and its two position codes, with a placeholder for each infrequent
+position. Use a separate bad symbol when either position is
+intermediate or when both are frequent and have the same
+auxiliary color. The latter event costs at most \(1/Q\) in
+expectation, since the positions are distinct. The alphabet has
+a bound \(C_r\) depending only on \(t,\eta_r\). The symbols
+and the lists of frequent positions, before recording their
+bits, are independent of \(R_i\).
+
+\paragraph{Random bits at infrequent positions.}
+Suppose a nonbad symbol \(c\) is fixed, as is a nonempty subset
+of its infrequent positions. On tuples of this symbol in state
+\(b\) let \(W(x)\) be the product of the signs
+\((-1)^{R_i(a)}\) at the indicated positions \(a\), setting
+\(W=0\) elsewhere. For arbitrary functions \(|u_j|\le1\) of
+the deletion tuples, we have
+\[
+ {\mathbb E}_{R_i}\sup_{u_1,\ldots,u_t}
+ \left|{\mathbb E}_{x\in[l]^t} W(x)\prod_{j=1}^t u_j(x_{-j})\right|
+ \le [2(2^t-1)\eta_{r+1}]^{1/2^t}.
+ \tag{2}
+\]
+Indeed successive Cauchy--Schwarz in the \(t\) coordinates
+bounds the \(2^t\)-th power of the supremum by
+\(\mathbb E_{x^0,x^1}\prod_{\omega\in\{0,1\}^t} W(x^\omega)\),
+where \(x^\omega_j=x^{\omega_j}_j\). On averaging over \(R_i\)
+this product has mean zero unless each position occurs an
+even number of times. In particular the first indicated position
+at the all-zero corner must occur at another corner. For a
+fixed other corner, fix all variables except \(x_j^0\) for
+a coordinate \(j\) where that corner uses \(x_j^1\). Both
+positions at the other corner are now fixed. The
+origin uses either as an infrequent position with probability
+at most \(2\eta_{r+1}\), by its line frequency. A union bound
+and Jensen's inequality give (2).
+
+Consequently, for any bounded number of joint deletion colors,
+we may replace the infrequent bits by independent fair bits
+in the distribution of the symbol, joint color vector and
+infrequent bits on a uniform edge of each state, with arbitrarily
+small expected total variation error. This assertion holds
+even for deletion colors depending on \(R_i\). In detail, take
+the supremum on the left of (2) \emph{before} averaging, use
+indicators of the prescribed deletion colors as the factors,
+and expand each two-bit or one-bit word indicator in signs.
+After dividing by the minimum state density, sum over the
+boundedly many states, symbols, words and color vectors.
+The result is bounded in expectation by a constant times the
+right side of (2). The corresponding sum of the suprema before
+averaging is an error bound depending only on \(y\) and the
+random data, not on any other context.
+
+\paragraph{A partition for the finite symbols.}
+We need one more approximation. For a fixed \(y,r\) construct
+a chain of partitions \(P_0,\ldots,P_m\) by joint deletion
+colors, independently of the private data at \(i\).
+Start with the list lengths and auxiliary colors of the frequent
+lists, without their bits. Given \(P_a\), write
+\[
+ {\cal E}(P_a)=\sum_{b\in{\cal B}}
+ {\mathbb E}_{x\text{ in state }b}
+ \sum_c {\Pr}_b(c\mid P_a(x))^2 .
+\]
+This is between zero and \(|{\cal B}|\). Suppose that \(P_a\)
+uses at most \(K_a\) colors in each direction, with \(K_0\)
+large enough for the indicated initial partition.
+Choose \(K_{a+1}\) large enough to encode, for all \(N\)
+contexts, their level-\(a\) partitions, the frequent bits
+on their deletion lines, and the scores and requests of the
+non-omitted labels in their respective deletion colors.
+These are finite bounds determined by earlier constants.
+Take \(P_{a+1}\) to maximize the energy among refinements
+of \(P_a\) using at most \(K_{a+1}\) colors per direction,
+breaking ties independently of \(R_i\).
+
+Take a common uniform \(a\in\{0,\ldots,m-1\}\) for all contexts.
+Concatenate the specified information to form the joint
+deletion color \(v\). For the context \(y\) the mean squared
+change in the conditional symbol probabilities from \(P_a\)
+to \(v\), summed over all symbols and states, is at most
+\({\cal E}(P_{a+1})-{\cal E}(P_a)\). This is the orthogonal
+projection identity and the maximizing property. Hence the
+sum over states of the mean absolute errors in the symbol
+laws is at most
+\[
+  \sqrt{|{\cal B}|C_r({\cal E}(P_{a+1})-{\cal E}(P_a))}.
+\]
+In expectation over \(a\) the bound is at most
+\(|{\cal B}|\sqrt{C_r/m}\), regardless of what other contexts
+were offered.
+
+\paragraph{Choosing the representatives.}
+Let \(p(v)\) be the uniform product law. Let \(p'_b(v)\)
+be the state-\(b\) law after removing the foreign memberships,
+without renormalization. Use the common subprobability measure
+\[
+             w(v)=\min\{p(v),\min_b p'_b(v)\}.
+\]
+Its mass is arbitrarily close to one by the hypergraph
+properties. Sample an anchor \(x\) from the uniform product
+with its color reweighted to \(w/\sum w\). Conditional on its
+color, sample independently in every state a uniform surviving
+edge of that color. This proves assertion 1, including the
+individual domination by \(1/\sum w\).
+
+Compare this experiment at \(y\) with the following one. Take a
+uniform anchor \(x\), and independently in each state draw a
+symbol from \({\Pr}_b(c\mid P_a(x))\). Read frequent bits from
+the lists at the anchor and supply independent fair bits for
+the infrequent positions in each state. For the bad symbol
+always score zero. A conditional law on a null class can be
+given the bad symbol. The anchor and all symbols in this
+comparison are sampled without using \(R_i\). The frequent
+lists are determined by the anchor and the functions at \(y\).
+Each nonbad symbol possible in the anchor class still denotes
+distinct positions, since in the two-frequent case the auxiliary
+colors in \(P_0\) are different.
+
+Here are the errors in the comparison. Replacing the anchor
+law by uniform costs at most \(1-\sum w\). Under the uniform
+anchor replace the conditional surviving laws by the original
+conditional laws of the states, at cost bounded by the sum
+of their deleted fractions and the total variation errors of
+the color laws. This follows by integrating the difference
+of conditional laws first against the original state color
+distribution, then changing that distribution to the anchor
+color distribution. Arbitrary distributions can be used on
+null classes. For independent products of conditional laws
+the errors sum over the states. Charge the bad symbols in
+the original experiment at cost at most their state probabilities
+plus the same color errors. Replace the infrequent bits using
+(2). Finally replace the conditional laws of the symbols given
+\(v\) by those given \(P_a\), using the energy bound and the
+same color errors. All uses of frequent bits are legitimate
+since the full deletion colors preserve their signs at the
+anchor.
+
+Each error is bounded by a constant or a function of \(y\)
+and the random data alone, averaged over the independently
+sampled levels and auxiliary colors. These bounds are uniform
+in the other contexts. Their total expectation can be made
+less than \(\delta\) in the following order. First take the
+foreign deletion fractions and the prescribed color-law
+errors small, and \(J,Q\) large. Given \(\eta_r\), choose
+\(m=m_r\) large for the energy estimate, then the finite
+color bounds \(K_0,\ldots,K_m\), and only then
+\(\eta_{r+1}\) small enough for (2). After these finitely
+many choices take \(l\) large enough for the required
+hypergraph, with the largest of the color bounds used.
+
+In the comparison experiment each test is a two-bit test
+on the independent row enlarged by fresh bits for infrequent
+positions, or is zero. Conditional on the anchor, levels,
+auxiliary colors and symbols, Lemma~\ref{lem:paired-information}
+bounds the expected obstruction by \(\beta\).
+Use as \(L(y)\) the obstruction probability in the comparison
+experiment with the given row fixed, plus the error bounds.
+This gives assertion 2 and completes the sampling step.
+
+\subsection{Combining the factors}
+
+Order the factors arbitrarily, construct them in forward order
+and select representatives in reverse order. The bound \(N\)
+at a factor is the product of the edge counts of earlier factors
+and the state counts of later factors. Offer all those contexts
+to its sampling step. Subsequent selections only reduce the
+set of contexts. In the product of the selected representatives
+the scores and requests at \(i\) depend only on \(b_{i^*}\),
+and there are no foreign memberships.
+
+At each \(i\) form \(B_i\) from the final table of artificial
+scores, indexed by this one state. As in the abstract argument,
+restrict states to force score zero whenever \(B_i=0\).
+Lemma~\ref{lem:paired-minimax} gives states satisfying all these
+restrictions and blocking all requests. The actual score on
+the resulting tuple is at most \(\sum_i B_i\).
+
+To estimate \(B_i\) fix a reference state in every factor
+other than \(j=i^*\). The final table for \(i\) can be read
+at just those reference states. Conditional on the rows and
+the selections up to and including factor \(j\), the choices
+still to be made at these reference states are each dominated
+by \((1-\delta)^{-1}\) times the uniform edge law in the
+specified state. Replace those selections by independent
+uniform edges at that multiplicative cost per factor.
+Now the sampling estimate at \(j\) gives the upper bound
+\(L(y)\) for the resulting fixed context, which includes
+the reference edges in the previously selected factors.
+Since this function does not depend on any other contexts,
+the remaining reference edges can likewise be replaced by
+independent uniform ones at the same cost. Thus
+\[
+       {\mathbb E} B_i\le (1-\delta)^{-(d-1)}(\beta+\delta).
+\]
+Choosing \(\delta\) sufficiently small and summing proves
+Theorem~\ref{thm:paired-masks}. In particular, if
+\(h\) grows faster than \(d^2(1+\log |Y|)^3\), the additive
+loss in this argument tends to zero as the parameters grow.

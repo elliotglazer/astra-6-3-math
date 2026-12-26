@@ -1,0 +1,367 @@
+\noindent Fix an infinite set \(K\). Each player has a binary stack
+on \(K\), sees every other player's stack, and simultaneously predicts
+the colors of \(k\) distinct positions of their own choosing. A point is
+awarded for a completely correct prediction. Any functions of the
+visible stacks are allowed. Write
+\[
+ g_{n,k}=\max_S\min_x\score(S,x),\qquad
+ v_{n,k}=\sup_{r,S_1,\ldots,S_r}\min_x
+                   \frac1r\sum_{a=1}^r\score(S_a,x),
+\]
+where the lists are finite, nonempty and may have repetitions.
+All games in this note use the same \(K\).
+
+\begin{theorem}[ZFC]\label{thm:dichotomy}
+Exactly one of the following alternatives holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every finite \(n,k\ge1\),
+\[
+                  g_{n,k}=\lfloor n2^{-k}\rfloor,\qquad
+                  v_{n,k}=n2^{-k}.
+\]
+\item For every fixed \(k\ge2\),
+\[
+              \boxed{\displaystyle
+              \lim_{n\to\infty}\frac{g_{n,k}}n
+                =\lim_{n\to\infty}\frac{v_{n,k}}n=\frac12.}
+\]
+\end{enumerate}
+A single finite list beating the fair score \(p2^{-b}\) on every deal
+for some \(p,b\) implies \textup{(ii)}. More precisely, for any target
+\(k\ge2\) put \(R=p^{\lceil\logtwo k\rceil}\). Then
+\[
+ \frac n2-v_{n,k}=O((1+\log n)^2),\qquad
+ \frac n2-g_{n,k}=O\big(n^{1-1/R}(1+\log n)^2\big).
+\]
+Constants may depend on the witness and on \(k\).
+\end{theorem}
+
+\checkpt{Example}
+A four-player win at three guesses on \(K\) implies that for every
+fixed \(k\ge2\) and every \(\epsilon>0\), all sufficiently large teams
+can guarantee at least \((1/2-\epsilon)n\) successful players at \(k\)
+guesses on \(K\). No assumption on cardinal arithmetic is used.
+
+\checkpt{Scope}
+The assertion is about the limit in the number of players. It does
+not turn five winning players into four. In particular a four-player
+loss by itself does not establish the first alternative.
+Section~6 shows the same dichotomy simultaneously for all finite
+alphabets, with limiting fraction \(1/d\) for \(d\) colors.
+\newpage
+\section{Finding equal colors from any strict gain}
+
+For integers \(q,t\ge2\), a player in an auxiliary game wears a
+coloring \(z:K\to[q]\), where \([q]=\{1,\ldots,q\}\).
+Each player sees the other colorings and announces a list of sets
+of \(t\) distinct positions. The team wins if some announced set is
+monochromatic in its announcer's coloring. Denote by
+\(\coll(p,t,q,L)\) the existence of such a winning strategy with
+\(p\) players and at most \(L\) sets per player.
+
+\begin{lemma}\label{lem:pairs}
+Suppose a list of \(r\) strategies for \(p\) players guessing \(b\)
+bits guarantees average score at least \(p2^{-b}+\epsilon\), where
+\(\epsilon>0\). Then \(p,b\ge2\) and
+\[
+             \coll\big(p,2,q,C(1+\log q)^{p-1}\big)
+                  \qquad(q\ge2)
+\]
+for a constant \(C\). Real bounds on list lengths may be rounded up.
+\end{lemma}
+
+\begin{proof}
+For a single player, average the finite set of bits requested by
+the list. For one guess, independently complement each stack or leave
+it unchanged, starting with any deal. Each player's two orientations
+give one success in total for a given visible view. Both arguments
+exclude a strict gain in the indicated cases.
+
+Fix \(0<\delta<\epsilon/p\). There is a list \(\mathcal H\) of
+\(O_{b,\delta}(1+\log q)\) binary tables \(h:[q]\to2\) with the following
+property. On any ordered tuple of \(b\) distinct colors the proportion
+of tables returning a prescribed word is at most \(2^{-b}+\delta\).
+Indeed sample \(D\) independent uniform tables. By Hoeffding's
+inequality the probability of violating at least one test is at most
+\[
+                         2^b q^b e^{-2D\delta^2}.
+\]
+Choose \(D\) to make this less than one.
+
+Each player tries all \(r\) strategies and all choices of one table
+for each of the other \(p-1\) players, replacing the visible coloring
+\(z_j\) by \(h_j\circ z_j\). Record all pairs in each resulting
+announcement. This gives at most
+\(r\binom b2|\mathcal H|^{p-1}\) pairs per player.
+
+If every recorded pair fails, choose independent uniform indices
+in \(\mathcal H\) for the players. For each seat, fixing the other
+indices fixes its requested positions and word. The colors there
+are distinct, so averaging its own table gives success probability at
+most \(2^{-b}+\delta\). The expected list average is at most
+\(p2^{-b}+p\delta\), contradicting the guarantee on every binary deal.
+\end{proof}
+
+\checkpt{Why the logarithm matters}
+The colors later encode whole columns of binary hats. With \(q=2^s\),
+the menu of candidate pairs grows only polynomially in \(s\).
+\newpage
+\section{From pairs to arbitrarily long monochromatic sets}
+
+\begin{lemma}\label{lem:double}
+Suppose \(\coll(P,t,q,L)\) and \(\coll(p,2,PLq,B)\) hold, with
+positive integral menu bounds. Then
+\[
+                              \coll(pP,2t,q,LB).
+\]
+\end{lemma}
+
+\begin{proof}
+Partition the players into \(p\) teams of \(P\). Use disjoint copies
+\(e_u[K]\) of \(K\) inside \(K\), indexed by \(u\in K\), possible by
+choice. Inside each team play the first game separately on every copy
+\(u\). Pad menus to length \(L\), using arbitrary sets if needed.
+
+With all the data of one team, at each \(u\) select the first winning
+player \(i\), the first winning menu entry \(j\) for that player, and
+the common color \(c\). This defines a coloring of \(K\) by
+\[
+                         u\longmapsto (i,j,c)\in[P]\times[L]\times[q].
+\]
+It is visible in full to every other team. Consequently all members
+of a team can compute its menu of at most \(B\) pairs in the second
+game, without knowing its own new coloring.
+
+For every such pair \(u,v\), each member takes the union of their own
+\(j\)-th entries on the copies \(u\) and \(v\), for every \(1\le j\le L\).
+The copies are disjoint. These \(2t\)-sets are legal announcements,
+because the member's original menus on each copy use only the other
+members' colorings. Some pair has the same triple \((i,j,c)\) on both
+copies. Member \(i\)'s corresponding union is monochromatic in color
+\(c\), proving the lemma.
+\end{proof}
+
+\begin{corollary}\label{cor:k}
+Under the hypothesis of Lemma~\ref{lem:pairs}, for each fixed \(k\ge2\)
+put \(a=\lceil\logtwo k\rceil\), \(R=p^a\), \(A=a(p-1)\).
+Then for every \(q\ge2\),
+\[
+               \coll\big(R,k,q,C_k(1+\log q)^A\big),
+                    \qquad A\le R-1 .
+\]
+\end{corollary}
+
+\begin{proof}
+First obtain sets of size \(2^a\). The case \(a=1\) is
+Lemma~\ref{lem:pairs}. At each doubling the previous \(L\) is
+polynomial in \(1+\log q\) and \(P\) is fixed. Thus
+\(1+\log(PLq)=O(1+\log q)\). Lemma~\ref{lem:double} multiplies
+the number of players by \(p\) and adds \(p-1\) to the exponent.
+Trim the final sets to \(k\) positions. The last inequality is
+\((1+(p-1))^a\ge1+a(p-1)\).
+\end{proof}
+
+\checkpt{Information available to a player}
+Only the \emph{other} teams use the triple describing a win. Members
+of the winning team do not have to know which of them wins or which
+of their entries is correct.
+\newpage
+\section{Menus on a binary tree of teams}
+
+Fix \(k\ge2\), \(R,A,C_k\) as in Corollary~\ref{cor:k}.
+Start with \(2m\) players, ordered in \(m\) pairs. The same two
+people stay together throughout.
+
+\begin{lemma}\label{lem:tree}
+There is an integer \(C\), independent of \(m\), and a list of
+\(L=Cm^{R-1}\) strategies for these players guaranteeing average score
+at least
+\[
+       m-\big(1+2(R-1)\lceil\logtwo m\rceil\big)(2+\ln L).
+\]
+\end{lemma}
+
+\begin{proof}
+Form a tree of intervals of pairs. The root contains all \(m\)
+pairs. Split each nonsingleton interval as equally as possible into
+two consecutive intervals, stopping at single pairs. Its height is
+at most \(h=\lceil\logtwo m\rceil\).
+
+\checkpt{Building each node's menu}
+At depth \(\ell\) the nodes are disjoint. There are at most \(2^\ell\)
+of them, each containing at most \(s=\lceil m/2^\ell\rceil\) pairs.
+Treat one node as a single player in the auxiliary game. Its color at
+a position is the column of bits worn there by all its members,
+padded by zeros to length \(2s\). The number of colors is \(q=2^{2s}\).
+
+For every choice of \(R\) nodes at this depth, play the game of
+Corollary~\ref{cor:k} on those nodes in their natural order. For each
+node concatenate its menus over all choices involving it. If the
+result is empty, give it one fixed \(k\)-set. The entire menu is
+determined by the stacks \emph{outside} the node, hence known equally
+to all members. Its length is bounded by
+\[
+       1+C_k (2^\ell)^{R-1}(1+2s\ln 2)^A
+                \ \le\ C m^{R-1}=L .
+\]
+Here \(A\le R-1\) and \(2^\ell s\le m+2^\ell\le3m\).
+Increase the integer \(C\) once to handle all \(m\).
+
+\checkpt{Good and bad nodes}
+On a given deal a node is good if some one entry in its menu makes
+every member's stack constant on that \(k\)-set. The constants may
+differ between members. A node is bad otherwise.
+There are at most \(R-1\) bad nodes at each depth. Indeed, in any
+set of \(R\) nodes one wins the auxiliary game played on that set.
+Equality of the columns at \(k\) positions is precisely the required
+simultaneous constancy.
+
+A player need not be able to tell if a node containing them is good.
+The next step uses only the earlier pairs inside each such node.
+\newpage
+\noindent\textbf{Proof of Lemma~\ref{lem:tree}, continued.}
+
+\checkpt{Choosing the predictions}
+Use one common list index \(z\in\{0,\ldots,L-1\}\). Each pair examines
+the nodes from the root down to its own leaf. In each node on this
+path, discard the entries on which some member of an earlier pair
+in that node is nonconstant. Use the first node with a nonempty
+remaining menu. The leaf always qualifies. If \(t\) entries remain,
+take entry \(1+(z\bmod t)\) in their original order.
+
+Both players see the same outside stacks and all earlier pairs in
+the node, so they make the same selection. On the chosen \(k\)-set
+one player copies the partner's bit at the first position throughout,
+and the other guesses the complement of the first player's bit there
+throughout. Use a fixed well-order of \(K\) to specify the first
+position. If both stacks are constant on the chosen set, exactly one
+player is correct.
+
+\checkpt{Bounding the loss on a fixed deal}
+The node selected by each pair is independent of \(z\). A good node
+has an entry that survives every earlier-pair test inside it, so no
+proper descendant of a good node can be selected. Each selected
+nonroot node therefore has a bad parent. At most
+\[
+                              1+2(R-1)h
+\]
+nodes are selected at all.
+
+Fix one node and run through all its pairs, including those that
+selected a different node. Immediately before pair \(j\), let \(t_j\)
+be the number of entries that survived the earlier pairs in this
+node. Let \(b_j\) count the survivors that fail to be constant on at
+least one of the two stacks of pair \(j\). For consecutive pairs
+\(t_{j+1}=t_j-b_j\).
+
+If pair \(j\) selected this node, a uniform \(z\) chooses a failing
+entry with probability at most \(b_j/t_j+b_j/L\). Summing over
+the pairs that selected it gives a bound of
+\[
+ \sum_{j:t_j>0}\frac{b_j}{t_j}+\frac1L\sum_j b_j
+ \ \le\ \sum_{t=1}^{L}\frac1t+1
+ \ \le\ 2+\ln L.
+\]
+Indeed the \(b_j\) deleted entries can be charged to the distinct
+denominators \(t_j-b_j+1,\ldots,t_j\). No independence between
+pairs is needed. Summing this loss over the selected nodes proves the
+lemma.
+\end{proof}
+
+\checkpt{Why a common seed suffices}
+The lists are filtered by the actual earlier hats, independently of
+any earlier pair's chosen entry or success. Only the final reduction
+modulo \(t\) uses \(z\). This is what allows one polynomial-length
+lottery for the whole team.
+\newpage
+\section{A deterministic team and the limit}
+
+\begin{lemma}\label{lem:xor}
+A list of \(L\) strategies on \(n\) seats can be simulated by one
+deterministic strategy for \(nL\) players. Its guaranteed score is
+\(L\) times the minimum list average.
+\end{lemma}
+
+\begin{proof}
+For each virtual seat \(i\) use \(L\) physical players with stacks
+\(z_{i,a}\). Let \(x_i=\bigoplus_{a=1}^L z_{i,a}\) be the bitwise XOR.
+Member \(a\) of group \(i\) knows every \(x_j\) for \(j\ne i\).
+They run seat \(i\) of strategy \(a\) on those stacks. On the requested
+positions, XOR the predicted word with the words of all their visible
+group mates. This is correct exactly when the virtual prediction is
+correct on \(x_i\). Sum over \(i,a\). Every virtual deal is possible,
+by putting it in the first slot of each group and filling the rest
+with zeros.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dichotomy}]
+Independently complementing or retaining each stack, each player's
+two orientations on a fixed view give at most one success. Thus
+\(g_{n,k}\le v_{n,k}\le n/2\). Cycling through every word on fixed
+positions gives \(v_{n,k}\ge n2^{-k}\). Grouping the players in sets
+of \(2^k\) gives \(g_{n,k}\ge\lfloor n2^{-k}\rfloor\). In each group
+give the members distinct target words for the XOR on \(k\) positions.
+Each predicts their target XOR the visible words of the group, so one
+succeeds. Leftover players can guess arbitrarily.
+
+If no list beats fair, these bounds and integrality give (i).
+Otherwise Lemma~\ref{lem:tree} with \(m=\lfloor n/2\rfloor\) gives
+the claimed estimate for \(v_{n,k}\), ignoring an odd leftover player.
+
+For the deterministic estimate first take \(m=2^j\), \(j\ge0\).
+By Lemmas~\ref{lem:tree} and \ref{lem:xor} a team of size
+\(N_j=2C\,2^{Rj}\) falls short of \(N_j/2\) by at most
+\(C'2^{(R-1)j}(1+j)^2\) in guaranteed score. For arbitrary \(n\)
+write \(\lfloor n/(2C)\rfloor\) in base \(2^R\). Its digits specify
+how many disjoint teams of each size \(N_j\) to use, with fewer
+than \(2C\) players left over. With \(J\) the highest digit index the
+total deficit is at most
+\[
+ C+(2^R-1)C'\sum_{j=0}^J 2^{(R-1)j}(1+j)^2
+     = O\big(n^{1-1/R}(1+\log n)^2\big),
+\]
+since \(2^{RJ}\le n/(2C)\) and \(R\ge2\).
+This proves (ii). Its limit at \(k=2\) excludes (i).
+\end{proof}
+\newpage
+\section{Consequences and a test with one fixed team}
+
+\checkpt{Any fixed number of guesses tests the dichotomy}
+Let \(b\ge2\) be fixed. The following are equivalent on an infinite
+set \(K\).
+\begin{enumerate}
+\item Some finite deterministic team beats its fair score at \(b\) guesses.
+\item Some finite list for some finite team beats the fair score at
+some finite number of guesses.
+\item For each fixed \(k\ge2\), all sufficiently large teams beat their
+fair score at \(k\) guesses. Their optimal success fraction tends to \(1/2\).
+\end{enumerate}
+In particular one can restrict the tested team sizes to any unbounded
+set of positive integers. There is no assertion of convergence
+uniformly in the number of guesses.
+
+\checkpt{The corresponding pair game}
+A uniform bound on the number of auxiliary players gives another
+test. For fixed \(p\), let \(b_p(q)\) be the least menu size sufficient
+to win the \(p\)-player same-color pair game on \(q\) colors.
+If alternative (ii) holds, then some \(p\) has
+\(b_p(q)=O((1+\log q)^{p-1})\), by Lemma~\ref{lem:pairs}.
+In alternative (i), for every \(p\) one has \(b_p(q)\ge q/p\).
+
+To see the last assertion, encode each color by a block of \(a\) bits
+read as a binary integer modulo \(q\), using disjoint blocks at all
+positions. Use the same enumeration of words on each ordered pair. Take a proposed pair strategy with menu length \(B\).
+Pad to length \(B\) by repetitions or dummy pairs. On each selected
+pair the proportion of \(2a\)-bit words that encode equal colors is
+at most \(1/q+2^{-a}\), by the largest probability of one color.
+
+For each entry guess uniformly among all such equal-color words on
+its two blocks. This gives a finite lottery of \(2a\)-guess strategies
+by also cycling uniformly through the \(B\) entries. At least one
+entry across the players hits on every deal, giving mean total score
+at least
+\[
+                   \frac{1}{B\,2^{2a}(1/q+2^{-a})}.
+\]
+Under (i) this is at most \(p2^{-2a}\). Let \(a\) grow.
+

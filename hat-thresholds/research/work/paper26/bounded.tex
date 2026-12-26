@@ -1,0 +1,425 @@
+\section{The score dichotomy and bounded runs}\label{bd:section}
+
+We work with binary stacks indexed by $\omega$. A list of strategies
+on a team is a finite nonempty sequence of joint strategies, with
+repetitions allowed. Its mean score on a deal is the arithmetic mean
+of their scores on that deal. All logarithms without a subscript
+are natural.
+
+\begin{theorem}\label{bd:dichotomy}
+Exactly one of the following alternatives holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For all $h\ge2$ and $n\ge1$, every list of strategies for
+  $n$ players guessing $h$ bits has a deal of mean score at most
+  $n2^{-h}$. In particular,
+  \[
+                G_h(n)=\lfloor n2^{-h}\rfloor .
+  \]
+\item For every $h\ge2$ there is a finite constant $C_h$ such that
+  \[
+                n/2-C_h\le G_h(n)\le n/2
+                    \qquad(n\ge1).
+  \]
+\end{enumerate}
+\end{theorem}
+
+A strict gain in mean score at a single team size and guess length
+will imply \textup{(ii)} for every guess length. We first turn this
+gain into lists of monochromatic sets for arbitrary finite palettes.
+These lists give a way to play in pairs with bounded mean loss from
+one point per pair. The last step uses two teams of pairs. Each team
+can see the other team's entire table of losses and can modify its
+predictions to compensate for those losses. We use randomness only
+to construct finite lists and to count their entries. No probability
+measure on the space of deals is needed.
+
+\subsection{Lists of monochromatic sets}
+
+\begin{definition}\label{bd:lists}
+For integers $p\ge1$ and $h\ge2$, let $\mathcal C(p,h)$ denote
+the following assertion. There are constants $\gamma,A,B>0$ such
+that for every $q\ge2$ one can choose an integer
+$1\le L\le A(1+\log q)^B$ and a rule for $p$ boxes, each carrying
+a $q$-coloring of $\omega$. At each box the rule lists $L$ sets of
+$h$ distinct positions, using only the colorings at the other boxes.
+For every choice of the colorings, at least $\gamma L$ entries,
+counted over all the boxes, are monochromatic in their own box.
+Entries are counted with multiplicity.
+\end{definition}
+
+\begin{lemma}\label{bd:witness}
+Suppose a list of strategies for $p$ players guessing $k\ge2$ bits
+has mean score strictly greater than $p2^{-k}$ on every deal.
+Then $\mathcal C(p,2)$ holds.
+\end{lemma}
+
+\begin{proof}
+Write $b$ for the list length. Its mean scores belong to a finite
+set, so they are all at least $p2^{-k}+\eta$ for some $\eta>0$.
+Put $\epsilon=\eta/(2p)$. For a palette of size $q$ take
+\[
+           D=\left\lceil\frac{k\log(2q)+2}{2\epsilon^2}\right\rceil
+\]
+maps, with repetitions allowed, from the palette to $\mathbb F_2$
+with the following properties.
+At each color, each bit occurs with frequency at most $1/2+\epsilon$.
+At each ordered $k$-tuple of distinct colors, each binary word occurs
+with frequency at most $2^{-k}+\epsilon$. Indeed, for independent
+uniform maps the probability of failure of any single frequency
+bound is at most $\exp(-2D\epsilon^2)$ by Lemma~\ref{est:tails}.
+There are at most $2q+(2q)^k$ tests, so the probability of any
+failure is at most $2e^{-2}<1$.
+
+Fix the colorings. Independently at each box choose one of the $D$
+maps uniformly and apply it to the coloring to get a binary stack.
+Independently choose a uniform entry of the strategy list and play it
+on these stacks. Let $Z$ count the boxes at which the selected $k$
+positions include two of the same color. At a given box, condition
+on the strategy and all the other maps. The positions and the
+predictions at this box are now fixed. If their colors are distinct,
+the conditional success probability is at most $2^{-k}+\epsilon$.
+Otherwise it is at most $1/2+\epsilon$ by considering just the first
+prediction. Averaging in the other order, conditional on all the
+maps the expected total score is at least $p2^{-k}+\eta$. Hence
+\[
+ p2^{-k}+\eta
+ \le p(2^{-k}+\epsilon)+(1/2-2^{-k})\E Z .
+\]
+List all $\binom{k}{2}$ pairs of selected positions at each box for
+each of the $bD^p$ joint choices. These lists use only the other
+colorings. Each box counted by $Z$ contributes at least one
+monochromatic pair. Thus we may take
+\[
+      L=bD^p\binom{k}{2},\qquad
+      \gamma=\frac{\eta}{(1-2^{1-k})\binom{k}{2}} .
+\]
+\end{proof}
+
+\begin{lemma}\label{bd:doubling}
+If $\mathcal C(P,a)$ and $\mathcal C(p,2)$ hold, then so does
+$\mathcal C(pP,2a)$.
+\end{lemma}
+
+\begin{proof}
+Split the boxes into $p$ groups of $P$. Fix a partition of $\omega$
+into infinite sets indexed by $u\in\omega$, each with a fixed
+enumeration. In each group apply the first rule separately on every
+part, with parameters $L_1,\gamma_1$ for the palette of size $q$.
+
+For each group form a new coloring of the indices $u$. Its color
+at $u$ is a word with one coordinate for each box in the group and
+each of its $L_1$ entries on that part. Record the common color of
+the entry if it is monochromatic, and a special symbol otherwise.
+The new palette has size $q'=(q+1)^{PL_1}$. Apply the second rule
+to the $p$ new colorings, with parameters $L_2,\gamma_2$.
+
+For each pair $\{u,v\}$ assigned to a group, every box in it
+lists the unions of its corresponding entries on parts $u$ and $v$,
+one union per list index. The assigned pairs depend only on other
+groups, and the two sets to be united are determined by the other
+boxes of the same group. Each union has $2a$ positions. For every
+pair whose new colors agree, the two words coincide in particular
+on at least $\gamma_1 L_1$ coordinates carrying ordinary colors.
+These yield monochromatic unions. There are at least $\gamma_2 L_2$
+such pairs across the groups, so the new parameters are
+$L_1L_2$ and $\gamma_1\gamma_2$. The length bound follows from
+$\log q'=PL_1\log(q+1)$.
+\end{proof}
+
+Starting with Lemma~\ref{bd:witness}, repeated doubling gives sets of
+every power-of-two size at least two. Keeping the first $h$ positions
+of each set of size at least $h$ preserves monochromatic entries.
+Thus for each fixed $h\ge2$ we obtain $\mathcal C(p,h)$ for some
+finite $p$, which may have increased in the doubling steps.
+
+\subsection{Play in pairs}
+
+Fix $\mathcal C(p,h)$ with constant $\gamma$. Consider a team of
+$m$ pairs of players, called a side. Write $x_i,z_i$ for the two
+stacks in pair $i$ and $d_i=x_i+z_i$ for their sum over $\mathbb F_2$.
+Put
+\[
+        r=\lceil\log_2(m+1)\rceil,\qquad q=2^r ,
+\]
+and assign distinct nonzero vectors $a_i\in\mathbb F_2^r$ to the pairs.
+For any assignment of the pairs to $p$ numbered boxes, give box $B$
+the coloring
+\[
+                    C_B(t)=\sum_{i\in B}d_i(t)a_i .
+\]
+An empty box has constant color zero. Use the lists from
+$\mathcal C(p,h)$ for this palette, of common length $L=L(q)$.
+Both partners of every pair in $B$ can compute the entire list
+for $B$ from stacks outside $B$.
+
+For an entry $t_0<\cdots<t_{h-1}$ in that list put
+\[
+      s_j=C_B(t_0)+C_B(t_j)\qquad(1\le j<h).
+\]
+Call the entry good if all $s_j$ vanish, and bad otherwise. Each
+pair $i\in B$ computes
+\[
+ s_{j,-i}=\sum_{\ell\in B\setminus\{i\}}
+                \bigl(d_\ell(t_0)+d_\ell(t_j)\bigr)a_\ell ,
+\]
+and accepts the entry if $s_{j,-i}\in\{0,a_i\}$ for every $j$.
+Both partners make the same decision. The omitted summand belongs
+to $\{0,a_i\}$, so
+acceptance is equivalent to $s_j\in\{0,a_i\}$ for every $j$. Thus
+every pair accepts a good entry, and at most one pair in a box
+accepts any given bad entry, since a nonzero $s_j$ determines $a_i$.
+
+On acceptance write $s_{j,-i}=\beta_{i,j}a_i$ and put
+$\beta_{i,0}=0$. For a good entry,
+\[
+               \beta_{i,j}=d_i(t_0)+d_i(t_j).
+\]
+A partner using target $\xi\in\mathbb F_2$ predicts at $t_j$ the
+other partner's bit there plus $\xi+\beta_{i,j}$. For a good entry
+this partner scores exactly when $d_i(t_0)=\xi$. Opposite targets
+therefore give one point per pair, and equal targets give either
+two or zero.
+
+\begin{lemma}\label{bd:ordinary}
+For every sufficiently large $m$, there is a list of ordinary
+strategies on a side indexed by a binary vector space $V$ of order
+$N$. We can take $2pL\le N$ with $N$ bounded by a polynomial in
+$1+\log m$. Put $U=\lceil8p\log(16p)\rceil$. On every deal
+there are numbers $D_i(v)\in\{0,1\}$ such that pair $i$ scores
+at least $1-D_i(v)$ at index $v$ and
+\[
+     \frac1N\sum_{v\in V}D(v)\le U+\frac{8p^2}{\gamma},
+     \qquad D(v)=\sum_{i=1}^m D_i(v).
+\]
+The table $D$ is determined by the stacks of the side alone.
+\end{lemma}
+
+\begin{proof}
+Suppose $m\ge U$ and put $T=\lceil U\log_2(2m)\rceil$. Choose $T$
+assignments to the boxes such that for every set of $U$ pairs,
+at least half the assignments put at least $U/(2p)$ of these pairs
+in every box. To see existence, assign all pairs independently
+and uniformly in each of $T$ independent trials. For a fixed set
+of size $U$ the count in each box is binomial with mean $U/p$.
+By Lemma~\ref{est:tails} the probability that some box fails in
+one trial is at most $p\exp(-U/(8p))\le1/16$. The probability of at
+least $T/2$ failures is at most $2^T(1/16)^{T/2}=2^{-T}$. Summing
+over at most $m^U$ sets gives a bound strictly below one.
+
+For each pair there are $TL$ trials, ordered by assignment and then
+by list index in its box. Retain just those trials that it accepts.
+Take $N$ to be the least power of two at least $TL$. Since
+$T\ge U\ge 2p$, we have $N\ge 2pL$ as required.
+Identify $V=\mathbb F_2^{\log_2 N}$ with the integers from $0$
+to $N-1$ by binary expansion. At index $v$ a pair with $\ell>0$
+retained trials uses trial number $v\bmod\ell$ in its retained list,
+numbered from zero. Use opposite targets, in a fixed order of the
+partners. With an empty list both predict zeros at the first $h$
+positions. Set $D_i(v)=1$ if the list is empty or the selected
+trial is bad, and set it to zero otherwise. The pair can select its trial without
+knowing whether the trial is good.
+
+For pair $i$ let $g_i$ be the fraction of its $TL$ trials that are
+good, and $f_i$ the fraction that are bad and accepted. Since at
+most one pair per box accepts a bad entry at any list index,
+$\sum_i f_i\le p$. For any set $S$ of $U$ pairs, each assignment
+spreading $S$ as above contributes at least
+$(U/(2p))\gamma L$ good trials to $S$, counted over its pairs.
+Therefore
+\[
+                     \sum_{i\in S}g_i\ge\frac{\gamma U}{4p}.
+\]
+Fewer than $U$ pairs have $g_i<\gamma/(4p)$. At every other pair,
+each retained trial is used at most $\lceil N/\ell\rceil\le2N/\ell$
+times. The fraction of indices with $D_i(v)=1$ is thus at most
+$2f_i/(g_i+f_i)\le8pf_i/\gamma$. Summing proves the estimate.
+Finally $q\le2(m+1)$, so the length bound in
+Definition~\ref{bd:lists} gives the asserted growth of $N$.
+\end{proof}
+
+\subsection{Compensating for the losses on the other side}
+
+\begin{proposition}\label{bd:transfer}
+Suppose $\mathcal C(p,h)$ holds. With $U$ as in
+Lemma~\ref{bd:ordinary}, put
+\[
+                  c=\left\lceil U+8p^2/\gamma+1\right\rceil .
+\]
+Then $G_h(4m)\ge 2m-2pc$ for all sufficiently large $m$.
+\end{proposition}
+
+\begin{proof}
+Take two sides $P,Q$ of $m$ pairs each. Each side will supply an
+index for ordinary play on the other side. The mean bound does not
+control the loss at this particular index. We shall arrange that
+the side supplying the index also compensates for the loss there.
+
+Use the same $V,N$ as in Lemma~\ref{bd:ordinary} and assume
+\begin{equation}\label{bd:size}
+                        m\ge pcN^2(N-1).
+\end{equation}
+This holds for all sufficiently large $m$ by the growth bound on $N$.
+On each side fix a further partition into $p$ boxes, each with at
+least $cN^2(N-1)$ pairs. In each of these \emph{transfer boxes}
+assign a distinct pair to every tuple
+\[
+        (v,s,t,\lambda),\qquad v,s,t\in V,\quad s\ne t,\quad 1\le\lambda\le c .
+\]
+These roles fit by \eqref{bd:size}. The pair is called enabled at external index $v$ and at
+no other index, whether or not it will be used. It is
+available for the $\lambda$th unit transfer from
+$s$ to $t$. Give this pair direction $b_i=s+t\in V$ and give any
+unassigned pair direction zero. The vectors $a_i$ used for testing
+entries remain unchanged.
+
+\smallskip
+\noindent\emph{The index and table of a side.}
+Apply the same coloring and list rule to the transfer boxes on
+$P$. Call a box winning if it has a good entry. There is at least
+one such box since $\gamma L>0$. In a winning box $B$, let $t_0$
+be the first position of its first good entry, and define
+\[
+                       u_B=\sum_{i\in B}d_i(t_0)b_i\in V .
+\]
+Let $u_P$ be $u_B$ for the first winning box in the fixed box order.
+All players on $Q$ see the stacks needed to compute $u_P$.
+
+Each pair on $P$ can find the first entry it accepts in its own
+transfer box. Call the pair mistaken if this differs from the first
+good entry, using the same symbol for absence in both searches.
+A mistaken pair must accept a bad entry, since it accepts every
+good one. At most $pL$ pairs on $P$ are therefore mistaken.
+Write $D_P$ for the ordinary loss table on $P$. Let $E_P(v)$ count
+the mistaken pairs on $P$ enabled at $v$, and put
+\[
+                         F_P(v)=D_P(v)+2E_P(v).
+\]
+Each mistaken pair is enabled at most once, so
+\[
+        \frac1N\sum_{v\in V}F_P(v)
+          \le U+8p^2/\gamma+2pL/N\le c .
+\]
+Both $F_P$ and $u_P$ are functions of the stacks on $P$ alone.
+In particular the definition of $F_P$ uses ordinary play at every
+hypothetical index, before any changes to the predictions. Define
+$F_Q,u_Q$ in the same way.
+
+\smallskip
+\noindent\emph{Planning the transfers.}
+For any nonnegative integer table $F$ on $V$ of mean at most $c$,
+choose nonnegative integers $\pi_F(s,t)\le c$ for $s\ne t$ with
+net receipts
+\begin{equation}\label{bd:receipts}
+       g_F(u)=\sum_{s\ne u}\pi_F(s,u)-\sum_{t\ne u}\pi_F(u,t)
+                       \ \ge\ F(u)-c .
+\end{equation}
+Indeed each index with $F(s)<c$ can send up to $c-F(s)$ units
+and each with $F(t)>c$ needs $F(t)-c$. Total supply covers total
+demand. Allocate units in a fixed order and use copies
+$1,\ldots,\pi_F(s,t)$ for each transfer. On $P$ every transfer
+box uses this same plan for $F_Q$, with net receipts denoted by
+$g_Q$. On $Q$ use the plan for $F_P$.
+
+\smallskip
+\noindent\emph{The predictions.}
+On $P$ start with the ordinary strategy at index $u_Q$. A pair
+keeps those predictions unless it has a role $(v,s,t,\lambda)$ with
+$v=u_Q$, $\lambda\le\pi_{F_Q}(s,t)$, and has an accepted entry in its
+transfer box $B$. In that case, using the first entry it accepts,
+with positions $t_0,\ldots,t_{h-1}$, it computes
+\[
+                   y_i=\sum_{\ell\in B\setminus\{i\}}
+                                   d_\ell(t_0)b_\ell .
+\]
+If $y_i\notin\{s,t\}$, the ordinary predictions still stand.
+Otherwise both partners switch to this entry, using the same
+target $\xi$ determined by
+\[
+                         y_i+\xi b_i=t .
+\]
+There is a unique such bit since $b_i=s+t\ne0$. Use the coefficients
+$\beta_{i,j}$ of this accepted entry at positions $t_j$.
+Interchange $P,Q$ for the instructions on $Q$.
+
+All decisions of a pair up to the final use of its partner's bits
+are made from stacks outside the pair. In particular no player on
+$P$ has to know $u_P$, the winning boxes on $P$, or whether their
+own pair is mistaken. The two sides make their predictions
+simultaneously.
+
+\smallskip
+\noindent\emph{Accounting for the score.}
+In a winning box $B$ on $P$, assign each pair with role
+$(u_Q,s,t,\lambda)$, $\lambda\le\pi_{F_Q}(s,t)$, the ideal change
+\[
+                \Delta_i=\mathbf 1_{\{u_B=t\}}-
+                         \mathbf 1_{\{u_B=s\}} .
+\]
+This assignment includes mistaken pairs. Set $\Delta_i=0$ for
+every other pair, including all pairs in losing boxes.
+For a pair assigned such a role in a winning box, if its first
+accepted entry is the first good entry, then
+$u_B=y_i+d_i(t_0)b_i$. Its test on $y_i$ is
+therefore equivalent to $u_B\in\{s,t\}$. At $u_B=t$ both partners
+score and at $u_B=s$ neither scores. At every other value they retain
+their ordinary predictions. In a losing box a pair that is correct
+about the absence of a good entry retains its ordinary predictions.
+
+Thus, except possibly for enabled mistaken pairs, pair $i$ scores at
+least $1-D_i(u_Q)+\Delta_i$. This expression is at most two even for
+an enabled mistaken pair, so the charge of two in $F_P(u_Q)$ covers
+every discrepancy, including a missed gain or a spurious switch.
+Each winning box has one assigned pair for every unit of the plan at
+the actual external index. Hence its ideal changes sum to $g_Q(u_B)$.
+Writing $S_P$ for the actual score on $P$, we get
+\begin{align*}
+ S_P &\ge m-F_P(u_Q)+\sum_{B\text{ winning on }P}g_Q(u_B)\\
+     &\ge m-F_P(u_Q)+F_Q(u_P)-pc .
+\end{align*}
+Indeed, \eqref{bd:receipts} gives at least $F_Q(u_P)-c$ from
+the first winning box and at least $-c$ from each of the others.
+The other side gives
+\[
+                 S_Q\ge m-F_Q(u_P)+F_P(u_Q)-pc .
+\]
+The two tables cancel at their actual arguments, proving the
+proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bd:dichotomy}]
+If no list has a strict gain on every deal, applying this fact to
+one strategy at a time and using the disjoint-team lower bound gives
+\textup{(i)}. Otherwise Lemmas~\ref{bd:witness} and~\ref{bd:doubling}
+give $\mathcal C(p,h)$ for a suitable $p$ at each fixed $h\ge2$.
+Choose $m_0$ so Proposition~\ref{bd:transfer} applies for all
+$m\ge m_0$. For $n=4m+j$, $0\le j\le3$, ignore the last $j$ players
+when $m\ge m_0$ and use the trivial lower bound zero otherwise.
+This gives \textup{(ii)} with $C_h=\max\{2m_0,2pc+3/2\}$, using
+complementary averaging for the upper bound. The alternatives are
+incompatible already for $h=2$ and sufficiently large $n$.
+\end{proof}
+
+\begin{corollary}\label{bd:runs}
+For each fixed $h\ge1$ the lengths of runs of consecutive least
+thresholds are bounded. More precisely, if
+\[
+                 M_h(w+j)=n+j\qquad(0\le j\le R),\qquad w\ge1 ,
+\]
+then $R=0$ for $h=1$ or in alternative \textup{(i)}, and
+$R\le 2C_h-1$ for $h\ge2$ in alternative \textup{(ii)}.
+\end{corollary}
+
+\begin{proof}
+For $h=1$ the elementary bounds give $M_1(w)=2w$.
+In \textup{(i)} we have $M_h(w)=2^h w$. In \textup{(ii)} minimality
+at the start of the run and the score bound at its end give
+\[
+       (n-1)/2-C_h\le G_h(n-1)\le w-1,\qquad
+       w+R\le G_h(n+R)\le(n+R)/2 .
+\]
+Consequently $R\le n-2w\le 2C_h-1$.
+\end{proof}
+
+The bound is uniform over starting thresholds within a fixed model.
+In the second alternative its construction uses one witness to a
+strict gain, which can vary with the model.

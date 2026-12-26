@@ -1,0 +1,425 @@
+% Requires b0_sparse, k2_b1_select, b1_octets, run_coding_join.
+\section{Combining the two matching estimates}
+\label{sec:b0-bridge}
+
+We give the final switch for large $b_0$. It starts
+after the sparse support change of
+Theorem~\ref{thm:b0-sparse}. Its probability is very
+small on the first lines and then increases exponentially
+with the apparent count of zero-private matches. Raising
+the threshold with the number of missing labels ensures
+that a costly change at singleton seats occurs only after
+a compensating gain at the zero-private seats or a large missing-label margin.
+
+Use the notation of Lemma~\ref{lem:matching-label-batches}
+and write $Q$ for the target. We use
+\[
+ \frac f2+\frac s4\ge Q+\frac{h+c}{4}-O(1),\qquad
+ l=b+2h,\qquad e=2b_0+b_1+c .
+\]
+Take the constant $\nu$ of the matching estimate and
+choose the error parameter $\epsilon$ in its private
+parts estimate as small as needed below. In particular
+we may require $2\epsilon<10^{-5}\nu$.
+Fix $\sigma=1/64$. For the four-color requirement of
+Lemma~\ref{lem:matching-label-batches} take the XOR of
+the colorings from Lemma~\ref{lem:b1-octets}, one on
+the intersection of each label interval with $V(R)$.
+Evaluate each at the corresponding restriction of the
+apparent missing set. Indeed, at a true singleton the
+other intervals contribute just a common translation.
+The set $V(R)$ consists of the missing and singleton
+labels. Every other label occurs on a retained actor
+in the record, since a nonprivate label on a singleton
+actor is covered by a match.
+
+\paragraph{The old actions.}
+Use the sparse support change only on the small side,
+on lines $l_v\le C-1$, with $\eta\le1/16$. Its thresholds
+are given below. Then use the matching transition of
+Lemma~\ref{lem:matching-label-batches}, leaving those
+lines untouched. At $l=C-1$ any sparse support change
+on $F$ is already included in the external aggregate.
+No change in support is made on $F$ at $l=C$.
+Give the support guess at $B_0$ zero credit in this
+matching transition. No positive credited action in
+that transition is thereby overwritten on a matched seat.
+
+Write $Y_i$ for the old credits of actors with $i$
+private labels and $Y=\sum_iY_i$. Use whichever lower
+bounds for these credits the old rule specifies on the
+deal. The following estimates summarize the inputs
+to this section.
+\begin{enumerate}
+\item For $l\ge C-1$ with $b_0\le\nu d$, the matching
+transition and its separate singleton estimate give
+\[
+ \begin{split}
+ Y&\ge Q+\Omega((\log d)^3),\\
+ Y_1+Y_2&\ge s/4-c/8-2\epsilon d-o(d).
+ \end{split}                                                    \tag{B1}
+\]
+At $l=C-1,C$ use the external aggregate
+$f/2-c/16-O(1)$ on $F$, less the indicated debit $E_0$
+for ordinary substitutions. Everywhere else in this
+range the old credits have polynomially many possible
+patterns on a graph.
+\item For $l\le C-2$ with $b_0\ge\nu d/4-O(1)$ the
+matching is linear in size. At $l=C-2$ a single
+label interval may use the ordinary colors in place
+of the small rule. Retain the interval convention for
+the movable pools. At $l<C-2$ no survivor is changed
+by the matching transition. Before any sparse support
+changes on $S$, the old credits satisfy
+\[
+ \begin{split}
+ Y_0&\ge f/2-c/16-O(1)
+       +\mathbf1_{\{b_0\ge T_h+8k\}}\,\nu d^{2/3}/16,\\
+ Y_1+Y_2&\ge s/4-(1/4-\sigma)h-O(1).
+ \end{split}                                                    \tag{B2}
+\]
+Here we do count the support credits at $B_0$.
+The first estimate follows from the sparse theorem.
+For the second, use ordinary or packet balance on the
+remaining singleton labels and the octet estimate
+on the interval. The removed interval has bounded
+nomination discrepancy by the same argument as for a
+whole block, with at most two extra cuts in the
+consecutive pairs or quartets. The grant pairing can
+be taken separately on the remaining labels. The
+bounded-discard preferred rule cannot apply on these
+graphs. No supplemental gains are needed for (B2).
+\end{enumerate}
+In (B2) the pre-change credits on $S$ are used for
+comparison only. We will debit the number of support
+changes there explicitly. On any smaller graph where
+neither switch intervenes we retain all guarantees of
+the original rule. In particular, at the first support
+threshold when no further change occurs the only loss
+on $F$ is the $c/16+O(1)$ already included in (B2).
+More explicitly, take the fixed allowance $1024$ of
+Theorem~\ref{thm:b0-sparse} together with the absolute
+octet and endpoint costs before choosing the low
+cutoffs. In the low margin calculation use $3c/16$
+in place of $c/4$. The remaining $h$ coefficient is
+still at least $1/64$. Thus the low missing and excess
+cutoffs can first pay these fixed costs. Take the
+designation tilt sufficiently large to pay them also
+on a favored large-discard program, retaining the
+required demotion margin. The repetition cutoff can
+then be enlarged to cover unfavorable tilts outside
+support. On supported programs with bounded repetition
+count include the fixed loss in the supplementary
+budget. No support intervention occurs at any
+bounded-discard program for large $d$.
+
+\paragraph{Fixed resources and chunks.}
+Take a fixed $H_0$ strictly above all cutoffs for
+editable resources, packet exceptions, preferred and
+designated tables, allowing an extra two levels.
+At larger missing counts only basal grants are needed.
+In each such program take a single fair sign giving
+alternating grants on the list of winning singleton
+nominations in label order. Use independent signs
+for distinct programs. This still gives complementary
+pairs, including on every consecutive subinterval
+up to an endpoint error.
+
+Here is why this slight change of the basal law
+respects the private sign calculation. The winners of
+a fixed program are at distinct labels. Their addresses
+at their respective labels reconstruct that program.
+Use for its common sign the product of independent
+fresh private signs, one at each participating label.
+At a label, distinct grant addresses therefore still
+use independent fair bits. Conditional on the other
+private rows each queried grant is a fresh linear
+sign of the querying row with a fixed multiplier.
+A label observing a resource is outside all the
+participating labels of that resource. Thus neither
+the centering nor the degree estimates change.
+No editable resource uses this convention. In the
+large-count range there are only four possible
+singleton credit vectors on a graph before the
+interval action, given by the winning parity and
+the initial alternating sign. The interval action
+adds at most four choices of checksum.
+
+At bounded counts use an integer $K$ divisible by
+the cluster size. Subdivide each label interval into
+consecutive chunks of at most $K$ labels, without
+splitting a cluster. We may take the public interval
+boundaries between clusters. There are $O(d/K+1)$
+chunks with the coefficient of $d/K$ absolute and
+the endpoint constant allowed to depend on the fixed
+number of intervals. Within a program pair the
+winning nominations in chunk order, separately on
+the movable and remaining lists. Use the heavy-resource
+bound on changes in a chunk with constant $\theta>0$.
+Thus in a chunk with $w$ nominal winners the number
+of old grants is at most
+\[
+                        w/2+\theta K+O(1).
+\]
+Indeed only the end pairs can be split in each list,
+and the editable flags in this program belong to
+one bucket. The additive constant is independent
+of $K,\theta$. The bound allows the usual bounded
+edits and one possible designation elsewhere.
+
+\paragraph{Choice of a common index.}
+Partition the actors into consecutive physical blocks
+of size $K$, with a short last block allowed. On a line
+with apparent missing set $N_0$, $j=|N_0|$, compute the
+greedy matching on inserting a blank at the actor.
+Start $J$ with its physical block. If $j\le H_0$ and
+$l_v\le C$, append every block meeting an apparent
+singleton whose label lies in a chunk met by $N_0$.
+Consequently
+\[
+                         |J|\le k'=K(1+H_0K).
+\]
+At a true singleton in this range, the actual missing
+set $U$ gives $N_0=U\cup\{i\}$ where $i$ is its own
+label. Its original physical block makes up for the
+possible loss of that block upon deletion. Thus $J$
+is exactly the union of the blocks meeting singleton
+labels in chunks met by $U\cup\{i\}$. All singleton
+actors in one label chunk have the same $J$.
+
+At $F$ in this range one sees $N_0=U$. The added
+blocks are common except when deleting an actor on
+a doubleton promotes the other actor to a singleton
+in a chunk met by $U$. This costs at most $2H_0K$
+exceptional seats. All remaining $F$ actors in a
+physical block have the same $J$. These assertions
+use that the apparent value of $l_v$ is constant on
+each of $F$ and $S$ separately.
+
+\paragraph{The last switch.}
+Fix a small constant $\omega>0$, say
+$\omega=10^{-6}\nu$. First take $\theta$ sufficiently
+small, then $K$ sufficiently large, and then a fixed
+$\delta>0$ sufficiently small that
+$e^{8k'\delta}-1\le\omega$. Put
+\[
+ \begin{aligned}
+ W_*&=10\log d/\delta,&
+ T_j&=\min\{\nu d/2,\nu d/4+jW_*\},\\
+ D&=16(k+k'),&
+ q_j(x)&=
+ \begin{cases}
+ 0,&x<T_j+D,\\
+ \min\{1,d^{-4}\exp(\delta(x-T_j-D))\},&x\ge T_j+D .
+ \end{cases}
+ \end{aligned}
+\]
+Here $k$ is the group bound in the support theorem,
+where $T_j$ are the thresholds just chosen. All
+choices depending on fixed parameters precede the
+choice of sufficiently large $d$.
+
+Take a fresh rule of Lemma~\ref{lem:private-parts}
+with tests for the zero-private and one-private
+actors separately, and error parameter at most
+$\omega$. Write $Z_0,Z_1$ for its two credit sums.
+For all sufficiently large $d$,
+\[
+          Z_0\ge (f+b_0)/2-3\omega d,\qquad
+          Z_1\ge (s+b_1)/4-3\omega d .
+                                                        \tag{B3}
+\]
+Use this rule with probability $q_j(\bar b_0)$,
+where $\bar b_0$ is computed with the entire $J$
+blanked. Otherwise keep the old action. This last
+switch has priority over all earlier instructions.
+Use independent choices on different indices
+\[
+           (j,J,\text{graph with all of }J\text{ blanked}),
+\]
+retaining only visible label bits on the blanked
+graph. The operation is legal on the line and every
+other guess is still calculated on the original list.
+We next fix all switches deterministically.
+
+\paragraph{Rounding and the old aggregate credits.}
+At a fixed graph write
+\[
+    \alpha=q_h(b_0),\qquad \beta=q_{h+1}(b_0),\qquad
+    \beta_2=q_{h+2}(b_0),\qquad
+    R_\alpha=\log d+\sqrt{(1+\alpha d)\log d}.
+\]
+Then $0\le\beta_2\le\beta\le\alpha$. For actors with
+$i$ private labels the switch probability differs
+from $q_{h+i}(b_0)$ by at most
+\[
+                  \omega q_{h+i}(b_0)+2d^{-4}.
+                                                        \tag{B4}
+\]
+Indeed $|\bar b_0-b_0|\le8k'$ by the stability
+calculation, and crossing the initial discontinuity
+costs at most $e^{8k'\delta}d^{-4}$.
+
+For any fixed nonnegative, bounded test weights in
+one privacy class, the switched sum differs from
+$q_{h+i}(b_0)$ times their total by at most
+$\omega q_{h+i}(b_0)$ times their total plus
+$O_K(R_\alpha)$. Group the variables by switch index.
+They are independent in groups, uniformly bounded in
+terms of $K$ and the test bound, and have total
+variance $O_K(1+\alpha d)$. Now apply (B4) and
+Bernstein's inequality. The exceptional probability
+can be made smaller than any fixed inverse polynomial.
+An index occurs on only polynomially many graphs by
+filling at most $k'$ tags and their label bits.
+Consequently polynomially many tests per graph hold
+simultaneously by the symmetric local lemma.
+
+Use the tests for the new credits in (B3) and for
+every polynomial family of old credits. For the old
+aggregates we detail how to use the tests without
+enumerating gate and sign patterns.
+\begin{enumerate}
+\item For bounded-count old singleton credits on
+the small side, let $s_I$ count singleton labels in
+a chunk $I$ outside the possible ordinary interval.
+The number of winning nominations in this chunk is
+at most $s_I/2+O(1)$. Ordinary alternation gives this
+immediately, including a bounded error for the moved
+pivot mates. Genuine packet replacements cancel in
+pairs. For the false packet, count the same consecutive
+pairs or quartets as in the packet proof, allowing
+at most two additional groups at the endpoints. The
+costs at other missing labels and tournament block
+boundaries are bounded independently of $K$.
+A chunk therefore loses at most
+$s_I/4+\theta K+O(1)$ old credits if switched.
+Apply the weight test by charging this upper bound
+to one representing seat of each nonempty chunk.
+On the ordinary interval test its actual raw credits
+for the four possible checksums. The sum of the
+chunk bounds is at most the old credit there,
+on the complementary intervals taken together,
+plus $O(\theta d+d/K+1)$. This last comparison uses
+the basal lower estimate on the union of the
+complementary intervals, with $O(1)$ lost to edits
+or split endpoint pairs. In particular a bounded
+quota shortfall suffices even if individual flags
+were extensively reassigned.
+\item For $F$ on the small side use the two
+ordinary parity patterns, and the two patterns
+for a possible designated cutoff, all computed on
+the graph. Their totals are at most $f/2+O(1)$.
+When the false packet applies, use instead the
+physical block bound $f_I/2+O(1)$, with $f_I$ the
+number of $F$ seats there. The packet proof has
+only boundedly many fixed cuts, and a physical
+block adds at most two ends. Residual doubletons
+are bounded in number in this case. As before test
+one representing seat per block and allow
+$O_K(1)$ in total for exceptional positions and
+their interrupted groups. Thus the switched old
+credit is at most
+\[
+           (1+\omega)\alpha(f/2+O(d/K+1))
+                         +O_K(R_\alpha)
+\]
+before support changes. Test also the indicator of
+all support changes, of total $O(d^{2/3})$. This
+charges at most $\alpha O(d^{2/3})+O_K(R_\alpha)$
+extra, including the support gains at $B_0$ when
+they are counted.
+\item At $l=C$ only, take the preceding $F$ estimate
+on the hypothetical original actions before the
+$E_0$ ordinary substitutions. Debit only substitutions
+not removed by the last switch. A separate test of
+their indicator gives at most
+\[
+             (1-\alpha)E_0+\omega\alpha E_0+O_K(R_\alpha)
+\]
+in that debit. This permits use of precisely the old
+aggregate less $E_0$, scaled by $1-\alpha$.
+\end{enumerate}
+All these tests are specified from the graph, the
+previously fixed finite rules and the indicated
+polynomially many patterns. There is no union bound
+over old editable flags or packet signs.
+
+\paragraph{The combined score.}
+Let $D_S$ count sparse support changes on singleton
+actors in (B2), and set it to zero in (B1). Summing
+the comparisons gives the following lower bound
+whenever the old estimates apply and $b_0\ge\nu d/4-O(1)$:
+\[
+\begin{split}
+ &(1-\alpha)Y+(\alpha-\beta)(Y_1+Y_2)+
+               \alpha Z_0+\beta Z_1\\
+ &\hspace{12mm}
+  -\alpha(c/16+\nu d/100)
+                    -O_K(R_\alpha)-D_S .
+\end{split}                                                     \tag{B5}
+\]
+Indeed the retained fractions are $1-\alpha$ on
+zero-private actors and at least $1-\beta$ elsewhere.
+The $c/16$ allows for replacing $f/2$ in the upper
+bound on the erased $F$ credits by the guaranteed
+aggregate. Any support gain counted in that aggregate
+is nonnegative. The extra term $\nu d/100$ covers
+$O(\theta d+d/K+1)+O(d^{2/3})$ and the probability
+errors from (B4). To be explicit, choose $\theta$
+small and $K$ large so the two chunk and block
+errors together are below $\nu d/400$ for large $d$.
+All the tests in any one comparison have combined
+total weight at most $20d$ for large $d$, counting
+old, new and extra indicator tests. Thus the
+probability errors use at most $20\omega\alpha d$,
+apart from the rounding term. The constants in
+$O_K(R_\alpha)$ are allowed to increase after
+choosing these parameters.
+
+In both ranges we have
+\[
+  Y_1+Y_2\ge s/4-3c/16-(1/4-\sigma)h
+                     -2\epsilon d-o(d).
+\]
+Using this and (B3) in (B5) shows that the surplus
+over $Q$ is at least
+\[
+  (1-\alpha)(Y-Q)+\alpha\sigma h+
+          \frac{\nu}{16}\alpha d-O_K(R_\alpha)-D_S .
+                                                        \tag{B6}
+\]
+Here the $c/4$ pays $3c/16+c/16$, and
+$b_0/2\ge\nu d/8-O(1)$ pays the linear errors with
+the stated margin. We have discarded the nonnegative
+$\beta b_1/4$.
+
+For $b_0>\nu d$ the switch is identically on and
+(B3) suffices by itself. If $b_0<\nu d/4-8k'$,
+neither support nor the last switch changes an action.
+For the remaining graphs in (B1), (B6) proves the
+claim. Indeed $R_\alpha$ costs at most an arbitrarily
+small fixed multiple of $\alpha d$ plus $O_K(\log d)$
+and the old surplus is $\Omega((\log d)^3)$.
+
+Consider now (B2). If the last switch has positive
+probability anywhere, then $b_0\ge T_h+8k$ by its
+offset $D$ and the monotonicity of $T_j$. Thus
+\[
+         Y-Q\ge \nu d^{2/3}/16+\sigma h-O(1).
+\]
+If there is no such probability and no singleton
+support change, only the first sparse loss on $F$
+needs the specified small-rule allowance. Finally
+$D_S\le4d^{2/3}$, and if $D_S>0$ then
+\[
+                  b_0\ge T_{h+1}-8k .
+\]
+If $T_{h+1}-T_h=W_*$, this forces $\alpha=1$ for
+large $d$, so (B6) pays the whole loss. Otherwise
+$h\ge\nu d/(4W_*)-1\gg d^{2/3}$. The combined
+$\sigma h$ terms then pay the loss in (B6), or
+directly in (B2) if no last switch is possible.
+This proves the asserted combination, including
+the range of arbitrarily many missing labels.
+

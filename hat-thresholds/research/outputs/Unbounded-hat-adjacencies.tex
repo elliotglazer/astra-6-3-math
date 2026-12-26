@@ -1,0 +1,2241 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Unbounded runs of consecutive thresholds},pdfsubject={A relative consistency argument for binary stacks on the natural numbers}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Unbounded runs of consecutive thresholds}
+\fancyhead[R]{\small\sffamily\color{quiet}Working note\quad 23 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\Good}{\mathsf{Good}}
+\newcommand{\Win}{\mathsf{Win}}
+\newcommand{\img}{\mathbin{''}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\score}{\operatorname{score}}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\coll}{\mathsf C}
+\newcommand{\ot}[2]{\vec{#1}_{-#2}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Cp}{\mathcal C}
+\newcommand{\om}{\omega}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\htop}{\mathsf{H}}
+\newcommand{\LP}{\mathsf L}
+\newcommand{\XP}{\mathsf E}
+\newcommand{\Masks}{\mathcal A}
+\newcommand{\BA}{\mathbb B}
+\newcommand{\Coh}{\mathbb C}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Ht}{\{0,1\}^{\omega}}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\lev}{\operatorname{lev}}
+\newcommand{\cyl}{\operatorname{cyl}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Mm}{\mathcal M}
+\newcommand{\Hm}{\mathscr H}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Qp}{\mathcal Q}
+\newcommand{\Bx}{\mathcal B}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\supps}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lab}{\operatorname{lab}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\tagg}{\operatorname{tag}}
+\newcommand{\base}{\operatorname{base}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH NOTE\hfill 23 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Unbounded runs of consecutive thresholds\par}
+\vspace{6pt}
+\noindent{\large\color{quiet}One model for all finite lengths, beginning at the first win\par}
+\medskip
+
+Each player wears a binary stack on \(\omega\), sees all the other
+stacks, and simultaneously predicts the bits at \(K\) distinct
+positions of their own choosing on their own stack. One completely
+correct prediction earns one point. Strategies are arbitrary functions.
+Write \(M(K,j)\) for the least number of players needed to guarantee
+at least \(j\) points on every deal.
+
+\begin{theorem}\label{thm:main}
+There is a ccc forcing over ZFC giving a single model in which
+for every \(r\ge1\) there exist finite \(n_r,K_r\) satisfying
+\[
+             \boxed{\quad M(K_r,j+1)=n_r+j\quad(0\le j\le r).\quad}
+\]
+We can take \(n_r=2^{2r+35}(r+1)^5+2\).
+For each \(r\) we may even require the same conclusion
+simultaneously on an arbitrarily long prescribed finite
+interval of guess counts starting at \(K_r\).
+\end{theorem}
+
+For example, at \(r=3\) four consecutive team sizes have
+optimal scores \(1,2,3,4\), all at the same guess count.
+For one explicit simultaneous choice start with \(K_0=0\)
+and take
+\[
+          K_r=2^{r+33}(r+1)^4(K_{r-1}+1)^{n_r-2}.
+\]
+Section 14 gives a smaller explicit choice. Neither bound
+is intended to be sharp. The extension can have continuum
+\(\aleph_{\omega+1}\), the smallest possible for unbounded
+runs in one model.
+
+\checkpt{The endpoints}
+Put \(m=r+1\), \(d=n_r-2\). We force a strategy for
+\(d+m+1\) players guaranteeing \(m\) points, while ruling out
+even one guaranteed point on \(d+1\) players. Fixing the stack
+of a deleted player costs at most one point. Deleting \(m-j\)
+players gives the upper bound at \(j\). A team of \(d+j\)
+guaranteeing \(j\) would yield one point on \(d+1\) by deleting
+\(j-1\) players. This proves the matching lower bound.
+
+\checkpt{Two difficulties}
+In the large team freeze \(m\) stacks in all \(2^m\) orientations
+obtained by complementing or retaining each. Each frozen player
+scores on at most half of these deals. So \(d+1\) players have
+a finite list of strategies averaging at least \(m/2\) on every
+deal. Sections 1--3 construct finite masks to distinguish a
+single strategy from such a list. Sections 4--6 set up the forcing.
+
+The other difficulty is that the strategies for short runs
+must coexist with the obstructions for longer ones.
+Sections 7--9 give a probability lemma controlling the information
+used by earlier strategies. Sections 10--12 apply it to finish
+the proof. Section 13 gives bounds on the parameters and the continuum.
+Only finite exponents in the Erd\H{o}s--Rado theorem are used,
+even for the simultaneous result.
+\newpage
+
+\section{A finite system of choices}\label{sec:finite}
+
+All sets in the next three sections are finite. We give the details
+because the directions of dependence will matter in the forcing.
+Write \([b]=\{1,\ldots,b\}\). Fix \(m\ge2\), and put
+\[
+  r=m-1,\quad A=2m,\quad d=2^{2r+35}m^5,\quad
+  c=2^{14}m^2,\quad \gamma=2^{-r-1}.
+\]
+The \(d\) members of \(I=[d]\) are labels. The \(N=d+m\)
+seats used in the construction are distinct from the labels.
+
+\subsection{Pools, signs and marked subsets}
+
+Give the \(N\) seats independent uniform colors modulo four,
+and choose an independent uniform residue \(R\) modulo four.
+Leave an \((A-1)\)-set unmarked when its color sum is \(R\)
+and each color occurs fewer than \(m\) times. Mark it otherwise.
+Every \(A\)-set has at least \(m\) single deletions giving
+marked sets. Indeed any unmarked deletion removes a seat whose
+color is the total sum minus \(R\), and then the original set
+has at most \(m\) seats of that color.
+
+For a fixed \((A-1)\)-set the probability of being unmarked is
+at least \(3/32\). For each color the probability of a majority
+is at most \(5/32\), its value for three seats. To see that it
+decreases, add two new trials of probability \(1/4\) to
+\(2m-1\) trials. A majority is gained from \(m-1\) successes
+with probability \(1/16\), and lost from \(m\) with probability
+\(9/16\). The mass at \(m-1\) is three times that at \(m\).
+Use a union bound over the four colors, then the independent \(R\).
+
+Use the missing sets and the addresses
+\[
+ \Mm=\{M\subset I: |M|\le r\},\qquad
+ \Y=\{0,1\}^8,\qquad g=|\Mm|.
+\]
+Write \(T_M=I\setminus M\). Choose a tournament on \(I\).
+Its arrows define the pools
+\[
+        V_M=\{i\in T_M: i\longrightarrow j\text{ for every }j\in M\}.
+\]
+We can ensure \(|V_M|\ge\gamma d\) for every \(M\in\Mm\).
+In a random tournament the size is binomial with mean
+\((d-|M|)2^{-|M|}\ge(3/2)\gamma d\), so the probability of
+failure is at most \(\exp(-\gamma d/12)\) per pool. Use
+\(g\le(2d)^r,\ \log_2(2d)\le22m\) and the union bound.
+
+For each \(U\subset I\) with \(|U|\le m\), choose a bit
+\(\chi(U)\) and a marking as above. Write \(D_U(B)=1\)
+for a mark on \(B\). The choices are fixed below.
+
+\subsection{States and weighted requests}
+
+A state at \(M\) is a set \(C_M\subseteq V_M\) of \(c\) active
+labels and one forbidden address \(b_{M,i}\in\Y\) for each
+\(i\in C_M\). A request \((M,y)\) with \(y\in\Y\) from \(i\)
+is allowed if \(i\in V_M\), and it succeeds just when
+\[
+                  i\in C_M\quad\text{and}\quad y\ne b_{M,i}.
+\]
+Call a state heavy if some address occurs at least \(c/64\)
+times among its forbidden addresses.
+
+We require the following test at every \(M\in\Mm\), bit \(p\)
+and \((A-1)\)-set \(B\) of seats.
+\begin{equation}\label{eq:mark}
+ \#\{i\in C_M:\chi(M\cup\{i\})=p,\ D_{M\cup\{i\}}(B)=0\}
+      \ge c/48 .
+\end{equation}
+A vector of states is \emph{admissible} if these tests hold
+and, for each \(M\in\Mm\), at most \(c/256\) members \(i\)
+of \(C_M\) have \(M\cup\{i\}\in\Mm\) with a heavy state there.
+We will use
+\begin{equation}\label{eq:constants}
+              c/48-c/256-5A-5-m>c/64 .
+\end{equation}
+
+Choose the bits and markings so that on sampling the \(C_M\)
+independently and uniformly the probability of any failed test
+in \eqref{eq:mark} is below \(1/16\). Indeed take independent
+fair bits and independent markings for distinct sets. For fixed
+active sets, each test count is binomial with mean at least
+\(3c/64\), using distinct sets \(M\cup\{i\}\).
+The multiplicative lower tail gives failure probability at most
+\(\exp(-c/320)\). There are at most \(2g N^{2m-1}\) tests and
+\(\log(32gN^{2m-1})<c/320\), using \(\log_2(2d)\le22m\).
+Average over the choices to fix them as claimed. Put
+\[
+  \eta=\frac1{8|\Y|}=2^{-11},\qquad t_0=4c/\gamma,\qquad
+  \pi=\frac{1}{2(1+gc|\Y|)^{t_0}}.
+\]
+
+\begin{lemma}[Defeating requests]\label{lem:request}
+Call the requests with the same \(M\) a group.
+Each label \(i\) assigns nonnegative weights of total at most
+one to its allowed requests as a function of the states at
+all \(U\) containing \(i\). Sample the states independently
+and uniformly. With probability at least \(\pi\) the vector
+is admissible and each label either has a failing request
+of weight at least \(\eta\), or has total weight less than
+\(1/2\) on groups in which it is active.
+\end{lemma}
+\begin{proof}
+At each label with a group \(M\) of weight at least \(1/8\),
+designate one such group by a fixed rule and a most frequent
+address there, using a fixed tie rule. This request has weight at least \(\eta\).
+Other labels designate nothing. Call a successful designated
+request an error. Write \(p_0=c/(\gamma d)\).
+The expected number of errors is at most \(dp_0=c/\gamma\),
+since a label sees none of the states where it can request.
+Here \(dp_0^2=1/(32m)\).
+
+At all initial errors simultaneously change just the forbidden
+address for the requesting label in that state, making it
+equal to the designated address. Leave all active sets unchanged.
+Now every initial designation would fail if kept. A label \(j\)
+is affected if some edited \(M\) contains \(j\). The expected
+number affected is at most \(rdp_0\).
+The event that \(j\) is affected and its entire final view
+are determined without using any initial state at a \(U\)
+with \(j\in V_U\). Indeed, to edit an \(M\) containing \(j\)
+we use only its state and the designations of \(i\in V_M\).
+Such an \(i\) satisfies \(i\to j\), so no \(U\) containing
+\(i\) can have \(j\in V_U\), since that would require
+\(j\to i\).
+
+Consequently the probability of any successful final designation
+is at most \(rdp_0^2\). Only affected labels need be tested,
+and given the information just described the probability of
+activity in their selected group is at most \(p_0\).
+For a label with no final designation let \(a_M<1/8\) be
+its final weights by group. Conditional on the same information,
+the eligible activity indicators \(X_M\) are independent with
+means at most \(p_0\). Write \(W=\sum_M a_M X_M\).
+If \(W\ge1/2\), then
+\[
+         \sum_{M\ne U} a_M a_U X_M X_U
+             \ge W^2-W/8\ge 3/16 .
+\]
+The expected left side is at most \(p_0^2\). Thus except
+with probability at most \((r+6)dp_0^2<1/8\), every label
+after the edits either has a failing designation or has active
+weight less than \(1/2\).
+
+\checkpt{Controlling the heavy states}
+By Markov's inequality the number of edits exceeds \(t_0\)
+with probability at most \(1/4\). Before the edits all address
+multiplicities are at most \(c/128\) except with probability
+below \(1/64\). Indeed the mean per address is \(c/256\), and
+\(256g\exp(-c/768)<1/64\) by the binomial upper tail and
+the same bound on \(d\). When both bounds hold the total
+number of heavy states after editing is at most
+\[
+                         128t_0/c=2^{r+10}.
+\]
+
+For fixed \(M\), form \(H_M\) of all \(i\in V_M\) with
+\(M\cup\{i\}\in\Mm\) heavy after the edits.
+Crucially \(H_M\) is independent of the initial state at \(M\).
+Every editor at \(M\cup\{i\}\) lies outside \(M\), so sees
+no state at \(M\). We bound the joint event that
+\(|H_M|\le 2^{r+10}\) and \(|C_M\cap H_M|>c/256\).
+Conditional on any such small \(H_M\), the probability bound is
+\[
+ \binom{c}{c/256}
+       \left(\frac{2^{r+10}}{\gamma d}\right)^{c/256}
+ \le \left(256e\,2^{-24}m^{-5}\right)^{c/256}.
+\]
+This follows by testing specified places in a sample without
+replacement. The sum over \(g\) groups is below \(1/64\).
+We have not conditioned on the total number of edits here.
+
+Together with the original test bound and the request estimate,
+the exceptional probabilities sum to less than \(1/2\).
+At least half the inputs therefore give an admissible output
+with the required weights and at most \(t_0\) edits.
+Each output has at most \((1+gc|\Y|)^{t_0}\) such preimages.
+List the edited entries with their original addresses, padding
+with blanks. All input vectors have equal probability.
+This proves the bound \(\pi\).
+\end{proof}
+
+\section{Masks, lines and lists of exceptions}\label{sec:masks}
+
+We realize the states on finite sets of possible inputs, called
+masks. Fix a finite list length \(K\ge1\). A list on a visible
+tuple consists of sets of masks at the hidden label. Membership
+in such a set will allow one bit to be assigned without a
+probability bound. The arrays used here may be extremely large.
+The point of retaining a probability estimate is to avoid
+paying for their size in the required number of guesses.
+
+\subsection{The factors}
+
+For each \(M\in\Mm\) use a finite \(T_M\)-partite hypergraph
+with vertex sets \(X_{i,M}\), \(i\in T_M\).
+An edge is a tuple with one vertex in each part. Give each edge a
+state at \(M\). Write \(E_M\) for the set of edges.
+A line at \(i\) is specified by a tuple \(u\) on
+\(T_M\setminus\{i\}\). Its set of completions is
+\(\{v:(u,v)\in E_M\}\), with \(v\) inserted in position \(i\).
+
+For \(t\ge2\) parts, \(b\ge1\) possible states, a finite
+color bound \(q\), and \(\delta>0\), choose arbitrarily large
+equal part sizes \(l\) with the following properties.
+\begin{enumerate}
+\item Any two distinct lines at the same part have at most
+\(l^{1/2}\) common completions.
+\item For every assignment of at most \(q\) colors to the
+tuples omitting one part, and for each state \(s\), let
+\(p_s(v)\) be the probability of deletion color vector \(v\)
+on a uniform edge of state \(s\). Let \(p(v)\) be that
+probability on a uniform full tuple, without requiring an
+edge. Then
+\[
+  |p_s(v)-p(v)|\le\delta/q^t
+       \quad\text{for all }s,v.
+\]
+There are at least \(l^{t-1/3}/(2b)\) edges per state.
+\end{enumerate}
+Indeed include each full tuple independently with probability
+\(l^{-1/3}\), with an independent uniform state if included.
+The first counts have mean \(l^{1/3}\) and the probability
+of a violation is exponentially small in \(l^{1/2}\).
+For a fixed coloring, the count for \(s,v\) has mean
+\(p(v)L\), where \(L=l^{t-1/3}/b\). Take \(0<\delta<1\)
+by decreasing it if needed. The probability of a deviation
+exceeding \(\delta L/(8q^t)\) is at most
+\(2\exp(-c_0 L)\) for a positive constant depending on \(q,t,\delta\),
+by the binomial tail bound. The same estimate holds for the
+total at \(s\) of mean \(L\). The number of colorings is
+at most \(q^{t l^{t-1}}\), so the union bound tends to zero.
+Normalizing by the totals gives the claimed estimates.
+
+A mask at \(i\) is an element of
+\[
+        X_i=\prod_{M:\,i\in T_M} X_{i,M}.
+\]
+A full mask tuple \(x=(x_i)_{i\in I}\) specifies one tuple in each
+factor. Let \(E\subseteq\prod_i X_i\) consist of those specifying
+edges in every factor and an admissible vector of their states.
+For \(i\in V_M\), a line \(u\) at \(i\) in factor \(M\), and
+\(y\in\Y\), define a subset of \(X_i\) by
+\[
+ A_i(M,u,y)=\{x_i:(u,x_{i,M})\in E_M
+       \text{ and request }(M,y)\text{ succeeds in its state}\}.
+\]
+The permitted exceptional sets at \(i\) are these sets,
+singletons in \(X_i\), and the empty set. When using a set
+we keep a description of it, even if two descriptions coincide.
+
+Take as probability law \(\nu\) on all mask tuples the product
+over factors of a uniform state followed by a uniform edge of
+that state. Its restriction to \(E\) need not have total mass one.
+
+\begin{lemma}[Lists on the visible masks]\label{lem:masks}
+The factors can be fixed so that for any assignment at each
+label \(i\) of a list of \(K\) permitted exceptional sets
+as a function of \(x_{-i}\), one has
+\[
+  \nu\{x\in E:\ \text{at each \(i\) at least \(\eta K\)
+  sets on its list omit \(x_i\)}\}\ \ge\ \pi/2 .
+\]
+\end{lemma}
+\begin{proof}
+A list entry \(A_i(M,u,y)\) is local if \(u\) is exactly the
+line specified by the other masks in factor \(M\). Otherwise
+call it foreign. Charge singletons as foreign in factor
+\(M=\varnothing\). Empty sets need no charge. At \(i\) output
+the counts of all local pairs \((M,y)\), divided by \(K\).
+This vector of weights has at most \(h=(K+1)^{g|\Y|}\) possible
+values. Extend lists arbitrarily to nonoccurring views.
+
+We select one edge per state in each factor so that on all
+products of the selected edges
+\begin{enumerate}
+\item the output of \(i\) depends only on the states of
+factors \(U\) with \(i\in U\),
+\item at \(i\), foreign entries charged to any one factor
+contain \(x_i\) at most \(K/(4g)\) times.
+\end{enumerate}
+We make this selection randomly so that for each fixed state
+vector its resulting tuple has probability law bounded by
+twice the ordinary product law conditional on that vector.
+
+Order the factors, build them in forward order and make the
+selections in reverse order. When building factor \(M\), let
+\(R\) be the product of the edge counts of preceding factors
+and the state counts of following factors. This bounds the
+number of settings of the other factors at its selection step.
+Use \(q=h^R\) and \(\delta=1/(4g)\) above, and take \(l\)
+sufficiently large.
+
+At that step color each line at \(i\in T_M\) by the outputs
+of \(i\) for all the other settings. Along that line for any
+one setting each foreign entry charged to \(M\) can contain
+the hidden mask at at most \(l^{1/2}\) completions. This uses
+the intersection bound or the singleton condition. Therefore
+at most \(4g l^{1/2}\) completions violate the second requirement
+at that line and setting. Summing over parts, lines and
+settings excludes at most \(4gtR l^{t-1/2}\) edges, at most
+\(\delta\) of the edges at each state by our choice of \(l\).
+To control a common distribution over all states, take \(l\)
+still larger so that the sum over states of the excluded
+fractions is at most \(\delta\).
+
+Let \(p'_s(v)\) count the probabilities from the second property
+of the factor, omitting excluded edges without renormalizing.
+Then
+\[
+  Z=\sum_v\min_s p'_s(v)\ \ge\ 1-2\delta .
+\]
+Indeed the minimum before exclusions is at least
+\(p(v)-\delta/q^t\), and the sum of the deleted masses is
+at most \(\delta\). Sample the common vector \(v\) with law
+\(\min_s p'_s(v)/Z\), then at each state choose a uniform
+remaining edge of this vector. Its probability at any fixed
+edge is at most \(1/Z\) times the original uniform probability
+at that state. The common vector ensures that varying the state
+of \(M\) cannot change any output of \(i\in T_M\). Later
+selections only reduce the other settings, proving both
+requirements. The probability bounds hold conditional on all
+selections made so far. For a fixed state vector their product
+gives the promised factor of at most
+\((1-1/(2g))^{-g}\le2\).
+
+After the selections, apply Lemma~\ref{lem:request} to the
+resulting functions with an independent uniform state vector.
+With probability at least \(\pi\) the vector is admissible
+and the lemma applies at all labels. A failing local request
+of weight at least \(\eta\) gives that weight of omissions
+regardless of foreign entries. At labels with active weight
+less than \(1/2\), foreign entries contribute at most \(1/4\)
+in addition, so again the omission bound holds. The estimate by twice the product law now gives
+probability at least \(\pi/2\) under \(\nu\), by averaging
+first over the edge selections at a fixed state vector, then
+over the state vectors.
+\end{proof}
+
+\section{A finite rule for the larger team}\label{sec:finiteplay}
+
+Here is the use of the masks in the opposite direction.
+Think of a seat as carrying a bit, called its sign, and
+a subset of labels, called its tag. A view sees the other
+seats with their tags and signs. For the labels occurring in
+the visible tags it sees the corresponding masks from a common
+\(x\in E\). Thus all states whose \(T_M\) are visible can be read.
+There are \(N=d+m\) seats.
+
+Two seats are distinguished as pivots, with the union of their
+tags of size at least two. We do not need either pivot to score.
+The other seats know the pivot indices. All the rules below
+apply to those other seats. Each must guess its sign from its view.
+It may also specify a permitted exceptional set at each label
+absent from the view. Use the following two ways of counting a
+point for a correct sign.
+\begin{enumerate}
+\item If the seat's tag is contained in the union of the visible
+tags, count the point unconditionally.
+\item If it introduces just one new label \(i\), count the point
+when \(x_i\) belongs to the set specified for \(i\).
+\end{enumerate}
+In the forcing construction these are the cases in which
+we will require agreement between a stack and its sign on
+the requested positions. No one needs to know their own tag.
+
+\begin{lemma}\label{lem:signs}
+There are view rules guaranteeing \(m\) counted points.
+\end{lemma}
+\begin{proof}
+\checkpt{Which seats supply labels}
+Start a list with the two pivots. Repeatedly add a seat
+contributing the most as yet uncovered labels, breaking ties
+by seat index, stopping when no positive contribution is
+possible. Call the resulting set \(P\) and the other seats
+\(B\), the helpers. Put \(a=|B|\), let \(W\) be the union
+of all tags and put \(M=I\setminus W\). Since the pivots
+together supply at least two labels, \(|P|\le |W|\). In
+particular
+\[
+                  a\ge m,\qquad |M|\le a-m.
+\]
+For a helper, doing this calculation on the visible seats gives
+exactly \(P\), so it knows \(B\) by taking the complement among
+all \(N\) seats, including itself.
+
+Call a label simple if it is supplied in a step after the pivots
+of gain one, and it occurs at just that seat in the whole profile.
+Omitting this seat removes just the simple label \(i\) from \(W\)
+and just that seat from \(P\). Indeed the earlier greedy choices
+are unchanged, and after the omitted step no remaining gain
+changes. When \(a<A\), at most \(5A+5\) labels in \(W\) are
+not simple. The excess \(|W|-|P|\) is at most \(a-m\).
+The pivots and all steps of gain at least two therefore cover
+at most \(2+2(a-m)\) labels in total. Once the gains drop to
+one, every remaining seat has at most one label still uncovered.
+A repeated label first supplied in this part has another occurrence
+in a helper, with at most one such repetition charged to each
+helper. This gives the stated bound.
+
+\checkpt{Which exceptional sets to use}
+The address of a word of bits has eight bits. Split the positions
+in order into eight classes as evenly as possible (allowing empty
+classes) and take their eight separate parities. Flipping one
+bit changes just the parity of its class.
+
+On a view, let \(P'\) be the greedy set on the visible seats,
+\(B'=[N]\setminus P'\), \(a'=|B'|\), and \(M'\) the labels absent
+from the visible tags. The seat itself is in \(B'\).
+For every \(i\in M'\) consider \(U=M'\setminus\{i\}\).
+If \(U\in\Mm\), \(i\in V_U\) and \(m\le a'-1<A\),
+specify \(A_i(U,u,y)\), where \(u\) is the visible line in
+factor \(U\) and \(y\) is the address of
+the word of signs on the other members
+of \(B'\), in seat order. Use the empty set otherwise.
+For the seat of a simple label \(i\) in a profile with \(a<A\),
+we have \(U=M\) and \(y\) is the address of the actual helper word.
+If \(i\in C_M\), we can therefore count the point if its
+sign guess is right and \(b_{M,i}\ne y\).
+
+\checkpt{The sign rule}
+Write \(\sigma_l\) for a seat's sign. All sums of signs are
+modulo two. A seat \(v\) uses the following cases.
+\begin{enumerate}
+\item When \(a'>A\), split \(B'\) in seat order into two classes
+as evenly as possible. Predict the sum of the other signs in
+\(B'\) plus the seat's class bit.
+\item When \(a'=A\) and \(|M'|\le m\), take the first \(m\)
+seats of \(B'\) whose deletion from \(B'\) gives a marked set
+for \(D_{M'}\). Predict
+\[
+    \chi(M')+\sum_{l\ne v}\sigma_l
+     +\mathbf 1_{\{v\text{ is one of these }m\text{ seats}\}} .
+\]
+If \(|M'|>m\), use the even split in the first case.
+\item When \(m\le a'<A\) and \(M'\in\Mm\), the ordinary
+prediction is
+\[
+                    \chi(M')+\sum_{l\in P'}\sigma_l .
+\]
+It can change only if the state at \(M'\) is heavy. In that
+case make the adjustment below. In other unused cases guess
+arbitrarily.
+\end{enumerate}
+
+For the adjustment when \(a'<A-1\), form one list of forbidden
+addresses. Take the labels
+\[
+          i\in C_{M'}\quad\text{with}\quad
+         \chi(M'\cup\{i\})=\sum_{l\in P'}\sigma_l .
+\]
+When \(a'=A-1\), form two lists, one for each \(p=0,1\),
+using
+\[
+       i\in C_{M'}\quad\text{with}\quad
+       \chi(M'\cup\{i\})=p,\quad D_{M'\cup\{i\}}(B')=0 .
+\]
+Keep the strict majority address of each list, when it exists,
+as a candidate. Check which of the two possible values of the
+hidden helper bit gives a candidate address, using the visible
+helper signs. Prefer such a value, breaking ties in favor of
+zero. If neither works use the ordinary prediction.
+
+If the actual address is the only candidate this gets all
+helper bits right. With two candidates and the actual address
+among them, errors are possible only in a class whose parity
+flip produces the other candidate. There is at most one such
+class. Thus in the two-candidate case the helpers get at least
+\[
+              2m-1-\lceil(2m-1)/8\rceil\ge m
+\]
+bits right.
+
+\checkpt{Verification}
+If \(a\ge A\), actual helpers alone get at least \(m\) points
+by balance in the first case, or from the two groups of sizes
+\(m,A-m\) in the second. Suppose \(a<A\), and write \(y\)
+for the address of the actual helper word.
+The helpers all see \(P,B,M\) and their lists agree.
+We analyze the lists even if the state at \(M\) is not heavy.
+
+When \(a<A-1\), consider the single list. At the seat of
+a simple label \(i\) on that list, the ordinary prediction
+is right since the visible supplying set omits just that seat.
+A change requires a heavy state at \(M\cup\{i\}\), which lies
+in \(\Mm\) since \(|M|\le a-m\le m-2\).
+There are at most \(c/256\) such members of \(C_M\).
+
+When \(a=A-1\), consider the list for \(p=\sum_{l=1}^N\sigma_l\).
+A simple label on that list has the right prediction because
+deleting its seat from the apparent helper set gives \(B\),
+which is unmarked for \(D_{M\cup\{i\}}\). This seat cannot
+be one of the \(m\) whose prediction is flipped.
+
+In either case the list has length \(l\ge c/48\) by
+\eqref{eq:mark}, using any test set of seats for the first
+case. At least \(l-5A-5-c/256\) members have simple labels
+with correct guesses. If fewer than \(m\) of these points
+count, the actual address \(y\) occurs more than
+\(l-5A-5-c/256-m\) times. By \eqref{eq:constants} this is
+greater than \(c/64\) and than \(l/2\).
+Thus the state at \(M\) is heavy, and the actual helpers
+include \(y\) among their candidates. They get at least
+\(m\) points as proved above.
+\end{proof}
+
+\section{Forcing the upper endpoints}\label{sec:forcing}
+
+For \(r=1,2,\ldots\) take
+\[
+    m_r=r+1,\quad d_r=2^{2r+35}m_r^5,\quad
+    N_r=d_r+m_r .
+\]
+Write \(\pi_r\) for the probability bound of Section 1 at
+\(m=m_r\). Put \(B_0=0\) and choose the intervals recursively,
+with arbitrary finite right endpoints \(B_r\ge K_r\), by
+\[
+       D_r=(B_{r-1}+1)^{d_r},\qquad K_r=2^{r+33}m_r^4 D_r .
+\]
+The estimates of Section~\ref{sec:sizes} give
+\begin{equation}\label{eq:K}
+     2^{-K_r}+d_r\,2^{-\eta K_r/D_r}<\pi_r/2 .
+\end{equation}
+We will have the claimed run at every \(K_r\le K\le B_r\).
+The hypergraphs of Section 2 can be chosen separately for
+each \(K\). The forcing itself uses only \(N_r,m_r,B_r\).
+
+All choices are in the ground model. With \(\mu=2^{\aleph_0}\)
+there, take the regular iteration length
+\[
+   \lambda=\left(\sup_{j<\omega}\beth_j(\mu)\right)^+,\qquad
+   \beth_0(\mu)=\mu,\qquad \beth_{j+1}(\mu)=2^{\beth_j(\mu)}.
+\]
+Write \(P_\alpha\) for the finite-support iteration up to cut
+\(\alpha\le\lambda\). We use the convention that stronger
+conditions are smaller.
+
+\subsection{The stage order}
+
+A vertex is a ground-model symbol \(v=(\beta,\tau)\), where
+\(\tau\) is a nice \(P_\beta\)-name for a binary stack. Its rank
+is \(\beta\) and its value is the stack \(z_v\) given by \(\tau\).
+Symbols remain distinct even when the values coincide. Use nice
+names based on the dense decided presentation below.
+At \(\alpha<\lambda\) all vertices of rank \(\le\alpha\) are
+available. Choose a \(P_\alpha\)-name \(U_\alpha\) for a
+nonprincipal ultrafilter on \(\omega\). We will only use it
+to coordinate copies at this stage. It need not extend earlier
+choices.
+
+In \(V[G_\alpha]\) take the product of one Cohen real
+\(r_\alpha\) and, with finite support, one table order for each
+run index \(r\ge1\). In the description of table \(r\)
+write \(b=B_r,\ N=N_r,\ m=m_r\). A condition gives a
+finite set \(Z\) of available vertices. For each seat \(v_0\in[N]\)
+and each assignment of distinct vertices of \(Z\) to the other
+\(N-1\) seats it gives a guess of \(b\) distinct positions and
+their bits. For each assignment of distinct vertices to all
+\(N\) seats it must give at least \(m\) points, evaluated on the
+vertex values. Enlarge \(Z\) and preserve every earlier guess
+to extend. Keep all vertices, including when there are too few
+for a guess. There is no consistency requirement between different tables.
+
+\checkpt{A finite filling rule}
+In a finite collection of stacks there are \(b\) positions on
+which each stack is constant, by the infinite pigeonhole
+principle applied to columns. Whenever at least \(2m\) seats
+can use these positions and agree on which of them participate,
+pair them in seat order. In each pair one copies the partner's
+bit and the other takes its complement, using that bit throughout.
+Each pair contributes exactly one point.
+
+To add vertices, on each new profile take as pivot the first
+seat with a new vertex. All nonpivots see it, have fresh entries
+and compute the same pivot. Use the filling rule on them.
+To merge two tables agreeing on the common vertices and all
+their guesses, use two pivots, the first seat in each of the two
+differences. A profile requiring a new check meets both differences.
+Every nonpivot sees both pivots and has a fresh entry. The rule
+works since \(N-2\ge 2m\). More precisely, on a fresh view
+use the pivots visible there and pair the remaining seats,
+including the hidden seat among the remaining ones.
+Only nonpivots need to be correct in this prescription.
+Fill unused guesses arbitrarily.
+
+The stage order is ccc. Thin to fixed finite support among
+the table indices, then to delta systems of vertex sets at each
+of these finitely many indices and agreement on the roots.
+Cohen words and guesses have countable range. The merging
+rule gives compatibility in each factor. Thus the finite-support
+iteration is ccc. There is a dense presentation by finite records with
+all Cohen words, vertex sets and guesses decided. Here a word
+is any finite partial binary function. The preceding condition
+must force the table to be legal. For density, strengthen the
+preceding part to decide the data at the last stage and use
+induction on that earlier order. Finite support handles limits.
+We use only such records, with the empty word and empty table
+understood at unspecified stages.
+
+\subsection{Using one more player}
+
+Fix \(r\) and keep \(N=N_r\), \(m=m_r\).
+In the final model every stack has a nice name at some cut below
+\(\lambda\), by ccc and regularity. Fix orders on the names.
+For a stack \(z\) let \(\rho(z)\) be the first cut with a nice
+name evaluating to it. At seat \(j\in[N+1]\) use the vertex
+\[
+      (\beta_j,\tau_j),\qquad \beta_j=\omega\cdot\rho(z_j)+j
+                                      <\lambda,
+\]
+where \(\tau_j\) is the first nice name there evaluating to
+\(z_j\). Earlier names lift to later cuts. This rule uses the
+evaluations of ground-model sets of names, so is available in
+the final model. It gives distinct ranks even for repeated stacks.
+
+Every player omits the highest-rank visible vertex and uses the
+generic table \(r\) at its rank on the other \(N\) seats enumerated
+in seat order. Every player except the actual highest selects
+the same omitted seat. All their vertices were available
+at that stage, and every finite list of vertices is covered
+by the generic table by the extension property. These \(N\)
+players therefore get at least \(m\) points. This proves
+\(M(B_r,m_r)\le N_r+1\). Truncating the announcements gives
+the bound for every \(K\le B_r\).
+
+\section{Suborders for a proposed smaller strategy}\label{sec:supports}
+
+Fix a run \(r\) and \(K_r\le K\le B_r\). For the rest
+of the proof use \(d=d_r,m=m_r,N=N_r,\pi=\pi_r\)
+and fix the masks and law \(\nu\) of Section 2 for this \(K\).
+Each table in the iteration retains its own parameters.
+In particular \(N_s-3\ge2m_s\) for every \(s\).
+Suppose a decided condition \(p_*\) forces a strategy on \(d+1\)
+players to guarantee one point. We will use \(d\) designated
+Cohen stacks for the first \(d\) seats and an eventually zero
+stack for the last one.
+
+\subsection{Selecting the labels}
+
+In the ground model take a sufficiently large \(H(\Theta)\)
+with Skolem functions and the iteration, the dense presentations,
+the names for the ultrafilters, the proposed strategy and \(p_*\)
+as parameters. Include a choice of countable deciding antichains
+for the bits of every vertex and for the following readings.
+At a cut \(\alpha\), for each nice \(P_\alpha\)-name for a subset
+of \(\omega\), read its membership in \(U_\alpha\).
+In the full order read each announcement below \(p_*\) for
+each choice of visible Cohen labels and eventually zero stacks.
+All antichains use the dense presentations. Include the whole
+families of choices as parameters.
+
+For each increasing \((d-1)\)-tuple \(u\) below \(\lambda\)
+take a countably closed elementary model \(L_u\) of size
+\(\mu\) containing its labels and the parameters. Such models
+exist by \(\mu^\omega=\mu\), using a chain of length \(\omega_1\)
+to close under countable sequences. Fix enumerations
+\(e_u:\mu\to L_u\). Thin the labels to an increasing sequence
+of length \(\lambda\) with \(\sup(L_u\cap\lambda)<\xi\) for
+every sequence label \(\xi\) and tuple \(u\) of earlier labels.
+This recursion works by regularity.
+
+For an increasing \(d\)-tuple \(a\) of sequence labels write
+\(a-i\) for deleting its \(i\)-th entry. Use the first
+applicable color below, choosing any one witness by a fixed rule.
+\begin{enumerate}
+\item If \(a_i\in L_{a-i}\), record \(i\) and a position \(p\)
+with \(e_{a-i}(p)=a_i\).
+\item If a stage ordinal \(\xi\ge a_1\) belongs to every
+\(L_{a-i}\), record positions \(p_i\) with
+\(e_{a-i}(p_i)=\xi\) for all \(i\).
+\item Otherwise use a single good color.
+\end{enumerate}
+There are at most \(\mu\) colors. The
+\href{https://homepages.math.uic.edu/~marker/inf4.pdf\#page=2}{Erd\H{o}s--Rado theorem},
+\(\beth_{d-1}(\mu)^+\to(\mu^+)^d_\mu\), gives a homogeneous
+set. The first type is impossible by varying entry \(i\) alone.
+For the second take two successive disjoint blocks of length
+\(d\) in the set. Pass from the first to the second by changing
+entries one at a time from right to left. The common value stays
+fixed by the enumeration omitting the changed entry. It is
+below the first label of the second block by thinning and at
+least that label by the second color type, a contradiction.
+
+Take a good tuple \(a=(\alpha_1,\ldots,\alpha_d)\) and put
+\[
+   M_J=\bigcap_{i\notin J}L_{a-i}\quad(J\subseteq I),\qquad
+   M_I=H(\Theta).
+\]
+Here and below membership in \(M_I\) imposes no restriction.
+These are elementary by the common Skolem functions, and closed
+under countable sequences. We have
+\begin{equation}\label{eq:tags}
+ M_J\cap M_{J'}=M_{J\cap J'},\qquad
+ \alpha_i\in M_J\ \Longleftrightarrow\ i\in J,\qquad
+ M_\varnothing\cap\lambda\subseteq\alpha_1 .
+\end{equation}
+In particular \(p_*\) has support below \(\alpha_1\).
+Write \(r_i\) henceforth for the designated stack
+\(r_{\alpha_i}\).
+
+\subsection{Restriction and the common ultrafilter readings}
+
+Let \(P^\delta[J]\) be the decided records up to cut
+\(\delta\) using only stages and vertex symbols in \(M_J\).
+We suppress \(\delta\) at the final cut. At an active stage
+\(\alpha\) this is the table on available symbols in \(M_J\)
+at each table index, with the Cohen factor. Restrict to fewer labels by dropping
+inactive stages and taking the induced tables on the remaining
+symbols. At retained stages keep the Cohen words.
+
+\begin{lemma}\label{lem:regular}
+For \(J\subseteq J'\), at every cut the inclusion is regular.
+Restriction preserves extension, composes, and is a reduction,
+meaning that any strengthening of the restriction can be
+amalgamated with the original condition.
+\end{lemma}
+\begin{proof}
+Induct on the cut. Every chosen antichain for a bit of an
+allowed vertex consists of smaller-order records, by
+elementarity and countability. By induction the readings
+are available in the smaller preceding order and agree with
+the ambient ones. Indeed an ambient maximal antichain
+contained in the smaller order remains maximal there by
+preservation of incompatibility.
+
+For a decided record, its earlier restriction forces legality
+of the induced table. Any contrary extension would lift by
+the earlier reduction, contradicting the checks on that
+subtable. In the other direction, every smaller record is
+legal in the larger order by agreement on bits. To lift a
+strengthening, first amalgamate earlier parts. At the new
+stage merge the old table and the strengthened smaller table.
+A profile in neither has a new vertex and a vertex outside
+the smaller domain. Use the two-pivot filling rule, strengthening
+the preceding part to decide the necessary finite columns
+and bits. An omitted stage is kept unchanged. Cohen words
+merge directly. These reductions and order-preserving
+restrictions give regularity. At limits use a cut bounding
+the finite supports in question.
+\end{proof}
+
+Consequently the announcement of each designated player \(i\)
+on the indicated views can be read in \(P[I\setminus\{i\}]\)
+below \(p_*\), using the chosen antichains. We need also the
+following fact at any stage \(\alpha\in M_J\).
+In a \(P^\alpha[J]\)-generic extension the trace of \(U_\alpha\)
+on the subsets of \(\omega\) in this extension is a well-defined
+ultrafilter there, and all larger-order generics extending this
+generic give the same readings on these subsets. In fact a
+nice name on the smaller order uses countably many decided
+records, each in \(M_J\). Thus it is in \(M_J\) by countable
+closure. Its deciding antichain for membership in the
+ultrafilter is in the smaller order. Interpret the collection
+of those readings on all such names. Consistency of the readings
+and the ultrafilter laws follow by extending to the ambient
+generic. We denote the resulting ultrafilter by \(U_{\alpha,J}\).
+
+\checkpt{Tags at a stage}
+Let \(S_\alpha\) be the least set of labels making \(\alpha\)
+active. For a vertex available there its tag is the least set
+making the stage active and the symbol available there.
+These least sets exist by \eqref{eq:tags}. All vertex tags
+at \(\alpha\) contain \(S_\alpha\). If
+\(\alpha\ge\alpha_1\), then \(S_\alpha\ne\varnothing\).
+A view or profile at a stage has tag the union of its vertex
+tags. We keep individual vertices in the records even without
+any guesses on them.
+
+\section{Coherent finite diagrams}\label{sec:diagrams}
+
+Give each label \(i\) a finite set of slots. A face is a choice
+of one slot per label in some \(J\subseteq I\). Let \(\Ls\)
+be any nonempty collection of faces closed under restriction.
+Its order \(\Qp^\delta(\Ls)\) puts a record of \(P^\delta[J]\)
+on each face with label set \(J\), with exact agreement on
+restrictions. Extension is coordinatewise. For a single maximal
+face this is just its own record order. A vertex on a face at
+stage \(\alpha\) is already present on its restriction to the
+vertex tag. The same holds for a guess and its view tag.
+Copies on different slots of one label are formal. They need
+not agree except as required on intersections.
+
+A box chooses a subset of slots at each label, possibly empty.
+The induced subcomplex keeps all faces using only those slots.
+We also use a star, consisting of a fixed face \(F\), faces
+obtained by adjoining to it one of a specified collection of
+outside slots, and all their restrictions. The added slots
+have labels outside \(\lab(F)\), and may include several slots
+of one label.
+
+\begin{lemma}\label{lem:diagram}
+At each cut, restriction to an induced subcomplex or a star
+is order preserving and any strengthening there can be lifted
+to a strengthening on the whole diagram. The lifted restriction
+may be stronger than prescribed. In particular a generic on
+the diagram gives a generic on every such subcomplex, including
+on a single face with its restrictions.
+\end{lemma}
+\begin{proof}
+Induct on the cut. At a successor first lift the earlier
+part. At stage \(\alpha\), bring in the new data of the
+prescribed subcomplex wherever the corresponding tag face
+belongs to it, retaining the old data elsewhere. A word at
+an active stage comes from its face on \(S_\alpha\), so the
+words agree. At each of the finitely many table indices concerned, take at
+every face the union of the old vertices
+and those brought in from their tag faces. Retain all old
+guesses and all prescribed guesses. They agree where both
+are present. In particular, if a view tag face belongs to
+the prescribed subcomplex then its vertices and entry are
+all there, since the prescription extends the old restriction.
+
+A profile requiring a new check contains a vertex new to the
+old table, and its profile tag face is outside the prescribed
+subcomplex. For an induced subcomplex, one vertex suffices to
+witness being outside. For a star at most two suffice. Either
+one vertex tag already lies outside the star, or the union
+uses two distinct added slots. Thus there is a set of at
+most three seats witnessing both newness and being outside.
+Take a first such set by a fixed order on seat subsets.
+Every seat outside it has a fresh view and sees the same
+first witness set. This remains true when the view is read
+at its own tag, since vertex membership in the old and
+prescribed data is tested at vertex tags.
+
+Choose \(B_s\) positions for table \(s\) at which each of the finitely many
+vertex values across the entire diagram is constant on those
+positions. To justify this choice, first interpret the earlier
+diagram generically. Each vertex has a consistent value by
+induction, using its tag face. There are infinitely many
+positions giving one common vector of bits on these finitely
+many occurrences. Strengthen the earlier diagram to decide
+the chosen positions and bits. We may require the individual
+face records to decide the bits in their own orders, by the
+earlier lifting assertion applied successively to these faces.
+The same justification permits any finite collection of
+such readings below.
+
+Use the filling rule of Section~\ref{sec:forcing} outside the
+witness set, which leaves at least \(N_s-3\ge2m_s\) seats.
+The rule on a fresh view uses the first witness set in that
+view and the bits of its visible partners, so the entries
+agree under restriction. This produces legal records with the
+requested extension. At limits the supports of the finitely
+many records are bounded, giving the assertion there too.
+\end{proof}
+
+\subsection{One face with several one-slot extensions}
+
+At a star with center \(F\), \(W=\lab(F)\), the generics of
+the petals are mutually generic over the center for the product
+of the respective quotient orders. We include the details,
+since using independence without the common center here would
+give an incorrect column argument.
+
+\begin{lemma}\label{lem:star}
+At any cut the star order is a dense presentation of the
+center order followed by the product of the petal quotients
+over its generic.
+\end{lemma}
+\begin{proof}
+The quotient for a petal consists of its decided conditions
+whose restriction belongs to the center generic. This is the
+usual quotient by a regular suborder, by Lemma~\ref{lem:regular}.
+Map a star record to its center together with its petal records.
+The order is coordinatewise on this image.
+
+For density we may start with decided petal records and a
+center condition strengthening all their restrictions. Indeed
+one can decide the finite tuple of ground-model records and
+strengthen below their restrictions in the center generic.
+We show these data have a common refinement in exact agreement
+on the center. Induct on the cut. First get an earlier coherent
+refinement. At the last stage merge each petal separately with
+the stronger center entry as in Lemma~\ref{lem:regular}.
+At that stage no new table entries on the center are needed,
+since every missing mixed view has an outside vertex. Decide
+any required finite data by strengthening the earlier star,
+using Lemma~\ref{lem:diagram} on each petal. This can strengthen
+the earlier center but preserves agreement. A stage absent
+from the center just retains the individual petal entries.
+Limits again follow by finite support. This proves density.
+\end{proof}
+
+For a vertex \(v\) at stage \(\alpha\), call the \(U_\alpha\)-limit
+bit of \(z_v\) its sign at this stage. At a face containing
+the vertex and stage, both the stack and this sign have consistent
+readings by Section~\ref{sec:supports}.
+
+\begin{lemma}[Common columns]\label{lem:columns}
+Work in a diagram up to cut \(\alpha\), with \(\alpha\) active
+on a face \(F\). Take finitely many vertices available at this
+stage on \(F\) or on one-slot extensions of \(F\). In the
+diagram extension there are infinitely many columns where all
+these vertex values agree with their respective signs.
+\end{lemma}
+\begin{proof}
+Restrict to the star by Lemma~\ref{lem:diagram}. In the center
+extension let \(U=U_{\alpha,\lab(F)}\). Each petal ultrafilter
+extends \(U\). In each petal the intersection of the required
+agreement sets is a member of that petal's ultrafilter.
+Given a condition in that quotient, the set of integers
+\emph{possible} in the intersection below the condition belongs
+to \(U\). Otherwise its complement in \(U\) is disjoint from
+the forced intersection, which is impossible. Intersect these
+finitely many possible sets and the center requirements in
+\(U\), and take an arbitrarily large integer in the intersection.
+By Lemma~\ref{lem:star} the respective quotient conditions can
+be strengthened together to put it in all the sets. This proves
+the assertion by density.
+\end{proof}
+
+\newpage
+\section{Matching finitely many columns}\label{sec:match}
+
+This section and the next two prove the probability lemma used
+to combine different team sizes. Its input has no forcing in it.
+The need for the lemma is as follows. A table for a smaller team
+can require us to repeat a whole column of bits \(b\) times.
+The entries of that column can be complicated functions of
+many stacks. We need the repetition to leave a long word on
+any single stack difficult to predict from the other stacks.
+The proof permits a loss of a factor \(b+1\) in the exponent.
+
+\subsection{Finite arrays of choices}
+
+Fix a finite set \(J\) of labels. A block of size \(R\) is a
+finite probability law on arrays
+\[
+                       (s_{i,a}:i\in J,\ a\in[R]).
+\]
+The entries, called seeds, take values in a finite alphabet per
+label. The law can have arbitrary dependence. We can randomly
+permute the \(R\) indices separately at each label. Each label
+has finitely many bit positions in this block, with the values
+being fixed functions of its seed. A label may have zero such positions.
+An entry \(e=(i,a)\) is hidden when all other entries are revealed,
+including the other seeds at \(i\). Define its error for \(D\ge1\) by
+\begin{equation}\label{eq:err}
+  \E\max_{Q,u}
+     \big(\Pr(s_e\text{ gives word }u\text{ on }Q
+              \mid (s_f)_{f\ne e})-2^{-|Q|/D}\big)_+ .
+\end{equation}
+Here \(Q\) ranges over subsets of the positions at \(i\), and
+\(u\in\{0,1\}^Q\). The block has parameters \((D,\epsilon)\)
+if each entry has error at most \(\epsilon\). A mixture of
+laws satisfying the bounds also satisfies them by conditioning
+on the mixture index. In particular random permutation preserves
+the bounds. One can discard entries at each label without
+increasing the error bound. Concatenating independent blocks
+of the same size, on disjoint bit positions, preserves \(D\)
+and adds their error bounds. For the latter assertion, condition
+on the other entries, multiply the probabilities, and use
+\(\prod a_j-\prod b_j\le\sum (a_j-b_j)_+\) for numbers in
+\([0,1]\).
+
+\begin{lemma}[Column matching]\label{lem:match}
+Fix \(R,b\ge1\), \(D\ge1\), and \(\epsilon>0\).
+We can prescribe finite lower bounds on \(R_l\) and positive
+upper bounds on \(\epsilon_l\), \(l=1,2,\ldots\), with the
+following property.
+
+Take independent blocks of sizes \(R_l\), with parameters
+\((D,\epsilon_l)\), on disjoint positions. At each \(n\) let
+\(c_n\) be any function to a fixed finite set of colors. Its
+input is one path per label, a path at \(i\) being a sequence
+of one seed of \(i\) from each block through \(n\).
+A path tuple is possible if, in each block, its entries can
+be selected from a single array in the support of that block.
+The colors need only be specified on possible tuples.
+
+There are \(n_1<\cdots<n_b\le T<\infty\) and a new block of size
+\(R\) with parameters \(((b+1)D,\epsilon)\) whose entries are
+paths through \(T\). It uses the bit positions and bit functions
+from those paths. On every array in its support, all tuples
+obtained by selecting one of its \(R\) entries independently at
+each label are possible and satisfy
+\[
+                        c_{n_1}=\cdots=c_{n_b},
+\]
+using the corresponding initial segments. The common color
+may depend on the tuple.
+\end{lemma}
+
+\checkpt{Why the arrays have several entries}
+The output with \(R=1\) suffices for the final argument against
+a proposed strategy. For the induction we use the lemma with
+arbitrary finite \(R\). Extra entries allow resampling one path
+while keeping all visible paths fixed. The numbers \(R_l\)
+may grow very fast. Neither \(D\) nor the factor \(b+1\) depends
+on the size of the color set.
+
+\subsection{The probability space for the proof}
+
+We prove Lemma~\ref{lem:match} over the next few subsections.
+Write \(s=b+1\), and take \(0<\delta<\epsilon/(100s)\)
+also less than \(1/100\).
+Make the input bounds strong enough that
+\[
+                \sum_l\epsilon_l<\delta,\qquad
+                \sum_l R/R_l<\delta .
+\]
+For each label sample countably many paths. Given the block
+arrays, take indices independently and uniformly with
+replacement, separately for every path and block. The first
+\(R\) paths at each label are primary. We call the remaining
+ones auxiliary. A path means the sequence of seed values,
+with the sampled indices kept separately. Each primary
+path \(e=(i,a)\) will in turn play the part of the hidden entry.
+
+For the \(j\)-th auxiliary path at a label, choose increasing cutoffs \(h_j\)
+so large that
+\begin{equation}\label{eq:collision}
+              \sum_{j=1}^\infty\sum_{l>h_j}1/R_l<\delta .
+\end{equation}
+Only its tail after \(h_j\) will be used. In forming a color with
+that path we supply any fixed string of seed values through \(h_j\)
+in lieu of its actual beginning. Include \emph{all} choices of such
+strings as separate observables. Use any fixed extension of the
+color functions to impossible inputs. For primary paths always
+use their actual values. A collision of a specified primary
+path with any other primary path at its own label in any block,
+or with an auxiliary path in its used tail, thus has probability
+at most \(2\delta\). Here collision means equality of sampled
+indices.
+
+Let \(H\) denote the ordinary history consisting of the arrays
+and all path indices in all blocks. All these data lie in a
+countable product of finite spaces. For a given \(n\) take the
+array of all colors just described, one for each choice of paths
+and supplied strings, read through block \(n\). Denote it by \(Y_n\).
+Only countably many coordinates are needed. We use an ultralimit
+as \(n\) tends to a fixed nonprincipal ultrafilter on \(\omega\).
+Take the limit of the joint law of \((H,Y_n)\) on finite
+cylinders, and denote the limiting variables by \((H,Y)\).
+Consistent finite distributions define a probability on this
+countable product. The ordinary history keeps its original law.
+For any bounded function of finitely many color coordinates,
+the limit against every bounded measurable function of \(H\)
+is its integral under this law. Indeed approximate the latter
+test in \(L^1\) by finite cylinders, using the fixed marginal of \(H\).
+All conditional laws used below are on countable products of
+finite spaces. They can equivalently be defined by conditional
+expectations on their countably many cylinders.
+
+\subsection{How the limiting colors depend on one another}
+
+Call a subset \(F\) of the primary indices a face if it has at
+most one index per label. Include the empty face. We can also
+include an extra primary path at any label, with the same sampling
+rule. Use the following fields in the limiting law.
+\begin{itemize}
+\item \(\mathcal H_F\) is generated by the paths in \(F\)
+and all the used auxiliary tails, just the seed values.
+\item \(\mathcal G_F\) is generated by \(\mathcal H_F\) and
+the coordinates of \(Y\) whose primary indices are contained in \(F\).
+\item \(\mathcal L_F\) is generated by \(\mathcal H_F\)
+and the fields \(\mathcal G_B\) for \(B\subsetneq F\).
+\end{itemize}
+
+\begin{lemma}[Conditional laws on faces]\label{lem:cond}
+For a bounded \(\mathcal G_F\)-measurable function its conditional
+expectation given \(H\) and all \(\mathcal G_B\) with
+\(F\not\subseteq B\) is its conditional expectation given
+\(\mathcal L_F\).
+\end{lemma}
+\begin{proof}
+First, for any bounded \(\mathcal G_F\)-function its conditional
+expectation given \(H\) is \(\mathcal H_F\)-measurable. For finite
+cylinders this follows from the definition of the limit, since
+at finite \(n\) the function uses only the indicated path values.
+The assertion passes to \(L^1\) limits. In particular it proves
+the empty-face case.
+
+Subtract the proposed conditional expectation and call the
+centered function \(f\). Test against a finite product of
+cylinder functions from the other fields in the statement and
+a bounded cylinder of \(H\). Approximate \(f\) in \(L^1\)
+by a bounded cylinder \(f_0\) from \(\mathcal G_F\).
+For each primary index outside \(F\) used by the other color
+tests, choose a fresh auxiliary path of the same label, avoiding
+all the finite expressions including \(f_0\) and the history test.
+Exchange the sampled indices of that primary path and this
+auxiliary path \emph{after} the latter's cutoff. If necessary
+choose the cutoff beyond the blocks used by the history test.
+The law at finite \(n\) is invariant under this swap. The
+cylinder \(f_0\) is unaffected. Split into the finitely many
+possibilities for the initial values of the replaced paths.
+Each swapped color test from \(B\) is now a test in
+\(\mathcal G_{B\cap F}\), with those initial values supplied as
+fixed strings. Ordinary path values in the test can be handled
+by increasing the cutoffs before making the swaps.
+This identity passes to the limit since it involves only finitely
+many coordinates.
+
+Thus after the swaps the test multiplying \(f_0\) is measurable
+in \(\mathcal L_F\) together with \(H\), with the same uniform
+bound as before the swaps. Replace \(f_0\) back by \(f\), at
+another error bounded by the \(L^1\) approximation times the
+test bound. The resulting integral vanishes. Indeed for any
+bounded \(\mathcal L_F\)-function \(g\), the conditional expectation
+of \(fg\) given \(H\) is \(\mathcal H_F\)-measurable by the first
+paragraph and has zero integral against all \(\mathcal H_F\)-tests.
+Now let the approximation error tend to zero and use cylinder
+approximation for the tests.
+\end{proof}
+
+In particular the limiting colors can be generated given the
+history by taking the empty face first and then the other faces
+in increasing order of size. Each step uses its indicated
+conditional law. If a primary index \(e\) has an extra copy
+\(e'\) at the same label, faces involving \(e\) and faces
+involving \(e'\) are two separate families. Given the history
+and all fields omitting both, the two families are conditionally
+independent, using only their respective paths and the common
+fields. This follows by putting the common fields first, then
+the two families in turn in the conditional calculation.
+
+\section{Coupling copies of the limiting colors}\label{sec:join}
+
+In this section work first with \(b\) independent copies of
+\(Y\) conditional on the \emph{same} \(H\). Refer to a copy
+by its number \(j\in[b]\). We will weight their joint law to
+match the colors on every primary tuple. The weights will
+almost preserve the law of any one copy, and admit a useful
+second moment bound.
+
+\subsection{Choosing the finite information to match}
+
+At each face choose a finite-valued variable \(D_F\) given by
+a cylinder from \(\mathcal G_F\). For a full face include its
+color in \(D_F\). Write
+\[
+        q_F(u)=\Pr(D_F=u\mid\mathcal L_F).
+\]
+Choose the variables in \emph{decreasing} order of the sizes
+of their faces. Upon choosing \(D_F\), approximate the probability
+vector \(q_F\) in mean \(\ell^1\) within \(\xi>0\) by a function
+of finitely many coordinates from \(\mathcal H_F\) and the
+proper subface fields. Require that the finitely many subface
+data used there be included in the \(D_B\) at those proper
+subfaces. This is possible by cylinder approximation and the
+order of the choices. The \(\mathcal H_F\) data are already
+common to the \(b\) copies. The number \(v\) of primary faces is
+fixed before choosing \(\xi\).
+
+For copy \(j\) denote the actual conditional probabilities
+by \(q_F^j\). Introduce the face weight
+\begin{equation}\label{eq:weight}
+ W_F=
+ \begin{cases}
+ \displaystyle
+   \min\!\left\{C,\frac{\min_j q_F^j(u)}
+                                {\prod_j q_F^j(u)}\right\}
+   &\text{if all \(D_F^j=u\) and the denominator is positive},\\[6pt]
+ 0&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Here \(C\) is a finite cap to be chosen. For a collection of
+faces closed under taking subsets multiply their weights, using
+the empty product \(1\). Write \(G\) for the full product,
+\(G_{-e}\) for the product over faces omitting \(e\),
+and \(L_e\) for the product over faces containing \(e\).
+Thus \(G=G_{-e} L_e\).
+
+\begin{lemma}\label{lem:loss}
+Given any \(\tau>0\), the choices can be made so that
+\[
+                   \E G\ge1-\tau .
+\]
+Every product on a subset-closed collection has conditional
+mean at most one given \(H\). Its weighted law restricted to
+the fields already used in any one copy and \(H\) is dominated
+by their ordinary law.
+\end{lemma}
+\begin{proof}
+Apply the weights in increasing order of face size.
+Conditional on the earlier fields of all copies and \(H\), the
+probability of a match at \(u\) is \(\prod_j q_F^j(u)\),
+by Lemma~\ref{lem:cond}. Without the cap its weighted mass is
+\(\min_j q_F^j(u)\). Even when the entire current field of
+one copy is held fixed, integrating over the other copies
+therefore gives a factor at most one. This proves the domination
+claims by induction, with or without the cap.
+
+Temporarily remove the cap. At the current face the approximations
+to \(q_F\) agree across copies wherever earlier weights are positive.
+The loss of mass there is governed by
+\(1-\sum_u\min_j q_F^j(u)\), bounded by the sum of the
+\(\ell^1\) distances to the common approximating probability
+vector. The approximations can be taken probability valued,
+for instance by conditional expectations on a finite field.
+By single-copy domination the integrated loss at this step
+is at most \(b\xi\). Take \(vb\xi<\tau/2\), then take \(C\)
+sufficiently large by monotone convergence.
+\end{proof}
+
+\subsection{One shared part of a pair of experiments}
+
+Fix \(e\). In a doubled experiment have two primary paths
+\(e,e'\) at that label, and keep the other primary paths and
+all auxiliaries in common. Use a common ordinary history
+including the indices for the extra path. In each of the \(b\)
+copies, take a single realization of the common fields
+(those omitting \(e,e'\)). Draw the two families of fields
+involving \(e\) and \(e'\) independently given these common
+fields and the history, as in Lemma~\ref{lem:cond}. We also
+allow \emph{one} copy, say \(t\), to have any coupling of its
+two families with the right single-family laws and their
+common fields. Given the history, keep the different numbered
+copies independent. For the experiment with no special copy
+we even allow the two paths to be identical on a fixed initial
+segment, with the conditional laws still taken separately.
+Let \(L_e^{(1)},L_e^{(2)}\) denote the two products using \(e\)
+and \(e'\), respectively, in the role of the hidden path.
+
+\begin{lemma}\label{lem:second}
+In any of these experiments,
+\[
+                 \E\big[G_{-e}L_e^{(1)} L_e^{(2)}\big]\le1 .
+\]
+\end{lemma}
+\begin{proof}
+If necessary designate one ordinary copy as \(t\). Condition on
+the history, the common fields of every copy, and both entire
+families in copy \(t\). For a face containing the hidden index,
+the required value \(u\) is now given by copy \(t\) in the
+corresponding family. Its weight is bounded by
+\[
+               \frac{\mathbf 1_{\{D_F^j=u\ (j\ne t)\}}}
+                    {\prod_{j\ne t}q_F^j(u)},
+\]
+taken as zero if the denominator vanishes. In the ordinary
+copies each of these factors integrates to at most one given
+the earlier fields. Integrate the products in reverse face
+order. The two families in the ordinary copies are conditionally
+independent, so what remains is bounded by the mean of
+\(G_{-e}\), at most one. The argument uses only the single-family
+marginals for the ordinary histories. A fixed finite coincidence
+of indices has positive probability under independent sampling,
+so the conditional laws used there are defined almost surely.
+\end{proof}
+
+\checkpt{Using finite weights}
+All the weights in \eqref{eq:weight} can be replaced by
+nonnegative cylinder functions, bounded by \(C\), still zero
+unless the finite \(D_F\)'s agree. They use only the coordinates
+of the corresponding face in each copy, with the used auxiliary
+tails and the path values in the face. For example, approximate
+by conditional expectations on finite coordinate fields including
+the \(D_F\)'s. In each of the estimates the change can be
+made smaller than \(\tau\). Indeed the error in a product of
+at most \(2v\) bounded factors is bounded in mean by
+\(2v\max(1,C)^{2v}\) times the largest marginal \(L^1\) error.
+Each individual factor in the doubled experiments has its
+usual marginal over the \(b\) copies. The approximation
+therefore works uniformly for every allowed coupling.
+We keep the same notation for these finite weights in what
+follows. In particular the domination of \(G_{-e}\) against
+any history test in \([0,1]\) has additive error at most
+\(\tau\).
+
+\section{Returning to finite paths}\label{sec:finitepaths}
+
+Use the finite weights of Section~\ref{sec:join} with \(Y_{n_j}\)
+in place of copy \(j\). Choose increasing integers
+\begin{equation}\label{eq:order}
+         a_0<n_1<a_1<n_2<a_2<\cdots<n_b<a_b .
+\end{equation}
+Use the iterated ultralimit in this order, with \(a_b\)
+innermost, using the same ultrafilter throughout. In particular
+the fixed finite history coordinates used by the cylinder
+weights can all be taken before \(a_0\).
+The intervals of blocks are \(J_0=[1,a_0]\) and
+\(J_t=(a_{t-1},a_t]\) for \(1\le t\le b\).
+
+For a single experiment, the joint limiting law of the
+\(b\) color arrays is exactly the independent-copy law given
+\(H\) of Section~\ref{sec:join}. To see this for a product of
+cylinder tests, integrate the last color array in the limit
+against all earlier tests, which for fixed earlier indices are
+just functions of \(H\). This substitutes its conditional
+expectation given \(H\). Repeat from right to left. The
+calculation allows an arbitrary fixed bounded history test.
+
+For the doubled experiment keep all block arrays fixed and
+resample only the indices of the hidden path \(e\) outside
+\(J_t\), independently and with replacement. This gives \(e'\).
+Write \(\mathcal D_{e,t}\) for all block arrays and all path
+indices except the indices of \(e\) outside \(J_t\). Then
+\begin{equation}\label{eq:square}
+ \E\big[G_{-e}\E(L_e\mid\mathcal D_{e,t})^2\big]
+            =\E\big[G_{-e}L_e^{(1)}L_e^{(2)}\big].
+\end{equation}
+Here \(G_{-e}\) is the very same function on both sides,
+since it uses no indices of \(e\).
+
+\begin{lemma}\label{lem:transfer}
+The iterated limit of the right hand side of \eqref{eq:square}
+is at most \(1+\tau\), for every \(t=0,\ldots,b\).
+\end{lemma}
+\begin{proof}
+We verify why the possible dependence from the shared interval
+is covered by Lemma~\ref{lem:second}. This needs some care, as
+later colors can depend on all the earlier blocks.
+
+First take \(t=0\). For fixed \(a_0\) the doubled history law
+is the ordinary one for two primary indices conditioned to
+agree through \(a_0\). Apply the single-experiment calculation
+to the enlarged array including \(e'\). The conditioning is a
+finite history event of positive probability. The conditional
+law in each copy splits into the two families as in
+Lemma~\ref{lem:cond}. Lemma~\ref{lem:second} and cylinder
+approximation give the bound for each \(a_0\).
+
+Suppose \(1\le t\le b\). For fixed \(a_t\) and earlier indices,
+take the limits at \(j>t\) first. Again the agreement on a fixed
+finite interval has positive probability. We obtain ordinary
+conditionally independent copies at \(j>t\), using the doubled
+history. Each such copy has a common field on the visible
+paths and auxiliaries, with two conditionally independent
+families as before. The common field law depends only on
+the common histories. Each family uses the common field and
+just its own history together with the common histories.
+
+Here is a justification for passing these later conditional
+laws through the next limits even when the histories start to
+agree on a longer and longer interval. For a product of tests,
+a later-copy integral, given the histories, is of the form
+\begin{equation}\label{eq:kernel}
+  \int f(H_1,z)\,g(H_2,z)\,d\nu_{H_*}(z),
+\end{equation}
+where \(H_*\) is the common history, \(H_i\) denotes it
+together with the \(i\)-th hidden path indices, and \(z\)
+denotes the common fields. The measure \(\nu_{H_*}\) is their
+conditional law. This follows from Lemma~\ref{lem:cond} by
+generating the common fields first. The conditional functions
+can be taken bounded. Each of \(f,g\) can be approximated in
+\(L^1\) by finite cylinders under its own marginal with \(z\).
+The resulting integral is a finite sum of products of bounded
+history functions of the two separate histories. The error is
+uniform over all the index agreements here, since each of
+\((H_1,z),(H_2,z)\) has unchanged marginal. A function of
+\(H_*\) obtained by integrating a cylinder in \(z\) can itself be
+approximated in \(L^1\) by history cylinders. Consequently we can
+carry all these later kernels as finite history tests, to any
+accuracy, and then restore their conditional laws. Finite sums
+of products suffice for the cylinder weights.
+
+Now take the limit in \(a_t\) with \(a_{t-1},n_t\) fixed.
+For the remaining tests this simply makes the two hidden index
+paths agree forever after \(a_{t-1}\), since any fixed finite
+set of their indices then has precisely that law.
+Take the limit in \(n_t\) and then in \(a_{t-1}\).
+The resulting histories are ordinary doubled histories
+with independent hidden indices, as they agree in law with
+those histories on each fixed finite set of blocks once
+\(a_{t-1}\) is large. The color arrays at \(t\) give a coupling
+of their two families sharing the common fields. Its two
+conditional marginals given the histories are the required
+single-family laws. Indeed, in testing either marginal against
+a fixed history cylinder, the other path's finitely many
+tested indices are independent of the first path's indices
+once \(a_{t-1}\) exceeds the cylinder's blocks. The first path
+and the common histories have the original law throughout.
+This verifies the conditional assertion on cylinders and hence
+on the full history. No independence of the two families at
+\(t\) is asserted.
+
+The earlier colors at \(j<t\) are still fixed functions of
+finitely many history coordinates during those limits.
+The new coupling at \(t\), conditional on the histories, does
+not involve their column indices \(n_j\). Integrate it out, along
+with the later kernels, to get a bounded history test.
+The remaining limits give ordinary copies at \(j<t\), conditionally
+independent of the others given the histories. We have exactly the
+case of one specially coupled copy permitted by
+Lemma~\ref{lem:second}. The cylinder errors cost at most \(\tau\),
+as claimed.
+\end{proof}
+
+\subsection{The probability bound after matching}
+
+By \eqref{eq:square}, Lemma~\ref{lem:transfer}, and the
+single-experiment calculation, in the iterated limit
+\[
+ \E\big[G_{-e}(\E(L_e\mid\mathcal D_{e,t})-1)^2\big]
+                   \le (1+\tau)-2(1-2\tau)+(1+\tau)=6\tau .
+\]
+Thus by Cauchy--Schwarz the laws weighted by \(G\) and
+\(G_{-e}\) differ on \(\mathcal D_{e,t}\)-tests of absolute
+value at most one by at most \(\sqrt{(1+\tau)6\tau}\) in the
+limit. This bounds the supremum over the tests, since the
+inequality holds before taking limits. Take \(\tau\) so small
+that this is less than \(\delta/2\) and \(2\tau<\delta/2\).
+
+For a primary index \(e\) let \(B_e\) be the history event
+of a collision described after \eqref{eq:collision}. Let \(Z_e\)
+be the sum, over the blocks, of the pointwise conditional
+errors in \eqref{eq:err} for the selected entry, conditioning
+on the other entries of its block array. Its ordinary expectation
+is at most \(\sum_l\epsilon_l<\delta\). This uses the uniform
+choice of the index independently of the array. Thus we may
+fix finite indices in \eqref{eq:order}, simultaneously for
+all \(e,t\), such that
+\begin{align*}
+   &|\E G-1|<\delta,\qquad
+    \sup_{\substack{|f|\le1\\f\ \mathcal D_{e,t}\text{-measurable}}}
+           |\E (G-G_{-e})f|<\delta,\\
+   &\E G_{-e}\mathbf 1_{B_e}<3\delta,\qquad
+      \E G_{-e}\min(1,Z_e)<2\delta .
+\end{align*}
+For the last two inequalities use the single-experiment
+domination against fixed history tests. Finitely many strict
+bounds in an iterated ultralimit hold simultaneously at
+some finite choice of indices.
+
+Weight by \(G/\E G\), keep the \(R\) primary paths per label
+through \(T=a_b\), and forget the auxiliaries. Each tuple is
+possible, since the selections were from the original arrays.
+The full-face weights give all the required color equalities.
+It remains to check \eqref{eq:err}.
+
+For a hidden \(e\), let a test based on the other primary paths
+select any positions \(Q\) and word \(u\), or abstain.
+Partition the nonabstentions by the first interval \(J_t\)
+holding at least \(|Q|/(b+1)\) of the positions, and use only
+these positions in testing for a match. The event of such a
+match on that part and the corresponding target bound
+\(2^{-|Q|/((b+1)D)}\) on that part are
+\(\mathcal D_{e,t}\)-measurable. Their difference has absolute
+value at most one. Replace \(G\) by \(G_{-e}\) for this
+difference, at a cost of at most \(\delta\).
+
+Off \(B_e\), condition on the sampling indices and on all
+block entries other than the selected hidden entry in each
+block. Both the test choice and \(G_{-e}\) are now fixed.
+Indeed the auxiliary paths used in its weights have prescribed
+beginnings, and none of the used indices at this label coincide
+with the hidden ones. The remaining entries are independent
+across blocks with their respective conditional laws. By
+multiplication the conditional probability of the partial
+match is at most
+\[
+                   2^{-|Q|/((b+1)D)}+\min(1,Z_e).
+\]
+So the excess on this part with weight \(G\) is at most
+\(\delta+3\delta+2\delta\). Sum over the \(b+1\) parts and
+divide by \(\E G\). The result is less than \(\epsilon\).
+Taking a maximizing test at each visible input, abstaining
+if necessary, gives exactly the error bound in
+\eqref{eq:err}. This finishes Lemma~\ref{lem:match}.
+
+\newpage
+\section{Lifting a prescription on a box}\label{sec:split}
+
+Return to run \(r\) in the forcing and its \(d\) designated
+labels. Give each slot at \(i\) a mask from \(X_i\). Use any
+finite face complex \(\Ls\) in which every face has a mask tuple
+extending to a member of \(E\). We do not require that extension
+to be present in the complex. Allow some labels to have no slots.
+Initially, for the final application, we take the complex of
+all tuples in \(E\), with one slot per mask, and their restrictions.
+
+For some labels we will already be inside a box permitting
+arbitrary bits. Call those labels free and write \(J\subseteq I\)
+for the labels still subject to a probability bound. At the
+outermost level \(J=I\). A box used in the next lemma retains
+all slots at the free labels. At each \(i\in J\) it retains
+either all slots, or all slots with masks in one permitted
+exceptional set of Section~\ref{sec:masks}. It takes the induced
+subcomplex, so all partial faces in the box are included.
+
+\subsection{Appending seeds to slots}
+
+On an active designated Cohen coordinate \(\alpha_i\), a slot's
+word is already present at its singleton face. We use records
+in which each position at \(i\) is either specified on every
+slot at \(i\), in which case we call it frozen, or unspecified
+everywhere. Ignore labels without slots. We keep frozen
+positions unchanged.
+
+An extension may append a finite block of seeds of size \(R\)
+on \(J\) as in Section~\ref{sec:match}. Every old slot at \(i\in J\)
+gets copies indexed by the possible seeds of label \(i\).
+A face of copies is kept precisely if the old face was present
+and the new seeds are a restriction of a tuple obtainable by
+choosing one seed per label from an array in the block's support.
+Free slots are unchanged. Copy all old data to the new faces.
+This gives a face complex with a map back to the old one. It
+allows all the choices from any array in the support, regardless
+of the old face. Independent successive blocks amount to
+concatenating seeds. We can keep the full set of choices of the
+successive blocks or restrict to the choices coming from their
+concatenated arrays. In the latter case the discarded faces are
+unnecessary for the conclusion. In either case admissibility
+of the old masks is unchanged.
+
+For each newly frozen position at \(i\in J\) designate one
+permitted exceptional set of masks. On those masks the bits
+can be arbitrary. On every other mask, at every old slot, the
+bit must be the \emph{same function of the new seed at \(i\)}.
+This bit function is the one used in the error bound
+\eqref{eq:err} for the block. Even if the set includes all
+present masks we can supply an unused fair bit function.
+A direct way to freeze new positions is to give independent
+fair values to all new seeds on them and use those values
+except at the specified exceptional masks. Concretely, sample
+\(R\) independent uniform words at each label and take the word
+itself as the seed. This costs zero error with \(D=1\).
+At a free label use arbitrary values. The seed data may include
+more than just the bit values.
+
+\begin{lemma}[Lifting with a probability bound]\label{lem:split}
+At any cut, let a diagram in the frozen convention be given
+and prescribe a strengthening of its restriction to a box.
+Suppose that for each \(i\in J\), all assignments by this
+prescription to previously unfrozen positions at \(i\)
+are at masks within one permitted exceptional set at \(i\).
+In particular the assumption holds when the box chooses
+permitted sets throughout \(J\), or when it prescribes no new
+designated bits there.
+
+For every finite \(R\ge1\) and \(\epsilon>0\) there is a block
+extension as above, respecting the prescription at all its
+descendants, with parameters
+\[
+                     \big((B_{r-1}+1)^{|J|},\epsilon\big).
+\]
+\end{lemma}
+
+\noindent\textit{Proof.} Use induction on the cut, simultaneously for all \(J\), complexes,
+\(R\) and \(\epsilon\). Before the first designated stage use
+Lemma~\ref{lem:diagram} with a trivial block. At a limit take
+a smaller cut past the finite supports. At a successor through
+\(\alpha\ge\alpha_1\) lift the earlier part by induction at
+cut \(\alpha\). Carry both the old and the prescribed stage data
+to all descendants. Merge Cohen words. At a designated stage
+freeze any new positions by the direct method above, using
+the exceptional set from the hypothesis. This is possible even
+if several slots have the same mask. Their prescribed values
+at exceptional masks may differ. Copy the stage data over any
+new slots.
+
+As in Lemma~\ref{lem:diagram}, for each table affected at this
+stage take the old vertices and those brought in from their tag
+faces in the box. Keep all old and prescribed guesses.
+A profile needing a new check has a new vertex with tag face
+in the prescribed box, and a vertex with tag face outside it.
+Take the first of each kind in seat order as pivots. Every
+nonpivot sees both pivots and has a fresh view. The vertex
+outside has a slot with label in \(J\) outside the box.
+The first pivot's tag contains the nonempty \(S_\alpha\)
+and all its slots are inside the box. Hence the union of the
+two tags contains at least two labels.
+
+We give the construction for table indices \(s\ge r\) here
+and for \(s<r\) in Section~\ref{sec:short}. All further extensions
+at this step are at the earlier cut. At stage \(\alpha\) itself
+the vertex lists, the pivots and the old and prescribed data
+only get copied. Thus even when the earlier extensions introduce
+new slots the stage profiles have unchanged ancestor profiles.
+All operations are finite. Whenever composing extensions, we
+use the same requested \(R\) and concatenate independent seed
+blocks. For their errors one can spend less than
+\(\epsilon 2^{-j}\) on operation \(j\ge1\). This works without
+an advance bound on the finite number of operations.
+
+\checkpt{Tables \(s\ge r\)}
+For table \(r\) use Lemma~\ref{lem:signs}. For \(s>r\)
+use the same greedy choice of supplying seats starting at
+the two pivots, then have the helpers use the even parity
+split on their own set. The supplying seats number at most
+\(d\), and \(N_s-d\ge2m_s\). Hence the helpers get at
+least \(m_s\) signs right and all have tags contained in the
+union of their visible tags. No exceptions are needed for
+a hidden label in this case.
+
+Decide the sign of each vertex occurrence in the order of its
+tag face. Process each mask tuple on the tag with all current
+choices of its slots together. Retain all free slots, use a
+singleton mask at each label in \(J\) on the tag, and empty
+sets at the remaining labels in \(J\). In this earlier box
+decide the signs in the face records by repeated application
+of Lemma~\ref{lem:diagram}. Lift this prescription by induction
+at cut \(\alpha\). The decisions persist on descendants. This is
+a finite pass since the stage vertex sets only change by copying.
+
+On a fresh view showing both pivots compute the sign prediction
+and exceptional sets by the respective rule. With \(W\) the
+visible tag, make a box retaining all free slots, the visible
+singleton masks in \(J\cap W\), and the specified exceptional
+sets at \(J\setminus W\). Process each possible box once, with
+all current occurrences of the views assigned to it.
+
+For one view on its face \(F\), require column agreement
+with the hidden vertex's sign for all candidate hidden vertices
+in two cases.
+\begin{enumerate}
+\item The hidden tag is contained in \(W\). Its vertex is
+available on \(F\).
+\item The hidden tag adds just one label \(i\), and its mask
+belongs to the specified exceptional set. The vertex is available
+on the extension of \(F\) by that slot.
+\end{enumerate}
+These faces are all inside the box. In particular we may keep
+all free slots without requiring agreement at any additional
+candidates. Take all candidates in the current stage tables
+across every occurrence of this view. The requirements for
+the one view are on a single star.
+By Lemma~\ref{lem:columns} in the earlier diagram on the box,
+there are infinitely many suitable columns. Choose \(B_s\)
+per view and require the appropriate earlier face records to
+decide the bits there, using Lemma~\ref{lem:diagram}. Lift by
+the earlier induction. Put the predicted sign at all these
+positions in the new entry.
+
+The positions for different views can differ. A processed box
+needs no second visit since the face decisions are inherited
+by all copies, even when hidden candidates are duplicated.
+In any profile needing a check the nonpivots use the same
+pivots. Apply the sign rule to any completion of the masks
+to \(E\). Every counted point really scores, forced by the
+earlier record on that profile. Fill unused fresh guesses
+arbitrarily. This completes the construction at \(s\ge r\).
+
+\section{Handling the shorter tables}\label{sec:short}
+
+\noindent\textit{Proof of Lemma~\ref{lem:split}, continued.}
+Let \(s<r\), \(b=B_s\), and consider the profiles still
+needing a check at this table. Each has the two pivots just
+specified. From the tag face of the outside pivot choose
+the first label \(i\in J\) whose slot is outside the original
+box. Let its mask be \(x_i\). Every nonpivot can compute
+\((i,x_i)\) from its view and all its table entries in question
+are fresh. If \(J=\varnothing\) there is no such profile.
+
+Process the finitely many pairs \((i,x_i)\) in turn. For the
+current pair work first on the subcomplex retaining only mask
+\(x_i\) at \(i\) and \emph{all} slots at every other label.
+Call this box \(P\). The whole profile of interest is in \(P\).
+Our goal is a single choice of \(b\) columns on which every
+vertex value in the current table on this box is constant.
+The constants are allowed to depend on the vertex occurrence.
+This time the columns are shared across all the relevant
+views in the box, and we need no ultrafilter signs.
+
+\subsection{The construction within the box}
+
+Work at cut \(\alpha\), before the current stage. Within \(P\)
+declare \(i\) free too, so that
+\(J'=J\setminus\{i\}\) is the set still subject to a bound.
+If \(J'\) is empty, use the finite column pigeonhole principle
+in the earlier diagram and decide all the bits at their faces.
+The following argument also works with trivial blocks in
+this case.
+
+Make an infinite sequence of finite passes at the earlier cut
+in \(P\). Pass \(l\) decides column \(l\) of all the specified
+vertex occurrences, at their own tag faces, including all their
+current copies. This can be done by the earlier induction with
+\(J'\). Indeed use boxes of singleton visible masks at labels
+in \(J'\), keeping all the free labels and using empty sets
+at unused labels of \(J'\). As when deciding signs, process
+each mask tuple on each tag once, all its present copies
+together. The induction covers all descendants. We are only
+deciding finitely many bits at a time. The full infinite
+sequence is a way to make a finite choice, with no limit
+condition in the forcing.
+
+Choose the size \(R_l\) and error \(\epsilon_l\) of the block
+for pass \(l\) as required by Lemma~\ref{lem:match} for output
+size \(R\), length \(b\), arbitrarily small prescribed output
+error, and
+\[
+                         D=(B_{r-1}+1)^{|J'|}.
+\]
+Concatenate independent blocks for the finite operations in
+one pass, distributing the error as before. The positions newly
+frozen on \(J'\) are disjoint from those of all preceding passes.
+Each has one permitted exceptional set, and off that set the
+bit is a function just of its seed in this pass. In particular
+all the bit functions used in the probability lemma are defined
+independently of the slots before the pass.
+
+For each \(l\), color a tuple of paths through pass \(l\) by
+the vector of the decided column-\(l\) values of all the
+vertex occurrences present at the start of this construction
+in \(P\). For each original occurrence use the paths restricted
+to the labels in its tag. Free slots have no seed attached.
+The same paths apply simultaneously to all original occurrences
+because extensions append their seeds independently of the
+old faces. All tuples of paths possible in the sense of
+Lemma~\ref{lem:match} have these decisions, and the length of
+the vector is fixed, regardless of the growth in the number
+of copies. Take the blocks independent of one another, as the
+entire diagram construction is done before sampling.
+
+Apply Lemma~\ref{lem:match}. Stop at its finite \(T\), keeping
+only the copies on the path tuples from the new block and
+their restrictions. These are actual faces of the diagram at
+that point. The new block on \(J'\) has exponent parameter
+\[
+                    (b+1)D\le (B_{r-1}+1)^{|J|}.
+\]
+The \(b\) selected positions give the required constant values
+on every remaining occurrence. All statements about the
+column bits are forced by the corresponding face records.
+This explains the drop from \(J\) to \(J'\) needed in the proof.
+Without freeing the additional label at a shorter table the
+loss \(b+1\) could recur without a bound in terms of \(d\).
+
+\subsection{Lifting the result out of the box}
+
+The box \(P\) retained every slot on each label other than
+\(i\), including singleton faces even when they do not occur
+in any full profile inside \(P\). Thus on \(J'\) we have the
+entire prescription for the newly frozen words. Append the
+matched path block at these labels to the diagram on the
+whole complex, copying the old records. All chosen seed tuples
+are available on every old face. On \(i\), newly frozen
+positions in \(P\) have so far received assignments only at
+the one mask \(x_i\). Freeze them with this singleton as
+exceptional set and a fresh independent fair word elsewhere.
+Add the corresponding \(R\) seeds at \(i\) independently to
+the path arrays on \(J'\). No bits at previously free labels
+need a probability bound.
+
+Before doing any further lifting, put the prescribed new
+Cohen bits into the whole earlier diagram just copied.
+This is a strengthening, as only Cohen words are extended.
+On \(J'\) use the prescribed singleton-face values on all
+slots. At \(i\) use the preceding singleton exception, and
+on the old free labels use the prescribed values. The
+restriction of this diagram to \(P\) has a strengthening given
+by the matched diagram there, copied over any new slots at
+\(i\). Its designated words are already in place. To see
+that the domains agree, a face in the lifted box is an old
+face of \(P\) together with a restriction of a matched path
+tuple, and possibly a copy index at \(i\). These are exactly
+the copies just retained in \(P\), with that extra duplication.
+
+Apply the induction at cut \(\alpha\) to this prescription
+on \(P\) with the \emph{original} \(J\). The hypothesis on
+new designated bits is satisfied even though \(P\) includes
+all masks at \(J'\), since the prescription now requires no
+additional bits. Any bits used in this further lifting come
+from a fresh block, with the bound for \(J\). This last step
+does not multiply the exponent parameter of the matched block.
+We concatenate the two independent blocks.
+
+\checkpt{Filling the current table}
+On every fresh view for this pair of pivots and this \((i,x_i)\),
+pair the nonpivots in seat order, including the hidden seat in
+that list. Use the copy and complement rule on the common
+positions just obtained. The partner's value is decided on
+its own tag, so it is available on the view. Every nonpivot
+in a profile of this class chooses the same columns and pairs.
+They get at least \(m_s\) points since \(N_s-2\ge 2m_s\).
+Later processing of another pair \((i,x_i)\) only duplicates
+these decisions and preserves them.
+
+After the finite passes, fill all unused fresh entries
+arbitrarily. As in Lemma~\ref{lem:diagram}, each entry is
+made on its view tag and used on every extension. No old or
+prescribed check has changed. Every earlier induction used
+in this construction was at cut \(\alpha\), strictly below the
+successor under consideration. Only finite initial segments
+of the column passes are used. This proves the successor
+step and finishes Lemma~\ref{lem:split}.\hfill\(\square\)
+
+\section{Defeating the smaller strategy}\label{sec:defeat}
+
+Use one slot per occurring mask and take as faces all mask
+tuples in \(E\) and their restrictions. Start every record at
+\(p_*\). This is coherent by \eqref{eq:tags} and the choice of
+parameters. No designated position is initially assigned.
+
+Use Lemma~\ref{lem:split} throughout with \(J=I\), \(R=1\).
+Choose \(\epsilon>0\) so small that
+\begin{equation}\label{eq:errorend}
+                2^{-K}+d(2^{-\eta K/D_r}+\epsilon)<\pi/2 ,
+\end{equation}
+which is possible by \eqref{eq:K}. Spend less than
+\(\epsilon 2^{-j}\) on the \(j\)-th use. Concatenate the blocks
+independently as in Section~\ref{sec:match}. Thus there is
+one joint law of the paths, with one path per label, giving
+compatible slot choices on every mask tuple in \(E\)
+simultaneously. In particular a path at \(i\) is used across
+\emph{all} its masks. Each frozen position has one permitted
+exceptional set at its label. On every mask outside that set,
+its bit is a function of that label's path. These bit functions
+have parameters \((D_r,\epsilon)\).
+
+\checkpt{First pass}
+Decide the last player's announcement on the \(d\) designated
+stacks. For each mask tuple in \(E\) in turn, take its box of
+singleton masks and decide these announcements in all current
+cells with those masks. A cell is a full face of slots.
+Work inside the box, using ordinary finite face extensions in
+Lemma~\ref{lem:diagram}, and lift the result with
+Lemma~\ref{lem:split}. Descendants inherit the decisions.
+This takes finitely many operations.
+
+\checkpt{Choosing the last stack}
+For each \(x\in E\) use the current joint law of the paths
+to select a cell there. Consider the sum over \(x\in E\),
+weighted by \(\nu(x)\), of the probabilities that the resulting last-seat announcement
+succeeds at a stack \(z\). There are finitely many positions
+in these announcements. Assign those bits of \(z\) independent
+fair values and put zeros elsewhere. Each announcement has
+probability \(2^{-K}\) of success. Fix an eventually zero
+\(z\) making this sum at most \(2^{-K}\).
+This bound persists as we append further independent blocks
+and copy the decisions.
+
+\checkpt{Second pass}
+With this \(z\) at the last seat decide the announcements
+at \(i\in I\), each in the face omitting \(i\). This time
+use boxes of singleton masks on the visible labels only.
+The antichains of Section~\ref{sec:supports} are available
+in those face orders. Once again process all current slots
+of the given masks together and lift by Lemma~\ref{lem:split}.
+Thus in the final diagram the announcement at \(i\) is the
+same on every cell with the same visible slots.
+Freeze any as yet unassigned requested positions on designated
+stacks with fresh fair bits, using the empty exceptional set.
+This last operation only extends Cohen words and copies the records.
+
+\checkpt{One simultaneous choice}
+For any fixed \(x\in E\) and \(i\in I\), condition on all the
+paths except that of \(i\). The announcement at \(i\) and
+the exceptional sets of its requested positions are fixed.
+If at least \(\eta K\) of those sets omit \(x_i\), test the
+predicted word on just those positions. Otherwise abstain.
+By the conditional error bound \eqref{eq:err} the probability
+of success with at least that many omissions is at most
+\(2^{-\eta K/D_r}+\epsilon\). The positions are distinct.
+
+Sample a mask tuple independently from \(\nu\).
+By the union bound, the choice of \(z\), and \eqref{eq:errorend},
+the event that the tuple belongs to \(E\) and its cell has
+either a last-seat success or a designated success with at least
+\(\eta K\) omissions has probability less than \(\pi/2\).
+On the other hand, fix the sampled paths first. At each
+visible mask tuple take the list of the \(K\)
+exceptional sets associated with that seat's requested
+positions. They are functions of the visible masks because
+we chose the paths once and for all. By Lemma~\ref{lem:masks}
+the tuple is in \(E\) with at least \(\eta K\) omissions
+at every designated seat with probability at least \(\pi/2\),
+for every such choice of paths. Subtracting the preceding
+strictly smaller bound gives a choice of paths and a tuple
+in \(E\) where all designated seats and the last seat fail. The full cell record is an
+actual condition of \(P_\lambda\) below \(p_*\), forcing the
+announcements and the bits witnessing their failure. This
+is the desired contradiction.
+
+\checkpt{Conclusion}
+For the arbitrary run \(r\) and \(K_r\le K\le B_r\) we have
+\(M(K,1)>d_r+1\) and \(M(K,m_r)\le d_r+m_r+1\).
+The deletion argument on page one gives
+\[
+              M(K,j)=d_r+1+j\qquad(1\le j\le r+1).
+\]
+All lower bounds were proved in the presence of all the
+tables, so one and the same extension satisfies this for
+every \(r\ge1\). This proves Theorem~\ref{thm:main}.
+
+\section{Size estimates and consequences}\label{sec:sizes}
+
+\checkpt{Bounding the guess count}
+With \(m=r+1\ge2\) we have \(g\le(2d)^r\),
+\(\log_2(2d)\le22m\), \(c=2^{14}m^2\), and \(t_0=2^{r+17}m^2\).
+It follows that
+\[
+ \log_2(1+gc|\Y|)\le22mr+23+2\log_2 m\le22m^2 .
+\]
+Hence
+\[
+  \log_2(2/\pi)+\log_2(d+1)
+  \le 2+22\cdot2^{r+17}m^4+22m
+  <2^{r+22}m^4=\eta\, 2^{r+33}m^4 .
+\]
+Since \(K_r/D_r=2^{r+33}m_r^4\), this gives \eqref{eq:K}.
+For example, taking \(B_r=K_r\) throughout gives the recurrence
+on page one.
+For a \emph{single} desired run of length \(r\), include
+just that team's tables at every positive finite guess
+count. Then every table is treated as table \(r\) in
+Section~\ref{sec:split}, with no shorter teams, and \(D_r=1\)
+suffices. In this version a run of length two already follows at
+\(n=2^{39}\cdot3^5+2\), \(K=2^{35}\cdot3^4\). These are sufficient bounds.
+
+\begin{corollary}
+The first-win threshold \(M(K,1)\) in the simultaneous model
+is unbounded in \(K\). Its growth can be made arbitrarily slow
+in the following sense. Given any ground-model function
+\(f:\mathbb N\to\mathbb N\) tending to infinity, the construction
+can ensure \(M(K,1)\le f(K)\) eventually.
+\end{corollary}
+\begin{proof}
+It is unbounded along \(K_r\). Choose each \(B_r\) so large
+that \(f(K)\ge d_{r+1}+2\) for every \(K\ge B_r\).
+For \(B_r\le K\le B_{r+1}\) truncate the strategy at
+\(B_{r+1}\) and delete players to obtain the claim.
+\end{proof}
+
+\newpage
+\subsection{Restrictions on the length of a run}
+
+A useful ZFC bound from the earlier first-win argument improves
+the elementary complementation bound by two seats. We include
+its proof because the distinction matters for small \(K\).
+The proof makes no measurability assumption on the strategies.
+
+\begin{proposition}\label{prop:plus2}
+For \(K\ge2\) and \(w\ge1\) one has \(M(K,w)\ge 2w+2\).
+\end{proposition}
+\begin{proof}
+By truncating to two guesses and adding idle seats it suffices
+to rule out \(2w+1\) players guaranteeing \(w\). Fix stacks on
+the last \(2w-1\) seats up to complementation, and average over
+their \(L=2^{2w-1}\) independent orientations. For stacks
+\(x,y\) at the first two seats, write \(A_y(x),B_x(y)\) for
+their respective success probabilities under this average.
+For each fixed subscript the function is continuous with
+fair product mean \(1/4\), as it averages \(L\) two-bit
+cylinder indicators. Each later seat scores at most \(1/2\)
+on average by pairing its two orientations.
+Thus a guarantee of \(w\) requires
+\[
+   P_x(y):=\tfrac14-B_x(y)\ \le\ A_y(x)-\tfrac14=:Q_y(x).
+\]
+
+We show that equality must hold everywhere. There are only
+countably many possible functions \(Q\). For each one the set
+of \(y\) satisfying \(P_x(y)\le Q(x)\) for \emph{every} \(x\)
+is closed. Select the first such function at each \(y\) in
+a fixed enumeration, giving a Borel assignment \(Q'_y\).
+Then \((x,y)\mapsto Q'_y(x)\) is jointly Borel. With fair
+product measures, \(x\mapsto\int Q'_y(x)\,dy\) is continuous
+by dominated convergence, and nonnegative since \(P_x\) has
+mean zero. Its integral is zero by Fubini. Full support gives
+zero everywhere, so for each \(x\), \(P_x(y)=Q'_y(x)\) for
+almost every \(y\).
+
+Consequently \(x\mapsto P_x\) is continuous in \(L^1\), by
+dominated convergence applied to \(Q'_y(x)\).
+Distinct possible \(P_x\)'s have distance at least
+\(2^{-4L}/L\), since any difference persists on a cylinder
+of at most \(4L\) bits and has magnitude at least \(1/L\).
+Thus the map is locally constant, even as a map to actual
+continuous functions. Now \(P_x(y)\) is jointly measurable,
+and its integral over \(x\) is continuous in \(y\) and zero
+almost everywhere by the equality with \(Q'_y(x)\). It is
+therefore zero everywhere. For each \(y\), the original
+inequality between two continuous functions of \(x\) with
+equal integrals must be equality.
+
+Every later seat must therefore attain its average bound on
+every choice of stacks. Fix the visible stacks for one of
+them. Choose its own two requested bits with parity different
+from that of the prediction. Neither orientation scores on
+this view, a contradiction.
+\end{proof}
+
+\checkpt{Can the guess count be fixed?}
+At \(K=1\) the thresholds are \(2w\) by complementation
+and pairing. For a run with \(K\ge2\) and
+\(M(K,w+j)=n+j\) for \(0\le j\le r\), one has
+\[
+                   2w+r+2\le n\le 2^K w .
+\]
+The left bound uses Proposition~\ref{prop:plus2} at \(w+r\).
+For the right bound form \(w\) teams of \(2^K\) players each.
+On the first \(K\) positions assign each member of a team
+a different target for the sum modulo two of the team's words.
+Each predicts the unique word giving their target. Exactly
+one per team scores.
+
+In particular, a run starting at the first win has
+\(r\le 2^K-4\) for \(K\ge2\). The argument leaves open whether
+one fixed \(K\) can give unbounded run lengths with a varying
+initial score \(w\).
+
+\newpage
+
+\begin{corollary}
+For unbounded finite runs in one model, the smallest possible
+continuum is \(\aleph_{\omega+1}\), relative to ZFC.
+\end{corollary}
+\begin{proof}
+If \(2^{\aleph_0}\le\aleph_p\) for a finite \(p\), then for
+every \(K\ge2,w\ge1\),
+\[
+                     2w+2\le M(K,w)\le 2w+p+1 .
+\]
+The lower bound is Proposition~\ref{prop:plus2}.
+For the upper bound label the stacks injectively below
+\(\aleph_p\). For \(j=p,\ldots,1\) remove the seat with largest
+current label \(\beta\), breaking ties by seat number. Relabel
+the remaining possibilities by a fixed injection of \(\beta+1\)
+into \(\aleph_{j-1}\). Remove the largest remaining natural
+label too. The \(2w\) survivors lie in a finite set of candidates
+obtained by reversing the relabelings up to this last label.
+Each survivor sees all removed seats, hence gets the same
+removals on the visible stacks. Choose the same \(K\) positions
+on which each candidate stack is constant, by repeating a
+column of the finite set. The survivors can pair up for
+\(w\) points by the copy and complement rule.
+A run starting at any score \(w\) therefore has length at most
+\(p-1\), by applying the two bounds to its endpoints.
+The continuum cannot be \(\aleph_\omega\) by K\"onig's theorem.
+
+Starting with GCH, the iteration length in Section 4 is
+\(\lambda=\aleph_{\omega+1}\), and \(\lambda^\omega=\lambda\).
+By induction the dense presentations and sets of nice names
+have size at most \(\lambda\), using finite records and countable
+antichains. The iteration preserves cardinals and adds \(\lambda\)
+distinct Cohen stacks. Thus the continuum is exactly \(\lambda\).
+\end{proof}
+
+\newpage
+\section{A smaller simultaneous guess bound}\label{sec:batch}
+
+For one guess count per run, the same conclusion holds with
+\[
+      n_r=2^{2r+35}(r+1)^5+2,\quad
+      \boxed{\ K_r=2^{e_r},\quad e_r=(4^r-2^r)(r+1)^5.\ }
+\]
+The \(e_r\) are integers. The saving comes from freeing several
+labels at once in Section~\ref{sec:short}.
+
+Put \(B_s=K_s,\ q_s=N_s-2m_s-1=d_s-s-2\), and use
+\[
+ H_r=\max\big(\{1\}\cup\{(B_s+1)^{1/q_s}:1\le s<r\}\big).
+\]
+Use \(H_r^{|J|}\) in Lemma~\ref{lem:split} and \(D_r=H_r^{d_r}\)
+in \eqref{eq:K}. Only the shorter tables require a change.
+
+\checkpt{Choosing more pivots}
+For \(s<r\), start with the two pivots in Section~\ref{sec:split}.
+Add a seat contributing the most new labels of \(J\), breaking
+ties by seat index. Stop when there is no positive gain or
+there are \(N_s-2m_s\) pivots. Every nonpivot sees exactly
+the same greedy choices on its view, because omitting a seat
+never chosen leaves each choice and the stopping rule unchanged.
+The nonpivots still have fresh views and number at least \(2m_s\).
+Let \(L\) be the set of labels of \(J\) covered by the pivots.
+Process the finitely many possibilities for \(L\) and the
+visible masks \((x_i)_{i\in L}\). For each possibility retain
+just mask \(x_i\) at each \(i\in L\), and all free slots.
+
+If \(|L|<q_s\), the procedure exhausted the labels of \(J\)
+in this profile. Indeed the initial pivots cover at least
+one such label and each added pivot supplies at least one more.
+Choose empty sets at \(J\setminus L\). Every relevant profile
+is now inside the box. In the earlier diagram there choose
+\(B_s\) identical columns on the finitely many vertex occurrences
+and decide the bits as in Lemma~\ref{lem:diagram}. Lift with
+the original \(J\) by the earlier induction. All new designated
+bits prescribed on \(J\) are at singleton masks.
+
+If \(|L|\ge q_s\), retain all slots on \(J'=J\setminus L\).
+Use Section~\ref{sec:short} with every \(i\in L\) newly free
+inside the box. The paths are on \(J'\), and the bound is
+\[
+                 (B_s+1)H_r^{|J'|}\le H_r^{|J|}.
+\]
+On lifting out, use a singleton exception at each \(i\in L\)
+and independent fresh words elsewhere at those labels. All
+slots on \(J'\) were retained, so the rest of the lifting
+argument is unchanged. In both cases pair the nonpivots in
+seat order on the common columns. This proves the modified
+induction.
+
+\checkpt{Checking the exponents}
+Write \(h_s=e_s/d_s=(1-2^{-s})2^{-35}\). Since \(q_s>d_s/2\),
+\[
+ \frac{\log_2(B_s+1)}{q_s}-h_s
+ \le\frac{1+(s+2)h_s}{q_s}
+ \le\frac{2(s+3)}{d_s}\le 2^{-s-37}
+ =\tfrac12(h_{s+1}-h_s).
+\]
+The last inequality uses \(8(s+3)\le 2^s(s+1)^5\).
+Thus for \(r\ge2\), \(\log_2 H_r\le h_r-2^{-r-36}\).
+It follows that \(e_r-d_r\log_2 H_r\ge2^{r-1}(r+1)^5
+\ge r+33+4\log_2(r+1)\). For \(r=1\) the difference is
+\(64\ge38\). This proves \eqref{eq:K} and the stated bound.
+\end{document}
+

@@ -1,0 +1,757 @@
+% Self-contained mathematical text for K=2.
+% Requires amsmath, amssymb and theorem/lemma environments.
+\section{A quantitative obstruction from the lottery deficit}
+
+Let $v_n$ be the supremum of the guarantees of finite lotteries
+in the two-guess binary game on countable stacks. Put
+\[
+  d=\sup_n(n/2-v_n).
+\]
+Freezing a stack and using both its orientations gives
+$v_{n+1}\le v_n+1/2$, so this supremum is a limit. Complementation
+also gives $v_n\le n/2$.
+
+\begin{theorem}
+Suppose $d<\infty$. Then for all sufficiently large $n$,
+\[
+   G(n)\ \ge\ \left\lceil n/2-d\right\rceil-1 .
+\]
+Consequently, for sufficiently large $w$,
+\[
+    \lceil 2d\rceil\ \le\ M(w)-2w
+                 \le\ \lfloor 2d\rfloor+1.
+\]
+In particular only finitely many runs with at least two
+adjacencies are possible. If $2d$ is not an integer then
+$M(w)=2w+\lceil2d\rceil$ eventually.
+\end{theorem}
+
+The lower bound on $M(w)-2w$ follows from $G(n)\le v_n$ and
+integrality, since $2(n/2-v_n)\to2d$. For the upper bound take
+$n=2w+\lfloor2d\rfloor+1$ in the score inequality.
+In any run each step decreases the excess by one. The displayed
+interval has width at most one, giving the run assertion.
+
+To prove the score inequality fix $c>d$ and take large $n$
+with $n/2-c$ integral. We will guarantee $n/2-c$. It suffices
+to do this twice, using the smallest suitable $c$ for each parity.
+In what follows, a polylogarithmic bound means
+$O((1+\log n)^a)$ for a fixed finite $a$. All constants may
+depend on $c,d$ and on one fixed finite lottery. Every finite
+choice uses a preassigned order.
+
+\paragraph{Plan.}
+Most players use a short list with average loss strictly below
+$c$. A smaller set of players chooses the list index and
+compensates the fluctuations. To avoid paying a second team's
+full loss, the set of compensating players is itself selected
+from the deal. A partition into subcubes ensures that each
+ordinary player can identify the same choice without knowing
+their own stack. The small mean slack of the ordinary list covers
+all costs of this selection.
+
+\subsection{A short lottery arbitrarily close to the limiting deficit}
+
+This construction works on any specified set of $s$ ordinary
+players, where $n/2\le s\le n$. Its loss is measured from $s/2$.
+We will get mean loss strictly below $c$. The main point is to
+keep the lottery short even when the original near-optimal
+lotteries have no given length bound.
+
+Fix small $\varepsilon,\delta>0$ and a small rational $\alpha>0$.
+We will take $p$ sufficiently large in terms of these constants.
+Choose a fixed finite lottery on $p$ players with mean score at
+least $p/2-d-\varepsilon$ on every deal. Use its $p$ players as
+boxes of actual players.
+
+\paragraph{Assignments with some players omitted.}
+Fix $0<\lambda<\delta/20$ and put $\tau=\lambda\delta/4$.
+Use $T=O(1+\log n)$ assignments of the $s$ players, each player
+either omitted or put into one of the $p$ boxes. Under a uniform
+assignment from this list let $u_i$ be the indicator that $i$ is
+omitted and let $\lambda_i=\mathbb E u_i$. Arrange that
+\[
+\begin{split}
+ &\lambda/2\le\lambda_i\le 2\lambda,\qquad
+   |\mathbb E (u_i-\lambda_i)(u_j-\lambda_j)|\le \tau^2/2
+                      \quad(i\ne j),\\
+ &\Pr(u_j=1\mid u_i=1)\le 2\lambda,\qquad
+   \Pr(i,j\text{ are in the same box})\le2/p\quad(i\ne j).
+\end{split}
+\]
+Here two omitted players do not share a box. These conditions
+hold for some such list by independent sampling with probability
+$\lambda$ of omission and otherwise a uniform box, independently
+at each seat. Indeed it suffices to approximate the finitely many
+one- and two-player frequencies within a sufficiently small
+constant. Hoeffding's bound and a union bound over $O(n^2)$
+tests give the assertion.
+
+\paragraph{Testing a box.}
+Give the players distinct binary columns $v_i$ of length
+$a=O(1+\log n)$ with first coordinate one. At position $t$
+give a box the color
+\[
+                       C(t)=\sum_{i\text{ in box}} x_i(t)v_i .
+\]
+Use an independently chosen linear functional on each box's
+color space, taking the first coordinate with probability
+$1-\alpha$. In the remaining fraction $\alpha$ of choices use a
+uniform member of a list of $O(1+\log n)$ linear functionals
+such that every nonzero difference is sent to each of zero and
+one on at least a third of that list. Independent uniform functionals work by
+the same sampling bound, since $2^a$ is polynomial in $n$.
+Add an independent fair complement bit throughout each box.
+This gives its virtual binary stack. Run the fixed lottery on
+these stacks. Listing all assignments, maps, complements and
+lottery entries with the prescribed rational weights by repetition
+gives $R$ trials, where $R$ is polylogarithmic.
+
+Write $t,t'$ for the two positions selected at a box, $b$ for the
+predicted parity, and $S=C(t)+C(t')$. Conditional on the assignment,
+lottery entry and the other boxes' maps and complement bits, the
+positions, $b$ and $S$ are fixed. The virtual score is half the
+probability that its functional sends $S$ to $b$, by the independent
+fair complement. Hence the expected total number of wrong virtual
+parities is at most $2d+2\varepsilon$.
+
+Call a box bad unless $b=0$ and $S=0$. In a bad box the probability
+of a wrong virtual parity is at least $\alpha/3$, taking
+$\alpha<1/2$. If $b\ne S_0$, where $S_0$ is the first coordinate,
+that probability is at least $1-\alpha$. Thus
+\[
+\begin{split}
+ \mathbb E\#\{\text{bad boxes}\}&\le D=3(2d+2\varepsilon)/\alpha,\\
+ \mathbb E\#\{\text{boxes with }b\ne S_0\}
+                           &\le (2d+2\varepsilon)/(1-\alpha).
+\end{split}                                                     \tag{1}
+\]
+
+\paragraph{Frequent and infrequent acceptances.}
+Player $i$ accepts a trial if present and, in their box,
+$b=0$ and $S\in\{0,v_i\}$. They can test this because their own
+omitted term is either zero or $v_i$. In a good box everyone
+accepts. In a bad box at most one player accepts. Let $R_i$ be
+this indicator and $r_i=\mathbb E R_i$ over the uniform trial list.
+Call $i$ exceptional if $r_i<1-\delta$.
+
+Player $i$ suspects another player $j$ if
+$\mathbb E(R_j\mid u_i=1)<1-\delta/2$. This test uses only trials
+where $i$ is omitted. In these trials all box stacks, guesses and
+acceptances are visible to $i$. The set of exceptional players
+and each player's suspect set have size less than a common fixed $H$.
+Indeed for every set $I$ of players,
+\[
+           \sum_{j\in I}(1-r_j)
+                \le 2\lambda |I|+D+(2/p)\binom{|I|}{2}.
+\]
+Count omissions, one member of $I$ per bad box, and colliding
+pairs in $I$ for additional members. Conditional on $u_i=1$,
+the same upper bound holds for $I$ excluding $i$, with the last
+two terms multiplied by $2/\lambda$. Choose $H$ sufficiently
+large and then $p$ sufficiently large so that
+\[
+       2\lambda H+(2/\lambda)\big(D+(2/p)\binom H2\big)
+                         <\delta H/2 .
+\]
+The two assertions follow by applying the bounds to $H$ players.
+
+For any one exceptional $j$, at most $K_0=\lceil 2/\tau^2\rceil$
+other players fail to suspect it. In fact every such $i$ has
+\[
+    \mathbb E (u_i-\lambda_i)R_j
+       =\lambda_i\big(\mathbb E(R_j\mid u_i=1)-r_j\big)>\tau.
+\]
+For a set of $q$ such players, summing and applying Cauchy--Schwarz
+gives $q^2\tau^2\le q+q^2\tau^2/2$ by the covariance bound.
+This estimate uses no regularity of the fixed lottery or its
+dependence on the visible stacks.
+
+\paragraph{The ordinary predictions.}
+Every player uses only trials in which they are present.
+An exceptional player chooses uniformly from all such trials.
+A nonexceptional player chooses uniformly from the accepted
+trials after discarding any that put a suspect in their own box.
+The retained fractions are at least $1-2\lambda$ and
+$1-\delta-2H/p$, respectively. For either rule, use the box's
+predicted parity $b$ to infer the player's own parity by subtracting
+all other members' true parities in that box. This inference is
+wrong precisely when $b\ne S_0$, since the first coordinates
+of all the $v_i$ are one.
+
+At any box in a trial, at most one nonexceptional player can make
+a wrong inference on a retained trial, by uniqueness of a bad
+acceptance. If there is also an exceptional player present then
+the nonexceptional one failed to suspect that player. Thus the
+total number of retained wrong inferences, before normalization,
+is at most one per box with $b\ne S_0$, plus collisions of two
+exceptional players or of an exceptional player with a player
+failing to suspect them. There are at most $\binom H2+HK_0$ such
+pairs on the deal, each together on at most a $2/p$ fraction
+of trials.
+
+Use a fair first predicted bit and infer the second by the
+selected parity. Each parity error costs $1/2$ in expected loss.
+After normalization, (1) bounds the total expected loss by
+\[
+     \frac{(d+\varepsilon)/(1-\alpha)
+                    +p^{-1}(\binom H2+HK_0)}{1-\delta-2H/p}.
+                                                                  \tag{2}
+\]
+Choose $\varepsilon,\alpha,\delta$ small, then $\lambda,H,K_0$
+as specified and finally $p$ sufficiently large to make (2)
+strictly less than $c$. Also take $p>4d+4$ for the separate
+transfer tests below.
+
+\subsection{Controlling the fluctuations of the ordinary list}
+
+Each player has a list of at most $R$ retained trials, in a
+fixed common order. Use an external index
+$(v,\theta)$, where $v$ runs over $M/2$ indices and $\theta$
+over $\{0,1\}$, jointly forming $V=\mathbb F_2^{\log_2 M}$
+of size $M$. Take $M$ a polylogarithmic power of two with
+$M/R\to\infty$, enlarged later if necessary. Reduce $v$ modulo the
+local list length. The error on each selection probability is
+multiplicatively $1+O(R/M)$ on the upper side. These probabilities
+are used only on nonnegative expected losses averaged over $\theta$.
+
+To realize the fair first prediction on positions $t,t'$, player
+$i$ predicts the bit at $t$ that would make the XOR of all the
+ordinary players' bits at $t$ equal $\xi_i+\theta$, for public signs
+$\xi_i\in\mathbb F_2$ chosen below. Add the inferred parity for
+the second bit. This makes the expected losses above exact
+over $\theta$ at fixed $v$.
+
+Write $F^{\rm ord}(v,\theta)$ for $s/2$ minus the actual ordinary
+score. By (2), there is a constant $\eta>0$ such that every
+deal has mean ordinary loss at most $c-3\eta$ for all
+sufficiently large $n$.
+
+\paragraph{Uniform control of the signed loss.}
+One can choose signs so that on every deal and every index,
+\[
+                    |F^{\rm ord}(v,\theta)|\le n^{2/3}/4
+                    \tag{3}
+\]
+for all sufficiently large $n$. To see this, for every trial and
+box record $b$ and whether $S=0$, $S=v_i$ for a specified $i$,
+or neither. There are at most $(2n+4)^{pR}$ records. Together
+with the fixed assignments a record determines every acceptance,
+every suspect set and every player's final list. The positions
+themselves need not be recorded.
+
+For any record and $v$, group the players by their selected trial
+and box. There are at most $pR$ groups. Within a group all
+players with correct parity succeed exactly when their sign
+$\xi_i$ equals a common bit. At most $H+pR$ players on the
+actual deal can have wrong parity at the given index, by counting
+all exceptional players and at most one nonexceptional player per
+trial and box. Choose independent fair $\xi_i$. Their absolute
+imbalance in each of the at most $(2n+4)^{pR}MpR$ groups is
+simultaneously $O(\sqrt{n(pR\log n+\log M)})$ for a suitable
+choice, by the binomial tail and a union bound. Summing over at
+most $pR$ groups per index, with $O(H+pR)$ extra for incorrect
+parities, proves (3).
+
+\subsection{How a bank of pairs pays a signed table}
+
+A bank of pairs will supply a mask $U$ in a binary vector
+space $V$ of some polylogarithmic order $M$. Here $M$ is local
+to the bank. We also allow a gate with $Z$ possible values,
+where $Z$ is polylogarithmic. The gate value is computed
+outside the bank. Fix $B=\lceil n^{2/3}\rceil$.
+
+\begin{lemma}
+There is a bank with $O_p(BZM^2\log n)$ pairs supporting
+every integer table $h$ on its masks with
+\[
+               \|h\|_\infty\le B,\qquad \sum h\le-1.
+\]
+Its mask is computed from the bank's stacks without reference
+to the requested table or gate. Each pair has fixed substitute
+predictions and is assigned one gate value. For the requested
+table, computed outside the bank, the bank can score at least
+\[
+   \#\{\text{pairs}\} + h(U)
+      -\#\{\text{substitute exceptions}\}
+      -2\#\{\text{enabled mistakes}\}.
+\]
+An enabled mistake is a mistaken pair assigned the actual gate.
+The mistaken pairs depend only on stacks in the bank, and
+number $O_p(L\log n)$ for a polylogarithmic $L$ below.
+The substitute predictions may be arranged jointly for any
+specified collection of banks so that just $O_p(L\log n)$
+pairs in the entire collection are exceptions. The substitutes
+and their exceptions then use only stacks in that collection.
+\end{lemma}
+
+\begin{proof}
+A transfer box contains
+pairs. Give every pair $i$ a distinct nonzero binary vector
+$a_i$ in dimension $\lceil\log_2(n+1)\rceil$. Let $d_i(t)$ be
+the sum of its partners' bits at position $t$. Give the box the
+color $\sum_i d_i(t)a_i$ there.
+
+In any team of $p$ such boxes there is a list of polylogarithmic
+length $L$ of position pairs for each box, computed by using
+only the other boxes, so that some box has a monochromatic
+entry. Indeed use the fixed lottery on $p$ boxes. Independently for each box, project its
+color by a sampled linear functional and add a fair complement. As in the earlier sampling argument take
+$O_p(1+\log n)$ functionals approximating probability $1/2$ of parity one on each
+nonzero difference within $\varepsilon/p$. If no box ever
+obtained equal colors, its virtual score would average at most
+$1/4+\varepsilon/p$ per box, contradicting the lottery guarantee
+for large $p$. List all combinations. The same proof works for
+the teams below of any prescribed box sizes.
+
+An entry is good if the colors agree. On that pair of positions
+$t,t'$ each physical pair $i$ checks whether the contribution
+of all other pairs in its box to the color difference belongs
+to $\{0,a_i\}$. Equivalently the true difference belongs to this
+set. If so it accepts, and the coefficient of $a_i$ in the
+visible difference predicts $d_i(t)+d_i(t')$ correctly whenever
+the entry is good. Every pair accepts good entries. On each bad
+entry at most one pair accepts. Both partners know exactly the
+same test results.
+
+\paragraph{Fixed substitutes for a collection of banks.}
+All pairs in the collection can, independently of the transfer, make
+fixed ordinary guesses scoring exactly one per pair except at
+polylogarithmically many pairs. Choose $O_p(\log n)$ assignments
+of those pairs to $p$ boxes such that every set of $H'$
+pairs in some assignment meets all $p$ boxes. Take $H'$ so large that
+$p(1-1/p)^{H'}<1/2$ and apply the union bound over the sets using
+independent assignments. If there are fewer than $H'$ pairs,
+count them all as exceptions.
+
+Each pair takes its first accepted entry over those assignments,
+or a default. Fewer than $H'$ pairs have no accepted entry.
+At most $pL$ times the number of assignments take a bad entry.
+On a good entry use opposite targets zero and one for $d_i(t)$
+and infer $d_i(t')$ with the predicted parity difference. Each
+partner guesses their own bits by adding the desired values of
+$d_i$ to the partner's actual bits. Exactly one scores on a good
+entry. These are the fixed substitute guesses.
+
+\paragraph{The actual transfer test.}
+Each bank pair belongs to just one transfer box in one team.
+In that box use the first good entry if it exists. Call the box
+winning in this case. A pair estimates this entry by the first
+it accepts, with no entry allowed in both definitions.
+If the estimate differs, call the pair mistaken. There are at
+most $pL$ mistaken pairs per team.  We use $O_p(\log n)$ teams per bank.
+
+\paragraph{How a box realizes a zero-sum table.}
+For every gate value $v$, every ordered pair of distinct masks $s_0,t_0$
+in $V$, and $1\le j\le 5B$, give a distinct pair in each box
+that slot. Its enabling value is $v$ and its direction is
+$b_i=s_0+t_0$. At a winning box with first good entry $(t,t')$
+the mask is $u=\sum_i d_i(t)b_i$. If a prescribed zero-sum integer
+table on this mask has entries of absolute value at most $5B$,
+send units from negative masks to positive ones to realize it.
+Every directed multiplicity is at most $5B$. Each transfer is
+assigned its own slot using the actual enabling value $v$.
+
+A pair keeps its substitute unless enabled and instructed to change. If assigned
+a transfer $s_0\to t_0$ and it has an accepted entry, use the
+first such entry and compute $y=\sum_{\ell\ne i}d_\ell(t)b_\ell$
+in the box. If $y\in\{s_0,t_0\}$, both partners now aim for the
+same value of $d_i(t)$, the unique bit $b$ satisfying
+$y+b b_i=t_0$. Use the parity estimate to set the second guesses.
+For a nonmistaken pair this gives two points at $t_0$ and zero
+at $s_0$. Elsewhere it leaves the substitute unchanged. A losing
+box makes no ideal payment. A wrong substitute can lose
+one point. Only an enabled mistaken pair can lose anything else,
+with two units covering even a drop from an ideal two points to
+zero.
+
+\paragraph{Two possible channels per group.}
+
+A team has the label of its first winning box in $[p]$.
+Its label is visible to the other teams. A group consists of two
+blocks of teams. Block $A$ contains $p-1$ teams. Block $B$ has
+one team for each $p$-subset $S$ of $[p]^{p-1}$. Each team
+selects one box using only the opposite block.
+
+If the vector of $A$-labels belongs to $S$, team $S$ chooses
+its rank in $S$, with a default otherwise. Given the $B$-labels,
+at most $p-1$ possible $A$-vectors fail to give any correct guess
+in $B$. Any $p$ such vectors would contradict the choice at
+their own $S$. Assign those exceptional vectors injectively to
+the $A$-teams, each guessing its coordinate of the assigned
+vector. Thus at least one team selects a winning box.
+
+In each block only the first team with a winning selected box
+will supply a mask, if any. Each team knows the selections and
+outcomes at all earlier teams of its block. A player in a selected
+box need only use the local estimate described above. The status
+of the group is $A,B,*$ according as only the first block supplies
+a mask, only the second, or both. All true statuses and masks
+are visible outside the group.
+
+\paragraph{Integer transfers for a signed loss table.}
+Take $2k$ disjoint such groups with
+$(3^k-1)/2\ge BM$ and $k=O(\log n)$. This uses within a bank
+$O_p(BZM^2\log n)$ reserved pairs. For a status word $z\in\{A,B,*\}^{2k}$ select
+a valid channel word $w(z)\in\{A,B\}^{2k}$ agreeing away from
+stars. Use this rule on consecutive two-coordinate blocks,
+\[
+\begin{array}{c|c}
+ \text{statuses}&\text{choice}\\ \hline
+ AA,\ A*,\ **&AA\\
+ *A,\ BA&BA\\
+ B*,\ BB&BB\\
+ *B,\ AB&AB .
+\end{array}
+\]
+The bank's output mask $U$ is the sum of its selected masks in
+$V$. This choice does not depend on any loss table.
+
+The goal is to supply at least $h(U)$. The elementary payment will serve
+two statuses that differ only in changing one symbol from $A$
+or $B$ to $*$, with the same channel word on both. On this edge
+any zero-sum integer table $J$ evaluated at $U$ can be paid by
+that coordinate's chosen channel. The group knows all the other
+statuses, and the sum of the other chosen masks. Thus it uses a
+translate of $J$ on its own mask, only when the other statuses
+match the edge. Its channel is present just at the two endpoints
+under that test. In particular the group need not know whether
+the other channel in the same group is present.
+
+\paragraph{The paired statuses.}
+Whenever the channel word differs from the all-$A$ word, use
+its first two-coordinate block not mapped to $AA$. The two
+statuses of this block are paired by the table above. This pairs
+the full statuses along disjoint edges with common channel words.
+On each such edge pay the same zero-sum table $J\ge h$ with
+$\|J\|_\infty\le B$, obtained by increasing negative entries
+toward zero.
+
+\paragraph{The all-$A$ statuses.}
+These form a product of $k$ three-vertex paths $AA,A*,**$.
+Order their $2l+1=3^k$ vertices in a path traversing each once,
+changing one symbol at a time. For example traverse the smaller
+product forward, backward and forward in the three successive
+layers of the last coordinate, beginning at all $A$.
+We will assign zero-sum integer tables $H_0,\dots,H_{2l}$ above
+$h$ to these vertices with
+\[
+                   H_0-H_1+H_2-\cdots+H_{2l}=0 .
+\]
+Write $d_0=-\sum h$, and $h=h^+-h^-$. We have
+$l d_0\ge MB\ge\sum h^+$. Split $h^+$ arbitrarily into $l$
+nonnegative integer tables $P_j$ of totals at most $d_0$.
+Split $h^-$ into $l$ tables $N_j$ with corresponding totals
+and a last table $N_*$ of total $d_0$. For each $j$ choose a
+nonnegative integer padding table $W_j$ of total $d_0-\sum P_j$
+with entries at most $B$, possible since $d_0\le MB$.
+Set for $0\le j<l$
+\[
+    H_{2j}=h+N_j+W_j,\qquad H_{2j+1}=h+P_j+W_j,\qquad
+    H_{2l}=h+N_* .
+\]
+These tables have the required totals, comparison and alternating
+sum. Pay on edge $j$ between vertices $j$ and $j+1$ the table
+$E_j=H_j-E_{j-1}$, starting with $E_{-1}=0$. The alternating
+sum ensures that the last vertex also obtains its table.
+Each partial sum of the differences $N_j-P_j$ has absolute
+entries at most $B$. Thus each $E_j$ has entries of absolute
+value at most $4B$. All edge tables are zero-sum.
+
+For a fixed group, channel and other statuses there is at most
+one such edge, since its two endpoints are prescribed by these
+data. Hence the reserved capacities suffice. The total ideal
+payment is at least $h(U)$ at every status word.
+
+\end{proof}
+
+\subsection{A partition with few fixed coordinates}
+
+For $b=4^h$, $h\ge1$, we partition the binary $b$-cube into
+subcubes. Write $Q(x)$ for the fixed coordinates of the cell
+containing $x$. Whether $i\in Q(x)$ is independent of the
+value of $x_i$. Indeed a cell leaving $i$ free contains both
+endpoints of that edge. Keep just the edges in the fixed
+directions, obtaining a graph $\Gamma_h$. We require
+\[
+   |Q(x)|=3^h,\qquad
+   \Pr(i\in Q(x))=(3/4)^h,\qquad
+   |\partial_{\Gamma_h} S|\ge C^{-h}\min(|S|,|S^c|)
+   \tag{4}
+\]
+for every vertex set $S$ and an absolute $C$. Probability here
+is uniform on the formal cube.
+
+\paragraph{Construction.}
+The base partition of the four-cube is the following matching,
+in binary, with a dash for the free coordinate:
+\[
+  \texttt{000-},\quad \texttt{001-},\quad \texttt{01-0},\quad
+  \texttt{-101},\quad \texttt{-111},\quad
+  \texttt{1-00},\quad \texttt{10-1},\quad \texttt{1-10}.
+\]
+Each direction is free twice. The remaining graph is connected.
+Indeed each deleted edge has a three-edge detour through an
+adjacent square whose opposite edge was retained. Such a square
+exists since just two edges were deleted in each direction,
+and incident edges are retained.
+
+At every level give half of the equal-size cells label zero and
+half label one. For the next level split a word into four child
+words. Form the base cell of their four labels. Leave the child
+in the free position unrestricted. On each other child restrict
+to its own cell. This is a partition since the choices are
+unchanged anywhere within the resulting subcube. For the initial
+level one can start with singleton cells on one bit, labeled by
+that bit. The number of fixed coordinates multiplies by three.
+The probability that a child is queried is $3/4$, independently
+of that child's word, since it is determined by the other three
+labels. This proves the first two assertions of (4).
+
+\paragraph{Expansion.}
+For a real function $f$ on the cube set
+\[
+       {\cal E}_h(f)=\sum_i \mathbb E\,
+         \mathbf1_{\{i\in Q(x)\}}(f(x)-f(x+e_i))^2 .
+\]
+We claim $\operatorname{Var} f\le C_0^h {\cal E}_h(f)$ for some
+absolute $C_0$. At level zero this holds on the one-bit cube.
+At a positive level let
+\[
+       D=\sum_{j=1}^4\mathbb E\,
+          \mathbf1_{\{j\text{ queried at the base}\}}\,
+          \operatorname{Var}_{x_j}(f)
+\]
+where $x_j$ now denotes the entire $j$-th child. By induction
+$D\le C_0^{h-1}{\cal E}_h(f)$. We give a uniform bound on
+$\operatorname{Var} f$ by $D$.
+
+Draw independent uniform words $X,Y$. Conditional on their two
+four-bit label vectors, take a fixed walk in the connected base
+graph joining these vectors and using every coordinate at least
+once. Such walks have some common finite length bound $L_0$.
+At a step in coordinate $j$ replace that child with an
+independent uniform child having the new label. On the last
+step in each coordinate use the corresponding child of $Y$.
+This gives a walk from $X$ to $Y$ in the space of full words.
+At each step the conditional pair of successive words has the law
+of a uniform word and a fresh resampling of its $j$-th child
+conditioned on the starting label vector and the new child label.
+The conditioning event has probability $1/32$ and forces $j$
+to be queried. Therefore the expected squared change of $f$
+on that step is at most $64D$, by the two-copy variance identity.
+Cauchy--Schwarz along the walk gives
+$\operatorname{Var}f\le32L_0^2 D$. Take $C_0=32L_0^2$.
+The estimate on indicators proves (4), increasing $C$ if necessary.
+
+\paragraph{Integer flow consequence.}
+An integer demand $g$ on the vertices with $\sum g\le0$ and
+$|g|\le P$ can be met by net incoming integer flows on
+$\Gamma_h$ of absolute size at most $\lceil PC^h\rceil$ on
+each edge. Indeed
+$g(S)\le P\min(|S|,|S^c|)$, so the cut conditions hold with
+that capacity in each direction. Add an auxiliary source
+feeding negative-demand vertices up to their supply and a sink
+fed by positive-demand vertices up to their demand. The integral
+max-flow theorem gives the assertion after subtracting the two
+opposite directed flows on each edge.
+
+\subsection{Choosing the players who will compensate losses}
+
+In all the following choices constants are independent of $n$.
+Let $P$ be a growing polylogarithmic integer large enough to bound
+the number of substitute exceptions in one collection and the
+number of mistakes in one bank, as in the bank lemma. For example
+take $P=\lceil (1+\log n)^{p+4}\rceil$ for sufficiently large $n$,
+since $L=O_p((1+\log n)^p)$ and we may take $k=\lceil 2\log_2 n\rceil$
+groups of two per bank. The latter choice works for every fixed
+polylogarithmic mask size eventually.
+
+Take $h$ least so $(3/4)^h\le P^{-3}$, and put $b=4^h$.
+Both $b$ and $C^h$ are polylogarithmic. Assign the equal-size
+cells of the partition in (4) evenly to $J$ labels, where $J$
+is the next power of two at least $P^3$. This is possible since
+there are $2^{3^h}$ cells. Write $\tau(x)$ for the label.
+
+Create three disjoint collections of banks
+\[
+       A_1,\dots,A_b,\qquad B_1,\dots,B_b,\qquad
+       Y_1,\dots,Y_J .
+\]
+Use the substitute strategy separately on each of the three
+collections as a whole. Every bank in the first two collections
+has a mask consisting of one bit and an address in a binary
+group $Z$ of power-of-two size $z\ge (bP)^2$, choosing the
+smallest such power. Write these masks as
+$(a_i,\alpha_i),(b_i,\beta_i)$, respectively. The $Y$-banks
+have masks $U_j$ in a common binary group $V$ of order $M$,
+used as the ordinary list index. Take $M$ polylogarithmic and
+large enough that $M/R\to\infty$ and the projections specified
+below exist. Every bank uses $Z$ as the set of gate values.
+Since there are polylogarithmically many banks and each needs
+at most $n^{2/3}$ times a polylogarithmic number of players,
+their total size is $o(n)$. Use all other players for ordinary
+play.
+
+The actual word and index label are
+\[
+                  x_i=a_i+b_i,\qquad j=\tau(x).
+\]
+The following banks handle the transfers.
+\[
+          A_i,\ B_i\quad(i\in Q(x)),\qquad Y_j .
+\]
+Every other player, including the members of all unused banks,
+is an ordinary player. This is a legal division. For $A_i$ or
+$B_i$ the decision to act is independent of their own word bit.
+If unused, that bit is free and the full cell, hence $Q$ and
+$j$, is recoverable from the other coordinates. A $Y$-bank sees
+the whole word. Therefore all ordinary players know the ordinary
+roster and can see $U_j$. They play its ordinary entry.
+The transfer banks all have even size. Thus $F^{\rm ord}-c$
+is integer valued for the actual ordinary roster, even when
+$n$ is odd.
+
+Use gate $\beta_i$ on $A_i$ and $\alpha_i$ on $B_i$. On $Y_j$
+use $\alpha_{\min Q(x)}$. Each bank sees its gate.
+The masks and substitute exceptions for all banks are always
+computed from the underlying stacks, independently of whether
+those banks are used on the deal.
+
+\subsection{Accounting for substitute errors by flows on the cube}
+
+For each bank $D$ let $e_D$ count its substitute exceptions and
+$m_D(z')$ its mistaken pairs assigned gate $z'\in Z$. Each
+collection has $\sum_D e_D\le P$, and each bank has
+$\sum_{z'}m_D(z')\le P$. In particular the entire $B$ and $Y$
+data of this type are known to every $A$-bank, and similarly
+for the other collection. Write $U_*=\sum_{j'=1}^J U_{j'}$.
+It is visible to both $A$ and $B$.
+
+Choose a fixed power of two $K=2^\ell$ so large that $2/K<\eta$,
+and fix a nonzero $\ell$-bit vector $w$. Use two disjoint
+coordinate projections $u_1,u_2$ of $U_*$ onto $\ell$ bits and
+$Z$, respectively. Write $\pi x$ for the first $\ell$ bits of
+the word. On even-parity words use two disjoint indicators
+\[
+     H_A=\mathbf1_{\{x\ {\rm even},\ \pi x=u_1\}},
+     \qquad
+     H_B=\mathbf1_{\{x\ {\rm even},\ \pi x=u_1+w\}} .
+\]
+For a uniform formal $x$ each has mean $1/(2K)$, for every
+fixed $U_*$. Take $n$ large enough that $b>\ell$.
+
+At the $A$-banks prescribe a flow on $\Gamma_h$ for the demand
+\[
+       g_A(x)=\sum_{i\in Q(x)} e_{B_i}
+                       + e_{Y_{\tau(x)}}-H_A(x).
+\]
+At the $B$-banks use
+\[
+       g_B(x)=\sum_{i\in Q(x)} e_{A_i}-H_B(x).
+\]
+The mean of each nonnegative part before subtracting its indicator
+is at most $P(3/4)^h+P/J<1/(2K)$. Therefore integral flows exist,
+with edge magnitudes at most $\lceil 2PC^h\rceil$, by (4). Each collection
+computes its entire flow independently of its own stacks.
+Write $f_{A,i}(x)$ for the net incoming amount along the edge in
+direction $i$, zero when $i$ is free, and define $f_{B,i}$ in the
+same fashion. Each such function has sum zero over the two values
+of $x_i$ with the other bits fixed.
+
+\subsection{Gate errors and strict local payments}
+
+Choose $2b$ disjoint subsets $D_{A,i},D_{B,i}$ of $Z$, each of
+size $12P$. Define
+\[
+   y=u_2+\sum_{i=1}^b(\alpha_i+\beta_i),\qquad
+   T_{A,i}=\mathbf1_{\{x\ {\rm odd},\ y\in D_{A,i}\}},
+   \qquad T_{B,i}=\mathbf1_{\{x\ {\rm odd},\ y\in D_{B,i}\}} .
+\]
+These indicators are all disjoint from one another and from
+the two $H$'s. For a queried $i$ apply the bank lemma at $A_i$
+to the following table on its own possible masks $(a_i,\alpha_i)$:
+\[
+\begin{split}
+  h_{A,i}={}& f_{A,i}(x)+2m_{B_i}(\alpha_i)\\
+             &+2\mathbf1_{\{i=\min Q(x)\}}\,
+                            m_{Y_{\tau(x)}}(\alpha_i)-T_{A,i}.
+\end{split}
+\]
+At $B_i$ use the table on $(b_i,\beta_i)$
+\[
+       h_{B,i}=f_{B,i}(x)+2m_{A_i}(\beta_i)-T_{B,i}.
+\]
+Every term is known as a whole table to the paying bank because
+only the formal mask argument is needed from that bank. Both
+values of its bit still have $i$ queried. The flow term has mean
+zero. Conditional on either bit, the mistake terms have total
+mean at most $4P/z$ over the address, even though the identity of
+the selected $Y$-bank can vary with the bit. The subtracted
+marker has mean $6P/z$ over the bit and address together.
+Thus each table has strictly negative mean, is integral and
+has only polylogarithmic magnitude. The bank lemma applies.
+
+Combining these payments covers every substitute exception and
+every gate-enabled mistake at all queried banks and the selected
+$Y$-bank, except for the following single possible charge:
+\[
+        H=H_A+H_B+\sum_{i=1}^b(T_{A,i}+T_{B,i}).
+\]
+Here all the $T$'s are included even if their bank is unused,
+which only increases the charge.
+
+\paragraph{Paying the charge in the ordinary list.}
+At $Y_j$, consider its own formal mask $u\in V$. The ordinary
+roster, every ordinary stack, the entire word $x$, all addresses,
+and all the other $Y$-masks are visible. Hence this bank knows
+the table
+\[
+           h_Y(u)=F^{\rm ord}(u)-c+H(u),
+\]
+where $U_*$ in the last term is evaluated with $U_j=u$.
+On averaging over $u$, each projection of $U_*$ is uniform.
+The mean charge is at most $2/K+24bP/z<2\eta$ for sufficiently
+large $n$. The table therefore has strictly negative mean and
+is integral. Its absolute entries are bounded by $B$ by (3),
+so the bank lemma applies a final time.
+
+The total ordinary score is the ordinary roster size divided by
+two minus $F^{\rm ord}(U_j)$. The active banks together score at
+least their size divided by two plus
+$h_Y(U_j)-H=F^{\rm ord}(U_j)-c$, after all their possible errors.
+Adding proves the promised $n/2-c$. All averages used in the
+payments were over formal finite tables. No distributional
+assumption was made on the masks actually supplied by the deal.
+
+\subsection{Other fixed numbers of guesses}
+
+The result holds on every infinite stack length for every fixed
+finite number $K\ge2$ of guesses, with $v_n,G,M,d$ for that
+game. The only hypothesis needed here is $d<\infty$.
+For clarity, use positions $t_0,\dots,t_{K-1}$ in the order
+given by the virtual strategy. Replace $S$ by the $K-1$
+differences $C(t_0)+C(t_j)$ and $b$ by the corresponding
+predicted parities. Use the same functional on the entire stack.
+The independent complement makes the virtual mean half the
+probability of getting all the parities right. In a bad box,
+one failed equality test suffices to give probability at least
+$\alpha/3$ of an error. A discrepancy with the vector of first
+coordinates gives error probability at least $1-\alpha$.
+
+For acceptance require all predicted parities to vanish and
+all differences to lie in $\{0,v_i\}$. One nonzero difference
+already singles out at most one player. At actual play infer the
+remaining $K-1$ bits from the first prediction and their inferred
+parities. Thus (1) and (2) still hold. The record used in (3)
+needs only $K-1$ times as many entries.
+
+In the tests for the banks, a nonmonochromatic $K$-tuple has
+at least one nonzero difference. With the sampled approximately
+unbiased maps the chance of all virtual parities being right
+is then at most $1/2+\varepsilon/p$. Hence a good entry still
+exists somewhere. Test each difference on the same line of
+the pair, decoding each parity relative to $t_0$. Ordinary and
+transfer targets for the partners' sum at $t_0$ now give the
+same scores as before. The rest of the proof uses just these
+scores. No argument required the stack itself to be countable.

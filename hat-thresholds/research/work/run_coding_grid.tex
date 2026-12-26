@@ -1,0 +1,113 @@
+% Requires amsmath, amssymb, amsthm, theorem and lemma environments.
+\section{Hiding one list from several observers}
+
+The next estimate controls the information that can be conveyed
+to a group of players by choosing one list to contain an
+adversarially specified set of addresses. It allows arbitrary
+two-bit predictions at arbitrarily many positions.
+
+\begin{lemma}[Conditional Walsh energy]\label{lem:grid-energy}
+Let \(R\) be a finite independent fair binary row, and let \(A\)
+be any function of \(R\) with at most \(L\) values. Write
+\(\chi_S(R)=(-1)^{\sum_{i\in S}R(i)}\). Then
+\[
+   \sum_{1\le |S|\le 2}
+   {\mathbb E}\left({\mathbb E}[\chi_S(R)\mid A]\right)^2
+       \le 36 e^2(1+\log L)^2 .
+\]
+\end{lemma}
+\begin{proof}
+For any even \(p\ge2\) and any polynomial
+\(P=\sum_{1\le |S|\le2}a_S\chi_S\) with \(\sum_Sa_S^2=1\),
+we have \(\|P\|_p\le3p\).
+Indeed a linear sum of independent signs with coefficients
+\(a_i\) has \(p\)-norm at most \(\sqrt p\,(\sum_i a_i^2)^{1/2}\),
+by expanding the even moment and bounding by the sum over
+pairings. For the quadratic terms partition the indices
+independently into two classes with equal probabilities. The
+quadratic sum is twice the average of the terms crossing the
+partition. For a fixed partition the latter sum has \(p\)-norm
+at most \(p\), by the linear estimate on one side, the triangle
+inequality in \(L^{p/2}\) for the sum of squares, and the linear
+estimate on the other side.
+
+On an atom of \(A\) of mass \(u>0\), the Euclidean norm of
+the conditional character means is the supremum of the
+conditional means of such \(P\). By H\"older it is bounded
+by \(3p u^{-1/p}\). Use the least even \(p\ge2\) with
+\(p\ge\log(1/u)\) to bound this by \(6e(1+\log(1/u))\).
+Square and average. Concavity of \(u(1-\log u)^2\) on
+\([0,1]\), with value zero at zero, proves the claim.
+\end{proof}
+
+\begin{theorem}[A list seen by a group]\label{thm:grid-list}
+Let \(R_1,\ldots,R_k\) be independent fair binary rows.
+Let \(Y\) be a finite address set and put
+\[
+ {\cal W}=[Y]^{\le\ell},\qquad D=|{\cal W}|,\qquad
+ {\cal B}=[Y]^{\le h}.
+\]
+For each \(b\in{\cal B}\) and \(1\le i\le k\), let \(Z_i(b,R)\)
+be a two-bit test on row \(i\), its two distinct positions
+and word depending arbitrarily on \(b\) and the other rows.
+Constant zero tests are allowed. For any positive integer
+\(s\) with \(\ell s^k\le h\), put
+\[
+       V=36e^2(1+s^{k-1}\log D)^2 .
+\]
+Then
+\[
+ {\mathbb E}\max_{A\in{\cal W}}\ 
+      \min_{b\in{\cal B}:\,A\subseteq b}\sum_i Z_i(b,R)
+     \ \le\ \frac{k}{4}
+        +\frac{3k}{2}\sqrt{\frac{\log(2V)}{s}} .
+\]
+The bound is independent of the lengths of the rows.
+\end{theorem}
+\begin{proof}
+Choose a maximizing witness \(A(R)\) deterministically.
+Independently sample \(s\) copies of each of the \(k\) rows.
+Evaluate the witness at every one of the \(s^k\) tuples in
+this grid and let \(b\) be the union of the resulting sets.
+The size assumption makes it legal. The expected grid average
+of \(\sum_iZ_i(b,R)\) bounds the left side from above, since
+the same list contains the witness at every tuple.
+
+For a fixed \(i\), condition on all samples of all other rows.
+Each copy \(R_i^j\) of row \(i\) produces a message \(A_j\)
+consisting of the vector of witnesses over the \(s^{k-1}\)
+choices of the other samples. The messages are independent
+and identically distributed, with at most \(D^{s^{k-1}}\)
+possible values. The list \(b\) is determined by the messages.
+For any fixed choice of other sample indices, the same test is
+applied at all \(s\) copies of row \(i\). Its positions and target
+are fixed given the messages.
+
+Let \(g_\chi(A_j)={\mathbb E}[\chi(R_i^j)\mid A_j]\) for
+Walsh characters of degree one or two, and put
+\(v_\chi={\mathbb E}g_\chi^2\), keeping the other samples fixed.
+By Lemma~\ref{lem:grid-energy} we have
+\(\sum_\chi v_\chi\le V\).
+Each \(g_\chi\) is centered and bounded by one in absolute value.
+For \(0<t\le1\), the exponential series gives
+\[
+ {\mathbb E} \exp\left(\pm t\sum_jg_\chi(A_j)\right)
+     \le\exp(st^2 v_\chi)
+     \le1+v_\chi(\exp(st^2)-1).
+\]
+For \(X_\chi=\sum_jg_\chi(A_j)\) we have
+\[
+ \exp(t\max_\chi |X_\chi|)
+     \le 2+2\sum_\chi(\cosh(tX_\chi)-1).
+\]
+By Jensen's inequality the expectation of
+\(\max_\chi |X_\chi|/s\) is at most
+\(\log(2V)/(st)+t\). Use \(t=\sqrt{\log(2V)/s}\) when
+this is at most one and use the trivial bound one otherwise.
+
+A two-bit test is \(1/4\) plus one quarter of three signed
+characters. Conditional independence given the messages
+therefore bounds the expected score of \(i\) on this grid line
+by \(1/4+(3/2)\sqrt{\log(2V)/s}\), also valid for a zero test.
+Average over lines, remove the conditioning and sum over \(i\).
+\end{proof}

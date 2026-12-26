@@ -1,0 +1,331 @@
+% Requires amsmath, amssymb, amsthm, hyperref and theorem environment.
+\section{Parity nominations with sparse hidden eligibility}
+\label{sec:coding-nominations}
+
+This finite lemma uses one common bit at each seat. Its application
+requires a separate construction of the bits and of addresses that
+realize the nominations.
+
+\paragraph{Model.}
+Fix positive integers $m,K$. Constants may depend on both and on a
+fixed number of ordered blocks. Pair $4q+2$ labels into twins with
+opposite bits $\alpha_i\in\mathbb F_2$. Group the pairs into
+clusters of seven pairs, allowing one shorter terminal cluster.
+Partition clusters into ordered blocks with a tournament on blocks.
+Labels in the same block do not point to one another.
+Each cluster has one common gate, open or closed. A set of labels
+is closed if all its gates are closed.
+
+Remove two pivot labels and a further $2b+a$ labels, all publicly
+specified. There are $4q+m-b$ remaining seats. Each carries no
+residual label or one residual label, in addition to a bit
+$\sigma_v$. Each seat sees all other seats' labels and bits.
+Let $M$ be the missing labels among the remaining $4q-2b-a$ labels,
+$h=|M|$. Of the present labels $c$ occur at least twice.
+Suppose $h\le K$, $a+c\le K$. A seat is in $S$ if its label
+occurs just once and in $F$ otherwise, so
+\[
+       t=|S|=4q-2b-a-h-c,\qquad f=|F|=m+b+a+h+c .
+\]
+If the $b$ seats are discarded successively by choosing a seat
+adding the most uncovered labels, resolving ties in a fixed way,
+and stopping when no gain is at least two, then each survivor
+can recover the discard sequence on omitting itself. At each
+step the actual winner is still present and best. All survivors
+have at most one residual label. This explains the public data.
+
+A seat $v$ sees apparent missing set $N=M$ for $v\in F$ and
+$N=M\cup\{i\}$ for a seat with singleton label $i$. It nominates
+a bit as the total parity $P=\bigoplus_v\sigma_v$, hence predicts
+its own bit. Write $W$ for the number of correct predictions in
+$F$ plus half the number of correct predictions in $S$. A local
+table at $N$ is allowed. If any observer $i\in N$ is open,
+only the gate of a label pointing to every other member of
+$N$ may be used, if such a label exists. This restriction
+includes any flags in the table.
+
+\begin{theorem}\label{thm:coding-nominations}
+There exist local tables and nominations with the following
+properties.
+\begin{enumerate}
+\item For every parity and gate pattern,
+$W\ge q+m-O_{m,K,\mathrm{blocks}}(1)$. If $M$ is closed,
+the number of correct singleton predictions differs from
+$t/2$ by at most $c/2+1$.
+\item At any one designated closed set $M_*$ one may change
+the outputs at $N=M_*$ to favor either parity $p_*$. Then,
+when $M=M_*$ and $P=p_*$,
+\[
+                    W\ge q+m+3h/4-1.
+\]
+The first conclusion persists for all profiles with an
+additional loss of at most one in the singleton estimate.
+\item In a profile take any full open cluster whose block points
+to every block met by $M$, with all fourteen labels present
+as singletons. Exactly one label in each of the seven pairs
+wins. For any two profiles with such a cluster in common, at
+least one label wins in both. The two profiles may have
+different bits, placements, labels, missing sets and discards.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Injective profiles.}
+For each repeated label retain the first carrier in seat order
+and erase the label elsewhere. In the resulting profile call
+the occupied seats $S_0$ and the blanks $F_0$, with
+$f_0=|F_0|=m+b+a+h$. A player omitting itself applies this
+prescription to the observed profile with the omitted seat
+blank. For a genuine singleton this gives exactly the injective
+profile with that singleton erased. For a genuine $F$ seat
+other than a retained carrier of a repeated label it gives
+the unchanged injective profile. At most $c$ exceptional
+seats cost at most $c/2$ relative to the injective score.
+We first describe the tables on injective profiles.
+
+
+\paragraph{A table independent of gates.}
+Order labels by block, cluster, pair and member of a pair.
+At seat $v$, use the observed injective profile with $v$
+omitted. Sort its seats by occupied labels first in label
+order, then blanks in seat order. Let $I_{-v}$ be the
+inversion count of this permutation of the visible seats
+relative to their seat order. Nominate $v+I_{-v}$ modulo two,
+where $v$ is the original one-based seat rank.
+
+On the full injective profile write $I$ for the inversion count
+of the same sorting rule, and $r_v$ for the sorted rank of $v$.
+Omitting any seat leaves the sorted list with exactly that seat
+deleted. The parity of inversions removed is $v+r_v$ modulo two.
+Indeed the numbers of smaller seats after $v$ and larger seats
+before $v$ have difference $v-r_v$. Thus the nominations are
+$I+r_v$ modulo two. They alternate exactly on the sorted list,
+giving absolute signed sums at most one on the blanks, on the
+occupied labels, and separately on the occupied labels of each
+block. Both members of any occupied twin pair have opposite
+nominations.
+
+\paragraph{Recognizing a complete cluster.}
+In the apparent missing set $N$, test whether some label $j$
+points to all the other members of $N$. If it exists and its
+gate is open, fill $j$ at the omitted seat and inspect the
+resulting injective profile $L$. Use the special rule below
+if the cluster $C'$ of $j$ has fourteen labels and all fourteen
+are present in $L$. Otherwise keep the fixed table. An open
+observer sees only the gate of this one candidate, if it
+exists. A genuine singleton $j$ satisfying these conditions
+uses the actual injective profile. Its twin uses the same
+profile and rule.
+
+\paragraph{The seven packets.}
+Call the twin pairs in a full cluster $A,B,A',B',Z_1,Z_2,Z_3$.
+Assign sides $0,1$ to seats in $L$. The seats in $A,A'$
+have side zero, those in $B,B'$ side one, and the $Z$ seats
+may have side zero. The blank seats alternate by seat order.
+The occupied labels outside $C'$ alternate by label order.
+Use parity of the one-based rank for both alternating lists.
+For a missing label $\ell$ let $r_\ell$ be its one-based
+insertion rank in the latter list, inserting $\ell$ alone.
+No label of $C'$ is missing.
+
+For $G=0,1$ designate as markers the seats of the two
+packets on side $G$ among $A,B,A',B'$, together with the
+following additional seats for each missing $\ell$. If
+$r_\ell$ has parity $G$, mark the immediate successor of
+$\ell$ in the augmented label list, and otherwise its
+immediate predecessor, when it exists. Repeated markers
+are counted once. Let $\rho_G$ be the sum of the ranks of
+all these markers in the seat-ordered union of the markers
+and the blank seats.
+A packet of type $A,B,A',B'$ nominates the parity bit
+\[
+           \alpha_j+\sum_\ell r_\ell+\rho_G+L_{\rm packet}
+                   \pmod 2 .
+\]
+Here $L_A$ is the parity of all signs on side one, $L_B$
+the parity on side zero, and $L_{A'}=L_{B'}=0$. The omitted
+sign never occurs in the applicable expression.
+
+For the remaining three packets mark all their seats.
+For each missing $\ell$ divide its augmented label list
+into consecutive groups of four, starting at rank one.
+Mark the other seats in the group containing $\ell$.
+Again take the union of the markers. Let $\rho_Z$ be the
+sum of their ranks among these markers and the blank seats
+in seat order. Put
+\[
+      w=\rho_Z+\sum_\ell r_\ell\pmod 4
+           = w_0+2w_1,\qquad w_0,w_1\in\{0,1\}.
+\]
+The nominations in $Z_1,Z_2,Z_3$ are $\alpha_j$ plus,
+respectively, $w_0,w_1,w_0+w_1$ modulo two.
+
+In the actual injective profile every genuine pair using
+these rules has exactly one winner. The XOR of the four
+winning $\alpha$ bits for $A,B,A',B'$ is $P$, since the
+two sign classes partition all seats. The XOR of the three
+winning $\alpha$ bits for the $Z$ packets is also $P$.
+If two profiles have different total parity their first
+four bits cannot be complements. If they have the same
+total parity their last three bits cannot be complements.
+This proves the common-winner assertion for any cluster
+entirely made up of genuine singleton seats in both
+profiles.
+
+\paragraph{Effects on other seats.}
+At a closed $M$ only genuine singleton pairs in the injective
+profile can use the special rule. The old terms for each
+such pair cancel by alternation. Thus both
+signed sums at closed sets are unchanged. At a set $M$
+containing an open gate, genuine singleton replacements
+also cancel in pairs. There is one other possible source
+of special rules, a label $j\in M$ pointing to all other
+members of $M$, open, with its cluster complete except
+for $j$. It is unique. At blank seats that label can
+always be filled, and at singleton seats it can be filled
+precisely for labels in the blocks to which $j$ points.
+This is a union of whole blocks, disjoint from possible
+genuine dominant replacements. The old sums on these
+domains are bounded as above. We verify that the replacement
+sums are bounded as well.
+
+At blank seats consider filling $j$ at successive members of
+the actual blank list. For a packet on side $G$ among the
+first four, pair consecutive blank ranks with first rank of
+parity $G$. The two resulting side assignments to all seats
+are identical. The insertion data and all nonmoving markers
+are fixed. The moving marker's rank changes by one unless
+some fixed marker lies in the intervening gap. There are
+$O(K+1)$ such gaps, and at most two unpaired endpoints.
+Thus the nominations cancel in pairs with $O(K+1)$
+exceptions. For a $Z$ packet group consecutive blank ranks
+in fours. In each group uninterrupted by fixed markers the
+four values of $w$ run through all residues modulo four.
+Each of the three bits balances. Again only $O(K+1)$
+exceptions occur.
+
+At singleton seats use the actual list of occupied labels
+outside $C'$ in label order. Pair consecutive ranks with
+first rank of parity $G$, or group by fours starting at
+rank one for a $Z$ packet. Exclude groups straddling a
+block boundary. Also exclude groups within eight list
+positions of the insertion rank of any other missing label,
+and any incomplete endpoint groups. This excludes
+$O(K+\#\mathrm{blocks})$ labels. In a remaining group of
+eligible labels, replacing any one label $i$ by $j$ makes
+$i$ missing. Its insertion rank is exactly its former rank.
+Other missing labels have fixed insertion ranks and fixed
+markers throughout this comparison. The new markers of
+$i$ are the other seats of the pair or group of four,
+while the moving seat carries $j$ and is itself marked.
+The union of the marked seats, and hence its sum of ranks,
+does not change. In a pair the side assignment is identical
+in the two completions. The two parities consequently
+alternate. In a group of four the four residues of $w$
+occur once each. This gives the claimed bounded total.
+The argument applies to each fixed assignment of all bits.
+
+\paragraph{Scores.}
+For the injective profile, if $I$ is the signed sum in the
+actual parity direction with weights $1,1/2$, then
+\[
+ W_0=\frac{f_0}2+\frac{|S_0|}4+\frac I2
+             =q+\frac m2+\frac{a+h}4+\frac I2.
+\]
+The absolute bounds give the first conclusion, allowing
+$c/2$ for exceptional seats. For closed $M$, removing the
+$c$ repeated-label representatives from the singleton count
+affects discrepancy from half by at most $c/2$.
+
+\paragraph{One parity change.}
+Take $B_*=2m+6K+10$. At $N=M_*$ nominate $p_*$ on the first
+$\min(f_0,\lfloor(f_0+B_*)/2\rfloor)$ blank seats and the
+opposite parity elsewhere, using the apparent injective
+profile. When $M=M_*$ the set of occupied labels is unchanged
+by the deletion of a true $F$ seat. Thus all such seats
+calculate the same $f_0$, and on the $f_0$ genuine blank
+seats their orders agree. An arbitrary parity loses at
+most $O(m+K)$ points relative to the preceding bound. In
+the preferred direction when $f_0\le B_*$ every actual
+$F$ seat wins. Hence
+\[
+ W\ge f+\frac{|S_0|}4-\frac c2-1
+   =q+m+\frac b2+\frac{3(a+h)}4+\frac c2-1.
+\]
+When $f_0>B_*$ one has instead
+\[
+ W\ge q+\frac m2+\frac{a+h}4+\frac{B_*-1}2
+          -\frac c2-1.
+\]
+Both suffice. At any other $M$ at most one true singleton
+can see the modified set. No full open cluster used in the
+common-winner assertion is changed. This proves
+Theorem~\ref{thm:coding-nominations}.
+
+\paragraph{Distinct addresses.}
+Use a program described by the public data and the word of
+residual labels and signs at all seats. At a genuine singleton
+label $i$ in a winning cluster, the winner can form an address
+consisting of its seat, all the public data, the word on the
+other seats, and its predicted sign. The actor's own label is
+inferred as the unique dominant member of the apparent
+missing set. For this label the address reconstructs the
+entire program on a win. Thus a shared winning label in two
+distinct programs has distinct addresses. Omitting the
+predicted sign from the address would still allow at most one
+shared winner with an identical address in distinct programs.
+Indeed the words would then agree off two different singleton
+seats, hence everywhere. This assertion assumes that the
+program distinguishes only data recoverable in this way.
+
+For fixed $K$ one can take a finite tournament on sufficiently
+many blocks so every collection of at most $2K$ blocks has a
+common predecessor. A random tournament fails at a specified
+collection of size $s$ with probability
+$(1-2^{-s})^{n-s}$ on $n$ blocks, so a union bound suffices.
+Use comparable block sizes. Each pair of missing sets then
+has a whole common predecessor block. If open clusters in
+every block have positive lower density $p$, the number of
+common full open clusters for two programs is bounded below
+by the number of full open clusters in that block less the
+total number of unavailable labels in both programs. This
+simple count only ensures a positive lower bound when the
+discard counts are small compared with $pq$. Larger discard
+counts require another estimate or a different regime.
+
+
+\paragraph{A hidden preferred parity for small $b$.}
+The following variant has a weaker singleton bound and
+prepares for a cheaper change of the preferred parity.
+Fix $b_0$, for example $b_0=2m+2K+2$. For $b\le b_0$
+replace the alternating fallback by
+\[
+         \bigoplus_{i\in N}\alpha_i
+           \ \oplus\ z\mathbf1_{\{N\text{ closed}\}},
+\]
+where $z$ is one shared fair bit. At any $N$ with an open
+observer the displayed rule is independent of all gates and
+$z$. Keep the seven-packet rules unchanged. For the true
+$S$ seats whose twins are also singletons the two fallbacks
+are opposite, since the twins have the same gate. Any
+genuine full-cluster replacement preserves cancellation,
+and collateral replacements cost only a bounded discrepancy
+by the preceding proof. The number of unpaired true
+singletons is at most $2+2b+a+h+c$. Thus the unconditional
+lower bound for $W$ remains $q+m-O_{m,K,b_0,\mathrm{blocks}}(1)$.
+
+If $M$ is closed and $P=z\oplus\bigoplus_{i\in M}\alpha_i$,
+all true $F$ seats are correct irrespective of changes in
+retained representatives. No collateral replacements occur.
+Consequently
+\[
+ W\ge f+\frac{t-(2+2b+a+h+c)}4
+    =q+m+\frac{a+h+c}{2}-\frac12 .
+\]
+One may flip this preferred parity at one closed $M_*$ by
+flipping the fallback outputs there. Other profiles lose at
+most one singleton win. For $b>b_0$ retain the original
+table and the single-set change. Its two estimates give
+$W\ge q+m+h-1$ at the favored parity since $b>b_0$.
+The switch between rules uses the public discard count.
+If desired, the relevant override can be specified for
+just one of the two $b$ regimes.

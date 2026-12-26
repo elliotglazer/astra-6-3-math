@@ -1,0 +1,149 @@
+% Standalone section, uses amsmath, amssymb, amsthm
+% and the definitions of the tests and the unit transfer in Bounded-hat-runs.
+\section{A transfer with arbitrarily little extra mean loss}
+
+Suppose the color test on $p$ boxes, for each palette of $q$ colors,
+has length $L=O((1+\log q)^b)$ and guarantees at least one good
+entry somewhere. The relative frequency of good entries is irrelevant
+for the transfer itself. Consider a side with $2m$ players in pairs.
+Assume its ordinary play has $R=O((1+\log m)^a)$ entries and has a
+nonnegative integer loss table $D$ of mean at most $C$. The lower
+bound $m-D(v)$ must be the sum of the individual guarantees
+$1-D_i(v)$ for the pairs, where each $D_i(v)$ is nonnegative.
+The full table is computed from this side alone.
+
+\begin{proposition}
+For every integer $c>C$, two such sides guarantee $2m-2c$ for
+all sufficiently large $m$. The transfer cost on each side is
+just $c$, independent of the number of boxes $p$.
+\end{proposition}
+
+Enlarge the index set to $V=\mathbb F_2^d$, $M=2^d$, where $M$
+has polynomial growth in $1+\log m$ and $M/(R+L)\to\infty$.
+One can take the next power of two above
+$(1+R+L)^2(1+\log m)^2$. Using the ordinary list modulo $R$
+increases its mean by a factor at most $1+R/M$.
+
+\paragraph{Two possible sources of a mask.}
+A team consists of $p$ transfer boxes. The team has a public label
+in $[p]$, the position of its first winning box. The label is
+visible outside the team. Form a group of teams in two blocks.
+Block $A$ contains $p-1$ teams. Block $B$ has a team for each
+$p$-subset $S$ of $[p]^{p-1}$. Each team chooses one of its boxes
+using only the other block.
+
+Indeed, if the label vector of block $A$ belongs to $S$, team $S$
+chooses its rank in $S$ in a fixed order, with a default otherwise.
+Given the labels in block $B$, there are at most $p-1$ possible
+vectors of block $A$ on which none of these choices guesses its
+team's label. Any $p$ such vectors contradict the choice at their
+own $S$. Assign the possible vectors injectively to teams of block
+$A$, each guessing its coordinate of the assigned vector. At least
+one team chooses its label, hence at least one selected box wins.
+
+In each block use only its first team whose selected box wins,
+if any. Each team knows the selections and outcomes at every earlier
+team of its block. The selection at the current team is public to
+all members. A player in a selected box need only test that box,
+as in the original transfer. For analysis each group has status
+$A,B,*$ according as only the first block supplies a mask, only
+the second, or both. In a supplying block its mask is that of the
+selected box in the indicated first team. All this data is visible
+outside the group.
+
+\paragraph{A selector independent of the loss table.}
+Use $t=2k$ disjoint groups on the side. Write a status word
+$z\in\{A,B,*\}^t$ and a choice word $w\in\{A,B\}^t$. A choice is
+valid on a status if they agree away from the stars. For each
+valid choice let $u_w$ be the sum in $V$ of its $t$ chosen masks.
+Select $w(z)$ in pairs of consecutive coordinates by
+\[
+\begin{array}{c|c}
+ \text{statuses}&\text{choice}\\ \hline
+ AA,\ A*,\ **&AA\\
+ *A,\ BA&BA\\
+ B*,\ BB&BB\\
+ *B,\ AB&AB .
+\end{array}
+\]
+Each choice is valid. The actual index sent to the other side is
+$U=u_{w(z)}$. Sign a status by $(-1)^{\#\text{stars}}$. On every
+choice fiber the sum of signs vanishes except at the all-$A$ choice.
+There it is one, with $(3^k+1)/2$ positive and $(3^k-1)/2$
+negative signs. This follows by multiplication of the counts with
+sign on each two-coordinate block.
+
+\paragraph{The loss calculation.}
+Suppose the opposite side requires a receipt of at least
+$h(U)$ where $h=F-c$, $F$ is a nonnegative integer table, and
+$d_0=-\sum h=Mc-\sum F\ge1$. Choose $k$ so that
+$(3^k-1)/2\ge Mc$, hence $k=O(\log M)$. For every status choose
+an integer table $H_z\ge h$ with sum zero, in such a way that
+\[
+ \sum_{z:w(z)=w}(-1)^{\#\text{stars of }z} H_z=0
+ \qquad\text{for every }w.
+\]
+For a balanced fiber use the same table at every status by adding
+$d_0$ units to $h$. For the exceptional fiber write $h=h^+-h^-$.
+The total of $h^+$ is at most $Mc$. On the negative-sign statuses
+distribute $h^+$ plus some padding, using exactly $d_0$ units per
+status. On the positive-sign statuses distribute $h^-$ plus the
+same padding, again $d_0$ per status. This is possible since the
+two required totals differ by $d_0$. Adding the distributed amounts
+to $h$ gives the required equality.
+
+\paragraph{Realizing the tables by integer transfers.}
+For fixed $w$, the valid statuses are parameterized by the star set
+$S\subseteq[t]$, with nonstar symbols from $w$. Put $H(S)=H_z$
+when the selector chooses $w$ there, and put $H(S)=0$ otherwise.
+These zero-sum tables have zero alternating sum. They can be written
+\[
+                  H(S)=\sum_{j=1}^t H_j(S\setminus\{j\})
+\]
+for zero-sum integer tables $H_j$ indexed by subsets of
+$[t]\setminus\{j\}$. Indeed, take a spanning tree of the $t$-cube
+and remove the leaves one by one. Assign a leaf's remaining table
+to its edge, subtract it from the neighbor and delete the leaf.
+The alternating sum stays zero, so the last remaining table is zero.
+Each edge gives the term ignoring the coordinate of that edge.
+Unused edges have zero tables.
+
+Group $j$ uses the payment in channel $w_j$ only when the other
+groups are compatible with $w$. The data on all those groups
+determine $S\setminus\{j\}$ and the offset $u_w$ minus its local
+mask. Thus the channel has a zero-sum integer table on its own mask,
+obtained by translating $H_j$ by the offset. It is paid exactly if
+that channel is present. If $w$ is invalid on the actual status then
+every such payment vanishes, either because another group is
+incompatible or because the required channel itself is absent.
+On summing over $w$ the ideal change is $H_z(U)\ge F(U)-c$.
+
+\paragraph{Size and mistakes.}
+Every $H_z$ has entries of absolute value at most $Mc$, because it
+is zero-sum and bounded below by $-c$. A tree edge entry has
+absolute value at most $2^t Mc$, by the subtree formula. Summing
+over choice words, in any selected box the aggregate integer table
+has entries bounded by $J=4^t Mc$. Use the ordinary point-transfer
+construction, with $J$ copies per ordered source and destination
+at every external index. This suffices by matching the negative
+and positive units. All possible slots fit since $J$, $M$ and $t$
+are polylogarithmic in $m$ and the number of teams per group is
+fixed. Give each box at least $JM^2(M-1)$ pairs. Extra pairs can
+be placed in the boxes with direction zero.
+
+As before mark a pair as mistaken if its first accepted entry differs
+from the first good entry, including the null cases. There are
+at most $tpL$ times the fixed number of teams in a group on each
+side. Earlier teams' statuses, chosen boxes and masks used in all
+calculations are based on actual stacks and true good entries,
+independently of any guesses or mistakes. Add two to the ordinary
+loss table at the unique enabling index of each mistaken assigned
+pair. The resulting $F$ has mean at most
+$C(1+R/M)+O(tL/M)<c$. At the actual external index, a mistaken
+enabled pair can lose at most two from its ideal score. All other
+pairs are covered by ordinary losses or execute their ideal change.
+Consequently side $P$ scores at least
+\[
+                 m-F_P(U_Q)+F_Q(U_P)-c .
+\]
+The analogous bound for $Q$ proves the proposition.

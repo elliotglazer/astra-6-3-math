@@ -1,0 +1,22 @@
+At singleton seats use the actual list of singleton labels
+outside $C'$ in label order. Pair consecutive ranks with
+first rank of parity $G$, or group by fours starting at
+rank one for a $Z$ packet. Exclude groups straddling a
+block boundary. Also exclude groups within eight list
+positions of the insertion rank of any other missing label,
+and any incomplete endpoint groups. This excludes
+$O(H+\#\mathrm{blocks})$ labels. In a remaining group of
+eligible labels, replacing any one label $i$ by $j$ makes
+$i$ missing. Its insertion rank is exactly its former rank.
+Other missing labels have fixed insertion ranks and fixed
+markers throughout this comparison. The new markers of
+$i$ are the other seats of the pair or group of four,
+while the moving seat carries $j$ and is itself marked.
+The union of the marked seats, and hence its sum of ranks,
+does not change. In a pair the side assignment is identical
+in the two completions. The two parities consequently
+alternate. In a group of four the four residues of $w$
+occur once each. This gives the claimed bounded total.
+The argument applies to each fixed assignment of all bits.
+
+

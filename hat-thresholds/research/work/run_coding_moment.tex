@@ -1,0 +1,195 @@
+% Requires amsmath, amssymb, amsthm and a theorem environment.
+\section{A third moment bound for sums with few readers per variable}
+
+All coordinates are independent with arbitrary finite laws.
+Let \(A_i\) be sets of coordinates, each coordinate belonging to
+at most \(k\) of the sets. Reader \(i\) may use all
+coordinates in \(A_i\). Their number is unrestricted.
+For explicit constants put
+\[
+ C_0=0,\qquad D_k=8(k+1),\qquad
+ C_k=2^k\big[D_k^4(1+C_{k-1})+2k^2\big]\quad(k\ge1).
+\]
+\begin{theorem}\label{thm:moment-read-k}
+Suppose \(H=\sum_{i\in I}f_i\), where each \(f_i\) is a centered
+function of the coordinates in \(A_i\) and \(|f_i|\le1\).
+Then
+\[
+       |{\mathbb E} H^3|\le C_k\,{\mathbb E}H^2 .
+\]
+In particular if \(g=-\min H\) on the support, then
+\[
+       \operatorname{Var}(H)\le g^2+C_k g .
+\]
+\end{theorem}
+The first estimate concerns the signed third moment. The second
+controls all degrees. Indeed, for \(v={\mathbb E}H^2\),
+\[
+   v^2=\big({\mathbb E}[(H+g)H]\big)^2
+       \le g\,{\mathbb E}[(H+g)H^2]\le g(C_k+g)v .
+\]
+More generally if \(H\ge-g-Q\) for a real \(g\) and random
+\(Q\ge0\), then
+\[
+       v^{3/2}\le {\mathbb E}|H|^3
+         \le C_k v+2{\mathbb E}(g+Q)_+^3 .
+\]
+
+\begin{proof}[Proof of the third moment estimate]
+Use induction on \(k\), with \(k=0\) immediate.
+Write \(D=D_k\). For any nonempty set \(N\) of readers put
+\(A_N=\bigcap_{i\in N} A_i\), and define
+\(H_N={\mathbb E}[H\mid X_{A_N}]\).
+We first show
+\[
+       |{\mathbb E}H_N^3|
+           \le D^4(1+C_{k-1}){\mathbb E}H_N^2.                \tag{1}
+\]
+Choose \(a\in N\) and write \(H_N=G+u\), where
+\(u={\mathbb E}[f_a\mid X_{A_N}]\) has absolute value at most one.
+Every coordinate of \(A_N\) is used by \(a\), so \(G\) is a sum
+of centered functions bounded by one with at most \(k-1\)
+readers per coordinate. After fixing some coordinates, this
+holds for the remaining sum after centering each summand and
+dividing it by two.
+
+If \(\|G\|_2\ge4\), then
+\(\|H_N\|_2\ge(3/4)\|G\|_2\).
+The induction hypothesis and
+\[
+           |(G+u)^3-G^3|\le 3G^2+3|G|+1
+\]
+give (1). Otherwise reveal the coordinates of \(A_N\) one at a
+time in a fixed order. Stop as soon as either the absolute
+conditional mean of \(G\) or its conditional standard deviation
+is at least four. Both quantities are then at most \(4+2k\).
+Indeed changing one coordinate changes \(G\) by at most
+\(2(k-1)\). The function after revelation differs uniformly
+by at most this much from the function averaged over this coordinate.
+The latter has standard deviation at most that before revelation,
+and standard deviation is Lipschitz in the second norm.
+
+At each stopping node the conditional second norm of \(H_N\)
+is at least three. Thus the probability of stopping is at most
+\({\mathbb E}H_N^2/9\). With \(m,v\) the conditional mean and
+variance of \(G\), induction gives, at that node,
+\[
+  |{\mathbb E}[G^3\mid\text{node}]|
+       \le 2 C_{k-1}v+3|m|v+|m|^3 .
+\]
+Since \(|m|,\sqrt v\le D\), the cubic difference bound above
+yields
+\[
+  |{\mathbb E}[H_N^3\mid\text{node}]|
+       \le 2 C_{k-1}D^2+4D^3+12D^2 .
+\]
+On complete paths with no stop we have \(|H_N|\le5\).
+Multiplying by the stopping probability bound and adding
+\(5{\mathbb E}H_N^2\) proves (1).
+
+\paragraph{Triples with a common reader.}
+Use any real orthonormal basis of functions of each coordinate
+whose first element is the constant one. Write \(\chi_\sigma\)
+for its product basis and \(S(\sigma)\) for the coordinates
+with a nonconstant basis element. Write
+\(H=\sum_{\sigma}c_\sigma\chi_\sigma\), omitting zero coefficients.
+All these supports are nonempty. Every such support is contained
+in the coordinate set of some reader.
+In the expansion of \({\mathbb E}H^3\), a triple of indices
+can contribute only when every coordinate in their union occurs in
+at least two supports.
+
+First take the triples for which some reader contains the union
+of the three supports. By inclusion-exclusion their total is
+\[
+                 \sum_{\varnothing\ne N\subseteq I}
+                    (-1)^{|N|+1}{\mathbb E}H_N^3 .
+\]
+Each \(c_\sigma^2\) occurs in at most \(2^k\) of the second
+moments of the \(H_N\), since even a single coordinate of its
+support has at most \(k\) readers. By (1) the absolute value
+of this total is at most
+\(2^k D^4(1+C_{k-1}){\mathbb E}H^2\).
+
+\paragraph{Triples without a common reader.}
+Assign each nonzero index \(\sigma\) to one reader whose
+coordinate set contains \(S(\sigma)\). Let \(H_j^*\) contain the
+terms assigned to \(j\). Thus
+\[
+              \sum_j\|H_j^*\|_2^2=\|H\|_2^2 .
+\]
+For the remaining triples expand the first factor of \(H^3\)
+as \(\sum_i f_i\) and the other two factors as
+\(\sum_j H_j^*,\sum_\ell H_\ell^*\).
+This preserves the sum over these triples since
+the restriction depends only on the three supports. The reader
+indices \(i,j,\ell\) must be distinct. Indeed the union of any
+two supports is already the whole union.
+
+Fix these three readers. Only coordinates in at least two of
+their coordinate sets matter. Use four disjoint blocks
+\[
+ \begin{split}
+  B&=A_i\cap A_j\cap A_\ell,\\
+  P&=(A_i\cap A_j)\setminus B,\qquad
+  Q=(A_j\cap A_\ell)\setminus B,\qquad
+  U=(A_\ell\cap A_i)\setminus B .
+ \end{split}
+\]
+All of \(P,Q,U\) must meet the union of the three supports.
+For example, if the union misses \(P\), it lies in \(A_\ell\).
+Every coordinate of the union in \(P\) must appear in
+both the first and second supports, and the analogous assertions
+hold for \(Q,U\).
+
+To exclude any additional reader containing the whole union,
+apply inclusion-exclusion over \(N\subseteq I\), this time
+including the empty set and using \(A_\varnothing\) equal to
+the full coordinate set. For each \(N\) restrict all three
+factors to coefficients supported in \(A_N\), and use sign
+\((-1)^{|N|}\). Also restrict the first factor to supports
+in \(B\cup P\cup U\) meeting both \(P,U\), the second to
+supports in \(B\cup P\cup Q\) meeting both \(P,Q\), and the
+third to supports in \(B\cup Q\cup U\) meeting both \(Q,U\).
+Denote the resulting functions by \(a,b,c\), respectively.
+These restrictions leave every contributing triple without a
+common reader with weight one.
+
+Condition on the coordinates of \(B\). The integral of the
+product over \(P,Q,U\) is bounded in absolute value by
+\[
+     \|a\|_{L^2(P,U)}\,\|b\|_{L^2(P,Q)}\,\|c\|_{L^2(Q,U)} .
+\]
+Indeed first integrate over \(P\) by Cauchy--Schwarz, then
+over \(Q,U\) by the same inequality. The first norm is at most
+one for every value of \(B\). To obtain \(a\), first average
+\(f_i\) over all coordinates outside
+\(A_N\cap(B\cup P\cup U)\), which preserves the bound one.
+Then use the orthogonal projections removing the parts constant
+in \(P\) and in \(U\), contractions on each such
+conditional space. Integrating over \(B\) gives
+\[
+             |{\mathbb E}[abc]|\le\|b\|_2\|c\|_2 .
+\]
+
+Finally sum over \(i,j,\ell,N\). In the squared norms of \(b\),
+a coefficient of \(H_j^*\) with support \(T\) can occur only if
+\[
+      T\subseteq A_i\cup A_\ell,\qquad
+      T\not\subseteq A_i,\quad T\not\subseteq A_\ell .
+\]
+There are at most \(2k^2\) ordered pairs \((i,\ell)\)
+with this property. Choose one fixed coordinate of \(T\).
+One of the two readers contains it, with at most \(2k\)
+choices including the choice of side. The other reader must
+contain the first coordinate of \(T\) missed by the chosen
+reader, with at most \(k\) choices. Also \(T\subseteq A_N\)
+allows at most \(2^k\) choices of \(N\).
+Consequently
+\[
+      \sum_{i,j,\ell,N}\|b\|_2^2\le2^{k+1}k^2\|H\|_2^2 ,
+\]
+and the same holds for \(c\). Cauchy--Schwarz now bounds the
+remaining triples by \(2^{k+1}k^2\|H\|_2^2\). Combining the
+two contributions proves the theorem.
+\end{proof}

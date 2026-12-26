@@ -1,0 +1,71 @@
+\section{A finite obstruction for two auxiliary players}
+
+\begin{lemma}\label{lem:adjacent-aux}
+Let \(X,Y\subseteq2^\omega\), where \(X\) contains a complementary
+pair and \(Y\) is dense and closed under complementation. Let \(L\geq1\)
+be an integer, write \([L]=\{1,\ldots,L\}\), and put
+\[
+       d=\lfloor4\log_2 L\rfloor,\qquad
+       k=4\bigl(1+\lceil\log_2(d+1)\rceil\bigr).
+\]
+For every coloring \(c:X\times Y\longrightarrow[L]\) there is a set
+\(S\subseteq[L]\) of at most \(k\) colors such that no two-player
+strategy guessing two positions per player scores at least one
+on every deal in \(c^{-1}(S)\).
+
+In particular, for \(L=2^{t^2}\) and all sufficiently large \(t\),
+the set \(S\) can be taken to have at most \(t\) colors.
+\end{lemma}
+
+\begin{proof}
+Choose \(x_0,x_1\in X\) with \(x_1=\overline{x_0}\).
+For each \(y\in Y\) record the ordered list of four colors on
+\(\{x_0,x_1\}\times\{y,\bar y\}\), using \(y\) before \(\bar y\).
+There are at most \(L^4\) lists.
+
+For a nonempty class \(A\) of stacks giving the same list,
+form a graph on \(\omega\) by joining \(p\ne q\) when
+\(y(p)+y(q)\) in \(\mathbb F_2\) is constant for \(y\in A\).
+Every connected component is a clique, since these parity equations
+can be added along paths.
+
+There is a class \(A\) whose graph contains no forest of \(d+1\)
+edges. Otherwise, choose such a finite forest for each nonempty
+class and put independent fair bits on the finite union of their
+vertices. The probability of satisfying one class's prescribed
+parities on its forest is \(2^{-(d+1)}\), by assigning one free bit
+per component. The probability of satisfying any of the chosen
+systems is at most \(L^4 2^{-(d+1)}<1\). Extend an assignment avoiding
+all of them to a member of \(Y\) by density. Its own class gives a
+contradiction.
+
+Fix this \(A\) and a member \(y_*\in A\). Its graph has only finitely
+many nonisolated vertices and all components have size at most
+\(d+1\). Indeed, a larger component or infinitely many nontrivial
+components would supply a forest of \(d+1\) edges. Give the vertices
+of each nontrivial component distinct binary codes of length
+\(r=\lceil\log_2(d+1)\rceil\), reusing codes in different components.
+For \(1\leq j\leq r\) take \(y_j\in Y\) which, on the nonisolated
+vertices, is \(y_*\) plus the \(j\)-th bit of the code. Density again
+suffices. No pair of distinct coordinates has constant parity on
+\[
+                         A\cup\{y_1,\ldots,y_r\}.
+\]
+Pairs outside the graph already varied on \(A\). For an edge, some
+code bit distinguishes its endpoints and reverses its parity.
+
+Let \(S\) consist of the colors in the common list of \(A\) and the
+lists of the \(y_j\). Suppose a strategy scores at least one throughout
+\(c^{-1}(S)\). Fix any \(y\) in the displayed family. For either
+fixed second stack \(y\) or \(\bar y\), the first player's guess can
+hit at most one of \(x_0,x_1\). Thus the second player's two guesses,
+one made on seeing \(x_0\) and one on seeing \(x_1\), must together
+cover both \(y\) and \(\bar y\). Each guess can hit at most one of this
+complementary pair. In particular the guess made on seeing \(x_0\)
+hits one of them. Its two positions therefore have the same prescribed
+parity on every \(y\) in the displayed family, a contradiction.
+
+Finally \(d=4t^2\) in the stated application, so
+\(4(1+\lceil\log_2(4t^2+1)\rceil)\leq t\) for all sufficiently large
+\(t\).
+\end{proof}

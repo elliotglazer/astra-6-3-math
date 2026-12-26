@@ -1,0 +1,30 @@
+\begin{corollary}\label{cor:k2-alternatives}
+For each fixed $R\ge1$ and all sufficiently large $q$
+there is a ccc extension in which
+\[
+                   M_2(t)=4t\quad(1\le t\le q+1)
+\]
+and at least one of the following two runs occurs.
+\[
+\begin{aligned}
+ M_2(q+1+j)&=4q+4+j &&(0\le j\le R),\\
+ M_2(q+R+1+j)&=4q+R+5+j &&(0\le j\le R).
+\end{aligned}
+\]
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:k2-strong-endpoint} with $m=2R+1$.
+If $M_2(t)\le4t-1$ for some $t\le q+1$, put this strategy
+next to $q+1-t$ four-player teams. Their joint score is at
+least $q+1$ with at most $4q+3$ players, a contradiction.
+The four-player teams alone give the reverse inequalities.
+
+Write $d=4q+3$. There are at least $2R+1$ increments among
+the $2R+2$ steps after $d$, each of size one, and the very
+first step is such an increment. If the first $R+1$ steps
+are all increments, the first displayed run holds. Otherwise
+the unique flat step is among the first $R+1$ steps and
+every subsequent step is an increment. Thus
+$G(d+R+1)=q+R$ and the next $R+1$ steps give the second
+displayed run.
+\end{proof}

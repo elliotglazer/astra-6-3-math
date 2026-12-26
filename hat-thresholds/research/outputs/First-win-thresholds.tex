@@ -1,0 +1,776 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Winning thresholds on countable stacks},pdfsubject={Interpolation and bounds in random real models}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Winning thresholds on countable stacks}
+\fancyhead[R]{\small\sffamily\color{quiet}Working note\quad 19 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\Good}{\mathsf{Good}}
+\newcommand{\Win}{\mathsf{Win}}
+\newcommand{\img}{\mathbin{''}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\score}{\operatorname{score}}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\coll}{\mathsf C}
+\newcommand{\ot}[2]{\vec{#1}_{-#2}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Cp}{\mathcal C}
+\newcommand{\om}{\omega}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\htop}{\mathsf{H}}
+\newcommand{\LP}{\mathsf L}
+\newcommand{\XP}{\mathsf E}
+\newcommand{\Masks}{\mathcal A}
+\begin{document}
+
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH NOTE\hfill 19 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Winning thresholds on countable stacks\par}
+\vspace{5pt}
+\noindent{\large\color{quiet}Simultaneous first wins and consecutive scores in the two-guess game\par}
+\medskip
+
+\noindent Each player wears a binary stack on \(\omega\), sees all the
+other stacks, and chooses \(k\) distinct positions and their colors on
+their own stack. The choices are simultaneous. One fully correct
+player suffices. Strategies are arbitrary functions.
+Let \(N(k)\) be the least winning team size. All parameters are positive
+integers. If zero guesses are allowed, \(N(0)=1\).
+
+\checkpt{The joint question}
+For \(a<b\) write \(u=N(a)\), \(v=N(b)\), always in the same model.
+The following necessary conditions hold in ZFC.
+\[
+ \begin{gathered}
+ N(1)=2,\qquad N(2)=4,\qquad 4\le N(k)\le 2^k\quad(k\ge2),\\
+ u\le v\le u^{\lfloor b/a\rfloor}2^{b\bmod a}.
+ \end{gathered}
+\]
+In fact \(N\) is submultiplicative under addition of guess lengths.
+If \(u<2^a\), there is also a uniform upper bound
+\[
+          N(b)\ \le\ \exp\big(O_{a,u}(\log b\,\log\log b)\big)
+                   \qquad (b\to\infty).
+\]
+Section~\ref{sec:growth} gives a finite recurrence including constants.
+
+\checkpt{Simultaneous examples}
+For each integer \(r\ge4\), relative to the consistency of ZFC alone
+there is one model in which, simultaneously for all \(k\),
+\[
+ \boxed{\begin{aligned}
+        N(k)&=2^k &&\text{if }2^k\le r-1,\\
+        N(k)&=r   &&\text{if }2^k\ge 2(r-2).
+ \end{aligned}}
+\]
+At most one guess length lies in the gap. At a length in the gap
+\(N(k)\) is either \(r-1\) or \(r\) in this model. The construction
+adds \(\aleph_{r-3}\) random reals over GCH. The weak inequality in
+the second line uses continuity of two averaged success probabilities.
+
+\checkpt{Interpolation}
+From one random extension to the next, \(N(k)\) cannot rise by more
+than one. Thus every integer \(4,\ldots,2^k\) occurs for fixed \(k\ge2\).
+This fully answers the joint question if \(a=b\) or \(\min(a,b)\le2\).
+Section~\ref{sec:tuples} gives further regions. The general
+characterization remains open here.
+
+\checkpt{Consecutive scores}
+Let \(M(k,w)\) be the least team size guaranteeing \(w\) correct
+players. Sections~\ref{sec:adj}--\ref{sec:finish} prove the exact
+eventual formula in each of these models and give a finite test for
+an adjacent jump when the continuum is \(\aleph_2\).
+\newpage
+\section{Necessary conditions}
+
+Truncation shows monotonicity. A team of \(2^k\) can assign its members
+distinct target words for the XOR of their words on the first \(k\)
+positions. Each guesses the target XOR the visible words, so exactly
+one succeeds. One seat cannot force even one bit.
+
+\begin{proposition}
+For \(k\ge2\), guaranteeing \(w\ge1\) successes takes at least
+\(2w+2\) players. In particular three players cannot force a win.
+\end{proposition}
+
+\begin{proof}
+By truncation and adding idle seats take \(k=2\), \(n=2w+1\).
+Fix stacks on the last \(2w-1\) seats up to independent
+complementation. For first and second stacks \(x,y\) let
+\(A_y(x),B_x(y)\) be the respective success probabilities over the
+\(L=2^{2w-1}\) orientations. Each is continuous in its argument with fair
+mean \(1/4\). Each later player scores at most \(1/2\) on average, by
+pairing their own two orientations. A guarantee of \(w\) would imply
+\(A_y(x)+B_x(y)\ge1/2\).
+
+Put \(P_x(y)=1/4-B_x(y)\) and \(Q_y(x)=A_y(x)-1/4\), so
+\(P_x(y)\le Q_y(x)\). Both types of section are centered and depend
+on at most \(2L\) bits. There are countably many possible \(Q\)'s.
+For each such \(Q\), the set
+\[
+                     \{y:\ \forall x,\ P_x(y)\le Q(x)\}
+\]
+is closed. Choose the first possible \(Q\) at \(y\), giving a Borel
+assignment \(y\mapsto Q'_y\) still dominating the \(P\)'s. For fair
+product measure the function \(x\mapsto\int Q'_y(x)\,dy\) is continuous
+by dominated convergence and nonnegative since \(P_x\) is centered.
+Its integral is zero, so it vanishes everywhere by full support.
+Thus for each \(x\), \(P_x(y)=Q'_y(x)\) for almost every \(y\).
+
+It follows that \(x\mapsto P_x\) is continuous in the \(L^1\) norm,
+again by dominated convergence on \(Q'_y(x)\). Distinct possible
+functions \(P_x\) have distance at least \(2^{-4L}/L\), since they
+differ by at least \(1/L\) on a cylinder specified by at most \(4L\) bits.
+Thus the map is locally constant. For each \(y\), \(P_x(y)\) is now
+continuous in \(x\). Its \(x\)-integral vanishes everywhere in \(y\),
+since this integral is continuous by dominated convergence and vanishes
+almost everywhere by the equality with \(Q'_y(x)\). Here joint
+measurability follows from local constancy and the countable range.
+So \(P_x(y)\le Q_y(x)\) is equality everywhere.
+
+Consequently every later seat must attain its bound on every deal.
+In particular it must win on one of its two orientations on every fixed
+view. Give its stack the wrong parity on the two requested positions.
+Both orientations fail.
+\end{proof}
+\newpage
+\section{Adding and doubling guess lengths}\label{sec:growth}
+
+\begin{proposition}
+For positive \(a,b\), one has \(N(a+b)\le N(a)N(b)\).
+\end{proposition}
+\begin{proof}
+Use \(N(a)\) groups with \(N(b)\) members each. On one infinite
+set of positions use the XOR of the stacks in each group as a virtual
+stack. Everyone in a group sees all the other virtual stacks. Run a
+winning strategy for \(a\) guesses. Each member predicts the group's
+virtual answer XOR the actual words of the visible group mates on
+the chosen positions. For at least one group all these predictions
+are right. Inside each group play the \(b\)-guess game on another
+disjoint infinite set. In the successful group at least one member
+gets the additional \(b\) guesses right.
+\end{proof}
+
+Now assume \(N(a)=p<2^a\). For \(q\ge2\), define
+\[
+ \delta=\frac{1-p2^{-a}}{2p},\qquad
+ D(q)=1+\left\lceil\frac{a\ln(2q)}{2\delta^2}\right\rceil,\qquad
+ L(q)=\binom a2 D(q)^{p-1}.
+\]
+
+\begin{lemma}\label{lem:coll}
+Suppose \(p\) players each wear a \(q\)-coloring of \(\omega\), seeing
+all but their own. Each can name a list of at most \(L(q)\) pairs of
+distinct positions so that some player has a same-color pair on
+their list.
+\end{lemma}
+
+\begin{proof}
+Choose \(D(q)\) tables from the \(q\) colors to binary such that,
+on any ordered tuple of \(a\) distinct colors, each specific word
+appears on a fraction \(\le 2^{-a}+\delta\) of the tables.
+Sample independent uniform tables. Hoeffding's inequality and a union
+bound give failure probability at most
+\((2q)^a e^{-2D(q)\delta^2}<1\).
+
+Each player tries all assignments of tables to the other \(p-1\) seats.
+Convert the visible colorings into stacks by those tables, run the
+winning \(a\)-guess strategy, and record all pairs of positions in
+the resulting announcement. If every recorded pair fails, choose
+independent uniform table indices for all players. Fixing all but
+one index fixes that player's announcement, and its positions have
+distinct colors on the hidden coloring. Averaging the missing index
+gives success probability at most \(2^{-a}+\delta\). Thus the mean
+number of successes is at most \(p(2^{-a}+\delta)<1\), impossible.
+\end{proof}
+
+The number of candidate pairs is polynomial in the logarithm of the
+number of colors. This permits a direct recursion on \(N\).
+\newpage
+\begin{theorem}\label{thm:recur}
+If \(N(a)=p<2^a\), then for every \(t\ge1\)
+\[
+               \boxed{\quad N(2t)\le p\,N(t)\,L(N(t)).\quad}
+\]
+In particular \(N(b)\le \exp(O_{a,p}(\log b\,\log\log b))\) for
+all large \(b\).
+\end{theorem}
+
+\begin{proof}
+Put \(q=N(t)\). Start with \(p\) teams of \(q\) players. Divide the
+positions into countably many disjoint infinite blocks. In each block
+each team plays its own winning \(t\)-guess strategy. Color the block
+for this team by the first of its \(q\) members who is correct there.
+All members of every other team can compute this coloring in full.
+
+Use Lemma~\ref{lem:coll} on the \(p\) teams. Each member of a team
+can compute the resulting list for that team, since it only needs the
+other teams' colorings. For each pair on the list, the member joins
+their own two \(t\)-guess announcements in those two blocks.
+Thus every member has a list of at most \(L(q)\) possible \(2t\)-guess
+announcements. A successful pair gives the same winning member in
+both blocks, so one complete announcement somewhere is correct.
+
+To realize all entries at once, pad the lists and replace each seat
+by \(L(q)\) players whose XOR is its virtual stack. Give one player
+each list entry. They compute the entry using the other virtual
+stacks and XOR the answer with the visible words of the other players
+in their own group. This preserves correctness entry by entry.
+The number of physical players is \(pqL(q)\).
+
+Write \(s_j=\ln N(2^j)\). For a constant \(C\) depending only on \(a,p\),
+the recursion gives
+\[
+            s_{j+1}\le s_j+C+(p-1)\ln(1+s_j).
+\]
+The trivial bound \(s_j\le 2^j\ln2\) first gives \(s_j=O((j+1)^2)\)
+by summation. Putting this back gives \(s_j=O((j+1)\ln(j+2))\).
+Round \(b\) up to the next power of two to conclude.
+\end{proof}
+
+\checkpt{Computing finite exclusions on tuples}
+Starting with \(U(t)=2^t\), replace \(U(a)\) by \(p\).
+For \(t>a\) one can take the minimum of the current bound,
+\(U(i)U(t-i)\) for \(1\le i<t\), and
+\(pU(\lceil t/2\rceil)L(U(\lceil t/2\rceil))\).
+This gives explicit bounds on the second threshold from the first,
+without estimating the implicit constant in the asymptotic result.
+\newpage
+\section{The models obtained by adding random reals}\label{sec:random}
+
+Start in a ground model of GCH. For a cardinal \(\lambda\) use the
+measure algebra of the product of \(\lambda\) independent fair binary
+stacks on \(\omega\). Use sets in the product sigma algebra modulo
+null sets. Every condition depends on countably many labels, and
+antichains are countable by finite measure. Consequently names for
+announcements or stacks can be read using countably many labels,
+by taking deciding antichains. We use only nonzero conditions.
+
+For finite \(d\ge1\) put
+\[
+              \lambda=\aleph_d,\qquad s=d+1,\qquad r=d+3 .
+\]
+In this extension the continuum is \(\lambda\). The random stacks are
+pairwise distinct, and the upper bound follows by counting countable
+names, since \(\lambda^\omega=\lambda\) in the ground model and there
+are at most \(\lambda\) countably supported Borel codes. No cardinals
+are collapsed by the countable chain condition.
+
+\begin{lemma}\label{lem:free}
+For \(d\ge1\), let \(X\) have cardinality \(\aleph_d\). For every
+assignment of a countable set \(F(t)\subseteq X\) to each
+\(t\in[X]^{d-1}\), some \(D\in[X]^d\) satisfies
+\(x\notin F(D\setminus\{x\})\) for all \(x\in D\).
+\end{lemma}
+\begin{proof}
+For \(d=1\), avoid \(F(\varnothing)\). Otherwise take
+\(Y\subseteq X\) of size \(\aleph_{d-1}\) and choose a label \(z\)
+outside \(Y\) and all the sets assigned to its \((d-1)\)-subsets.
+In \(Y\) use induction with \(t\mapsto Y\cap F(t\cup\{z\})\).
+Adjoin \(z\) to the resulting set.
+\end{proof}
+
+\begin{theorem}\label{thm:strict}
+In this extension take any nonempty finite list of strategies on
+\(n\) seats at \(k\ge2\) guesses. Write \(q=2^k\). Some deal has
+average score \(S\) over the list satisfying
+\[
+ \boxed{\begin{aligned}
+ S&\le n/q &&(n\le s),\\
+ S&<s/q+(n-s)/2 &&(n>s).
+ \end{aligned}}
+\]
+In particular the second upper bound is strict even when its
+right hand side is an integer.
+\end{theorem}
+
+\noindent The distinction matters when \(q=2s\) and \(n=s+1\).
+A non-strict bound there would permit a guaranteed win.
+\newpage
+\noindent\textbf{Proof of Theorem~\ref{thm:strict}.}
+Work in the ground model. Suppose a positive condition \(P\) forces
+a counterexample for fixed \(n,k\) and list length. Take a name for
+such a list and use probability conditioned on \(P\). Write
+\(A\subseteq 2^\omega\) for the countable dense family of eventually
+constant stacks. This family is closed under complementation.
+
+\checkpt{Which seats are fair}
+For \(n\ge d\), give the first \(d\) seats distinct random labels
+outside the support of \(P\). Use arbitrary stacks in \(A\) for the
+remaining seats. The labels can be chosen so that, for every such
+choice in \(A\), each of the first \(d\) seats is fair in each strategy.
+Indeed, for each set of \(d-1\) labels take all their orderings, all
+possible missing seats, all remaining choices in \(A\), and all list
+entries. For each of these views, read the missing seat's announcement
+by a countable deciding antichain below \(P\). The union of their
+supports is countable. Apply Lemma~\ref{lem:free} to these exclusions.
+The selected hidden stack is independent and fair given the visible
+announcement and \(P\), yielding probability \(1/q\).
+
+If \(n\le d\), the same argument with \(n\) labels on a pool of
+size \(\aleph_n\) already proves the assertion by expectation.
+If \(n=d+1\), let \(x\in A\) vary on the last seat. Its success
+probability, averaged over \(P\) and the list, is a countable
+probability mixture of indicator functions of \(k\)-bit cylinders
+evaluated at \(x\). The announcement is independent of the choice
+of \(x\) because that seat does not see it. Such a mixture is
+continuous by uniform convergence and has fair integral \(1/q\).
+The forced strict excess over \((d+1)/q\) has a uniform positive gap
+by the fixed list length. The mixture would therefore exceed \(1/q\)
+by that gap on the dense set \(A\), which contradicts its integral.
+
+\checkpt{Two varying seats}
+For \(n\ge d+2\), let \(x,y\in A\) vary on seats \(d+1,d+2\).
+Fix each remaining stack in \(A\) up to an independent uniform choice
+of complement. Each such remaining seat contributes at most \(1/2\)
+in expectation, by pairing the two orientations of its own stack.
+Let \(M_y(x),B_x(y)\) denote the success probabilities for the two
+varying seats, averaged over these orientations, \(P\), and the list.
+For a fixed subscript each is again a continuous probability mixture
+of \(k\)-bit cylinders in its argument and has fair integral \(1/q\).
+Our supposition gives
+\[
+                 M_y(x)+B_x(y)\ \ge\ 1/2+1/q
+                    \quad(x,y\in A).
+\]
+\newpage
+\noindent\textbf{Proof of Theorem~\ref{thm:strict}, continued.}
+Pair \(y\) with its complement \(\bar y\). Since
+\(B_x(y)+B_x(\bar y)\le1\), we obtain
+\[
+               M_y(x)+M_{\bar y}(x)\ \ge\ 2/q
+                          \quad(x,y\in A).
+\]
+For fixed \(y\in A\) this holds for every \(x\) by continuity.
+The fair integral in \(x\) is exactly \(2/q\), so full support gives
+equality everywhere. Hence \(B_x(y)+B_x(\bar y)=1\) for all
+\(x,y\in A\). Fix \(x\in A\) and a positive-weight announcement in
+this mixture. Choose \(y\in A\) with the wrong parity on its first
+two requested positions. This announcement fails on both orientations,
+a contradiction. \hfill\(\square\)
+
+\begin{proposition}\label{prop:rank}
+If \(2^{\aleph_0}\le\aleph_d\) for a finite \(d\ge1\), then
+\(N(k)\le d+3\) for every positive integer \(k\).
+\end{proposition}
+\begin{proof}
+Assign distinct labels below \(\aleph_d\) to the stacks. For each
+\(j=d,\ldots,1\), remove the seat with largest current label
+\(\alpha<\aleph_j\), breaking ties by seat number. Relabel the remaining
+stacks using a fixed injection of \(\alpha+1\) into \(\aleph_{j-1}\).
+Finally remove the seat with largest natural label \(m\).
+The two surviving stacks lie in a finite set of at most \(m+1\)
+candidates obtained by reversing the injections on the labels
+\(0,\ldots,m\).
+
+Each player performs these removals on the visible seats. The two
+survivors of the full calculation see all removed seats, so compute
+the same removals and candidate set. Pick \(k\) positions with identical
+columns on this finite candidate set, using a fixed rule. Both survivors
+are constant there. The earlier survivor copies the other's bit
+throughout, and the later one predicts the complement throughout.
+One succeeds.
+\end{proof}
+
+\begin{corollary}\label{cor:bracket}
+In the random extension put \(q=2^k\), \(k\ge2\). Then
+\[
+ \begin{array}{rll}
+ q\le r-1&\Longrightarrow& N(k)=q,\\
+ r\le q<2(r-2)&\Longrightarrow& N(k)\in\{r-1,r\},\\
+ 2(r-2)\le q&\Longrightarrow& N(k)=r.
+ \end{array}
+\]
+\end{corollary}
+\begin{proof}
+Use the bounds at \(n=q-1\), \(n=r-2\), and \(n=r-1\), respectively,
+in Theorem~\ref{thm:strict}. Apply Proposition~\ref{prop:rank} and
+the XOR bound.
+\end{proof}
+\newpage
+\section{Interpolation between neighboring extensions}\label{sec:inter}
+
+Write \(M_d(k,w)\) for the least team size guaranteeing \(w\)
+successes at length \(k\) after adding \(\aleph_d\) random reals to
+our fixed GCH ground. Set \(N_d(k)=M_d(k,1)\).
+These integers are decided by the top condition. Indeed, translating
+the countably many coordinates supporting two positive conditions by
+a suitable binary sequence makes their intersection positive, by
+averaging over the translations. The resulting automorphism fixes
+the statement about these integer parameters.
+
+\begin{theorem}\label{thm:step}
+For every \(d\ge1\) and all positive \(k,w\),
+\[
+              M_d(k,w)\le M_{d+1}(k,w)\le M_d(k,w)+1 .
+\]
+\end{theorem}
+
+\begin{proof}
+Put \(\lambda=\aleph_d\). For the second inequality work in the larger
+random extension. Every family of at most \(\lambda\) reals is
+contained in the reals of a subextension using a ground-model set of
+\(\lambda\) labels. To see this, take a name for an enumeration padded
+to length \(\lambda\) below a condition. Unite the countable supports
+of the entries and condition, and enlarge to size \(\lambda\).
+The measure algebra on this set is a complete subalgebra by product
+measure. The enumeration takes its values in the corresponding
+subextension.
+
+Thus every such family admits an \(M_d(k,w)\)-player strategy for
+deals within the family, since the strategy in that subextension
+still works on its old stacks. Enumerate all stacks in order type
+\(\lambda^+\). In advance choose such a strategy for each inclusive
+initial segment ending at a stack. With \(M_d(k,w)+1\) players each
+omits the visible stack of greatest rank, breaking ties by seat
+number, and plays the corresponding initial-segment strategy on the
+other seats, including their own. Everyone except the actual maximum
+sees the same maximum and the reduced game guarantees \(w\) successes.
+
+For the first inequality start with a winning strategy name in the
+larger product. Build a continuous increasing chain of label sets of
+size \(\lambda\) for \(\omega_1\) steps in the ground. At each successor
+include supports deciding the strategy outputs on all tuples of
+stack names from the preceding label set. There are only \(\lambda\)
+canonical countably supported names there, since
+\(\lambda^\omega=\lambda\). In the union every countably supported
+name already occurs at some step. In the subextension on the union,
+the resulting table on names gives a strategy on all its stacks.
+Equality on coinciding inputs and the score bound hold because
+they hold in the larger extension, where the table evaluates to
+the given strategy on those inputs.
+\end{proof}
+\newpage
+\section{Consequences for simultaneous thresholds}\label{sec:tuples}
+
+\begin{corollary}\label{cor:spectrum}
+For any fixed \(k\ge2\), the possible values of \(N(k)\), relative
+to the consistency of ZFC, are precisely
+\[
+                           4,5,\ldots,2^k.
+\]
+\end{corollary}
+\begin{proof}
+The starting value \(N_1(k)=4\) follows from Proposition~\ref{prop:rank}
+and the three-player obstruction. Once \(d+2\ge2^k\), one has
+\(N_d(k)=2^k\) by Corollary~\ref{cor:bracket}.
+Theorem~\ref{thm:step} prevents skipping any integer.
+\end{proof}
+
+\checkpt{A proof of existence without identifying the index}
+In particular \(N(3)=7\) is consistent. In the possible gap one does
+not need to decide the exact threshold in either of two particular
+models. If \(N_4(3)=7\) we are done. Otherwise \(N_4(3)=6\);
+then \(N_5(3)\ge7\) by the bracket and \(N_5(3)\le7\) by interpolation.
+
+\begin{corollary}\label{cor:baseline}
+For \(a=1,2\) and \(b>a\) the possible values of \(N(b)\) are
+exactly \(4,\ldots,2^b\), with \(N(a)=2^a\) automatic. For \(3\le a<b\),
+each of the following pairs is consistent:
+\[
+                   N(a)=2^a,\qquad 2^a+1\le N(b)\le 2^b .
+\]
+\end{corollary}
+\begin{proof}
+For \(a=1,2\), apply Corollary~\ref{cor:spectrum}. For \(a\ge3\),
+start with \(r=2^a+1\) and increase \(r\). In every such model
+\(N(a)=2^a\). At the start \(N(b)=2^a+1\), and eventually
+\(N(b)=2^b\). Interpolation gives all the intermediate values.
+This leaves the possibility \(v=2^a\) undecided here.
+\end{proof}
+
+\checkpt{Additional pairs with \(3\le a<b\)}
+Let \(q=2^a\). If \(4\le u\le q/2+2\), take \(r=u\) to obtain
+\((N(a),N(b))=(u,u)\). More generally, for \emph{every}
+\(4\le u<q\), at least one of \((u,u)\) and \((u,u+1)\) is possible.
+Indeed choose an index by interpolation where \(N_d(a)=u\).
+Since \(u<q\), Corollary~\ref{cor:bracket} forces
+\(r=d+3\in\{u,u+1\}\). Then \(2^b\ge2q\ge2(r-2)\) gives \(N_d(b)=r\).
+
+\checkpt{Which cases are classified}
+Equal guess lengths require equal thresholds, and the spectrum above
+then suffices. Unequal lengths can be reordered. The results settle
+all tuples whose shorter guess length is \(1\) or \(2\). For larger
+shorter lengths they give restrictions and simultaneous constructions.
+They do not by themselves settle, for instance, whether
+\(N(3)=4\) and \(N(4)=5\) can hold together.
+\newpage
+\section{The least team for a given score}\label{sec:adj}
+
+Let \(M(k,w)\) denote the least number of players who can guarantee
+\(w\ge1\) successes at length \(k\). Thus \(N(k)=M(k,1)\). Define
+\[
+                D_k(w)=M(k,w)-2w .
+\]
+Deleting a player after fixing their stack costs at most one success,
+so \(M(k,w+1)\ge M(k,w)+1\). Consequently \(D_k\) drops by at most
+one per step. The requested adjacent thresholds at \(k=2\) occur
+precisely at a strict decrease of \(D_2\).
+
+\begin{corollary}\label{cor:fullscores}
+For fixed \(k\ge2\) and \(w\ge1\), the possible values of \(M(k,w)\)
+relative to the consistency of ZFC are all the integers in
+\[
+                       [2w+2,\ 2^k w].
+\]
+\end{corollary}
+\begin{proof}
+Proposition~1 gives the lower bound. Independent groups of \(2^k\)
+give the upper bound. Under CH the two removals of
+Proposition~\ref{prop:rank} leave \(2w\) survivors who pair in order
+and get one success per pair. In the random models the upper endpoint
+is necessary for \(s\ge 2^kw-1\) by Theorem~\ref{thm:strict}.
+Apply Theorem~\ref{thm:step}.
+\end{proof}
+
+\begin{theorem}\label{thm:round}
+Fix \(k\ge2\), \(d\ge1\), \(s=d+1\), \(q=2^k\). If
+\(2^{\aleph_0}\le\aleph_d\), all sufficiently large teams of
+size \(n\) can guarantee the greatest integer strictly below
+\[
+                    V(n)=\frac{n-s}{2}+\frac{s}{q}.
+\]
+In the random model of Section~\ref{sec:random} this is optimal.
+In particular, in that model, for all sufficiently large \(w\),
+\[
+             \boxed{\quad M_d(k,w)=2w+\lfloor s(1-2/q)\rfloor+1.\quad}
+\]
+\end{theorem}
+
+\noindent The upper bound on scores in the random model is precisely
+Theorem~\ref{thm:strict}. Once the strategy is proved, the last formula
+follows by solving \(V(n)>w\) for integer \(n\). The next three pages
+give the strategy. The number of needed seats depends only on \(k,d\),
+even though the score being guaranteed grows with \(n\).
+\newpage
+\section{A deterministic strategy for large teams}\label{sec:mask}
+
+\noindent\textbf{Proof of Theorem~\ref{thm:round}.}
+Put \(w=\lceil V(n)\rceil-1\). Fix a nonprincipal ultrafilter on
+\(\omega\). Write each stack \(x_i=z_i+a_i\) over \(\mathbb F_2\),
+where \(a_i\) is a constant bit and the zero set of \(z_i\) belongs to
+the ultrafilter.
+
+\checkpt{Which players can read their bit}
+Apply the \(s\) successive maxima of Proposition~\ref{prop:rank} to
+the normalized stacks \(z_i\). Let \(D\) denote the ordered list of
+removed seats and their normalized stacks, also using \(D\) for the
+set of their indices. Call the rest survivors. Choose from \(D\) the
+first \(b\) columns on which all finitely many possible surviving
+normalized stacks vanish. There are infinitely many such columns by
+the ultrafilter property. The constant \(b\ge k\) is fixed below.
+
+Every seat carries out the removals on the visible stacks. Each
+survivor obtains \(D\) since its absence preserves all successive
+maxima. For \(i\in D\) let \(D_i\) be the removals that \(i\) actually
+computes. A player need not know which case applies.
+
+\checkpt{Encoding the signs}
+Let \(G=\mathbb F_2^\ell\) have size \(m=2^\ell\), let \(e\) be the
+first unit vector, and write \(P(u)\) for the first bit of \(u\).
+Give each seat a public vector \(v_i\) with \(P(v_i)=1\) and a public
+bit \(\epsilon_i\). Balance the two bit counts \(A_0,A_1\) to within
+one. We will want enough of each vector with each bit.
+Define the actual mask \(u=\sum_i a_i v_i\), so \(P(u)=\sum_i a_i\).
+Seat \(i\) knows the edge \(\{u,u+v_i\}\), a coset of \(\langle v_i\rangle\).
+
+For every such vector \(v\), map its \(m/2\) cosets to \(k\)-subsets
+of the \(b\) columns, as evenly as possible. Seat \(i\) applies the
+map to its edge and predicts the same bit \(\epsilon_i+\sum_{j\ne i}a_j\)
+on all selected columns from its own removal calculation.
+A survivor scores exactly when \(P(u)=\epsilon_i\).
+
+\checkpt{Moving a point}
+Flipping all predictions on a specified edge transfers one survivor
+point from the endpoint of parity \(\epsilon_i\) to the other.
+All such corrections will use only edges contained in
+\[
+                   B_i=\{0,e,v_i,e+v_i\}.
+\]
+This restriction holds even when a seat computes the wrong removals.
+\newpage
+\noindent\textbf{Proof of Theorem~\ref{thm:round}, continued.}
+
+\checkpt{How many points to move}
+Fix all normalized stacks for the analysis. For each formal mask
+\(u\in G\) and each \(i\in D\), put \(b_i(u)=1\) if \(u\notin B_i\)
+and the \(k\) bits of \(z_i\) selected using \(D_i\) and the coset
+of \(u\) are all equal to \(\epsilon_i+P(u)\). Otherwise put
+\(b_i(u)=0\). This is a lower bound on the actual contribution of
+\(i\), regardless of its corrections.
+
+For a binary word of length \(b\), the fraction of monochromatic
+\(k\)-subsets is at least
+\[
+                  2/q-\binom{k}{2}/b .
+\]
+Indeed sampling with replacement gives at least \(2/q\) by convexity,
+and repetition has probability at most \(\binom{k}{2}/b\). Each
+monochromatic coset choice gives a point at one of the two endpoints
+before excluding \(B_i\). Thus
+\[
+     \sum_{u\in G} b_i(u)
+       \ \ge\ \frac m2\left(2/q-\binom{k}{2}/b\right)
+                        -\binom bk-4.
+\]
+Choose \(b\) and then \(m\) large enough that this bound is at least
+\(m(1/q-1/(2sq))\).
+
+The net change needed from the survivors at \(u\) is
+\[
+ H(u)=w-A_{P(u)}+
+       \sum_{i\in D}\left(\mathbf 1_{\{\epsilon_i=P(u)\}}-b_i(u)\right).
+\]
+Clearly \(|H|\le 2s+2\). Since \(V(n)-w\ge1/q\) and the average
+of \(A_{P(u)}\) is \(n/2\), we have
+\[
+        \sum_{u\in G}H(u)\le -m/(2q)\le-2h,\qquad h=s(s+1)/2,
+\]
+by increasing \(m\) if needed.
+
+\checkpt{What a survivor can compute}
+Put \(W=(\bigcup_{i\in D}D_i)\setminus D\). The \(j\)-th removed
+seat sees the first \(j-1\) removals unchanged, so
+\(|W|\le s+(s-1)+\cdots+1=h\).
+Each survivor \(l\) knows \(D\). In place of \(D_i\) it makes the
+removals omitting both \(i\) and \(l\). Use these lists in the same
+formulas for \(W_{-l}\) and \(H_{-l}\), with \(D,n\) and all formal
+masks unchanged. For \(l\notin W\) the lists are correct, giving
+\(W_{-l}=W\) and \(H_{-l}=H\).
+\newpage
+\noindent\textbf{Proof of Theorem~\ref{thm:round}, continued.}
+
+\checkpt{Transferring a variable number of units}
+To transfer \(r(H)\in\{0,\ldots,R\}\) points on an edge in a specified
+direction, assign \(R+h\) distinct survivors of the edge vector and
+source parity bit. The allocation depends only on the indices in
+\(D\) and the public assignments. In this ordered group, seat \(l\)
+flips on this edge if
+\[
+   1+\#\{\text{earlier group members outside }W_{-l}\}\le r(H_{-l}).
+\]
+The members outside \(W\) transfer exactly \(r(H)\) points, because
+they use the correct count and there are at least \(R\) of them.
+Other members may give extra transfers. Use disjoint groups for
+these variable transfers. Then at most \(h\) extra transfers occur
+in total. A known fixed transfer needs just one survivor per unit,
+with no error.
+
+\checkpt{Balancing the masks}
+Use \(0,e\) as centers. Join every other vertex \(u\), called a leaf,
+to the center \(c\) of opposite parity. The vector of this edge is
+\(u+c\). Write \(H(u)=H_0(u)-\sum_{i\in D} b_i(u)\), where \(H_0\)
+is known from \(D\) and public data. Transfer \(s-H_0(u)\) units from
+\(u\) to \(c\) and \(s-\sum_{i\in D} b_i(u)\) variable units from \(c\)
+to \(u\). Here \(H_0(u)\le s\) since \(w\le\lfloor n/2\rfloor\).
+Thus the leaf gains \(H(u)+\delta_u\) with \(\delta_u\ge0\).
+
+For each center put \(L_c=H(c)+\sum_{u\text{ joined to }c}H(u)\).
+Set \(T=L_0+h\). Transfer \(\max(T,0)\) variable units from \(e\) to
+\(0\), and \(\max(-T,0)\) in the reverse direction. The actual net
+gain at \(0\) on this edge is \(T+\eta\), where
+\(|\eta|+\sum_{\text{leaves}}\delta_u\le h\). At \(0\) the gain in
+excess of demand is \(h+\eta-\sum_{u\text{ joined to }0}\delta_u\ge0\).
+At \(e\) it is
+\[
+           -\sum_{u\in G}H(u)-h-\eta-
+                         \sum_{u\text{ joined to }e}\delta_u\ge0 .
+\]
+All transfers use edges in the prescribed \(B_i\).
+
+The number of needed seats per vector and bit is bounded in terms
+of \(s,m\) alone, since \(|T|\le (2s+2)m+h\). Provide \(s\) spare
+seats per type for the removals and allocate in seat order.
+Every seat follows the rules with its own removal list.
+Unallocated seats keep their initial guesses. This proves the
+theorem. \hfill\(\square\)
+\newpage
+\section{A finite test at continuum \texorpdfstring{\(\aleph_2\)}{aleph two}}\label{sec:finish}
+
+\begin{proposition}\label{prop:2030}
+If \(2^{\aleph_0}\le\aleph_2\), then every even \(n\ge2030\)
+can guarantee \(n/2-1\) successes at two guesses.
+Consequently \(M(2,w)=2w+2\) for all \(w\ge1014\).
+\end{proposition}
+\begin{proof}
+Use \(s=3\), \(h=6\), \(b=12\), \(m=128\) in the construction of
+Section~\ref{sec:mask}. We give the precise choices and seat counts.
+There are \(64\) cosets for each vector \(v\). At least \(62\) avoid
+\(\{0,e,v,e+v\}\). Assign \(62\) of those cosets distinct pairs among
+the \(\binom{12}2=66\) possibilities. Assign any pairs elsewhere.
+Among twelve bits at most \(36\) pairs differ. Thus each removed seat
+has \(\sum_u b_i(u)\ge62-36=26\). With \(w=n/2-1\) this gives
+\[
+              \sum_u H(u)\le -128+3(64-26)=-14\le-2h .
+\]
+
+For each of the \(63\) allowed vectors \(v\ne e\) there are two leaf
+edges, one at each center. On each, \(H_0\in[-1,2]\) calls for at most
+four known transfers from leaf to center, and at most three variable
+units in reverse. The latter take \(3+6=9\) survivors. The two edges
+have opposite center parities, so the same nine seats of one bit can
+make variable transfers on one edge and known transfers on the other.
+The edges are distinct cosets. Each seat still participates in at most
+one variable allocation. Provide \(12\) seats of each bit per vector,
+including three spares.
+
+Finally \(-4\le H\le2\) and \(L_0\) has \(64\) summands.
+Thus \(-250\le T=L_0+6\le134\). The edge between centers needs at most
+\(250+6\) survivors of either bit. Provide \(259\) seats of each bit
+with vector \(e\). The total is
+\[
+                         2(63\cdot12+259)=2030 .
+\]
+Add any number of balanced pairs with vector \(e\).
+Proposition~1 proves optimality for these even sizes.
+\end{proof}
+
+\checkpt{The remaining question}
+With this continuum bound an adjacent jump exists if and only if some
+\(2\le w\le1013\) satisfies \(M(2,w)>2w+2\). Indeed \(D_2(1)=2\),
+\(D_2\ge2\), and \(D_2\) is eventually \(2\). Any excess must
+eventually drop, each time by at most one. In particular a loss for
+six players seeking two successes would suffice. Under CH there is
+no drop. The general consistency question is not resolved by the
+eventual formula.
+\end{document}
+

@@ -1,0 +1,186 @@
+% Uses work/run_coding_variance.tex and the elementary noise estimate
+% established in work/run_coding_relative.tex.
+\section{Many overlapping groups with sparse incidence on every line}
+
+Let \(I\) be a finite set of players with independent finite
+fair binary rows \(R_i\). Let \({\cal M}\) be a finite family
+of groups \(M\subseteq I\) of size at most \(k\). Each group
+has a state \(b_M\subseteq[d]\) with \(|b_M|\le\alpha d\).
+Each player \(i\) sees all rows except \(R_i\) and the states
+of precisely the groups containing \(i\). Based on this view
+the player chooses a centered two-bit test \(T_i\), allowing
+the constant zero option as above. For every group let
+\(A_M(R)\subseteq[d]\), \(|A_M|\le\alpha d\), be required
+entries. They may depend arbitrarily on the rows, but are
+specified before the states are chosen.
+
+\begin{theorem}\label{thm:all-sparse}
+Fix \(k\ge1\), \(0<\alpha<1\) and \(\epsilon>0\).
+There are \(\zeta>0\) and \(d_0<\infty\), depending only
+on these three parameters, with the following property for
+\(d\ge d_0\). Suppose that for each \(M\), each \(i\in M\),
+and each fixed choice of the other rows,
+\[
+              \Pr_{R_i}(A_M(R)\ne\varnothing)\le\zeta .
+\]
+Then
+\[
+  {\mathbb E}\min_{b_M\supseteq A_M(R)\ \forall M}
+              \sum_{i\in I} T_i(b,R)
+       \le \epsilon\,{\mathbb E}\sum_{M\in{\cal M}} |A_M(R)|.
+\]
+The number of groups that a player sees is unrestricted.
+\end{theorem}
+
+\begin{proof}
+Put \(L=\lceil k/\epsilon\rceil\). It suffices to prove
+the bound \(\epsilon\,{\mathbb E}Q\) for sets of size at
+most \(L\), where \(Q\) is the number of nonempty sets.
+Indeed replace each larger required set by the empty set
+and after solving reset its state to the original required
+set. A change of one state costs at most \(k\) points,
+which is at most \(\epsilon\) times the size of that set.
+
+Put \(m=\lceil2L/\alpha\rceil\), take \(d\ge m\), and
+partition the addresses into \(m\) blocks as equally as
+possible. Encode states by \(m\) signs. Use the union of
+the indicated blocks when at most \(L\) are indicated,
+and the empty set otherwise. All these states are legal
+and every required set can be covered. Write \(x_M\) for
+the signs of group \(M\), initially independent uniform
+over all groups.
+
+For fixed \(R\) write
+\[
+   f_i(x)=T_i(b(x),R),\qquad F(x)=\sum_i f_i(x),
+   \qquad \overline F={\mathbb E}_xF(x).
+\]
+Call \(M\) active if \(A_M\ne\varnothing\). On every active
+group prescribe a covering code \(x_M^*(R)\). Keep the
+uniform signs elsewhere. In this proof \(g(R)\) is the
+minimum of \(F\) over encoded states covering all the sets.
+It is enough to consider \({\mathbb E}_R g>0\).
+From any sign assignment we can reach a legal covering
+assignment by changing at most \(Q\) groups. Therefore
+\[
+ \min_x F(x)\ge g(R)-kQ,\qquad
+ {\mathbb E}_R(\overline F-\min_x F(x))\le k\,{\mathbb E}_R Q,
+ \tag{8}
+\]
+where we used \({\mathbb E}_R\overline F=0\).
+
+\paragraph{Orthogonal expansion.}
+Group the nonconstant Walsh coefficients of \(F\) by the
+nonempty set \(J\subseteq{\cal M}\) of groups supporting
+their coordinates. Write \(F_J(x_J)\) for the resulting
+polynomial, and \(f_{i,J}\) for the contribution of \(i\).
+Put \(I_J=\bigcap_{M\in J}M\).
+Then \(f_{i,J}=0\) unless \(i\in I_J\). Ignore empty
+intersections throughout. By Theorem~\ref{thm:variance-read-k}
+and (8), for each fixed \(K\ge1\),
+\[
+   \sum_{1\le |J|\le K}{\mathbb E}_{R,x}F_J(x_J)^2
+       \le 256 k^{5/2}(9k)^{mK}{\mathbb E}_R Q.
+       \tag{9}
+\]
+In this estimate the dependence on \(R\) of the polynomials
+and their coefficients is understood.
+
+The expectation over the remaining random signs after the
+active prescriptions is
+\[
+        \overline F+\sum_{J\text{ all active}} F_J(x_J^*).
+        \tag{10}
+\]
+For nonempty \(U\subseteq I\) write \(r_U\) for the number of
+active groups containing \(U\), and \(r_i=r_{\{i\}}\).
+Retain a term of (10) just when \(r_{I_J}\le K\).
+Every retained term has \(|J|\le K\), and there are at most
+\(2^{k+K}Q\) terms. Indeed there are at most \(2^k Q\)
+possible nonempty intersections, and each retained
+intersection has at most \(2^K\) possible subfamilies.
+The same count restricted to terms at \(i\) is
+\(2^{k+K}r_i\).
+
+\paragraph{The cost of discarding terms.}
+If \(r_i\le K\), the entire contribution at \(i\) is retained.
+Otherwise the true change in that player's expectation is at
+most one in absolute value. We give two bounds for the
+retained contribution at \(i\). The first, independent of
+\(K\), is \(4^k r_i\). For \(U\) containing \(i\), the sum
+over all active \(J\) with \(I_J\supseteq U\) is the change
+in the expectation of \(f_i\) when just the active groups
+containing \(U\) get their prescriptions. It has absolute
+value at most one. By inclusion-exclusion one recovers the
+contribution with \(I_J=U\) by summing these quantities
+over supersets of \(U\) with alternating signs. There are
+at most \(2^k r_i\) nonzero superset quantities, and each
+occurs in at most \(2^k\) of these inversions. The retention
+rule keeps or discards a whole intersection, so the bound
+follows.
+
+The other bound is
+\[
+             C_K\sqrt{r_i},\qquad
+             C_K=2^{(k+K+mK)/2}.
+\]
+Indeed each retained term at the prescribed point has squared
+value at most \(2^{mK}\) times its mean square under the
+uniform signs. For a fixed \(i\) these mean squares sum to
+at most one by orthogonality. Apply Cauchy--Schwarz with the
+count of retained terms.
+
+Choose a finite sequence
+\(1=K_0<K_1<\cdots<K_a\) as follows. Take \(a\) large
+enough that \(k(1+4^k)/a\le\epsilon/4\), then take
+\(K_{j+1}\) large enough that
+\[
+       k(1+C_{K_j})/\sqrt{K_{j+1}}\le\epsilon/4.
+\]
+Since \(\sum_i r_i\le kQ\), there is an index \(j<a\)
+for which
+\[
+     {\mathbb E}_R\sum_{i:\ K_j<r_i\le K_{j+1}} r_i
+                       \le k\,{\mathbb E}_R Q/a .
+\]
+Set \(K=K_j\) for every row tuple. Use the first bound at
+the players in this interval and the second at players with
+\(r_i>K_{j+1}\). Including the unit bound for the true
+change, the expected absolute error in (10) is at most
+\(\epsilon{\mathbb E}_R Q/2\).
+
+\paragraph{The retained terms.}
+Let \(E_J\) be the event that \(J\) is all active and retained.
+For each \(i\in I_J\) this event has conditional density at
+most \(\zeta\) when just \(R_i\) varies, by considering any
+one of the active groups. At each fixed \(x_J\), the function
+\(F_J(x_J,R)\) is a sum over \(i\in I_J\) of functions
+of degree at most two in the bits of their own row. Indeed
+taking the coefficient projection in the signs is a linear
+operation independent of \(R\).
+
+Apply the third differences of (5) on all the rows in \(I_J\)
+to this polynomial, keeping \(x_J\) fixed. The alternating sum
+is zero. Solving for the original term and applying the noise
+estimate of (6) with the actual \(L^2\)-norm gives
+\[
+ {\mathbb E}_R\big[\mathbf1_{E_J}|F_J(x_J,R)|\big]
+   \le 8^k\zeta^{1/4}\Pr(E_J)^{1/2}\|F_J(x_J,\cdot)\|_2 .
+\]
+To allow the adaptive choice \(x_J^*\), sum over the
+\(2^{m|J|}\) possible values of \(x_J\), and use
+Cauchy--Schwarz on their norms. Summing over \(J\), again by
+Cauchy--Schwarz, bounds the total expectation of the absolute
+values of the retained terms by
+\[
+   8^k2^{mK}\zeta^{1/4}
+   \left(\sum_J\Pr(E_J)\right)^{1/2}
+   \left(\sum_{1\le |J|\le K}{\mathbb E}_{R,x}F_J^2\right)^{1/2}.
+\]
+The first sum is at most \(2^{k+K}{\mathbb E}_R Q\), and
+the second is bounded by (9). Choose \(\zeta\) sufficiently
+small, uniformly for the finite set of possible values of
+\(K\), to make this at most \(\epsilon{\mathbb E}_R Q/2\).
+The bound on the discarded terms and the zero expectation
+of \(\overline F\) now prove the theorem.
+\end{proof}

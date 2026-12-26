@@ -1,0 +1,690 @@
+\section{Forcing the upper endpoint}\label{sec:forcing}
+
+Let \(d=4q+2\), \(N=d+m+1\) and \(w\) be the target
+from the finite rule. In particular \(2w\le N-3\). Use
+the following version of the iteration from \emph{Linear
+bounds for first-win hat runs}. Only one two-position table
+is needed. All choices of finite parameters are made in
+the ground model. Let \(\mu=\aleph_0\) there and use the regular iteration length
+\[
+   \lambda=\beth_{d-1}(\mu)^+,\qquad
+   \beth_0(\mu)=\mu,\qquad \beth_{j+1}(\mu)=2^{\beth_j(\mu)}.
+\]
+Write \(P_\alpha\) for the finite-support iteration up to cut
+\(\alpha\le\lambda\). We use the convention that stronger
+conditions are smaller.
+
+\subsection{The stage order}
+
+A vertex is a ground-model symbol \(v=(\beta,\tau)\), where
+\(\tau\) is a nice \(P_\beta\)-name for a binary stack. Its rank
+is \(\beta\) and its value is the stack \(z_v\) given by \(\tau\).
+Symbols remain distinct even when the values coincide. Use nice
+names based on the dense decided presentation below.
+At \(\alpha<\lambda\) all vertices of rank \(\le\alpha\) are
+available.
+
+In \(V[G_\alpha]\) take the product of one Cohen real
+\(r_\alpha\) and a single table order.
+A condition in the table order gives a finite set \(Z\) of available vertices. For each seat \(v_0\in[N]\)
+and each assignment of distinct vertices of \(Z\) to the other
+\(N-1\) seats it gives a guess of two distinct positions and
+their bits. For each assignment of distinct vertices to all
+\(N\) seats it must give at least \(w\) points, evaluated on the
+vertex values. Enlarge \(Z\) and preserve every earlier guess
+to extend. Keep all vertices, including when there are too few
+for a guess.
+
+\checkpt{A finite filling rule}
+In a finite collection of stacks there are two positions on
+which each stack is constant, by the infinite pigeonhole
+principle applied to columns. Whenever at least \(2w\) seats
+can use these positions and agree on which of them participate,
+pair them in seat order. In each pair one copies the partner's
+bit and the other takes its complement, using that bit throughout.
+Each pair contributes exactly one point.
+
+To add vertices, on each new profile take as pivot the first
+seat with a new vertex. All nonpivots see it, have fresh entries
+and compute the same pivot. Use the filling rule on them.
+To merge two tables agreeing on the common vertices and all
+their guesses, use two pivots, the first seat in each of the two
+differences. A profile requiring a new check meets both differences.
+Every nonpivot sees both pivots and has a fresh entry. The rule
+works since \(N-2\ge 2w\). More precisely, on a fresh view
+use the pivots visible there and pair the remaining seats,
+including the hidden seat among the remaining ones.
+Only nonpivots need to be correct in this prescription.
+Fill unused guesses arbitrarily.
+
+The stage order is ccc. Thin to a delta system of vertex sets,
+with agreement on its root.
+Cohen words and guesses have countable range. The merging
+rule gives compatibility in the product. Thus the finite-support
+iteration is ccc. There is a dense presentation by finite records with
+all Cohen words, vertex sets and guesses decided. Here a word
+is any finite partial binary function. The preceding condition
+must force the table to be legal. For density, strengthen the
+preceding part to decide the data at the last stage and use
+induction on that earlier order. Finite support handles limits.
+We use only such records, with the empty word and empty table
+understood at unspecified stages.
+
+\subsection{Using one more player}
+
+In the final model every stack has a nice name at some cut below
+\(\lambda\), by ccc and regularity. Fix orders on the names.
+For a stack \(z\) let \(\rho(z)\) be the first cut with a nice
+name evaluating to it. At seat \(j\in[N+1]\) use the vertex
+\[
+      (\beta_j,\tau_j),\qquad \beta_j=\omega\cdot\rho(z_j)+j
+                                      <\lambda,
+\]
+where \(\tau_j\) is the first nice name there evaluating to
+\(z_j\). Earlier names lift to later cuts. This rule uses the
+evaluations of ground-model sets of names, so is available in
+the final model. It gives distinct ranks even for repeated stacks.
+
+Every player omits the highest-rank visible vertex and uses the
+generic table at its rank on the other \(N\) seats enumerated
+in seat order. Every player except the actual highest selects
+the same omitted seat. All their vertices were available
+at that stage, and every finite list of vertices is covered
+by the generic table by the extension property. These \(N\)
+players therefore get at least \(w\) points. This proves
+\(G(N+1)\ge w\).
+
+\section{Suborders for a proposed smaller strategy}\label{sec:supports}
+
+Suppose a decided condition \(p_*\) forces a strategy on \(d\)
+players to guarantee \(q+1\) points. We use \(d\) designated
+Cohen stacks, one at each seat.
+
+\subsection{Selecting the labels}
+
+In the ground model take a sufficiently large \(H(\Theta)\)
+with Skolem functions and the iteration, the dense presentations,
+the proposed strategy and \(p_*\)
+as parameters. Include a choice of countable deciding antichains
+for the bits of every vertex and for the following readings.
+In the full order read each announcement below \(p_*\) for
+each choice of visible Cohen labels.
+All antichains use the dense presentations. Include the whole
+families of choices as parameters.
+
+For each increasing \((d-1)\)-tuple \(u\) below \(\lambda\)
+take a countable elementary model \(L_u\) containing
+its labels and the parameters. Fix enumerations
+\(e_u:\mu\to L_u\). Thin the labels to an increasing sequence
+of length \(\lambda\) with \(\sup(L_u\cap\lambda)<\xi\) for
+every sequence label \(\xi\) and tuple \(u\) of earlier labels.
+This recursion works by regularity.
+
+For an increasing \(d\)-tuple \(a\) of sequence labels write
+\(a-i\) for deleting its \(i\)-th entry. Use the first
+applicable color below, choosing any one witness by a fixed rule.
+\begin{enumerate}
+\item If \(a_i\in L_{a-i}\), record \(i\) and a position \(p\)
+with \(e_{a-i}(p)=a_i\).
+\item If a stage ordinal \(\xi\ge a_1\) belongs to every
+\(L_{a-i}\), record positions \(p_i\) with
+\(e_{a-i}(p_i)=\xi\) for all \(i\).
+\item Otherwise use a single good color.
+\end{enumerate}
+There are at most \(\mu\) colors. The
+\href{https://homepages.math.uic.edu/~marker/inf4.pdf\#page=2}{Erd\H{o}s--Rado theorem},
+\(\beth_{d-1}(\mu)^+\to(\mu^+)^d_\mu\), gives a homogeneous
+set. The first type is impossible by varying entry \(i\) alone.
+For the second take two successive disjoint blocks of length
+\(d\) in the set. Pass from the first to the second by changing
+entries one at a time from right to left. The common value stays
+fixed by the enumeration omitting the changed entry. It is
+below the first label of the second block by thinning and at
+least that label by the second color type, a contradiction.
+
+Take a good tuple \(a=(\alpha_1,\ldots,\alpha_d)\) and put
+\[
+   M_J=\bigcap_{i\notin J}L_{a-i}\quad(J\subseteq I),\qquad
+   M_I=H(\Theta).
+\]
+Here and below membership in \(M_I\) imposes no restriction.
+These are elementary by the common Skolem functions. We have
+\begin{equation}\label{eq:tags}
+ M_J\cap M_{J'}=M_{J\cap J'},\qquad
+ \alpha_i\in M_J\ \Longleftrightarrow\ i\in J,\qquad
+ M_\varnothing\cap\lambda\subseteq\alpha_1 .
+\end{equation}
+In particular \(p_*\) has support below \(\alpha_1\).
+Write \(r_i\) henceforth for the designated stack
+\(r_{\alpha_i}\).
+
+\subsection{Restriction of the stage orders}
+
+Let \(P^\delta[J]\) be the decided records up to cut
+\(\delta\) using only stages and vertex symbols in \(M_J\).
+We suppress \(\delta\) at the final cut. At an active stage
+\(\alpha\) this is the table on available symbols in \(M_J\)
+with the Cohen factor. Restrict to fewer labels by dropping
+inactive stages and taking the induced tables on the remaining
+symbols. At retained stages keep the Cohen words.
+
+\begin{lemma}\label{lem:regular}
+For \(J\subseteq J'\), at every cut the inclusion is regular.
+Restriction preserves extension, composes, and is a reduction,
+meaning that any strengthening of the restriction can be
+amalgamated with the original condition.
+\end{lemma}
+\begin{proof}
+Induct on the cut. Every chosen antichain for a bit of an
+allowed vertex consists of smaller-order records, by
+elementarity and countability. By induction the readings
+are available in the smaller preceding order and agree with
+the ambient ones. Indeed an ambient maximal antichain
+contained in the smaller order remains maximal there by
+preservation of incompatibility.
+
+For a decided record, its earlier restriction forces legality
+of the induced table. Any contrary extension would lift by
+the earlier reduction, contradicting the checks on that
+subtable. In the other direction, every smaller record is
+legal in the larger order by agreement on bits. To lift a
+strengthening, first amalgamate earlier parts. At the new
+stage merge the old table and the strengthened smaller table.
+A profile in neither has a new vertex and a vertex outside
+the smaller domain. Use the two-pivot filling rule, strengthening
+the preceding part to decide the necessary finite columns
+and bits. An omitted stage is kept unchanged. Cohen words
+merge directly. These reductions and order-preserving
+restrictions give regularity. At limits use a cut bounding
+the finite supports in question.
+\end{proof}
+
+Consequently the announcement of each designated player \(i\)
+on the indicated views can be read in \(P[I\setminus\{i\}]\)
+below \(p_*\), using the chosen antichains.
+
+\checkpt{Tags at a stage}
+Let \(S_\alpha\) be the least set of labels making \(\alpha\)
+active. For a vertex available there its tag is the least set
+making the stage active and the symbol available there.
+These least sets exist by \eqref{eq:tags}. All vertex tags
+at \(\alpha\) contain \(S_\alpha\). If
+\(\alpha\ge\alpha_1\), then \(S_\alpha\ne\varnothing\).
+A view or profile at a stage has tag the union of its vertex
+tags. We keep individual vertices in the records even without
+any guesses on them.
+
+\section{Coherent finite diagrams}\label{sec:diagrams}
+
+Give each label \(i\) a finite set of slots. A face is a choice
+of one slot per label in some \(J\subseteq I\). Let \(\Ls\)
+be any nonempty collection of faces closed under restriction.
+Its order \(\Qp^\delta(\Ls)\) puts a record of \(P^\delta[J]\)
+on each face with label set \(J\), with exact agreement on
+restrictions. Extension is coordinatewise. For a single maximal
+face this is just its own record order. A vertex on a face at
+stage \(\alpha\) is already present on its restriction to the
+vertex tag. The same holds for a guess and its view tag.
+Copies on different slots of one label are formal. They need
+not agree except as required on intersections.
+
+A box chooses a subset of slots at each label, possibly empty.
+The induced subcomplex keeps all faces using only those slots.
+We also use a star over a set of center
+labels \(W\). Fix a box of slots on \(W\), and a collection
+of allowed slots outside \(W\). The star keeps all faces of
+the diagram in these choices with at most one outside slot.
+All intersections are with the original face system. We do
+not impose existence of a face realizing each combination.
+
+\begin{lemma}\label{lem:diagram}
+At each cut, restriction to an induced subcomplex or a star
+is order preserving and any strengthening there can be lifted
+to a strengthening on the whole diagram. The lifted restriction
+may be stronger than prescribed. In particular a generic on
+the diagram gives a generic on every such subcomplex, including
+on a single face with its restrictions.
+\end{lemma}
+\begin{proof}
+Induct on the cut. At a successor first lift the earlier
+part. At stage \(\alpha\), bring in the new data of the
+prescribed subcomplex wherever the corresponding tag face
+belongs to it, retaining the old data elsewhere. A word at
+an active stage comes from its face on \(S_\alpha\), so the
+words agree. Take at
+every face the union of the old vertices
+and those brought in from their tag faces. Retain all old
+guesses and all prescribed guesses. They agree where both
+are present. In particular, if a view tag face belongs to
+the prescribed subcomplex then its vertices and entry are
+all there, since the prescription extends the old restriction.
+
+A profile requiring a new check contains a vertex new to the
+old table, and its profile tag face is outside the prescribed
+subcomplex. For an induced subcomplex, one vertex suffices to
+witness being outside. For a star at most two suffice. Either
+one vertex tag already lies outside the star, or the union
+uses two distinct added slots. Thus there is a set of at
+most three seats witnessing both newness and being outside.
+Take a first such set by a fixed order on seat subsets.
+Every seat outside it has a fresh view and sees the same
+first witness set. This remains true when the view is read
+at its own tag, since vertex membership in the old and
+prescribed data is tested at vertex tags.
+
+Choose two positions at which each of the finitely many
+vertex values across the entire diagram is constant on those
+positions. To justify this choice, first interpret the earlier
+diagram generically. Each vertex has a consistent value by
+induction, using its tag face. There are infinitely many
+positions giving one common vector of bits on these finitely
+many occurrences. Strengthen the earlier diagram to decide
+the chosen positions and bits. We may require the individual
+face records to decide the bits in their own orders, by the
+earlier lifting assertion applied successively to these faces.
+The same justification permits any finite collection of
+such readings below.
+
+Use the filling rule of Section~\ref{sec:forcing} outside the
+witness set, which leaves at least \(N-3\ge2w\) seats.
+The rule on a fresh view uses the first witness set in that
+view and the bits of its visible partners, so the entries
+agree under restriction. This produces legal records with the
+requested extension. At limits the supports of the finitely
+many records are bounded, giving the assertion there too.
+\end{proof}
+
+\section{Using the signed copies in a forcing diagram}
+\label{sec:lift-two}
+
+We give the lifting argument explicitly. The first bit used
+in several different guesses is chosen only once. Constructing
+a fresh pair separately for each of these guesses would not
+give the required common sign.
+
+\subsection{Which finite rules can be lifted}
+
+Use the masks of Section~\ref{sec:private-masks}. Let
+$E=\{x:H(x)\in\Omega\}$, where $\Omega$ is the set of allowed
+state vectors for the finite rule. We use two kinds of columns.
+An ordinary guess can predict the two initial bits of a stack,
+using those same visible bits on any other stacks. We also
+permit the following finite operation.
+
+\begin{enumerate}
+\item Name a public set $W$ of labels, a mask at each of them,
+and a public purpose for the operation. For this operation
+every participating seat can determine those data from the
+other seats. In its group, all the stacks whose new signs
+are to be used have tags contained in $W$ plus at most one
+label each. Each sign is the actual bit on one common first
+column. In particular a visible sign can be read even when
+that seat's own guess would not count.
+\item In the same operation an actor can use a later column,
+specified by a finite index. It predicts its chosen bit on
+both the first and this later column. At the center the two
+bits always agree. At a label $i$ outside $W$ they must agree
+when a Boolean test attached to that later column and that
+label gives a grant. The test can be equality with a single
+specified mask of $i$, or a lookup on one line
+$(M,u,Y)$ as in Section~\ref{sec:private-masks}. In the latter
+case agreement is required on the completions with lookup
+$+1$. An empty test gives no requirement.
+\item For each $i$, within an operation, two different later
+columns using line tests must have different triples
+$(M,u,Y)$. The key alphabets must be bounded before choosing
+the masks. The number of columns in an operation can depend
+on the mask sizes.
+\end{enumerate}
+
+A two-column operation may equivalently test a prescribed value
+of a public label bit at each outside label. Realize those bits
+by the one-coordinate factors $T=\{i\}$, with a uniform state
+consisting of the bit of $i$. Other players can see these bits
+and the owner cannot. For the score estimate they are independent
+signs appended to the corresponding private rows. Reusing a bit
+in separate two-column operations is harmless. Each family there
+has only one copy. The first positions of different families
+have independent sources.
+
+All operations can be listed before reading the new first
+columns. In particular list every possible visible word of
+signs and every possible visible tuple of masks when forming
+the later indices. After reading first columns one can select
+which operation and index to use. View instructions and
+the centers are determined on the tag face of the view.
+The condition for a required vertex is that its tag have at
+most one label \emph{outside} the center. An ordinary guess
+has no such condition.
+
+\subsection{Slots and the two lifting statements}
+
+Give each label a positive finite number of slots at each
+of its masks occurring in $E$. Take the maximal faces to
+be the full tuples of slots whose mask tuple belongs to $E$,
+and include their restrictions. Every slot has one mask,
+independent of the other slots in a face. A split replaces
+an old slot by finitely many descendants, copying all the old
+records over all the combinations. Each descendant inherits
+every earlier forced decision. Restriction to some nonempty
+set of descendants at each old slot is also allowed. We use
+finite probability laws on the choices of descendants. All
+choices in different labels in a given cell are sampled
+independently.
+
+A position on the designated Cohen stack $r_i$ is frozen
+if specified at every slot of $i$. Maintain that positions
+are frozen or unspecified everywhere. Every new batch of
+frozen positions must have the representation (P1), with
+fixed error $\varepsilon_0>0$ at each position, and with
+its ideal sources independent of all earlier batches.
+In this application permit up to two excluded singletons
+per position. The proof of Theorem~\ref{t:private-masks}
+is unchanged, with twice the singleton estimate after (P5).
+Unrestricted bits at just one mask and a fresh fair bit
+at every other mask give the simplest example. When freezing
+several positions we may use independent bits for all of
+them at once, copying all current slots over the new finite
+seed and using the same bit across slots of a mask.
+
+We will need a result inside a star before applying the
+full lifting assertion. For this result, fix one mask on each
+center label $j\in W$ and all its current slots. Keep all
+faces on those choices with at most one additional slot on one
+outside label. Within this star, the designated words of the
+center labels are unrestricted. Only the words of the outside
+labels need to be controlled.
+
+\begin{lemma}[Lifting within a star]\label{l:inside-star}
+In this star one may prescribe a strengthening on its center
+alone, or on its center together with all the slots of a
+single outside mask of one label. The prescription lifts after
+finite copying. Every newly frozen position outside the center
+can use one exceptional mask and a fresh independent bit
+elsewhere, with no approximation.
+\end{lemma}
+\begin{proof}
+Induct on the cut. At a limit bound the finite supports.
+At a successor first lift the earlier prescription, and copy
+the top data accordingly. Merge words and vertex sets as in
+Lemma~\ref{lem:diagram}. Any newly prescribed designated word
+on an outside label occurs only at the one chosen mask.
+Complete its new positions by the stated fair splits.
+This operation appends independent bits even at the exceptional
+mask as dummy data.
+
+Any profile needing a new check contains a new vertex and
+a vertex using an outside slot beyond the prescription.
+All the vertices of that profile lie over the center and
+this one outside slot. In particular the new vertex must
+belong to the center. Use the first such pair as pivots.
+A nonpivot sees the outside slot itself, so we may use a
+different pair of columns at different outside masks.
+At each outside mask in turn work on its slots together
+with the center at the preceding cut. By Lemma~\ref{lem:diagram}
+decide two common constant columns for all needed vertices
+there, making the bit decisions on their tag faces.
+Lift by the present induction at that earlier cut.
+All prior decisions persist on descendants. There are
+only finitely many masks. The copying creates no new
+roles or vertices at the top except copies. Apply the
+finite filling rule with the decided bits. This proves
+the induction.
+\end{proof}
+
+\begin{lemma}[Full lifting]\label{l:full-k2}
+Under the finite rule giving $w$ points outside three
+reserved seats, the following strengthenings lift to the
+whole diagram, preserving the frozen convention and (P1).
+\begin{enumerate}
+\item A strengthening on a box selecting at most one mask
+per label, keeping all current slots there.
+\item A strengthening on a star as above, with all outside
+slots allowed, provided no fresh designated positions have
+been assigned by this strengthening.
+\end{enumerate}
+The lifted restriction may be stronger. The requirement
+on fresh positions in the second clause refers to the
+full record just before the strengthening is lifted.
+\end{lemma}
+
+\begin{proof}
+Prove both statements together by induction on the cut.
+Before any designated stage use Lemma~\ref{lem:diagram}.
+Limits are handled by finite supports. Given a prescription
+through stage $\alpha$, first lift its earlier part. In
+the second clause the absence of new designated bits
+continues to hold for the prescribed part on descendants,
+as the copied records there are only strengthened.
+
+Bring the prescribed top data into all faces at their
+respective tags, retaining the old data, exactly as in
+Lemma~\ref{lem:diagram}. In the first clause use fresh
+independent fair bits off a single mask for each new
+designated position at this stage. In the second no such
+position is needed. We must fill the new views so the
+mixed profiles give $w$ points.
+
+\checkpt{Witnesses}
+Each profile needing a check has a new vertex and a union
+of tags outside the prescription. Use the lexicographically
+first set of exactly three seats witnessing these two facts.
+Such a set exists by Lemma~\ref{lem:diagram}. Every seat
+outside the set sees the same first set, and its entry is
+fresh. The union of the three tags contains at least two
+labels. Indeed $S_\alpha$ is nonempty and occurs in every
+tag. If the union used only that one label then its slot
+would already be in the prescription because of the new
+vertex. Use one label of $S_\alpha$ and one other label of
+the witness as the two distinguished labels of the finite
+rule, using fixed choices. The remaining $N-3=4q+m$ seats
+have the public ordering inherited from the table.
+All this information is visible on each view that must
+participate, and remains fixed under further copying.
+
+\checkpt{Ordinary bits}
+Where the finite rule needs ordinary bits on a vertex, we
+can decide them at its tag. For each mask tuple on the tag
+in turn, in the earlier diagram on the box given by these
+masks, use Lemma~\ref{lem:diagram} for all current slot
+choices. Lift by the earlier instance of the first clause.
+The list of mask tuples is finite and decisions are inherited.
+Any finite list of such readings can be made before processing
+the new columns.
+
+\checkpt{One operation}
+Take one fixed center $W$ with its masks. List all needed
+current occurrences of vertices with tags on this center
+or one-slot extensions, including all old slot choices.
+One can include every such occurrence on the stage.
+All the bit names to be used are available on the
+corresponding tag faces. Work in the earlier diagram on
+the star with these center masks and every outside slot.
+The following procedure decides the first column and all
+later columns of the operation in this one star.
+
+Run a sequence of finite passes, one for each successive
+stack position after the initial two. In a pass, decide the
+bit there of each listed occurrence on every current descendant.
+On the center and then for each outside mask with the center,
+use Lemma~\ref{lem:diagram} on the relevant faces, and
+Lemma~\ref{l:inside-star} to extend to the star. This is
+a finite procedure for one position, since the decisions
+persist under copying. All new positions on each outside
+designated stack are frozen using independent fair bits
+apart from one excluded mask per position. Use a single
+new seed per outside label for the pass, including dummy
+bits at the excluded masks. For outside masks absent from this
+star, keep the same formal paths and use all the fresh
+bits as fair bits there, with no stack agreement required.
+All old slots at that label
+are copied over its values. The number of new positions
+in the pass, and the excluded mask at each, are fixed
+in this construction before any seed is sampled.
+
+For each outside label $i$ and each mask $x_i$ take the
+finite vector of these readings at the current position,
+with components for every occurrence on its original
+list. Use the same new path through the passes for all the
+old slots of that mask. This color is a function of the
+successive seeds at label $i$ alone. The reason is that
+each such tag uses at most one outside slot, and all center
+data are handled on the entire finite record at once.
+Center readings are a separate, deterministic finite vector.
+Each vector has fixed length even though the number of
+descendants grows.
+
+\checkpt{Selecting the matching columns}
+At each $i$ concatenate the color vectors of \emph{all}
+its masks, evaluating them on the same formal path.
+This forces the moving position sets to be common to all
+masks of that label. The final path law can nevertheless
+be chosen separately for each mask. Include the deterministic
+center vector, using a dummy row if necessary.
+Apply Theorem~\ref{t:private-many}, with one interval for
+the anchor and one for each later index. The same column
+numbers and interval cuts work for all these finitely many
+rows. Only the finite passes through the last selected
+column are retained.
+
+For a given outside label $i$ and mask $x_i$, make a
+choice of a sign for every later interval. If the line
+test completes, take its prescribed sign. In a singleton
+test take a plus at its specified mask. In all other cases
+use an independent private fair sign for the interval.
+Use the corresponding law from
+Theorem~\ref{t:private-many} at that mask. At each plus
+the entire relevant color equals the anchor color, giving
+the required stack agreement. At a minus no agreement
+of colors is needed. Center agreements hold by construction
+with all plus signs in a deterministic row.
+The retained descendants at a mask use this same law
+over every old slot.
+
+In the designated word of $i$, the matched positions of
+the first interval are first sources. Each corresponding
+position in a later interval is a copy with the indicated
+multiplier. All other fresh positions have separate first
+sources. The coupling in Theorem~\ref{t:private-many}
+gives (P1) to error at most $\varepsilon_0$ for every new
+position. This is conditional on the mask with the ideal
+sources taken independently of the new multiplier coins.
+The designated bit itself can differ from the bit of
+the pass seed at the one exceptional mask used inside the
+star. For a copy we also exclude the possible singleton
+of its interval test. The fair source of a family is the
+\emph{latent} bit, so a copy does not inherit an exclusion
+merely because the physical first position was exceptional.
+
+\checkpt{Returning to the full diagram}
+First copy the entire old diagram over the retained descendants.
+Prescribe everywhere the new designated bits of the star,
+using fresh fair seeds off the single center masks at
+center labels. These are legal extensions of the old
+records. Indeed they only specify previously unused Cohen bits,
+and strengthening the earlier part preserves all old table
+checks. Now place the stronger star records on their faces.
+No designated bit remains to be prescribed there, since
+those words were just frozen on the entire diagram.
+Thus the second induction clause at the earlier cut lifts
+these records. This order of the operations avoids any
+second matching requirement on the new positions.
+
+Process the remaining operations in a fixed order. Only
+newly frozen positions undergo the matching and its
+approximation. Old slots and all old decisions are copied,
+so no error is accumulated in an earlier position. One
+can always append an independent ideal source and couple
+the new finite seed with it, because each batch used all
+old slots simultaneously. There is no conditioning of old
+slots on success of a later batch.
+
+\checkpt{Completion}
+Use the given finite rule on every fresh view with witnesses
+as above. A given view on its tag face has all required
+data, including the visible masks and the first bits read
+at the indicated vertices. The choices agree under
+restriction since the first witness set and all relevant
+readings agree there. On each profile under consideration
+the count is valid by the required agreements. If the
+profile lives on a proper face, extend its masks to any
+member of $E$. The visible data are unchanged. This proves
+legality in the preceding order on that face. Fill any
+remaining entries arbitrarily. Every recursive use of full
+lifting was at an earlier cut. The number of passes and
+processed choices at a fixed step is finite, completing
+the induction.
+\end{proof}
+
+\section{Finishing the lower bound}\label{sec:k2finish}
+
+Choose finite parameters so that in the ideal
+experiment, for every allowed system of requests,
+\begin{equation}\label{eq:k2budget}
+ \mathbb E_y\min_{b\in\Omega}
+       \sum_{i=1}^d\widehat Z_i(b,y)
+       \le d/4+1/8 .
+\end{equation}
+Here $b$ denotes a state vector, independent of the earlier
+use of a letter for the number of discarded seats.
+Uniform signs of one-label factors can be treated as part
+of the private row at the corresponding label. If the
+estimate is proved averaged over those signs with the
+remaining states minimized, then minimizing over the signs
+as well preserves it. Choose $L$ and $\varepsilon_0$ so that
+$2d|\Omega|(2\varepsilon_0+6/L)<1/8$. Use the common masks
+of Theorem~\ref{t:private-masks} for these data.
+None of the positions or slot sizes have yet been chosen.
+
+Start with one slot over every mask occurring in $E$. On
+every face place $p_*$, possible by \eqref{eq:tags}.
+No designated word is specified. For each $i$ and each
+visible mask tuple that occurs, take its box with label $i$
+absent. For every current slot choice in that box decide
+player $i$'s announcement on its visible face,
+using the antichains from Section~\ref{sec:supports} and
+Lemma~\ref{lem:diagram}. Lift the resulting box condition by
+Lemma~\ref{l:full-k2}(1). No return to earlier mask tuples
+is needed. The decisions are preserved under all copying.
+At the end freeze any announced positions still unspecified,
+using ordinary fair independent splits, with the same fresh
+bit at all the old slots of a mask.
+
+Each announced pair is now a function of the visible masks
+and slots. It has a forced value on every full face extending
+that view. The actual sign rows satisfy (P1) by the lifting
+construction. Their finite templates satisfy the ideal
+experiment's visibility rule. In particular two copies of
+one first sign within an operation have distinct local
+addresses if both are local. Their other multipliers, when
+needed, are independent private signs. Two different first
+signs remain distinct even if both use a single lookup.
+These facts are preserved by the collision repair in
+Theorem~\ref{t:private-masks}.
+
+Apply (P2) and \eqref{eq:k2budget}. For each draw of the
+templates the latter estimate is applicable to their full
+response functions. We get
+\[
+ \mathbb E\min_{b\in\Omega}\sum_i Z_i(b,y)
+ \le d/4+1/8+1/8=q+3/4 .
+\]
+Some actual cell with $b\in\Omega$ therefore has integer
+score at most $q$. Its full face carries a single legitimate
+condition below $p_*$ forcing every announcement and the bits
+it tests. This contradicts the proposed guarantee.
+The ordinary four-player strategy on each of $q$ disjoint
+teams, assigning the four possible parity vectors of the
+first two columns to the four players, gives the reverse
+inequality. Thus $G(d)=q$.
+
+\checkpt{From scores to consecutive thresholds}
+Adding a player cannot lower $G$. Removing one and simulating
+a fixed stack there loses at most one point. Consequently
+each step has size zero or one. If $w=q+m-2$, the $m+2$
+steps from $d$ to $d+m+2$ contain at least $m-2$ unit
+increments and at most four flat steps. They contain a
+string of at least $\lceil(m-2)/5\rceil$ consecutive unit
+increments. Every such increment attains its new score for
+the first time. Taking $m=5(r+1)+2$ gives $r+1$ consecutive
+least thresholds as asserted. The model may depend on $r$.

@@ -1,0 +1,169 @@
+\section{Rounding at large team sizes}
+
+Each player sees all stacks except their own and guesses two distinct
+positions on their own binary stack. A player scores one point if both
+guesses are correct.
+
+\begin{theorem}\label{thm:adjacent-large}
+Assume \(2^{\aleph_0}\leq\aleph_2\). For every even \(n\geq150400\)
+there is a deterministic strategy guaranteeing \(n/2-1\) points.
+\end{theorem}
+
+\begin{proof}
+We use a fixed nonprincipal ultrafilter on \(\omega\). Write each stack
+as \(x_i=z_i+a_i\) over \(\mathbb F_2\), where \(a_i\) is a constant
+bit and the zero set of \(z_i\) belongs to the ultrafilter. First we
+describe how most players can read this bit with two guesses. Then we
+allocate corrections to the players who can do so.
+
+\paragraph{Three removals.}
+Fix an injection of the normalized stacks \(z\) into \(\aleph_2\).
+Remove a seat of greatest label, breaking ties by seat number. If the
+label is \(\alpha\), relabel the remaining seats by a preassigned
+injection of \(\alpha+1\) into \(\aleph_1\). Repeat with \(\aleph_1\)
+and \(\omega\), and finally remove a seat of greatest natural label.
+Let \(D\) be the ordered list of the three removed seats, with their
+normalized stacks. We also use \(D\) for the set of their indices.
+
+The remaining seats are called survivors. Their possible normalized
+stacks belong to a finite set determined by \(D\), since the composite
+label map is injective and the final natural label bounds the others.
+From \(D\), choose the first sixteen columns on which all these possible
+stacks vanish. There are infinitely many such columns by the ultrafilter
+property. Each player performs the three removals on the visible seats.
+Every survivor obtains the true \(D\), since removing a survivor in
+advance leaves each successive maximum unchanged. For \(i\in D\), write
+\(D_i\) for the three removals that seat \(i\) actually computes.
+
+\paragraph{Baseline guesses.}
+Put \(G=\mathbb F_2^{10}\) and \(e=(1,0,\ldots,0)\).
+Give each seat a public vector \(v_i\in G\) with first coordinate \(1\)
+and a public bit \(\epsilon_i\). Half the seats have each bit. Specific
+multiplicities are given below. Define
+\[
+        m=\sum_i a_i v_i,\qquad P(m)=m_1=\sum_i a_i .
+\]
+Seat \(i\) knows the two-element coset \(m+\langle v_i\rangle\).
+For each possible vector \(v\), fix a map from the \(512\) cosets of
+\(\langle v\rangle\) to the \(120\) unordered pairs of indices in
+\(\{1,\ldots,16\}\), using every pair at least four times.
+Seat \(i\) applies this map to its coset to select two of its computed
+columns. Its baseline guess on both columns is
+\[
+                     \epsilon_i+\sum_{j\ne i}a_j .
+\]
+Thus a survivor scores exactly when \(P(m)=\epsilon_i\).
+If all seats scored according to this rule, the baseline would be \(n/2\).
+
+A correction for seat \(i\) flips both guesses on a specified coset,
+viewed as an edge \(\{u,u+v_i\}\). For a survivor this transfers one
+point from the endpoint of parity \(\epsilon_i\) to the other endpoint.
+We will only use edges contained in
+\[
+                       B_i=\{0,e,v_i,e+v_i\}.
+\]
+This restriction holds even for a seat computing the wrong removal list.
+
+\paragraph{The demand for corrections.}
+Fix the normalized stacks for the analysis. Compute the following
+functions for all formal masks \(u\in G\). For \(i\in D\), let \(b_i(u)\)
+be \(1\) if \(u\notin B_i\) and the two bits of \(z_i\) selected using
+\(D_i\) and the coset of \(u\) are both \(\epsilon_i+P(u)\). Otherwise
+put \(b_i(u)=0\). This is a lower bound on the actual contribution of
+seat \(i\) at mask \(u\), regardless of its corrections.
+
+Among sixteen bits at least \(2\binom{8}{2}=56\) pairs agree. Each such
+pair accounts for at least four successes before excluding \(B_i\),
+since exactly one endpoint of each corresponding coset gives the
+required parity. Hence
+\[
+                        \sum_{u\in G} b_i(u)\geq 4\cdot56-4=220 .
+\]
+The required net gain from survivor corrections is
+\[
+ H(u)=\sum_{i\in D}\bigl(\mathbf 1_{\{P(u)=\epsilon_i\}}-b_i(u)\bigr)-1 .
+\]
+In particular
+\[
+             -4\leq H(u)\leq 2,\qquad
+             \sum_{u\in G}H(u)\leq512-3\cdot220=-148 .
+\]
+Meeting this demand at every mask gives the stated score.
+
+\paragraph{Computing a transfer without seeing one's own stack.}
+Write
+\[
+                   W=\left(\bigcup_{i\in D}D_i\right)\setminus D .
+\]
+This is a set of at most nine survivors. Survivor \(j\) knows \(D\).
+For each \(i\in D\), it can perform the removals on all seats other
+than \(i,j\). Substituting these lists for \(D_i\) gives computable
+versions \(W_{-j}\) and \(H_{-j}\), with the original \(D\), public
+data and formal masks unchanged. If \(j\notin W\), then
+\[
+                          W_{-j}=W,\qquad H_{-j}=H .
+\]
+Indeed, such \(j\) survives every one of the calculations for \(D_i\).
+
+To transfer a unit conditionally on a Boolean predicate \(F(H)\),
+allocate ten distinct survivors \(j_1,\ldots,j_{10}\) with the required
+vector and source parity. The allocation depends only on the indices in
+\(D\) and public data. On the specified edge, seat \(j_l\) flips both
+guesses exactly when
+\[
+           F(H_{-j_l})=1
+           \quad\hbox{and}\quad
+           \{j_1,\ldots,j_{l-1}\}\subseteq W_{-j_l}.
+\]
+Among the allocated seats outside \(W\), only the first can flip, and
+it does so exactly when \(F(H)=1\). Every extra transfer uses a seat
+in \(W\). We make all allocations disjoint, so there are at most nine
+extra transfers over the whole construction. An unconditional unit
+transfer uses just one survivor. All seats follow these rules with
+their own computed removal lists. The lower bounds \(b_i\) already
+allow for the behavior of the removed seats.
+
+\paragraph{Balancing the masks.}
+Call \(0,e\) the centers and all other masks leaves. Join each leaf
+\(u\) to the center \(c\) of opposite parity. The edge vector is \(u+c\).
+Transfer four unconditional units from \(u\) to \(c\), and six conditional
+units from \(c\) to \(u\), one for each test
+\(H(u)+4\geq l\), \(1\leq l\leq6\).
+The resulting net gain at \(u\) is \(H(u)+\delta_u\) with
+\(\delta_u\geq0\).
+
+For a center \(c\), let
+\[
+ L_c=H(c)+\sum_{u\text{ joined to }c} H(u),\qquad T=L_0+9 .
+\]
+There are \(511\) leaves at each center, so \(-2048\leq T\leq2048\).
+On the edge between the centers transfer \(2048\) unconditional
+units from \(0\) to \(e\), then \(4096\) conditional units from \(e\)
+to \(0\), using the tests \(T+2048\geq l\), \(1\leq l\leq4096\).
+The net gain at \(0\) on this edge is \(T+\delta_*\), where
+\(\delta_*+\sum_u\delta_u\leq9\) and all errors are nonnegative.
+Consequently the total gain at \(0\) exceeds or equals its demand by
+\[
+               9+\delta_*-\sum_{u\text{ joined to }0}\delta_u\geq0 .
+\]
+At \(e\) the corresponding difference is
+\[
+         -\sum_{u\in G}H(u)-9-\delta_*-
+                  \sum_{u\text{ joined to }e}\delta_u\geq148-18>0 .
+\]
+All edges used by a seat are contained in its prescribed \(B_i\).
+
+\paragraph{Number of seats.}
+For each of the \(511\) vectors \(v\ne e\) of first coordinate \(1\),
+the two leaf edges with vector \(v\) together use
+\(4+6\cdot10=64\) survivors of each parity bit. Provide \(67\) seats
+of each bit to allow for the three removals. For \(v=e\), provide
+\(40963\) seats of each bit, which covers \(4096\cdot10\) survivors
+even after the removals. Allocate in seat order among the survivors
+with each vector and bit. This uses
+\[
+                     2(511\cdot67+40963)=150400
+\]
+seats. For larger even teams add balanced pairs of seats with vector
+\(e\). Any survivors left unallocated keep their baseline guesses.
+\end{proof}

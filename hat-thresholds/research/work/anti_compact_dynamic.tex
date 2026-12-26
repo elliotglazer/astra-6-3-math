@@ -1,0 +1,1256 @@
+% Requires anti_compact_soft.tex, anti_compact_target.tex, amsthm.
+\section{The request estimate with two successive stages of corrections}
+\label{sec:dynamic-request}
+
+The following version separates the request estimate from the choice of
+the laws and from the score leakage estimate.  All constants are finite,
+but their order matters.  A small parameter denoted by \(\tau\) can be
+taken as small as needed after the bounds \(B,M\) below.  The notation
+\(o_\tau(1)\) denotes an error tending to zero uniformly in the dimension
+and the finite alphabets for fixed \(B,M\).  A specified lower cutoff
+on dimension is implicit in statements about large \(d\).
+
+\paragraph{Data of the law.}
+The labels \(V\) are subsets of \([d]\) of size at most two.
+All probability spaces are finite.  Initially use an independent
+product law \(\mu\) on the following variables, grouped by label.
+\begin{itemize}
+\item Each label is designated high or low, by an independent coin
+(possibly deterministic). Conditional on any designations, all other
+data have product law across labels.
+\item At each label \(V\) there is a raw vector \(x_V\) of independent
+bits, including independent score bits \(Y_{V,i}\) of a fixed parameter
+\(b\in(0,1)\). There may be auxiliary independent data.
+At a low label \(W\) there is also an independent variable \(H_W\).
+At a high label there is no such variable.
+\item A source is a pair \(W=\{i,j\}\). A low source uses \(H_W\)
+and can write into a raw bit at a low or a high label.
+A high source uses \(x_W\) and can write into a raw bit only at a
+low label. A write from \(W\) has a destination bit at a label
+\(V\) containing one endpoint, say \(j\), and omitting the other,
+\(i\). This bit is assigned to applicant \(i\). Each possible
+write has a dedicated bit, used by no other source and distinct
+from all score bits. A fixed finite number of channels per
+orientation is allowed. All write bits have initial probabilities
+\(p_e\ge b_0>0\), for a fixed \(b_0\).
+\item For a write \(e\) from \(W\), its probability \(s_e\)
+is a function of the indicated input at \(W\).
+The contribution to the density with respect to \(\mu\) is
+\[
+      D_e=1+s_e\big(x_e/p_e-1\big),\qquad D=\prod_e D_e .
+\]
+Equivalently, the writes force bits to one, with independent
+coins conditional on their inputs. The two stages of sampling
+give a probability law with density \(D\). Inessential writes
+can be dropped. The functions of a high input may see each score
+bit only through its union with a separate independent Bernoulli
+bit of parameter at least \(b_0\), or through a coarsening of
+this information. No write uses these two bits as its destination.
+Take \(b\) sufficiently small in terms of \(b_0\).
+\end{itemize}
+
+For each source \(W\) let \(N_W\) count its positive write
+probabilities. The following are bounds under the initial law
+conditional on the designations. Upper bounds can be used uniformly
+over the choices of designation at each source.
+\[
+ N_W\le B,\qquad \mathbb E_\mu s_e\le\tau,\qquad
+ \mathbb E_\mu N_W\le m_W,\qquad \sum_W m_W\le Md .
+ \tag{D11}
+\]
+For a retained set \(J\)
+require \(\sum_{W\ni i}m_W\le M\) for \(i\in J\).
+In particular \(m_W\) bounds the expected number of positive
+probabilities even if some are arbitrarily small.
+We do not reveal the write coins in the local tests.
+
+A choice at \(i\) is local if it depends only on the original
+variables at labels containing \(i\), including the designation.
+These variables are sampled with density \(D\) so the raw bits
+already include the effect of the writes. Denote the set of labels
+at \(i\) by \(\mathcal V_i\). The \emph{local law} at \(i\) has
+density \(D_i\) given by just those factors \(D_e\) whose source
+and destination are both in \(\mathcal V_i\). This law on the
+variables in \(\mathcal V_i\) is normalized by the same sampling
+order. Use \(\mathbb P_i\) for this law.
+
+At each \(i\in J\) let a local choice either make an active request
+\(f_i=v\), with \(i\notin v\), or do nothing. Write \(E_{iv}\)
+for the former event. Our hypothesis for a small \(a>0\) is
+\[
+      \mathbb P_i(E_{iv}\mid \text{all data at }\{i,j\})\le a
+      \quad (j\in v\cap J).
+      \tag{D12}
+\]
+Finally allow factors \(F_i\), \(i\in J\), local and of modulus
+at most one, for example Fourier factors for conditioning a score.
+
+\begin{theorem}\label{thm:dynamic-coefficient}
+For fixed \(L,b,b_0,\epsilon,C>0\), choose \(a>0\) sufficiently
+small depending only on these constants. Given any fixed \(B,M\),
+choose \(\tau\) sufficiently small thereafter.
+For \(S\subseteq J\), \(|S|\ge\epsilon d\), let \(K_S\) be the event
+that all its requests are active and at most \(L\) of them use
+each label. Then
+\[
+ \left|\mathbb E_{\mu} D\,\mathbf1_{K_S}
+        \prod_{i\in J} F_i
+        \prod_{i\in S}(Y_{f_i,i}/b-1)\right|
+       \le e^{-Cd}.                                           \tag{D13}
+\]
+In the second product insert zero at an inactive request.
+\end{theorem}
+
+\subsection*{Some estimates for the density}
+
+A duplicated configuration consists of at most four copies.
+A label may remain together in some copies and split in others.
+Each resulting version of that label uses fresh independent data,
+except that arbitrary score bits may be shared between versions.
+Different labels are independent under the reference law.
+Every write factor is kept once per distinct pair consisting of
+a source version and its destination version. In particular, when
+the source is copied but the destination is shared, two different
+source versions can write into the very same bit. We may delete
+any of these factors before using an upper estimate.
+Use separate channels for the two possible source types at
+a given label. These can always be included since all that
+is displayed is the union of the channels.
+Write \(D^*\) for the product so obtained.
+
+For every fixed \(p\ge1\),
+\[
+       \mathbb E_\mu (D^*)^p\le \exp(C_p\sum_W m_W).
+                                                               \tag{D14}
+\]
+A constant subscripted by \(p\) may also depend on \(b_0,b,B\).
+Bound the product at a source by the exponential of a constant
+times the sum of its probabilities, use the bound \(B\) and
+take expectations, multiplying over independent sources.
+The same estimate applies locally, with the sum over just
+the sources used. A sharper bound for the first moment is
+\[
+       \mathbb E_\mu D^*\le \exp(o_\tau(1)\sum_W m_W).           \tag{D15}
+\]
+For this and similar estimates condition first on the
+designations, using uniform bounds.
+When \(Y\) has parameter \(b\) and \(U\) is the union of \(Y\)
+with an independent bit of parameter at least \(b_0\), one has
+\[
+          \|\mathbb E[g(U)\mid Y]\|_2\le\|g(U)\|_{4/3}.
+\]
+For the dual assertion write a function of \(Y\) as a constant
+plus a multiple of its normalized centered bit. The conditional
+mean \(Z\) of that normalized bit given \(U\) is centered and
+\(|Z|\le1/4\) for \(b\) sufficiently small, since
+\(\Pr(U=1)\ge b_0\).
+Expansion gives \(\mathbb E(s+tZ)^4\le(s^2+t^2)^2\).
+The inequality tensorizes by successive application of the
+one-variable estimate and Minkowski's inequality. Independent
+data may be integrated out first. Thus for two distinct versions
+of the same source, even when they share all their score bits,
+\[
+       \mathbb E s_e^{(1)}s_e^{(2)}
+                  \le (\mathbb E s_e^{(1)}
+                          \mathbb E s_e^{(2)})^{3/4}.          \tag{D16}
+\]
+
+For the writes of one source of a given type, integrate over
+the destination bits only. At a bit with a single writer the result
+is one. With multiple writers the departure from one is bounded
+by a constant times the sum of the products \(s_e^{(1)}s_e^{(2)}\)
+over distinct versions writing that bit. This follows by expanding
+in the centered bit. After multiplication over all bits written
+from one source the same estimate holds with another constant,
+by the bound \(B\). The resulting function \(J_W\) of that
+source's versions satisfies
+\[
+     \mathbb E|J_W-1|^p\le C_p\sqrt{\tau}\,m_W .
+\]
+If instead one averages first over the source versions, denote
+the resulting function of destination bits by \(C_W\).
+Then \(\mathbb E(C_W-1)^2\le C_2\sqrt{\tau}\,m_W\), by
+using two independent sets of source versions against the
+same destination bits. This adds only further pairs in (D16).
+The function \(C_W\) is uniformly bounded. Thus all fixed
+positive integral powers of either \(J_W\) or \(C_W\) have
+expectations at most \(1+C_p\sqrt{\tau}\,m_W\). These bounds
+hold for subcollections of the writes as well.
+
+For (D15), average first over the low sources and the destination
+bits of high sources. These operations use disjoint coordinates,
+since channels are dedicated to unique writers. The remaining
+product is made up of \(C_W\)'s for low sources and \(J_W\)'s for
+high ones. Each of the two families separately consists of
+independent functions. Apply Cauchy--Schwarz between them.
+On restricting to a single retained actor, each such product
+of \(C_W\)'s or \(J_W\)'s is \(1+o_\tau(1)\) in every fixed
+finite norm. This follows by multiplying the first two moment
+bounds and interpolating with the higher ones.
+
+\paragraph{Projection on a subcollection at one actor.}
+Use the local density in a duplicated configuration at \(i\in J\).
+Retain any full versions of labels at \(i\) and additionally
+any of the score bits at other versions. Conditional expectation
+of the density on the retained variables differs in \(L^1(\mu)\)
+by \(o_\tau(1)\) from the product of just the internal factors,
+those with both versions retained. This assertion holds uniformly
+in all subsets and under arbitrary fixed designations. If the
+designations at the unretained versions are not observed, average
+over them as well.
+
+Here is a detailed verification. An unretained source version
+has independent input apart from possible shared score bits.
+First integrate the unretained low destination vectors over all
+their nonscore coordinates. Their incident incoming factors have
+mean \(1+o_\tau(1)\) in every fixed norm by the \(J_W\)
+estimate. They may therefore be removed, by (D14) and
+Cauchy--Schwarz. We next remove the unretained high versions.
+Write \(A\) for the product of the factors entering these
+versions. Their outgoing factors \(P\) now use only retained
+low destination bits. Condition on all data except the
+unretained high inputs and those destination bits. Here score
+bits may all be held fixed. No other factors use the indicated
+destination bits, except that other copies of the same writer
+can use them. We claim
+\[
+  \Big\|\mathbb E_{\rm high}\big[A(P-1)\big]\Big\|_{L^2(\mu)}
+                          =o_\tau(1).                          \tag{D17}
+\]
+In the square use two independent copies of the integrated
+nonscore inputs. Average next over the destination bits.
+The departure of the resulting expression for
+\((P-1)(P'-1)\) from zero is bounded in every fixed norm
+by \(o_\tau(1)\), by the \(J_W\) estimate applied separately
+to \(PP',P,P'\), with (D16) for the shared scores.
+Both copies of \(A\) have bounded fourth moments by (D14).
+This proves (D17). All remaining factors cost a bounded second
+norm, so we may replace \(P\) by one. Integration of \(A\)
+now gives the same \(J_W\) estimate as before.
+The unretained low sources can be removed in the very same way
+with \(A=1\). This proves the projection claim.
+
+We also record a summed estimate for single-label projections
+in a single copy. Put \(c_V=\mathbb E_\mu[D_i\mid V]\),
+where \(V\) in a conditioning expression means all data there.
+Then
+\[
+                  \sum_{V\in\mathcal V_i}\|c_V-1\|_2^2
+                                      =o_\tau(1).              \tag{D18}
+\]
+To verify this, fix the designation at \(V\), and if low also
+fix \(H_V\). In the ordered construction the incoming
+probabilities at \(V\) are determined before the raw destination
+bits are generated. Their random vector gives a mixture of
+products at these bits. The second moment of its likelihood
+minus one is bounded by a constant times
+\[
+ \mathbb E \left[
+   \exp\!\left(C\sum_{e\to V}(s_e+s'_e)\right)
+               \sum_{e\to V}s_es'_e\right],
+\]
+with independent draws conditional on the fixed data. The
+exponential has uniformly bounded moments by (D14), or by
+the same estimate applied to an exponential of the sum of
+probabilities and Cauchy--Schwarz. Fixing a single \(H_V\)
+adds at most \(B\) to the bound on that sum under the
+reference law. For each \(e\to V\) its conditional mean is
+at most \(C_{B,M}(\mathbb E_\mu s_e)^{3/4}\), by H\"older
+and the fourth moment bound on the density of the other
+inputs. Use the larger of the means over source types in this
+formula. Another application of H\"older, with exponent
+four for the exponential, therefore bounds the displayed
+sum by \(C_{B,M}\sum_{e\to V}(\mathbb E_\mu s_e)^{9/8}\).
+Summing over \(V\) proves (D18).
+
+\subsection*{Simultaneous local estimates}
+
+We need a version of the few-reader inequality for this law.
+Let \(A_i\), \(i\in I\subseteq J\), be arbitrary local events
+in a duplicated configuration, reading all versions of the
+labels at their actor. If
+\[
+                 \mathbb E_\mu D_i^* \mathbf1_{A_i}\le p
+                      \quad(i\in I),\quad 0<p<1 ,
+\]
+where \(D_i^*\) consists of the factors internal to those labels,
+then, for any fixed \(\lambda,C_0>0\),
+\[
+  \mathbb E_\mu D^*\prod_{i\in I}\mathbf1_{A_i}
+    \le e^{-C_0d}
+     +\exp\!\big((h(\lambda)+O(\lambda)+o_\tau(1))d\big)
+                   (p+o_\tau(1))^{(|I|-\lambda d)/64}.          \tag{D19}
+\]
+Here \(0<\lambda<1/2\), \(h\) is binary entropy with natural
+logarithms and the absolute constant in \(O(\lambda)\) is
+independent of \(B,M\). We may assume \(|I|>\lambda d\).
+The smallness required of \(\tau\) may depend on all fixed
+parameters.
+
+Write \(z\) for the low destination vectors and auxiliary data,
+\(x\) for the high inputs, and \(H\) for the low sources.
+First fix the designations. Write \(D^*=D_LD_U\) according
+to the source type. A factor \(D_L\) associated to one source
+uses just its own \(H_W\) and its dedicated bits in \(x,z\).
+For fixed \(x,z\) integrate first in \(H\), using the
+read-two inequality with the normalized tilted law at each
+source. Equivalently apply it directly, giving each actor
+one half power of the density for every incident source and
+using a dummy reader for each missing endpoint. This bounds
+the desired integral by
+\[
+   \mathbb E_{x,z} D_U
+        \prod_{i\in I} G_i^{1/2}\prod_W C_W^{a_W},\qquad
+   G_i=\mathbb E_{H:\,W\ni i}
+       \mathbf1_{A_i}\prod_{W\ni i} D_{L,W},
+\]
+where \(a_W\) is the number of missing endpoints divided by
+two. Products here refer to the appropriate type only.
+The \(C_W\)'s use no destination bits of \(D_U\). Thus
+Cauchy--Schwarz with the measure \(D_U\,d\mu\) gives a bound
+\[
+     \exp(o_\tau(1)d)
+               \left(\mathbb E D_U\prod_{i\in I}G_i\right)^{1/2}
+\]
+by the \(J_W,C_W\) estimates. These estimates apply also to
+products of subcollections of channels chosen separately at the
+two endpoints, by H\"older and independence between sources.
+
+Average \(G_i\) over all bits outside \(\mathcal V_i\),
+calling the result \(G_i^0\). We have
+\[
+      \|G_i-G_i^0\|_q=o_\tau(1)
+                       \qquad(1\le q<\infty).                  \tag{D20}
+\]
+For this, split the factors from its low sources into those
+writing locally and those writing outside. Replace the latter
+product by one and use (D17) with integration in \(H\), retaining
+the bounded indicator and all the local factors inside that
+integration. The proof by squaring is identical since the
+indicator uses no outside bits. Taking the conditional mean
+cannot increase the error. Higher moments follow by (D14)
+and interpolation. When a shared outside destination receives
+several versions of a write, replacing this product by one
+and taking the conditional mean differ by \(o_\tau(1)\);
+this follows also from the \(J_W\) estimate.
+
+Expand each \(G_i\) into its local mean plus its error. At
+the individual bit level each factor in this expansion reads
+a coordinate at most through its two ordinary viewers and
+the two endpoints of its unique writer, hence the multiplicity
+is at most four. This holds for the vector of versions of
+a bit as one coordinate. All other variables have at most
+two readers. For terms with at least \(\lambda d\) errors
+use Cauchy--Schwarz, (D14) on \(D_U\), and the read-four
+inequality on the other factors squared. By (D20) the result,
+even summed over all terms, is at most \(e^{-3C_0d}\)
+for sufficiently small \(\tau\).
+
+For a term with \(m<\lambda d\) errors, bound each error by
+the sum of \(\prod_{W\ni i} C_W\) and its conditional mean
+on the local bits. These products use no destination bits
+of \(D_U\). All fixed moments of a product of such bounds
+against \(D_U\) cost at most \(2^{O(m)}\exp(o_\tau(1)d)\),
+using the \(J_W,C_W\) estimates, including the same estimates
+for conditional means by Jensen. The same reasoning bounds
+any fixed powers of the remaining \(G_i^0\)'s without a
+factor \(2^{O(m)}\). If \(I'\) indexes the latter factors,
+Cauchy--Schwarz on the errors and then interpolation on
+the remaining product give
+\[
+  2^{O(m)}\exp(o_\tau(1)d)
+        \left(\mathbb E D_U\prod_{i\in I'}G_i^0\right)^{1/4}.
+\]
+In this interpolation use
+\(\mathbb E D_U Q^2\le
+   (\mathbb E D_U Q)^{1/2}(\mathbb E D_U Q^3)^{1/2}\).
+
+Integrate now in the high inputs \(x\), using read two as
+in the first step. Their analogue of \(G_i\) is
+\[
+       P_i(z)=\mathbb E_{x:\,W\ni i}
+                       G_i^0\prod_{W\ni i}D_{U,W}.
+\]
+Then \(\mathbb E_z P_i=\mathbb E_\mu D_i^*\mathbf1_{A_i}
++o_\tau(1)\) with designations still fixed. Indeed, in the
+low and high integrations one may drop remote writes at cost
+\(o_\tau(1)\) by the proof of (D20), or just average their
+destination bits and apply the \(J_W\) bound. We have
+\(\mathbb E_z P_i^4\le\mathbb E_z P_i+o_\tau(1)\).
+To see this, bound \(G_i^0\) by the conditional mean of
+\(\prod_{W\ni i} C_W\) from the first step. It is
+\(1+o_\tau(1)\) in each fixed finite norm. Integration with
+the high factors preserves this error by H\"older and (D14).
+With 1 as input the high integration gives the product of its
+own \(C_W\)'s, also \(1+o_\tau(1)\) in each such norm.
+This proves the fourth moment bound since \(P_i\) is nonnegative.
+
+Remove the dummy factors by Cauchy--Schwarz as before.
+The functions \(P_i\) have multiplicity at most four among
+the remaining independent coordinates, so read four proves
+the desired product bound. In total the exponent per actor
+is \((1/2)(1/4)(1/2)(1/4)=1/64\). To average over the
+designations observe that the local integrals depend only on
+the designations at their actor. Apply read two followed by
+concavity to the powers \(2/64\). The number of choices of
+fewer than \(\lambda d\) errors is at most \(e^{h(\lambda)d}\).
+This proves (D19).
+
+\subsection*{Random observations at a single actor}
+
+Fix \(i\in J\) and suppress \(i\) in the notation.
+An observation \(Q\) consists of some full labels in
+\(\mathcal V_i\) and arbitrary additional score bits.
+Put \(D_Q\) equal to the product of all local writes between
+the full labels of \(Q\), and define
+\[
+       p_v(Q)=
+       \frac{\mathbb E_\mu[D_i\mathbf1_{E_{iv}}\mid Q]}{D_Q}.
+                                                               \tag{D21}
+\]
+Use zero on a zero denominator, where the numerator is also
+zero. Adding at most \(l\) score bits, without adding any
+full labels, multiplies this expression by at most
+\(\min(b,1-b)^{-l}\). This is the reason for using (D21)
+instead of a normalized conditional probability.
+
+Here is a useful comparison on this star. Partition its labels
+into finitely many sets called parts. Consider a product of
+bounded functions, one per part, under the local density.
+Deleting all writes between different parts changes this
+integral by \(o_\tau(1)\). We can also set aside a group of
+labels \(D_0\) and allow each part's function to use the data
+at \(D_0\) in addition to its own. In that case perform this
+comparison on the other parts with the writes involving \(D_0\)
+already removed from the density. The bounds on the number
+and norms of the functions are fixed before taking \(\tau\)
+small.
+
+To prove the comparison, first remove the writes from one part
+to the low raw vectors of a different part, in each ordered
+pair of parts. Their dedicated destination bits are used by
+no other write factor as inputs or outputs. Conditional on
+the data outside the source part, integrate in that part.
+The cost of replacing the product \(P\) of the indicated
+factors by one is \(o_\tau(1)\) in second norm, by the same
+squaring calculation as (D17). Indeed the two copies of the
+source part are independent in that calculation, the function
+at that part is bounded, and all other density factors there
+have bounded moments by (D14). The other part functions may
+depend on the destination bits but are outside this conditional
+integral. Next remove the writes from low sources to high
+inputs in different parts. Now the dedicated bits can also be
+used as inputs of high-source factors. All such factors are
+internal to the destination part, by the preceding removals.
+They can thus be taken outside the source integral and cost
+only a bounded second norm. The same argument proves the
+comparison. Unobserved labels, with no function attached,
+can be put in a part of their own.
+
+For an observation used by one observer color, include each
+vertex other than \(i\) of \(J\) independently with probability
+\(u=1/(4n)\), where \(n\) will be a large fixed integer.
+Observe the full labels at \(i\) also seen by the color.
+Independently enable each label with probability \(1/2\),
+and at each enabled label observe each score bit independently
+with probability \(1/(4n)\). These additional observations
+are made also at labels not meeting \(J\) except in \(i\).
+Consider a prescribed target \(v\) meeting \(J\). We allow
+one stipulated endpoint \(j\in v\cap J\) in the color, or
+no stipulated endpoint. In the first case force \(j\) into
+the color. For the moment do not exclude the other endpoint.
+
+For \(\eta_0>0\) call a trial bad at this target if
+\(p_v(Q)>\eta_0\). We show that, outside an arbitrarily small
+exception under \(\mathbb P_i\), the fraction of bad trials
+at the actor's actual active target, for any of its at most
+three stipulations, is at most \(2/n\).
+First take \(n,\eta_0\) fixed, then \(a\) sufficiently small,
+then \(\tau\) small enough for the remaining constants.
+The fraction is the probability over the random observations
+with the actor's actual input fixed.
+
+Couple \(n\) trials as follows, independently at each label.
+A pair label whose other endpoint is in \(J\) is assigned as
+a full label to each given trial with probability \(u\), and
+to at most one trial. Other labels have no full assignment.
+Mark a reserve class of probability \(1/8\) disjoint from these
+assignments. Outside the full and reserve classes, enable
+additional observations with probability
+\[
+       (1-u)/(2(1-nu-1/8))
+\]
+for a label eligible for a full assignment. For the other
+labels use \(1/(2(1-1/8))\). Conditional on enabling,
+assign each score bit to at most one trial, with probability
+\(u\) per trial, independently between bits. For each trial
+this gives exactly the required law of observations, since
+enabling is immaterial on full labels. The full labels in
+different trials are disjoint, and all extra scores are from
+labels which are full in none of the trials.
+
+For a common stipulated endpoint \(j\), use the same experiment
+conditional on \(c=\{i,j\}\) being in the reserve, adding \(c\)
+as a full label to every trial. This conditional experiment
+has the required marginals. We claim that under the actual
+law the probability that the actual target is bad in any
+specified two trials, summed over its possible stipulations,
+is at most
+\[
+                      O(a/\eta_0^2)+o(1).                     \tag{D22}
+\]
+Here the last error can be made arbitrarily small after
+\(B,M,n,\eta_0\) are fixed. It is important that the number
+of possible targets does not multiply this error.
+
+For the case without a stipulation, first project away the
+labels not full in any trial except for the additional scores.
+Next use the comparison between parts, with the trials as
+parts. The additional scores are independent and disjoint
+between trials after projection. Thus for a fixed target the
+probability of a bad trial under its internal law is bounded
+by \(\mathbb P_i(E_{iv})/\eta_0\), by (D21).
+The sum of products of two such bounds is at most
+\(a/\eta_0^2\) by (D12). The comparison for this sum can be
+made with bounded functions as follows. At a given trial
+truncate the list of bad targets to length \(K\), declaring
+the entire list empty if longer. Under the local law the
+error is arbitrarily small for large \(K\). Indeed outside
+a probability as small as desired the number of positive
+writes at this star is bounded and its full density is bounded
+below by a positive constant. For the latter assertion use
+\(\mathbb P_i(D_i<\delta)\le\delta\), and for the former use
+the moment bounds for the number of potential writes.
+Consequently \(D_Q\) is bounded below, and
+\[
+    \sum_v \mathbb E_\mu
+       \big[\mathbb E_\mu(D_i\mathbf1_{E_{iv}}\mid Q)\big]\le1 .
+\]
+Markov and (D14) justify the truncation. With the two lists
+truncated, the count of matches is the mean of the product
+of their signed sums using the same independent random signs
+for target indices. The sums are bounded by \(K\), so the
+comparison costs \(o_\tau(1)\). The untruncated count under
+the separated measure bounds the result from above.
+
+For the stipulated case thin the reserve independently with
+a small fixed probability \(q\), calling the result \(D_0\).
+Test only endpoints with \(c\in D_0\) and multiply by \(8/q\).
+This gives the same average as the stipulated experiment.
+At the actual target, conditional on the designation of its
+\(c\) in \(D_0\), the probability that any positive write on
+the star touches \(D_0\setminus\{c\}\), either as source
+or destination, is \(O_{B,M}(q)\). This follows by a union
+bound since the other reserve choices are independent of the
+input and the designated endpoint. We can also ignore
+labels \(c\) whose density \(\mathbb E_\mu[D_i\mid c]\)
+exceeds two, at total
+cost \(o_\tau(1)\) by that estimate and (D14).
+
+For the remaining profiles delete the factors touching
+\(D_0\setminus\{c\}\), which equal one there. In each term
+keep all factors involving \(c\) itself. As before truncate
+the lists of pairs \((c,v)\) in each trial, now testing
+\(Q\cup\{c\}\). Their expected raw numerators summed over
+all these pairs are at most two since a target gives at most
+two pairs. Thus this truncation has arbitrarily small cost
+even after the fixed multiplier \(8/q\).
+We may moreover bound above the product of all the factors
+between any trial and \(c\) by a sufficiently large fixed
+constant, truncating it from above. This makes no change on
+the actual profiles with a bounded number of positive writes.
+These exclusions were made only to bound probabilities.
+Drop their indicators when upper bounding the resulting
+nonnegative integral, retaining the list truncations and
+\(\mathbb E_\mu[D_i\mid c]\le2\).
+
+Project away the unused labels, keeping all of \(D_0\) and
+the extra scores, before the comparison. To spell out this
+step, the labels outside the trials and \(D_0\) with only
+score observations can first be projected out in the original
+actual law. For purposes of deleting factors touching
+\(D_0\setminus\{c\}\) use the same exceptional-event argument
+in this projected density: it has just the writes between
+retained labels and still has the uniform moment bound.
+In particular we may first exclude the actual-input event
+with a positive write touching \(D_0\setminus\{c\}\) and
+then relax it to the event forbidding only such writes among
+retained labels, which is measurable in the projection.
+The actual target itself need not be measurable there.
+In doing the projection after the truncations, upper bound
+its indicator by the count of all retained pairs that match
+in the two trials. This count is bounded by \(K\).
+
+Condition on the data at \(D_0\) in the reference law.
+Use the signed-sum argument for the pairs \((c,v)\), with
+the factors between \(c\) and each part included in the
+respective functions. They are bounded by the truncation.
+The other trials, if present, can be treated as one further
+part. Equivalently, use just the two trials in the initial
+projection. The comparison across parts now applies with
+error \(o_\tau(1)\), uniformly in the masks in \(D_0\).
+In the resulting upper bound discard the truncations.
+At any fixed \(c\), the integral over one trial of its
+bad-event indicator times all its internal factors including
+those to and from \(c\) is at most
+\[
+       \mathbb E_\mu[D_i\mathbf1_{E_{iv}}\mid c]/\eta_0 .
+\]
+This is immediate from (D21). The two trials are separated.
+By (D12) and the single-label density bound, one of these bounds is at most
+\(2a/\eta_0\). Integrating the other and summing over the
+pairs costs at most \(2/\eta_0\) after averaging the thinning
+and multiplying by \(8/q\). Take \(q\) small, the truncations
+large, and then \(\tau\) small. This proves (D22).
+
+The number of bad trials is at most one plus the number of
+bad pairs. Averaging over the coupling and applying Markov
+proves the stated exception bound. Excluding a possible
+other endpoint of \(v\) from the color costs at most
+\((1-u)^{-2}\) in the fraction estimate.
+
+\subsection*{Choice of observers and separation}
+
+Fix \(S\) as in the theorem. Draw a partition of \(J\) into
+observer colors \(B',C'\) and a passive part \(P\), with
+probabilities \(u,u,1-2u\) independently. For each color
+and each round take a fresh extra set of scores with the
+enabling law just used. At an active actor put \(U_i=f_i\cap J\).
+Call a source eligible if it is passive and the nonempty
+\(U_i\) lies in the observer colors with at most one endpoint
+in each. This has probability at least \(u^2\).
+Require (D21) to be at most \(\eta\) for the actual target
+for both colors, using their full observed labels and their
+extra score bits.
+
+As in the earlier two-viewer proof the extra sets will be
+conditioned to contain the score bit at \(f_j\) indexed by
+\(j\) for every observer \(j\in S\) of their color. At each
+profile at most \(2d/l\) actors receive more than \(l\)
+arrows from requests in \(S\). Take \(l\) a large constant
+depending only on \(\epsilon\). At the other actors this
+conditioning forces at most \(l\) labels to be enabled and
+at most \(l\) specified score bits to be revealed per color.
+The first conditioning costs at most \(2^l\) in probability.
+The second can be implemented by adding just the specified
+score bits. Thus the preceding test with
+\[
+          \eta_0=\eta\min(b,1-b)^l
+\]
+suffices before adding those bits. No restriction on the
+presence of reciprocal arrows is needed.
+
+Here and below the target for each discarded probability is
+\(e^{-C_1d}\), where \(C_1\) is an arbitrarily large constant
+depending on \(C,b\), before any of the separation costs.
+Choose \(n\) sufficiently large depending on \(\epsilon,l\)
+for the fraction \(O(1/n)\) above, even multiplied by \(2^l\),
+to be small. Choose \(R\) independent rounds and put
+\(r=\lfloor u^2R/3\rfloor\), using just the first \(r\)
+eligible rounds at each source. The bounds above imply the
+following, for a fixed schedule of partitions. Except on
+probability \(e^{-C_1d}\) under \(D\), all but \(\epsilon d/20\)
+of the active actors in \(S\) with \(U_i\ne\varnothing\)
+have \(r\) slots and sum, over the slots and the two colors,
+of the preconditioning failure probabilities at threshold
+\(\eta_0\) at most \(2^{-l}r/10\).
+
+Indeed for locally typical inputs the probability of a local
+schedule failure tends to zero as \(R\) increases, by bounded
+variable concentration and the binomial estimates. The number
+of eligible slots and the tests at those slots use independent
+partitions, with the latter having the eligible conditional
+law. Fix a schedule with small average local failure probability
+under the individual laws \(\mathbb P_i\). All but, say,
+\(\epsilon d/40\) actors have a probability as small as
+prescribed, by making that average sufficiently small.
+Apply (D19) and sum over subsets of the others. The order of
+choices is \(n,R,\eta,a,B,M,\tau\). The target for each
+individual failure probability is fixed before \(R\);
+the small exception in (D22) is obtained later in \(a,\tau\).
+
+We give the rest of this argument on the restriction that at
+most \(\epsilon d/10\) actors in \(S\) have \(U_i=\varnothing\).
+On this restriction and \(K_S\) a constant times \(dr\)
+slots are successful in expectation with the conditioned
+extra sets. Each independent extra-set experiment at a label
+in a round affects slot tests at at most two actors. Thus,
+outside conditioned probability \(\exp(-\Omega(dr))\), at
+least one round has at least \(c d\) successful sources for
+a constant \(c>0\) fixed after \(n,\epsilon\). For example
+apply read two to the exponential of minus a small multiple
+of the total count and use the Bernoulli exponential moment
+bound. Take \(R\) large enough to meet the prescribed error.
+
+Expand the first successful round and its exact set of
+successful sources using products of local indicators, as in
+the proof of Theorem~\ref{thm:two-soft}. This costs at most
+\(R3^{dR}\). The successful set \(A\subseteq S\) is passive,
+and its targets avoid \(P\).
+Undo the conditioning for a color with observer set \(H\)
+by inserting the indicator that all its required bits were
+selected and the multiplier
+\[
+        (4n)^{|H\cap S|}\,2^{|\{f_j:j\in H\cap S\}|}.
+\]
+The bits are distinct even at the same label. On \(K_S\)
+the second factor separates by the phase construction of
+the preceding section with \(u=1/2\) there. Separate also
+the full cap by phases and keep caps in each of the four
+groups \(A,B',C',P\setminus A\).
+In total, including any local restriction sets, the cost is
+\(\exp(O_{n,R,L}(d))\). In each group the factor now consists
+of the hidden scores for its members in \(S\) times a
+bounded function of the data visible to the group.
+
+\paragraph{Two duplications.}
+For the first observer color duplicate all label data touching
+\(A\) but invisible to the color, except the individual score
+bits in its extra set. Its whole factor is independent of the
+duplicated variables. In conditional Cauchy--Schwarz include
+in the outer measure exactly the density factors whose two
+labels are shared. Apply (D15) for the cost of the removed
+factor, along with the uniform bound on the scores. All
+remaining density factors are duplicated. Repeat for the
+other color, duplicating the entire vector of earlier copies
+where appropriate. The density in the resulting four-copy
+integral is precisely of the form \(D^*\). Indeed a factor
+stays single exactly when both its source and destination
+versions do. Score exceptions do not concern destination
+bits of writes. The two removal costs are at most
+\(\exp(O_b(d)+o_\tau(1)d)\).
+
+For \(i\in A\), consider a repetition of the first target in
+one other copy, with the first copy meeting its local tests.
+The shared label data \(Q\) between the two at \(i\) are
+the observations of one color, or the intersection of the
+observations of the two. In the local density on all copies
+project onto those two copies. By the projection estimate
+the resulting density is, up to \(o_\tau(1)\) in \(L^1\),
+\[
+            D_i(x)D_i(y)/D_Q ,
+\]
+where \(x,y\) are independent outside \(Q\) under the
+reference law and the quotient is zero at a zero denominator.
+For either observed set \(Q'\) containing \(Q\) that was
+used for the test, the first-copy numerator conditional on
+\(Q\), for a prescribed target and passage of the tests,
+is at most \(\eta\,\mathbb E_\mu[D_{Q'}\mid Q]\).
+This follows by averaging (D21). Sum against the second
+copy's possible targets. The resulting repetition probability
+under the local density is at most
+\[
+       o_\tau(1)+
+       \eta\,\mathbb E_\mu
+          \frac{\mathbb E_\mu[D_{Q'}\mid Q]\,
+                         \mathbb E_\mu[D_i\mid Q]}{D_Q}
+                 \le \eta+o_\tau(1).
+\]
+For the last inequality the first conditional expectation is
+\(D_Q+o_\tau(1)\) in second norm, by projection and interpolation.
+The second divided by \(D_Q\) has bounded second norm by
+(D14) applied to the product omitting the shared factors.
+By (D19), the integral of the density on the event of at
+least \(|A|/2\) such repetitions is at most \(e^{-C_2 d}\)
+for an arbitrarily large \(C_2\) chosen after \(R,n\).
+Here we first take \(\eta\) small enough and sum over the
+possible sets of repeaters, then take \(\tau\) small enough.
+There is no need to bound any of the local norms by constants
+chosen before \(B,M\).
+
+\subsection*{Hidden scores at shared labels}
+
+The remaining masks whose labels avoid \(P\) are shared in
+all four copies. Denote them by \(Z\). All remaining actor
+requests and visible factors are fixed outside \(Z\), including
+the test of whether half the sources repeat. There are at most
+\(8L\) hidden factors per label in \(Z\), by the separately
+retained caps. At least \(|A|/2\) first-copy scores there
+have a unique applicant index unless the preceding repetition
+estimate applies. Thus linearly many distinct labels carry a
+unique score. At a low label a unique score integrates to zero
+since its bit is independent of every remaining density factor.
+We explain the estimate for high labels.
+
+First condition on all low source variables. At a shared high
+label \(W\), the product \(A_W(x_W)\) of factors entering it
+is now fixed as a function of the raw vector, depends on no
+score bit, and is bounded by \(\exp(C_{b_0}t_W)\), where
+\(t_W\) sums all these incoming probabilities with versions
+counted. Except for an error \(e^{-C_2d}\) after enlarging
+\(C_2\) if needed, we may require \(\sum_W t_W\le Nd\)
+for a sufficiently large constant \(N\) after \(B,M,C_2\).
+Indeed exponential moments under the reference law are
+bounded by \(\exp(C_{B,M}d)\) as in (D14), and the same
+conclusion follows with density \(D^*\) by Cauchy--Schwarz.
+Consequently a linear number of the required high labels
+have \(t_W\) bounded by a fixed constant \(N'\).
+
+Let \(P_W\) denote the product of outgoing factors from this
+shared high input, and \(z_W\) their raw destination bits.
+The \(z_W\)'s are disjoint across \(W\). Uniformly for
+\(t_W\le N'\), the expected squared maximum over the possible
+products \(X\) of at most \(8L\) hidden scores at \(W\) with
+some unique index satisfies
+\[
+   \mathbb E_{z_W}
+       \sup_X\left|\mathbb E_{x_W} A_W X P_W\right|^2
+                       \le C_{B,N',L,b,b_0}\sqrt{\tau}\,m_W.
+                                                               \tag{D23}
+\]
+Here a write to multiple versions of the same destination
+uses independent destination bits, since a shared source
+has only one factor per distinct destination version.
+To see (D23), expand \(P_W\) in products \(Z_T\) of the
+centered destination bits \(x_e/p_e-1\).
+The coefficient for a nonempty \(T\) is
+\(q_T=\prod_{e\in T}s_e(x_W)\), with versions counted.
+We have
+\[
+        \sum_{T\ne\varnothing}\mathbb E q_T\le C_B m_W,
+         \qquad \max_{T\ne\varnothing}\mathbb E q_T\le\tau .
+\]
+The empty product has zero pairing with \(A_W X\).
+Each \(X\) is a centered polynomial of degree at most \(8L\)
+in the score bits, of uniformly bounded second norm.
+The supremum can therefore be bounded by a constant times
+the squared norm of the projection of \(A_W P_W\) on the
+nonconstant score polynomials through this degree, averaging
+out the other source bits.
+
+For the product of Bernoulli score bits, every degree-\(m\)
+polynomial has fourth norm at most \(C_{m,b}\) times its
+second norm. For completeness choose \(c_b\) so large that
+\(\mathbb E(s+Zt)^4\le(s^2+c_bt^2)^2\) for a normalized
+centered score bit \(Z\), using its finite third and fourth
+moments. Split off one bit and use the triangle inequality
+in second norm on \(s^2+c_bt^2\). Induction gives the bound
+\(c_b^{m/2}\). By duality the squared projection norm for
+\(A_W q_T\) is at most a constant times
+\((\mathbb E q_T)^{3/2}\). Sum by orthogonality of the
+\(Z_T\)'s, whose norms are bounded since \(|T|\le4B\).
+This proves (D23).
+
+Conditional on the low sources, the maxima in (D23) are
+functions of independent disjoint sets of raw bits.
+For any fixed \(\kappa>0\), the sum of their probabilities
+of exceeding \(\kappa\), over \(t_W\le N'\), is \(o_\tau(1)d\).
+Thus the probability of a positive fraction of \(d\) such
+exceedances is at most \(e^{-C_3d}\) for an arbitrarily large
+fixed \(C_3\) by taking \(\tau\) sufficiently small. This
+estimate has no union bound over profiles or candidate
+indices. For other shared high labels use the pointwise bound
+\[
+     \mathbb E_{x_W} A_W P_W
+           \le \exp(C_{b_0}t_W+C_Bm_W)
+\]
+and the uniform bounds on the scores separately. For this
+inequality use \(P_W\le1+C_B\sum_{e:W}s_e\).
+The product of these bounds costs \(\exp(O_{B,M,N,b}(d))\).
+All remaining density factors have second norm at most
+\(\exp(O_{B,M}(d))\), by (D14). On the exceptional event of
+many exceedances use Cauchy--Schwarz and choose \(C_3\)
+large enough. Otherwise a linear number of labels give a
+factor at most \(\kappa\) each. Taking \(\kappa\) small
+enough after the cost constants, then \(\tau\) small enough,
+gives \(e^{-C_2d}\) in both cases.
+
+This argument also proves the discarded estimate when at
+least \(\epsilon d/10\) members of \(S\) have \(U_i\)
+empty. Use one copy with passive set \(J\). Requests and
+their restrictions are fixed off the labels avoiding \(J\),
+and at least \(\epsilon d/(10L)\) of those labels carry a
+unique index. No expansion or duplication is needed here.
+On the complementary restriction the exact set of empty
+intersections can be specified by at most \(2^d\) products of
+local conditions as used above.
+Undoing the two square roots and the separation costs proves
+(D13) with \(C_2\) sufficiently large.
+\hfill\(\square\)
+
+\subsection*{Obtaining the conditional bounds from displayed bits}
+
+We explain the interface with the two-stage score estimate.
+The following weaker form of (D12) suffices. For each \(i\in J\)
+one may discard a local set of arbitrarily small probability
+under \(\mathbb P_i\) in checking (D12), provided the smallness
+is chosen in the last parameters. Indeed replace the events in
+(D21) by their restrictions to the good set, and require membership
+in that set in the local qualification. Apply (D19) to exceptions
+when selecting the schedule. In the repetition estimate keep
+this same restriction in the first copy. The polynomial itself
+uses the original events.
+
+\paragraph{The law used at a low label.}
+Assume only the Boolean unions of channels are displayed.
+At a low label \(W\) take \(H_W\) to record whether an independent
+raw sample triggers, and on triggering its displayed vector.
+The trigger includes the support of every positive low-source
+rule; auxiliary coins for deciding it are permitted. When it
+triggers, display the recorded vector in place of \(x_W\).
+When it does not, use the displayed union of the potentially
+corrected raw \(x_W\), unless that triggers, in which case
+display an independent sample conditional on not triggering.
+All fallback data are attached to \(W\). In the absence of
+incoming writes the displayed marginal is exactly the initial
+raw marginal. All effective writes out of this label are
+computed at that displayed value. Indeed on a nontriggering
+display they are zero. At a high label simply display the
+corrected union of its raw bits.
+
+For screening a request by \(i\) to \(v\) containing \(j\),
+let \(W=\{i,j\}\) and use the direct local law at \(i\).
+For now the request \(f_i=v\) is the full request, before
+excluding preinserted addresses. Define the following
+quantities \(g_v(y),g_*(y)\) on displayed vectors \(y\)
+at \(W\). Pin the display at \(W\) to \(y\), including
+the reverse rules out of \(W\) at viewer \(i\). All other
+masks use their usual laws, with writes going into \(W\)
+temporarily omitted. There is no circularity: first execute
+the pinned writes, along with the ordinary first stage, and
+then the remaining high writes. At the end insert the likelihood
+of all direct writes into \(W\), integrated over an independent
+raw vector at \(W\) conditional on its union being \(y\).
+Use this weight to integrate \(\mathbf1_{\{f_i=v\}}\)
+for \(g_v\), and 1 for \(g_*\). High-to-high writes are
+already redundant, including when a high designation has
+positive probability rather than probability one. Thus the
+same formula works for a label with both possible designations.
+On a high designation \(g_v(y)\) is exactly the joint
+density for display \(y\) and that request relative to the
+raw display probability. The function \(g_*(y)\) is the
+corresponding marginal density.
+
+\paragraph{High labels and the hidden channel identities.}
+For \(W\) designated high write
+\(l_v(x_W)=\mathbb E_\mu[D_i\mathbf1_{\{f_i=v\}}\mid x_W]\).
+The following estimate is summed over possible high labels:
+\[
+ \sum_{W}\Pr(W\text{ high})\!
+        \sum_{v\ni j}\mathbb E_{x_W}
+             |l_v(x_W)-g_v(\bar x_W)|^2=o_\tau(1) .            \tag{D24}
+\]
+Here \(\bar x_W\) denotes the displayed union, and only
+\(W=\{i,j\}\) occurs in the sum. To prove (D24), condition
+on \(\bar x_W=y\). The channel vectors at different addresses
+of this mask are conditionally independent. The other data
+use these channels only in the write factors entering this
+mask, since \(y\) is fixed. In the covariance expression for
+the left side, use two independent reference draws of the
+other data. Conditional on both, the covariance of their two
+products of incoming factors vanishes unless they write to
+a common address. More quantitatively, if \(s_{W,k}\)
+sums the probabilities of the incoming channels at address
+\(k\), the absolute covariance is at most
+\[
+   C\exp\!\left(C\sum_k(s_{W,k}+s'_{W,k})\right)
+                      \sum_k s_{W,k}s'_{W,k}.
+\]
+This follows by telescoping the product over addresses:
+each individual product differs from one by at most a
+constant times its sum of write probabilities, since the
+number of channels is bounded. The two indicator functions
+summed over \(v\) cost at most one. The remaining factors
+and exponential have bounded fixed moments even conditional
+on \(y\), by (D14), since one source is pinned with bounded
+output count. All incoming probabilities are functions of
+other, unpinned sources in the reference law. H\"older with
+exponents \(4,4/3\), and independence of the two reference
+draws, bound the contribution for address \(k\) by
+\(C_{B,M}(\mathbb E_\mu s_{W,k})^{3/2}\).
+The sum of the means is bounded and each is \(O(\tau)\),
+which proves (D24).
+
+\paragraph{Low labels.}
+The nominal rules are the original and first projected rules,
+with bounds \(B_1,M_1\) on outputs per source and their total
+raw expected number at each direct viewer. The second family
+has a fixed bound on the number of possible sources per
+direct viewer, may use only high sources, and obeys
+\(\mathbb E_\mu s_e\le\tau\) for nonredundant channels.
+As an extra reason for a nominal high designation take a
+raw expected number of nominal incoming writes above
+\(\delta\) at either direct viewer of \(W\). Use a ramp
+between \(\delta/2\) and \(\delta\). This adds at most
+\(O(M_1d/\delta)\) possible high labels and can be included
+in the original high selector. Redundant attempts may be
+included in this count.
+
+At a low \(W\) fix \emph{all} its data. Let \(y\) be its
+display. In the conditional numerator of the probability
+of any event depending on the displays, removal of the
+incoming factors to \(W\) incurs an absolute error at most
+\[
+                 C_{B_1,M_1}\sqrt\delta+o_\tau(1).             \tag{D25}
+\]
+The same holds for the denominator, and for the analogous
+removal in \(g_v,g_*\). To check this, use
+\(\left|\prod D_e-1\right|\le C(\sum s_e)\exp(C\sum s_e)\)
+for the incoming factors. First remove those of the second
+family. Their bounded number and (D14) give \(o_\tau(1)\)
+by Cauchy--Schwarz. In bounding the remaining absolute error
+integrate all other second-family writes out in their
+destination channels. These bits occur in no other factor:
+the second family writes only into low masks and the low
+trigger inputs are separate variables. No reverse rule of
+the second family is pinned at \(W\). Now only the nominal
+bounds enter (D14), and the expected sum of the incoming
+probabilities in the reference measure is at most \(\delta\).
+The second norm of the exponential times this sum is
+\(O_{B_1,M_1}(\sqrt{\delta})\), by independence of the
+sources, bounded outputs and expansion of the exponential
+moment. This proves (D25). The experiment after the removal
+has total mass one and depends on \(W\) only through \(y\),
+in both calculations.
+
+\paragraph{Screening and the continuous fixed point.}
+Write \(\pi_W(y)\) for the raw displayed law and use a fixed
+strictly positive probability \(\nu_W\). At \(W=\{i,j\}\)
+use the pressure
+\[
+    Q_{ijv}(y)=
+     \frac{\pi_W(y)g_v(y)}
+          {\pi_W(y)(1+g_*(y))+d^{-5}\nu_W(y)}
+           \qquad(j\in v,\ i\notin v).
+                                                               \tag{D26}
+\]
+The products with \(\pi_W\) are computed by integrating the
+raw channels with the indicated display, so (D26) is continuous
+also on displays of zero probability. The sum over \(v\) is
+at most one. Choose \(t=a/100\). The original rule at direct
+viewer \(j\) requests insertion of \(i\) at \(v\) with a
+probability ramp from zero at \(Q=t\) to one at \(Q=2t\).
+Use the wider ramp between \(t/2\) and \(t\) as a trigger
+majorant. Include the max or probabilistic union of the
+majorants in the low trigger.
+
+Put \(h_j=\sum_i\mathbb P_i(j\in f_i)\), including the
+full requests, with \(\sum_j h_j\le2d\). For a large constant
+\(D_0\) taper the original rules to zero between \(D_0\)
+and \(2D_0\) in \(h_j\). Also taper them at a large uniform
+bound on the raw expected total number of their positive
+outputs at each direct viewer, using the majorants for the
+count. This last cutoff can be fixed before invoking the
+score construction, and it will not affect a viewer with
+\(h_j\le D_0\). Indeed at every label
+\[
+   \sum_{v\ni j}
+       \Pr_{\pi_W}(Q_{ijv}>t/2)
+                 \le (4/t)\,\mathbb P_i(j\in f_i).             \tag{D27}
+\]
+For a high designation use \(g_v\ge t/2\) at these displays
+and the exact formula for their mass. For a low designation
+the same event implies a full conditional numerator at least
+\(t/4\) by (D25), using a sufficiently small \(\delta\)
+after the nominal bounds and then \(\tau\) sufficiently
+small. The reference display at \(W\) in this calculation
+has law \(\pi_W\). Both comparisons concern the conditional
+law for the designation in question, so averaging proves
+(D27). Thus, for example, a cutoff starting at \(10D_0/t\)
+suffices on \(h_j\le D_0\). Wider ramps for support majorants
+can be included by the same calculation with a smaller \(t\).
+
+These equations, the projection and static insertion equations
+of the score construction and the selection probabilities can
+all be imposed at a Brouwer fixed point. More explicitly use
+probabilities of the finite lists of insertion rules, their
+majorants and selectors as coordinates in a cube. Compute
+the two-stage law on the proposed coordinates, using the
+low-source rules only on triggering inputs. Use the raw
+trigger union augmented to include all actual positive rules
+by their continuous majorants, computed with the corresponding
+threshold ramps. Equivalently keep the pressure variables as
+coordinates and compute each ramp and its wider majorant from
+the same coordinate. In arbitrary proposed laws skip
+high-to-high writes. In (D26) use all writes to and from the
+pinned label, whose display is fixed. For a proposed low
+designation with trigger probability above \(1/2\), extend
+the fallback formula continuously by replacing its denominator
+by the maximum of itself and \(1/2\), adding the missing mass
+at a fixed state. This extension is never used at the fixed
+point. All other sampling and averaging operations are finite
+and continuous. Redundant writes need not be deleted in the
+continuous map. At a fixed point they have no effect on the
+displayed law or (D26), and are omitted in the density bounds.
+In particular a forced channel in an entry already displayed
+as one may be left unmodified.
+
+Omit from \(J\) the viewers of large \(h_j\), the viewers
+where any suppression occurs and those with
+\(\sum_{W\ni i}m_W\) too large. The last omission costs an
+arbitrarily small fraction by (D11) and an increase of the
+local bound \(M\). When a suppression cutoff has only an
+averaged bound, its cost here too is averaged over rows.
+Use the possible high labels for degree cutoffs, so all
+these omissions depend on the rows alone. For \(m_W\) use
+the expected support majorants in the score construction,
+summed over both direct viewers and the possible source types.
+Their global sum is bounded by a constant times \(d\).
+The first two types of rules have bounded expected counts
+per direct viewer. The final family has even a bounded
+number of possible sources and bounded outputs per input.
+A request is inactive if it is already statically guaranteed
+or if a write probability guaranteeing its address is one.
+This is a local test at the applicant, since every source
+capable of writing its address includes it. At a nonsuppressed
+viewer a pressure of at least \(2t\) guarantees such an
+insertion. At a low source this follows since a nontriggering
+display cannot give a positive rule.
+
+For each \(i\in J\), except on a set of arbitrarily small local
+probability, all the single-label densities in (D18) lie in
+\([1/2,2]\). At high labels the same statement holds for their
+projections on the union, and the errors in (D24) are all
+at most \(t\) in absolute value, by a union bound over the
+summed squared errors. One may discard also all cases where
+\(d^{-5}\nu_W(y)>\pi_W(y)\), costing \(O(d^{-4})\) under
+the reference law and \(o(1)\) under the local law.
+All exceptions just used can be taken separately at the
+single label in question. Thus on the retained single-label
+data an active request has conditional probability at most
+\(a\). At a high label use (D26), (D24) and the lower bound
+on the density. At a low one use (D25), taking its error
+below \(t/20\). Intersecting the request events with the
+complement of all the exceptions proves the weakened (D12)
+specified above.
+
+\subsection*{Recovering the actual membership and the score}
+
+\begin{theorem}\label{thm:two-soft-leakage}
+Assume the score estimate and choices of
+Theorem~\ref{thm:sparse-trigger-information}, including
+the unconditional-raw fallback version. For every
+\(0<\alpha<1\), fixed \(L\) and \(\epsilon>0\), and all
+sufficiently large \(d\), one has
+\[
+ \mathbb E_R\min_{\substack{b_V\subseteq[d]\\
+                         |b_V|\le\lfloor\alpha d\rfloor}}
+ \left(\sum_{i=1}^d T_i+
+       \#\{i:f_i\text{ requested},\ i\notin b_{f_i},\
+                        |\{k:f_k=f_i\}|\le L\}\right)
+                     \le\epsilon d .
+\]
+The requests and the choice of each centered two-bit test
+may depend on the other rows and the masks at that actor.
+Each applicant makes at most one request, to a label not
+containing it. A test can be identically zero.
+\end{theorem}
+
+\begin{proof}
+Choose a small tolerance \(\epsilon_0>0\) to be specified
+as a fraction of \(\epsilon\). Use initial channel probabilities
+so that the initial union probability is below \(\alpha/4\).
+Raw masks have bounded total static insertions per label.
+Consequently the probability of exceeding capacity under the
+reference law is \(e^{-\Omega(d)}\) at each mask by a binomial
+bound. Always replace an oversized displayed mask by the empty
+set when evaluating the given actor strategies. In defining
+the rules based on a displayed vector \(y\), use the full
+vector before this replacement and interpret the given
+strategies with this same convention.
+
+Apply the preceding construction with the score tolerance
+and total expected omitted fraction each at most
+\(\epsilon_0\), by decreasing their individual tolerances.
+We can choose the nominal and second trigger thresholds
+\(\theta,\theta'\) so small that, at each row tuple, the
+following exception has probability \(e^{-C_4d}\), with any
+fixed \(C_4\) required in advance. More than \(\epsilon_0d\)
+applicants at labels of load at most \(L\) point to masks
+which are oversized, or are low labels where the displayed
+union does not come from the raw score and write channels
+because of a trigger or a fallback.
+
+Here are details of this tail estimate. From a linear number
+of these requests choose a linear set \(I\) of applicants
+whose target labels are distinct and avoid \(I\): first use
+the load bound and then the independent set bound at
+outdegree two. Sum over at most \(2^d\) choices. Under the
+reference measure, conditional on all designations and data
+visible to \(I\), the labels are specified. For each low
+target the chance of a trigger on the recorded input or on
+the raw vector is at most twice its nominal trigger
+probability. The chance of oversize at a high target, or
+at the original raw vector of a low target, is
+\(e^{-\Omega(d)}\). A replacement at a low target has
+already been counted as a trigger or fallback.
+All these tests are independent on distinct target labels.
+For oversize and for low labels of nominal trigger probability
+at most \(\theta'\), apply (D14) and Cauchy--Schwarz.
+The cost exponent in (D14) uses the global sum of the raw
+expected outputs, bounded after the second projection and
+before \(\theta'\).
+For low labels above \(\theta'\), first work under the
+measure with only the second-family factors. These factors
+do not use the indicated labels at all, as they read high
+labels and their writes to these low labels are redundant.
+Consequently the same conditional argument still applies
+with raw trigger probability at most \(2\theta\).
+The squared norm of the nominal factors under this measure
+equals their squared norm in the reference measure, by
+integrating out the second-family destination channels.
+Thus the cost exponent uses only \(B_1,M_1\) in this case,
+which are fixed before \(\theta\). Taking the two thresholds
+sufficiently small proves the claim.
+
+Fix the rows. Let \(T=\sum_{i\in J}T_i\).
+There is a value \(t_0\le\mathbb E_D T+\epsilon_0d\)
+with probability at least \(c_{\epsilon_0}/d\): the tail
+below that bound has probability bounded below by the
+range estimate and there are \(O(d)\) possible values.
+Use the polynomial
+\[
+ Q(z)=\mathbb E_D\left[
+  \mathbf1_{\{T=t_0\}}\mathbf1_{\{\text{no exception}\}}
+          \sum_{S\subseteq J}\mathbf1_{K_S}z^{|S|}
+                         \prod_{i\in S}(Y_{f_i,i}/b-1)\right].
+\]
+Here inactive requests are those removed by screening and
+the cap counts the active requests in \(S\). The constant
+coefficient of \(Q\) is at least \(c_{\epsilon_0}/(2d)\).
+The large coefficients on \(|z|=2\) are negligible by
+(D13), taking \(C\) sufficiently large. Indeed remove the
+exception at cost \(e^{-C_4d}(1+2/b)^d\), and separate
+\(\mathbf1_{\{T=t_0\}}\) by Fourier inversion for \(4T\),
+using phases of modulus one at each actor.
+
+The sum over sets of size below \(\epsilon_1d\) is bounded
+by \(\sum_{k<\epsilon_1d}\binom dk(2/b)^k\).
+Choose \(\epsilon_1\) so small that the logarithm of this
+bound is less than \(\epsilon_0 d(\log 2)/2\), and use
+\(\epsilon_1\) as the size tolerance in (D13).
+Jensen's formula now bounds the multiplicity of the zero
+of \(Q\) at one by \(\epsilon_0d\). At any profile in its
+support the inner sum factors over target labels.
+At each actual label of load at most \(L\) the corresponding
+factor is the full product over active retained applicants
+there. Each such applicant with zero raw score bit gives
+one zero at one. Hence some profile with \(T=t_0\) and no
+exception has at most \(\epsilon_0d\) of these zero bits
+at the specified labels. Its retained inactive requests
+are guaranteed by static bits or certain writes except at
+the exceptional masks counted above. The same holds for
+active requests whose score bit is one. The total number
+of retained misses charged in the theorem is consequently
+at most \(2\epsilon_0d\).
+
+Taking expectations in the score estimate costs at most
+\(\epsilon_0d\) for leakage and \(\epsilon_0d\) for the
+choice of \(t_0\). Accounting for omitted actors in the
+score comparison and the miss count costs at most three
+times the expected omitted number. Thus
+\(\epsilon_0=\epsilon/10\) suffices.
+\end{proof}
+
+\paragraph{Bounded degree.}
+The assertion also holds for the centered polynomials of
+any fixed degree in the bounded-degree version of the score
+estimate, with the same visibility and a common bounded range.
+Use the score estimate on the original tests, then approximate
+the realized values at fixed rows by a grid of mesh at most
+\(\epsilon_0\). The sum used for Fourier inversion has
+\(O_{\epsilon_0}(d)\) possible values after this change.
+The conditioning and final score comparison together cost at
+most \(2\epsilon_0d\), which is absorbed by decreasing
+\(\epsilon_0\).
+

@@ -1,0 +1,8 @@
+Octet masks checked 256
+Pairs of packet tables checked 4096
+Exhaustive ordered graphs on 4 labels and 5 actors 161051
+Larger random ordered graphs 10000
+Ordered lists checked for marker-pair balance 16384
+Mixed witness profiles 359436
+Nominal quotas 115076
+Larger worst-case counts 17852278

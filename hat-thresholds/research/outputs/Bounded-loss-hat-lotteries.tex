@@ -1,0 +1,342 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Bounded loss for finite lotteries},pdfsubject={The two-guess game on countable binary stacks}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Bounded loss for finite lotteries}
+\fancyhead[R]{\small\sffamily\color{quiet}Working note\quad 23 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\Good}{\mathsf{Good}}
+\newcommand{\Win}{\mathsf{Win}}
+\newcommand{\img}{\mathbin{''}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\score}{\operatorname{score}}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\coll}{\mathsf C}
+\newcommand{\ot}[2]{\vec{#1}_{-#2}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Cp}{\mathcal C}
+\newcommand{\om}{\omega}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\htop}{\mathsf{H}}
+\newcommand{\LP}{\mathsf L}
+\newcommand{\XP}{\mathsf E}
+\newcommand{\Masks}{\mathcal A}
+\newcommand{\BA}{\mathbb B}
+\newcommand{\Coh}{\mathbb C}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Ht}{\{0,1\}^{\omega}}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\lev}{\operatorname{lev}}
+\newcommand{\cyl}{\operatorname{cyl}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Mm}{\mathcal M}
+\newcommand{\Hm}{\mathscr H}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Qp}{\mathcal Q}
+\newcommand{\Bx}{\mathcal B}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\supps}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lab}{\operatorname{lab}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\tagg}{\operatorname{tag}}
+\newcommand{\base}{\operatorname{base}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH NOTE\hfill 23 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Bounded loss for finite lotteries\par}
+\vspace{6pt}
+\noindent{\large\color{quiet}What one strict improvement implies in the two-guess game\par}
+\medskip
+
+Each of \(n\) players sees all the other binary stacks on \(\omega\),
+picks two distinct positions on their own stack and predicts the bits.
+Both predictions must be correct to score. Strategies are arbitrary
+functions, and all announcements are simultaneous. A lottery is a
+finite list of strategies, possibly with repetitions. Its guarantee is
+the minimum over deals of the average score on that deal. Write \(v_n\)
+for the supremum of these guarantees and \(G(n)\) for the best
+guarantee of a single strategy.
+
+\begin{theorem}\label{t:lot}
+Suppose a lottery on \(p\) players guarantees \(p/4+\eta\),
+where \(\eta>0\). Put \(g=4\eta\). Then for every \(n\),
+\[
+      \boxed{\quad \lfloor n/2\rfloor-
+               \frac{3p(p-g)}{g}\ \le\ v_n\ \le\ n/2 .\quad}
+\]
+The lower bound is attained or exceeded by a finite list.
+There are also lists of length \(O(n^{p-1}\log(2n))\)
+with guarantee \(n/2-O(1)\). Consequently
+\[
+              G(n)\ge n/2-O\big(n^{1-1/p}(\log(2n))^{1/p}\big).
+\]
+Constants in the two asymptotic statements may depend on the witness.
+\end{theorem}
+
+Averaging over independent complementations gives the upper bound,
+since a player scores on at most one orientation of their stack
+for fixed visible stacks. Cycling through the four words on a fixed
+pair gives \(v_n\ge n/4\). Thus the theorem gives a dichotomy.
+Either \(v_n=n/4\) for every \(n\), or \(n/2-v_n\) is bounded.
+
+\checkpt{Application to adjacent thresholds}
+If \(M(2,w+j)=n+j\) for \(0\le j\le r\) with \(r\ge1\),
+take \(p=n+r\). Since \(n\le4w\) by the four-player sum strategy,
+we can take \(g=4w+3r-n\ge3r\). So even one adjacency forces
+bounded loss for lotteries at every team size. This leaves the
+question of bounded loss for single strategies.
+
+\newpage
+
+\section{Testing a whole group at once}
+
+\begin{lemma}\label{l:colors}
+For every finite \(q\), suppose \(p\) players each have a coloring
+of \(\omega\) with \(q\) colors and see all the other colorings.
+There is a finite lottery for announcing one pair of distinct
+positions per player such that, on every deal, the expected
+number of players whose two positions have the same color in
+their own coloring is at least \(g\).
+\end{lemma}
+\begin{proof}
+Independently for each seat \(j\), choose a uniform map from
+the \(q\) colors to \(\{0,1\}\). Apply it to the coloring at
+seat \(j\), giving a binary stack there. Run an independently
+sampled entry of the witness lottery on these stacks. Each seat
+can construct the other stacks. Keep just its two positions.
+
+Given the maps at the other seats and the chosen strategy,
+the two positions and the predicted bits for seat \(j\) are
+fixed. If the two colors differ, the conditional success
+probability is \(1/4\). If the colors agree, it is at most
+\(1/2\). The total expected score is therefore at most \(p/4\)
+plus one quarter of the expected number of same-color pairs.
+The witness gives the claimed bound.
+\end{proof}
+
+Take \(n=2m\), ignoring one extra player if needed. Group the
+players permanently into \(m\) numbered pairs. A proposed pair
+of positions passes a pair of players if both of their stacks
+are constant on the proposed positions. The two constants may
+differ. If a pair of players can agree on positions using only
+stacks outside that pair, they can guarantee one point whenever
+the positions pass. One player copies the partner's bit at the
+first position on both guesses. The other does the same with
+the complementary bit.
+
+Assign the \(m\) pairs to \(p\) boxes independently and uniformly.
+A box is a single seat in Lemma~\ref{l:colors}. Its color at a
+position is the column of bits in the box, in seat order, padded
+with zeros to length \(2m\). This uses \(q=2^{2m}\) colors. An
+empty box has a constant coloring. Call a box successful when
+the announcement passes every pair in it. For each assignment
+of pairs to boxes, the expected number of successful boxes is
+at least \(g\).
+
+The announcement for a box is computable from outside that box.
+This will let each pair of players discard failed tests without
+knowing either of their own stacks.
+
+\newpage
+\section{Conditioning on the other pairs}
+
+Fix the deal. For pair \(i\), over the random assignment and the
+lottery of tests, let
+\[
+ \begin{aligned}
+ h_i&=\Pr(\text{the box containing \(i\) succeeds}),\\
+ f_i&=\Pr(\text{\(i\) is the only failed pair in its box}).
+ \end{aligned}
+\]
+Both players in pair \(i\) retain the trials in which every other
+pair in their box passes. They choose a uniform retained trial,
+or an arbitrary pair of positions if none remains. They can make
+the same choice using only the stacks outside their pair.
+This is a finite lottery in the original sense. Enumerate the
+trials, and take a uniform integer modulo a common multiple of
+all possible positive retained list lengths, reducing it modulo
+the actual length at each pair.
+
+Put \(e_i=f_i/(f_i+h_i)\), with value \(1\) for zero denominator.
+The score is at least \(m-\sum_i e_i\) on average. No independence
+among the final choices for different pairs is needed. Since
+only unsuccessful boxes can have a unique failed pair,
+\[
+                    \sum_i e_i h_i\le\sum_i f_i\le p-g.
+\]
+
+\checkpt{Why a small set of difficult pairs is harmless}
+Write \(D=\sum_i e_i\). For a random assignment put
+\(Z_a=\sum_{i\text{ in box }a}e_i\). Let \(u_a\) be the
+conditional probability that box \(a\) succeeds for this
+assignment. Since \(\sum_a u_a\ge g\), decrease some \(u_a\)
+if necessary to obtain \(0\le t_a\le u_a\) with \(\sum_a t_a=g\).
+Then
+\[
+\begin{aligned}
+ \sum_i e_i h_i
+  &=\E\sum_a Z_a u_a\\
+  &\ge \frac{gD}{p}+
+        \E\sum_a (Z_a-D/p)(t_a-g/p)\\
+  &\ge \frac{gD}{p}-
+       \sqrt{\frac{p-1}{p}D\cdot\frac{g(p-g)}{p}} .
+\end{aligned}
+\]
+Indeed \(\E\sum_a(Z_a-D/p)^2=(1-1/p)\sum_i e_i^2\le
+(1-1/p)D\), and \(\sum_a(t_a-g/p)^2\le g-g^2/p\).
+The weights \(e_i\) are fixed for this deal before the random
+assignment used to calculate the expectation.
+
+Thus \(D\le A+\sqrt{AD}\) for \(A=p(p-g)/g\), giving
+\(D\le (3+\sqrt5)A/2\le3A\). This proves the explicit bound.
+
+\newpage
+
+\section{Using short lists}
+
+We now allow a different constant loss to obtain a polynomial
+bound on the length of the final list. There are three changes.
+
+\checkpt{Short color tests}
+Let \(b\) be the length of the original witness lottery. There
+is a list of \(L=O(1+\log q)\) binary maps on the \(q\) colors
+such that every one-color bit and every two-distinct-color word
+has frequency at most its fair probability plus \(\eta/(2p)\).
+Indeed choose independent maps. For a test with mean \(\mu\),
+the probability that its frequency exceeds \(\mu+\eta/(2p)\)
+is at most \(\exp(-2L(\eta/(2p))^2)\) by the bounded independent
+trials estimate. There are at most \(2q+4q^2\) tests.
+
+Using these maps independently in Lemma~\ref{l:colors} gives an
+expected number of successful boxes at least
+\(\gamma=g/2>0\). The full list uses \(bL^p\) trials.
+The marginal test for one box uses just \(bL^{p-1}\) trials,
+since the map applied to that box has no effect on its test.
+We will keep only these marginal lists. All expectations can
+still be calculated using the full list.
+
+\checkpt{Few assignments to boxes}
+There is a list of \(T=O_p(\log(2m))\) assignments of the pairs
+to boxes with this property. For each subset \(U\) of at least
+\(u_0=\lceil64p\log(2p)\rceil\) pairs, at least half the
+assignments put at least \(|U|/(2p)\) of them in each box.
+Here \(\log\) is natural. Indeed take independent random
+assignments. For a given \(U\) of size \(u\ge u_0\), a single
+assignment fails with probability at most
+\(p\exp(-u/(8p))\) by the binomial lower tail. The chance
+of failure on at least half the list is bounded by
+\[
+        2^T\big(p\exp(-u/(8p))\big)^{T/2}
+              \le\exp(-Tu/(32p)).
+\]
+Choosing \(T=\lceil 96p\log(2m)\rceil\) and summing over
+at most \(m^u\) subsets of each size gives probability below one.
+
+Recompute \(h_i,f_i\) with the two shorter lists. For such a
+set \(U\), on at least half the assignments each successful
+box contributes at least \(u/(2p)\) to the number of members
+of \(U\) in successful boxes. Hence
+\[
+               \sum_{i\in U} h_i \ge \frac{\gamma u}{4p}.
+\]
+Fewer than \(u_0\) pairs can have \(h_i<\gamma/(4p)\).
+We still have \(\sum_i f_i\le p-\gamma\).
+
+\newpage
+\section{Rounding and the deterministic bound}
+
+\checkpt{One common finite index}
+The unfiltered marginal lists at each pair have equal length
+\[
+                     R_m=TbL^{p-1}=O(m^{p-1}\log(2m)).
+\]
+Choose one uniform index from \(0\) through \(R_m-1\),
+reducing it modulo the retained length at each pair as before.
+For positive retained length each retained entry has probability
+at most twice uniform, since its multiplicity is at most the
+ceiling of the ratio of the lengths. Thus a pair with
+\(h_i\ge\gamma/(4p)\) fails with probability at most
+\(2f_i/h_i\). Counting all other pairs as failures, the loss
+from \(m\) in expectation is at most
+\[
+                     u_0+\frac{8p}{\gamma}(p-\gamma).
+\]
+This completes the short-list assertion.
+
+\checkpt{Replacing a lottery with one strategy}
+A list of \(R\) strategies for \(2m\) players gives a single
+strategy for \(2mR\) players with \(R\) times the guarantee.
+Replace each virtual seat by \(R\) players. The virtual stack
+is the sum modulo two of their stacks, position by position.
+The \(a\)-th player at each seat runs the \(a\)-th strategy on
+the other virtual stacks. On the two requested positions this
+player adds the bits of their visible group mates to the two
+virtual predictions. The player succeeds exactly when the
+virtual prediction succeeds.
+
+For \(m=2^j\) use the short list with a common index size
+\(R'_j=\lceil C\,2^{j(p-1)}(j+1)\rceil\), where \(C\ge1\)
+is fixed sufficiently large that \(R'_j\ge R_m\). The same
+twice-uniform estimate applies directly to the retained lists.
+The resulting deterministic team has size \(N_j=2^{j+1}R'_j\)
+and loses at most \(O(R'_j)\) from half. Use disjoint teams
+greedily in decreasing sizes, ignoring fewer than \(N_0\)
+players at the end. The ratios \(N_{j+1}/N_j\) are bounded,
+so only boundedly many teams of each size occur. Since \(p\ge2\),
+the total loss up through the largest size \(N_J\le n\) is
+\[
+   O(2^{J(p-1)}(J+1))
+       =O\big(n^{1-1/p}(\log(2n))^{1/p}\big)
+\]
+by \(2^{Jp}(J+1)=O(n)\) and \(J=O(\log(2n))\).
+This finishes Theorem~\ref{t:lot}.
+
+\checkpt{Scope}
+For a run of length \(r\) starting at team size \(n\), the
+deficit at \(n-1\) is at least \((r+3)/2\).
+In the second case of the dichotomy the deterministic estimate
+therefore bounds the length in terms of the starting team size.
+A constant bound for lotteries alone does not give a constant
+bound on that length.
+\end{document}

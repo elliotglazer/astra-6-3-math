@@ -1,0 +1,285 @@
+% Finite argument. Requires the elementary singleton/completion
+% estimate in first_low_roles.md and the ordinary two-bit checksum.
+\section{Ordinary predictions corrected by later blocks}
+\label{sec:coding-large}
+
+This argument uses a different center for each block. A later
+seat can compute the successful parities for earlier blocks
+because the earlier operations ignore all the later tags and
+stacks. This permits a correction entirely in ordinary guesses.
+
+\paragraph{Finite model.}
+Let $D\le N\le 2d$, with $N$ ordered seats, $D$ labels,
+and at most two labels per seat. A present label carries one
+bit, the same at every occurrence. Let $h$ be the number
+absent, $e$ the number occurring at least twice, and $a$
+the number of seats carrying two globally private labels.
+A seat sees the other tags and their label bits. It may
+make an ordinary prediction targeting one of the four
+possible total checksums of the first two raw positions,
+winning precisely at that checksum. Alternatively it may
+use a common pair with a public center and a single
+completion bit off the center, as detailed below.
+
+\begin{theorem}\label{thm:coding-large}
+Fix $0<\beta\le 1$. For sufficiently small fixed
+$\kappa>0$, there is a finite rule with the following
+guarantee for all sufficiently large $d$. At every profile
+with $a\ge\beta d$ and $e\le 2\kappa d$ the score is at least
+\[
+          \frac N2-\frac D4-o(1)(N-D)
+                         +\gamma(\log d)^3,
+\]
+where $\gamma>0$ depends only on $\beta$, $c$ is the
+residual repetition count defined below, and the $o(1)$
+is uniform. For fixed tags and label bits the vector of
+individual credited scores lies in a set of bounded size
+depending only on $\beta$. This last property holds even
+outside the displayed range of $a,e$.
+\end{theorem}
+
+\paragraph{Block operations.}
+Use $G=O_\beta(1)$ consecutive public blocks of size
+at most $\beta d/8$. For each block $A$, start the center
+with the labels present in earlier blocks. In $A$ alone
+discard greedily in public order any seat adding two
+uncovered labels, adding them to the center. All survivors
+in $A$ compute this same center and discard list on
+omitting themselves. Each survivor now has at most one
+label off the center. Call it an $S$ seat if its residual
+label occurs just once within $A$, and an $F$ seat otherwise.
+Write $b_A,s_A,f_A$ for the numbers discarded, in $S$,
+and in $F$. Let $c_A$ count distinct residual labels
+repeated within $A$, and put $c=\sum_A c_A$.
+Thus $2b_A+s_A+c_A$ counts labels first occurring in
+block $A$. In particular, for any prefix $E$ of blocks,
+\[
+     \sum_{A\in E}(f_A-b_A)=n_E-|U_E|+\sum_{A\in E}c_A ,
+\]
+where $n_E$ counts seats and $U_E$ is their label union.
+
+Use the elementary common-column rule with parameter two
+on the survivors of $A$, at this center. For each completion
+bit $u$, fill the visible residual label bits and give the
+value $u$ to unseen labels. At a seat eligible for $u$ this
+uses the actual completed word for $A$, including all
+present residual bits of that block. Later blocks are
+ignored in forming these words. Use only the $A$ survivors
+in computing the successful raw parity $\tau_{A,u}$. Each
+later block sees all their stacks and the two completed
+words, including all center masks, and can compute both
+successful parities exactly.
+
+Write $Q_v$ for the original credited score at $v$, with
+zero on discards. For a fixed pair of successful parities,
+this is determined by the discrete tags and label bits
+through $A$. The separate bounds of the elementary rule are
+\[
+        \sum_{F\text{ in }A}Q_v\ge f_A/2-O(1),\qquad
+        \sum_{S\text{ in }A}Q_v\ge s_A/4-c_A/8-O(1).
+\]
+In particular the baseline score on a prefix is at least
+$n_E/2-|U_E|/4-O(G)$.
+
+\paragraph{Discrete states and provisional ordinary guesses.}
+For the random tables use the entire graph of tags and
+their label bits, retaining all actor positions but
+anonymizing every globally two-private pair. That is,
+mark its actor and forget the names and bits of those two
+labels. All other names and bits remain. This state $X$
+still determines $h$, $a$, and all the $Q$ values as
+functions of the tuple $\tau$. Indeed each anonymized
+seat is automatically discarded in its block and neither
+of its two labels occurs elsewhere. Names and masks for
+these pairs are used, as usual, in the physical choice of
+a center, but have no effect on the discrete allocation or
+on the credited scores at fixed successful parities.
+
+Let $r_v$ count the globally private labels at $v$. If
+$h_v=h-2+r_v\ge0$, let $X[v]$ be formed by replacing
+$v$'s tag with two fresh private labels and anonymizing.
+Both the test $h_v\ge0$ and the new state are determined
+by the observed line, assuming oneself a private pair.
+When $r_v=2$ we have $X[v]=X$. Otherwise the set of
+anonymized seats gains $v$ and at most two others, and
+loses none. Any state has only polynomially many
+predecessors under this operation. To undo it, specify
+one seat and its old tag and bits, and restore the names
+and bits at at most two additional newly anonymized seats.
+
+Set
+\[
+  L=(\log d)^3,\quad K=L^2,\quad M=C_0\sqrt{K\log d},\quad
+  P_j=\min\{(j+1)_+L,K\}/d,\qquad \sigma=\beta/16.
+\]
+Let $a_A$ count globally two-private seats in $A$, put
+$t_A=\sum_{J>A}a_J$, and define
+\[
+       \lambda_A(X)=\min\{1,(t_A/(\sigma d)-1)_+\}.
+\]
+These weights decrease with $A$. At $v\in A$ take a
+primary ordinary guess with probability
+$p_v=\lambda_A(X[v])P_{h_v}$ if $h_v\ge0$, and
+zero otherwise. Its target is a uniform one of the four
+checksums. The primitive random key $(v,X[v])$ makes
+these choices independently over the keys.
+For the indicator $I_{v,z}$ of a primary guess at $z$ put
+\[
+ I_v=\sum_z I_{v,z},\qquad
+ Z_{v,z}=I_{v,z}-p_v/4,\qquad Z_v=I_v-p_v .
+\]
+For each block and checksum write
+\[
+       D_{A,z}(X;\tau)=\sum_{v\in A}
+                              \bigl(Q_v Z_v-Z_{v,z}\bigr).
+\]
+
+\paragraph{Simultaneous estimates.}
+For a fixed choice of the primitive keys we may require
+the following bounds at every discrete state and for all
+$A,J,z,\tau$:
+\[
+ \begin{split}
+        \sum_v I_v&=O(K),\qquad |D_{A,z}|\le M,\\
+ \left|\sum_{\substack{v\in J:\ r_v<2\\ h_v\ge0}}
+    \theta_v\frac{D_{A,z}(X[v];\tau)}
+               {\max\{\sigma d/2,t_A(X[v])\}}\right|
+       &\le C_1\sqrt{\log d}
+                       \qquad(A<J,\quad \theta_v=1\text{ or }Q_v).
+ \end{split}                                                    \tag{R}
+\]
+At one state the primitive choices are independent over $v$
+and the total variance for the first two bounds is $O(K)$.
+Bernstein's inequality gives failure probability $d^{-T}$
+for any fixed $T$ by increasing the constants.
+
+For the last bound expand each numerator. The key in a
+summand is $(w,(X[v])[w])$ for $w\in A$. For fixed $X$
+this final state still contains every original two-private
+seat and additionally contains $v$, with at most six new
+two-private seats. Hence at most six choices of $v$ occur
+at a given key, which specifies $w$ as well. Grouping by
+key gives at most $O(d^2)$ independent centered variables
+of size $O(1/d)$. Hoeffding's inequality gives the required
+tail bound. All the events depend on polynomially many keys,
+each occurring in polynomially many events by the predecessor
+bound for at most two substitutions. The factors $4^G$ for
+the parity choices are fixed. Choosing $T$ sufficiently
+large, the symmetric local lemma proves (R).
+
+\paragraph{Correcting a known earlier error.}
+Freeze these primary tables. At $v\in J$ use
+\[
+  C_{v,z}=\sum_{A<J}
+    \frac{D_{A,z}(X[v];\tau)}{\max\{\sigma d/2,t_A(X[v])\}}
+                    \quad(h_v\ge0),
+        \qquad C_{v,z}=0\quad(h_v<0).
+\]
+All these quantities are visible. Replacing $v$ does
+not change any earlier block's tags or operations.
+An earlier private pair newly anonymized by the replacement
+has exactly the same discrete role it had before. Use
+the actual earlier parities, computable at $v$. There is
+no reading of $\tau_{J,u}$ at a seat of $J$.
+
+Set $R=4GM/(\sigma d)$. When the primary action was
+not selected, assign probability $R+C_{v,z}$ to a
+secondary ordinary guess at $z$. Use the remaining
+probability for the original action. This is feasible
+by (R). The uniform part $R$ is used even when $h_v<0$.
+This avoids a large jump at the cutoff. A discarded
+seat unused by ordinary guesses can be filled arbitrarily.
+No knowledge of its own discard status is necessary,
+since the original rule on a line assumes survival.
+
+Let $z_*$ be the actual checksum. On the two-private
+seats $Q_v=0$, $X[v]=X$, so
+\[
+ \sum_{v:\,r_v=2} C_{v,z_*}=\sum_A D_{A,z_*}(X;\tau).
+\]
+Indeed $t_A(X[w])\le t_A+3$, so a numerator can be nonzero only if
+$t_A\ge\sigma d/2$, and summing over the $t_A$ later
+private pairs gives the identity.
+
+The corresponding signed increments on all other actors
+sum to $O(\sqrt{\log d})$. Apply the last line of (R)
+with $\theta=1$ for the checksum $z_*$ and $\theta=Q_v$
+for each of the four debit terms. Conditional on the
+primary choices the expected credited total is consequently
+\[
+   \sum_v\bigl((1-p_v-4R)Q_v+p_v/4+R\bigr)
+                +O(\sqrt{\log d}+KR).                         \tag{T}
+\]
+Indeed the primary fluctuation is $-\sum_A D_{A,z_*}$,
+canceled by the identity above. Ignoring the exclusion
+of already selected primary guesses in the secondary
+increments costs $O(KR)$.
+
+Fix the secondary choices simultaneously by taking
+independent random keys $(v,X[v],(\tau_{A,u})_{A<J,u})$
+where defined. For $h_v<0$ use the full visible discrete
+tag-and-bit data instead, or an anonymous version with
+polynomially many possible extensions. For a fixed state,
+checksum and parities the conditional variance of the
+score is $O(dR)=O(M)$. The same holds for the number of
+secondary guesses. In the $h_v<0$ case the key can record
+the anonymized discrete state with $v$ empty, which has
+the same polynomial inverse bound as before. Bernstein
+and the symmetric local lemma give simultaneous error
+$O(\sqrt{M\log d}+\log d)=o(L)$ in both sums. Thus the
+total number of changes from the original actions is
+$O(K)$ without any assumptions on the graph.
+
+\paragraph{Large prefix surplus.}
+Set $T=K^2$. If a prefix $E$ satisfies $n_E-|U_E|>N-D+T$,
+choose the first such prefix. All seats strictly later
+than this prefix switch to ordinary predictions, assigning
+the four checksums cyclically by public seat rank.
+Every such seat can make this decision by inspecting
+earlier blocks only. Seats of $E$ use exactly their
+previous rule. The credited score is at least
+\[
+     n_E/2-|U_E|/4-O(G+K)+(N-n_E)/4-1
+            \ge N/2-D/4+T/4-O(G+K).
+\]
+This is sufficient for the claim.
+
+\paragraph{When no prefix switches.}
+We calculate (T) in this case. In $p_v$ use
+$\lambda_A(X)$ in place of $\lambda_A(X[v])$, at total
+cost $O(K/d)$ by the Lipschitz bound. For $v\in F$ one
+has $r_v=0$. For $v\in S$ one has $r_v=1$ unless the
+singleton occurs again in a later block. There are at
+most $e$ such exceptions, since a label can first occur
+in only one block. Use $r_v=1$ throughout $S$, at a
+cost bounded by $eL/(4d)$ in the lower estimate,
+because increasing $p_v$ there can increase (T) by at
+most a quarter of the probability increase. Every
+discarded seat contributes at least its value with
+$r_v=0$, and the $a_A$ globally private pairs have
+$r_v=2$.
+
+Use the separate original bounds for $F$ and $S$, whose
+coefficients in (T) are nonnegative. The result is at least
+\[
+\begin{split}
+  \frac N2-\frac D4+\frac h4+\frac c8
+       &-R(N-D+h+c)-\frac{eL}{4d}-o(L)\\
+       &-\frac{P_{h-2}}4\sum_A\lambda_A(f_A-b_A)
+        +\frac{P_h-P_{h-2}}4\sum_A\lambda_A a_A .
+\end{split}
+\]
+By summation by parts and monotonicity of the $\lambda_A$,
+the first weighted sum is at most $N-D+T+c$. Its debit
+is $o(1)(N-D+c)+o(1)$. Moreover the second weighted sum
+is at least $a-2\sigma d-\max_A|A|\ge\beta d/2$.
+Indeed the blocks with $\lambda_A<1$ form a suffix with
+at most $2\sigma d$ private pairs after its first block.
+If $h\le L/2$, then $P_h-P_{h-2}\ge L/d$, giving an
+additional $\beta L/8$. If $h>L/2$, use half of the
+existing $h/4$ gain. Choosing $\kappa$ sufficiently small
+gives the claim, with a stronger gain
+$\gamma(L+h+c)$ in this case. For each fixed tag and label
+bit profile the resulting vector depends only on the
+$2G$ successful parities and the ordinary checksum,
+giving the asserted bounded number of vectors.

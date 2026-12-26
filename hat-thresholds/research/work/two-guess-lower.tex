@@ -1,0 +1,363 @@
+\section{A finite averaging argument on the auxiliary forcing}
+\label{sec:law}
+
+Let \(I\) be a fixed finite set of actors. Write \(\BA(I)\) for the
+auxiliary forcing using all faces of size at most \(s-1\) on \(I\).
+Each actor has one designated Cohen stack \(r_i\). We work below a
+fixed condition on the common coordinates. Write \(I-i\) for
+\(I\setminus\{i\}\). A \emph{test at \(i\)} is a name in
+\(\BA(I-i)\) for a real-valued function \(f_i\) on \(\Ht\), bounded
+by a fixed constant \(C\) and depending on at most \(k\) bits.
+For this usage the functions have a fixed finite set of possible values.
+They are coded by their finite tables. Write \(\overline f_i\) for the
+integral of that table under fair product measure.
+Thus
+\[
+                     f_i(r_i)-\overline f_i
+\]
+is a centered score at the actor. There is no measurability assumption
+on the original strategy.
+
+\begin{lemma}[Exact equality]\label{lem:exact}
+If the auxiliary forcing forces
+\[
+                    \sum_{i\in I}(f_i(r_i)-\overline f_i)\ge0 ,
+\]
+then it forces equality.
+\end{lemma}
+
+We spell out the averaging construction, including a form in which
+some information can be fixed before the tests are specified. We
+use the projection, copying and amalgamation properties of the
+auxiliary forcing proved above. In a finite grid a cell chooses
+one slot for each actor. Its restriction is a copy of \(\BA(I)\).
+Conditions and names on one cell are transported by the coordinate
+isomorphisms. A name from \(\BA(I-i)\) has exactly the same transport
+on any two cells differing only at \(i\).
+
+\checkpt{Preparing the grid}
+For each actor take \(K\) mask values, initially equally likely.
+If \(p\) is a prescribed condition, in addition take all assignments
+of independent fair bits at the finitely many positions that \(p\)
+specifies on each designated stack. Start with one slot for each
+mask and such bit assignment. The slots at each actor matching \(p\)
+give a subgrid of probability
+\[
+                            \rho=2^{-m}>0 ,
+\]
+where \(m\) counts the specified bits on the designated stacks.
+On this subgrid impose the copied \(p\), and elsewhere impose the
+specified individual bit assignments. This is legal by the copying
+and projection properties. The unrestricted initialization uses
+the common condition alone and \(\rho=1\).
+
+\checkpt{Deciding names in a finite number of passes}
+A pass visits the \(K^{|I|}\) tuples of masks. At each tuple visit all
+current cells having those masks, extending in the cell to decide
+the required finite data there. When a designated position of an
+actor receives an assignment for the first time, freeze this position
+at all slots of that actor. At the mask currently visited one may
+use arbitrary fixed values, preserving the assignment just made.
+At every other mask split each slot into two equal copies and give
+the copies the two values. Previously decided data are copied.
+The grid restriction property allows the extension to be made
+without assigning any new bits on outside slots in advance of these
+splits. The same operation is used for each of the finitely many
+new positions.
+
+Thus each new position has at most one exceptional mask. For any
+other mask, it is sampled as a new independent fair bit.
+There are no new slots at the tuple being visited, so each visit
+and each pass terminates. Previously decided names retain their
+values in all descendants. Slot probabilities are always split
+equally. By induction the exceptional-mask assertion is a statement
+about each position separately, and, at any fixed mask, all of
+its nonexceptional positions have independent fair values. Marks
+at the initial fair positions are never exceptional.
+
+After the last pass, freeze any still unassigned positions used by
+the tests, splitting all slots fairly on these positions. The
+result is a finite product probability space on slots. Changing
+only the slot at \(i\) cannot change a test table from \(\BA(I-i)\).
+Conditionally on the other slots, the at most \(k\) positions used
+by this table therefore have independent fair bits except for at
+most \(k\) mask values of \(i\). In particular,
+\begin{equation}\label{eq:mask}
+       \left|\E_{\rm grid}\big(f_i(r_i)-\overline f_i\big)\right|
+                  \le 2Ck/K .
+\end{equation}
+For a test in \([0,C]\), the right hand side can be
+replaced by \(Ck/K\), since the error on each exceptional mask
+is at most \(C\).
+Everything decided on the grid is forced on the corresponding cell.
+The probability is used only for summing these finitely many
+decided inequalities.
+
+\begin{proof}[Proof of Lemma~\ref{lem:exact}]
+If a condition \(p\) forces the sum to exceed a rational
+\(\eta>0\), use the prescribed initialization for \(p\). Everywhere
+the sum is nonnegative, and on a set of cells of mass \(\rho\)
+it exceeds \(\eta\). By \eqref{eq:mask}, its mean has absolute
+value at most \(2|I|Ck/K\). Taking \(K\) sufficiently large gives
+a contradiction.
+\end{proof}
+
+\section{Eighteen actors and one helper}\label{sec:menus}
+
+Put \(s=17\), \(h=18\), \(I=\{1,\ldots,h\}\). Suppose, toward
+a contradiction, that a condition of the full iteration forces
+a strategy on nineteen players to score at least five points.
+Use the models chosen with that condition and the strategy as
+parameters. Work below the common condition. Use the \(h\) designated
+Cohen stacks \(r_i\) as the actors' inputs and a ground-model stack
+\(y\) or its complement \(\bar y\) at the remaining seat, called the
+helper. Permutations of the seat assignments are allowed. The
+helper's own announcement is the same in both orientations, and
+can score in at most one. The actors must therefore score at least
+nine points in total across the two deals.
+
+For each \(i\), the pair of announcements at that seat has a name
+over \(P_{I-i}\). Indeed its visible stacks all have names in the
+model for that face, as do the strategy and condition. A countable
+deciding antichain can be taken there by elementarity. An ordered
+pair of announcements defines a function \(f\) on \(\Ht\) by
+counting its hits on a possible input \(x\) at the hidden seat.
+It is a sum of two indicators of two-bit cylinders, takes values in
+\(\{0,1,2\}\), and has fair integral \(1/2\). We identify
+announcements giving the same score function.
+
+\subsection{What can still be decided}
+
+Let \(G\) be generic for \(\BA(I)\), with one slot per actor. For
+\(b\in G\restriction(I-i)\), let \(\mathcal F_i(b)\) be the set of
+all score functions decided by conditions of \(P_{I-i}\) extending
+the indicated tables of \(b\). This set is nonempty by
+Lemma~\ref{lem:priority-lift}. The sets decrease with strengthening
+and are drawn from a countable collection of functions.
+Use the two bounds
+\begin{equation}\label{eq:env}
+  L_i(x)=\sup_b\min_{f\in\mathcal F_i(b)} f(x),
+  \qquad
+  U_i(x)=\inf_b\max_{f\in\mathcal F_i(b)} f(x).
+\end{equation}
+Here and below \(b\) ranges over that restricted generic filter.
+Directedness gives \(L_i\le U_i\). At each \(x\) both bounds
+are attained and persist on further strengthening. Call a seat
+\emph{settled} if some \(\mathcal F_i(b)\) is a singleton. Being
+settled and the resulting function are read without the actor's own
+slot.
+
+\begin{lemma}\label{lem:ineq}
+In the auxiliary extension, for every \(i<h\),
+\[
+                       U_i(r_i)+\sum_{j\ne i}L_j(r_j)\ge9 .
+\]
+\end{lemma}
+
+\begin{proof}
+We give the details because the proper-face forcing on an
+\(s\)-element set need not embed regularly in its full face.
+The generic on the other slots together with the single Cohen
+stack \(r_j\) is generic for the product of those two orders,
+by the subgrid reduction with independent outside bits.
+In particular \(r_j\) is Cohen over that restricted extension.
+
+Fix a common \(b\in G\) attaining the needed bounds in
+\eqref{eq:env}. For the upper bound, the condition
+\[
+         \max_{f\in\mathcal F_i(b\restriction(I-i))} f(x)
+                                            \le U_i(r_i)
+\]
+defines a closed set in the smaller extension. It contains \(r_i\)
+and hence contains a neighborhood of \(r_i\), since its boundary
+is nowhere dense. Include this finite Cohen requirement in \(b\).
+
+For \(j\ne i\) we can get a condition \(q_j\in P_{I-j}\)
+extending the proper-face restriction of \(b\), with all its
+proper-face projections in the restricted generic, and deciding
+a function \(f\) with \(f(r_j)=L_j(r_j)\). Here is the density
+argument. Fix a possible integer value \(l\). In the product
+of the restricted auxiliary order and the Cohen coordinate,
+seek a full-face condition lifting the current boundary and
+deciding \(f\), together with an extension of the Cohen word
+on which \(f=l\). Whenever this is possible, refine the pair
+by the finite proper projections of that condition and the
+extended word. Otherwise the pair already rules out any such
+witness. These alternatives are dense. For \(l=L_j(r_j)\),
+below the chosen \(b\) the second alternative cannot occur in
+the product generic, by the persistent minimum in \eqref{eq:env}.
+
+Take these decisions successively, with \(j=h\) last. After each
+decision strengthen the common auxiliary condition inside \(G\)
+to include the proper projections just obtained and the finitely
+many bits of \(r_j\) evaluating its score. By Lemma~\ref{lem:priority-lift} these decisions have a common
+extension in the actual iteration. Include the evaluation bits of
+\(r_h\) for the last decision in the amalgam as well. They agree
+with all the earlier Cohen entries, since those lie in the same
+restricted generic, and \(q_h\) has no entry on that coordinate. The omitted actor's face
+restricts to an extension of its original boundary, since every
+proper subset of \(I-i\) is contained in a chosen face.
+Its score is bounded by the indicated upper bound. The other
+scores are the prescribed minima, so the forced nine points give
+the inequality.
+\end{proof}
+
+\subsection{Why every score function settles}
+
+\begin{lemma}\label{lem:loss}
+If \(i\) is not settled, there is a function \(P_i\colon\Ht\to
+\{0,1,2\}\) in the restricted auxiliary extension, depending on
+at most eight bits, with \(L_i(r_i)\le P_i(r_i)\) and
+\(\overline P_i\le3/8\).
+\end{lemma}
+\begin{proof}
+Any two different score functions \(f,g\) differ on at least
+one quarter of the fair cube. Indeed \(f-g\) is a nonzero multilinear
+polynomial of degree at most two in the bits. Choose a monomial
+of maximum degree with nonzero coefficient. For every fixing of
+the other bits, that coefficient persists. Thus at least one
+assignment on the selected at most two coordinates gives a
+nonzero value. By integrality
+\[
+                  \E\min(f,g)
+                     =\tfrac12-\tfrac12\E|f-g|\le\tfrac38 .
+\]
+
+For every \(b\) in the directed family pick two distinct functions
+in \(\mathcal F_i(b)\), with realizing announcements. Pass to an
+ultrafilter containing every tail of this directed set. Fix the
+predicted words and the equality pattern of the at most eight
+positions on an ultrafilter-large set. Each resulting position is
+either fixed at one natural number on a large set or avoids each
+given finite set on a large set. Keep the fixed positions and use
+distinct formal variables for the others. This gives two different
+functions on a common finite pattern.
+
+Let \(P_i(x)\) be the minimum of the two patterned functions,
+minimized also over all the formal variables. Its integral is
+at most \(3/8\), since minimization cannot exceed averaging.
+For each \(b\), the set
+\[
+        \{x:\min_{f\in\mathcal F_i(b)} f(x)>P_i(x)\}
+\]
+is closed, being an intersection of clopen sets. It has empty
+interior. In any cylinder, refine to decide the fixed positions
+and take a later pair realizing the pattern with all moving
+positions outside the specified bits. Assign these moving
+positions to attain the minimum. The resulting point is outside
+the exceptional set. Since \(r_i\) is Cohen over the smaller
+extension, it avoids every one of these closed nowhere dense
+sets, proving the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:stable}
+Every seat of \(I\) is settled in the auxiliary extension.
+If \(f_i\) are the resulting functions, then
+\(\sum_{i\in I} f_i(r_i)=9\).
+\end{proposition}
+\begin{proof}
+For a settled seat put \(P_j=Q_j=f_j\). Otherwise use
+Lemma~\ref{lem:loss} and set \(Q_j=2\).
+Put \(c_j=1\) if \(j<h\) and \(c_h=0\). Summing
+Lemma~\ref{lem:ineq} over \(i<h\) gives
+\[
+       \sum_{j\in I}\big[c_jQ_j(r_j)+(17-c_j)P_j(r_j)\big]
+                         \ge17\cdot9 .
+\]
+These are tests in the sense of Section~\ref{sec:law}, with
+the tables chosen in the restricted extensions. Each term has
+fair integral \(17/2\) for a settled seat. For an unsettled
+seat the integral is at most
+\[
+             2c_j+(17-c_j)\tfrac38\le8<17/2 .
+\]
+Thus the sum of the centered tests is nonnegative everywhere
+and strictly positive if a seat is unsettled.
+Lemma~\ref{lem:exact} gives equality, proving both assertions.
+\end{proof}
+
+\section{Bringing back the two remaining seats}\label{sec:lasttwo}
+
+Use the first \(s=17\) actor labels, denoted by \(T\). Call the
+remaining seats \(X,Y\), and let \(\mathbf 0,\mathbf 1\) be the
+two constant stacks. We first use only those stacks at both
+remaining seats.
+
+\checkpt{Two functions on the same boundary}
+Assign the eighteenth actor to \(X\) and make \(Y\) the helper
+wearing \(\mathbf 0\) or \(\mathbf 1\). The score function at
+\(X\) settles by Proposition~\ref{prop:stable}. The boundary
+determining this fact uses just the labels \(T\) and all their
+proper faces. By regular subgrid restriction, in \(\BA(T)\)
+itself we have a settled function \(f_X\) counting the hits
+of \(X\) across the two helper orientations. In particular
+a finite condition in this boundary suffices to determine the
+function in every full-face lift. Reversing \(X,Y\) gives \(f_Y\)
+on exactly the same boundary. The view at the extra seat is
+unchanged if we substitute a constant stack for its own input.
+
+Put
+\[
+            C_Z=\tfrac14\big(f_Z(\mathbf 0)+f_Z(\mathbf 1)\big)
+                        \qquad (Z=X,Y).
+\]
+These are the two mean scores over the four deals with constant
+stacks at \(X,Y\). For \(j\in T\), let \(A_j\) count that seat's
+mean score on the same four deals as a function of its own stack.
+It is a test read in \(\BA(T-j)\) using at most eight bits, with
+fair integral \(1/4\). We have in \(\BA(T)\)
+\begin{equation}\label{eq:two}
+       \sum_{j\in T} A_j(r_j)+C_X+C_Y\ \ge\ 5.
+\end{equation}
+Indeed take one finite condition containing both settling witnesses,
+the decisions on the seventeen proper faces and their evaluation
+bits. Lift it in \(P_T\) by Lemma~\ref{lem:priority-lift} and
+average the forced guarantee. This only uses a finite part of the
+boundary generic.
+
+\checkpt{First pass}
+Run the construction of Section~\ref{sec:law} with \(K\) masks
+for each of the seventeen actors and unrestricted initialization.
+On every cell decide the terms of \eqref{eq:two} and the two full
+tables \(f_X,f_Y\). In particular
+\[
+       \E_{\rm grid}\sum_{j\in T} A_j(r_j)\le17/4+136/K.
+\]
+
+\checkpt{A prescribed input for the eighteenth actor}
+Take the union \(J\) of all positions used by the decided
+\(f_X,f_Y\) tables. This is a finite set. Extend the grid by
+adding the eighteenth actor with two slots. On \(J\) prescribe
+the Cohen bits of the first to be zero and of the second to be
+one. Subgrid extension with independent outside bits permits these
+prescriptions. The old cells and their probabilities are retained.
+The tables are unchanged since they are read on the old boundary.
+
+Apply Proposition~\ref{prop:stable} in each extended cell for each
+of the two assignments of the eighteenth actor to a seat
+\(Z\in\{X,Y\}\), with the other seat as helper. The sum of all
+eighteen scores across the two helper orientations is exactly nine.
+In a second pass decide the other seventeen terms for both slots
+and both seat assignments. They are tests taking values in
+\([0,2]\), using at most four positions on their own stacks, with
+fair integral \(1/2\). Only the seventeen original actors need
+masks. Keep the two extra slots in place, processing both at each
+tuple of the old masks. Averaging the identity over the two slots
+and using \eqref{eq:mask} gives
+\[
+       \left|9-2\E_{\rm grid}C_Z-17/2\right|\le136/K
+                     \qquad(Z=X,Y).
+\]
+The factor two occurs because the average of \(f_Z\) on the two
+prescribed slots is \(2C_Z\). The first pass decisions and
+probabilities persist throughout the second pass. In particular
+\(\E_{\rm grid}C_Z\le1/4+68/K\) for each of the two seats.
+
+Averaging \eqref{eq:two} now gives
+\[
+              5\ \le\ 17/4+136/K+2(1/4+68/K)
+                         =19/4+272/K .
+\]
+Take \(K>1088\). This contradiction proves that nineteen players
+cannot guarantee five successful players.
+

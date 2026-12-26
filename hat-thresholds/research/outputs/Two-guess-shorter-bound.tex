@@ -1,0 +1,1511 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Two guesses and an excess of three players},pdfsubject={A relative consistency argument for binary stacks on the natural numbers}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Two guesses and an excess of three players}
+\fancyhead[R]{\small\sffamily\color{quiet}Working note\quad 19 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\Good}{\mathsf{Good}}
+\newcommand{\Win}{\mathsf{Win}}
+\newcommand{\img}{\mathbin{''}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\score}{\operatorname{score}}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\coll}{\mathsf C}
+\newcommand{\ot}[2]{\vec{#1}_{-#2}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Cp}{\mathcal C}
+\newcommand{\om}{\omega}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\htop}{\mathsf{H}}
+\newcommand{\LP}{\mathsf L}
+\newcommand{\XP}{\mathsf E}
+\newcommand{\Masks}{\mathcal A}
+\newcommand{\BA}{\mathbb B}
+\newcommand{\Coh}{\mathbb C}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Ht}{\{0,1\}^{\omega}}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\lev}{\operatorname{lev}}
+\newcommand{\cyl}{\operatorname{cyl}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\begin{document}
+
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH NOTE\hfill 19 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Two guesses and an excess of three players\par}
+\vspace{6pt}
+\noindent{\large\color{quiet}Adjacent thresholds for countable binary stacks\par}
+\medskip
+
+\noindent Each of \(n\) players wears a stack \(x_i\in\Ht\) of binary hats.
+Seeing every stack except their own, each player picks two distinct
+positions of their own stack and predicts their bits. All announcements
+are simultaneous. A player scores one point if both predictions are
+correct. Strategies may be arbitrary functions. Let \(M(2,w)\) be the
+least \(n\) for which the team can guarantee at least \(w\) points
+on every deal. The stack length is \(\omega\) throughout.
+
+\begin{theorem}\label{thm:main}
+ZFC proves that there is a ccc forcing extension in which
+\[
+            M(2,t)=
+  \begin{cases}
+  4t & 1\le t\le 2,\\
+  2t+3 & t\ge454 .
+  \end{cases}
+\]
+In the same extension there exists an integer \(2\le w\le453\)
+with
+\[
+        \boxed{\quad M(2,w)=2w+4,\qquad M(2,w+1)=2w+5 .\quad}
+\]
+\end{theorem}
+
+\checkpt{How the two bounds give adjacency}
+A team of four can guarantee a point by using the first two bits
+of each stack. Assign the four possible bitwise sums modulo two
+to the four seats. Each player predicts the unique word making the
+sum equal their assigned word. Disjoint teams give \(M(2,w)\le4w\).
+Conversely, freezing one stack and deleting that player costs at
+most one point, so \(M(2,t)\ge M(2,t-1)+1\) for \(t\ge2\).
+
+Set \(D(t)=M(2,t)-2t\). Each step lowers \(D\) by at most one.
+The bounds in the theorem give \(D(2)=4\) and \(D(454)=3\).
+At the first \(t>2\) with \(D(t)\le3\) we therefore have
+\(D(t-1)=4\) and \(D(t)=3\). Take \(w=t-1\). This specifies
+the witness by a minimum. The argument leaves its numerical value
+undetermined.
+
+\checkpt{Plan of the proof}
+Section~\ref{sec:priority-iteration} builds a forcing that assigns
+columns to sets of five stacks and gives the amalgamation
+facts needed to test arbitrary strategies. Section~\ref{sec:law}
+uses a finite averaging argument on copies of the coordinates.
+Sections~\ref{sec:menus} and~\ref{sec:lasttwo} rule out a guarantee
+of two points by seven players. An exhaustive finite calculation in
+Section~\ref{sec:scorecalc} bounds the variation among possible
+score functions. Appendix~\ref{sec:code} includes the verification code. Section~\ref{sec:upper} uses the column
+assignment directly to give the large team strategy.
+Section~\ref{sec:general} shows that the first adjacency can be
+delayed beyond any fixed finite target.
+\newpage
+
+\section{A priority assignment on named stacks}
+\label{sec:priority-iteration}
+
+Here \(s=5\), \(h=s+1=6\) and \(b=64\). In the ground model
+take \(\lambda=\beth_{h-1}^+\), where
+\(\beth_0=\aleph_0\) and \(\beth_{i+1}=2^{\beth_i}\).
+We use a finite-support iteration \(P_\alpha\), \(\alpha\le\lambda\).
+
+\subsection{Vertices and tables}
+
+In \(V[G_\alpha]\) choose a nonprincipal ultrafilter \(U_\alpha\)
+on \(\omega\) extending the earlier ultrafilters. This is possible
+since any finite list of their members occurs together at one
+earlier stage. Make the choice by a name. Normalize a stack by
+adding its ultrafilter limit bit modulo two to each bit.
+The zero set of the result belongs to the ultrafilter, and
+normalization of any earlier stack is unchanged.
+
+Use as vertices the ground-model symbols
+\[
+     v=(\beta,\tau),\qquad
+     \tau\text{ a nice } P_\beta\text{-name for a binary stack}.
+\]
+A vertex has rank \(\beta\) and is available from stage \(\beta\)
+onwards. Its value \(z_v\) is the normalization of the stack
+named by \(\tau\) using \(U_\beta\). Distinct symbols remain
+distinct vertices even when their values agree. We use nice
+names on the dense presentation with decided finite data
+described below. At each stage all earlier orders and their
+dense presentations have already been defined.
+
+The stage forcing at \(\alpha<\lambda\) is the product of one
+Cohen real \(r_\alpha\) and a table forcing. A table has a finite
+set \(Z\) of available vertices. For every \(D\in[Z]^s\) of
+maximum rank \(\alpha\) it assigns a rational priority and a
+\(b\)-element set of columns \(\Phi_D\subset\omega\). Order
+these edges by priority, breaking ties by a fixed ground-model
+order of the symbols. For every \(V\subseteq Z\) of size at
+least \(s\) and maximum rank \(\alpha\), require that its
+greatest edge \(D\) of maximum rank \(\alpha\) satisfy
+\[
+                z_v\restriction\Phi_D=0\qquad(v\in V\setminus D).
+\]
+An extension enlarges \(Z\) and preserves all existing entries.
+Retain isolated vertices as part of the table.
+
+To add finitely many vertices assign all new edges higher
+priorities than the old ones, using common zero columns of
+the enlarged finite set. There are infinitely many by the
+ultrafilter property. Every new profile to be checked has an
+edge containing a new vertex and a vertex of maximum rank.
+For the countable chain condition take an uncountable delta
+system of finite vertex sets and thin to agreement on the root.
+When merging two tables, each profile meeting both petals
+contains a new edge through both petals and a vertex of maximum
+rank, since \(s\ge3\). Again assign high priorities and common
+zero columns. This gives compatibility. The iteration is ccc
+by the finite-support iteration theorem.
+
+A dense presentation has decided finite Cohen words, vertex
+sets and entries at all stages of its finite support. Here a
+word may specify any finite set of positions. The earlier part
+must force the table to be legal. Density follows by induction,
+strengthening the preceding condition to decide the data at
+the last stage and then using density at the preceding cut.
+Use the same convention at limits, since supports are finite.
+As \(\lambda^{\aleph_0}=\lambda\), each dense order and its
+set of nice names for stacks have size at most \(\lambda\) by
+induction. For this cardinal equality, every countable sequence
+is bounded in \(\lambda\), and
+\((\beth_{h-1})^{\aleph_0}=\beth_{h-1}\).
+In the final extension \(2^{\aleph_0}=\lambda\), by the
+\(\lambda\) Cohen reals and the bound on names. Under ground-model
+GCH this is \(\aleph_6\).
+
+Each final stack has a nice name at some cut below \(\lambda\),
+since countably many finite supports are bounded. Order all
+\(s\)-edges first by maximum rank, then by their stage order.
+The greatest edge of every finite profile of at least \(s\)
+vertices has the displayed zero property, by the dense
+requirements to include its vertices at its maximum rank.
+
+\subsection{Countable supports and two cuts}\label{sec:priority-cuts}
+
+Work in the ground model with two disjoint sorts of symbols,
+the stage ordinals and the vertices. The support of a decided
+condition records all stages used and all vertex symbols there.
+For each vertex of rank \(\beta\) and each position fix a
+countable maximal antichain of decided conditions in \(P_\beta\)
+reading that bit of \(z_v\). A set of symbols is \emph{closed}
+if with any vertex it contains its rank and the supports of
+all its chosen antichains. Countable sets have countable
+closures by iterating this operation countably many times.
+Intersections preserve closure.
+
+Suppose \(p_*\) is a decided condition forcing that a proposed
+strategy works for a given finite number of seats and target.
+For each seat and each visible tuple of Cohen stacks and
+constant stacks \(\mathbf 0,\mathbf 1\), fix once and for all
+a countable maximal antichain below \(p_*\) of decided
+conditions reading that announcement. Such antichains exist
+by ccc and the countable range of announcements. For every
+increasing \((h-1)\)-tuple \(v\) of labels below \(\lambda\),
+take a countable closed set \(N_v\) containing the labels,
+the support of \(p_*\), and the supports of all these
+antichains using only labels from \(v\). Fix enumerations
+\(e_v\colon\omega\to N_v\), allowing repetitions.
+
+First thin the labels to an increasing sequence of length
+\(\lambda\) with
+\[
+     \sup(N_v\cap\lambda)<\xi
+     \quad\text{whenever \(\xi\) is in the sequence and
+     \(v\) uses earlier sequence labels.}
+\]
+This recursion works by regularity. For an increasing \(h\)-tuple
+\(u\) in the sequence write \(u-j\) for deletion of entry \(j\).
+Use the first applicable color in the following list, choosing
+one witness deterministically where needed.
+\begin{enumerate}
+\item If \(u_j\in N_{u-j}\) for some \(j\), record \(j\) and
+a position \(p\) with \(e_{u-j}(p)=u_j\).
+\item If there is a stage ordinal
+\[
+       \gamma\in\bigcap_{j<h}N_{u-j},\qquad
+       u_1\le\gamma\le\sup(N_{u-h}\cap\lambda),
+\]
+record positions \(p_j\) for \(j<h\) with
+\(e_{u-j}(p_j)=\gamma\).
+\item Otherwise use one good color.
+\end{enumerate}
+Only countably many colors occur. By the
+\href{https://homepages.math.uic.edu/~marker/inf4.pdf\#page=2}{Erd\H{o}s--Rado theorem}
+\(\beth_{h-1}^+\longrightarrow(\aleph_1)^h_{\aleph_0}\),
+there is an uncountable homogeneous set. The first color type
+is impossible, since one can vary label \(j\) alone and the
+omitted list stays fixed. For the second type fix the last
+label, with two successive disjoint blocks of \(h-1\) labels
+before it in the homogeneous set. Move from the first block
+to the second, changing one label at a time from right to
+left. The common value \(\gamma\) stays fixed at each change
+by the entry of the enumeration omitting the changed label.
+Yet it is at most the supremum for the first block and at
+least the minimum of the second, contradicting the thinning.
+
+Choose a good tuple \(a=(\alpha_1,\ldots,\alpha_h)\).
+Set \(H=\{1,\ldots,h\}\), \(N_j=N_{a-j}\), and
+\[
+ M_J=\bigcap_{j\notin J}N_j\quad(J\subseteq H),\qquad
+ \delta_0=\alpha_1,\qquad \delta_1=\sup(N_h\cap\lambda)+1.
+\]
+Here \(M_H\) contains all symbols. Then
+\(\alpha_{h-1}<\delta_1\le\alpha_h\),
+\(M_J\cap M_K=M_{J\cap K}\) and
+\(\alpha_j\in M_J\) exactly for \(j\in J\). The two cuts satisfy
+\begin{equation}\label{eq:priority-cuts}
+       M_{H\setminus\{h\}}\cap\lambda\subseteq\delta_1,
+       \qquad M_{\{h\}}\cap\delta_1\subseteq\delta_0 .
+\end{equation}
+In particular the support of \(p_*\) uses only stages below
+\(\delta_0\). The fixed reading antichain for any view using
+labels in \(J\) has its support in \(M_J\), since it was
+included in each of the defining sets.
+
+
+
+\subsection{Which stages a set of labels can use}
+\label{sec:priority-orders}
+
+We enlarge the suborders in a controlled way. For \(\alpha<\lambda\)
+and \(J\subseteq H\), let
+\[
+ E_\alpha=
+ \begin{cases}
+ H&\alpha<\delta_0,\\
+ \{h\}&\delta_0\le\alpha<\delta_1,\\
+ \varnothing&\delta_1\le\alpha,
+ \end{cases}
+ \qquad d_\alpha(J)=J\cup E_\alpha .
+\]
+Let \(P[J]\) use the stages \(\alpha\in M_{d_\alpha(J)}\).
+At an active stage allow the Cohen factor and exactly those
+available vertex symbols in \(M_{d_\alpha(J)}\). Use the
+same rational priorities, columns and checks as before.
+In particular \(P[H]=P_\lambda\).
+
+\begin{lemma}\label{lem:orders}
+At every cut these orders are well-defined. For \(J\subseteq K\)
+the inclusion of \(P[J]\) into \(P[K]\) is regular. On decided
+conditions a reduction is given by retaining just the active
+stages, allowed vertices and their induced tables, keeping the
+Cohen words on the retained stages. Any stronger condition in
+the smaller order can be amalgamated with the original one.
+\end{lemma}
+\begin{proof}
+Induct on the cut, working with the dense decided conditions.
+Maintain also that a decided condition of the ambient order
+using only allowed symbols is a condition in the smaller order.
+At a stage \(\alpha\) all earlier readings needed for an
+allowed vertex are available. Indeed its chosen antichains
+use only symbols from \(M_{d_\alpha(J)}\) by closure, and
+\(d_\beta(J)\supseteq d_\alpha(J)\) for \(\beta<\alpha\).
+By induction these antichains are in the smaller preceding
+order and are maximal there by regular inclusion. Their bits
+agree in the two extensions. A finite list of allowed vertices
+has infinitely many common zero columns also in the smaller
+extension, since this statement about their actual bits is
+absolute in a further extension to the ambient generic.
+
+Restrict a decided condition through stage \(\alpha\). The
+earlier restriction forces legality of the retained table.
+Otherwise a contrary extension would lift by the preceding
+reduction, contradicting legality of the larger table, which
+checks every subprofile. This proves validity of restriction,
+including the assertion for conditions already using only
+allowed symbols. Conversely every smaller condition is legal
+in the larger order by the agreement on bits.
+
+Given a strengthening of the restriction, amalgamate earlier
+parts first. At the current stage merge the original table
+with the strengthened smaller one. A profile contained in
+neither table has a vertex new to the original table and one
+outside the smaller domain. These two and a maximum-rank
+vertex fit into a fresh \(s\)-edge. Assign all missing edges
+high priorities and common zero columns. One can strengthen
+the preceding part to decide these finite data. The Cohen
+words merge directly. If the stage is omitted simply keep
+the larger entry. This proves the reduction property.
+Restriction preserves order, so incompatible smaller conditions
+remain incompatible. The reductions give maximality of smaller
+maximal antichains in the larger order. At limits use a cut
+above the two finite supports in question. This proves the
+induction.
+\end{proof}
+
+\checkpt{Tags}
+The designated coordinate \(\alpha_j\) is active exactly for
+\(j\in J\). Below \(\delta_1\), removing \(h\) from \(J\)
+has no effect. From \(\delta_1\) on, no stage is active in
+\(P[H\setminus\{h\}]\) by \eqref{eq:priority-cuts}.
+At stage \(\alpha\) let \(S_\alpha\) be the least set of
+labels making that stage active. The \emph{tag} of a vertex
+there is the least \(J\) making the stage active and that
+symbol available. These least sets exist by intersection,
+since \(d_\alpha(J\cap K)=d_\alpha(J)\cap d_\alpha(K)\).
+The tag of a list is the union of its tags. All tags are
+empty below \(\delta_0\). At every stage from \(\delta_0\)
+onwards \(S_\alpha\) is nonempty by \eqref{eq:priority-cuts},
+and every tag there contains \(S_\alpha\). In particular
+a maximum-rank vertex can witness at least one label of
+any nonempty list tag.
+
+\checkpt{Finite records}
+For exact amalgamation allow a record to give the entry on
+an edge of tag \(T\) by a name over the preceding part of
+\(P[T]\). Its vertex set and Cohen word are still decided.
+The preceding condition must force the checks. Decided
+records remain dense by finite preparation. Restriction
+retains exactly the active stages, words at these stages
+and vertices and entries of tag contained in the smaller
+set of labels. It is a reduction also for records. Repeat
+the preceding induction, interpreting the retained entries
+over their indicated smaller orders. Every check or equality
+of retained data forced by the larger preceding part persists
+under restriction, since any contrary extension would lift.
+This gives order preservation as well. Restrictions compose.
+Identify records that force the same data, including isolated
+vertices, stage by stage. Names for entries will allow us
+to fill new edges without strengthening earlier coordinates.
+
+\subsection{Boundaries and finite grids}
+\label{sec:priority-grids}
+
+For \(T\subseteq H\) a boundary consists of one record on each
+proper subset of \(T\), agreeing under restriction. Only the
+following extension facts are needed.
+\begin{lemma}\label{lem:boundary}
+\begin{enumerate}
+\item If \(1\le|T|\le s-1\), let \(p\) be a record on \(T\) and
+let a boundary strengthen all its proper restrictions. Then
+\(p\) can be extended with exactly that boundary. Its Cohen
+entries at stages private to \(T\) may be left unchanged or
+extended as prescribed.
+\item If \(|T|=s\), any boundary lifts to a record on \(T\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the second assertion start with the empty record. Amalgamate
+at the finitely many stages in increasing order. At a stage use
+the union of the incoming tables and the old one. The vertex symbols
+are fixed. A symbol shared by two boundary records is
+retained in their intersection, where they agree. A symbol
+of the old record allowed on a boundary face is retained in
+the restriction to that face. These same facts give agreement
+of shared entries over the preceding amalgamation.
+In particular a profile with tag properly contained in \(T\)
+already has all its vertices and the required assignments on
+the boundary at its tag.
+
+For a profile of tag \(T\), an old profile is already valid.
+Otherwise take a vertex of maximum rank and use it as witness
+for one label of \(T\), since its tag is nonempty. Adjoin
+one vertex witnessing each remaining label. In the first
+assertion include a new vertex if needed. We have used at most
+\(|T|+1\le s\) places in the first assertion, and at most
+\(|T|=s\) places in the second. Complete to an \(s\)-edge
+in the profile. It contains a maximum-rank vertex and has tag
+\(T\), so has no boundary assignment. In the first assertion it
+is also new to the old table.
+
+Give all unassigned edges priorities higher than all previous
+ones and columns simultaneously zero on the entire finite
+vertex set. These edges have tag \(T\). The assignments can
+be names over the previous part of \(P[T]\), by taking the first
+available columns and a rational above the finitely many earlier
+priorities. Thus no further decisions are made on earlier
+coordinates. Each new check succeeds. The Cohen factor only
+requires the given words, which agree by restriction. This
+gives the required record with the boundary unchanged.
+\end{proof}
+
+For \(I\subseteq H\) define \(\BA(I)\) to be the order of coherent
+systems of records on the subsets of \(I\) of size at most
+\(s-1\), ordered by coordinatewise extension. Thus
+\(\BA(I)=P[I]\) in the record presentation for \(|I|\le s-1\).
+For \(|I|=s\) it is the boundary order. We only use the finite
+lift of Lemma~\ref{lem:boundary} in this case.
+
+A grid gives each actor \(i\in I\) a nonempty finite set of
+slots. A face chooses one slot at each actor in a subset
+\(T\subseteq I\), \(|T|\le s-1\). Put a record from \(P[T]\)
+on each such face with agreement on all restrictions. This
+defines the grid order directly. Slots are formal copies, so
+a face always uses the same poset as any other face with the
+same actors. A cell chooses one slot at each actor and its
+order is \(\BA(I)\). A subgrid may discard actors or slots.
+
+\begin{lemma}\label{lem:grid}
+Restriction to a subgrid is a projection. Any strengthening on
+the subgrid can be lifted while leaving the designated Cohen
+words on outside slots unchanged or extending them arbitrarily
+as prescribed. A slot can be duplicated, copying the records on
+all faces using it.
+\end{lemma}
+\begin{proof}
+Keep the prescribed records on the subgrid and extend the others
+in increasing order of face size using Lemma~\ref{lem:boundary}(1).
+At singleton faces use the requested words, since coordinate
+\(\alpha_i\) is private to actor \(i\) there. At larger faces
+these words are inherited. This proves the extension assertion
+with exact restriction. Duplicating a slot copies a coherent
+system because a face never contains two slots of the same actor.
+\end{proof}
+
+In particular a grid generic restricts to subgrid generics and
+the generic on a subgrid together with the designated Cohen words
+of the outside slots is generic for the corresponding product.
+The latter follows by projecting also to those words, with the
+same extension assertion. Finite records in the sequel can all
+be taken below the common initial condition.
+
+\subsection{Amalgamating the decisions of all but one actor}
+\label{sec:priority-lift}
+
+\begin{lemma}\label{lem:priority-lift}
+Write \(A_j=H\setminus\{j\}\). Fix \(i<h\). For \(j\ne i\)
+choose records \(q_j\) on \(A_j\) successively, with \(q_h\)
+last. Each later record is to extend the restrictions of the
+earlier records on the intersections. Then the \(q_j\)'s have a
+common extension in the full iteration.
+\end{lemma}
+\begin{proof}
+Below \(\delta_1\) the last record \(q_h\) extends all the
+others there, since restriction of \(A_j\) to \(A_j\cap A_h\)
+keeps every stage and every vertex below that cut. At and
+above \(\delta_1\) the record \(q_h\) has no stages. Hence
+there are at most \(s-1\) tables at any of the remaining
+stages. Their entries agree on common vertices by the
+intersection rule for the symbols and their tags. A profile contained in no one table has a
+vertex missing from each. Use one such witness per table
+and adjoin a maximum-rank vertex. These fit into a fresh
+\(s\)-edge. Assign all missing edges high priorities and
+common zero columns in the ambient order. The Cohen words
+are compatible by their restrictions. This completes the
+successive stage amalgamation.
+\end{proof}
+
+\section{A finite averaging argument on the auxiliary forcing}
+\label{sec:law}
+
+Let \(I\) be a fixed finite set of actors. Write \(\BA(I)\) for the
+auxiliary forcing using all faces of size at most \(s-1\) on \(I\).
+Each actor has one designated Cohen stack \(r_i\). We work below a
+fixed condition on the common coordinates. Write \(I-i\) for
+\(I\setminus\{i\}\). A \emph{test at \(i\)} is a name in
+\(\BA(I-i)\) for a real-valued function \(f_i\) on \(\Ht\), bounded
+by a fixed constant \(C\) and depending on at most \(k\) bits.
+For this usage the functions have a fixed finite set of possible values.
+They are coded by their finite tables. Write \(\overline f_i\) for the
+integral of that table under fair product measure.
+Thus
+\[
+                     f_i(r_i)-\overline f_i
+\]
+is a centered score at the actor. There is no measurability assumption
+on the original strategy.
+
+\begin{lemma}[Exact equality]\label{lem:exact}
+If the auxiliary forcing forces
+\[
+                    \sum_{i\in I}(f_i(r_i)-\overline f_i)\ge0 ,
+\]
+then it forces equality.
+\end{lemma}
+
+We spell out the averaging construction, including a form in which
+some information can be fixed before the tests are specified. We
+use the projection, copying and amalgamation properties of the
+auxiliary forcing proved above. In a finite grid a cell chooses
+one slot for each actor. Its restriction is a copy of \(\BA(I)\).
+Conditions and names on one cell are transported by the identical
+record orders. A name from \(\BA(I-i)\) has exactly the same transport
+on any two cells differing only at \(i\).
+
+\checkpt{Preparing the grid}
+For each actor take \(K\) mask values, initially equally likely.
+If \(p\) is a prescribed condition, in addition take all assignments
+of independent fair bits at the finitely many positions that \(p\)
+specifies on each designated stack. Start with one slot for each
+mask and such bit assignment. The slots at each actor matching \(p\)
+give a subgrid of probability
+\[
+                            \rho=2^{-m}>0 ,
+\]
+where \(m\) counts the specified bits on the designated stacks.
+On this subgrid impose the copied \(p\), and elsewhere impose the
+specified individual bit assignments. This is legal by the copying
+and projection properties. The unrestricted initialization uses
+the common condition alone and \(\rho=1\).
+
+\checkpt{Deciding names in a finite number of passes}
+A pass visits the \(K^{|I|}\) tuples of masks. At each tuple visit all
+current cells having those masks, extending in the cell to decide
+the required finite data there. When a designated position of an
+actor receives an assignment for the first time, freeze this position
+at all slots of that actor. At the mask currently visited one may
+use arbitrary fixed values, preserving the assignment just made.
+At every other mask split each slot into two equal copies and give
+the copies the two values. Previously decided data are copied.
+The grid restriction property allows the extension to be made
+without assigning any new bits on outside slots in advance of these
+splits. The same operation is used for each of the finitely many
+new positions.
+
+Thus each new position has at most one exceptional mask. For any
+other mask, it is sampled as a new independent fair bit.
+There are no new slots at the tuple being visited, so each visit
+and each pass terminates. Previously decided names retain their
+values in all descendants. Slot probabilities are always split
+equally. By induction the exceptional-mask assertion is a statement
+about each position separately, and, at any fixed mask, all of
+its nonexceptional positions have independent fair values. The bits
+at the initial fair positions are never exceptional.
+
+After the last pass, freeze any still unassigned positions used by
+the tests, splitting all slots fairly on these positions. The
+result is a finite product probability space on slots. Changing
+only the slot at \(i\) cannot change a test table from \(\BA(I-i)\).
+Conditionally on the other slots, the at most \(k\) positions used
+by this table therefore have independent fair bits except for at
+most \(k\) mask values of \(i\). In particular,
+\begin{equation}\label{eq:mask}
+       \left|\E_{\rm grid}\big(f_i(r_i)-\overline f_i\big)\right|
+                  \le 2Ck/K .
+\end{equation}
+For a test in \([0,C]\), the right hand side can be
+replaced by \(Ck/K\), since the error on each exceptional mask
+is at most \(C\).
+Everything decided on the grid is forced on the corresponding cell.
+The probability is used only for summing these finitely many
+decided inequalities.
+
+\begin{proof}[Proof of Lemma~\ref{lem:exact}]
+If a condition \(p\) forces the sum to exceed a rational
+\(\eta>0\), use the prescribed initialization for \(p\). Everywhere
+the sum is nonnegative, and on a set of cells of mass \(\rho\)
+it exceeds \(\eta\). By \eqref{eq:mask}, its mean has absolute
+value at most \(2|I|Ck/K\). Taking \(K\) sufficiently large gives
+a contradiction.
+\end{proof}
+
+\section{Six actors and one helper}\label{sec:menus}
+
+Put \(s=5\), \(h=6\), \(I=\{1,\ldots,h\}\). Suppose, toward
+a contradiction, that a condition of the full iteration forces
+a strategy on seven players to score at least two points.
+Use the supports of Section~\ref{sec:priority-cuts} for that
+condition and strategy. Abbreviate \(r_{\alpha_i}\) to \(r_i\). Work below the common condition. Use the \(h\) designated
+Cohen stacks \(r_i\) as the actors' inputs and the constant stack
+\(\mathbf 0\) or \(\mathbf 1\) at the remaining seat, called the
+helper. Permutations of the seat assignments are allowed. The
+helper's own announcement is the same in both orientations, and
+can score in at most one. The actors must therefore score at least
+three points in total across the two deals.
+
+For each \(i\), the pair of announcements at that seat has a name
+over \(P[I-i]\). Indeed both fixed reading antichains
+are supported there by construction, and stay maximal below
+the common condition by Lemma~\ref{lem:orders}. An ordered pair of announcements defines a function \(f\) on \(\Ht\) by
+counting its hits on a possible input \(x\) at the hidden seat.
+It is a sum of two indicators of two-bit cylinders, takes values in
+\(\{0,1,2\}\), and has fair integral \(1/2\). We identify
+announcements giving the same score function.
+
+\subsection{What can still be decided}
+
+Let \(G\) be generic for \(\BA(I)\), with one slot per actor. For
+\(b\in G\restriction(I-i)\), let \(\mathcal F_i(b)\) be the set of
+all score functions decided by conditions of \(P[I-i]\) extending
+the indicated tables of \(b\). This set is nonempty by
+Lemma~\ref{lem:boundary}(2). The sets decrease with strengthening
+and are drawn from a countable collection of functions.
+Use the two bounds
+\begin{equation}\label{eq:env}
+  L_i(x)=\sup_b\min_{f\in\mathcal F_i(b)} f(x),
+  \qquad
+  U_i(x)=\inf_b\max_{f\in\mathcal F_i(b)} f(x).
+\end{equation}
+Here and below \(b\) ranges over that restricted generic filter.
+Directedness gives \(L_i\le U_i\). At each \(x\) both bounds
+are attained and persist on further strengthening. Call a seat
+\emph{settled} if some \(\mathcal F_i(b)\) is a singleton. Being
+settled and the resulting function are read without the actor's own
+slot.
+
+\begin{lemma}\label{lem:ineq}
+In the auxiliary extension, for every \(i<h\),
+\[
+                       U_i(r_i)+\sum_{j\ne i}L_j(r_j)\ge3 .
+\]
+\end{lemma}
+
+\begin{proof}
+We give the details because the proper-face forcing on an
+\(s\)-element set need not embed regularly in its full face.
+The generic on the other slots together with the single Cohen
+stack \(r_j\) is generic for the product of those two orders,
+by the subgrid reduction with independent outside bits.
+In particular \(r_j\) is Cohen over that restricted extension.
+
+Fix a common \(b\in G\) attaining the needed bounds in
+\eqref{eq:env}. For the upper bound, the condition
+\[
+         \max_{f\in\mathcal F_i(b\restriction(I-i))} f(x)
+                                            \le U_i(r_i)
+\]
+defines a closed set in the smaller extension. It contains \(r_i\)
+and hence contains a neighborhood of \(r_i\), since its boundary
+is nowhere dense. Include this finite Cohen requirement in \(b\).
+
+For \(j\ne i\) we can get a condition \(q_j\in P[I-j]\)
+extending the proper-face restriction of \(b\), with all its
+proper-face projections in the restricted generic, and deciding
+a function \(f\) with \(f(r_j)=L_j(r_j)\). Here is the density
+argument. Fix a possible integer value \(l\). In the product
+of the restricted auxiliary order and the Cohen coordinate,
+seek a full-face condition lifting the current boundary and
+deciding \(f\), together with an extension of the Cohen word
+on which \(f=l\). Whenever this is possible, refine the pair
+by the finite proper projections of that condition and the
+extended word. Otherwise the pair already rules out any such
+witness. These alternatives are dense. For \(l=L_j(r_j)\),
+below the chosen \(b\) the second alternative cannot occur in
+the product generic, by the persistent minimum in \eqref{eq:env}.
+
+Take these decisions successively, with \(j=h\) last. After each
+decision strengthen the common auxiliary condition inside \(G\)
+to include the proper projections just obtained and the finitely
+many bits of \(r_j\) evaluating its score. By Lemma~\ref{lem:priority-lift} these decisions have a common
+extension in the actual iteration. Include the evaluation bits of
+\(r_h\) for the last decision in the amalgam as well. They agree
+with all the earlier Cohen entries, since those lie in the same
+restricted generic, and \(q_h\) has no entry on that coordinate. The omitted actor's face
+restricts to an extension of its original boundary, since every
+proper subset of \(I-i\) is contained in a chosen face.
+Its score is bounded by the indicated upper bound. The other
+scores are the prescribed minima, so the forced three points give
+the inequality.
+\end{proof}
+
+\subsection{A finite calculation for sums of two cylinders}
+\label{sec:scorecalc}
+
+For functions on the fair cube let \(f\wedge g\) denote pointwise
+minimum and write \(\bar f\) for the mean. Call any sum of two
+two-bit cylinder indicators a score function. The two cylinders
+may coincide. Neither ordering the two cylinders nor changing the
+order of their bits affects the function.
+
+\begin{lemma}\label{lem:finite}
+For any set \(\mathcal F\) of at least two distinct score functions,
+there are functions \(P,Q\) with values in \(\{0,1,2\}\), jointly
+depending on at most sixteen positions, such that
+\[
+ \min_{f\in\mathcal F} f\le P,\qquad
+ \max_{f\in\mathcal F} f\le Q,\qquad
+ \bar P\le 3/8,\qquad 4\bar P+\bar Q<5/2 .
+\]
+\end{lemma}
+\begin{proof}
+Choose \(f,g\in\mathcal F\) minimizing \(r=\overline{f\wedge g}\).
+The possible means are finite in number since a pair uses at most
+eight bits. Also \(r\le3/8\). In fact \(f-g\) is a nonzero
+multilinear polynomial of degree at most two. After fixing all
+variables outside a nonzero monomial of highest degree, its
+coefficient persists. So \(f,g\) differ on at least one quarter
+of the cube, and
+\[
+              r=\tfrac12-\tfrac12\E|f-g|\le3/8 .
+\]
+If \(2+4r<5/2\), take \(P=f\wedge g\) and \(Q=2\).
+
+Otherwise choose \(h\in\mathcal F\) minimizing
+\(t=\overline{f\wedge g\wedge h}\). This minimum also exists
+by finite width. Put \(P=f\wedge g\wedge h\). On the coordinates
+of \(f,g\), define \(Q\) to be the maximum possible value of a
+score function \(k\), maximizing also over the values of its new
+coordinates, subject to
+\[
+  \overline{f\wedge k}\ge r,\qquad
+  \overline{g\wedge k}\ge r,\qquad
+  \overline{f\wedge g\wedge k}\ge t .
+\]
+Every member of \(\mathcal F\) satisfies these constraints. Write
+\(q=\bar Q\). We are done if \(q+4t<5/2\).
+
+In the remaining cases put \(c=(5/2-q)/4\). If some
+\(k\in\mathcal F\) has \(\overline{P\wedge k}<c\), replace \(P\)
+by \(P\wedge k\) and keep \(Q\). Otherwise replace \(Q\) by
+\(R\), the maximum possible value of any score function \(k\)
+subject only to \(\overline{P\wedge k}\ge c\), maximizing over
+the new bits for each fixed input on the coordinates of \(P\).
+Here we can keep all coordinates of \(f,g,h\) even if their
+minimum ignores some of them.
+
+The following is the exhaustive calculation for \(q+4t\ge5/2\).
+The last column maximizes over all the patterns in the row.
+\[
+\begin{array}{ccccc}
+r&t&q&c&\max(4t+\bar R)\\ \hline
+1/4&3/16&7/4&3/16&17/8\\
+1/4&1/8&2&1/8&2\\
+7/32&19/128&31/16&9/64&29/16\\
+7/32&9/64&31/16&9/64&115/64
+\end{array}
+\]
+In each row the last entry is strictly below \(5/2\), as needed.
+
+For reproducibility, Appendix~\ref{sec:code} gives the complete
+enumeration. Starting with any \(n\) named bits, a new score
+function uses at most four more. Introduce these in order of
+first appearance, complementing each so its first required value
+is zero. Sort the indices within each pair and then order the
+two pairs lexicographically. These conventions are compatible.
+Old indices precede all new ones. Order the pairs by their old
+indices first, treating a missing index as larger than any old
+index. In a tie put a shared new index first when both pairs
+are entirely new. The other new indices can be assigned in
+first-use order. The program tries both required values on any
+repeated bit, including a newly introduced one.
+
+The enumeration checks \(2\,179\) distinct-function pair patterns
+with this convention, allowing duplicates under symmetry. For
+each remaining pair after the first cutoff, group candidate
+functions by their triple mean. Taking cumulative maxima in
+decreasing order gives exactly \(Q\) at every attainable
+threshold. There are \(17\,851\) pair and threshold combinations
+and \(27\) requiring the last check, with \(1\,125\) triple
+patterns in those groups. The only arithmetic is counting and
+scaling by powers of two. This computation works even for
+infinite \(\mathcal F\), since all minima and all bounds used
+above depend on the indicated finite patterns.
+\end{proof}
+
+\subsection{Why every score function settles}
+
+\begin{lemma}\label{lem:loss}
+For an unsettled seat \(i\), the restricted extension admits
+functions \(P_i,Q_i\) with the same width, range and mean bounds
+as in Lemma~\ref{lem:finite}, satisfying
+\[
+                    L_i(r_i)\le P_i(r_i),\qquad
+                    U_i(r_i)\le Q_i(r_i).
+\]
+\end{lemma}
+\begin{proof}
+In the extension on the other actors, apply the finite lemma to
+each \(\mathcal F_i(b)\), obtaining \(P_b,Q_b\). Take an
+ultrafilter on the directed set of these \(b\)'s containing
+every tail. On a large set fix the number of positions and the
+two truth tables. Each of the at most sixteen positions is either
+fixed at a single integer on a large set or avoids each prescribed
+finite set on a large set. Keep fixed positions and use distinct
+formal variables for the moving ones. For each table separately
+minimize over those formal variables, giving \(P_i,Q_i\).
+Their means can only decrease.
+
+For each \(b\) the set
+\[
+               \{x:\ \forall d\le b,\ P_d(x)>P_i(x)\}
+\]
+with \(d\) in the restricted generic filter is closed and nowhere
+dense. In any cylinder, first specify the fixed positions. Take
+a later table with the chosen pattern and moving positions
+outside those already specified. Assign the moving positions
+to attain the minimum. This proves the claim, and the same proof
+applies to \(Q\). The stack \(r_i\) is Cohen over this extension.
+Thus for every \(b\) some stronger \(d\) has
+\(P_d(r_i)\le P_i(r_i)\). Since
+\(\min\mathcal F_i(b)\le\min\mathcal F_i(d)\le P_d\), this
+bounds \(L_i\). Likewise \(U_i\le Q_d\) for every \(d\),
+giving its bound as well.
+\end{proof}
+
+\begin{proposition}\label{prop:stable}
+Every seat of \(I\) is settled in the auxiliary extension.
+If \(f_i\) are the resulting functions, then
+\(\sum_{i\in I} f_i(r_i)=3\).
+\end{proposition}
+\begin{proof}
+For a settled seat take \(P_j=Q_j=f_j\). Otherwise use
+Lemma~\ref{lem:loss}. Set \(c_j=1\) for \(j<h\) and \(c_h=0\).
+Summing Lemma~\ref{lem:ineq} over \(i<h\) gives
+\[
+          \sum_{j\in I}[c_jQ_j(r_j)+(5-c_j)P_j(r_j)]\ge5\cdot3 .
+\]
+These are tests in the sense of Section~\ref{sec:law}, chosen in
+the restricted extensions. A settled seat contributes fair mean
+\(5/2\). An unsettled seat contributes strictly less, using either
+\(4\overline P_j+\overline Q_j<5/2\) or \(5\overline P_j\le15/8\).
+Thus the sum of the centered tests is nonnegative everywhere
+and strictly positive if a seat is unsettled. Lemma~\ref{lem:exact}
+gives equality, proving both assertions.
+\end{proof}
+
+\section{Bringing back the two remaining seats}\label{sec:lasttwo}
+
+Use the first \(s=5\) actor labels, denoted by \(T\). Call the
+remaining seats \(X,Y\), and let \(\mathbf 0,\mathbf 1\) be the
+two constant stacks. We first use only those stacks at both
+remaining seats.
+
+\checkpt{Two functions on the same boundary}
+Assign the sixth actor to \(X\) and make \(Y\) the helper
+wearing \(\mathbf 0\) or \(\mathbf 1\). The score function at
+\(X\) settles by Proposition~\ref{prop:stable}. The boundary
+determining this fact uses just the labels \(T\) and all their
+proper faces. By regular subgrid restriction, in \(\BA(T)\)
+itself we have a settled function \(f_X\) counting the hits
+of \(X\) across the two helper orientations. In particular
+a finite condition in this boundary suffices to determine the
+function in every full-face lift. Reversing \(X,Y\) gives \(f_Y\)
+on exactly the same boundary. The view at the extra seat is
+unchanged if we substitute a constant stack for its own input.
+
+Put
+\[
+            C_Z=\tfrac14\big(f_Z(\mathbf 0)+f_Z(\mathbf 1)\big)
+                        \qquad (Z=X,Y).
+\]
+These are the two mean scores over the four deals with constant
+stacks at \(X,Y\). For \(j\in T\), let \(A_j\) count that seat's
+mean score on the same four deals as a function of its own stack.
+It is a test read in \(\BA(T-j)\) using at most eight bits, with
+fair integral \(1/4\). We have in \(\BA(T)\)
+\begin{equation}\label{eq:two}
+       \sum_{j\in T} A_j(r_j)+C_X+C_Y\ \ge\ 2.
+\end{equation}
+Indeed take one finite condition containing both settling witnesses,
+the decisions on the five proper faces and their evaluation
+bits. Lift it in \(P[T]\) by Lemma~\ref{lem:boundary}(2) and
+average the forced guarantee. This only uses a finite part of the
+boundary generic.
+
+\checkpt{First pass}
+Run the construction of Section~\ref{sec:law} with \(K\) masks
+for each of the five actors and unrestricted initialization.
+On every cell decide the terms of \eqref{eq:two} and the two full
+tables \(f_X,f_Y\). In particular
+\[
+       \E_{\rm grid}\sum_{j\in T} A_j(r_j)\le5/4+40/K.
+\]
+
+\checkpt{A prescribed input for the sixth actor}
+Take the union \(J\) of all positions used by the decided
+\(f_X,f_Y\) tables. This is a finite set. Extend the grid by
+adding the sixth actor with two slots. On \(J\) prescribe
+the Cohen bits of the first to be zero and of the second to be
+one. Subgrid extension with independent outside bits permits these
+prescriptions. The old cells and their probabilities are retained.
+The tables are unchanged since they are read on the old boundary.
+
+Apply Proposition~\ref{prop:stable} in each extended cell for each
+of the two assignments of the sixth actor to a seat
+\(Z\in\{X,Y\}\), with the other seat as helper. The sum of all
+six scores across the two helper orientations is exactly three.
+In a second pass decide the other five terms for both slots
+and both seat assignments. They are tests taking values in
+\([0,2]\), using at most four positions on their own stacks, with
+fair integral \(1/2\). Only the five original actors need
+masks. Keep the two extra slots in place, processing both at each
+tuple of the old masks. Averaging the identity over the two slots
+and using \eqref{eq:mask} gives
+\[
+       \left|3-2\E_{\rm grid}C_Z-5/2\right|\le40/K
+                     \qquad(Z=X,Y).
+\]
+The factor two occurs because the average of \(f_Z\) on the two
+prescribed slots is \(2C_Z\). The first pass decisions and
+probabilities persist throughout the second pass. In particular
+\(\E_{\rm grid}C_Z\le1/4+20/K\) for each of the two seats.
+
+Averaging \eqref{eq:two} now gives
+\[
+              2\ \le\ 5/4+40/K+2(1/4+20/K)
+                         =7/4+80/K .
+\]
+Take \(K>320\). This contradiction proves that seven players
+cannot guarantee two successful players. If three players could guarantee one point, adding a team of four would give seven players guaranteeing two. Hence \(M(2,1)=4\) as well.
+
+\subsection{A lower bound for all larger targets}
+
+A team of size \(n\ge5\) guaranteeing \(t\) points must satisfy
+\[
+                  t\le\frac{5}4+\frac{n-5}2,
+                  \qquad n\ge 2t+3 .
+\]
+Indeed, apply the selection to such a proposed strategy. Play
+the five designated stacks on \(T\) and average over
+independent choices of \(\mathbf 0,\mathbf 1\) at all other
+seats. Each other seat contributes at most \(1/2\), by pairing
+orientations of its own stack. The five mean scores are
+tests read on their proper faces, each with fair integral \(1/4\)
+and finite width bounded in terms of \(n\). Their sum is at
+least \(t-(n-5)/2\) on the boundary by the same finite lifting
+argument as for \eqref{eq:two}. A strict excess above \(5/4\)
+would contradict Lemma~\ref{lem:exact}. The integer bound on
+\(n\) follows. This applies to all \(t\ge2\) since \(M(2,2)=8\).
+
+\section{A team of 911 for 454 points}\label{sec:upper}
+
+We use five separate calculations, one for each seat on the
+greatest edge of the priority assignment. In each calculation
+a transfer moves a point along an edge of the ten-dimensional
+cube. The cut bounds below allow the transfers to be made even
+when some of the players have incomplete information.
+
+\subsection{Getting one common seat on the two greatest edges}
+
+Write \(x_j=z_j+\alpha_j\), where \(\alpha_j\) is the limit
+bit in the union ultrafilter and \(z_j\) is normalized.
+For a normalized stack \(z\) let \(\rho(z)\) be the first cut
+at which a nice name evaluates to \(z\). Define
+\[
+           \beta_j=\omega\cdot\rho(z_j)+j<\lambda,\qquad
+           y_j=(\beta_j,\tau_j),
+\]
+using the first nice \(P_{\beta_j}\)-name for \(z_j\) in a
+fixed ordering. Such a name exists by lifting to the later
+cut. This is a rule in the final extension, using the evaluated
+sets of names at the cuts. The vertex value is \(z_j\), and
+the ranks are distinct even for repeated stacks. Each symbol
+depends only on the normalized stack and seat index.
+
+Apply the priority rule to the vertices \(y_j\). Let \(D\)
+be the greatest five-element edge of the full profile. We identify
+edges with their seats when convenient. Call the seats outside
+\(D\) survivors. Deleting a survivor preserves \(D\). All survivors
+can therefore find \(D\) in their own view, and their normalized
+stacks \(z_j\) vanish on \(\Phi_D\).
+
+List the members of \(D\) as \(j_1,\ldots,j_5\), taking the
+unique highest-rank vertex of the profile first, then the rest
+in seat order. Write \(D_i\) for the greatest edge after omitting
+\(j_i\). A survivor estimates \(D_i\) by omitting \(j_i\) as well
+as itself. The estimate is exact unless the survivor belongs to
+\(J_i=D_i\setminus D\). The highest-rank vertex belongs to every
+greatest edge as long as it is present. Hence
+\[
+                       |J_1|\le5,\qquad |J_i|\le4\quad(i>1).
+\]
+
+\subsection{Masks and predictions}
+
+Let \(G=\mathbb F_2^{10}\) and let \(P(u)\) be the sum of the
+ten bits modulo two. Give each of the ten standard unit vectors
+to \(91\) seats and give one further seat the first unit vector.
+These public vectors \(v_j\) define a mask
+\[
+               u=\sum_j\alpha_jv_j,\qquad P(u)=\sum_j\alpha_j .
+\]
+Player \(j\) knows its pair of possible masks \(\{u,u+v_j\}\).
+Every player uses the greatest edge of its own view as \(D\)
+and treats itself as a survivor.
+
+For each vector take its first \(86\) survivors in seat order.
+There are enough since \(91-5=86\). Call these the base seats.
+Give the base seats for the first five directions bit
+\(\epsilon_j=0\), and the other base seats bit \(\epsilon_j=1\).
+There are \(911-5-860=46\) extra survivors. Give the first
+\(23\) bit zero and the rest bit one.
+
+On two columns from the edge it finds, each player initially
+predicts \(\epsilon_j+\sum_{k\ne j}\alpha_k\) on both. A survivor
+scores precisely when \(P(u)=\epsilon_j\). Thus \(453\) survivors
+initially score at every mask. On a particular pair of masks,
+flipping both guesses transfers one survivor point from the
+endpoint of parity \(\epsilon_j\) to the other endpoint.
+We next assign possible transfers, then the column pairs,
+then the decision of which transfers to make.
+
+\subsection{A graph for each of the five calculations}
+
+We use a simple partition fact. The \(512\) masks of one parity
+can be grouped in any prescribed sizes at most six summing to
+\(512\), with mutual Hamming distances at least four within
+each group. Minimize the number of within-group distance-two
+pairs. If one remains, choose an endpoint \(x\). There are
+\(45\) masks at distance two from \(x\). Exclude its group and
+the groups meeting these neighbors. Also exclude the neighbors
+of the other members of its group. At most
+\(6+45\cdot6+5\cdot45=501\) masks are excluded. Swapping \(x\)
+with any remaining mask reduces the count, a contradiction.
+Use fixed orders for all such choices.
+
+\checkpt{Base arcs}
+For each direction \(v\) and its base bit \(p\), partition the
+masks of parity \(p\) into \(86\) groups, \(85\) of size six
+and one of size two, as above. Assign one group to each base
+seat of that vector. In calculation \(i\) the seat has one
+possible transfer, or arc, for every \(x\) in its group,
+\[
+                      x+d_i\longrightarrow x+d_i+v .
+\]
+Use \(d_i=e_1+e_i\) for \(1\le i\le5\), including \(d_1=0\).
+The sources at a seat are distinct across calculations since
+the nonzero differences of the translations have weight two.
+All sources have the same parity, so the mask pairs are also
+distinct. In each calculation the base graph orients every
+edge of the cube, with five arcs entering and five leaving
+each vertex.
+
+\checkpt{Extra arcs}
+Partition \(G\) into \(S_1,\ldots,S_5\), with \(100\) masks of
+each parity in \(S_1\) and \(103\) of each parity in every
+other set. Within each parity take groups of size at most six
+at mutual distances at least four, using the partition fact
+on all \(512=100+4\cdot103\) masks at once. Use \(17\) groups
+for the first set and \(18\) for each other set. Put
+\(h_i=\mathbf 1_{S_i}\), so that \(\sum_i h_i=1\).
+
+In calculation \(i\), assign each group in \(S_i\) of parity
+\(p\) to a different extra seat \(j\) of bit \(1-p\). Its arcs
+are \(x+v_j\longrightarrow x\) for its assigned targets \(x\).
+At this seat the pairs are distinct across calculations by
+disjointness of the target sets. Parallel arcs at different
+seats are kept distinct.
+
+Each survivor has at most six arcs per calculation, with at most
+thirty distinct pairs in all. Within one calculation the endpoint
+sets of any two arcs of the same seat are at distance at least
+three. Indeed their sources, or their targets, are at distance
+at least four and their common direction is a single unit vector.
+All assignments so far depend only on the ordered seats of \(D\)
+and public data.
+
+\subsection{Contribution from the five omitted seats}
+
+At each seat choose \(482\) of the \(512\) mask pairs not used
+for possible transfers. Use a fixed order. On these pairs assign
+all pairs of the first \(31\) columns once, then all pairs of
+the first six columns once more, then two further repetitions.
+This uses \(\binom{31}2+\binom62+2=482\) entries. On every
+other mask pair use any two distinct columns of the edge.
+
+Fix all normalized stacks. Seat \(j_i\) actually uses \(D_i\).
+Compute its bit and column rule from \(D_i\), including which
+pairs are selected, treating it as a survivor of that calculation.
+Let \(b_i(u)=1\) if its pair is selected and both its normalized
+bits on the assigned columns equal \(\epsilon_{j_i}+P(u)\).
+Otherwise set \(b_i(u)=0\). This lower bound on the point of
+\(j_i\) is unaffected by transfers. A survivor outside \(J_i\)
+can compute the whole table \(b_i\), since it knows \(D_i\)
+and sees \(z_{j_i}\).
+
+At most \(15\cdot16+3^2+2=251\) list entries have unequal
+bits, since a bipartition of \(k\) columns separates at most
+\(\lfloor k^2/4\rfloor\) pairs. Each equal pair yields a point
+at one endpoint. Hence, writing \(H_i=h_i-b_i\),
+\[
+ \sum_{u\in G}b_i(u)\ge231,\qquad
+ \sum_{u\in G}H_i(u)\le
+ \begin{cases}-31&i=1,\\-25&i>1.\end{cases}
+\]
+It suffices to supply a net gain of \(H_i(u)\) or more in each
+calculation.
+
+\subsection{Why enough points can be transferred}
+
+Fix \(i\). Delete the arcs assigned to \(J_i\) and reserve one
+unit at the source of each deleted arc. A player in \(J_i\)
+might flip both guesses on that arc. Let \(E(u)\) be the number
+of units reserved at \(u\). For a set \(U\subseteq G\) let
+\(a(U)\) count all arcs entering \(U\) from outside, and let
+\(l(U)\) count deleted arcs with at least one endpoint in \(U\).
+It is enough to prove
+\begin{equation}\label{eq:cut}
+                   a(U)\ge H_i(U)+l(U),
+              \qquad H_i(U)=\sum_{u\in U} H_i(u).
+\end{equation}
+Indeed a deleted arc touching \(U\) either removes an incoming
+arc or creates one reservation inside \(U\), exactly once.
+Thus the remaining incoming capacity will cover
+\(\sum_{u\in U}(H_i(u)+E(u))\).
+
+Put \(q=|U|\). We may assume \(U\) is connected in the cube,
+since every arc joins neighbors. At most \(30\) arcs are
+deleted for \(i=1\) and at most \(24\) for \(i>1\). Consequently
+\[
+ H_i(U)+l(U)\le\min\{q+30,\ 230,\ 1024-q\}.
+\]
+The middle bound uses \(200+30=206+24\). The last uses the
+total bound on \(H_i\) and \(H_i\ge-1\).
+
+The number of internal cube edges of a \(q\)-element set is
+at most \(\frac12q\log_2 q\). For completeness, split the cube
+by a coordinate into sets of sizes \(a,b\) with \(a+b=q\).
+There are at most \(\min(a,b)\) crossing edges between them.
+The induction follows from
+\[
+  \tfrac12 a\log_2 a+\tfrac12 b\log_2 b+\min(a,b)
+                   \le \tfrac12q\log_2 q
+\]
+with \(0\log_2 0=0\), by concavity of binary entropy above the
+chords joining \(0,1/2,1\) on its domain. Every vertex has
+five incoming base arcs, so
+\[
+             a(U)\ge \tfrac q2\log_2(1024/q).
+\]
+For \(15\le q\le200\) the right side is at least \(q+30\)
+by concavity and the endpoint values. For \(200\le q\le512\)
+it is at least \(230\). The base graph has equal indegrees
+and outdegrees, so the same estimate applies to the complement.
+For \(q\ge512\) it gives at least \(230\) if the complement
+has size at least \(200\), and at least \(1024-q\) otherwise.
+The full set is immediate.
+
+For \(q=1\) there are at least \(5+h_i(u)\) incoming arcs and
+each deleted seat has at most one arc at \(u\). For
+\(2\le q\le14\) let \(r\) be the largest number of arcs of one
+deleted seat touching \(U\), taking zero if there are none.
+Select one endpoint in \(U\) per such arc for that seat. These
+\(r\) vertices have mutual distances at least three. Their
+closed neighborhoods within \(U\) are disjoint and each has
+at least two vertices by connectedness. Thus \(2r\le q\) and
+\(l(U)\le5r\).
+
+If \(r\le2q/5\), the required bound is at most \(3q\), which
+the cube estimate supplies. Otherwise \(q-r\le8\). The selected
+vertices are independent and their degrees within \(U\) sum
+to at most \(q-r\) by the disjoint neighborhoods. The remaining
+vertices span at most \(\frac32(q-r)\) edges. Thus \(U\)
+spans at most \(\frac52(q-r)\le\frac32 q\) edges. Its incoming
+base count is at least \(\frac72q\ge q+5r\), proving
+\eqref{eq:cut} in all cases.
+
+\subsection{Making the decisions}
+
+Some subset of the remaining arcs has incoming minus outgoing
+count at least \(H_i(u)+E(u)\) at every vertex \(u\).
+Indeed, give each arc capacity one. For \(r(u)=H_i(u)+E(u)\)
+add arcs from a new source to the negative-demand vertices of
+capacities \(-r(u)\) and from positive-demand vertices to a new
+sink of capacities \(r(u)\). Equation~\eqref{eq:cut}, after
+the deletions, gives exactly the cut conditions for saturating
+all arcs to the sink. Take an integral maximum flow.
+
+Choose the first such subset in a fixed order. Each survivor uses
+its estimate of \(D_i\) to make this choice, flipping on each
+of its assigned pairs of masks whose arc is chosen. Survivors
+outside \(J_i\) know the correct \(D_i\), so all chosen transfers
+occur. Any additional transfers can only help at their destinations
+and take at most the reserved units at their sources. The net
+gain is therefore at least \(H_i\) everywhere. The five calculations
+use distinct pairs of masks at each seat, so the gains add.
+The final score is at least
+\[
+                 453+\sum_i(H_i(u)+b_i(u))
+                    =453+\sum_i h_i(u)=454.
+\]
+
+For each additional target point add two seats in any of the
+ten directions. Keep \(86\) base seats per direction and split
+all remaining survivors evenly between the two bits. Use only
+the first \(23\) extra survivors of each bit for the extra arcs.
+All estimates persist and the initial survivor score goes up by
+one per pair. This proves \(M(2,t)\le2t+3\) for all \(t\ge454\),
+finishing Theorem~\ref{thm:main}.
+
+\section{Delaying the first adjacency}\label{sec:general}
+
+The size of the first target with adjacency can be made
+arbitrarily large, even though every stack is still countable.
+
+\begin{theorem}\label{thm:late}
+For each integer \(p\ge2\) there is a ccc extension with
+\[
+ M(2,t)=4t\quad(1\le t\le p),\qquad
+ M(2,t)=2t+2p-1\quad(t\ge w_*),
+\]
+where \(w_*<33(4p-3)^3\). In particular there is no adjacency
+at \(w<p\), and for some \(p\le w<w_*\) we have
+\[
+                M(2,w)=2w+2p,\qquad M(2,w+1)=2w+2p+1 .
+\]
+From a ground model of GCH the continuum here is \(\aleph_{4p-2}\).
+\end{theorem}
+
+\begin{proof}
+The case \(p=2\) is Theorem~\ref{thm:main}. Take \(p\ge3\) and
+set \(s=4p-3\), \(h=s+1\), \(r=p-1=(s-1)/4\).
+Let \(x\) be the least power of two at least \(4s\).
+Use the iteration of Section~\ref{sec:priority-iteration} with
+these \(s,h\), with \(b=x\) columns and length \(\beth_{h-1}^+\).
+The selection, finite records and grid arguments use only
+\(h=s+1\), \(s\ge3\) and the indicated partition relation.
+
+\checkpt{The lower bounds}
+Suppose \(4p-1\) players guarantee \(p\) points. With \(h\)
+actors and one helper the actors must make \(2p-1=h/2\)
+points across the two orientations. Lemma~\ref{lem:ineq}
+therefore has right side \(h/2\). Sum its \(s\) inequalities
+as in Proposition~\ref{prop:stable}. A settled seat contributes
+mean \(s/2\). For an unsettled seat the estimate is strict since
+\[
+ \bar Q+(s-1)\bar P<5/2+(s-5)/2=s/2,\qquad s\bar P<s/2.
+\]
+For \(s\ge17\) even the first pair in Lemma~\ref{lem:finite}
+with \(Q=2\) suffices, since \(2+(s-1)3/8<s/2\).
+Thus all seats settle and the sum is exactly \(h/2\).
+Use the two passes of Section~\ref{sec:lasttwo} with \(s\)
+original actors. Their first-pass contribution is at most
+\(s/4+8s/K\). For either remaining seat the second pass gives
+\[
+        |h/2-2\E_{\rm grid} C_Z-s/2|\le8s/K.
+\]
+Consequently \(p\le s/4+1/2+16s/K=p-1/4+16s/K\), impossible
+for \(K>64s\). The four-seat strategy, also used to pad any
+smaller target up to \(p\), gives \(M(2,t)=4t\) for \(t\le p\).
+The bound \(t\le s/4+(n-s)/2\) for \(n\ge s\) follows exactly
+as at the end of Section~\ref{sec:lasttwo}, so
+\(M(2,t)\ge2t+2p-1\) for \(t\ge p\).
+
+\checkpt{Parameters for the upper bound}
+Put
+\[
+ m=x^2=2^d,\qquad B=m/2,\qquad R=\lceil Br/s\rceil,\qquad
+ N=sm+s+2R,\qquad w_*=sm/2+R+r .
+\]
+Then \(N=2w_*+2p-1\), and \(x<8s\) gives
+\(w_*<32s^3+8s^2+1+s/4<33s^3\).
+Use \(G=\mathbb F_2^d\) with parity \(P\) the sum of its bits.
+Choose \(2s\) distinct odd vectors spanning \(G\) and summing to
+zero. Start with the \(d\) units and two vectors with disjoint
+supports of odd sizes \(3,d-3\) partitioning the coordinates.
+Here \(d\) is even, \(12\le d\le2s-6\), so the number of remaining
+places is even and at least four. Fill it in blocks of four or
+six. Use three or five different units and their sum, translated
+by a common even vector for each block. The sum of the block
+remains zero. At most \(12s\) translations cause a collision
+with earlier choices, whereas \(B\ge8s^2\).
+
+Use the same normalization, distinct ranks, greatest edge \(D\),
+estimates of \(D_i\), masks and initial guesses as in
+Section~\ref{sec:upper}. Here there are \(s\) calculations and
+\(|J_i|\le s\). Give each vector at least \(B+s\) seats,
+possible since \(2s(B+s)=sm+2s^2\le N\). Indeed
+\(2R\ge mr/s\ge4s(s-1)\). For each vector take \(B\) base
+survivors. Give \(s\) vectors base bit zero and the other
+\(s\) base bit one. Split the \(2R\) extra survivors evenly
+between the two bits. The initial survivor score is \(sm/2+R\)
+at every mask, leaving \(r\) points to find.
+
+\checkpt{One arc per seat per calculation}
+For a vector \(v\) with base bit \(a\), biject its base seats
+with all masks \(u\) of parity \(a\). Assign each the arc
+\(u+d_i\to u+d_i+v\) in calculation \(i\), using \(s\) distinct
+fixed even translations \(d_i\). The base graph has indegree
+and outdegree \(s\) and one orientation of every edge in the
+Cayley graph. Pairs are distinct at a seat.
+
+For each parity, index its masks from \(0\) to \(B-1\) and
+the extra seats of the opposite bit from \(0\) to \(R-1\).
+For \(0\le j<Br\), give the extra seat numbered
+\(\lfloor j/s\rfloor\) an arc targeting mask \(j\bmod B\) in
+calculation \(1+(j\bmod s)\), using that seat's own direction.
+Each seat gets at most one arc per calculation and distinct
+targets, since \(s<B\). For each mask its \(r\) occurrences
+are in distinct calculations since \(\gcd(B,s)=1\) and \(r<s\).
+Thus the target indicators \(h_i\) have sum \(r\) pointwise
+and each has total at most \(2R\).
+
+\checkpt{Columns and cuts}
+Each seat has at least \(B-s\) pairs free of arcs. Assign all
+\(\binom x2=B-x/2\) column pairs once on these free pairs.
+Ignore all other pairs when counting \(b_i\), as in
+Section~\ref{sec:upper}. The maximum cut on \(x\) columns
+has size \(x^2/4\), so
+\[
+          b_i(G)\ge m/4-x/2\ge2R+s .
+\]
+Indeed \(m/(4s)-x/2\ge s+2\) since \(x\ge4s\).
+For nonempty \(U\) with \(q=|U|\) the right side of
+\eqref{eq:cut} is at most \(\min(q+s,2R+s,m-q)\) since at most
+\(s\) arcs are deleted. A singleton has \(s+h_i(u)\) entering
+arcs, sufficient even with these deletions. For \(2\le q\le s+1\)
+the simple bipartite base graph has at most \(q^2/4\) internal
+edges, so its incoming count is at least \(sq-q^2/4\ge q+s\).
+
+For all \(q\) the base count is at least \(2q(1-q/m)\).
+Indeed the characters diagonalize the undirected adjacency
+operator. Each nonconstant character is negative on a nonempty
+even number of generators, by spanning and zero sum. Its
+eigenvalue is at most \(2s-4\). Applying the Laplacian to
+the centered indicator gives at least \(4q(1-q/m)\) crossing
+edges, exactly half entering by balance. The resulting bound
+is at least \(q+s\) from \(s+1\) to \(m/4\) by concavity and
+the endpoints. It is at least \(3m/8\ge2R+s\) from \(m/4\)
+to \(m/2\), and at least \(m-q\) thereafter. This verifies
+every cut. The integral flows and the same rule for errors
+give \(r\) additional points including the omitted seats.
+Additional pairs of players increase the initial score by one
+each as before. This proves the upper bounds. The first drop
+of \(M(2,t)-2t\) from \(2p\) to \(2p-1\) gives the claimed
+adjacency by the deletion argument.
+\end{proof}
+
+\clearpage
+\appendix
+\section{Verification of the finite calculation}\label{sec:code}
+This is the complete JavaScript check for Lemma~\ref{lem:finite}.
+It uses no external packages. The tables for the two positive
+levels store the conditional probabilities multiplied by sixteen.
+\begingroup
+\fontsize{8.1}{9.35}\selectfont
+\begin{verbatim}
+// Run with node Check-two-guess-scores.js. No packages are required.
+// Every mean is a dyadic rational. All integer numerators here fit in 32 bits.
+'use strict';
+
+const assert = (ok, msg) => { if (!ok) throw Error(msg); };
+const sum = a => a.reduce((s,x) => s+x, 0);
+const mean = a => sum(a)/a.length;
+const meet = (a,b) => a.map((x,i) => Math.min(x,b[i]));
+function includeMax(a,b) {
+    for (let i=0; i<a.length; ++i) a[i]=Math.max(a[i],b[i]);
+}
+
+// Indices 0,...,n-1 are already named. Each new index is introduced
+// at first use, with its literal normalized to 0 by a bit flip.
+// Sort the two indices of each cylinder and then sort their index pairs.
+// This loses no pattern. All old indices precede the new ones. Put the
+// pair with lexicographically earlier old indices first, breaking a
+// prefix tie by putting the pair with more old indices first. Order
+// new indices by first appearance, using a shared new index first
+// when the two pairs have the same old indices.
+const cache = new Map();
+function patterns(n) {
+    if (cache.has(n)) return cache.get(n);
+    const result = [], N=1<<n;
+    function visit(ids, bits, m) {
+        const i=ids.length;
+        if (i<4) {
+            for (let j=0; j<=m; ++j) {
+                if (i%2 && j<=ids[i-1]) continue;
+                if (i===2 && j<ids[0]) continue;
+                if (i===3 && ids[2]===ids[0] && j<ids[1]) continue;
+                for (let b=0; b<=(j<m ? 1 : 0); ++b)
+                    visit([...ids,j], [...bits,b], Math.max(m,j+1));
+            }
+            return;
+        }
+        const [a,b,c,d]=ids, [u,v,w,z]=bits;
+        const table=new Uint8Array(1<<m);
+        const one=new Uint8Array(N), two=new Uint8Array(N), high=new Uint8Array(N);
+        const unit=16>>(m-n);
+        for (let x=0; x<table.length; ++x) {
+            const f = (((x>>a)&1)===u && ((x>>b)&1)===v);
+            const g = (((x>>c)&1)===w && ((x>>d)&1)===z);
+            const value=Number(f)+Number(g), y=x%N;
+            table[x]=value;
+            if (value>=1) one[y]+=unit;
+            if (value===2) two[y]+=unit;
+            high[y]=Math.max(high[y],value);
+        }
+        assert(mean(table)===0.5,'score mean');
+        result.push({m,table,one,two,high});
+    }
+    visit([],[],n);
+    cache.set(n,result);
+    return result;
+}
+
+// one and two store sixteen times the conditional probability of
+// reaching each level, given the old bits. high is the maximum
+// over the new bits. Repeat a table across additional coordinates.
+const expand = (a,m) => Uint8Array.from({length:1<<m},(_,i)=>a[i%a.length]);
+\end{verbatim}
+\clearpage
+\begin{verbatim}
+function overlap(p,h) {
+    let s=0;
+    for (let i=0; i<p.length; ++i) {
+        if (p[i]>=1) s+=h.one[i];
+        if (p[i]===2) s+=h.two[i];
+    }
+    return s/(16*p.length);
+}
+
+let pairs=0, thresholds=0, exceptions=0, triples=0;
+const worst=new Map(), checked=new Map();
+for (const f of patterns(0)) for (const g of patterns(f.m)) {
+    const F=expand(f.table,g.m), G=g.table, L=meet(F,G), r=mean(L);
+    if (r===0.5) continue;  // f and g are identical
+    ++pairs;
+    assert(r<=3/8,'distinct pair loss');
+    if (2+4*r<5/2) continue;
+    const groups=new Map();
+    for (const h of patterns(g.m)) {
+        if (overlap(F,h)<r || overlap(G,h)<r) continue;
+        const t=overlap(L,h);
+        if (!groups.has(t)) groups.set(t,[]);
+        groups.get(t).push(h);
+    }
+    // In descending order Q includes all groups at or above t.
+    const Q=new Uint8Array(L.length);
+    for (const t of [...groups.keys()].sort((a,b)=>b-a)) {
+        ++thresholds;
+        for (const h of groups.get(t)) includeMax(Q,h.high);
+        const q=mean(Q);
+        if (q+4*t<5/2) continue;
+        ++exceptions;
+        const cutoff=(5/2-q)/4;
+        for (const h of groups.get(t)) {
+            ++triples;
+            const P=meet(expand(L,h.m),h.table);
+            assert(mean(P)===t,'triple minimum');
+            const key=cutoff+'|'+P.join('');
+            if (!checked.has(key)) {
+                const R=new Uint8Array(P.length);
+                for (const k of patterns(h.m))
+                    if (overlap(P,k)>=cutoff) includeMax(R,k.high);
+                checked.set(key,mean(R));
+            }
+            const bound=checked.get(key)+4*t;
+            assert(bound<5/2,'second envelope');
+            const row=[r,t,q,cutoff].join('  ');
+            worst.set(row,Math.max(worst.get(row)||0,bound));
+        }
+    }
+}
+console.log({pairs,thresholds,exceptions,triples});
+console.log('r  t  q  cutoff  largest second bound');
+for (const [row,bound] of worst) console.log(row,' ',bound);
+console.log('All checks passed.');
+\end{verbatim}
+\endgroup
+\end{document}
+

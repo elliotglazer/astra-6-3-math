@@ -1,0 +1,235 @@
+% Requires amsmath, amssymb and a theorem environment.
+\section{A sparse change for discarded actors without private labels}
+\label{sec:b0-sparse}
+
+We use the greedy matching in the public order. The graph records
+the tags of size at most two and the bits of all present labels.
+Write $B_i$ for the discarded actors with $i$ private labels,
+$b_i=|B_i|$ and $b=\sum_i b_i$. The survivors are $F$ and $S$,
+with zero and one private label respectively. Write $h$ for the
+number of missing labels and $c$ for the number of repeated
+labels outside the covered set $W$. Assume that the number $N$ of
+actors and the number of labels are at most $2d$.
+
+All actors without a private label see the full support of the
+graph, with its actual masks. They can therefore use one common
+operation centered on this support. Every stack in the list is
+central in this operation. A nomination of the parity on the
+first column gives one credit for the correct parity and needs
+no grant. In particular, opposite nominations give exactly one
+credit between two such actors. We credit no other actors for
+this operation. Each actor uses the support it sees. Even when
+an actor has a private label, the visible stacks are central
+there.
+
+\paragraph{Stability under one blank.}
+Insert a blank in place of one tag. The two covered sets differ
+in at most two labels at every prefix. Indeed a subsequent
+edge selected in just one scan contains an endpoint of the old
+symmetric difference and cannot increase its size. Consequently
+$b$ changes by at most one. If $P$ is the set of private labels,
+the change of $P$ involves at most two labels. The number
+$b_2$ of private pairs changes by at most three, since only
+the deleted actor and the remaining unique carriers of its two
+labels can matter. Thus
+\[
+     b_0=b-|P\cap W|+b_2
+\]
+changes by at most eight. The same argument applies at any
+fixed prefix using the globally private labels and counting
+only private pairs within the prefix.
+
+\paragraph{Groups for the old rule.}
+We state the input needed for preserving the old credits. A
+view computes a group of at most $k$ actors containing itself,
+using only the graph with its own tag blanked. Here $k$ is
+fixed. The group may consist of just that actor. Suppose that
+on the graphs under consideration, apart from at most
+$C_1(c+1)$ exceptional $F$ actors, the $F$ actors are partitioned
+into even groups, with every member computing exactly its group.
+On each such group the old rule has at most half the group size
+in credited wins, for every deal. An additional fixed number
+of groups can be excepted after seeing the deal. It suffices
+that the exceptional set of size $C_1(c+1)$ be fixed by the
+graph or drawn from at most $d^{C_2}$ possibilities. The old
+rule need not have polynomially many individual score vectors.
+Use fixed nonnegative old credits of at most one per actor on
+each deal, giving zero credit to all $B_i$, and write $Y$ for
+their sum. We compare with these same credits on all unchanged
+actors. Thus the old parity calculations and grant tables
+continue to refer to the original list.
+
+\begin{theorem}\label{thm:b0-sparse}
+Fix $\eta>0$, $0<\nu<1$ and thresholds
+$T_j\ge\nu d/4$ for all possible apparent missing counts
+$j$. Put $l=b+2h$ and let $l_v$ be this statistic on
+blanking actor $v$. Fix an integer $C$. There is a
+deterministic change using the support operation, confined
+to lines with $l_v\le C-1$, with these properties.
+\begin{enumerate}
+\item At $l\le C-1$ with the group property, the
+credit in $F$ drops by at most $\eta c+O(1)$.
+\item At $l\le C-2$ with $b_0\ge T_h+8k$, at least
+$\nu d^{2/3}/16$ credits are earned at $B_0$.
+\item An actor seeing $j$ missing labels never changes
+if $b_0<T_j-8k$. The total number of changes is
+$O(d^{2/3})$ on any graph, without any group hypothesis.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At $v$ compute the group $J$ and the apparent missing count
+$j$ on blanking just $v$. Do nothing if $l_v>C-1$.
+With all of $J$ blanked, compute $\bar b_0$. If
+$\bar b_0<T_j$, retain the old action. Otherwise
+activate with probability $d^{-1/3}$ and use the support
+operation when active. The index for the randomness is
+\[
+        (J,j,\text{graph with all tags in }J\text{ blanked}),
+\]
+including visible label bits only on that last graph. At
+each index independently choose an activation and a uniform
+balanced pattern of parity nominations on $J$, independent
+of that activation. For odd groups use a uniform pattern with
+one of the two nearest half sizes chosen by a fair coin.
+In every case the marginal nomination at each actor is fair.
+All these choices will be fixed once for the whole finite rule.
+Every actor can compute its own index and its visible support.
+
+At a fixed graph, each index occurs at most $k$ times, since
+its group contains the acting seat. The apparent missing count
+is $h$ on $F$ and $B_0$, $h+1$ on $S$ and $B_1$, and $h+2$ on
+$B_2$. On every view,
+\[
+                          |\bar b_0-b_0|\le 8k .
+\]
+At $F$ one has $l_v=l$ and at $B_0$ one has $l_v\le l+1$
+by stability. Thus every $B_0$ seat is eligible in the
+range of assertion 2.
+On a nonexceptional $F$ group all members use the same
+index and threshold. Either they all retain their old
+credits, or the balanced pattern supplies exactly half
+the group size in new wins. In neither case is there a
+loss. For any of the specified exceptional sets the number
+of activated indices meeting the set is dominated by a
+binomial variable with at most $C_1(c+1)$ trials and
+success probability $d^{-1/3}$. For
+$u=\lceil(\eta c+L_0)/k\rceil$, the probability that at
+least $u$ such indices activate is at most
+\[
+      \left(\frac{e C_1(c+1)}{u d^{1/3}}\right)^u
+                             \le d^{-u/4}
+\]
+for all large $d$. This follows by summing over subsets of
+$u$ indices, and the estimate is trivial when there are too
+few indices. Thus we can charge at most $\eta c+L_0$
+exceptional actors, with failure probability smaller than any
+prescribed inverse polynomial by choosing $L_0$ large enough.
+This includes the union over the allowed exceptional sets.
+The fixed additional exceptions cost only a constant.
+
+In the gain range, at either value of the successful parity
+the activated $B_0$ actors have expected credit
+$b_0d^{-1/3}/2\ge\nu d^{2/3}/8$. The independent index
+contributions are between zero and $k$, with total variance
+at most $k$ times the mean. Bernstein's inequality therefore
+gives at least $\nu d^{2/3}/16$ wins except with probability
+$\exp(-\Omega_\nu(d^{2/3}))$. The total number of changes
+is at most $4d^{2/3}$ with the same type of tail,
+without any group hypothesis.
+Each graph uses at most $2d$ random indices. Each index
+extends to at most $d^{O(k)}$ graphs, by filling at most
+$k$ tags of size at most two and supplying any previously
+unseen bits. For each graph put the union of the preceding
+failures into one event, testing both successful parities.
+All events thus have polynomial dependency degree and all
+exponential tails beat any fixed inverse polynomial. Taking
+$L_0$ sufficiently large permits the symmetric local lemma
+to avoid all events at once. For fixed $k$ and $C_2$ the
+choice of $L_0$ is independent of $C_1,\eta,\nu$ and all
+thresholds. These affect only how large $d$ must be.
+For instance, with $k=8$, one exceptional set determined
+by the graph and no further exceptions, take $L_0=1024$.
+The dependency degree is $O(d^{17})$ since a group has
+at most eight blank tags with $O(d^2)$ possibilities
+each, including the bits. The exceptional tail in this
+case is at most $d^{-32}$.
+\end{proof}
+
+\paragraph{The ordinary rule supplies groups.}
+Here is an explicit variant of the ordinary inversion
+nomination. Sort the singleton seats in label order. For
+each repeated residual label take its first two occurrences
+as markers. Place the marker pairs next in label order,
+with each pair in seat order, then put all remaining seats
+in seat order. As usual nominate $v+I_{-v}$ modulo two for
+the one-based seat rank $v$ and inversion count of the
+visible sorted list. Deletion outside a marker pair simply
+deletes that position in the sorted list. Thus singleton
+parities alternate in label order, and the nonmarker $F$
+parities alternate in seat order. Within a marker pair
+the two visible lists agree up to replacing the surviving
+member in the same slot. On multiplicity two it is now a
+singleton, and on higher multiplicity the third occurrence
+is promoted to second marker. The pair has opposite
+nominations by the same cofactor identity. In particular
+both of the original aggregate balances hold.
+
+After inserting a blank, an actor computes the nonmarker
+$F$ list and pairs consecutive seats in it. Use a solo
+group for an unpaired last seat. Every true nonmarker
+$F$ actor gets the same list, and all these pairs give
+one old win each. Only the $2c$ markers and possibly
+one last seat require the sparse exceptional estimate.
+Every actor can apply this prescription, including a
+discarded actor who appears on its own view as the last
+unpaired seat. At a true survivor the greedy list is
+unchanged by blanking that survivor.
+
+\paragraph{Seven-packet and designated-table variants.}
+In the range of the seven packets an $F$ deletion outside
+the marker seats preserves the true missing set and the
+singleton list. One can form groups independently of gate
+openings. Check for the potential label in the missing set
+pointing to all its other members, using just the tournament.
+If the candidate is in one of the first four packets, group
+the full seat-ordered $F$ list into pairs starting at the
+parity prescribed by its side. For a candidate in a last
+packet, use groups of four starting at rank one. Without
+a candidate use consecutive pairs. Use solo groups at the
+ends when needed. This prescription requires no sign
+information. Groups meeting residual markers or an
+incomplete end cost $O(c+1)$ seats. On the remaining groups
+the ordinary nomination is balanced, since the group is
+consecutive in the nonmarker list. If a packet exception
+actually applies, the moving marker in the packet argument
+gives opposite parities on each pair or two of each parity
+on each quartet, except across a fixed marker of that
+argument. There are only boundedly many such cuts. Thus the
+same group property applies in either case.
+
+To cover a designated table we can use the same grouping
+on every line, without testing any designation. Suppose
+the designated nomination favors a given parity on the
+first $\min(f,\lceil(f+J)/2\rceil)$ positions of the
+apparent $F$ list and takes the opposite parity thereafter,
+with fixed $J$ and $f$ the length of this list. Form
+complete pairs or quartets on the full seat-ordered $F$
+list by the preceding prescription, using ordinary pairs
+outside the packet range. Unite the first complete group
+with the last, the second with the penultimate and so on.
+Use solo groups at the leftover ends and in an unpaired
+central group. This gives $k=8$. The full list is exact
+outside doubletons. Apart from groups meeting residual
+markers, ends or one of the middle $J+O(1)$ positions,
+each union gives half its size in either designated
+parity. It still balances in the ordinary and packet
+cases outside the exceptions already described.
+The possible cuts at fixed markers can all be specified
+from the graph by testing the potential packet rule before
+opening any gate. Thus the exceptions lie in one set of
+size $O(c+1)$ determined by the graph. This version of
+the grouping needs no dependence on any table flag.
+
+
+

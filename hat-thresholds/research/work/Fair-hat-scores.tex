@@ -1,0 +1,259 @@
+\noindent Each of \(n\) players has a stack in \({}^K2\). They see every
+other stack and simultaneously name \(k\) distinct positions and the
+colors of those hats on their own stack. All functions of the visible
+stacks are allowed. Write \(s(S,x)\) for the number of entirely correct
+players under strategy \(S\) on deal \(x\). The fair score is \(n/2^k\).
+Throughout, \(n,k\) are positive integers and \(|K|\ge k\).
+\section{Turning a list into a deterministic team}
+
+Fix \(K\) and \(k\). Write \(B_k(K)\) for the assertion that some
+finite team has a deterministic strategy guaranteeing strictly more
+than its fair score at these parameters.
+
+\begin{proposition}\label{prop:list}
+Every list of \(r\) strategies on \(n\) players can be played by one
+deterministic team of \(rn\) players. Its minimum score is exactly
+\(\min_x\sum_{a=1}^r s(S_a,x)\). Consequently \(\neg B_k(K)\) is
+equivalent to the finite-list bound at \(k,K\) for all finite team sizes.
+\end{proposition}
+\begin{proof}
+Use groups of \(r\) players, indexed by \(i=1,\ldots,n\).
+On a physical deal \((z_{i,a})\), form the virtual stacks
+\[
+                      x_i=\bigoplus_{a=1}^{r} z_{i,a}.
+\]
+Member \(a\) of group \(i\) knows \(x_j\) for every \(j\ne i\).
+They run seat \(i\) of strategy \(S_a\) on those stacks. If the chosen
+positions are \(u\) and the predicted word is \(v\), they name \(u\)
+and predict
+\[
+                    v\ \oplus\!
+                    \bigoplus_{b\ne a}(z_{i,b}\circ u).
+\]
+This is legal and succeeds precisely when \(x_i\circ u=v\). Summing
+the success indicators gives the advertised sum on the same virtual
+deal. Every virtual deal occurs, by taking one slot to hold the virtual stack
+and setting the other slots to zero. The equivalence follows by comparing
+the sum with \(rn/2^k\) and using lists of length one in the converse.
+\end{proof}
+
+\begin{corollary}\label{cor:up}
+For \(k<\ell\le |K|\) finite, \(B_k(K)\) implies \(B_\ell(K)\).
+More precisely, any guarantee \(g\) at \(n,k\) is attainable at
+\(2^{\ell-k}n,\ell\).
+\end{corollary}
+\begin{proof}
+For each announcement add \(\ell-k\) fresh distinct positions in a
+fixed order. Use a list of all \(2^{\ell-k}\) possible completions of
+the predicted word, one completion per strategy. Each correct original
+announcement contributes exactly once to the sum over the list, and
+an incorrect one contributes zero. Apply Proposition~\ref{prop:list}.
+The new team's fair score is still \(n/2^k\).
+\end{proof}
+
+\checkpt{At fixed team size}
+The conversion uses more players. For example, given only a statement
+about four players, it cannot justify applying the same upper bound
+to a team of \(4r\).
+\newpage
+\section{Reducing an odd number of guesses by one}
+
+\begin{theorem}\label{thm:odd}
+Let \(k\ge3\) be odd. A strategy guaranteeing \(g\) successes at \(n,k\)
+gives one guaranteeing \(2n+2g\) at \((2^k+1)n,k-1\) on the same
+positions. In particular \(B_k(K)\) and \(B_{k-1}(K)\) are equivalent.
+\end{theorem}
+
+\begin{proof}
+Replace each virtual player by two groups. The first has
+\(2^{k-1}+1\) members and the second has \(2^{k-1}\).
+Write \(y\) for the XOR of the first group's stacks. Fix one position
+and write \(b\) for the XOR of the second group's bits there.
+The virtual stack is \(x=y\oplus b\), adding \(b\) at every position.
+Everyone in either group can compute every other virtual stack and
+hence their own virtual announcement \((u,v)\).
+
+Put \(w=y\circ u\), let \(H=\mathbf 1_{\{v,\bar v\}}(w)\), and write
+\(I=\mathbf 1_{\{v\}}(w\oplus b)\) for virtual success, with
+\(\bar v\) the complementary word.
+
+\checkpt{First group}
+Use a Hamilton cycle of the binary \(k\)-cube. Such cycles exist by the
+reflected Gray code, obtained recursively by listing one copy of a code
+in forward order with prefix zero and one in reverse order with prefix
+one. The two paths along the cycle between \(v\) and \(\bar v\) have
+odd length, since these words have opposite parity. Select alternating
+edges on each path starting and ending with a selected edge. Each
+endpoint is then incident to two selected edges and every other vertex
+to one. There are \(2^{k-1}+1\) selected edges.
+
+Give each member a different selected edge in a fixed order. Its endpoints
+agree on \(k-1\) positions. Predict their common word for \(w\) on those
+positions by XORing out the visible first-group teammates. The member
+succeeds exactly when \(w\) lies on the edge. The group scores \(1+H\).
+
+\checkpt{Second group}
+These players see \(w\). They target the XOR of their group's words
+on \(k-1\) fixed positions starting with the bit defining \(b\).
+When \(H=0\), assign all target words once. When \(H=1\), use twice
+each target whose first bit makes \(w\oplus b=v\).
+Again XOR out the visible teammates. Their score is \(1-H+2I\).
+
+Thus the combined score is \(2+2I\). Summing gives \(2n+2g\) as a
+guarantee. The new fair score equals \(2n+2n/2^k\), so strict improvement
+is preserved. Corollary~\ref{cor:up} gives the other direction.
+\end{proof}
+
+\checkpt{For three guesses}
+A four-player win gives a two-guess team of \(36\) guaranteeing
+\(10\) successes against a fair score of \(9\).
+\newpage
+\section{Two guesses suffice when the team size may vary}
+
+\begin{theorem}\label{thm:two}
+For every \(K\) and \(2\le k\le |K|\) finite, \(B_k(K)\) is
+equivalent to \(B_2(K)\). Thus if any finite team can beat the fair
+score for any finite number of guesses on \(K\), some finite team
+can do so guessing only two hats.
+\end{theorem}
+\begin{proof}
+Corollary~\ref{cor:up} gives the upward implication. Suppose that
+\(\neg B_2(K)\). Fix \(n,k\) and a positive integer \(d\).
+Use Proposition~\ref{prop:law} for \(nd\) players making at most two
+guesses. Divide them into \(n\) groups of \(d\), with stacks \(z_{i,a}\).
+For each group label every position by
+\[
+            c_i(t)=(z_{i,1}(t),\ldots,z_{i,d}(t))\in 2^d .
+\]
+Average also over independent uniform tables \(h_i:2^d\to2\), one
+per group. There are only finitely many table choices. The virtual
+stack in seat \(i\) is \(x_i(t)=h_i(c_i(t))\).
+
+Consider an arbitrary \(k\)-guess strategy on these \(n\) virtual
+stacks. Fix \(i\) and all tables other than \(h_i\).
+For two distinct requested positions \(t,u\) and any event \(C\)
+visible to member \(a\) of group \(i\), we have
+\[
+      P(C\cap\{z_{i,a}(t)=z_{i,a}(u)\})=\tfrac12 P(C).
+\]
+Indeed the request depends only on the other groups, and we sum
+the identities for \(00\) and \(11\) in Proposition~\ref{prop:law}. In particular
+the equalities for earlier members are visible to member \(a\).
+Iterating gives
+\[
+                        P(c_i(t)=c_i(u))=2^{-d}.
+\]
+Thus the probability of any repeated label among the requested positions
+is at most \(\binom{k}{2}2^{-d}\).
+
+Fixing all physical stacks and the other tables, the announcement is
+independent of the choice of \(h_i\). When its labels are distinct,
+averaging over \(h_i\) gives success probability exactly \(2^{-k}\).
+On a collision the probability is at most one. The mean total score
+is therefore at most
+\[
+                       n2^{-k}+n\binom{k}{2}2^{-d}.
+\]
+The minimum score over all virtual deals is bounded by this for every
+\(d\), hence by \(n2^{-k}\). Only finite sums and finite additivity
+were used. Finally, for one guess, average over the \(2^n\) choices
+of independently complementing each stack of a fixed deal. Pairing
+the two orientations of each player's own stack gives mean \(n/2\).
+\end{proof}
+\section{An explicit deterministic conversion}
+
+The label argument also gives an algorithm for turning a specific
+improvement into a two-guess strategy. Suppose an \(n\)-player
+\(k\)-guess strategy with \(k\ge2\) guarantees \(g>n2^{-k}\).
+Choose \(d\ge1\) with \(n\binom{k}{2}2^{-d}<g-n2^{-k}\) and set
+\[
+ L=2^{\max(k,d)},\qquad
+ R=2L\left[2^d+(2-2^{1-d})\binom{k}{2}\right].
+\]
+We give a strategy for \(nR\) players with guaranteed score at least
+\[
+        \frac{nR}{4}+L\left(g-\frac n{2^k}-n\binom{k}{2}2^{-d}\right).
+\]
+
+\checkpt{Representing a test}
+A group of \(2W\) players, \(W\) even, represents a stack by the XOR
+of its members' stacks. A test \(E\) asks that one bit equal a specified
+value or that two distinct bits be equal. Each test depends on two
+positions, using a dummy second position in the first case. Exactly
+two of the four words pass. For a group-visible switch \(A\in\{0,1\}\),
+the group can score its fair share plus
+\[
+                              WA(\mathbf1_E-1/2).
+\]
+When active, target each passing word \(W\) times. Otherwise target
+all four words equally often. XOR out the visible teammates as in
+Proposition~\ref{prop:list}. More generally the multiplier \(WA\)
+can be any visibly chosen even integer from zero to \(W\), by using
+only that many copies per passing word and balancing the rest.
+Throughout, group-visible means determined entirely outside the group.
+
+\checkpt{Encoding a virtual seat}
+Allocate one group of \(2L\) players to each of the \(2^d\) possible
+labels. A fixed bit of its represented stack supplies the table entry
+\(h(c)\) for that label. For each digit \(a=1,\ldots,d\), allocate
+\(\binom{k}{2}\) groups of \(2L2^{a-d}\) players, one per unordered pair
+of query indices. The XOR of all these groups' represented stacks at
+digit \(a\) gives the stack of label bits \(c_a(t)\).
+The virtual stack is \(x(t)=h(c(t))\).
+The group sizes sum to \(R\) since \(\sum_a2^{a-d}=2-2^{1-d}\).
+Every member sees all other virtual seats and can compute the original
+virtual announcement for their own seat.
+
+\checkpt{A detail about the XOR}
+When testing equality of two bits of the whole digit stack, the
+contributions from the other groups at that digit are visible. They
+may turn the test on the assigned group's two bits into an inequality.
+It still has two passing words, so the same implementation applies.
+
+\newpage
+\noindent\textbf{Deterministic conversion, continued.}
+
+\checkpt{Payment for repeated labels}
+For a pair of query indices, let \(E_a\) indicate equality of the two
+label bits at digit \(a\), and let \(P_a=\prod_{b\le a}E_b\) with
+\(P_0=1\). If \(C\) indicates equality of the two labels, then
+\[
+          C-2^{-d}=\sum_{a=1}^d 2^{a-d}P_{a-1}(E_a-1/2).
+\]
+This telescopes. The group assigned to this pair and digit \(a\)
+implements the corresponding summand multiplied by \(L\).
+It sees the prefix switch \(P_{a-1}\). Summed over all pairs, these
+groups score their fair share plus
+\[
+                       L\left(N-\binom{k}{2}2^{-d}\right),
+\]
+where \(N\) is the number of pairs with equal labels.
+
+\checkpt{Payment for the actual prediction}
+Let \(I\) indicate virtual success. On distinct labels, let \(F_j\)
+indicate that the table bit for query \(j\) is correct, and put
+\(Q_j=\prod_{\ell\le j}F_\ell\), with \(Q_0=1\). Then
+\[
+                I-2^{-k}=\sum_{j=1}^k 2^{j-k}Q_{j-1}(F_j-1/2).
+\]
+Assign the summand for query \(j\), multiplied by \(L\), to its table
+group. The multiplier \(L2^{j-k}Q_{j-1}\) is even and at most \(L\).
+The labels are all visible to every table group, and the prefix involves
+only other table groups since the labels are distinct. Unused groups
+take the balanced option. If there is a collision all table groups
+take the balanced option.
+
+\checkpt{Adding the scores}
+For each virtual seat the excess above fair score is
+\[
+ L\left(N-\binom{k}{2}2^{-d}
+             +\mathbf1_{\{N=0\}}(I-2^{-k})\right)
+ \ \ge\ L\left(I-2^{-k}-\binom{k}{2}2^{-d}\right).
+\]
+For \(N=0\) this is equality. For \(N>0\), use \(N\ge1\ge I-2^{-k}\).
+Summing over all seats proves the asserted guarantee.
+
+\checkpt{Size of the team}
+This explicit bound aims at generality. For three guesses the
+Gray-code construction of Theorem~\ref{thm:odd} uses only nine players
+per virtual seat.

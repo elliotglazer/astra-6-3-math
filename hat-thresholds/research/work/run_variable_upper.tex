@@ -1,0 +1,195 @@
+\section{Universal upper bounds for a run}
+
+For \(K\ge2\), consider
+\[
+       M_K(w+j)=n+j\qquad (0\le j\le r),\qquad w\ge1 .
+\]
+The following bounds are in ZFC:
+\[
+       r\le8(w+K)-2,\qquad
+       r\le6K-2\ \text{ if }w=1 .
+\]
+As \(K/w\to\infty\) the sharper bound
+\[
+       r\le 2(\ln 2)K+O\big(K/\log_2(K/w)\big)
+\]
+holds, and as \(w/K\to\infty\) one has
+\[
+       r\le 4w+O\big(\sqrt{w(K+\log w)}\big).
+\]
+In particular the isolated first-win construction has
+the right order of growth in \(K\), allowing the model to vary.
+
+\subsection{A finite exclusion test}
+
+Suppose the run has at least \(m-1\) steps, where \(m\ge2\).
+Pick an integer \(1\le h<m\). Put
+\[
+  P=n-1-h,\qquad Q=2^K,\qquad L=2^{m+h},\qquad
+  y=w-1,\qquad \delta=(m-h)/2,
+\]
+\[
+ b=\delta-y\ln(1+\delta/y),
+\]
+where \(b=\delta\) for \(y=0\).
+The run is impossible if both
+\begin{align}
+ b&\ge1+\ln(4hQ),\label{eq:upperfirst}\\
+ (h/w)^h&> PL\ln 2+h\ln Q+1.\label{eq:uppersecond}
+\end{align}
+In the second test one may replace \(P\) by \(Qw-1-h\).
+Indeed \(n\le Qw\) by disjoint teams using the usual XOR
+strategy on the first \(K\) positions. Complementation at
+the upper endpoint gives \(n+m-1\ge 2(w+m-1)\),
+so \(P\ge1\).
+
+\paragraph{Freezing and averaging.}
+Take a strategy on \(n+m-1\) players guaranteeing \(w+m-1\).
+Freeze \(m+h\) of these seats to constant stacks on every
+one of the \(L\) assignments of their constant bits.
+For every fixed deal on the other \(P\) seats, each frozen
+player scores in at most half the assignments by pairing
+orientations. Thus the list of \(L\) strategies on the
+\(P\) ordinary seats has total mean score at least
+\[
+             w+m-1-(m+h)/2=y+\delta .
+\]
+The aim is to use \(h\) additional players to obtain \(w\)
+points on \(P+h=n-1\), a contradiction.
+
+\paragraph{Choosing rows.}
+Let \(v\in[Q]^h\) be the vector of actual words on the
+first \(K\) positions of the additional players. For each
+\(v\) and each ordinary player, select a uniform list row
+independently. These selections will be fixed in advance.
+For each ordinary deal the hit profile is an array of
+\(PL\) bits recording who scores on each row. The additional
+players see this entire array. The ordinary players see
+\(v\) and can implement their selected rows, since each
+uses only the other ordinary stacks and the specified
+frozen bits.
+
+Fix a hit profile having mean at least \(y+\delta\).
+Call \(v\) bad if the ordinary score \(Z\) at \(v\) is
+at most \(y\). Under the random row selections, \(Z\)
+is a sum of independent indicators of total mean at least
+\(y+\delta\). For any \(\theta>0\),
+\[
+ \Pr(Z\le y)\le
+ \exp\big(\theta y-(1-e^{-\theta})(y+\delta)\big).
+\]
+Take \(e^{-\theta}=y/(y+\delta)\), or the limit at zero
+if \(y=0\), to obtain \(\Pr(Z\le y)\le e^{-b}\).
+Badness is independent over distinct vectors for the
+fixed profile.
+
+\paragraph{Covering failures.}
+We use the connected-set argument for selecting from lists,
+now requiring \(w\) incidences at each bad vector.
+Every coordinate line can be assigned to a single bad
+vector on it. The owner of the line can then guess the
+corresponding hidden word. Hall's condition, with \(w\)
+copies of each bad vector, asks for at least \(w|E|\)
+incident lines at every set \(E\) of bad vectors.
+Any violation contains a connected violation, since
+different components in the Hamming graph have disjoint
+incident line sets. If \(l=|E|\), the number of incident
+lines is at least \(h l^{1-1/h}\) by the projection
+inequality and AM--GM. Indeed apply the entropy chain rule
+to a uniform vector on \(E\) in increasing coordinate order.
+For each projection deleting one coordinate, the conditional
+entropy of each remaining coordinate is at least its
+conditional entropy given all preceding coordinates.
+Summing gives
+\(\sum_i\log|\operatorname{proj}_{-i}E|\ge(h-1)\log l\).
+Thus a violation must have \(l>(h/w)^h\).
+
+There are at most \(Q^h(4hQ)^{l-1}\) connected \(l\)-sets.
+Use a rooted plane spanning tree, encode its shape by the
+\(2l-2\) steps of a depth-first walk, then specify the
+root word and the neighbor choice for each edge.
+The probability of a violation for any of the at most
+\(2^{PL}\) profiles under consideration is at most
+\[
+  2^{PL} Q^h\sum_{l>(h/w)^h}(4hQ)^{l-1}e^{-bl}
+  \le
+  2^{PL}Q^h\,\frac{\exp(-(h/w)^h)}{1-e^{-1}}<1
+\]
+under \eqref{eq:upperfirst}--\eqref{eq:uppersecond}.
+Fix successful choices. At a bad vector the additional
+players supply at least \(w\) scores from the assignments
+of coordinate lines. At any other vector the ordinary
+players already suffice. Every assignment can be chosen
+by a fixed order using only the visible hit profile.
+This proves the test.
+
+\subsection{Numerical consequences}
+
+For \(w=1\) and \(K\ge5\), try \(m=6K,\ h=3K-2\).
+Then \(b=3K/2+1\) and
+\((3/2-\ln2)K\ge\ln(4(3K-2))\), by checking at \(5\)
+and comparing derivatives. Also
+\[
+       h\log_2 h\ge 10K-2 .
+\]
+Indeed \(13\log_2 13>48\) and \(3\log_2 13>10\).
+Since \(PL\le 2^{10K-2}\) and
+\(hK\ln2+1<(1-\ln2)2^{10K-2}\), both tests hold.
+For \(K<5\), the trivial \(r\le2^K-2\) suffices.
+
+For general \(w\), the elementary \(r\le(2^K-2)w\)
+suffices for \(K\le3\). For \(K\ge4\) take
+\(m=8(w+K)\), \(h=6w+\lceil5K/2\rceil\).
+One has \(\delta\ge w+11K/4-1/4\).
+Using the tangent to \(\ln(1+x)\) at \(x=3\),
+\[
+ b\ge\tfrac34\delta-(\ln4-\tfrac34)(w-1).
+\]
+It follows that \(b-1-\ln(4hQ)\) is at least
+\[
+     0.11w+1.36K-0.56-\ln(24w+10K+2)>0 .
+\]
+Indeed the expression increases with \(K\), and for \(K=4\)
+its minimum at \(w=1/0.11-42/24\) exceeds \(0.30\).
+For the second test use the tangent to \(x\log_2 x\)
+at \(x=9\), giving \(x\log_2 x>4.6x-13\) for \(x>0\).
+Thus
+\[
+    h\log_2(h/w)>4.6h-13w\ge m+h+K+0.6w .
+\]
+Since \(\log_2 w\le w/(e\ln 2)<0.6w\) and
+\(PL\le 2^{m+h+K+\log_2 w}\), the second test follows
+as well. Here \(hK\ln2+1<(1-\ln2)2^{m+h+K}\).
+
+Now write \(s=\log_2(K/w)\to\infty\) and try
+\[
+       h=\lceil 3K/s\rceil,\qquad
+       m=\lceil 2(\ln 2)K+4K/s\rceil .
+\]
+Now \(y\ln(1+\delta/y)=O(ws)=o(K/s)\), and
+\(\ln h=o(K/s)\). The first test follows from
+\(\delta=K\ln2+K/(2s)+O(1)\). For the second,
+\[
+   h\log_2(h/w)=(3+o(1))K,\qquad
+   \log_2(PL)\le (1+2\ln2+o(1))K .
+\]
+These give the asserted asymptotic bound in this range.
+
+For the other range \(w/K\to\infty\), write
+\(A=K+\log_2(2w)=o(w)\), and take
+\[
+       \delta=\lceil8(\sqrt{wA}+A)\rceil,\qquad
+       h=4w+2\delta,\qquad m=4w+4\delta .
+\]
+Integrating \(t/(y+t)\) from zero to \(\delta\) gives
+\[
+       b\ge\frac{\delta^2}{2(y+\delta)}
+          \ge(32-o(1))A .
+\]
+This suffices for the first test since \(h=(4+o(1))w\).
+Using \(\ln(1+x)\ge x/(1+x)\) for \(x\ge0\) gives
+\[
+       h\log_2(h/w)\ge 2h+2\delta/\ln 2,\qquad
+       \log_2(PL)\le 2h+2\delta + A .
+\]
+As \(\delta/A\to\infty\), the second test follows too.

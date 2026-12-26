@@ -1,0 +1,427 @@
+\section{Probability and combinatorial estimates}\label{est:appendix}
+
+We collect the auxiliary estimates used in the finite constructions.
+All logarithms in this appendix are natural. A conditional assertion
+on finite data is applied on each atom of positive probability.
+
+\subsection{Concentration}
+
+We use $\Pr(Z\ge t)\le\mathbb E Z/t$ for $Z\ge0$ and $t>0$,
+by taking expectations in $t\mathbf1_{\{Z\ge t\}}\le Z$.
+The union bound follows by summing indicators.
+
+\begin{lemma}[Independent sums]\label{est:tails}
+Let $X_j$ be finitely many independent bounded real random
+variables, $S=\sum_j X_j$ and $\mu=\mathbb E S$.
+The first two estimates hold for $t>0$ and either sign.
+When a denominator vanishes the sum is constant and the
+corresponding tail probability is zero.
+\begin{enumerate}
+\item \textup{(Hoeffding)} If the range of $X_j$ lies in an
+interval of length $a_j$, then
+\[
+ \Pr\{\pm(S-\mu)\ge t\}\le
+                  \exp\left(-\frac{2t^2}{\sum_j a_j^2}\right).
+\]
+\item \textup{(Bernstein)} If $|X_j-\mathbb E X_j|\le b$ and
+$\sum_j\operatorname{Var}(X_j)\le V$, then
+\[
+ \Pr\{\pm(S-\mu)\ge t\}\le
+               \exp\left(-\frac{t^2}{2(V+bt/3)}\right).
+\]
+In particular the probability is at most $e^{-u}$ at
+$t=\sqrt{2Vu}+2bu/3$ for $u>0$ and $b>0$.
+\item If $0\le X_j\le b$ with $b>0$, then for $0<\delta\le1$,
+\[
+ \Pr\{S\le(1-\delta)\mu\}\le e^{-\delta^2\mu/(2b)},\qquad
+ \Pr\{S\ge 2\mu\}\le e^{-3\mu/(8b)} .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the first two bounds put $Y_j=\pm(X_j-\mathbb E X_j)$.
+Independence gives for $\lambda>0$
+\[
+ \Pr\{\textstyle\sum_jY_j\ge t\}
+ \le \exp\left(-\lambda t+\sum_j\log\mathbb E e^{\lambda Y_j}\right).
+\]
+For the first bound let $g(\lambda)=\log\mathbb E e^{\lambda Y_j}$.
+Then $g(0)=g'(0)=0$, and differentiation gives the variance of
+$Y_j$ under weights proportional to $e^{\lambda Y_j}$ as
+$g''(\lambda)$. The mean square distance from the midpoint of
+the interval bounds this variance by $a_j^2/4$. Hence
+$g(\lambda)\le\lambda^2 a_j^2/8$. Take
+$\lambda=4t/\sum_j a_j^2$.
+
+For the second bound, $m!\ge2\cdot3^{m-2}$ for $m\ge2$.
+Expansion of the exponential and $\log(1+x)\le x$ give
+\[
+ \log\mathbb E e^{\lambda Y_j}
+ \le \frac{\lambda^2\mathbb E Y_j^2}{2(1-\lambda b/3)}
+                      \qquad (0<\lambda b<3).
+\]
+Use $\lambda=t/(V+bt/3)$ for $V,b>0$. The assertion at the
+specified threshold follows by substitution.
+
+For the last lower tail use $e^{-x}\le1-x+x^2/2$ for $x\ge0$
+and $X_j^2\le bX_j$. Thus
+$\mathbb E e^{-\lambda S}\le\exp((-\lambda+\lambda^2 b/2)\mu)$.
+Take $\lambda=\delta/b$ and apply the probability bound to
+$e^{-\lambda S}$. For the upper tail apply the second estimate
+with $V=b\mu$ and $t=\mu$ when $\mu>0$.
+\end{proof}
+
+\begin{remark}[Weights and shared choices]\label{est:groups}
+Group all contributions using one independent choice into a
+single variable. If this variable $X_j$ differs from a constant
+$c_j$ by at most $A_j$ and only on an event of probability
+$p_j$, then
+\[
+ \operatorname{Var}(X_j)\le\mathbb E(X_j-c_j)^2\le A_j^2p_j,
+ \qquad |X_j-\mathbb E X_j|\le2A_j.
+\]
+For a sum of weighted indicators in a group, one may take
+$A_j$ to be the sum of the absolute weights when $c_j=0$.
+For a nonnegative variable bounded by $b$, the variance is
+at most $b$ times its mean. These observations apply with
+arbitrary dependence within a group.
+
+If instead each summand is a function of independent inputs and
+shares inputs with at most $\Delta$ other summands, color the
+summands greedily with $\Delta+1$ colors, avoiding earlier
+neighbors' colors. Within each color the inputs are disjoint.
+A deviation of $t$ in either direction requires one color to
+deviate in that direction by at least $t/(\Delta+1)$.
+A union bound thus suffices.
+\end{remark}
+
+For $0<h\le n$ the binomial expansion at $x=h/n$ gives
+\begin{equation}\label{est:count}
+ \sum_{j\le h}\binom nj\le x^{-h}(1+x)^n\le(en/h)^h.
+\end{equation}
+For independent indicators of probabilities at most $p$, the
+chance of at least $h$ successes, with $h$ a positive integer
+at most $n$, is at most $\binom nh p^h\le(enp/h)^h$ by a union
+over the sets of $h$ trials.
+
+\begin{lemma}[Symmetric local lemma]\label{est:local}
+Consider a finite family of events, each of probability at most
+$p$, determined by subsets of an independent family of inputs.
+Join two events when their input sets intersect. If the maximum
+degree is at most $\Delta$ and $ep(\Delta+1)\le1$, there is
+positive probability of avoiding all the events.
+\end{lemma}
+
+\begin{proof}
+The case $\Delta=0$ follows by independence. Otherwise put
+$x=1/(\Delta+1)$. Since $(1+1/\Delta)^\Delta\le e$, we have
+$p\le x(1-x)^\Delta$.
+For any event $A$ and any subfamily $\mathcal S$ of other events,
+its conditional probability given avoidance of $\mathcal S$ is
+at most $x$. We prove this by induction on $|\mathcal S|$,
+starting with the unconditional bound. Avoidance of $\mathcal S$
+has positive probability by multiplying successive conditional
+probabilities of avoidance, using the smaller cases. First
+condition on avoidance of the nonneighbors in $\mathcal S$.
+This leaves the probability of $A$ unchanged, by disjointness
+of the underlying inputs. Given this conditioning, the chance
+of also avoiding its neighbors in $\mathcal S$ is at least
+$(1-x)^\Delta$, again by the smaller cases applied successively.
+The resulting conditional probability of $A$ is at most
+$p/(1-x)^\Delta\le x$. Multiplying the avoidance bounds for
+the whole family now proves the lemma.
+\end{proof}
+
+If each event uses at most $a$ inputs and each input occurs
+in at most $b$ events, $b\ge1$, the degree is at most $a(b-1)$.
+A union of tests on the same inputs can be treated as one event.
+In particular, when the degree is $O(d^c)$, a failure bound
+$d^{-B}$ with $B>c$ suffices for large $d$, regardless of the
+number of events.
+
+\subsection{Assignment and simultaneous bounds}
+
+\begin{lemma}[Hall deficiency with capacities]\label{est:hall}
+Each request $v$ in a finite set can be assigned to any one
+of the buckets in a set $N(v)$. The finite collection of buckets
+has nonnegative integer capacities $c_B$. The smallest possible
+number of unassigned requests is
+\[
+ \max_{\mathcal S}
+ \left(\#\{v:N(v)\subseteq\mathcal S\}
+                     -\sum_{B\in\mathcal S}c_B\right),
+\]
+where the maximum includes the empty set of buckets.
+\end{lemma}
+
+\begin{proof}
+Each displayed difference is a lower bound. Take an assignment
+of maximum size. Start at all unassigned requests and follow
+edges from requests to eligible buckets and from buckets to
+their assigned requests. Every reached bucket is full, since
+otherwise a shortest path from an unassigned request to such
+a bucket would allow reassignment along the path and increase
+the size. Let $\mathcal S$ consist of the reached buckets.
+Each reached request has all its neighbors in $\mathcal S$.
+The reached requests include all unassigned ones and the
+$\sum_{B\in\mathcal S}c_B$ distinct requests assigned to
+these buckets. This gives the reverse bound.
+\end{proof}
+
+\begin{lemma}[Finite minimax for several costs]\label{est:minimax}
+Let $\mathcal P$ be a nonempty closed convex set of probability
+vectors on a finite set, and let $c_1,\ldots,c_m$ be affine
+costs, $m\ge1$. Suppose that for every nonnegative vector
+$(w_i)$ of sum one, some $P\in\mathcal P$ satisfies
+$\sum_i w_i c_i(P)\le t$. There is one $P\in\mathcal P$
+with $c_i(P)\le t$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+Minimize $\sum_i(c_i(P)-t)_+^2$ on the compact feasible set,
+at $P_0$ say. Put $a_i=(c_i(P_0)-t)_+$. The right derivative
+towards any $P\in\mathcal P$ gives
+\[
+ \sum_i a_i c_i(P)\ \ge\ \sum_i a_i c_i(P_0)
+                = t\sum_i a_i+\sum_i a_i^2.
+\]
+If some $a_i$ were positive, normalizing the $a_i$ to sum one
+would contradict the hypothesis.
+\end{proof}
+
+In particular, finite couplings with prescribed marginals form
+such a feasible set, since the constraints are linear and the
+product coupling is feasible. For couplings conditional on a
+finite history $H$, use joint masses on triples $(h,x,y)$ with
+the two prescribed marginals on $(H,X)$ and $(H,Y)$ sharing
+the same law of $H$. The product of the conditional laws at each
+$h$ proves feasibility. Costs averaged over $H$ are then
+handled simultaneously with weights independent of $h$.
+
+\subsection{Variation and information}
+
+For probability masses $P,Q$ on the same finite set, write
+\[
+ \|P-Q\|_{\rm TV}=\tfrac12\sum_x|P(x)-Q(x)|
+                =\max_A|P(A)-Q(A)|.
+\]
+The positive and negative parts of $P-Q$ have equal mass, proving
+the identity. The following facts will be used with conditional
+laws as well.
+
+\begin{lemma}[Comparison of laws]\label{est:variation}
+There is a coupling of $P,Q$ whose probability of disagreement
+is $\|P-Q\|_{\rm TV}$, and no coupling does better. Applying
+the same random transition to both laws cannot increase the
+distance. For joint laws with a common first marginal, the
+distance is the mean of the conditional distances. If
+$\|P-Q\|_{\rm TV}\le\varepsilon$, $Q(E)=w>0$ and $P(E)>0$, then
+\[
+ \|P(\,\cdot\mid E)-Q(\,\cdot\mid E)\|_{\rm TV}\le 2\varepsilon/w .
+\]
+\end{lemma}
+
+\begin{proof}
+Put mass $\min(P(x),Q(x))$ at $(x,x)$ for each $x$, and couple
+the residual masses, if any, by their normalized product.
+The total diagonal mass is the largest possible. On equal
+inputs apply the transition using a common output, proving
+contraction. The assertion on conditional distances follows
+by factoring out the first marginal in the absolute sum.
+Finally, for any $A$,
+\[
+ w|P(A\mid E)-Q(A\mid E)|
+ \le |w-P(E)|P(A\mid E)+|P(A\cap E)-Q(A\cap E)|
+ \le 2\varepsilon .
+\]
+\end{proof}
+
+Write
+$D(P\|Q)=\sum_xP(x)\log(P(x)/Q(x))$, ignoring zero terms
+of $P$ and taking value $+\infty$ if $P$ charges a null point
+of $Q$. For finite random variables put
+\[
+ H(X\mid Z)=-\mathbb E\log\Pr(X\mid Z),\qquad
+ I(X;Y\mid Z)=H(X\mid Z)-H(X\mid Y,Z),
+\]
+where the probabilities are evaluated at the realized values.
+Omit the conditioning for constant $Z$.
+
+\begin{lemma}[Finite information]\label{est:entropy}
+Relative entropy is nonnegative and satisfies
+\[
+ D(P_{X,Y}\|Q_{X,Y})
+   =D(P_X\|Q_X)+
+     \mathbb E_{P_X}D(P_{Y\mid X}\|Q_{Y\mid X})
+\]
+whenever $P_{X,Y}$ is supported on the support of $Q_{X,Y}$.
+Conditional information is symmetric in $X,Y$, lies between
+zero and the logarithm of the alphabet size of $X$, and satisfies
+\[
+ I(X;Y,W\mid Z)=I(X;Y\mid Z)+I(X;W\mid Y,Z).
+\]
+Replacing $Y$ by a function of $(Y,Z)$ cannot increase this
+information. For $0\le u\le1$,
+\[
+ D\bigl((u,1-u)\|(1/2,1/2)\bigr)\ge2(u-1/2)^2 .
+\]
+Consequently, if $T$ is a sign determined by $(Y,Z)$ and fair
+given $Z$, then
+\[
+ \mathbb E\big|\mathbb E(T\mid X,Z)\big|
+                       \le\sqrt{2I(X;Y\mid Z)} .
+\]
+\end{lemma}
+
+\begin{proof}
+The inequality $\log x\le x-1$ applied to $Q/P$ proves
+nonnegativity. Factor joint masses into marginal and conditional
+masses and add their log ratios to get the first identity.
+Expansion gives
+\[
+ I(X;Y\mid Z)
+  =\mathbb E_Z D(P_{X,Y\mid Z}\|P_{X\mid Z}\otimes P_{Y\mid Z})
+  =\mathbb E_{Y,Z}D(P_{X\mid Y,Z}\|P_{X\mid Z}).
+\]
+The first expression is symmetric. Comparison with the uniform
+law gives the alphabet bound on $H(X\mid Z)$, and conditional
+entropy is nonnegative. The second chain rule telescopes.
+For a function $W$ of $(Y,Z)$ the pair $(W,Y)$ gives the same
+information as $Y$, so expanding with $W$ first proves the
+monotonicity. The binary relative entropy vanishes with its
+first derivative at $1/2$, and its second derivative
+$1/(u(1-u))$ is at least four in the interior. Use continuity
+at the endpoints. Applying this to $T$ given $(X,Z)$ bounds
+$\mathbb E[\mathbb E(T\mid X,Z)^2]/2$ by $I(T;X\mid Z)$.
+Monotonicity and Cauchy--Schwarz give the result.
+\end{proof}
+
+\begin{lemma}[Weights supported on an event]\label{est:support}
+On a finite probability space let $X$ be finite-valued.
+Suppose a finite weight $W\ge0$ vanishes off an event $U$ of probability $q>0$,
+and $Z=\mathbb E W>0$. Let $P$ be the law of $X$ conditional
+on $U$ and $Q$ its law under the weight $W/Z$. Then, with
+$f=Q/P$ on the support of $P$,
+\[
+ \mathbb E_P f^2\le q\,\mathbb E W^2/Z^2,\qquad
+ D(Q\|P)\le\mathbb E(W\log W)/Z-\log Z+\log q .
+\]
+\end{lemma}
+
+\begin{proof}
+Under the law conditioned on $U$, the new weight is $qW/Z$.
+Its conditional mean given $X$ equals $f$. Apply conditional
+Jensen to $x^2$ and $x\log x$, taking $0\log0=0$, and return
+to the original law.
+\end{proof}
+
+\subsection{Orthogonal expansions and limits on histories}\label{est:norms}
+
+For clarity we record the norm facts used below and in the
+estimates for private rows. Jensen's inequality on a finite law
+follows by induction from the defining two-point inequality
+for a convex function. Apply it on each atom for its conditional
+form. If $1<p<\infty$ and $1/p+1/p'=1$, the inequality
+$ab\le a^p/p+b^{p'}/p'$ for $a,b\ge0$ follows by maximizing
+$ab-a^p/p$ in $a$. After normalizing the factors this proves
+H\"older's inequality. In particular,
+\[
+ \|f\|_p=\sup_{\|g\|_{p'}\le1}|\mathbb E(fg)|,
+\]
+with equality attained for nonzero $f$ by normalizing
+$\operatorname{sgn}(f)|f|^{p-1}$ in $L^{p'}$. This proves the
+triangle inequality and gives the dual norm bound for a
+self-adjoint averaging operator by moving it to the other
+factor. The case $p=2$ gives Cauchy--Schwarz.
+
+\begin{lemma}[Projections and characters]\label{est:walsh}
+Conditional expectation onto finite data is the orthogonal
+projection onto functions of those data. Refining the data
+increases the squared norm of the projection by the squared
+norm of its change. For independent uniform signs $X_1,\ldots,X_n$
+the products $\chi_S=\prod_{j\in S}X_j$, including $1$, form
+an orthonormal basis of the functions of these signs.
+Projection to a set of coordinates keeps
+exactly the products supported on that set. For any law $P$
+on these signs and the uniform law $\lambda$,
+\[
+ \|P-\lambda\|_{\rm TV}
+       \le\tfrac12\sum_{\varnothing\ne S}|\mathbb E_P\chi_S|.
+\]
+\end{lemma}
+
+\begin{proof}
+The residual has mean zero on each atom, giving orthogonality.
+The refinement identity follows by expanding the squared norm.
+For any orthonormal family the sum of squared inner products
+is at most the squared norm, as seen by subtracting the
+corresponding linear combination and expanding the squared
+remainder. Equality holds for a basis. Products on distinct
+sets have inner product zero by averaging in a coordinate of
+the symmetric difference. Their number is the dimension
+$2^n$, and averaging a product over discarded coordinates
+gives the projection assertion. Expand the density $P/\lambda$
+in this basis. Its constant coefficient is one and its other
+coefficients are $\mathbb E_P\chi_S$. The triangle inequality
+gives the variation bound.
+\end{proof}
+
+We use consistent finite prefix laws and the $L^2$ completion
+for that one law. All limits indexed by $j$ below are along a
+fixed ultrafilter. Limits in the prefix length $b$ are ordinary.
+In ZFC a nonprincipal ultrafilter on the integers can be obtained
+by well-ordering the subsets and successively adjoining a set
+or its complement to the cofinite family, preserving the finite
+intersection property. If neither choice worked, intersecting
+the two finite witnesses would contradict that property. At limits
+take unions. The resulting decisions give an ultrafilter.
+A bounded real family has a unique ultralimit by repeatedly
+bisecting a bounding closed interval and retaining a half with
+large preimage. Finite intersections show that these limits
+commute with continuous functions of finitely many variables.
+
+\begin{lemma}[Weak limits on histories]\label{est:limits}
+Let $H_b$ record the first $b$ finite blocks of a history and
+let $P_b$ denote conditional expectation given $H_b$. Suppose
+$f_j$ are functions of finite prefixes with $|f_j|\le C$.
+Along any fixed ultrafilter on the indices there is a weak
+$L^2$ limit $f$, with $|f|\le C$. For each fixed $b$,
+$P_bf_j$ tends to $P_bf$ in norm along the ultrafilter, and
+$P_b f\to f$ in norm as $b\to\infty$.
+\end{lemma}
+
+\begin{proof}
+One may work throughout in the $L^2$ completion of the functions
+of finite prefixes, using the given consistent finite laws.
+Averaging is a contraction and so extends to the completion.
+For any $g$ in this space $P_b g\to g$ in norm, since the
+projections eventually fix each finite-prefix approximation.
+
+For fixed $b$, take the scalar ultralimit of $P_bf_j$ on
+each positive atom, obtaining $g_b$. This is norm convergence
+on the finite space. For $a\le b$ we have $P_a g_b=g_a$, whence
+\[
+ \|g_b-g_a\|_2^2=\|g_b\|_2^2-\|g_a\|_2^2.
+\]
+The squared norms increase and are bounded by $C^2$, so the
+$g_b$ converge in norm to some $f$ with $P_bf=g_b$.
+The bound passes to $f$ since $(|f|-C)_+$ has norm at most
+$\|f-g_b\|_2$ for every $b$. Testing against a fixed function
+of a finite prefix gives weak convergence by the construction
+of $g_b$. Approximation of any $L^2$ test and the uniform
+norm bound give weak convergence against that test as well.
+\end{proof}
+
+In this construction bounded functions may be multiplied and
+Lipschitz functions of their values taken by norm approximation.
+Indeed, truncate the approximations at the common bound and
+use $|uv-u'v'|\le |u||v-v'|+|v'||u-u'|$. Inequalities are
+understood up to null sets, equivalently by vanishing of the
+norm of the positive part of a difference. In particular a
+finite vector of probabilities remains one in the weak limit,
+by the finite-atom construction. If $f_j$ are as in
+Lemma~\ref{est:limits} and bounded $h_j$ converge in $L^2$
+to a bounded $h$ along that ultrafilter, then $f_jh_j$ converge weakly to $fh$.
+The error against a test $v$ in replacing $h_j$ by $h$ is
+at most $C\|v\|_2\|h_j-h\|_2$, after which the test is $vh$.

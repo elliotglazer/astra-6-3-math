@@ -1,0 +1,547 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.00in,bottom=1.02in,left=1.10in,right=1.10in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006763}
+\definecolor{quiet}{HTML}{526576}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Splitting and two-guess hat games},pdfsubject={The two-guess game on countable binary stacks}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}Splitting and two-guess hat games}
+\fancyhead[R]{\small\sffamily\color{quiet}Working note\quad 23 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bk}{\bar\kappa}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\checkpt}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\Good}{\mathsf{Good}}
+\newcommand{\Win}{\mathsf{Win}}
+\newcommand{\img}{\mathbin{''}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\score}{\operatorname{score}}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\coll}{\mathsf C}
+\newcommand{\ot}[2]{\vec{#1}_{-#2}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Cp}{\mathcal C}
+\newcommand{\om}{\omega}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\htop}{\mathsf{H}}
+\newcommand{\LP}{\mathsf L}
+\newcommand{\XP}{\mathsf E}
+\newcommand{\Masks}{\mathcal A}
+\newcommand{\BA}{\mathbb B}
+\newcommand{\Coh}{\mathbb C}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Ht}{\{0,1\}^{\omega}}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\lev}{\operatorname{lev}}
+\newcommand{\cyl}{\operatorname{cyl}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Mm}{\mathcal M}
+\newcommand{\Hm}{\mathscr H}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Qp}{\mathcal Q}
+\newcommand{\Bx}{\mathcal B}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\supps}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lab}{\operatorname{lab}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\tagg}{\operatorname{tag}}
+\newcommand{\base}{\operatorname{base}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}SET THEORY\quad /\quad RESEARCH NOTE\hfill 23 DECEMBER 2026}
+\par\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Splitting and two-guess hat games\par}
+\vspace{6pt}
+\noindent{\large\color{quiet}Cardinal restrictions on consecutive thresholds\par}
+\medskip
+
+Each of \(n\) players wears a binary stack on \(\omega\), sees
+all other stacks and predicts the bits at two distinct positions on
+their own stack. Both bits must be right to score. The moves are
+simultaneous and strategies are arbitrary functions.
+Write \(M(w)\) for the least team size guaranteeing \(w\) points.
+An \(r\)-step run means
+\[
+                M(w+j)=n+j\qquad(0\le j\le r).
+\]
+For a cardinal \(\theta\), write \(\theta^{+k}\) for its \(k\)-fold
+successor, with \(\theta^{+0}=\theta\).
+
+\begin{theorem}\label{t:run}
+Let \(r\ge1\). If there is an \(r\)-step run, then
+\[
+ \boxed{\quad
+   \mathfrak c\ge\mathfrak s_{\rm pair}^{+r},\qquad
+   \chi(U)\ge\mathfrak p(U)^{+r}
+                 \text{ for every free ultrafilter }U\text{ on }\omega .
+   \quad}
+\]
+For all sufficiently large starting scores \(w\) depending only
+on \(r\), both inequalities hold with \(2r\) in place of \(r\).
+An explicit sufficient cutoff is \(N(2r+1)/2\) from
+Theorem~\ref{t:transfer}.
+\end{theorem}
+
+The pair-splitting number is at least the splitting number
+\(\mathfrak s\), and \(\mathfrak p(U)\) is at least the
+pseudointersection number \(\mathfrak p\). Thus the displayed
+inequalities imply
+\(\mathfrak c\ge\mathfrak s^{+r}\) and
+\(\mathfrak u\ge\mathfrak p^{+r}\).
+In particular either \(\mathfrak s=\mathfrak c\) or
+\(\mathfrak p=\mathfrak u\) implies \(M(w)=2w+2\) for all \(w\ge1\).
+
+\checkpt{Two steps}
+Three successive thresholds increasing by one require
+\(\mathfrak c\ge\mathfrak s_{\rm pair}^{++}\) and
+\(\mathfrak u\ge\mathfrak p^{++}\), with four successors
+required at sufficiently large scores. The argument gives necessary
+conditions. It does not construct a two-step run.
+
+\checkpt{Unbounded runs in one model}
+The finite bounds give
+\(\mathfrak c\ge\mathfrak s_{\rm pair}^{+\omega}\) and
+\(\mathfrak u\ge\mathfrak p^{+\omega}\), where the exponent
+\(+\omega\) denotes the supremum over finite exponents.
+Since the continuum has uncountable cofinality,
+\(\mathfrak c\ge\mathfrak s_{\rm pair}^{+(\omega+1)}\).
+\newpage
+\section{From small families to common positions}
+
+A subset of \(\omega\) splits a pair when it contains exactly one
+member. Write \(\mathfrak s_{\rm pair}\) for the least size of a family
+of subsets of \(\omega\) such that for every infinite sequence of
+pairwise disjoint pairs some member splits infinitely many of the pairs.
+See \href{https://matmor.unam.mx/~michael/preprints_files/pair-splitting_pair-reaping.pdf}{Hru\v{s}\'ak, Meza-Alc\'antara and Minami}
+for the invariant and its finite variants.
+Such a family splits every infinite set into two infinite pieces,
+by pairing off its elements. Hence \(\mathfrak s\le\mathfrak s_{\rm pair}\).
+
+For a free ultrafilter \(U\) let \(\chi(U)\) be its least base size
+under inclusion. Let \(\mathfrak p(U)\) be the least size of a
+subfamily with no infinite pseudointersection, meaning no infinite
+set almost contained in every member. See
+\href{https://arxiv.org/abs/1802.04829}{Dow and Shelah} for this notation.
+Write \(\mathfrak u=\min_U\chi(U)\). Every finite intersection of
+members of \(U\) is infinite, so \(\mathfrak p(U)\ge\mathfrak p\)
+by the definition of \(\mathfrak p\) for families with this property.
+
+\begin{lemma}\label{l:families}
+For either pair
+\[
+ (\lambda,\theta)=(\mathfrak c,\mathfrak s_{\rm pair})
+       \quad\text{or}\quad(\chi(U),\mathfrak p(U)),
+\]
+one can assign to each stack a label below \(\lambda\) such that for
+any family of fewer than \(\theta\) labels and any integer \(g\ge2\)
+there is a sequence of disjoint \(g\)-sets on which each stack with
+one of the labels is constant on all but finitely many of the sets.
+The constant can depend on the stack and the set. Labels are unchanged
+under complementation.
+\end{lemma}
+\begin{proof}
+In the first case label complementary pairs of stacks injectively.
+For fewer than \(\theta\) labels the assertion for \(g=2\) follows
+by taking the supports of the stacks in the definition above.
+Double a working size by choosing a representative position in each
+set of the sequence and applying the pair case to the induced stacks
+on these representatives. Unite the two old sets for each selected
+pair. For a given stack the old exceptions and new exceptions
+together affect only finitely many unions. Trim to any desired size.
+
+In the second case enumerate a base of \(U\). Label each stack by
+the first base set on which it is constant. For fewer than
+\(\theta\) labels take an infinite pseudointersection of the indicated
+base sets and divide it into \(g\)-sets.
+\end{proof}
+\newpage
+\section{Deleting a bounded number of seats}
+
+\begin{definition}\label{def:rule}
+A removal rule with parameters \(d,g\) acts on any finite profile of
+at least \(d\) stacks in distinct numbered seats. It specifies \(d\)
+seats \(D\), and \(g\) distinct positions \(\Phi_D\) on which each
+remaining stack is constant. Such a seat is called a survivor.
+We require that deleting a survivor preserves the output. The rule
+includes a fixed ordering of \(D\), for instance by seat number.
+The positions can depend on the profile as long as this stability holds.
+\end{definition}
+
+\begin{proposition}\label{p:remove}
+If \(\lambda\le\theta^{+a}\) in either case of Lemma~\ref{l:families},
+there are removal rules for \(d=a+2\) and all finite \(g\).
+In particular \(M(w)\le 2w+a+2\).
+\end{proposition}
+\begin{proof}
+Start with the labels in \(\theta^{+a}\) and remove a seat with
+largest label, breaking ties by seat number. When the current
+cardinal is a successor \(\nu^+\) above \(\theta\) and the largest
+label is \(\beta\), relabel by a fixed injection of \(\beta+1\)
+into \(\nu\). After \(a\) such steps, remove a seat with greatest
+remaining label below \(\theta\). Reverse the injections on labels
+at most this last maximum to get a set of fewer than \(\theta\)
+original labels containing all remaining ones.
+
+Take a sequence as in Lemma~\ref{l:families} for this set, with all
+choices fixed in advance. Give each remaining stack its least natural
+number beyond which it is constant on each set separately. Remove
+one seat with greatest such threshold. Use the first set strictly
+after that threshold. Every step is unchanged on deleting a survivor.
+
+For \(2w+d\) players, each seat runs the rule on the visible stacks,
+treating itself as a survivor. The true survivors see the right
+record. Pair them in seat order. On the first two positions one
+partner copies the other's constant and the other uses its complement.
+Exactly one in each pair scores.
+\end{proof}
+
+\checkpt{The comparison}
+The bound \(M(t)\ge2t+2\) is proved on the last page.
+Thus an \(r\)-step run requires \(M(w)\ge 2w+r+2\) by applying
+the bound at \(t=w+r\). Taking \(a=r-1\) proves the first part of
+Theorem~\ref{t:run}. Taking \(a=0\) proves the exact formula on
+page one under either stated equality.
+\newpage
+\section{Using the removed seats}
+
+\begin{theorem}\label{t:transfer}
+Let \(d\ge3\), let \(g=2^t\) be the least power of two at least
+\(16d^2\), and set
+\[
+ N(d)=40t\, d g(4d+2)+2d,\qquad c=\lfloor d/2\rfloor+1 .
+\]
+Given a removal rule with parameters \(d,g\), for \(2w+c\ge N(d)\)
+we have
+\[
+                        M(w)\le 2w+c .
+\]
+\end{theorem}
+
+Applied at \(a=2r-1\), this gives \(d=2r+1\) and \(c=r+1\),
+contradicting the comparison on page three for \(w\ge N(d)/2\).
+This will finish the stronger assertion of Theorem~\ref{t:run}.
+
+\checkpt{Why the constant bits need care}
+The removed players use a different set of positions when they run the
+rule on their own views. A survivor's constant bit on the new set
+may differ from the original one. Our strategy uses both sets of
+positions and never needs a player to know how their own bit changes.
+
+\checkpt{The records}
+Let \(D\) be the true removed set with its positions and write
+\(D=\{j_1,\dots,j_d\}\) in the specified order.
+Let \(D_i\) be the record after omitting \(j_i\). We also use
+these symbols for the underlying seat sets. A survivor estimates
+\(D_i\) by omitting \(j_i\) from its own view. By stability, this is
+correct except possibly for the players in
+\[
+                     J_i=D_i\setminus D,\qquad |J_i|\le d .
+\]
+Any survivor outside \(J_i\) can in particular compute \(J_i\).
+
+\checkpt{What every player does}
+Run the rule on the visible stacks. In the resulting record the
+player treats itself as a survivor among all \(2w+c\) seats.
+Use the initial prediction below, with a possible change specified
+later. All computations on separate records use fixed orders,
+including choices of allocations and matchings. On a view on which
+a prescribed computation is undefined, keep the initial prediction.
+We will use only changes made by survivors with the right estimate.
+
+\checkpt{Bits and groups}
+All mask bits are added modulo two. There are \(6t\) coordinates.
+The first \(2t\) are called main coordinates. Partition the other
+\(4t\) into four blocks of size \(t\). Each survivor will be assigned
+a coordinate \(\ell\) and a bit \(\epsilon\). In a record \(D\) let
+\(u_\ell\) be the sum of the constant bits on \(\Phi_D\) of survivors
+assigned to \(\ell\). This defines the mask \(u\).
+\newpage
+\section{Initial predictions and the points needed}
+
+\checkpt{Fixed assignments}
+In advance reserve \(4d+2\) seats of each type
+\[
+             (i,\ell,\epsilon,B,z),\qquad
+    1\le i\le d,\quad 1\le\ell\le6t,\quad \epsilon\in\{0,1\},
+\]
+where \(B\) is one of the four blocks not containing \(\ell\) and
+\(z\in\{0,1\}^B\). These seats always use their assigned
+\(\ell,\epsilon\) when considered survivors. A change of prediction
+is allowed only in calculation \(i\) and only if \(u|_B=z\).
+This test can be made without knowing \(u_\ell\).
+There are \(20t\) choices of \((\ell,B)\), so there are at least \(2d\)
+unreserved seats.
+
+In any record, the surviving reserved seats have a total imbalance
+of at most \(d\) between the two bits, summed in absolute value over
+coordinates. At least \(d\) unreserved seats survive. Assign them
+to balance each coordinate, then add pairs of opposite bits at
+the first coordinate, putting an odd leftover there with bit zero.
+The unreserved seats never change their predictions.
+
+\checkpt{Initial score}
+Each survivor predicts on both requested positions the sum of the
+other constant bits at their coordinate plus \(\epsilon\). This
+gives a point exactly when \(u_\ell=\epsilon\).
+Write \(c_0(u)\) for the initial survivor total. With \(a=d-c\),
+the \(2w-a\) survivors have shortfall \(w-c_0(u)\) equal to either
+\(\lfloor a/2\rfloor\) or \(\lceil a/2\rceil\), depending only on
+the first main bit, with mean \(a/2\) over formal uniform masks.
+
+Distribute the shortfall on the \(g^2\) main words among the \(d\)
+calculations. Assign consecutive distinct indices cyclically for each
+word without restarting. The resulting indicators \(h_i\) satisfy
+\[
+             \sum_i h_i=w-c_0,\qquad
+             \overline h_i\le a/(2d)+g^{-2}
+                       \le 1/4-1/(4d)+g^{-2}.
+\]
+A bar denotes uniform average on the formal cube. It makes no
+distributional assumption about deals.
+
+\checkpt{Which positions}
+Use \(2t-1\) fixed main coordinates other than \(\ell\) to select
+an unordered pair from \(\Phi_D\). There are \(g^2/2\) words on
+these coordinates. Assign each of the \(\binom g2\) pairs once,
+filling the remaining entries arbitrarily. Use the same prescription
+in any record, with the positions in increasing order.
+\newpage
+\section{A separate calculation for each removed player}
+
+Fix \(i\). Write \(v\) for the mask in the record \(D_i\), using
+the constant bits at \(\Phi_{D_i}\) of the other players designated
+as survivors there. For the extra seat \(j_i\) use its bit at
+the first position of \(\Phi_{D_i}\), even if its stack is
+nonconstant on those positions. This defines the whole mask
+for analysis. The initial prediction by \(j_i\) uses only the
+other players' bits at its coordinate and the bits of \(v\)
+away from that coordinate.
+
+\checkpt{A guaranteed contribution}
+Use \(b_i(v)=1\) when the initial prediction of \(j_i\) scores
+and the seat is either unreserved or outside its allowed change
+event in \(D_i\). Otherwise use zero. This function is computable
+as a whole table by any survivor outside \(J_i\). The player
+knows the actual stack of \(j_i\) and \(D_i\). The other bits
+needed for the initial prediction are obtained from the formal
+mask, subtracting the known bit of \(j_i\).
+
+Among \(g\) binary values at least \(g^2/4-g/2\) unordered pairs
+agree. For each such listed pair exactly one of the two settings
+of the player's coordinate gives a point. The excluded event
+has measure at most \(1/g\). Hence
+\[
+            \overline b_i\ge1/4-1/(2g)-1/g
+                              \ge\overline h_i+d/g .
+\]
+The last inequality follows from \(g\ge16d^2\).
+The table depends only on main coordinates, at most one other
+coordinate and at most one of the four blocks.
+
+\checkpt{Errors}
+For the reserved players of calculation \(i\) lying in \(J_i\),
+put
+\[
+        E_i(u)=\sum_{j\text{ such a player}}
+                      \mathbf 1_{\{u|_{B_j}=z_j\}}.
+\]
+They can cost at most \(E_i(u)\) points from the initial survivor
+total even if every one of their estimates is wrong.
+We will arrange a change among the remaining players of this
+calculation of at least
+\[
+                     h_i(u)+E_i(u)-b_i(v).
+\]
+This is a pointwise assertion in two masks. The labels, the
+positions, and all instructions used to arrange it are determined
+by the two records, the stack at \(j_i\) and the public data.
+\newpage
+\section{Assigning the changes}
+
+Choose two distinct blocks \(B_1,B_2\) disjoint from the coordinates
+used by \(b_i\). Write \(C\) for all coordinates except these two.
+In particular \(C\) contains the main coordinates. Split \(E_i\)
+into \(E^{(1)}\), the terms not testing \(B_1\), and \(E^{(2)}\),
+the terms testing \(B_1\). The following two functions ignore
+\(B_1\) and \(B_2\), respectively,
+\[
+       f_1=h_i+E^{(1)},\qquad f_2=E^{(2)} .
+\]
+Their mean sum is at most \(\overline b_i\).
+Both means are multiples of \(2^{-|C|}\), since each event in
+\(E_i\) has measure \(1/g\). On \(C\) select disjoint subindicators
+\(b^{(1)},b^{(2)}\) of \(b_i\) with these respective means.
+
+For \(a=1,2\), put \(I=\{1,\dots,6t\}\setminus B_a\).
+On this cube \(f_a\) and \(b^{(a)}\) have equal total.
+Each value of \(f_a\) is at most \(d+1\). Match its unit demands
+to the ones of \(b^{(a)}\). Split the matches into at most \(d+1\)
+partial bijections by numbering the demands at each word.
+Thus it suffices to produce for each partial bijection
+\(\pi:S\to T\) the change
+\[
+                  \mathbf 1_S(u|_I)-\mathbf 1_T(v|_I).
+\]
+
+\begin{lemma}\label{l:route}
+Every permutation of the binary words on \(I\) can be performed
+by visiting its coordinates in order and then in reverse order.
+At a visit, independently on each pair of words differing just
+there, one may swap the two words or keep them in place.
+\end{lemma}
+\begin{proof}
+Use induction with the zero-coordinate case immediate.
+For the first coordinate group the inputs into pairs and likewise
+the outputs. Join input pairs to output pairs by one edge for each
+word and its required image. This bipartite multigraph has degree
+two everywhere. Alternately color the edges of each cycle with
+two colors, including cycles of length two. The first visit puts
+each word in the half given by its color, and the last puts it
+in the desired output position. In between, each half requires
+a permutation on the remaining coordinates. Apply induction
+independently to the halves.
+\end{proof}
+
+Extend each partial bijection arbitrarily to a permutation.
+Apply Lemma~\ref{l:route} and track the successive images
+of its original domain \(S\) up to \(T\).
+\newpage
+\section{Changing a prediction without knowing either bit}
+
+\checkpt{Which word is tested}
+Start with \(u|_I\). During the first pass through the coordinates
+keep testing this same word. During the return pass replace the
+coordinate currently visited by its value from \(v\), one at a time,
+ending at \(v|_I\). Denote the tested words before and after a
+visit by \(x,x'\). They can differ only at the visited coordinate
+\(\ell\). If the tracked sets before and after are \(S_0,S_1\),
+the desired change at this visit is
+\[
+                       \mathbf 1_{S_0}(x)-\mathbf 1_{S_1}(x').
+\]
+These differences telescope over the visits.
+
+\checkpt{The players for a visit}
+For each setting \(z\) of \(u|_{B_a}\) and each bit \(\epsilon\),
+allocate a distinct surviving player of type
+\((i,\ell,\epsilon,B_a,z)\) outside \(J_i\) to the visit.
+Each type started with \(4d+2\) seats and loses at most \(2d\)
+from \(D\cup J_i\). The remaining \(2d+2\) suffice, since there
+are at most \(d+1\) partial bijections and two visits to \(\ell\)
+per bijection. The two values of \(a\) use different blocks.
+The allocation is known to all survivors outside \(J_i\).
+
+Act only for the actual setting \(z\).
+Both allocated players know the tested coordinates except \(\ell\).
+Their own assigned coordinate is \(\ell\) in both records, and
+they are survivors in both. The common other coordinates specify
+a pair of words. If zero or two members of the pair are tracked
+then the desired change is zero. Otherwise let the single tracked
+member have bit \(b\) before the visit and \(b'\) after it.
+
+Only the player with \(\epsilon=1-b\) changes the prediction.
+The initial point indicator is \(1-\mathbf 1_{\{x_\ell=b\}}\),
+since \(\ell\) has not yet been replaced. Aim for the coordinate
+sum \(1-b'\) in the record used for \(x'_\ell\), using its first
+two positions and the other survivors' bits there. This yields
+\(1-\mathbf 1_{\{x'_\ell=b'\}}\), giving exactly the required
+change. Neither bit has to be known by this player.
+
+\checkpt{Total}
+The prescribed changes for \(i\) sum to
+\(h_i(u)+E_i(u)-b^{(1)}(v)-b^{(2)}(v)\).
+Any other changes for \(i\) cost at most \(E_i(u)\), and the
+removed seat contributes at least \(b_i(v)\).
+Thus the calculation adds at least \(h_i(u)\) including that
+seat. Summing gives \(c_0(u)+\sum_i h_i(u)=w\).
+This proves Theorem~\ref{t:transfer}.
+\newpage
+
+\section{The two-seat averaging bound}
+\begin{proposition}\label{prop:plus2}
+For \(w\ge1\) one has \(M(w)\ge 2w+2\).
+\end{proposition}
+\begin{proof}
+By adding idle seats it suffices
+to rule out \(2w+1\) players guaranteeing \(w\). Fix stacks on
+the last \(2w-1\) seats up to complementation, and average over
+their \(L=2^{2w-1}\) independent orientations. For stacks
+\(x,y\) at the first two seats, write \(A_y(x),B_x(y)\) for
+their respective success probabilities under this average.
+For each fixed subscript the function is continuous with
+fair product mean \(1/4\), as it averages \(L\) two-bit
+cylinder indicators. Each later seat scores at most \(1/2\)
+on average by pairing its two orientations.
+Thus a guarantee of \(w\) requires
+\[
+   P_x(y):=\tfrac14-B_x(y)\ \le\ A_y(x)-\tfrac14=:Q_y(x).
+\]
+
+We show that equality must hold everywhere. There are only
+countably many possible functions \(Q\). For each one the set
+of \(y\) satisfying \(P_x(y)\le Q(x)\) for \emph{every} \(x\)
+is closed. Select the first such function at each \(y\) in
+a fixed enumeration, giving a Borel assignment \(Q'_y\).
+Then \((x,y)\mapsto Q'_y(x)\) is jointly Borel. With fair
+product measures, \(x\mapsto\int Q'_y(x)\,dy\) is continuous
+by dominated convergence, and nonnegative since \(P_x\) has
+mean zero. Its integral is zero by Fubini. Full support gives
+zero everywhere, so for each \(x\), \(P_x(y)=Q'_y(x)\) for
+almost every \(y\).
+
+Consequently \(x\mapsto P_x\) is continuous in \(L^1\), by
+dominated convergence applied to \(Q'_y(x)\).
+Distinct possible \(P_x\)'s have distance at least
+\(2^{-4L}/L\), since any difference persists on a cylinder
+of at most \(4L\) bits and has magnitude at least \(1/L\).
+Thus the map is locally constant, even as a map to actual
+continuous functions. Now \(P_x(y)\) is jointly measurable,
+and its integral over \(x\) is continuous in \(y\) and zero
+almost everywhere by the equality with \(Q'_y(x)\). It is
+therefore zero everywhere. For each \(y\), the original
+inequality between two continuous functions of \(x\) with
+equal integrals must be equality.
+
+Every later seat must therefore attain its average bound on
+every choice of stacks. Fix the visible stacks for one of
+them. Choose its own two requested bits with parity different
+from that of the prediction. Neither orientation scores on
+this view, a contradiction.
+\end{proof}
+
+
+\end{document}

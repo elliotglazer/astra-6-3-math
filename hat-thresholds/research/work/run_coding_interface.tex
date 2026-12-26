@@ -1,0 +1,310 @@
+% Requires theorems thm:binary-pair and the bounded-degree extension.
+\section{Low loads and the interface to a heavy-set estimate}
+\label{sec:coding-interface}
+
+We give the probability argument in the finite signed-copy
+model. In particular a test may query two different grants,
+possibly at different resources. All constants below are
+uniform in the number of programs and addresses.
+
+\paragraph{Information and flags.}
+There are $d$ labels. Resource $M$ is observed by exactly its
+members, with $|M|\le k$ whenever it has editable flags or
+changeable tables. Larger resources may carry fixed basal
+flags and no menus or table changes. Its flags belong to labels outside
+$M$. Observation means that the request template may use the
+state of every observed resource and the independent base rows
+of all other labels. A template tests two signs against two
+predictions. A tested sign is a first sign, or a first sign
+times a multiplier. A multiplier is a private independent
+fallback sign or one specified flag. Two positions with the
+same first sign have distinct multipliers, counting the empty
+multiplier once. In particular two local copies within one
+family cannot refer to the same flag. The underlying first
+and fallback signs at a label are distinct independent
+coordinates, with fixed sign changes allowed.
+
+The only flags to be edited are on open labels. They are
+partitioned into buckets $B$ belonging to resources $M(B)$.
+Write $W_B$ for the labels of the editable flags in $B$.
+No label occurs twice in a bucket. For some fixed $\gamma>0$
+and gate probability $p>0$ suppose
+\[
+          l_B=|W_B|\ge \gamma p d
+\]
+and $l_B$ is even. One may omit one label to achieve even
+size if the construction allows one lost upper point.
+Use an independent fair bit on each pair of a fixed matching
+of $W_B$, with complementary grants at its ends.
+All remaining flags are independently fair or matched in the
+same way within their resource on distinct labels, with fresh
+bits. We also allow a fixed resource with no editable
+entries and no dependence on $z$ or gates to use one
+fresh sign per list, alternating on the successive members
+of the list, provided the labels in that list are distinct.
+Expose all of these fixed resources at preprocessing, also
+in the heavy-resource proof. Thus two different flags
+at the same label always have
+independent basal bits for fixed gate choices and hidden
+parameters.
+
+The following visibility conditions are used.
+\begin{enumerate}
+\item The identities of editable flags in a closed resource
+are independent of a common fair bit $z$. The matching and
+the choice of auxiliary data at a resource are made before
+drawing the private rows. All noneditable flags retain
+their basal values throughout that experiment. In particular
+a change in the upper list at a predecessor must be charged
+as a possible upper loss instead of recomputing its flags.
+\item No open label observes a closed resource. All data at
+resources containing an open label are fixed before editing
+and do not reveal $z$. More precisely, their joint values
+and the base rows are independent of $z$. For any open $i$,
+the joint law of the data it sees and the base rows does
+not depend on gates in blocks to which $i$ points. Every
+label in $W_B$ points to all members of $M(B)$.
+\item For each resource, its provisional state, including
+its entire flag table, is computed from public parameters,
+independent local seeds, signs assigned to its own flags,
+and any menu selectors of its own buckets. A flag at one
+resource is never read from another resource's state.
+\end{enumerate}
+The second condition on gates is needed only for the separate
+estimate on fixed resources below. It permits cluster gates
+shared by neighboring labels in a block. In particular a
+label may see its own gate. Undefinable menus at undersized
+pools may use a local fallback. If the probability of any
+undersized pool is $o(1/d)$ the cost on the exceptional
+event is $o(1)$ even with a charge of $d$. Use the original
+law of the gates in proving any gate independence statement,
+without conditioning on the simultaneous pool bound.
+
+\paragraph{Provisional menus and the reference score.}
+In a closed bucket let a preliminary shift, if used, be
+performed by choosing uniformly $r_B$ granted entries to
+deny or $r_B$ denied entries to grant. Here $0\le r_B\le L$
+is fixed before the fair bit $z$, the direction is reversed
+by changing $z$, and the random choices are independent
+across buckets for fixed $z$. The zero shift is allowed.
+Call the resulting flags the reference flags. For a fixed
+resource containing an open label use the unshifted basal
+flags as reference. These are only reference values for
+calculating scores. A requester's observed tables are always
+the actual provisional tables.
+
+At each closed bucket draw two independent menu seeds. Each
+produces at most $L$ further promotions, uniformly sampled
+among the remaining denied entries, independently given the
+preliminary shift. A selector bit chooses one of these menus.
+The number may use the bucket, gates, hidden parameters and
+the preliminary state. It cannot depend on the templates
+or on the selector. At a fixed resource containing an open
+label a single menu suffices, with total changes there at
+most $L$ uniformly chosen entries per bucket. In these
+rules the bounds on menu sizes may be replaced throughout
+by any fixed larger constant. Use the provisional construction
+even at resources eventually classified as heavy. High or
+low status is never itself displayed at this stage.
+
+For an open label $i$ let $Z_i^0$ denote the test at its
+actual template evaluated using reference flags. For fixed
+gates its expectation, averaged also over $z$, is at most
+\[
+                         \tfrac14+O_L((\gamma p d)^{-2}).
+\]
+Indeed condition on all observed data and the other base
+rows. The first signs and fallback signs of $i$ are still
+independent fair. Flags in a hidden resource are independent
+of observed resource seeds, for fixed gates and $z$.
+Each editable reference sign in a closed bucket has mean
+$\pm 2r_B/l_B$ for fixed $z$, with opposite means on the
+two values of $z$.
+A queried pair of different flags at $i$ has independent
+reference signs conditional on gates and $z$, since the
+two cannot be editable entries of the same bucket, and
+basal pairs have distinct endpoints. For a first sign and
+a local copy in its family, the one linear bias cancels on
+averaging over $z$. For two local copies only the product
+of the two biases can remain. In the other cases the first
+or fallback coordinates give the ordinary fair value.
+This proves the estimate.
+
+The fixed resources require a small additional charge $Q_0$
+for actual promoted flags queried by open labels. Conditional
+on a fixed target and gates, the chance of hitting one of
+its changes is at most $C_L/(\gamma p d)$, by the independent
+menu seed and the pool size. For any $i$ conditional on its
+gate being open, its target choices do not depend on the
+gates in the blocks it points to. Thus the probability that
+any fixed one of its at most two eligible targets has an
+open member is at most $kp$. Summing gives
+\[
+                      \mathbb E Q_0\le 2C_Lkp/\gamma .
+\]
+For fallback events use the unconditional law and the
+separate exceptional charge explained above.
+
+\paragraph{A private representation of basal pairs.}
+For each matched pair of labels $i,j$ replace its fair sign
+by $\xi_i\xi_j$ at the first endpoint and $-\xi_i\xi_j$ at
+the other. Use fresh independent fair signs at both ends
+of every pair. For a fixed alternating list use the product
+of a fresh sign at every participating label, times the
+prescribed alternating signs. Give an unpaired fair flag at $i$ a fresh
+$\xi_i$. Append every $\xi_i$ to the private row $R_i$,
+which also contains its original independent base row.
+This is an exact realization of the same joint law.
+The new coordinates are auxiliary and are never shown
+directly to the original templates.
+
+Fix gates, $z$, all seeds for shifts, and all candidate menu
+seeds, using independent tapes for random choices from sets
+depending on the rows. Keep the $\xi$ coordinates random.
+If $i$ observes $M$, the entire provisional state at $M$
+depends on $R_{-i}$ and the selectors there. Indeed all
+endpoints of its flags lie outside $M$. In particular the
+template at a closed $i$ may use the selectors of all
+buckets whose resources contain $i$, and no others.
+
+A closed label never has its own flags edited. Conditional
+on other rows, each queried flag of its own is a distinct
+private $\xi_i$ times a fixed sign. Every tested position
+is consequently a nonconstant character of degree at most
+two in $R_i$. The product of the positions is a nonconstant
+character of degree at most four. For distinct families the
+first coordinates differ, and within a family the two
+multipliers differ. It follows that
+\[
+       T_i(b,R)=Z_i^{\rm provisional}(b,R)-\tfrac14
+\]
+is centered with coefficient absolute sum at most $3/4$,
+using $b$ for all the selector bits. Set $T_i=0$ at open
+labels. This realizes the hypotheses of
+Theorem~\ref{thm:degree-aggregate} even if conditioning on
+the entire basal flag table would destroy centering.
+
+\paragraph{Preprocessing the open requests.}
+Fix the open labels' templates, their tested base signs
+and all flags of fixed resources. Remove a probe if an
+already fixed position makes success impossible. The
+remaining score at any open label is constant or requires
+one or two specified values of flags at closed resources.
+This preprocessing may use all rows. It uses no menu seeds
+at closed resources, and is independent of the hidden bit $z$.
+Call a closed resource heavy if at least $\rho d$ surviving
+probes use a movable flag there. Otherwise call it light.
+Here $\rho>0$ will be fixed after $p$.
+
+For each closed bucket $B$ use a separate selector, repeating
+its reader set $M(B)$ as needed. Let $D_B$ be the set of
+entries used by surviving probes if its resource is light,
+and the empty set otherwise. Then
+\[
+                 |D_B|\le\rho d,\qquad
+                 \sum_B |D_B|\le 2d .
+\]
+Forbid menu $u$ at $B$ when one of its supplementary
+promotions hits $D_B$, writing $A_B\subseteq\{0,1\}$ for
+the forbidden choices. These are specified before any
+selectors are chosen. The total possible change to surviving
+open scores from using light menus, relative to reference
+flags there, is at most
+\[
+                      L\sum_B\mathbf1_{\{b_B\in A_B\}}.
+\]
+This is pointwise and holds for \emph{every} choice of
+the heavy flags. A single probe using two resources has
+only one unit of possible change. Each promotion affects
+at most the corresponding label's probe.
+
+\paragraph{The two-menu estimate.}
+Conditional on the seeds as above, apply
+Theorems~\ref{thm:binary-pair} and~\ref{thm:degree-aggregate}
+with loss bound $L$. In the resulting bounds on $P$ and $D$
+of Theorem~\ref{thm:binary-pair}, now average over the
+independent menu seeds. At any row tuple $R$, conditional
+on all data before the two seeds of $B$, the probability
+of forbidding either specified menu is at most
+\[
+              J\,|D_B(R)|/d,\qquad J=3L/(\gamma p)
+\]
+for sufficiently large $d$. Indeed at least $l_B/3$
+entries remain denied.
+ For a pair $R,R^{[U]}$ obtained by
+resampling exactly the rows in $U\subseteq M(B)$, condition
+on both tuples and all data before these seeds. Prohibiting
+menu zero at the first tuple and menu one at the second
+has conditional probability at most
+\[
+          \frac{J|D_B(R)|}{d}
+          \frac{J|D_B(R^{[U]})|}{d}
+                \le J^2\rho\,\frac{|D_B(R)|}{d}.
+\]
+This does not require either tuple to have the same heavy
+resources as the other. Hence
+\[
+       \mathbb E P\le 4J,\qquad
+       \mathbb E D\le 2^{k+1}J^2\rho .
+\]
+For any $\eta>0$ first choose $\epsilon$ small and then
+$\rho$ small, with $p$ already fixed, so that
+\[
+ \mathbb E\min_b
+    \left(\sum_i T_i(b,R)
+                +L\sum_B\mathbf1_{\{b_B\in A_B\}}\right)
+      \le 4J\epsilon+
+         C(k,L,\epsilon,4,1)\,2^{k+1}J^2\rho\le\eta .
+ \tag{L}
+\]
+The selector minimization is over all closed buckets. There
+is no visible message announcing which of them are light.
+
+\paragraph{Combining with a heavy-resource argument.}
+Fix a minimizing $b$ in (L). Call any subsequent action on
+the heavy resources $a$. Its only changes are to movable
+flags of open labels and tables at the specified heavy
+resources. In particular a change in a parity table does
+not recompute the basal flags at its predecessors. Let
+$J(a,b)$ count the union of observers of resources whose
+provisional state is actually changed. It is permissible to
+keep a provisional menu without charging its observers.
+For the following comparison keep the fixed resources'
+actual promotions, but evaluate every light closed flag
+at its reference value.
+ Let $H(a,b)$ be the sum of open
+scores with the chosen heavy flags under this convention,
+and $H_0$ the corresponding sum using the heavy reference
+flags. Suppose the separate heavy estimate establishes
+\[
+       \mathbb E\sup_b\min_{a\ \mathrm{admissible}}
+            \{H(a,b)-H_0+J(a,b)\}\le \eta' .
+ \tag{H}
+\]
+Equivalently an integrable upper bound valid simultaneously
+for all $b$ suffices. The minimum permits doing nothing at
+a heavy bucket when its provisional choices are adequate.
+The supremum occurs \emph{inside} the expectation because
+the selectors from (L) may depend on the private rows.
+For a switched resource the number of charged observers is
+at most its size. If (H) is available only up to exceptional
+events, a probability $o(1/d)$ of exceptions suffices since
+the score and the observer count are bounded by $d$ each.
+
+The resulting total score satisfies
+\[
+ \mathbb E\min_{\rm admissible}\sum_i Z_i
+       \le \frac d4+\eta+\eta'+\frac{2C_Lkp}{\gamma}
+                          +O_L((\gamma p)^{-2}/d)+o(1).
+\]
+Indeed the closed score is its provisional score plus at
+most $J(a,b)$. The open score is at most $H(a,b)$ plus
+the light-menu charge in (L). Also $H_0$ differs from
+$\sum_{i\ {\rm open}}Z_i^0$ by at most $Q_0$. Add these
+three pointwise inequalities and apply (L), (H), and the
+reference score estimate. The order of choices permits
+first taking $p$ sufficiently small, then obtaining (L)
+with an arbitrarily small $\rho$ fixed before the heavy
+estimate, and finally taking $d$ sufficiently large.
+
+

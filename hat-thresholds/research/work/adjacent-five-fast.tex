@@ -1,0 +1,276 @@
+\section{A large team with a three-player excess}\label{sec:upper}
+
+Use the priority assignment of Section~\ref{sec:priority-iteration}
+with
+\[
+\begin{gathered}
+ s=5,\qquad b=16,\qquad a=15\cdot53+7\cdot11+124=996,\\
+ N=2a+1=1993,\qquad w_*=a-1=995 .
+\end{gathered}
+\]
+We will guarantee \(w_*\) points with \(N=2w_*+3\) seats.
+If more than \(16\) columns are available, use the first \(16\).
+
+\subsection{Initial predictions}
+
+Write \(x_j=z_j+\alpha_j\) over \(\mathbb F_2\), with
+\(\alpha_j\) the ultrafilter limit bit. The vertex at seat \(j\)
+is \((z_j,j)\). Let \(D\) be the greatest \(5\)-edge of the full
+profile. Call the seats outside \(D\) survivors. Deleting a survivor
+preserves \(D\), so each survivor can find \(D\) by taking the
+greatest edge in its view. The normalized survivor stacks vanish
+on all the columns \(\Phi_D\).
+
+Index the seats of \(D\) in seat order by \(j_1,\ldots,j_5\).
+Write \(D_i\) for the greatest edge after omitting \(j_i\). To
+estimate \(D_i\), a survivor omits \(j_i\) as well as itself.
+The estimate is correct except possibly for survivors in
+\[
+                   J_i=D_i\setminus D,\qquad |J_i|\le5 .
+\]
+We make five calculations, one for each \(i\), with at most one
+uncertain transfer per survivor in each calculation.
+
+Let \(G=\mathbb F_2^8\) with first bit \(P\) and first unit vector
+\(e\). Let \(C\) be a four-dimensional subspace containing \(e\).
+Call its \(16\) elements centers and the other \(240\) elements
+leaves. Fix distinct \(d_1,\ldots,d_5\) in \(C\cap\ker(P)\).
+In calculation \(i\) distinguish the centers
+\(d_{i,p}=d_i+p e\), \(p=0,1\).
+
+Seat \(j\) carries a public vector \(v_j\) with \(P(v_j)=1\)
+and a public bit \(\epsilon_j\). For each bit separately make the
+following assignments.
+\begin{itemize}
+\item In each of the \(15\) noncentral cosets of \(C\) give six
+  seats to each of its eight odd vectors and an extra seat to
+  each of five of them, for a total of \(53\).
+\item Give \(11\) seats to each of the seven odd vectors of \(C\)
+  other than \(e\), and \(124\) to \(e\).
+\end{itemize}
+Give the extra seat vector \(e\) and bit zero. Thus the two bit
+totals are \(A_0=a+1\) and \(A_1=a\).
+
+The mask \(u=\sum_j\alpha_j v_j\) has \(P(u)=\sum_j\alpha_j\).
+Seat \(j\) knows the coset \(\{u,u+v_j\}\), which we call its
+pair of masks. It uses the greatest edge in its view, treats
+itself as a survivor, and selects two columns from that edge by
+a rule below. It initially predicts
+\(\epsilon_j+\sum_{k\ne j}\alpha_k\) on both columns.
+A survivor scores precisely when \(P(u)=\epsilon_j\). Flipping
+both predictions at one pair of masks transfers one point from
+its endpoint of parity \(\epsilon_j\) to its other endpoint.
+All instructions on the pairs of masks use only the normalized
+visible stacks and public data.
+
+\subsection{Splitting the demand}
+
+Define
+\[
+ H_0(u)=w_*-A_{P(u)}+\#\{j\in D:\epsilon_j=P(u)\}.
+\]
+This is the shortfall before transfers and before counting points
+from \(D\). It is constant on each parity class, with values
+\(H_0^{(0)},H_0^{(1)}\) in \([-2,4]\) summing to \(2\).
+Thus \(\sum_u H_0(u)=256\).
+
+Split \(H_0(u)=\sum_{i=1}^5h_i(u)\) with
+\(h_i(u)\in\{-1,0,1\}\). List first the even leaves, then the
+odd leaves, then the centers, using fixed orders within the
+three lists. Start a pointer at \(0\) on the integers. At \(u\)
+move it by \(H_0(u)\) steps, assigning each crossing between
+\(k\) and \(k+1\) to \(i=1+(k\bmod5)\) with the sign of
+the move. No index is repeated at a single mask. Opposite crossings
+cancel. Since each leaf list has length \(120\), we have
+\[
+  \sum_u h_i(u)\in\{51,52\},\qquad
+  \sum_{\substack{u\notin C\\P(u)=p}} h_i(u)
+                         =24 H_0^{(p)}\le96.
+\]
+
+The transfers below are of two kinds. Known transfers and all
+candidate assignments for variable transfers are fixed from
+\(D\) and public data alone. A variable amount may also depend
+on \(D_i\) in calculation \(i\). We first describe the column
+rule assuming these candidate assignments. They will be given
+without using the column rule or the variable amounts.
+
+\subsection{Points from the five omitted seats}
+
+At each seat exclude from its \(128\) pairs of masks all those
+where it is a candidate for a variable transfer. There are at
+most five exclusions. Choose \(123\) remaining pairs of masks
+by a fixed rule. Assign to them all \(\binom{16}{2}=120\)
+pairs of distinct columns once, then repeat each pair from the
+first three columns once. Use any pair of distinct columns on
+the other pairs of masks. Known transfers may apply on the
+selected \(123\) pairs.
+
+Fix the normalized stacks. For \(j=j_i\), its actual visible
+greatest edge is \(D_i\). Use the preceding prescription with
+that edge, including the known transfers and candidate assignments
+computed from \(D_i\). Let \(b_i(u)=1\) if the pair of masks
+containing \(u\) is selected and both normalized bits of \(j\)
+on its assigned columns equal
+\[
+    \epsilon_j+P(u)+
+       \mathbf 1_{\{\text{a known transfer applies at this pair}\}} .
+\]
+Put \(b_i(u)=0\) otherwise. This is a lower bound for the point
+at \(j\), since no variable transfer can affect a selected pair.
+Every survivor outside \(J_i\) can compute this entire function.
+At most \(8\cdot8+2=66\) of the \(123\) column pairs have unequal
+bits, and each equal pair gives a point at one endpoint. Therefore
+\[
+  \sum_u b_i(u)\ge57,\qquad
+  H_i(u):=h_i(u)-b_i(u),\qquad
+  \sum_u H_i(u)\le -5 .
+\]
+It suffices for calculation \(i\) to supply net gain at least
+\(H_i(u)\) at every mask.
+
+\subsection{Variable transfers}
+
+A variable transfer of \(r\) units, \(0\le r\le R\), has an
+ordered group of \(R+5\) candidate survivors. The intended
+contributors are the first \(r\) members outside \(J_i\).
+There are enough of them. Each member applies the rule using
+its own estimates of \(D_i,J_i,r\). Those outside \(J_i\)
+act exactly as intended. The others can only add transfers.
+In a one-unit group the candidates may have different sources
+if they have the same destination. If the unit is needed,
+its intended source is then the source of the first member
+outside \(J_i\).
+
+The groups within calculation \(i\) are disjoint and every
+candidate has a fixed possible source and destination in that
+calculation, regardless of its estimates. All variable sources
+are centers. At \(c\in C\), reserve \(E_{i,c}\) units, one for
+each member of \(J_i\) who is a candidate with possible source
+\(c\). In particular \(\sum_c E_{i,c}\le5\). The reserve
+depends only on \(D,D_i\) and public data. Fix seat order for
+all choices of members and all tie breaking below.
+
+\subsection{Supplying the leaves}
+
+For each leaf \(u\) of parity \(p\), transfer \(1-h_i(u)\)
+known units to \(d_{i,1-p}\). Use the first required survivors
+of vector \(u+d_{i,1-p}\) and bit \(p\). At least one survives.
+If two are required then \(H_0^{(p)}<0\), so at most one seat
+of bit \(p\) belongs to \(D\), and at least five survive.
+
+Transfer \(1-b_i(u)\) variable units to \(u\) from a center.
+This gives the intended net gain \(H_i(u)\). To assign the
+groups, work separately for each noncentral coset of \(C\)
+and each source bit \(q\). Make eight groups of six survivors,
+indexed by the eight odd vectors \(v\) of that coset. Keep
+the first up to six surviving seats of each vector and fill
+shortfalls from surpluses. This is possible since \(53-5=48\).
+Let \(d\) count the seats of \(D\) whose vectors are outside
+\(C\). Across all these groups together, at most \(d\) members
+are assigned away from their own vector, since each shortfall
+is due to a removal.
+
+The group indexed by \(v\) with bit \(q\) targets the leaf
+\(u=v+d_{i,q}\). These groups cover all leaves once.
+A member with vector \(v'\) has possible source \(u+v'\),
+which equals \(d_{i,q}\) when \(v'=v\). Let \(V_{i,c}\)
+be the intended variable outflow from \(c\) to leaves, so
+\(V_{i,d_{i,q}}\le120\). Only members assigned away from
+their own vector can use a nondistinguished source. Each such
+member can count toward either intended outflow or reserve.
+All further variable groups will have distinguished sources.
+Consequently
+\[
+ \sum_{\substack{c\in C\\c\ne d_{i,P(c)}}}
+                     (V_{i,c}+E_{i,c})\le d .
+\]
+
+At each seat the variable pairs of masks just specified have
+distinct leaf endpoints as \(i\) varies, since group assignments
+are held fixed. The known transfers have distinct distinguished
+endpoints as \(i\) varies. The two kinds use opposite center
+parities at that seat.
+
+\subsection{Known transfers between centers}
+
+For each nondistinguished center \(c\) of parity \(p\), send
+\(1-h_i(c)\) known units to \(d_{i,p}\). We use two transfers
+per unit through an intermediate leaf. At least ten of the
+fifteen noncentral cosets of \(C\) contain no vector of \(D\).
+Assign distinct such cosets to the ten pairs \((i,\ell)\),
+\(1\le i\le5,\ 1\le\ell\le2\).
+
+In the coset for \((i,\ell)\), for each bit \(p\) take one of
+the five spare seats of that bit outside the variable groups,
+and write \(v\) for its vector. For every \(c\) of parity \(p\)
+as above with \(\ell\le1-h_i(c)\), transfer one unit along
+\[
+                      c\ \longrightarrow\ c+v\
+                          \longrightarrow\ d_{i,p}.
+\]
+Use the spare seat for the first leg and the third survivor of
+vector \(c+v+d_{i,p}\) and bit \(1-p\) for the second. This
+vector lies in the same untouched coset.
+
+These transfers have zero net effect at intermediate leaves.
+For fixed \((i,\ell,p)\) the first legs at the spare seat use
+distinct centers and the second legs use distinct vectors.
+The first legs start at centers and use no variable candidates.
+The second legs start at leaves, while the ordinary known
+transfers from leaves use only the first two seats of each
+type. Thus the new transfers cause no repeated flip at any
+pair of masks, including when a seat is used in both legs of
+different paths.
+
+\subsection{Balancing the centers}
+
+After the preceding intended transfers, the remaining demand
+at any nondistinguished center \(c\), including its reserve, is
+\[
+                R_{i,c}=1-b_i(c)+V_{i,c}+E_{i,c}
+                              \in[0,1+d] .
+\]
+Supply this variable amount from \(d_{i,1-P(c)}\). For every
+odd vector in \(C\) other than \(e\), and each bit, use a group
+of \(6+d\) survivors. At least \(11-(5-d)=6+d\) are available.
+The group with bit \(q\) and vector \(v\) serves the destination
+\(d_{i,q}+v\). The sources at each seat are distinct as \(i\)
+varies, hence so are its pairs of masks.
+
+The remaining demand at the distinguished center \(d_{i,p}\)
+is then
+\[
+\begin{aligned}
+ Q_{i,p}={}& H_i(d_{i,p})+V_{i,d_{i,p}}+E_{i,d_{i,p}}
+      -\sum_{\substack{u\notin C\\P(u)=1-p}}(1-h_i(u))\\
+ &-\sum_{\substack{c\in C,\ P(c)=p\\c\ne d_{i,p}}}(1-h_i(c))
+      +\sum_{\substack{c\in C,\ P(c)=1-p\\c\ne d_{i,1-p}}}R_{i,c}.
+\end{aligned}
+\]
+The last sum is at most \(7+d\), so
+\[
+ Q_{i,p}\le 1+120+5-(120-96)+7+5=114 .
+\]
+Conservation of the intended transfers gives
+\[
+               Q_{i,0}+Q_{i,1}
+                    =\sum_{u\in G} H_i(u)+\sum_cE_{i,c}\le0 .
+\]
+Transfer \(\max(Q_{i,p},0)\) variable units to \(d_{i,p}\)
+from the opposite distinguished center. Use a group of
+\(114+5=119\) survivors of vector \(e\) for each source bit.
+At least \(124-5=119\) are available. The pairs of masks
+\(\{d_{i,0},d_{i,1}\}\) are distinct for different \(i\).
+
+All groups and possible transfers were assigned from \(D\)
+and public data. In particular the reserve can be computed
+before evaluating the variable amounts. Each survivor outside
+\(J_i\) computes all intended amounts and sources correctly.
+Each extra transfer from a member of \(J_i\) takes at most
+its reserved unit and can only help at its destination.
+The actual net gain in calculation \(i\) is therefore at
+least \(H_i\) everywhere. At each seat the five calculations
+use distinct pairs of masks for all their transfers, so the
+gains add. Together with the \(b_i\)'s this gives \(w_*\)
+points as claimed.

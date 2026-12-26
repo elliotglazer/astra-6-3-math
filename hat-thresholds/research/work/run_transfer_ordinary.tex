@@ -1,0 +1,144 @@
+% Quantitative consequence for K=2. Requires run_transfer.tex.
+\section{A bound in terms of the limiting lottery deficit}
+
+Write $v_n$ for the supremum of the guarantees of finite lotteries
+on $n$ players, and put
+\[
+ d=\sup_n(n/2-v_n),\qquad
+ \alpha=\frac1{2(1-\exp(-3/4))}<0.948.
+\]
+Freezing one stack in its two orientations gives
+$v_{n+1}\le v_n+1/2$, so the supremum defining $d$ is a limit.
+The following bound applies when $d<\infty$.
+
+\begin{proposition}
+For every integer $c>4\alpha d$, for all sufficiently large $m$,
+\[
+                       G(4m)\ge 2m-2c .
+\]
+In fact the same bound $G(2m)\ge m-2c$ holds eventually by using
+two sides of $\lfloor m/2\rfloor$ and $\lceil m/2\rceil$ pairs
+and the same sufficiently large mask modulus on both sides.
+\end{proposition}
+
+Fix $D>4d$ close to $4d$ and a large integer $p$ to be chosen.
+At $p$ boxes of $q$-colorings there is a list of tests of length
+$L=O((1+\log q)^p)$ with expected number of bad boxes at most $D$.
+Indeed a lottery gets $p/2-d-\varepsilon$ for arbitrarily
+small $\varepsilon$. Use the binary map test with frequency error
+$e$ so small that $4(d+\varepsilon+pe)<D$. A good box scores in
+expectation at most $1/2+e$ and a bad one at most $1/4+e$.
+Take $p>D$ so a good entry always exists.
+
+\paragraph{Weights.}
+Choose an integer $r\ge 1$ and let
+\[
+   S_r=\sum_{j=1}^{r+1}\frac{(3/4)^j}{j!},\qquad
+   \alpha_r=\frac{1+1/S_r}{2}.
+\]
+Then $\alpha_r\to\alpha$. Take nonnegative rational weights
+$a_0=1,a_1,\dots,a_r,a_{r+1}=0$ given by
+\[
+             a_k=\frac{4k}{3}a_{k-1}-1/S_r .
+\]
+Indeed
+$a_k=S_r^{-1}\sum_{j=k+1}^{r+1}(3/4)^{j-k}k!/j!$,
+so the weights decrease. Thus
+\[
+        \tfrac23 k a_{k-1}+\tfrac12(1-a_k)=\alpha_r
+                 \qquad(1\le k\le r+1).
+\]
+
+\paragraph{The parity test.}
+For the $2m$ players in $m$ fixed pairs, choose $2m$ binary vectors
+such that every set of at most $4r+4$ is linearly independent.
+This takes dimension $O_r(\log(2m))$ by greedily excluding all sums
+of at most $4r+3$ earlier vectors. Give the two players in pair $i$
+vectors $b_i,b_i'$ and write $L_i$ for their span. For an assignment
+of the pairs to boxes, the color of a column in one box is the
+sum of all the vectors of its players having bit one there.
+The palette therefore has polynomial size. For a proposed pair of
+positions let $s$ be the sum of their colors in that box.
+
+Given only the other pairs in the box, pair $i$ can compute the
+contribution $s_{-i}$. Look for a decomposition
+\[
+        s_{-i}=u+\sum_{j\in J}v_j,\qquad
+             u\in L_i,\quad 0\ne v_j\in L_j,\quad
+             i\notin J,\quad |J|\le r .
+\]
+It is unique when present, by linear independence. Retain the trial
+with weight $a_{|J|}$, or zero if there is no decomposition.
+The two coordinates of $u$ in the designated basis of $L_i$
+are the pair's base parity predictions for their two individual
+stacks on the proposed positions.
+
+If $s$ has a representation on $k\le r+1$ distinct pair spans
+with nonzero terms, this too is unique. The $k$ pairs in its
+support retain weight $a_{k-1}$ and have at least one wrong base
+prediction. Every other pair there retains weight $a_k$ and has
+correct base predictions whenever the weight is positive. A
+syndrome with no such representation gives zero weights throughout.
+All pairs in a good box retain weight one and are correct.
+
+\paragraph{The binary guesses.}
+Use opposite targets zero and one for the sum of the partners' bits
+at the first position, with their assignment chosen by a fair bit.
+Each player's second prediction is the first plus their base parity,
+possibly flipped. If the other partner's true parity differs from
+its base parity, flip with probability $1/3$. All these random
+choices are ordinary finite lists. Exactly one first prediction is
+correct. If neither parity is wrong the pair scores one. If exactly
+one is wrong then the expected number of wrong final parities is
+$1+1/3$. If both are wrong this number is $2(1-1/3)$. Thus the
+expected score loss in either error case is $2/3$.
+
+\paragraph{Avoiding a cost for every rejected entry.}
+Take $T=O_p(\log(2m))$ assignments such that any two distinct pairs
+share a box on at most a $2/p$ fraction of them. Independent uniform
+assignments suffice by the binomial upper tail and a union bound.
+The trials are uniform over the assignments and test lists. Let
+$r_i$ denote pair $i$'s mean retention weight. Fix a small rational
+$\delta>0$. Each pair samples proportionally to its retained
+weights, padding to total weight at least $1-\delta$ with ordinary
+fair play. This padding can take the form of two distinct uniform
+target words for the XOR on two fixed columns, giving expected loss
+$1/2$. Equivalently the normalizing denominator is
+$\max\{r_i,1-\delta\}$. This distribution and the test choice
+depend only on stacks outside the pair.
+
+For any set $I$ of pairs,
+\[
+           \sum_{i\in I}(1-r_i)\le D+\frac2p\binom{|I|}2.
+\]
+Indeed only a bad box can cause weight loss. Charge one member
+per bad box and bound the remaining number by colliding unordered
+pairs in $I$. Choose a fixed integer $H>D/\delta$, then $p$
+sufficiently large that $D+(2/p)\binom H2<\delta H$.
+The set $I_0$ needing padding therefore has fewer than $H$ members.
+
+At a trial a bad box with support size $k\le r+1$ contributes
+$\tfrac23 k a_{k-1}$ to the unnormalized expected loss on
+retained trials. Its weight deficit on the first member of $I_0$
+there is at most $1-a_k$, so the corresponding padding costs at
+most $(1-a_k)/2$. For a box with no short representation these
+two costs are zero and at most $1/2$. Extra members of $I_0$ are
+again bounded by collisions. Taking means and dividing by the
+smallest possible denominator bounds the total loss by
+\[
+             \frac{\alpha_r D+p^{-1}\binom H2}{1-\delta}.
+\]
+Choose $D,r,\delta,p$ in this order to make this strictly less
+than $c$.
+
+\paragraph{Length of the ordinary list.}
+All the weights and the padding threshold have a fixed common
+denominator. Thus for each pair we can implement its distribution
+by an integer list of length at most a fixed multiple of $TL$,
+including the fair bit, the probability $1/3$ and the padding
+choices. Use a common modulus much larger than this upper bound,
+reducing it at each pair separately. The multiplicative error
+on the probability of any list slot tends uniformly to zero.
+Since losses are nonnegative, the strict inequality still holds.
+The modulus can be chosen polylogarithmic in $m$. The preceding
+transfer proposition now proves the result.

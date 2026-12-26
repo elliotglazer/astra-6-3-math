@@ -1,0 +1,309 @@
+% Extension of work/run_transfer_new_matching.tex.
+\section{Several matching columns with arbitrary signed choices}
+
+Write $X_i=(-1)^{x_i}$ for the sign of a designated bit. We
+use the original independent finite blocks and the colors $c_n$
+of Theorem~\ref{t:private-two}.
+
+\begin{theorem}\label{t:private-many}
+Fix $b\ge2$, an order $L_0\ge1$ and $\epsilon>0$. There are
+common indices
+\[
+        0=a_0<n_1<a_1<n_2<a_2<\cdots<a_{b-1}<n_b=a_b
+\]
+and ordered sets $S_{n_j}$ of equally many designated positions
+in $(a_{j-1},n_j]$ such that the following holds simultaneously
+for every $J\subseteq\{2,\ldots,b\}$. Set $\sigma_1=1$ and,
+for $j\ge2$, set $\sigma_j=1$ on $J$ and $-1$ off $J$.
+There is a law $\mu_J$ supported on original possible histories
+through $n_b$ satisfying
+\[
+      c_{n_j}=c_{n_1}\quad(j\in J),\qquad
+      X_{S_{n_j}}=\sigma_j X_{S_{n_1}}\quad(1\le j\le b).
+\]
+There is no restriction on colors outside $J\cup\{1\}$.
+The marginal on each interval $(a_{j-1},a_j]$ differs from
+its original law by at most $\epsilon$ in total variation.
+Delete the selected positions in intervals $2,\ldots,b$ to
+form the reduced row. Its nonconstant Walsh characters through
+order $L_0$ have absolute mean at most $\epsilon$.
+
+One can couple all these histories with a single vector $Y$
+of independent fair signs indexed by the reduced row. They can
+share their entire actual first interval $H_{a_1}$. Restore the
+deleted positions in $Y$ for each pattern by using
+$\sigma_jY_{S_{n_1}}$ in interval $j$, obtaining $Y^{(J)}$.
+At every individual position $i$, the actual signs $X_i^{(J)}$
+then satisfy
+\[
+       \Pr\bigl(\exists J:\ X_i^{(J)}\ne Y_i^{(J)}\bigr)
+                             \le\epsilon .                 \tag{N0}
+\]
+Any fixed finite collection of rows admits the same indices
+and independent couplings across rows. The selected sets can
+depend on the row. They may be required to include prescribed
+ordered moving sets of bounded size as initial segments.
+Any fixed lower bound on $n_1$ is allowed.
+\end{theorem}
+
+\begin{proof}
+We first construct separate laws with a common choice of indices
+and selected sets. We shall then adjust their first marginals
+slightly to couple the patterns.
+
+\paragraph{Weights.}
+Use the moving sets $S_n$, enlarged colors $d_n=(c_n,u_n)$
+with $u_n=X_{S_n}$, and functions $q_d,f_{T,d}$ of the
+two-column proof, recording the selected bits as signs. Write
+$s=|S_n|$ on the chosen indices, $N=2^s|\mathcal C|$,
+$p_d=q_d\vee\rho$, $p_{n,d}=q_{n,d}\vee\rho$ and $r_d=q_d/p_d$.
+If moving positions are prescribed, adjoin them to the
+near-maximizing set and list them first. Its information
+cannot decrease and the union is still moving, so (M1)
+continues to hold.
+Here $0<\rho<1$ is chosen after $S$ and the information tolerance
+$\eta$ in (M1). For $d=(c,u)$ write $u(d)=u$. We have
+\[
+                       \sum_c q_{(c,u)}=2^{-s}
+                       \quad\text{almost surely for each }u .
+\]
+Indeed, conditional on any fixed prefix, the selected signs
+are independent and fair for ultrafilter-almost all indices.
+Take the weak limit and approximate by prefixes.
+
+Use the iterated ultralimit $\mathop{\rm Lim}$ in the displayed
+order of the indices, last index first. We can require each
+$S_{n_\ell}$ to lie in its own interval. Fix $J$ and put
+$g_j=|J\cap\{2,\ldots,j\}|$. For $\ell\ge2$ put
+\[
+   \psi_{\ell,d}=
+       \begin{cases}
+         \mathbf1_{\{d_{n_\ell}=d\}},&\ell\in J,\\
+         2^s\mathbf1_{\{u_{n_\ell}=-u(d)\}},&\ell\notin J .
+       \end{cases}
+\]
+The two weak limits as $n_\ell$ increases are $q_d$ and $1$,
+respectively. Define
+\[
+ W_{j,d}=\frac{\mathbf1_{\{d_{n_1}=d\}}
+                   \prod_{\ell=2}^j\psi_{\ell,d}}{p_{n_1,d}^{\,g_j}},
+             \qquad W_j=\sum_d W_{j,d} .
+\]
+Thus $W_1=1$. Weight by $W_b$ and normalize. All constraints
+hold on this support, and the weights are bounded during the
+limits.
+
+\paragraph{Interval marginals.}
+Against a fixed bounded history test, replace successive factors
+by their weak limits, in reverse order. For $n_1$ replace the
+inverse denominator by its limit in $L^1$ first. In particular
+\[
+          \mathop{\rm Lim}\mathbb E W_j
+                 =\mathbb E\sum_d q_dr_d^{g_j}\in[1-N\rho,1].
+\]
+For $j<b$ the same substitution for the last $b-j$ factors gives
+\[
+     \mathop{\rm Lim}
+       \mathbb E\big|\mathbb E(W_b\mid H_{a_j})-W_j\big|
+                        \le N\rho .                         \tag{N1}
+\]
+Indeed for fixed $a_j$ the inner limits multiply $W_{j,d}$ by
+$\mathbb E(q_d^{g_b-g_j}\mid H_{a_j})/p_{n_1,d}^{g_b-g_j}$.
+The numerator converges in $L^1$ to $q_d^{g_b-g_j}$ as
+$a_j\to\infty$. The limiting absolute difference is
+$\mathbb E\sum_d q_dr_d^{g_j}(1-r_d^{g_b-g_j})\le N\rho$,
+since only the summand for $d_{n_1}$ can be nonzero before
+the last limit. This proves the first marginal estimate.
+
+For $j\ge2$, by (N1) it remains to test $W_j$ against
+functions $G$ of interval $j$ bounded by one, allowing the
+choice of test to vary with all indices. Replace the factors
+with $\ell<j$ by their weak limits in descending order.
+Each replacement costs zero in the iterated limit by (M5).
+For $\ell=1$ or $\ell\in J$ use the weakly null sequence
+$\mathbf1_{\{d_{n_\ell}=d\}}-q_{n_\ell,d}$ and replace
+$q_{n_\ell,d}$ by $q_d$ in $L^1$. Otherwise use
+$\psi_{\ell,d}-1$. Replace any denominator depending on
+$n_\ell$ first, with vanishing cost. All remaining factors
+other than $G$ are bounded and independent of the choice of
+$n_\ell$ once the other indices are fixed. In the argument of
+(M5), choose the same later indices for all nearly orthogonal
+earlier choices. The interval supporting $G$ is then after
+all of them, and Cauchy--Schwarz applies to the common
+remaining multiplier.
+
+The resulting weight is
+\[
+   \begin{cases}
+      \displaystyle\sum_d r_d^{g_j}\mathbf1_{\{d_{n_j}=d\}},
+                    &j\in J,\\[4pt]
+      \displaystyle 2^s\sum_{d:\,u(d)=-u_{n_j}}q_dr_d^{g_j},
+                    &j\notin J .
+   \end{cases}
+\]
+Each lies in $[0,1]$ by the identity for $\sum_c q_{(c,u)}$.
+Testing with $G=1$ shows that the limiting loss of mass is at
+most $N\rho$. This gives arbitrarily small marginal errors
+after normalization.
+
+\paragraph{Conditional moments.}
+Write $H=H_{a_1}$. For any fixed $L$ let $U$ range over
+nonempty sets of at most $L$ reduced positions strictly after
+$a_1$. We claim
+\[
+  \mathop{\rm Lim}\sup_{|A(H)|\le1,\,U}
+      |\mathbb E W_b A(H)\chi_U|\le N\rho+\sqrt{2\eta}.
+                                                            \tag{N2}
+\]
+Take the last interval $j$ containing a member of $U$ and
+apply (N1) to reduce to $W_j$. If $j\notin J$, $W_j$ uses
+only the selected signs in this interval, disjoint from $U$.
+Hence the integral vanishes by independence. It also vanishes
+if $U$ uses any sign after $n_j$.
+
+Otherwise $j\in J$. Repeat (M7) with bounded nonnegative
+prefix multipliers
+\[
+                     W_{j-1,d}/p_{n_1,d}
+\]
+in place of $h_{n,d}$, absorbing $A(H)$ and the earlier
+characters into the arbitrary earlier test. More explicitly,
+for fixed earlier indices bound the expression by the sum over
+$d$ of the expectations of these multipliers times
+\[
+  \left|\mathbb E\left(
+      \mathbf1_{\{d_{n_j}=d\}}\chi_{U\cap(a_{j-1},n_j]}
+                       \mid H_{a_{j-1}}\right)\right|.
+\]
+Here the intersection denotes positions in the indicated
+blocks. As in (M7), maximize this bound before passing to the
+limit in $n_j$ and split the last character into a fixed part
+and a moving part $T$. Terms with a nonempty fixed part are
+uniformly negligible as $a_{j-1}$ increases, by (M3).
+For a moving part alone, (M3) reduces the supremum to finitely
+many terms to arbitrary accuracy. Against each fixed $|f_{T,d}|$
+the prefix multipliers have iterated weak limit $r_d^{g_j}\le1$
+by the scalar calculation above. Now (M2) gives $\sqrt{2\eta}$.
+There are only finitely many choices of $j$, proving (N2).
+
+For the law $\nu_J$ obtained by normalizing $W_b$, the
+supremum over $A$ bounds each
+$\mathbb E_{\nu_J}|\mathbb E_{\nu_J}(\chi_U\mid H)|$ by
+the corresponding normalized error. The set $U$ is fixed
+when this expectation is taken.
+
+\paragraph{Uniform entropy cost.}
+Let $R$ consist of the reduced tail signs after $a_1$, let
+$\lambda$ be their independent fair law, and let $P_H$ be
+the original first-interval law. Under the original law,
+the prescribed signed identifications alone hold with
+probability $2^{-s(b-1)}$. Conditional on this event,
+$(H,R)$ still has law $P_H\otimes\lambda$. By conditional
+Jensen, with $Z=\mathbb E W_b$,
+\[
+ D\bigl((\nu_J)_{H,R}\,\|\,P_H\otimes\lambda\bigr)
+     \le \frac{\mathbb E(W_b\log W_b)}{Z}
+                       -\log Z-s(b-1)\log 2 .                \tag{N3}
+\]
+Put $g=g_b$. On the support,
+\[
+       \log W_b=(b-1-g)s\log 2+g\log(1/p_{n_1,d_{n_1}}).
+\]
+The first term cancels the cost of every denied identification.
+In the iterated limit,
+\[
+    \mathop{\rm Lim}\mathbb E\bigl[W_b\log(1/p_{n_1,d_{n_1}})\bigr]
+       =\mathbb E\sum_d q_dr_d^g\log(1/p_d)\le\log N .
+\]
+Thus the limiting bound in (N3) is at most
+\[
+             \frac{g\log N}{1-N\rho}
+                    -gs\log 2-\log(1-N\rho),
+\]
+which tends to $g\log|\mathcal C|$ as $\rho\downarrow0$
+after $N$ is known.
+By the entropy chain rule, at finite indices
+we can therefore arrange
+\[
+   \mathbb E_{\nu_J}D\bigl(\nu_J(R\mid H)\,\|\,\lambda\bigr)
+                      \le D_0=(b-1)\log|\mathcal C|+1
+\]
+while making every interval error and every conditional
+moment bound through order $L$ arbitrarily small. Indeed,
+fix $L$, take $\eta$ small, select $S$, and then take $\rho$
+sufficiently small. All conclusions with slack hold on
+iterated-ultrafilter-large sets. Intersect these for the
+finitely many patterns and rows before taking the indices.
+
+\paragraph{One first history for every pattern.}
+Write $p_J(h)=\nu_J(H=h)$, $p_*(h)=\min_Jp_J(h)$ and
+$z=\sum_h p_*(h)$. Then
+\[
+              1-z\le\sum_J\|p_J-P_H\|_{\rm TV}.
+\]
+Replace each law $\nu_J$ by $\mu_J$ with first marginal
+$p_*/z$ and the same conditional histories given $H$.
+Its total variation change is at most $1-z$, since $\nu_J$
+contains $z\mu_J$ as a submeasure. This preserves all support
+conditions. The conditional moment and entropy averages
+increase by a factor of at most $1/z$, by nonnegativity.
+Thus we may have $z>1/2$, the entropy averages bounded by
+$2D_0$, and, for any prescribed $\theta>0$,
+\[
+      \sup_U\mathbb E_{\mu_J}
+              |\mathbb E_{\mu_J}(\chi_U\mid H)|\le\theta .
+                                                            \tag{N4}
+\]
+All interval errors can still be made arbitrarily small.
+For $L\ge L_0$, (N4) also bounds characters involving both
+first and later positions. The remaining characters follow
+from the first marginal estimate.
+
+\paragraph{One ideal vector for every pattern.}
+For each $J$ we apply the minimax proof of (M9) to the tail
+conditional on $H$. Require the ideal tail to have law
+$\lambda$ given every $H$ in the support. For fixed nonnegative
+coordinate weights summing to one, take the $L$ heaviest
+positions, or all positions if fewer. This choice is independent
+of $H$. By Walsh inversion and (N4), the expected conditional
+total variation on those positions is at most $2^L\theta$.
+Couple them maximally given $H$. Continue sequentially as
+in (M9), conditioning also on $H$. The average conditional
+entropy bound $2D_0$ gives remaining weighted cost at most
+$\sqrt{D_0/L}$ by the same Cauchy--Schwarz calculation.
+Minimax over the finite conditional couplings gives one
+coupling for this $J$ with error at each reduced tail position
+at most
+\[
+                         2^L\theta+\sqrt{D_0/L}.
+\]
+An empty tail needs no coupling.
+
+Draw $H$ with the common first marginal. Couple its designated
+signs jointly to ideal independent fair first signs by maximal
+coupling, with error bounded by the first marginal error.
+Draw an independent ideal tail. For each $J$, given $H$ and
+this ideal tail, sample its actual reduced tail from the
+conditional coupling just constructed, and then complete its
+history from $\mu_J$ given $H,R$. These extensions can be
+independent conditional on the common data. This realizes all
+the required marginals with one ideal vector. Signed copies
+inherit exactly the first representative's error. A union
+bound over the $2^{b-1}$ patterns proves (N0) by choosing
+$L\ge L_0$ sufficiently large in terms of $b,D_0,\epsilon$,
+then $\theta$ and the interval errors sufficiently small.
+\end{proof}
+
+\paragraph{Random patterns.}
+One can draw the signs $\sigma_2,\ldots,\sigma_b$ independently
+and fairly, independently of the coupling, and use the
+corresponding history. Every restored ideal position is then
+a nonconstant Walsh character of degree at most two in the
+independent signs. Distinct positions correspond to distinct
+characters, since the later selected positions carry the
+extra sign of their own interval. Hence every pair of distinct
+ideal positions is independent and fair. The sign of their
+product is a nonconstant character of degree at most four.
+The simultaneous bound (N0) concerns each fixed position
+separately. It gives no bound on the probability of some
+error anywhere in a row of unbounded length.

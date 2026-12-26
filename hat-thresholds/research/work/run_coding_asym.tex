@@ -1,0 +1,284 @@
+% Needs theorem/lemma, amsmath and amssymb.
+\section{Parity balance with arbitrarily many repeated labels}
+\label{sec:coding-asymmetric}
+
+We first record a consequence of the directional-variation
+theorem of Guo, Fang and Lu. It is useful when one part of a
+matrix has short columns and the remaining part has short rows.
+
+\begin{lemma}\label{lem:coding-asymmetric}
+Let $A,B$ be finite real matrices with the same number $n$
+of columns. Suppose every column of $A$ and every row of
+$B$ has Euclidean norm at most one. If $D\ge 2$ and
+$\|B\|_{2\to2}^2\le D$, there is a signing
+$\epsilon\in\{-1,1\}^n$ with
+\[
+                  \|A\epsilon\|_\infty=O(1),\qquad
+                  \|B\epsilon\|_\infty=O(\sqrt{\log D})
+\]
+simultaneously. The constants are absolute.
+\end{lemma}
+
+\begin{proof}
+Use Corollary 2.3 of Guo, Fang and Lu,
+\emph{Vector Balancing via Directional Total Variation},
+arXiv:2609.11189, in its symmetric-target form. If a bounded
+symmetric open convex body admits a probability density
+supported there up to a null set, with total variation in
+each unit direction at most $\kappa$, it contains a signed
+sum of any finite list of vectors of norm at most
+$1/(3\kappa)$.
+
+Append the identity matrix to $B$, increasing the squared
+operator norm by one. Write $b_i$ for the augmented rows.
+Set $L=\sqrt{8\log(4D)}$ and
+\[
+ \phi(t)=
+ \begin{cases}
+    1,& |t|\le L,\\
+    \cos^2\!\big(\pi(|t|-L)/2\big),& L<|t|<L+1,\\
+    0,&|t|\ge L+1 .
+ \end{cases}
+\]
+
+On $\mathbb R^n$ take the density
+\[
+            \rho(x)=Z^{-1}e^{-\|x\|^2/2}
+                         \prod_i\phi(\langle b_i,x\rangle).
+\]
+It is supported, up to the boundary, on the bounded symmetric
+open convex body $|\langle b_i,x\rangle|<L+1$ for every $i$.
+Writing $V=-\log\phi$ on its positive interval, we have
+$V''=0$ for $|t|<L$ and $\phi V''=\pi^2/2$ for
+$L<|t|<L+1$.
+
+For each $i$ let $\mu_i$ be the probability law obtained
+by omitting its factor in the product and renormalizing.
+Then
+\[
+     \mu_i\{|\langle b_i,x\rangle|>L\}\le 2e^{-L^2/2}.
+\]
+Indeed the product of the remaining factors is even and
+log-concave. Its Gaussian convolution is even and log-concave
+by the Pr\'ekopa--Leindler inequality, hence maximal at zero.
+Completing the square thus bounds the moment generating
+function of $\langle b_i,x\rangle$ under $\mu_i$ by
+$\exp(t^2\|b_i\|^2/2)$. It follows that
+\[
+ \mathbb E_\rho V''(\langle b_i,x\rangle)
+ \le \frac{(\pi^2/2)\,2e^{-L^2/2}}{1-2e^{-L^2/2}} .
+\]
+The expectations here only use the open support of $\rho$.
+For any unit vector $u$, integration by parts gives
+\[
+ \int|\partial_u\rho|
+ \le \left(\mathbb E_\rho(\partial_u\log\rho)^2\right)^{1/2}
+ =\left(1+\sum_i\langle b_i,u\rangle^2
+                   \mathbb E_\rho V''(\langle b_i,x\rangle)\right)^{1/2}
+ =O(1),
+\]
+since the sum of squared inner products is at most $D+1$.
+
+To justify the identity, the zero extension of $\rho$ is
+continuously differentiable with piecewise bounded second
+derivatives. Integrate $\partial_u^2\rho$ on the whole
+space and use its zero integral. Both the density and its
+first derivatives vanish at the boundary.
+
+Take the product with a density on the open unit cube
+$(-1,1)^m$, where $m$ is the number of rows of $A$.
+The product of the one-coordinate densities
+$\cos^2(\pi t/2)$ there has directional variation at most
+$\pi$ by Cauchy--Schwarz and independence of its centered
+logarithmic derivatives of variance $\pi^2$. Thus the product
+on the two factors has an absolute bound $\kappa$ on all
+unit directional variations. The vectors
+$(A_{\cdot j},e_j)$ have norm at most $\sqrt2$.
+Apply the quoted result after dividing them by
+$3\sqrt2\kappa$. Membership of the signed sum in the
+two factors gives the two assertions.
+\end{proof}
+
+\paragraph{The finite list.}
+Suppose the seats have been partitioned into $G\ge1$ ordered
+actor blocks. A prescribed family of unions of blocks includes
+the full list, and each block lies in at most $t_0$ such unions.
+For example, we can test the whole list, each individual block,
+and each batch in a partition of the blocks. A tag is empty
+or carries one label from a publicly ordered alphabet. The
+singleton seats are $S$ and all others are $F$, as before.
+There are $c$ distinct repeated labels. Each seat can see the
+whole list except for its own tag.
+
+\begin{theorem}\label{thm:coding-ordinary-block}
+There is a single rule nominating one of two parities on
+each visible line, with the following simultaneous bounds
+on each prescribed union. On the singleton seats and on
+the $F$ seats separately, the absolute difference between
+the two nomination counts is at most
+\[
+                   O_{t_0}\left(\sqrt{(c+1)
+                       \log(2G(c+1))}\right).
+\]
+On singleton seats, or on $F$ seats after excluding all
+doubletons, one can omit the logarithmic factor.
+\end{theorem}
+
+
+\begin{proof}
+Sort the list in three parts as follows.
+\begin{enumerate}
+\item Place the singleton seats first, ordered by actor block
+and then by label.
+\item Place the repeated labels next, ordered by label, and
+within a label by actor block and then by seat.
+\item Place blanks last, ordered by actor block and then by seat.
+\end{enumerate}
+Let $I$ be the inversion count of this order relative to
+the public seat order. The visible list at $v$ is sorted by
+exactly the same prescription, recomputing singletons and
+repetitions. Its inversion count is $I_{-v}$.
+The nomination sign at $v$ will be
+\[
+                      (-1)^{v+I_{-v}}\,m(A,Y),
+\]
+where the seat numbers start at one, $A$ is the actor block
+of $v$, and $Y$ is a record of its visible list specified
+below. Each $m(A,Y)$ is one sign to be chosen. In calculating
+row coefficients we divide all the signs of the same actual
+list by $(-1)^I$. When the visible ordering is just deletion
+from the full ordering, the resulting sign before the
+multiplier is $(-1)^r$ at sorted rank $r$, by the cofactor
+identity. This covers every actor outside the doubletons.
+
+\paragraph{The record of a list.}
+Record in every actor block $A$ the parities of its singleton
+and blank counts. Keep, in label order, an anonymous word
+of the repeated labels. At the occurrence of a repeated
+label $j$ in this word put
+\[
+ n_{jA}=\#\{\text{seats of block }A\text{ with label }j\}
+                    \quad\text{for every }A.
+\]
+For each $A$ with $n_{jA}>0$ also record one bit
+\[
+ p_{jA}=\#\{\text{singleton labels in block }A
+                         \text{ preceding }j\}\pmod2 .
+\]
+In particular these bits are kept only on blocks meeting
+$j$. Neither actual label names nor actor positions occur
+in the record. Use the record of the list with seat $v$
+deleted for $Y$.
+
+
+\paragraph{Rows without doubletons.}
+Take one set of rows for every realizable \emph{full record}.
+On each prescribed union include the signed sum separately
+over singleton actors, blanks, and actors with a label
+occurring at least three times. Call the matrix of these
+linear forms $D_1$, with columns the multiplier signs.
+The coefficients are determined by the full record and
+have absolute value at most one, as follows.
+
+For a blank deletion in $A$ only the blank parity there
+changes. The actual ranks of the blanks in $A$ are consecutive,
+and their number and initial rank are known modulo two.
+For a singleton deletion in $A$ the singleton parity changes
+there, and the $p_{jA}$ flip on the suffix of the labels
+meeting $A$ which follow the omitted singleton. Different
+suffixes give different keys. In each gap of that subsequence
+the singleton actors of $A$ occupy consecutive ranks.
+The parities of the gap counts follow by subtracting the
+recorded prefix parities, using zero at the beginning and
+the total singleton parity at the end. Thus the alternating
+sum on the gap is determined and bounded by one.
+
+For a deletion from a label occurring at least three times
+the ordered word keeps its length. It loses one unit in the
+entry $n_{jA}$, dropping $p_{jA}$ if that entry becomes zero.
+Different $j$ give different keys. Within a label and block,
+the ranks are consecutive and their alternating sum is
+again known.
+
+Fix a visible key $(A,Y)$ with $k$ repeated labels. In
+recovering a full record for a row of $D_1$, a blank
+has one possibility, a singleton has at most $k+1$
+suffix choices, and a label still repeated has at most
+$2k$ possibilities, since one bit may need to be restored.
+Including the group restrictions, the squared norm of
+this column is $O(t_0(k+1))$.
+
+
+\paragraph{Rows for the doubletons.}
+Take the signed sum on all doubleton actors, with the
+same restrictions, as a second matrix $D_2$. For a
+doubleton $j$ and an actor in $A$ write $B$ for its
+partner's block. The visible record drops $j$, flips
+the singleton parity at $B$, and flips $p_{iB}$ on
+every later label $i$ meeting $B$. The surviving partner
+becomes a singleton, in new rank of parity
+\[
+                  r'=1+\sum_{E<B}s_E+p_{jB}\pmod2 ,
+\]
+where $s_E$ is the singleton count in $E$.
+If the two original sorted ranks were $r,r+1$, the
+partner moves from rank $r$ in the deletion to rank
+$r'$ in the observed ordering. Thus for the actor of
+rank $r$ the cofactor sign after dividing by $(-1)^I$
+is $(-1)^{r'}$. For the second actor it has the extra
+minus sign, with $r'$ calculated from its own partner.
+In particular if $A=B$ the two summands cancel in every
+tested union.
+
+Consider distinct blocks $A,B$. Among actors in $A$,
+the partner block is determined from the change in
+singleton parities. Suppose two doubleton labels give
+the same key. Their occurrence vectors and those of
+every intervening repeated label must all coincide, by
+comparing the words with one letter removed. The
+occurrence vector thus has one seat in each of $A,B$.
+The $p_{iA}$ bits along this segment must be constant.
+The $p_{iB}$ bits must alternate, since each entry moved
+one place to the left by the earlier deletion also flips
+its $B$ bit. These conditions in turn show that deleting
+any intermediate letter gives the very same key.
+The cofactor signs of this segment alternate by the
+formula for $r'$, since the earlier actor block in the
+two-letter sorting is fixed. Thus the coefficient after
+combining equal keys has absolute value at most one,
+and is determined by the full record.
+
+
+Every row has at most $2c$ nonzero terms. Conversely,
+from a key $(A,Y)$ with $k$ repeated labels we can
+restore the partner block, the insertion position of
+the new doubleton in the word, and at most two prefix
+bits in at most $4G(k+1)$ ways. These data determine
+all other changes by reversing the deletion. Thus the
+column of $D_2$ has at most $4t_0G(k+1)$ nonzero terms.
+
+\paragraph{Choice of signs.}
+Treat separately the keys with each fixed $k$. This
+separates the rows as well, because a row of $D_1$
+has $c=k$ and a row of $D_2$ has $c=k+1$. Divide
+both matrices by a sufficiently large constant times
+$\sqrt{t_0(k+1)}$. The resulting first matrix has column
+norms at most one and the second has row norms at most
+one. The squared operator norm of the second is
+$O(G(k+1))$ by the maximum absolute row sum times the
+maximum absolute column sum. Apply
+Lemma~\ref{lem:coding-asymmetric} to obtain all signs.
+Undoing the normalization proves the assertions, including
+the improved bounds for the three parts of $D_1$.
+\end{proof}
+
+In particular for any fixed $\eta>0$ the discrepancy on
+either role, on the whole list or after erasing a fixed
+number of prescribed disjoint groups, is at most
+$\eta c+O_{\eta,t_0}(1+\log G)$, with the number of
+erasures also absorbed in the constant. This follows by
+Young's inequality and $\log(c+1)=o(c)$. The same
+conclusion holds if the erased set has an indicator
+which is a bounded integer linear combination of the
+tested group indicators.
+

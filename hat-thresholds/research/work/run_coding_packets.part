@@ -1,0 +1,56 @@
+\paragraph{The seven packets.}
+Call the twin pairs in a full cluster $A,B,A',B',Z_1,Z_2,Z_3$.
+Assign sides $0,1$ to seats in $L$. The seats in $A,A'$
+have side zero, those in $B,B'$ side one, and the $Z$ seats
+may have side zero. The $F$ seats alternate by seat order.
+The singleton labels outside $C'$ alternate by label order.
+Use parity of the one-based rank for both alternating lists.
+For a missing label $\ell$ let $r_\ell$ be its one-based
+insertion rank in the latter list, inserting $\ell$ alone.
+No label of $C'$ is missing.
+
+For $G=0,1$ designate as markers the seats of the two
+packets on side $G$ among $A,B,A',B'$, together with the
+following additional seats for each missing $\ell$. If
+$r_\ell$ has parity $G$, mark the immediate successor of
+$\ell$ in the augmented label list, and otherwise its
+immediate predecessor, when it exists. Repeated markers
+are counted once. Let $\rho_G$ be the sum of the ranks of
+all these markers in the seat-ordered union of the markers
+and the $F$ seats.
+A packet of type $A,B,A',B'$ nominates the parity bit
+\[
+           \alpha_j+\sum_\ell r_\ell+\rho_G+L_{\rm packet}
+                   \pmod 2 .
+\]
+Here $L_A$ is the parity of all signs on side one, $L_B$
+the parity on side zero, and $L_{A'}=L_{B'}=0$. The omitted
+sign never occurs in the applicable expression.
+
+For the remaining three packets mark all their seats.
+For each missing $\ell$ divide its augmented label list
+into consecutive groups of four, starting at rank one.
+Mark the other seats in the group containing $\ell$.
+Again take the union of the markers. Let $\rho_Z$ be the
+sum of their ranks among these markers and the $F$ seats
+in seat order. Put
+\[
+      w=\rho_Z+\sum_\ell r_\ell\pmod 4
+           = w_0+2w_1,\qquad w_0,w_1\in\{0,1\}.
+\]
+The nominations in $Z_1,Z_2,Z_3$ are $\alpha_j$ plus,
+respectively, $w_0,w_1,w_0+w_1$ modulo two.
+
+In the actual profile every genuine pair using
+these rules has exactly one winner. The XOR of the four
+winning $\alpha$ bits for $A,B,A',B'$ is $P$, since the
+two sign classes partition all seats. The XOR of the three
+winning $\alpha$ bits for the $Z$ packets is also $P$.
+If two profiles have different total parity their first
+four bits cannot be complements. If they have the same
+total parity their last three bits cannot be complements.
+This proves the common-winner assertion for any cluster
+entirely made up of genuine singleton seats in both
+profiles.
+
+

@@ -1,0 +1,525 @@
+% Replacement for run_transfer_new_masks.tex. Use only one of these sections.
+% Requires amsmath, amssymb, amsthm, a theorem and a lemma environment.
+\section{A common mask at each label}
+\label{sec:private-masks}
+
+The mask sizes must be fixed before the positions, slots and
+announcements are known. We first fix the size of a small
+private cube. We can then preserve a player's entire response
+function on that cube as one finite deletion color. A single
+mask at each label makes every line comparison a comparison
+of the full visible tuple.
+
+\paragraph{Factors and states.}
+Let $I$ consist of $d\ge2$ labels. Take a finite family
+$\mathcal M$ of factors with $T_M=I\setminus M$ nonempty.
+Factor $M$ has a finite nonempty state space
+$B_M$. Write $B=\prod_M B_M$ and allow any nonempty set
+$\Omega\subseteq B$ of acceptable state tuples. Gate patterns
+and any desired consistency restrictions may be imposed in
+$\Omega$. The combinatorial selections will work on the
+entire product before restriction to $\Omega$.
+
+Each label has just one mask $x_i\in[n]$. A factor is a map
+\[
+              H_M:[n]^{T_M}\longrightarrow B_M\cup\{\bot\}.
+\]
+The value $\bot$ means there is no edge. We write $H(x)$ for
+the whole vector of values on the corresponding faces of $x$.
+For $b\in B$ let $\nu_b$ be the uniform law on the tuples with
+$H(x)=b$, which will all have nonempty support. The actual
+line at $i\in T_M$ is
+\[
+                     x_{T_M\setminus\{i\}}
+                       =x_{I\setminus(M\cup\{i\})}.
+\]
+It uses the whole mask of every displayed label.
+For a line $u$ a local address has a finite key $Y$ in a
+fixed bounded alphabet $\mathcal Y_{i,M}$. It comes with a
+specified lookup
+\[
+          s_{i,M,u,Y}:B_M\longrightarrow\{-1,1\}.
+\]
+A value $+1$ means grant and $-1$ means denial. The key
+can name a program relative to this exact line. Its lookup
+can depend on the line, but reads only its own factor state.
+
+\paragraph{Rows and positions.}
+At each mask $x_i$ take finitely many possible slots carrying
+a finite row of physical signs $X_{i,p}$. The following data
+at $i$ are common to all its masks. Partition the positions
+into families indexed by $r$, each consisting of its first
+position and zero or more copies. Write $r(p)$ for the family
+of $p$. The ideal source $R_i$ consists of independent fair
+signs $U_r$ and $V_\ell$. Each copy has a multiplier index
+$\ell=\ell(p)$, distinct within a family. Different families
+may share a multiplier index. For each multiplier specify
+one line description $(M,u,Y)$ with $i\in T_M$, or an empty
+description. Define
+\[
+   m_\ell(x_i,R_i)=
+   \begin{cases}
+     s_{i,M,u,Y}(b'),&
+       \text{if }H_M(u,x_i)=b'\in B_M,\\
+     V_\ell,&\text{if there is no such edge or no description}.
+   \end{cases}
+\]
+The first case requires a line description. For a first
+position use multiplier $1$. The ideal sign at $p$ is
+\[
+            F_{i,p}(x_i,R_i)=U_{r(p)}\,m_{\ell(p)}(x_i,R_i)
+\]
+with this convention. Fixed sign changes may be absorbed into
+the predictions. Each position may also carry an exceptional
+singleton in $[n]$, outside which the following approximation
+is required.
+
+At every fixed mask there is a joint law of a possible slot
+and the fair source $R_i$ such that at every position outside
+its singleton exception
+\[
+            \Pr\{X_{i,p}\ne F_{i,p}(x_i,R_i)\}\le\delta .
+                                                               \tag{P1}
+\]
+The conditional laws of the slots can otherwise be arbitrary.
+When a slot system is needed only at masks occurring in
+acceptable tuples, extend the others by ideal dummy slots.
+An announcement at $i$ gives two distinct positions and two
+predicted signs as an arbitrary function of the masks and slots
+outside $i$. Additional marks from a fixed finite alphabet
+are allowed. Extend the announcements arbitrarily on unused
+views, always respecting this visibility.
+
+For example, Theorem~\ref{t:private-many} supplies (P1)
+for a batch with one multiplier per later interval. At $x_i$
+use the prescribed sign at every completing line. For each
+remaining interval use its own independent fair $V_\ell$.
+This chooses the grant pattern. Take the corresponding actual
+history of the simultaneous coupling. The reduced ideal signs
+are the $U_r$, independent of these choices. All required
+grants hold on the support. Ordinary fair positions are
+one-member families, and independent batches can be concatenated
+without summing their coordinate errors. This use of the theorem
+requires that the actual slots admit those histories and the
+specified common family structure.
+
+\paragraph{Local and foreign descriptions.}
+For an announced copy the description $(M,u,Y)$ is local if
+$u$ is the actual line at $i$. Otherwise it is foreign. These
+flags can be computed from the visible tuple. A foreign hit
+means that $H_M(u,x_i)\ne\bot$, regardless of the state.
+A singleton hit means that $x_i$ is the exceptional singleton.
+A foreign description without a hit uses the independent
+fallback multiplier, just as an empty description does.
+We will eliminate all hits of both kinds, including on the
+full private cube.
+
+\paragraph{A finite approximation by independent face choices.}
+Write $x$ for a uniform tuple in $[n]^I$. For every nonempty
+face $S\subseteq I$ put
+$G_S(x_S)=(H_M(x_S):T_M=S)$, a trivial color when no
+such factor occurs. Write $\pi_S$ for a fixed target law
+on the color set. For a function on this face write
+\[
+   \|D\|_{\square,S}=\max_{A_j}
+        \left|\mathbb E_{x_S} D(x_S)
+                    \prod_{j\in S}\mathbf1_{A_j}(x_{S\setminus\{j\}})\right|
+\]
+where the $A_j$ are arbitrary sets on the indicated subfaces.
+For a singleton the norm is the absolute value of the mean.
+
+\begin{lemma}\label{l:private-face}
+Given a color bound $Q$ and $\varepsilon>0$, there is a
+$\kappa>0$ depending only on these and the fixed face and
+state alphabets with the following property. Suppose
+\[
+       \|\mathbf1_{\{G_S=a\}}-\pi_S(a)\|_{\square,S}\le\kappa
+                               \qquad(S,a).
+                                                               \tag{P3}
+\]
+For arbitrary functions $f_i(x_{-i})$ with at most $Q$ values,
+the joint law of $(G_S,f_i)_{S,i}$ is within $\varepsilon$
+in total variation of the following experiment. Draw independent
+$G'_S$ with laws $\pi_S$ and an independent shared random
+seed $U$. Output the $G'_S$ and
+\[
+                f'_i\bigl(U,(G'_S:\varnothing\ne S\subseteq I\setminus\{i\})\bigr)
+\]
+for suitable functions $f'_i$.
+\end{lemma}
+
+\begin{proof}
+We work downwards through the sizes $t=d,d-1,\ldots,2$.
+At every nonempty face $S$ keep a finite color $C_S(x_S)$,
+initially consisting of $G_S$ where present, together with
+$f_i$ when $S=I\setminus\{i\}$. Missing components are constant.
+At the start of size $t$, the alphabets at size $t$ and
+above have fixed bounds.
+
+For $|S|=t$ let $D_S$ be the vector of current colors on its
+immediate subfaces. Refine only colors of size $t-1$ until,
+for all $S$ of size $t$ and all their colors $c$,
+\[
+  \left\|\mathbf1_{\{C_S=c\}}
+              -\Pr(C_S=c\mid D_S)\right\|_{\square,S}\le\lambda_t .
+                                                               \tag{P4}
+\]
+Indeed, if a product of indicators witnesses a violation, add
+each indicator to the color of its subface. The sum
+\[
+        \sum_{|S|=t}\sum_c
+               \mathbb E\bigl[\Pr(C_S=c\mid D_S)^2\bigr]
+\]
+increases by at least $\lambda_t^2$. This follows by the
+orthogonal projection identity, since the witness product
+is measurable after the refinement and has norm at most one.
+The sum is at most $\binom dt$. Thus the new alphabet bounds
+depend only on earlier bounds and $\lambda_t$.
+
+Compare the joint law of the current size-$t$ colors and all
+\emph{initial} colors of smaller size with one obtained by
+drawing the smaller faces from $x$ and then independently
+generating the size-$t$ colors from their conditional laws
+given the $D_S$. On a specified atom, replace the size-$t$
+indicators one by one. With $x_{I\setminus S}$ fixed, every
+other factor depends on a proper subset of $S$. This includes
+a previously replaced conditional probability, which is a
+function of the coordinates of another size-$t$ face.
+Their product groups into functions in $[0,1]$ on the immediate
+subfaces of $S$. By averaging indicator level sets, (P4)
+bounds the cost of each replacement by $\lambda_t$.
+Thus the error per atom is at most $\binom dt\lambda_t$.
+The number of atoms compared was bounded \emph{before}
+refining the smaller colors, so choose $\lambda_t$ to make
+this total variation error at most $\varepsilon/(2d)$.
+
+In each new conditional law first draw the component $G_S$
+and then the rest of $C_S$ given it and $D_S$. Replace the
+first draw by an independent one with law $\pi_S$, using
+arbitrary completions on null classes. Write $q_S,l_S$ for
+the alphabet sizes of $G_S,D_S$. The average cost in total
+variation is bounded by
+\[
+ \tfrac12\sum_{a,v}
+   \left|\Pr(G_S=a,D_S=v)-\pi_S(a)\Pr(D_S=v)\right|
+       \le\tfrac12 q_S l_S\,\kappa ,
+\]
+since each atom of $D_S$ is an allowed product in (P3).
+After all
+alphabet bounds have been chosen, take $\kappa$ so small that
+the sum of these costs at each size is at most
+$\varepsilon/(2d)$.
+
+The remaining input to the size-$t$ kernels is precisely
+the refined size-$(t-1)$ vector and the initial colors below
+it. Approximate this law at the next step. Applying the
+already constructed kernels to that approximation cannot
+increase its total variation error. The singleton colors
+are independent since they use different coordinates.
+Replace each singleton $G_S$ by an independent draw from
+$\pi_S$, then draw the rest of its color conditionally.
+The same estimate with $l_S=1$ applies by (P3).
+Generating upwards from singletons now costs at most
+$\varepsilon$ in total. Use independent seed coordinates
+for the remaining conditional draws at all ranks, separately
+from every $G'_S$. Each color is then generated using only
+states of subfaces of its own face, including that face.
+This proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{t:private-masks}
+Fix $L\ge4$ before constructing the factors. The factors can
+be chosen so that for any rows and announcements as above
+there is a random choice of the following finite data,
+made before sampling independent uniform
+$y_i\in\{-1,1\}^L$.
+\begin{enumerate}
+\item There is one slot at each mask for each $y_i$, used in
+every tuple with that mask and row value. For every $b\in B$
+there is a full mask tuple $x^b$ with $H(x^b)=b$. On every
+$(x^b,y)$ there are no foreign or singleton hits.
+\item At $i$ the request template is a function of
+\[
+                         y_{-i},\quad (b_M:i\in M).
+\]
+It records the predictions, the additional marks, first
+positions versus copies, equality of the two family indices,
+and all local, foreign, empty and singleton flags. For each
+local copy it records $(M,Y)$ and the sign lookup table.
+The line itself need not be recorded.
+The template gives each distinct first source and each
+distinct fallback source in the request a different index
+in $[L]$ and a fixed sign offset. To evaluate the template,
+substitute the indicated signed coordinates of $y_i$ for the
+sources, and the recorded lookup at $b_M$ for each local multiplier.
+Only these last lookups use hidden states.
+\item Let $\widehat Z_i(b,y)$ test the two template signs
+against the predictions, and $Z_i(b,y)$ test the two actual
+signs in the selected slot. With expectation over the random
+choice of data as well as $y$,
+\[
+   \mathbb E\max_{b\in\Omega}
+       \sum_{i\in I}|Z_i(b,y)-\widehat Z_i(b,y)|
+                 \le 2d|\Omega|\bigl(2\delta+6/L\bigr).       \tag{P2}
+\]
+For each fixed $b$, conditional on all the slot maps and
+source substitutions made before edge selection, the law
+of $x^b$ is bounded by $2\nu_b$.
+\end{enumerate}
+Consequently for any desired additive error one can fix $L$
+and $\delta$ using only that error, $d$ and $|\Omega|$, and
+then fix the factors. No bound on the number of slots, sources,
+positions or batches is needed.
+\end{theorem}
+
+\begin{proof}
+We bound the required number of colors before fixing $n$.
+The random choices on the source rows will be made once
+the slot data have been supplied.
+
+\paragraph{Restricting the source rows.}
+For every primitive source $a$ of label $i$ choose an independent
+uniform $h_i(a)\in[L]$ and independent fair offset $\tau_i(a)$.
+Use the same map at every mask of $i$. Substitute
+\[
+                     R_i(a)=\tau_i(a)y_i(h_i(a)).
+\]
+For every fixed $y$ these are independent fair signs under the
+random offsets, even given all the maps $h_i$. For each mask
+and each value of $y_i$ sample a slot from its conditional law
+given this source vector. Use auxiliary randomness independently
+across labels. This defines all slot maps before choosing any
+edges.
+
+At any fixed $x$ and $y$, the announced positions at $i$ are
+independent of these random choices at $i$. Their two ideal
+expressions involve at most four primitive sources. Include a
+fallback for every nonlocal copy, even before checking whether
+a foreign hit occurs. The probability of a collision of hash
+indices for different sources in this list is at most $6/L$.
+In case of a collision reassign the distinct sources injectively
+in order of first appearance, keeping literal repetitions
+identified. This repair is only for evaluating the template.
+For every fixed $x,y$ the probability of this repair or of any
+disagreement in (P1) on the two nonexcepted positions is at
+most $6/L+2\delta$ per label. This is an estimate before
+selecting the edge representatives.
+
+\paragraph{The finite colors.}
+Fix all the preceding random data. At each $x_{-i}$ record
+the entire function of $y_{-i}$ giving the template in item 2.
+Include the local lookup descriptions and the foreign flags.
+Leave the local sign values for evaluation. The offsets and
+the repaired source indices can be recorded without using
+$y_i$ or $x_i$, since the family structure and the substitutions
+are common across masks. Only equality patterns of source names
+within the request are needed. The actual position numbers and
+the actual lines need not be recorded. Hence the number $Q$
+of possible functions has a bound determined by $d,L$,
+the factor and address data, and the mark alphabet. For
+example, if $A$ bounds the finite number of templates at
+one input, one can take $Q=A^{2^{L(d-1)}}$. The bound is
+independent of $n$ and of all subsequent slot data.
+
+\paragraph{Choosing the common masks.}
+Fix $p\in(0,1)$ small. For each $M$ and each tuple of its
+face, independently set $H_M=\bot$ with probability $1-p$
+and otherwise choose a uniform state in $B_M$. Use the
+corresponding product laws $\pi_S$ in (P3). Set
+\[
+             w=\prod_M \frac p{|B_M|},\qquad
+             w_i=\prod_{M:\,i\in T_M}\frac p{|B_M|}.
+\]
+Thus the target mass of every $b\in B$ is $w>0$. Take
+$\varepsilon<w/(16|B|)$ in Lemma~\ref{l:private-face}
+with the color bound $Q$ just obtained.
+
+For arbitrarily large $n$ we can impose (P3) with its required
+$\kappa$. Indeed, for each $S,a$ and fixed product test,
+the sum defining the discrepancy is an average of
+$n^{|S|}$ independent bounded centered terms. The probability
+of exceeding $\kappa$ is at most
+$2\exp(-2\kappa^2 n^{|S|})$, while there are at most
+$2^{|S|n^{|S|-1}}$ products. This handles every face and
+state by a union bound.
+
+At the same time impose the following completion estimates.
+For every $i$, every visible tuple $x_{-i}$ and every $b\in B$,
+let $D$ denote the set of $z\in[n]$ such that substituting
+$x_i=z$ gives $H_M=b_M$ at every incident factor $i\in T_M$.
+Require
+\[
+ \begin{split}
+         |D|&\ge n w_i/2,\\
+         |\{z\in D:H_M(u,z)\ne\bot\}|&\le 2npw_i
+ \end{split}                                                    \tag{P5}
+\]
+for every incident factor $M$ and every line $u$ different
+from the actual line. The counts have binomial laws with
+means $n w_i$ and $npw_i$, respectively. The foreign edge
+entry is distinct from the entries imposing the incident
+states, and different $z$ use disjoint entries. All parameters
+other than $n$ are fixed and there are only polynomially many
+choices of the indicated tuples. Binomial concentration
+therefore gives these estimates simultaneously with (P3).
+
+\paragraph{Choosing representatives.}
+For fixed substitutions and slot maps let $f_i(x_{-i})$
+be the function on the entire visible cube recorded above.
+Use Lemma~\ref{l:private-face}. For each $b\in B$ its
+actual probability under uniform masks is at least
+$w-\varepsilon>0$. Conditional on that state vector, the
+law of the deletion colors under $\nu_b$ has total variation
+distance at most $2\varepsilon/w$ from
+\[
+                       \bigl(f'_i(U,(b_M:i\in M))\bigr)_{i\in I}.
+\]
+Indeed compare the corresponding joint events and the two
+masses of the conditioning event, then divide by the target
+mass $w$. The stated dependence holds because
+$T_M\subseteq I\setminus\{i\}$ exactly when $i\in M$.
+
+Sample one shared $U$ for the entire product $B$. At each
+$b$ couple the displayed vector maximally to the actual
+deletion colors, and then draw $x^b$ from $\nu_b$ conditional
+on its actual colors. Formally, sample from these coupling
+kernels given the displayed vector, independently across $b$
+conditional on $U$. Each $x^b$ has marginal $\nu_b$. The
+probability of any color disagreement anywhere is at most
+$2|B|\varepsilon/w<1/8$.
+
+Under $\nu_b$, conditional on any occurring $x_{-i}$,
+$x_i$ is uniform on $D$ from (P5), since the other factors
+are already fixed. At fixed $y$ the announcement at $i$ and
+both its descriptions have been determined by the visible
+tuple. Thus (P5) bounds the probability of a foreign hit at
+one announced position by $4p$, and of a singleton hit by
+$2/(nw_i)$. These estimates hold for every choice of the
+descriptions, even after the arrays have been inspected.
+The probability of any such hit on any state tuple and any
+cube input is therefore at most
+\[
+            2d|B|\,2^{Ld}
+                        \left(4p+\frac{2}{n\min_i w_i}\right).
+\]
+Choose $p$ small enough at the start, then $n$ sufficiently
+large at the end, to make this less than $1/4$.
+
+For each fixed choice of the substitution and slot data
+condition the preceding sampling of $U,(x^b)_b$ on no
+disagreement and no hit. This event has probability at least
+$1/2$. The marginal of $x^b$ is now dominated by $2\nu_b$,
+and the substitution and slot data themselves retain their
+original laws. The common responses agree for all cube inputs
+at once, so we may fix the resulting data before sampling the
+independent rows $y_i$. This proves the first two assertions
+and the domination. The domination factor can be made
+arbitrarily close to one by taking $p$ smaller, then making
+$\varepsilon/w$ smaller and $n$ larger.
+
+\paragraph{The error after selection.}
+For a fixed $b,y,i$, if the repair and the errors in (P1)
+are absent at $x^b$, the two actual signs agree with the
+template evaluation. Indeed, a local line necessarily completes
+with the displayed state, and every nonlocal description uses
+a fallback. Apply the domination to the indicator of repair
+or nonexcepted disagreement, first holding the substitution
+and slot data fixed. Now average over these data at each
+fixed original $x$ under $\nu_b$. The preceding bound gives
+$2(6/L+2\delta)$ per label. Summing this estimate over
+$b\in\Omega$ and $i$, then averaging over $y$, proves (P2).
+In particular the number of masks is never a multiplier in
+the error.
+\end{proof}
+
+\paragraph{The resulting two-sign tests.}
+Fix the reduced data, $b$ and $y_{-i}$. Write the predicted
+signs as $a_1,a_2$ and the two evaluated signs as $P_1,P_2$.
+Then
+\[
+          \widehat Z_i
+             =\tfrac14(1+a_1P_1+a_2P_2+a_1a_2P_1P_2).
+\]
+Each $P_j$ is a signed nonconstant character in the independent
+coordinates of $y_i$ of degree at most two. The conditional
+mean is $1/4$ unless the family indices coincide and neither
+position uses a fallback. In that case the product of the
+two source signs cancels, and the mean is
+\[
+                     \tfrac14(1+a_1a_2m_1m_2),
+\]
+where $m_j$ is its local sign or $1$ at a first position.
+Indeed the copies of one family have distinct multipliers,
+and the template keeps distinct source coordinates distinct.
+Thus the centered test has degree at most four and sum of
+absolute coefficients at most $3/4$. The locality assertion
+concerns the request template. Both the conditional mean and
+the centered test can still use the specified hidden sign
+lookups when evaluated.
+
+\paragraph{Repeated addresses.}
+For use with independent address signs, require within each
+family that distinct copies with line descriptions have
+distinct triples $(M,u,Y)$. Two local copies of one family
+then have distinct $(M,Y)$, since the actual line at a fixed
+factor is unique. In a matching batch one can use a single
+later interval for each distinct description. All requirements
+at that description go into the same finite color vector
+before applying Theorem~\ref{t:private-many}. If a batch
+involves several labels, this convention requires grouping
+the demands consistently at the labels using the same
+interval, or making their addresses distinct. The mask
+selection by itself does not separate repeated addresses.
+Such separation matters since two copies with the same local
+lookup and the same first source have identical ideal signs.
+
+\paragraph{A sufficient source of private signs.}
+Suppose the reduced states are generated from additional
+independent private signs and external parameters. At fixed
+external parameters require that $b_M$ can be computed using
+only the private signs of labels in $T_M$. Suppose every
+local sign used at $i$ has the form
+\[
+                 s_{i,M,u,Y}(b_M)=\eta_{i,M,Y}\xi_{i,M,Y},
+\]
+where the $\xi_{i,M,Y}$ are fresh independent private signs
+of $i$, independent also of the cube rows. The multiplier
+$\eta_{i,M,Y}\in\{-1,1\}$ can depend on other labels'
+private signs and on external parameters. For example, for
+two endpoints $i,j\in T_M$ one can use the product of their
+fresh signs, with opposite fixed offsets at the two endpoints.
+The endpoint addresses and pairings in this example are fixed
+by the external parameters.
+
+Assume the address separation above, and that these endpoint
+identities hold for every recorded local lookup table.
+At fixed other rows,
+including their additional signs, the request at $i$ is
+independent of all its own private signs. Every evaluated
+position is a signed character of degree at most two on
+the enlarged private row. The product for distinct positions
+is nonconstant, since different first sources survive unless
+the family is shared, and in a shared family the multiplier
+coordinates are distinct. The centered score is therefore
+$\widehat Z_i-1/4$ on this enlarged row, with degree at most
+four and coefficient sum at most $3/4$. For an application
+with adaptive external parameters one must still check which
+of them can affect the resulting tests.
+
+\paragraph{Use with an adaptive state.}
+All reduced data may be held fixed in any estimate on the
+independent cube rows $y_i$. The same rows and templates are
+used at all states. For any additional losses $C(b,y)$
+unchanged between the actual and template experiments, the
+absolute change in the expectation of
+\[
+               \min_{b\in\Omega}
+                      \left(C(b,y)+\sum_i Z_i(b,y)\right)
+\]
+is at most the right side of (P2), by the pointwise bound
+by the maximum over states. A nonnegative cost at a fixed
+state on the original slots can also be estimated using the
+same factor-two domination. At a fixed mask tuple and cube
+input the unselected slot laws, averaged over substitutions
+and auxiliary randomness, are precisely the original product
+of the prescribed slot marginals.

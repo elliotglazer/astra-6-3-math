@@ -1,0 +1,207 @@
+\section{Using conditional probabilities for individual targets}
+
+Here we weaken the probability hypothesis for at most two viewers
+per resource. The notation is that of Theorem~\ref{thm:two-soft}.
+Suppose the independent mask laws satisfy the moment and absence
+bounds in that proof, with error \(\delta=o(1)\), on a retained
+set \(J\) of all but \(o(d)\) actors. For a sequence \(a=o(1)\)
+suppose that for \(i,j\in J\), \(i\ne j\), and each specified
+target \(v\) containing \(j\),
+\[
+   \Pr(f_i=v,\ i\text{ active}\mid b_{\{i,j\}})\le a
+                                                        \tag{7}
+\]
+almost surely. There is no bound on the sum over \(v\).
+Under these hypotheses the coefficient estimate (5) and hence
+the \(o(d)\) conclusion still hold. For a prescribed positive
+fraction of misses it suffices to take \(a,\delta\) sufficiently
+small constants and the number of partitions sufficiently large
+but constant, all depending on that fraction, \(L\), and \(\beta\).
+
+\begin{proof}
+Retain the reductions for inactive actors and empty targets.
+For each observer color \(H=B,C\), give each mask index an
+independent chance \(u=1/R_0\) to be in a set \(T_H\). Initially
+these two sets are independent of the partition and inputs.
+For an eligible actor \(i\), let \(W'_{i,H}\) consist of
+\(W_{i,H}\) and its inputs whose mask indices belong to \(T_H\).
+Use the local test
+\[
+    \Pr(f_i=v,\ i\text{ active}\mid W'_{i,H})\le\eta,
+    \qquad v=f_i,\quad \eta=a^{1/5}.                     \tag{8}
+\]
+The conditional probability on the left is evaluated for a
+prescribed target before substituting the actual one. It uses
+the original product law and the indicated sets of coordinates.
+We may increase \(a,\delta\) so both are positive.
+
+\subsection*{Testing a random extra set}
+
+The earlier estimate of the fraction of failing eligible placements
+holds with \(O(1/R_0)\) in place of \(10/R_0\), now averaging over
+the extra set as well. To check it, fix \(i,v,H\), fixing the
+placement of the at most two members of \(v\cap S\) in the two
+observer parts. Condition on the common mask \(b_{\{i,j\}}\)
+if \(j\in v\cap H\), and otherwise on nothing. The resulting
+conditional probability \(p_v\) of this active target is at most
+\(a\), by (7) and the nonempty \(v\cap S\).
+
+Make \(R_0\) trials by partitioning the remaining vertices as
+in the proof of the theorem and, independently, partitioning all
+mask indices into \(R_0\) equiprobable parts, using the corresponding
+part as the extra set. Apart from the conditioned common mask, each
+input occurs in at most two trials, once through the vertex
+partition and once through the mask partition. For fixed partitions,
+three specified trials fail their proposed test simultaneously
+with conditional probability at most \((p_v/\eta)^{3/2}\),
+by the read-two intersection bound. Summing over \(v\) after
+integration costs at most \(O(\sqrt a/\eta^{3/2})=o(1)\),
+since the unconditional probabilities sum to at most one and
+there are at most two placement patterns per target. The count of
+failing trials is at most two plus the number of failing triples.
+As before, Markov's inequality and summation over the two colors
+give the assertion. Conditioning on the exclusion of the other
+endpoint from H costs at most \(1/(1-u)\).
+
+Take \(R\to\infty\) with
+\(R=o(\min(\log(1/a),\log(1/\delta)))\), and
+\(r=\lfloor u^2R/3\rfloor\).
+For each actor use just its first \(r\) geometrically eligible
+slots. At each slot evaluate the probability of failure of each
+test (8) over the extra sets, keeping the partition and input fixed.
+For locally typical inputs, except with probability \(o(1)\)
+over the schedule, the \(r\) slots exist and the sum of these
+failure probabilities over the two tests and the \(r\) slots is at
+most \(r/1000\), by choosing \(u\) sufficiently small and using
+bounded-variable concentration. Fix a schedule with all but
+\(\epsilon d/20\) active nonempty actors meeting this condition
+outside input probability \(\exp(-\omega(d))\), by averaging,
+Markov and the read-two inequality as in the theorem.
+Require also the earlier spoiling estimate, counting only arrows
+\(j\to i\) for which \(j\notin U_i\). Its proof uses precisely
+this nonreciprocity condition on the designated arrows.
+
+\subsection*{Which extra indices can spoil a reciprocal request?}
+
+For a fixed source \(i\) meeting the preceding slot condition
+and a neighbor \(j\in U_i\), choose one of its \(r\) slots
+uniformly and let H be the observer color of \(j\) there. Draw a
+fresh Bernoulli extra set T of density u. Let F be the indicator
+of failure of test (8) for this H and T. Its mean is at most
+\(1/1000\). Call an index V pivotal for \(i,j\) if
+\(\mathbb E(F\mid V\in T)>1/20\).
+There are at most \(C_u\) such indices. In fact, by Bessel's
+inequality on the independent centered membership indicators,
+\[
+ \sum_V \frac{u}{1-u}
+   \big(\mathbb E(F\mid V\in T)-\mathbb E F\big)^2
+       \le \operatorname{Var}(F)\le1 .
+\]
+Only indices containing \(i\) can be pivotal, and the lists are
+local functions at \(i\).
+
+Except with probability \(\exp(-\omega(d))\), fewer than
+\(\epsilon d/20\) sources have a neighbor \(j\in U_i\) whose
+active request \(f_j\) is on this list. Indeed such a request
+contains \(i\), so at least half as many distinct \(j\)'s would
+be present. Use a fresh random vertex part D of small constant
+density. For each such \(j\) designate one of its sources i.
+With positive constant probability over D, \(i\in D,\ j\notin D\),
+and any other endpoint of \(f_j\) lies outside D. Except for the
+usual locally exceptional \(j\)'s, a positive fraction of these
+placements also have
+\[
+    \Pr(f_j=v,\ j\text{ active}\mid W_{j,D})\le\eta,
+          \qquad v=f_j .
+\]
+This is the disjoint-parts estimate for individual targets from
+(7), without any extra sets. It applies to both possible
+designated endpoints, so the designation need not be local.
+Consequently a linear number of these coincidences would survive
+with probability bounded below over D. Conditional on all inputs
+visible to D the incoming candidates \(i\in D\) and all their
+lists are fixed. A linear number of surviving \(j\)'s would have
+only a bounded number of candidate \(i\)'s each, since altogether
+there are at most \(2d\) arrows. Their conditional chances of the
+specified coincidences and tests are \(O(C_u\eta)\). The read-two
+bound and a union bound prove the claim. Inactive reciprocal
+neighbors can spoil at most two sources each. As before the
+probability estimates in this step require no nonlocal indicator
+in the eventual expansion.
+
+\subsection*{Conditioning the extra sets}
+
+Now draw independent extra sets, one for each round and observer
+color, conditional on containing the hidden targets of all actors
+in that observer color in the round. This conditioning is performed
+for a fixed input profile. Membership of all other indices is still
+independent. On an unspoiled slot at \(i\) the only required
+index for an observer color H that can affect its test is \(f_j\)
+for the unique \(j\in U_i\cap H\), if any. Every other required
+index containing \(i\) would be a nonreciprocal spoiling arrow.
+For sources without pivotal or inactive reciprocal hits, the sum
+of conditional failure probabilities over their unspoiled slots
+is therefore at most \(2r/20+r/1000\). Charge each reciprocal
+neighbor across all its slots to the nonpivotal estimate, and use
+the unconditional slot estimate where no index was required.
+
+After the preceding exclusions there are at least a constant
+times \(dr\) expected successful slots. Conditional on the input
+profile each independent extra-set membership is read by at most
+two slot tests at different actors. Different rounds use independent
+sets. Thus the chance that no round has \(\Omega(d)\) successful
+sources is \(\exp(-\Omega(dR))\). Apply the read-two inequality to
+the exponentials of minus a small constant times each slot indicator
+and use the exponential moment bound for a Bernoulli variable.
+The first successful round can be selected using only the local
+slot tests, without testing for nonreciprocity or pivot lists.
+
+To return to the original independent extra sets, for each observer
+color H in each round insert the density
+\[
+       u^{-|D_H|}\prod_{j\in H}\mathbf1_{\{f_j\in T_H\}},
+       \qquad D_H=\{f_j:j\in H\}.
+\]
+On the full cap event \(K_S\) the first factor is also separable
+after averaging. Take \(z=u/4\) and independent phases
+\(\xi_V\) with angular density
+\[
+ 1+2u^{-1}\sum_{m=1}^L z^m\cos(mt)
+\]
+against normalized arc length. It is nonnegative, and
+\(u^{-|D_H|}=z^{-|H|}\mathbb E_\xi\prod_{j\in H}\xi_{f_j}\)
+on \(K_S\). Use fresh phases for each round and color. The cost
+is \(\exp(O_u(dR))\). Insert these identities before separating
+the full cap, then use the theorem's cap phases and retain the
+four individual group caps. The additional indicator that every
+observer names a mask in its extra set is local to that observer.
+
+For the chosen round remove the B factor by duplicating the masks
+touching A that are neither visible to B nor in \(T_B\).
+The B factor is independent of these masks because its hidden
+targets must belong to \(T_B\). Do the same for C. The masks
+avoiding the passive part are again shared between all four copies.
+The coordinates in common at any source between the first and
+another copy form \(W'_{i,B}\), \(W'_{i,C}\), or their intersection.
+For each specified target the conditional probability that the
+first copy names it and passes its test is at most \(\eta\).
+For the intersection, average the same statement conditional
+on either larger set. The four-copy argument gives (5), with
+the expanded terms bounded by
+\[
+ \exp\left(-\Omega\left(d\min\{\log(1/\delta),\log(1/\eta)\}\right)
+                      +O_u(dR)\right).
+\]
+All discarded probabilities were \(\exp(-\omega(d))\) before
+expansion.
+
+For fixed error tolerance first choose the fraction defining a
+large S small enough for the binomial contribution in Jensen's
+bound. Choose \(u\) as above, and then \(R\) a sufficiently
+large fixed constant that the exponential errors in the schedule
+and slot arguments beat the desired fixed multiple of d in the
+exponent. The local failure probability from the schedule can
+be made arbitrarily small by this same choice of R. Finally take
+\(a,\delta\) sufficiently small that every remaining exponential
+error, including the expanded terms, satisfies that bound.
+\end{proof}

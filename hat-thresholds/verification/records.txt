@@ -1,0 +1,6 @@
+PASS six-seat lists 650291
+Single-seat deletions 3901746
+Free-seat record predictions 1979752
+One-private lower and upper cases 362511 230845
+T(R) predictions 621318
+Maximum positions erased 2

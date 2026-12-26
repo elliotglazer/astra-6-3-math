@@ -1,0 +1,354 @@
+% Independent note. Requires amsmath, amssymb, amsthm, theorem, lemma,
+% corollary environments. No external sources needed.
+\section{Rigidity for countably supported choices}
+
+Let $X=Y=\{0,1\}^{\omega}$, each with its fair product probability.
+We call a continuous real function of a stack of degree at most $k$
+if every iterated difference in $k+1$ distinct coordinates vanishes.
+Here the difference in a coordinate is the value at one minus the
+value at zero, with all other bits unchanged. In particular, any
+uniform limit of linear combinations of indicators of cylinders
+specifying at most $k$ bits has degree at most $k$.
+
+\begin{lemma}
+If continuous functions on $X$ of degree at most $k$ converge
+pointwise, then they converge uniformly.
+\end{lemma}
+\begin{proof}
+Use induction on $k$, starting with constants. The differences of
+the sequence in any fixed coordinate converge uniformly by induction.
+Fix $\epsilon>0$. The closed sets
+\[
+  C_N=\{x: |f_n(x)-f_m(x)|\le\epsilon\text{ for all }n,m\ge N\}
+\]
+cover $X$. By the Baire category theorem some $C_N$ contains a
+cylinder fixing finitely many coordinates. Move any $x$ to this
+cylinder by changing just these coordinates. For large $n,m$ the
+total change in $f_n-f_m$ is at most $\epsilon$, uniformly in $x$,
+by the uniform Cauchy property of those finitely many differences.
+Thus the original sequence is uniformly Cauchy.
+\end{proof}
+
+\begin{theorem}\label{t:countable-rigidity}
+Suppose $P_x(y)$ and $Q_y(x)$ are uniformly bounded. Each $P_x$ is
+continuous and centered on $Y$. Each $Q_y$ is continuous, centered
+and of degree at most a fixed $k$ on $X$. Assume
+\[
+                        P_x(y)\le Q_y(x)
+                        \qquad(x\in X,\ y\in Y).
+\]
+Then equality holds everywhere. Moreover both maps assigning the
+continuous functions are continuous for the uniform norm.
+\end{theorem}
+\begin{proof}
+Neither map assigning the functions is assumed measurable. Put
+$\epsilon_j=2^{-j}$. From a fixed countable dense set of continuous
+functions on $X$ choose the first $U_j(\cdot,y)$ bounded by a
+common bound one larger than the original bound, such that
+\[
+   U_j(x,y)\ge P_x(y)\quad\text{for all }x,\qquad
+   \int_X U_j(x,y)\,dx\le 2\epsilon_j .
+\]
+Approximating $Q_y+\epsilon_j$ within $\epsilon_j$ gives existence.
+For each candidate the domination test is closed in $y$, being
+an intersection of closed sets. Thus $U_j$ is jointly Borel.
+
+The continuous functions $u_j(x)=\int_Y U_j(x,y)\,dy$ are
+nonnegative and have integrals at most $2\epsilon_j$. On a Borel
+set $E\subseteq X$ of full measure, $u_j(x)\to0$. For $x\in E$,
+\[
+          \|U_j(x,\cdot)-P_x\|_{L^1(Y)}=u_j(x)\longrightarrow0 .
+\]
+It follows that $x\mapsto P_x$ on $E$ is Borel with values in
+$C(Y)$ with its uniform norm. Indeed the averages of $P_x$ on
+any fixed cylinder are Borel in $x$ by this convergence. Taking
+shrinking cylinders gives the evaluations at a countable dense
+set of points of $Y$, and these determine uniform distances to
+every fixed continuous function.
+
+The function $y\mapsto\int_E P_x(y)\,dx$ is continuous, has
+integral zero and is everywhere at most $\int_X Q_y(x)\,dx=0$.
+Hence it vanishes identically. For each $y$, $P_x(y)=Q_y(x)$
+for almost every $x\in E$. To obtain one full-measure set working
+for \emph{all} $y$, take the law of $(x,P_x)$ on $X\times C(Y)$
+for $x\in E$. Its support has full measure since this space has
+a countable base. For every $y$ the closed set
+\[
+                       \{(x,f): f(y)=Q_y(x)\}
+\]
+has full measure, so it contains the entire support. Consequently
+there is a dense set $E'$ of full measure in $X$ on which equality
+holds simultaneously for every $y$.
+
+The construction through the support step used only continuity
+and centering. Applying it to $-Q_y(x)\le -P_x(y)$ with the roles
+exchanged gives a dense set $D$ of full measure in
+$Y$ on which equality holds for every $x$.
+
+For any $y_0$ take $y_j\in D$ converging to $y_0$. Then
+$Q_{y_j}(x)=P_x(y_j)\to P_x(y_0)$ pointwise in $x$. By the
+lemma convergence is uniform. Thus $P_x(y_0)$ is continuous and
+centered as a function of $x$, and domination by $Q_{y_0}$
+forces equality. This proves the assertion at every pair.
+For any convergent sequence $y_j\to y_0$ the same lemma now
+gives $Q_{y_j}\to Q_{y_0}$ uniformly. Joint continuity follows,
+and compactness gives uniform continuity for the other map as well.
+\end{proof}
+
+In particular for two players guessing $K$ bits, each may use
+an arbitrary distribution on the countable set of actions at each
+visible stack, without any measurability requirement in that stack.
+The success probabilities $A_y(x),B_x(y)$ are continuous in their
+own arguments, of degree at most $K$ and of integral $p=2^{-K}$.
+This follows by uniform approximation by partial probability sums.
+If $A_y(x)+B_x(y)\ge2p$ everywhere, apply the theorem to
+$P_x(y)=p-B_x(y)$ and $Q_y(x)=A_y(x)-p$. The sum is identically
+$2p$, and the success functions are jointly continuous.
+
+\section{A restriction on measurable dependence at a sharp endpoint}
+
+The following result leaves two of the players entirely unrestricted.
+The others need measurability only in specified arguments. It
+applies in particular when the announced pairs can range over
+infinitely many values in every such view.
+
+\begin{theorem}\label{t:triangular-restriction}
+Consider $n$ players predicting $K\ge2$ distinct bits on countable
+binary stacks. Put $p=2^{-K}$ and $2\le m<n$. Choose $m$ seats in
+the order
+\[
+                 t_1,\dots,t_{m-2},\ b,\ a .
+\]
+Suppose that, for each of the first $m-1$ seats in this order,
+the announcement is jointly Borel in the stacks of its predecessors
+when all other visible stacks are fixed. There is no restriction
+on dependence on the later seats. The seats outside this order
+are unrestricted. Then the strategy has some deal with score
+strictly less than
+\[
+                          (n-m)/2+mp .
+\]
+The assertion holds also for the mean score of a finite or
+countably supported lottery if each strategy of positive weight
+has the specified property for the same order.
+\end{theorem}
+
+\begin{proof}
+Suppose the stated bound is guaranteed. Freeze the stacks of
+the $n-m$ outside seats up to independent complementation.
+Pairing orientations shows that the mean score of the retained
+$m$ players is at least $mp$ at every retained deal.
+
+Write $x,y$ for the stacks of $a,b$, respectively. Our aim is to
+average the $t_i$ stacks, in the indicated order, so that each
+of these players contributes exactly $p$ and the remaining
+probabilities have the form $A_y(x)$ and $B_x(y)$ of the
+two-player statement. The only issue is that the action of $a$
+can be arbitrary as a function of the stacks being averaged.
+
+We describe the averaging precisely. At the start, for fixed $y$,
+the actions of $a$ have a probability distribution on a countable
+set, as a function of the $t_i$ stacks. This includes the lottery
+and the outside orientations. It does not depend on $x$. At a
+step fix all the later $t_i$ stacks and $y$. Let $\rho_s$ be
+the current probability distribution of the actions of $a$ as
+a function of the one stack $s$ about to be averaged. Choose a
+positive norm-one linear mean on all bounded functions of $s$
+agreeing with fair integration on Borel functions, under which
+the averaged $\rho_s$ remains a genuine probability on the
+countable action set. Make this choice independently of $x$.
+
+Here is an elementary construction of such a mean. Number the
+actions by positive integers. For each $j$ let $N_j(s)$ be the
+least integer such that $\rho_s$ puts mass at least $1-2^{-j}$
+on the first $N_j(s)$ actions. Extend fair probability
+successively, at step $j$ making the countable partition into
+the fibers of $N_j$ measurable while preserving countable
+additivity at that step. For any countable partition $(D_i)$
+of a probability space this extension works as follows. Take
+measurable hulls $H_i\supseteq D_i$ of measure equal to the
+outer measure of $D_i$, and put $C_i=H_i\setminus\bigcup_{l<i}H_l$.
+For measurable $S_i$ assign
+\[
+       \Pr\left(\bigcup_i(D_i\cap S_i)\right)
+                               =\sum_i\Pr(C_i\cap S_i).
+\]
+This is well defined since every measurable set disjoint from
+$D_i$ has null intersection with $H_i$. The formula is countably
+additive and agrees with the previous measure. On the union of
+the resulting increasing algebras we have a consistent
+finitely additive probability. Extend its integral on simple
+functions to a norm-one linear mean on all bounded functions
+by Hahn--Banach. It is positive since it preserves constants.
+Each $N_j$ has tails of arbitrarily small mass under this mean.
+Consequently the averaged action distribution has total mass
+one. In particular the mean success at every $x$ is exactly
+the sum of the averaged action weights times their success
+indicators, by the same tail estimate.
+
+Iterate these means through the $t_i$ stacks. All numerical
+inequalities are preserved. The score of $t_i$ before its own
+averaging has already been integrated over the earlier stacks
+with ordinary fair product measure, because its action is
+jointly Borel in those earlier stacks. With the later stacks
+fixed this gives a genuine distribution on its actions
+independent of its own stack. Its own average is therefore $p$.
+Likewise the score of $b$ is integrated with ordinary fair
+product measure over all $t_i$ stacks. Its action distribution
+depends on $x$ and is independent of $y$, even though the chosen
+means themselves could depend on $y$. The construction preserves
+a genuine distribution of actions at $a$ depending only on $y$.
+We get $A_y(x)+B_x(y)\ge2p$. By two-player rigidity this is an
+equality at every $x,y$.
+
+To obtain a contradiction we need the same averaging for several
+choices of the frozen stacks. Fix one outside seat $r$ and fix
+the other outside stacks up to orientation. For each binary
+stack $z$ at $r$ use both orientations, as above. The averaged
+scores of the retained players must be exactly $mp$. To force
+strictness it suffices to consider a countable set of choices
+of $z$ containing a representative of every cylinder specifying
+$K$ bits. Fix a strategy of positive weight and a single
+orientation of the other outside stacks. At each retained deal
+some such $z$ makes the guesses of $r$ fail on both orientations,
+since $K\ge2$. Therefore for each retained deal at least one
+of these countably many choices gives a retained mean strictly
+above $mp$.
+
+To ensure that this last fact survives averaging, the means
+can and will be selected simultaneously for all the countably
+many choices. For any fixed $x_0$ also preserve the distribution
+of the \emph{first} choice giving strictness at $x=x_0$ as a
+countable-valued variable. More explicitly, at each step combine
+the countably many current action distributions at $a$ and
+the current distribution of this additional variable into a
+single probability distribution on a disjoint union, giving
+each component positive weight. Apply the same construction
+to that distribution. This preserves total mass in every
+component and, by positivity, all componentwise inequalities.
+The resulting means can depend on the fixed parameter $x_0$,
+but are used unchanged for every actual $x$. For the fixed
+strategy and orientation there is a uniform positive lower
+bound on the surplus when $r$ fails on both orientations, given
+by its lottery weight times $2^{-(n-m)}$. Use the first such
+failure as the additional variable. At $x=x_0$ at least one
+choice has positive averaged probability of being first, and
+so a strictly positive averaged surplus. This contradicts
+the equality at every $x,y$.
+\end{proof}
+
+\begin{corollary}
+In the two-guess game suppose $n>4$ and the guaranteed score
+is $n/2-1$. For any four distinct seats $i,j,b,a$, the
+following conditions cannot both hold.
+\begin{enumerate}
+\item The announcement of $j$ is Borel in the stack of $i$
+for every fixed choice of the other visible stacks.
+\item The announcement of $b$ is jointly Borel in the stacks
+of $i,j$ for every fixed choice of the other visible stacks.
+\end{enumerate}
+This applies in particular to a prospective strategy for four
+points on ten players. The two other seats $i,a$ may use
+completely arbitrary response functions.
+\end{corollary}
+
+\section{Two players depending measurably on the same pair}
+
+\begin{theorem}\label{t:two-measurable}
+In the two-guess game on $n>4$ players suppose a finite or
+countably supported lottery guarantees $n/2-1$. For any distinct
+$i,j$, at most one other seat can have its announcement jointly
+Borel in the stacks of $i,j$ for every fixed choice of all other
+visible stacks and every strategy of positive weight.
+\end{theorem}
+
+\begin{proof}
+Suppose two such seats exist, denoted $a,b$ with stacks $x,y$.
+As before freeze all outside seats up to complementation.
+For fixed $x,y$ and stacks $u,v$ at $i,j$, respectively, the
+retained mean score is $1+R(u,v)$, where $R\ge0$.
+Integrate the scores of $a,b$ over ordinary fair product measure
+on $(u,v)$ and denote these averages by $A_y(x), B_x(y)$.
+They are probabilities of success under genuine distributions
+on the countable set of actions.
+
+First, $A_y(x)+B_x(y)\ge1/2$. To see this, choose a finite
+prefix of the lottery, including every outside orientation for
+each of its strategies. The finitely many announcements of $i$
+partition the possible $v$ into countably many sets. Likewise
+those of $j$ partition the $u$. Extend fair measure on the two
+spaces separately to make these partitions measurable, by the
+countable partition construction above. Under the product of
+the extended measures, each retained player $i,j$ succeeds
+with probability $1/4$ on each entry of this prefix. The
+contribution of $a,b$ is unchanged by extension. Discarding a
+tail of lottery weight $\delta$ loses at most $4\delta$ in
+the retained mean. Let $\delta$ tend to zero. This proves the
+inequality, and Theorem~\ref{t:countable-rigidity} gives equality
+for every $x,y$.
+
+Now we show that for each fixed $x,y$ the set $\{R>0\}$ has
+ordinary fair product outer measure zero. Otherwise some finite
+prefix has retained score, using its original weights and ignoring
+the remaining entries, greater than $1+\epsilon$ on a set of
+positive outer measure for some $\epsilon>0$. This follows from
+countable subadditivity, since the prefix scores increase to
+$1+R$. Partition $u$ and $v$ separately by this prefix's
+announcements at $j$ and $i$ as above. On each resulting
+rectangle $D\times F$ the prefix score agrees with a Borel
+function of $u,v$, by the fixed announcements at $i,j$ and
+the Borel assumption at $a,b$. Thus there are two such cells
+$D,F$ and a Borel set $W$ on which
+\[
+            (D\times F)\cap W
+\]
+has positive outer measure and the prefix score exceeds
+$1+\epsilon$ throughout this intersection.
+
+Take measurable hulls $H_D,H_F$ of these cells. When extending
+the two measures put $D$ and $F$ first in their respective
+partitions. They then agree almost everywhere under the
+extensions with their hulls. Hence the displayed intersection
+has probability
+\[
+         \rho=\Pr\big((H_D\times H_F)\cap W\big)>0
+\]
+under the product extension. This probability persists when
+the two measures are further extended to make the announcements
+of any longer finite prefix measurable at $j$ and $i$.
+If the longer prefix has omitted weight $\delta$, its expected
+retained score is at most $A_y(x)+B_x(y)+1/2=1$. But this score
+is at least $1-4\delta$ everywhere and above $1+\epsilon$
+on the fixed event of probability $\rho$. Sending $\delta$
+to zero gives a contradiction.
+
+Finally, vary one outside stack over a countable family
+representing every cylinder on two bits. For fixed $x,y$, each
+of the resulting surplus sets has outer measure zero. Their
+union must cover the whole $(u,v)$ space, since one of the
+choices forces a miss on both orientations at that outside
+seat in a fixed strategy of positive weight. This is impossible.
+\end{proof}
+
+\begin{corollary}
+For each seat $b$ let $S_b$ be a set of other seats in whose
+stacks its announcement is jointly Borel on every fixed slice
+of the remaining views, for every strategy of positive weight.
+At a guarantee of $n/2-1$ with $n>4$ in the two-guess game,
+\[
+  \sum_b |S_b|^2\le n(n-1),\qquad
+  \frac1n\sum_b|S_b|\le\sqrt{n-1} .
+\]
+In particular, for the hypothetical four-point strategy on ten
+players the mean size is at most three.
+\end{corollary}
+\begin{proof}
+No two sets $S_b$ contain the same pair by
+Theorem~\ref{t:two-measurable}. Also, if $i,j\in S_b$, then
+$i\notin S_j$ and $j\notin S_i$ by
+Theorem~\ref{t:triangular-restriction}. Thus all directed
+incidences $i\in S_j$ use pairs outside the first count, at
+most two per unordered pair. It follows that
+$\sum_b\binom{|S_b|}{2}+\frac12\sum_b |S_b|\le\binom n2$.
+Expand and apply Cauchy--Schwarz.
+\end{proof}

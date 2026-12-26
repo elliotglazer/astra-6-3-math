@@ -1,0 +1,411 @@
+% Self-contained replacement for work/run_transfer_visibility.tex.
+% Requires amsmath, amssymb, amsthm, theorem, lemma, corollary.
+\section{How many stacks are needed to choose the positions?}
+
+Let $n>4$ players predict two bits each on binary stacks indexed by
+$\omega$. Suppose a strategy or finite lottery guarantees mean score
+$n/2-1$ on every deal. For each seat $i$, let $T_i$ be a set of
+other seats whose stacks determine a finite list containing every
+pair of positions that $i$ might request. The length may have no
+uniform bound. The actual choice within the list and all the
+predictions may use every visible stack. Write
+\[
+             O_i=[n]\setminus(T_i\cup\{i\}).
+\]
+The stacks at $O_i$ are omitted when forming the list.
+
+\begin{theorem}\label{t:rectangle-count}
+Every unordered pair is contained in at most one $O_i$. Moreover
+\[
+    |O_i|\ge2,\quad j\in O_i\quad\Longrightarrow\quad
+                              O_j\subseteq\{i\}.
+    \tag{1}
+\]
+Consequently
+\[
+   \boxed{\qquad
+   \frac1n\sum_i |O_i|\le
+     \max\left\{2-\frac2n,\ \frac{1+\sqrt{2n-3}}4\right\}.\qquad}
+\]
+For ten players guaranteeing four points, the mean size of $T_i$
+must be at least $7.2$. Equality forces a reciprocal star. One
+seat omits every other stack, and each of those other seats
+omits only the center. For $224$ players the mean size of $T_i$
+must exceed $217.46$.
+\end{theorem}
+
+The common-pair condition is the one from \emph{Two guesses with
+224 players}. We include a proof. The new step is (1).
+We will obtain a two-player inequality only on a large rectangle
+of stacks. The two sets defining that rectangle need not be
+measurable.
+
+\subsection{Fair distributions on large sets}
+
+Write $\mu$ for fair product measure on $X=2^\omega$ and $\mu^*$
+for its outer measure. Use signs $X_t=(-1)^{x(t)}$.
+For a centered multilinear polynomial $f$ of degree at most two
+in finitely many independent fair signs,
+\[
+                         \|f\|_1\ge\|f\|_2/9.
+                         \tag{2}
+\]
+Indeed for a multilinear polynomial $P=U+XV$ in the last sign
+$X$, expansion of the fourth moment and Cauchy--Schwarz give
+$\|P\|_4^2\le\|U\|_4^2+3\|V\|_4^2$. By induction the squared
+fourth norm is bounded by the sum of squared coefficients weighted
+by $3^j$ at degree $j$. Hence $\|f\|_4\le3\|f\|_2$. H\"older's
+inequality gives (2). If $f$ is nonzero, then each strict sign
+has probability at least $1/324$, by applying Cauchy--Schwarz
+to the positive and negative parts, each of mean $\|f\|_1/2$.
+
+Call a subset $E\subseteq X$ large if $\mu^*(E)>1-1/324$.
+For each $E$ choose a Borel hull $H_E\supseteq E$ of measure
+$\mu^*(E)$. Define $S_E$ to be the closed support of
+$\mathbf1_{H_E}\mu$. In particular
+\[
+                         \mu^*(E\setminus S_E)=0 .
+                         \tag{3}
+\]
+Every Borel subset of $H_E$ disjoint from $E$ is null, by the
+minimality of its measure. Thus $E\cap S_E$ is dense in $S_E$.
+If $E_h$ increase to $E$, their outer measures tend to
+$\mu^*(E)$. Indeed each hull of $E_h$ lies in every later hull
+up to a null set. The union of the hulls covers $E$ and has
+measure equal to the limit of their measures.
+
+\begin{lemma}\label{l:rect-measure}
+For every large $E$ there is a Borel probability $\lambda_E$
+on $X$ having fair pairwise independent bits at all positions.
+Its density is zero outside $H_E$ and is bounded above and
+bounded away from zero almost everywhere on $H_E$.
+\end{lemma}
+\begin{proof}
+Put $H=H_E$ and $\gamma=\sqrt{\mu(X\setminus H)}<1/18$.
+Let $f$ range over finite real linear combinations of the single
+signs and products of two distinct signs. By (2),
+\[
+       \int_H |f|\,d\mu\ge(1/9-\gamma)\|f\|_2,\qquad
+       \left|\int_{X\setminus H} f\,d\mu\right|
+                                     \le\gamma\|f\|_2 .
+\]
+The functional on these restrictions to $H$ given by
+$f|_H\mapsto\int_{X\setminus H} f\,d\mu$ is well defined and
+has norm at most $\gamma/(1/9-\gamma)<1$ in $L^1(H,\mu)$.
+By Hahn--Banach and $L^1$ duality, it is integration against
+some $g$ on $H$ with $\|g\|_\infty<1$. The density
+$(1+g)\mathbf1_H$ annihilates all these $f$. Normalize its
+mass to one.
+\end{proof}
+
+We will also use the finite version. On any prescribed finite
+set of positions there is a finite distribution on a large $E$
+making those bits fair and pairwise independent and giving
+positive weight to any prescribed member of $E$. Project to
+the finite vectors of signs and pair products on the specified
+positions. The origin is interior to their convex hull on $E$,
+since the sign tests following (2) give both signs on $E$ for
+each nonzero linear functional. Thus a small negative multiple
+of the prescribed vector lies in that hull. Mixing with the
+prescribed point gives the origin.
+
+\subsection{The rectangle lemma}
+
+\begin{lemma}\label{l:rectangle}
+Suppose $A_y(x)$ and $B_x(y)$ are the two success probabilities
+of a finite lottery on two seats. Let $E,F$ be large and suppose
+\[
+              A_y(x)+B_x(y)\ge1/2
+                          \quad(x\in E,\ y\in F).
+\]
+Then equality holds at every
+$(x,y)\in(E\cap S_E)\times(F\cap S_F)$.
+\end{lemma}
+\begin{proof}
+Set $\lambda=\lambda_E$, $\nu=\lambda_F$, and
+\[
+          P_x(y)=1/4-B_x(y),\qquad Q_y(x)=A_y(x)-1/4 .
+\]
+Each $P_x$ is continuous and centered under $\nu$, each $Q_y$
+continuous and centered under $\lambda$. On the given rectangle
+we have $P_x(y)\le Q_y(x)$. There are countably many possible
+functions $Q$. For each, the condition $Q(x)\ge P_x(y)$ for
+all $x\in E$ is closed in $y$. Choose the first eligible $Q$
+at each $y$ where possible, and zero elsewhere, obtaining a
+jointly Borel $Q'_y(x)$. The test succeeds for every $y\in F$.
+
+The continuous function $u(x)=\int Q'_y(x)\,d\nu(y)$ is
+nonnegative on $E$. Indeed for each such $x$ the Borel
+inequality $Q'_y(x)\ge P_x(y)$ holds on $F$, hence $\nu$-almost
+everywhere by the hull property. Thus $u\ge0$ on $S_E$ by
+density, and $\int u\,d\lambda=0$ by Fubini. It follows that
+$u=0$ on $S_E$. For every $x\in E\cap S_E$,
+\[
+                     P_x(y)=Q'_y(x)
+                              \quad\text{for $\nu$-almost every }y .
+\]
+Consequently $x\mapsto P_x$ on $E\cap S_E$ is uniformly
+continuous in $L^1(\nu)$. It agrees there with
+$x\mapsto Q'_{\cdot}(x)$, continuous on compact $X$ in that
+norm by dominated convergence.
+
+Distinct possible $P_x$ have a common positive lower bound on
+their $L^1(\nu)$ distance. Under $\mu$ their differences have
+a common positive lower bound on nonzero $L^2$ norms, since
+there are finitely many possible values and a common bound on
+the number of bits used. For each difference $f$, (2) gives
+\[
+    \int_{H_F}|f|\,d\mu\ge
+             (1/9-\sqrt{\mu(X\setminus H_F)})\|f\|_2 .
+\]
+The density lower bound for $\nu$ proves the assertion.
+Thus $x\mapsto P_x$ extends from $E\cap S_E$ to a locally
+constant map on $S_E$ with values in the actual continuous
+functions on $X$. Denote it by $x\mapsto \widetilde P_x$.
+Its image is finite by compactness.
+
+For every $x\in S_E$ we still have
+$\widetilde P_x=Q'_{\cdot}(x)$ in $L^1(\nu)$ by continuity.
+The continuous function
+$y\mapsto\int_{S_E}\widetilde P_x(y)\,d\lambda(x)$ is zero
+$\nu$-almost everywhere by Fubini, hence zero on $S_F$.
+For fixed $y\in F\cap S_F$ the inequality
+$\widetilde P_x(y)\le Q_y(x)$ extends from $E\cap S_E$ to
+$S_E$ by continuity in $x$. Both integrals are zero under
+$\lambda$, whose support is $S_E$, so equality holds throughout
+$S_E$.
+\end{proof}
+
+\subsection{The forbidden patterns}
+
+For four free seats, freeze all other stacks up to independent
+uniform complementation. The mean score at the four seats is
+at least one for every choice of their stacks. Indeed each
+outside seat contributes at most one half by pairing its two
+orientations. The inequality is strict if in one lottery entry
+of positive weight, at one orientation of the other outside
+stacks, some outside seat misses on both its orientations.
+
+\paragraph{Common pairs.}
+Suppose $k,l\in O_i\cap O_j$ are distinct, and free these four
+seats. Fix one outside seat and arrange an original deal where
+its predicted parity is wrong on one positive-weight entry.
+This is possible by fixing its view and then its own bits.
+
+For any fixed stack at $i$, the queries at $j$ as $k,l$ vary
+are confined to a finite set, including all outside orientations
+and lottery entries. The same holds with $i,j$ exchanged.
+Let $D_i(h)$ be the stacks at $i$ for which all these possible
+queries at $j$ use positions below $h$. These sets increase to
+$X$. Choose $h_i$ making $D_i(h_i)$ large and containing the
+original stack at $i$, and choose $h_j$ symmetrically.
+
+Use the finite distribution above on $D_i(h_i)$ for positions
+below $h_j$, and on $D_j(h_j)$ for positions below $h_i$.
+Give the original stacks positive weight and take the two
+distributions independently. Each of $i,j$ earns mean $1/4$
+for all stacks at $k,l$. The remaining two seats therefore
+earn at least $1/2$ everywhere and strictly more at their
+original stacks. This contradicts Lemma~\ref{l:rectangle}
+with $E=F=X$.
+
+\paragraph{A large omitted set.}
+Suppose $j,k\in O_i$ are distinct, and $l\in O_j$ with $l\ne i$.
+We allow $l=k$. Free $i,j,k$ and a fourth seat $b$, taking
+$b=l$ if $l\ne k$, and any fourth seat otherwise. Write $x$
+for the stack at $k$ and $y$ for the stack at $b$. Fix arbitrary
+reference stacks at $i,j$.
+
+Keep all outside stacks fixed up to complementation except for
+one outside seat $r$. At $r$ use in turn each member $z$ of a
+countable family representing every two-bit cylinder, always
+including both orientations. For each $z$ the following sets
+are determined before we choose $x,y$.
+
+\begin{enumerate}
+\item Let $F_s$ be the stacks $y$ for which all queries at $i$
+use positions below $s$, allowing arbitrary stacks at $j,k$.
+All outside orientations and lottery entries are included.
+These sets increase to $X$, since $i$ omits $j,k$. Give $i$
+independent fair bits below $s$, filling the rest from its
+reference stack. This is a finite distribution.
+\item If $l\ne k$, let $E_{s,t}$ be the stacks $x$ for which
+every query at $j$ uses positions below $t$, allowing any
+$y$ and the finite support just chosen at $i$. For fixed $s$
+these sets increase to $X$, since $j$ omits $b=l$.
+\item If $l=k$, let $F_{s,t}$ be the stacks $y\in F_s$ for
+which every query at $j$ uses positions below $t$, allowing
+any $x$ and the same finite support at $i$. These sets
+increase to $F_s$, since $j$ omits $k$.
+\end{enumerate}
+
+All these sets form a countable family, even over all choices
+of $z$. Choose $x,y$ outside the union of $D\setminus S_D$
+over the whole family of sets $D$, possible by (3). Therefore
+whenever either chosen stack belongs to one of these sets,
+it belongs to its closed support as well.
+
+For each $z$ choose $s$ making $F_s$ large and containing $y$.
+If $l\ne k$, choose $t$ making $E_{s,t}$ large and containing
+$x$, and put $E=E_{s,t}, F=F_s$. If $l=k$, choose $t$ making
+$F_{s,t}$ large and containing $y$, and put $E=X,F=F_{s,t}$.
+These choices use continuity from below of outer measure.
+Give $j$ independent fair bits below $t$, filling the rest
+from its reference stack. Use this distribution independently
+of the one at $i$.
+
+For every pair of stacks in $E\times F$ the seats $i,j$
+each earn mean $1/4$ by conditioning on the other seat.
+Hence the resulting finite lottery on $k,b$ earns at least
+$1/2$ on that rectangle. By Lemma~\ref{l:rectangle} it earns
+exactly $1/2$ at the chosen $(x,y)$. This works for every $z$.
+But the reference stacks at $i,j$ have positive weight in
+every such lottery. With these stacks and $(x,y)$ fixed, fix
+one positive-weight entry and one orientation of the other
+outside seats. Some $z$ makes the predicted parity at $r$
+wrong, hence gives a strict inequality at $(x,y)$. This
+contradiction proves (1).
+
+\subsection{Counting omissions}
+
+Divide the seats into three classes, with $h$ seats omitting
+at least two stacks, $q$ seats omitting none, and $n-h-q$
+seats omitting exactly one. Put $u=h+q$. Draw the bipartite
+graph of omissions from the first class to the second and
+let $e$ be its number of edges. It has no four-cycle by the
+common-pair condition. By (1), no omission joins two members
+of the first class. Each seat omitting exactly one stack can
+be omitted by at most one member of the first class, namely
+the one it omits. Thus
+\[
+                         \sum_i |O_i|\le e+2(n-u).
+\]
+Counting pairs of neighbors on the two sides and applying
+Cauchy--Schwarz gives
+\[
+             e^2-he\le hq(q-1),\qquad
+             e^2-qe\le qh(h-1).
+\]
+For $u\ge2$, addition and $hq\le u^2/4$ give
+\[
+           2e^2-ue\le u^2(u-2)/4,\qquad
+           e\le u(1+\sqrt{2u-3})/4 .
+\]
+The function $2(n-u)+u(1+\sqrt{2u-3})/4$ is convex for
+$2\le u\le n$, so the maximum is at an endpoint. At $u=2$
+it is $2n-3$. If $u=1$ the bound is $2n-2$, and if $u=0$
+there are just $n$ omissions. This proves the claimed estimate.
+
+For $n=10$ attaining $18$ omissions requires $u=1$ with one
+seat in the first class and nine seats omitting one stack each.
+Every one of these nine must be omitted by the first seat, and
+then (1) forces it to omit that first seat. This proves the
+equality description. It asserts only a necessary pattern.
+
+\paragraph{Sharpness for the two counting conditions.}
+The two conditions in Theorem~\ref{t:rectangle-count} alone
+cannot improve the square-root coefficient. For any prime $p$,
+take as seats the one- and two-dimensional subspaces of
+$\mathbb F_p^3$. There are $v=p^2+p+1$ of each kind, by
+counting nonzero vectors or nonzero linear forms up to scaling.
+Each two-dimensional subspace omits exactly the $p+1$
+one-dimensional subspaces it contains. All one-dimensional
+subspaces omit none. Two points span a unique plane, so the
+common-pair condition and (1) both hold. For $n=2v$ the mean
+number omitted is
+\[
+       (p+1)/2=(1+\sqrt{2n-3})/4 .
+\]
+This example concerns the conditions on the sets $O_i$.
+It does not construct a hat strategy.
+
+\section{Every stack is needed with three or more guesses}
+
+Now each player predicts $K\ge3$ distinct bits. Fix a countable
+family of finite colorings of the positions. Say a coloring
+separates a query if its $K$ positions have distinct colors.
+For example take the family of colorings that give distinct
+colors to positions below a cutoff and one more color to
+all remaining positions.
+
+\begin{theorem}\label{t:all-needed}
+Suppose $n\ge3$ and a finite lottery guarantees $n/2-1$.
+Free any three seats $i,j,b$ and fix the other stacks up to
+independent complementation. Write $x,y$ for the stacks at
+$j,b$. Let $D$ be the set of $y$ for which some single
+coloring from the fixed family separates every query at $i$
+as $x$ varies, including all outside orientations and all
+positive-weight lottery entries. Then
+\[
+                  \boxed{\quad
+                  \mu^*(D)\le\frac{1}{2^{K-1}-2} .
+                  \quad}
+\]
+In particular no player can omit even one other stack in
+forming a finite list of candidate queries. For $K=3$ the
+set of $y$ giving infinitely many possible queries at $i$
+has inner measure at least one half.
+\end{theorem}
+\begin{proof}
+Put $p=2^{-K}$ and let $D_s$ use just the first $s$ colorings.
+Take their product coloring. Give the stack at $i$ independent
+fair bits on its finitely many color classes. For each $y\in D_s$
+and every $x$, the expected score of $i$ is $p$. The three free
+seats must together score at least $1/2$ on average, since the
+others contribute at most $(n-3)/2$ by complementation.
+For the resulting finite lottery at $j,b$ we obtain
+\[
+              A_y(x)+B_x(y)\ge1/2-p
+                           \qquad(x\in X,\ y\in D_s).
+\]
+Here each $A_y$ and $B_x$ is continuous in its own argument
+and has ordinary fair integral $p$.
+
+As in the rectangle lemma, select a jointly Borel $A'_y(x)$
+by taking the first possible function $A$ satisfying
+$A(x)\ge1/2-p-B_x(y)$ for all $x$. Use the constant $p$
+if no choice works. The test is closed in $y$ for each
+candidate and succeeds on $D_s$. Let $H$ be a Borel hull
+of $D_s$ of measure $\mu^*(D_s)$. For each fixed $x$ the
+selected inequality holds almost everywhere on $H$. Thus
+\[
+         (1/2-p)\mu(H)
+             \le\int_H A'_y(x)\,d\mu(y)+p,
+\]
+using nonnegativity and the full integral of $B_x$.
+Integrate this last inequality in $x$. Fubini applies to
+$A'$ and gives $(1/2-p)\mu(H)\le p\mu(H)+p$.
+This is the asserted bound for $D_s$. Pass to the increasing
+union by continuity from below of outer measure.
+
+If $i$ could omit $j$ in forming a finite list, for each
+$y$ the finitely many outside orientations and lottery
+entries would together allow only finitely many queried
+positions. A sufficiently large cutoff coloring would work.
+This would give $D=X$, contradicting the bound. The same
+cutoff family gives the inner-measure statement.
+\end{proof}
+
+\paragraph{Two extensions.}
+The countable family can be replaced by any family of size less
+than $\operatorname{add}(\mathcal N)$, the least size of a
+family of null sets whose union is not null. Indeed take a Borel
+hull of the set of $y$ certified by each coloring. A countable
+union of these hulls has maximum possible measure among
+countable unions, by taking a sequence approaching the supremum.
+Every other hull is contained in this union up to a null set.
+The exceptional null sets together still have null union.
+The countable union of hulls has the same measure as the
+outer measure of the union of the corresponding certified sets,
+by minimality of each hull. Apply the countable result.
+
+One can also allow a countably supported lottery and let the
+coloring depend on the lottery entry and the outside orientation.
+Close the family under finite products, which preserves the
+size bound. Retain a finite prefix of weight $1-\delta$ and
+normalize its weights. Its guaranteed score is at least
+$n/2-1-n\delta$ since all scores lie in $[0,n]$. Every $y$
+of interest is certified on this prefix by one product coloring.
+The proof gives an upper bound
+$p/(1/2-2p-n\delta)$ for its outer measure when the denominator
+is positive. Let $\delta$ tend to zero.

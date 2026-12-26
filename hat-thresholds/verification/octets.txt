@@ -1,0 +1,14 @@
+PASS 256 subsets, 1024 upward edges, 1024 lower bounds
+Minima for layers 0 through 8
+0 2 2 2 2
+1 1 2 2 2
+2 1 2 1 1
+3 1 1 1 1
+4 0 1 0 0
+5 0 0 0 0
+6 2 0 0 0
+7 1 0 0 0
+8 0 0 0 0
+Mean margins in units of 1/64 for layers 1 through 8
+15 14 29 12 27 58 89 120
+PASS modified singleton rejected (mask 0, target 0, got 1, required 2)
