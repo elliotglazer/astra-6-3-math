@@ -1,0 +1,437 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+
+\section{The signed scalar comparison}
+\label{sec:scalarassembly}
+
+We state which hypotheses are needed to put the preceding
+arguments together. The principalization condition in the
+statement is important. An isometry just at three need
+not supply a Picard equation over the small field used in
+the local calculations.
+
+\begin{theorem}\label{scalarassembly:main}
+Let $X/\Q$ be a smooth cubic surface with a Brauer--Manin
+family. Assume finiteness of the three-primary
+Tate--Shafarevich groups of the elliptic curves and
+threefolds used below over number fields.
+Use the notation of Section~\ref{sec:partition}, with $m=3$.
+Suppose the following hold.
+\begin{enumerate}
+\item The image on the lines is $H_3$ in the marking of
+Proposition~\ref{definitepair:sylow}.
+\item Over $\Q(\zeta)$ the two-dimensional definite factor
+has scalar action on its rational Tate space over
+$\Q_3(\zeta)$. The two elementary divisor lengths of its
+saturated Hermitian lattice over $\OO=\Z_3[\zeta]$ are
+$2,2$, with lengths measured in powers of $\lambda$.
+\item On the mixed factor there is a principally
+polarized realization over $\Q$, respecting the deck
+action, obtained from its induced polarization by
+principalizing at three as below and choosing a stable
+self-dual lattice away from three. It suffices, for
+example, that the induced polarization already be perfect
+away from three.
+\end{enumerate}
+Then the comparison gives $X(\Q)\ne\varnothing$.
+\end{theorem}
+
+\subsection{Obtaining the local model}
+
+
+\begin{proof}
+Use $T=T_3J\chi$ as in Section~\ref{master:setup}.
+Let $L,K$ be the saturated lattices on the definite
+and mixed factors. Both discriminant modules are free
+of rank two over $\OO/\lambda^2$, identified by gluing.
+The sign is independent since $H_3$ has odd order.
+Complex conjugation $s$ acts trivially on $M$.
+The image of $L$ in $M$ must be the fixed plane
+$\langle z,u\rangle$ of $H_3$: on the positive subgroup
+$G_{\Q(\zeta)}$ it has scalar action, necessarily trivial
+modulo $\lambda$, and this subgroup still has image $H_3$.
+The reduction of $K$ is the perpendicular of this plane.
+
+We give details of the lattice choices. Diagonalizing the
+unit part gives $K=\OO e\perp\lambda F_0$ with
+\[
+              K'=\OO e\perp F_0,\qquad L'=\lambda^{-1}L
+\]
+self-dual. Indeed the elementary lengths on $K$ are
+$0,2,2$: split off a unit vector and divide the form on
+the orthogonal complement by three. We may choose $e$
+fixed by $s$ by averaging a lift. The two enlargements
+are intrinsic: $K'/K$ is the subgroup of $K^\#/K$
+killed by $\lambda$, and similarly on the other side.
+Thus both are stable. In the example stated in the theorem,
+quotient by this maximal isotropic subgroup on the mixed
+side gives the claimed principal polarization. All
+lattice changes can be realized by isogenies as in
+Proposition~\ref{repeatedmixed:hecke}; the subgroups for
+the changes are required stable over $\Q$.
+
+
+Choose bases of $F_0,L'$ negated by $s$, possible by
+the same averaging since $s$ is trivial on $K/\lambda K$
+and $L/\lambda L$. Choose them to match the gluing of
+the two discriminant modules, which only requires
+agreement modulo $\lambda^2$ after removing the common
+denominator $\lambda$. Then
+\[
+ T=\{(m e+\lambda^{-1}p,\lambda^{-1}p+\lambda d):
+              m\in\OO,\ p,d\in\OO^2\}.
+\]
+On $K'/\lambda K'$ the positive action is trivial by
+gluing, since on $F_0$ it even agrees in its plane block
+with the scalar through the first two digits. On $e$
+use the residual action on the one-dimensional middle
+quotient. On $K'/\lambda K'$ the action of $s$ is
+$\operatorname{diag}(1,-1,-1)$.
+
+Write $P_0$ for the principally polarized realization,
+with $K'=T_3P_0\chi$. The argument of
+Section~\ref{sec:picardrestriction} identifies it
+geometrically with a Picard Jacobian. The action on the
+projectivized first kernel fixes the four ordered labels
+over $\Q(\zeta)$ by projective faithfulness of their
+permutation action. Thus we may normalize three of the
+five labels to $0,1,\infty$, with infinity the singleton,
+and work over $\Q(\zeta)$. Indeed normalization of the
+ordered labels removes projective change of coordinate.
+The remaining ambiguity on the Jacobian is sign and
+deck powers by Torelli. The sign on this positive field
+is trivial by the first-kernel action, so the Jacobian
+there has equation $w^3=cT(T-1)(T-x)(T-y)$ up to the
+indicated choice of coefficient.
+
+
+The norm of $e$ modulo $\lambda$ is $-1$, since its
+image spans the middle quotient of $M$ of determinant
+$-1$. Thus it is the partition direction of
+\eqref{picardrestriction:labels}, and $s$ acts projectively
+as the double transposition within the two pairs.
+A transposition would have its exceptional eigenline of
+norm $1$. This gives $\bar x=1-y$. The two within-pair
+differences give an orthogonal basis of common norm on
+the residual plane. Choose the plane basis accordingly.
+
+On $L'$ the positive character is that of a majority
+elliptic curve times a cubic character. Indeed the
+finite action on the geometric Hom module is scalar over
+the positive field by hypothesis, hence given by
+Eisenstein units. The sign among those units is trivial
+since both residual actions there are trivial, using
+$y^2+y=x^3$ as reference. The remaining character belongs
+to a cube class over $\Q$, since it has the natural action
+by conjugation and the index two is invertible modulo
+three. Hence $L'$ has the two scalar coordinates of
+$T_3E_t$ with $E_t:y^2=x^3+t^2$, for a fixed initial $t$.
+For descent, complex conjugation negates a basis of $L'$,
+as it does a generator of $T_3E_t$ by the constant first
+kernel. These identifications on rational Tate spaces
+are compatible with Kummer conditions. For instance
+Faltings identifies equivariant isomorphisms of the
+rational spaces with invertible maps in the category
+of isogenies with $\Q_3$ coefficients. An integral
+isomorphism of the lattices induces the corresponding
+isomorphism on torsion of three-power order and on
+the completed Kummer groups, by functoriality and
+clearing denominators. We detail this last point below.
+
+
+In fact an integral Tate map in
+$\operatorname{Hom}(A,B)\otimes\Q_3$ lies in
+$\operatorname{Hom}(A,B)\otimes\Z_3$. Multiply to make
+it integral in the latter sense. If its Tate map is
+zero modulo three, approximate it modulo three by a
+morphism. This morphism is zero on $A[3]$, hence
+divisible by three in $\operatorname{Hom}(A,B)$ by
+factoring through $[3]$. Iterate. Such integral maps
+therefore act by genuine morphisms at every finite
+Kummer precision. This argument applies also after
+twisting, since the maps used here respect deck.
+
+Call the new scalar coefficient $t$ as well. As the
+initial cubic surface parameter is twisted, this
+coefficient takes every cube class. On $Y$ the twisting
+action is $\sigma$ to the Kummer power, and on $E_t$
+scaling the coefficient from $1$ uses $x\mapsto
+t^{2/3}x$, with the same action. On the positive field
+the Picard coefficient therefore varies with the elliptic
+one in its cyclic equation. For these coefficients the
+matching in Section~\ref{sec:scalarplane} follows from
+the compressed block. The arithmetic first-digit
+calculation of Lemma~\ref{scalarzero:opposition} gives
+the signed parameters globally, with both $s^3=x-y$
+and $b^3=x\bar x/(y\bar y)$ cubes in $\Q$, by descent
+of cubes through a quadratic extension. Here $s$ as
+a parameter is no longer complex conjugation.
+
+
+Moreover the opposition character $\rho$ is nonzero.
+Otherwise $x(y-1)$ and $y(x-1)$ would both be cubes
+over $\Q(\zeta)$ by Lemma~\ref{scalarzero:opposition}.
+Both are rational and hence rational cubes. Their
+difference is $y-x$, another nonzero rational cube,
+contrary to
+\href{https://people.maths.ox.ac.uk/greenbj/papers/ANT-web.pdf\#page=79}%
+{Fermat's theorem for exponent three}.
+
+\paragraph{The residual and first-digit actions.}
+For clarity we verify the hypotheses on the mark.
+In the decomposition of $M$ into fixed plane, middle
+and dual plane, the action on the associated graded
+is trivial. Normalize the middle norm to one by a
+common scaling of the pairing. In the notation of
+Section~\ref{sec:middlefour} we then have
+\[
+   (d,m,p)\longmapsto(d+r m+D p,m-r^tp,p)
+\]
+with $D+D^t=-rr^t$. The graph formula uses the
+corresponding dual coordinates in the first slot:
+multiply the original $d$ by $G$, the residual plane
+metric on $K'$ divided by the middle norm. To see the
+metric sign, the cross term in the elliptic pairing
+between $\lambda d$ and $p/\lambda$ is minus the
+elliptic metric, which is the mixed plane metric
+modulo $\lambda$. Here the plane metrics are opposite
+by unimodular gluing. One may remove a symmetric term
+on the $p,p$ block by changing its lifts, equivalently
+the gluing lift modulo $\lambda^3$. This does not
+affect the first digits.
+
+
+Take as bottom basis $z,u$ in Lemma~\ref{definitepair:model}
+and as middle generator $v=(1,-1,0)$. The normalization
+of the form is then $(\ ,\ )_d$ since $-v\cdot v=1$
+in $\F_3$. To see that the indicated scaling suffices
+even if the comparison of pairings is made before
+restricting to this Galois image, use the monodromy
+comparison \eqref{scalarell:norm}. The rotation $r_v$
+adds $z$ to $v$, and $p$ adds $-u$. Pairing the two
+mark values with $z,u$ gives columns $(0,-1)^t$ and
+$(-1,0)^t$. Consequently the projection of the mark is
+\[
+ Jr,\qquad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+\]
+in these bases. The two elements generate modulo the
+commutator and both projections are homomorphisms.
+Changing bases of the bottom and dual top, or rescaling
+the middle, preserves invertible skewness. A change of
+the origin in the mark changes none of its top projection.
+In graph coordinates this yields the actual cocycle
+$\eta=(\eta_d,\delta_J,Jr)$ expected in
+Section~\ref{sec:middlefour}.
+
+
+Multiplication of the graph projections by $\lambda$
+puts us in $T_3P_0$ and $T_3E_t^\chi$, the grades denoted
+by $B_P,A_E$. Thus the two scalar coordinates are in
+the additive grade, the middle in the odd grade. In
+particular, in the matrix on the Picard projection the
+upper right block is $-\lambda r^t$ modulo $\lambda^2$
+by the graph action on $m$, the plane block is
+$(1+\lambda\tau)I$ modulo $\lambda^2$ by gluing,
+and the lower left block is $-\chi\lambda G^{-1}r$
+modulo $\lambda^2$ by the action on $d$. The upper left
+entry is $\chi(1+\lambda(\tau+\rho))$ modulo $\lambda^2$.
+Extracting the common scalar gives \eqref{middleprobe:digits}.
+In the ordered label basis the column $r$ is proportional to
+$(-p,q)^t$ by Proposition~\ref{scalaratthree:plane}, with
+$p,q$ now denoting the two scalar characters there. The
+allowed common rescalings do not affect the calculations.
+
+\subsection{The choices of local conditions}
+
+Apply Section~\ref{sec:middlestart} to an adelic family
+orthogonal to the Brauer group. Retain both tangent
+directions tensored with the quadratic sign algebra
+at the finitely many original finite places. The
+multiplicity is the same and prime to three. Each
+local class over a direction comes with the actual
+Kummer comparison from its Fano point, through every
+required precision. In particular the scalar entries
+of $r$ lie in the local scalar space $D$ and the rows
+$Jr,-G^{-1}r$ lie in the local plane projection $\Pi$,
+by the mark and the division of the middle kernel point.
+
+
+Use the simultaneous choices of
+Section~\ref{sec:scalardonors:schedule} with
+Section~\ref{sec:scalardonors:coupling}. We explain the
+order of these choices to avoid dependence on later
+places. Normalize labels as in
+Proposition~\ref{scalarplane:one} before choosing the
+ordered character $\alpha$. Take $\alpha$ proportional
+to $f^tr$, so $J e_\beta$ spans the prescribed $f$ axis
+in the new plane coordinates. In fact a change
+$r\mapsto U r$ on the two characters changes the dual
+plane coordinates by $U^{-t}$, hence takes the skew
+matrix to $U^{-t}JU^{-1}$. The line used for the
+ordered test is the annihilator of the second character
+coordinate, equivalently the image of $\langle f\rangle$
+when the first row of $U$ is $f^t$.
+We choose $\beta$ as in Section~\ref{sec:middlefour}
+if $j=1$. The image in $R_1^*$ used for this is known
+from the local data. Additional split fillers with
+$r=0$ do not affect it.
+
+
+First select the original conditions and the nonsplit
+supplementary conditions needed for the indices. All
+remaining split additions have $h=z$ locally, since
+they have $h=z_0$ and $FR_1\subset\Pi$. Thus the
+nonnegative integer $z-h$ is known before the split
+fillers. The coupled and, if necessary, auxiliary split
+pairs for the surjectivity calculation can now be
+reserved in finite number. In
+\eqref{middlegraph:delta} use $z-h$ independent pairs
+modulo the subspace used for injectivity. If divisibility
+of the prescribed degrees requires further identical
+copies one can take them from the outset. The
+line-split pairs in the exceptional calculation at
+three are taken of degree divisible by three.
+The divisibility and degree choices in
+Section~\ref{sec:scalardonors:schedule} then give the
+field $k$ and local data. In particular
+$[k:\Q]$ is prime to three and odd, so that the
+line group, sign and nonzero opposition character persist.
+The final index decrements can use places with trivial
+line action. All new conditions at which $r$ or the
+center need be considered have either the tangent
+comparison or the cyclic comparison in
+Lemma~\ref{middledirections:coupled}, or are unramified
+at good places. At line-split places take the comparison
+from a fixed line. These choices give
+\[
+  d_E=1,\quad d_B\equiv0\pmod 2,\quad
+  h\le z,\quad h_a\le z_a,\quad
+  FR_1\subset\Pi,\quad (Je_\beta)D\subset\Pi .
+\]
+Here the first index is in order $A_E,B_E$ and
+the second in order $B_P,A_P$. Use
+Proposition~\ref{scalaraway:all} away from three.
+The rank $j$ is positive by the coupled choice.
+
+
+We use Section~\ref{sec:middlestart} to complete this
+local schedule with the graph of Section~\ref{sec:middlemore}.
+In particular Lemma~\ref{middlestart:unram}, applied
+before base change to the tangent direction and then
+corestricted, gives \eqref{middlestart:sum} with the
+multiplicity above. The nonzero opposition character
+supplies the auxiliary places of the second kind.
+The ordered norm plane uses the cyclic cubic field
+of $\alpha$, still a field over $k$. Take enough private
+tests and a separate pivot, using old $E_0$ coordinates
+for \emph{every} original place above three. The graph
+injection follows from Lemma~\ref{middlegraph:exact}
+and the surjection from
+Section~\ref{sec:scalardonors:coupling}. For the
+ordering use the indicated actual local points also
+at those places above three where the argument below
+uses only $V_{f,v}$. The two initial scalar lifts are
+provided by Lemma~\ref{middlestart:lift}.
+Lemma~\ref{middlestart:order} supplies the ordering and
+terminal conditions, using Corollary~\ref{normprimes:product}.
+
+\subsection{The discrepancy tests}
+
+To apply Proposition~\ref{middlemore:criterion}, fix
+$S\in\mathscr C_0$. Use Lemma~\ref{middlemore:away}
+away from three. At all places over three we use
+\emph{zero} local middle correction. At a place with
+$r=0$ the trial has zero first letter and middle zero
+since $\delta_S$ is quadratic in $r$. Its second plane
+lies in the annihilator of $FD_v$. In particular
+$\omega_{S,v}=0$ on $V_v$. At the remaining original
+places over three the functional kills the pure middle
+$E_{0,v}$ individually: use the extra tests, whose
+other contributions vanish by the away calculation.
+
+
+\begin{enumerate}
+\item For two independent local entries of $r$ use
+Lemma~\ref{scalarkummer:independent}.
+\item For a nonzero single local direction with $v(s)>0$
+use Proposition~\ref{scalarkummer:isolated}.
+\item For $v(s)=0$ and a nonzero unramified direction
+use Proposition~\ref{scalarkummer:unram}.
+\item For $v(s)=0$ and a single ramified direction we
+must have $v(v_0)>0$. Indeed in the distant case the
+two ratios differ from one by depth at least three.
+Use Lemma~\ref{scalarkummer:ramified} for coefficient class
+outside $\langle h\rangle$ in its notation, and
+Proposition~\ref{middletwins:ramified} on that line.
+\end{enumerate}
+In this list the rank is unchanged by the original
+degree-two base changes. Where these verifications use
+only $V_{f,v}$, apply Lemma~\ref{middlemore:ordered}.
+Its plane-division requirements with zero correction
+follow from restriction from $\Q_3$, as explained after
+Corollary~\ref{middlemore:span}; the statement about
+the lines follows since the mark and the entire residual
+action are the original ones over $\Q$. We have used
+the full $V_v$ when $r=0$. This proves both discrepancy
+conditions.
+
+Consequently we can use the genuine comparison of
+Proposition~\ref{middlefour:result} with the enlarged
+graph and local hypotheses of
+Proposition~\ref{middlemore:criterion}. In particular
+the restriction to a single type (iv) in the former
+is replaced by the discrepancy tests just verified.
+
+
+\subsection{Returning to the original Jacobian}
+
+Use $\mathcal J$ for the fivefold at the terminal twist,
+and write
+\[
+   \psi:T_3\mathcal J^\chi\longrightarrow
+      T_3P_0\oplus(T_3E_t^\chi)^2
+\]
+for multiplication by $\lambda$ on both projections in
+the graph coordinates at this twist. The images have
+middle divisible by $\lambda$, and their planes agree
+modulo $\lambda^2$. These two conditions describe the
+image exactly. The numerator cochains of
+\eqref{middlelocal:prescribed} use
+$U=-G^{-1}\eta_d$: the graph formula gives
+\[
+ (d,m,p)\longmapsto \big((\lambda m,p),p+\lambda^2G^{-1}d\big)
+\]
+on lifts, which verifies also the required plane
+cocycle identity directly from the mark. Indeed once
+the two scalar lifts $b_E$ of $r$ have been chosen,
+use plane $Jb_E-\lambda^2G^{-1}\eta_d$ and middle
+$\lambda\delta_J$ modulo $\lambda^2$. The cocycle
+defect before applying $\psi$ is zero modulo $\lambda$
+in the graph, and the scalar component is already a
+cocycle. Thus after applying $\psi$ the plane defect
+vanishes modulo $\lambda^3$.
+
+Take genuine Tate Kummer cocycles $b_P,b_E$ with the
+matched coefficients through length three. Given their
+classes one can arrange the indicated actual representatives
+by lifting coboundaries. Lift the entries of $J$ to
+$\Z_3$ consistently in both planes. Then
+\[
+      b=\psi^{-1}(b_P,Jb_E)
+\]
+is an integral cocycle by the two conditions above and
+reduces to $\eta$ modulo $\lambda$. In this formula the
+last coordinated changes in $Z$ are included in $b_E$.
+
+
+The integral map $3\psi^{-1}$ takes completed Kummer
+classes to completed Kummer classes by the lattice
+argument at the beginning of the proof. Hence $3b$ is
+such a class, and so is $b$, since the quotient in the
+Tate Kummer sequence is the torsion-free Tate module
+of $H^1(k,\mathcal J^\chi)$. Reduction modulo $\lambda$
+now gives the required Kummer image of the mark.
+Lemmas~\ref{fano:residual} and \ref{fano:point} give a
+point over $k$. Its pushforward to $\Q$ has degree
+prime to three, so Alexeev--Schreieder gives a rational
+point over $\Q$.
+\end{proof}

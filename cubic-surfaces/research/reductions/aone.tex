@@ -1,0 +1,1086 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\section{A conditional criterion for an abelian line group with one projected character}
+\label{sec:aone}
+
+The point of this variant is to put an \emph{odd} character
+on the cubic norm plane. Both additive coordinates survive as free
+directions in commutators over its nonnormal cubic field. The
+hypotheses on the first spaces, local comparisons and fixed entries
+below are additional assumptions throughout this section.
+
+\subsection{Coordinates and cochains}
+
+Use the signed scalar graph of Section~\ref{sec:scalarassembly},
+including the conventions for the first digits and grades of
+Section~\ref{sec:middleprobe}. Assume the line group over $k$ is
+the order-nine rotation group $A$ of
+Lemma~\ref{definitepair:model}, independent of $\chi\ne1$.
+The plane is trivial on associated gradeds, the two elliptic copies
+are scalar and identical, and the graph has the precise form
+\[
+    (d,m,p)\longmapsto ((\lambda m,p),\ p+\lambda^2G^{-1}d).
+\]
+Take the rotations represented by
+$\alpha(e_1-e_2)-\beta u$, defining independent additive characters
+$\alpha,\beta$. Use $z,u$ as bottom coordinates,
+$e=e_1-e_2$ as middle coordinate and $h-z,u+e_1+e_2$
+as top coordinates. Denote the plane coordinate vectors by $f,g$,
+in that order. The form pairs top with bottom by the identity,
+and $e$ has norm one. Suppose $G$ is a unit diagonal plane metric
+in these coordinates, using the fixed lifts of the graph.
+The action and a choice of the mark are
+\begin{equation}\label{aone:action}
+ \begin{gathered}
+ (d,m,p)\longmapsto(d+\alpha f m+D p,m-\alpha f^t p,p),
+ \qquad D=\begin{pmatrix}\alpha^2&-\beta\\ \beta&0\end{pmatrix},
+ \\
+ \eta=((\alpha\beta,\alpha)^t,\beta,-g\alpha).
+ \end{gathered}
+\end{equation}
+These formulas follow from \eqref{definitepair:rotations}.
+For the first coordinate of the mark the cocycle equation gives
+the pointwise product $\alpha\beta$ up to a character of $A$.
+Coboundaries of $e$ and the second top vector remove that character.
+
+Write $b=B_1g$ for the odd character from \eqref{middleprobe:digits}.
+It is a character since $r=\alpha f$ and the first plane digit
+is scalar. Let $E$ denote the elliptic curve in the additive grade,
+$E^\chi$ that in the other grade, and use the model
+$y_0^2=x_0^3+t^2$ in the grade with rational first kernel.
+Fix an odd first Selmer character $y$ in the other grade.
+We seek actual scalar letters and threefold letters of the form
+\begin{equation}\label{aone:compare}
+ \begin{aligned}
+ H&=-g\alpha+\lambda(f y-g Y)+\lambda^2(f Z-g W),\\
+ P_3&=(\lambda\beta+\lambda^2 m,\ H-\lambda^2G^{-1}\eta_d).
+ \end{aligned}
+\end{equation}
+Here $y+\lambda Z$ lifts the odd $y$, and
+$\alpha+\lambda Y+\lambda^2 W$ lifts the additive $\alpha$.
+At a twist with first scalar digit $\tau'$ the relevant equations are
+\begin{equation}\label{aone:differentials}
+ \begin{aligned}
+ dY&=-\tau'\cup\alpha,& dZ&=-\tau'\cup y,\\
+ dm&=C_0-\tau'\cup\beta,&
+ C_0&=-\rho\cup\beta+b\cup\alpha+\alpha\cup y.
+ \end{aligned}
+\end{equation}
+The plane equation is automatic by the graph, exactly as at the end
+of Section~\ref{sec:scalarassembly}. The displayed middle equation
+uses $r^tg=0$ and $r^t f=\alpha$. In particular it does not involve
+the unknown second letter $Y$.
+
+\subsection{Hypotheses on the initial data}
+
+Use an old set $\Sigma$ as in Section~\ref{sec:middleprobe}.
+All specified cochains, inertia data and auxiliary local requirements
+are taken relative to this set unless stated otherwise.
+Use $D_v$ for the additive elliptic condition,
+$D_v^\perp$ for the odd one, $L_v$ for the threefold condition
+in grade $B$, and $L_v^\perp$ for its opposite.
+Set
+\[
+ E_{0,v}=\{c:(c,0)\in L_v\},\qquad
+ \mathcal U=\{\mu\in H_0:\mu_v\in E_{0,v}^\perp
+                                  \text{ for all }v\}.
+\]
+Write $A_E,B_E,A_P,B_P$ for the initial first Selmer groups.
+The following is one possible target configuration, with all the
+listed generators in each row independent:
+\begin{equation}\label{aone:groups}
+\begin{aligned}
+ A_E&=\langle\alpha,\beta,\gamma\rangle,&
+ B_E&=\langle\tau,y\rangle,\\
+ A_P&=\langle t_f,t_g,u_*,v_*,w_1,\ldots,w_j\rangle,&
+ B_P&=\langle t_e,(0,g\alpha),(0,g\beta),(0,g\gamma),(n,0)\rangle,
+\end{aligned}
+\end{equation}
+where
+\[
+ \begin{gathered}
+ t_f=(-\alpha,f\tau),\quad t_g=(0,g\tau),\quad
+ t_e=(\tau+\rho,-G^{-1}f\alpha),\\
+ u_*=(\beta,f y),\qquad v_*=(0,g y),\qquad
+ w_i=(\mu_i,\omega_i),\qquad w_1=(\mu_1,0).
+ \end{gathered}
+\]
+The three $t$'s are the torsion rows by division of first-kernel
+points. Assume $j$ odd and positive, the $\mu_i$ independent
+modulo $A_E$, and
+\[
+             \mathcal U\cap A_E=\langle\alpha,\beta\rangle.
+\]
+Suppose $\tau$ independent of the span of $\rho,n,y$.
+In particular the terminal odd evaluation can kill $\rho,n,y$
+while detecting $\tau$.
+
+Make the following local assumptions.
+\begin{enumerate}
+\item At each old place assume $(0,gD_v)\subset L_v$.
+Fix local Kummer comparisons \eqref{aone:compare}, using
+$\tau'=\tau$ and the chosen $y$ literally. Thus the elliptic
+letters through the displayed precision come from local points.
+Use actual continuations through four letters as in
+\eqref{middlefour:Pfour}. Denote the initial lower letters by
+$m_v,Y_v,Z_v$.
+\item For $\delta=\alpha,\beta,\gamma$ require a local scalar
+length-two Kummer $\delta+\lambda Y_{\delta,v}$ such that
+$(0,g(\delta+\lambda Y_{\delta,v}))$ is also locally Kummer,
+in threefold grade $B$. For $\alpha$ take $Y_{\alpha,v}=Y_v$.
+Likewise require $(0,g(y+\lambda Z_v))$ locally Kummer in grade $A$.
+These trials prescribe a zero middle coordinate. A nonzero
+correction on that coordinate would require extra terms below.
+\item Require two split pivot places with
+$\alpha=\beta=\gamma=0$, odd scalar local conditions of dimension
+one, and $\tau,y$ mapping isomorphically from their span onto
+the sum of those two conditions. Require that the places split in
+the sign field with $y_v=0$ detect all of $A_E$ jointly.
+Only the places in $\Sigma$ are meant here. For these last
+detection requirements, previously unrecorded good split places
+can be added by Chebotarev, using independence of the two signs.
+At a good place one can use unramified comparisons throughout.
+\item At the old support of either $\mu_1$ or $n$ require split
+places away from three with $\alpha=\beta=\gamma=y=0$,
+ramified $\tau$, and local threefold lines
+$\tau+\rho,\tau,\tau$ on the three coordinates respectively,
+in both grades after identification. Here and below the
+\emph{old support} means only the indicated subset of $\Sigma$.
+Take all lower trial letters zero there when their first letters
+are zero.
+\end{enumerate}
+
+\subsection{Fixed tests}
+
+The following tests use only the prescribed initial data.
+We write a cup followed by the appropriate coefficient pairing
+using brackets and use parentheses for pointwise products.
+
+\paragraph{Two entries on the extra middle rows.}
+Choose old cochains
+\[
+             d\kappa=-b\cup\alpha,\qquad
+             d\kappa'=-b\cup y .
+\]
+They exist by the second-letter trials. Indeed the middle
+equation for a third letter of a pure $g$ trial has exactly the
+indicated differential. Apply local solubility and degree-two
+injection. Assume
+\begin{equation}\label{aone:private}
+ \sum_{\Sigma}\operatorname{inv}_v(\mu_1\cup\kappa)\ne0,
+ \qquad
+ \sum_{\Sigma}\operatorname{inv}_v(n\cup\kappa')\ne0 .
+\end{equation}
+At nonzero tests the cochains restricted there are cocycles.
+Changing either primitive by a global character has no effect.
+
+\paragraph{The test from $\beta$.}
+Take $z_\beta=-\beta^2/2$ and a fixed
+$d\Theta_\beta=\beta\cup C_0$ by cohomological dimension.
+Require
+\begin{equation}\label{aone:beta}
+ \sum_\Sigma\operatorname{inv}_v
+ \left(\Theta_\beta+z_\beta\cup\tau
+                       +\beta\cup(m_v-(\tau\beta))\right)=0.
+\end{equation}
+
+\paragraph{Two tests of the fourth letter.}
+For $\delta=\beta,\gamma$ choose
+\[
+       da_\delta=-\beta\cup\delta,\qquad
+       x_\delta=((a_\delta,-\delta)^t,0,-g\delta).
+\]
+The primitives exist by elliptic isotropy at split places and
+additive degree-two vanishing at nonsplit places. Directly from
+\eqref{aone:action}, $x_\delta$ is a cocycle and
+$[x_\delta\cup\eta]=0$ as a cochain. Use $C$ and $X_v$ of
+\eqref{middlefour:local} for the fixed local comparisons, so
+$X_v=(d_v,m_v,f y-gY_v)$ and $d_M X_v=C-\tau\cup\eta$.
+Choose $d\Lambda_\delta=-[x_\delta\cup C]$. This right side is
+closed by the action identity for the first digit.
+Assume
+\begin{equation}\label{aone:four}
+   \sum_\Sigma\operatorname{inv}_v
+        \left(\Lambda_\delta-[x_\delta\cup X_v]\right)=0,
+                      \qquad \delta=\beta,\gamma .
+\end{equation}
+
+\paragraph{A third letter test for $v_*$.}
+Take any local Kummer continuation of $(0,g(y+\lambda Z_v))$
+through three letters and subtract the trial
+$(0,g(y+\lambda Z_v+\lambda^2 Z'_v))$ for an actual local scalar
+continuation. Write $c_v$ for the $g$ coordinate of the difference
+at $\lambda^2$. This coordinate is an odd cocycle. Indeed the
+threefold plane block agrees with the scalar through $\lambda^2$
+on its $g,g$ entry, by $D_{gg}=0$ in \eqref{aone:action} and
+the signed graph. Assume
+\begin{equation}\label{aone:vthird}
+           \sum_\Sigma\operatorname{inv}_v(\delta\cup c_v)=0,
+                                 \qquad \delta=\beta,\gamma .
+\end{equation}
+This is independent of both continuations by local isotropy,
+testing the last letters against $(0,g\delta)$ and $\delta$
+respectively. In particular the contribution is zero if
+$\delta=0$ or if $y=Z_v=0$. The weaker condition $y=0$ alone
+would require a check on $Z_v$.
+
+\begin{proposition}\label{aone:criterion}
+Assume the configuration and local hypotheses above,
+\eqref{aone:private}--\eqref{aone:vthird}, the prime theorem
+of Section~\ref{sec:normprimes}, and finiteness of the
+three-primary Tate--Shafarevich groups used below.
+Then a terminal twist gives actual matching in
+\eqref{aone:compare}. In particular, under the original graph
+and mark identifications the cubic surface has a rational point
+if $[k:\Q]$ is prime to three.
+\end{proposition}
+
+\begin{proof}
+\paragraph{The ordered point.}
+The affine action on three letters
+$j\mapsto y(h)+\chi(h)j$ cuts out a nonnormal cubic field $L$,
+the field of the stabilizer of $0$. It is transitive since
+$y$ is a nonzero cohomology class. Use the model
+$y_0^2=x_0^3+t^2$ and $T=(0,t)$ over the common geometric curve.
+A first division $Q$ of a point $P_*$ with odd character $y$
+has $hQ=\chi(h)(Q+y(h)T)$. Thus the entries
+$w_j=2t/x_0(Q+jT)$ give an element of $L$ of trace zero,
+their polynomial being
+\[
+                   w^3+3x_0(P_*)w+2t.
+\]
+Conversely a nonzero trace-zero element $w$ gives a twist
+$t'=-\Nm(w)/2$ and an abscissa $x$. Its discriminant
+$-108(x^3+t'^2)$ has square class $-3$ by the permutation
+action. Thus the point is rational on the displayed model.
+The sign is fixed by the ordering, since
+\[
+ x_0(Q+T)-x_0(Q-T)=-4t'\,y_0(Q)/x_0(Q)^2 .
+\]
+These statements follow from the same addition formulas as
+at the end of Section~\ref{sec:normprimes}, now with $T$ rational.
+
+Start from the specified local $y,Z_v$ and take the corresponding
+ordered local $w_j$, avoiding exceptional fibres by divisible small
+translations. Multiplying all three entries by a base scalar
+amounts to a compatible scaling of the elliptic model.
+Approximation of the ordered entries fixes the local first division,
+up to a difference divisible by $\lambda$ over the completion,
+by openness of multiplication and the recovered sign of $Q$.
+A different further division has the same second cochain over
+the sign field. Thus the resulting $Z$ agrees with $Z_v$ there
+up to the common frame change $c_v' y$ at a split place, where
+$c_v'\in\F_3$. At a nonsplit place use the compatible local
+identification before taking the sign components, as in
+Section~\ref{sec:middleaxis}. More explicitly, a change of division
+by a point killed by $\lambda$ is zero on restriction, and the
+projection onto the other sign kills the change of a common frame.
+We use this convention for all old comparisons, computing local
+invariants by restriction and division by two.
+
+\paragraph{Selection of the terminal primes.}
+Use $o,p,q,X_o,Y_o$ as in Lemma~\ref{frozen:split}. All fixed
+cochains and primitives below are taken before choosing $o$,
+which splits completely in the finite Galois data on which they
+factor. At $o$ prescribe the parameter switch $Y_o$ by choosing
+local ordered entries with the required norm. This is possible
+since $L$ splits completely there and $y=0$. Equivalently take
+a divisible local point on the desired twist.
+At $p,q$ kill $H_0$ and the lines and choose positive
+representatives fixing the sheet $0$. Prescribe
+\[
+ H_1(q)=0,\qquad \tau(p)\ne0,\qquad
+ y(p)=n(p)=\rho(p)=0,\qquad
+ X_o(p)=-X_o(q)\ne0,\quad Y_o(q)\ne0.
+\]
+Fix all remaining odd evaluations at $p$. The actual switch
+$\xi=\tau'-\tau$ will have the same nonzero residue at $p,q$.
+All first Selmer groups are preserved by Lemma~\ref{frozen:split}.
+Indeed at new places both elliptic and threefold conditions are
+the direct sums of the lines of $\tau'$ and, on the middle,
+$\tau'+\rho$, by division of first-kernel points and scalar
+inertia. The odd continuations at $p$ have the same denominator
+$\tau(p)$. In particular $y,n$ remain literal old classes.
+By subtracting $t_f,t_g$ from each $w_i$ we can assume its odd
+components vanish at $p$ too. This replaces $\mu_i$ by the same
+character modulo $\alpha$. Keep $w_1$ as it is.
+
+Here is the abelian compatibility needed for
+Corollary~\ref{normprimes:product}. Over $L$ the positive kernel
+among the prescribed elementary characters is obtained by setting
+$y=0$. All additive characters, including $X_o$, are unrestricted
+there by independence of the signs. The required total on them
+is zero by reciprocity against the parameter switch minus the
+source $Y_o$. Indeed the old quotient and that at $o$ are local
+cubes, and the two new valuations are equal to one.
+The sign of the total Artin element can be made positive by
+multiplying the entries at an inert auxiliary place by a base
+uniformizer, changing their norm by a cube. The line quotient
+is already additive. First choose the $p$ representative on
+the positive kernel with the specified readings. Choose the
+$q$ representative by the required total Artin class over $L$.
+A negative element fixing the sheet $0$ acts by minus one on the
+odd characters on that kernel. Its commutators therefore correct
+the remaining odd evaluations freely, without changing any
+additive values or the Artin class. The same reasoning includes
+$X_o,Y_o$ by their private ramification. All further changes below
+are by commutators of positive elements fixing that sheet.
+Take the finite Galois field in the prime theorem large enough
+for these simultaneous prescriptions.
+
+At the two oriented primes the ordered entry $w_0$ has
+valuation one, and the other two are units. The second letter
+$Z$ is unramified there. Indeed $y=0$ there and the Kummer
+function for $Q$ is, up to inversion,
+\[
+             w_1/w_2=-\frac{y_0(Q)+t'}{y_0(Q)-t'} ,
+\]
+as in Lemma~\ref{middlelocal:kernel}. In fact $Z=0$ locally,
+since it lies on the ramified scalar line.
+
+\paragraph{The scalar primary pairing.}
+Use Lemma~\ref{gen:change} to arrange on $A_E$ the entries
+\[
+          (\alpha,\beta)=(\alpha,\gamma)=0,\qquad
+                             (\beta,\gamma)\ne0 .
+\]
+For each of the three entries use the commutator of positive
+elements dual to the corresponding two additive characters
+and zero on all old odd characters. We may take them trivial
+also on $X_o,Y_o$ by the independent private ramification.
+A primitive of a cup on positive elements reads its alternating
+tensor on the commutator up to a fixed sign. This follows just
+by expanding $dz=a\cup a'$ on both products.
+The opposite group $B_E$ consists of a torsion Kummer and the
+ordered point. Hence its first kernel on $\Sha$ is zero.
+On $A_E$ the primary radical therefore consists of genuine
+classes, by adjointness as at the end of
+Section~\ref{sec:middleprobe}. Thus $\alpha$ is genuine,
+and we can take actual scalar cochains $Y,W$ above it.
+Changing $Y$ by a multiple of $\tau'$ changes the division,
+and changing it by a multiple of $y$ is available by the
+ordered point. Use these changes to match the desired
+letters at the two pivots.
+
+\paragraph{An identity for simultaneous tests.}
+Let $\mu\in\mathcal U$ and $a\in H_0$, $b'\in H_1$ be chosen
+with an additive primitive $z$ satisfying
+\[
+        dz=\mu\cup\beta+a\cup\alpha+b'\cup y .
+\]
+Take $d\Theta=\mu\cup C_0$ over the old set. Using any solutions
+of \eqref{aone:differentials}, the expression
+\begin{equation}\label{aone:gauge}
+ \Theta+z\cup\tau'
+   +\mu\cup(m-(\tau'\beta))
+   +a\cup(Y-(\tau'\alpha))
+   +b'\cup(Z-(\tau'y))
+\end{equation}
+is closed. Indeed $d(m-(\tau'\beta))=C_0+\beta\cup\tau'$,
+and the other two differentials are $\alpha\cup\tau'$ and
+$y\cup\tau'$. Here the two odd factors in $b'\cup y$ give
+the constant module. The scalar cochain conventions are those
+of \eqref{middleprobe:theta}, so the pointwise products use
+the ordinary commutation of the two tensor factors.
+
+For prescribed local cochains at old places consider the sum of
+the invariants of \eqref{aone:gauge}. A common change of frame
+by $c$ at a split place adds $c\beta,c\alpha,cy$ respectively
+to $m,Y,Z$. This changes the expression by $c\,dz$ and has
+zero invariant. Restricting at a nonsplit place gives the same
+calculation, using a compatible identification to transport all
+three letters. Thus the old target for each test is fixed.
+At $o$ all old terms have zero readings. At $p,q$ only
+$z\cup\tau'$ contributes, since all additive characters vanish
+and $Z$ is unramified there. This contribution is a fixed unit
+times the sum of the two readings of $z$. Conjugation over $L$
+does not affect those readings, since $y=0$ on $G_L$ and all
+the additive factors vanish at each terminal Frobenius.
+
+We explain existence of $b'$ whenever $\mu\cup\beta+a\cup\alpha$
+has zero local class at the split places with $y_v=0$.
+At nonsplit places additive degree two vanishes. At the split
+places with $y_v\ne0$ we need one specified pairing with $y_v$
+for $b'_v$. Poitou--Tate allows all of them at once. Indeed
+a dual global class would be zero elsewhere in $\Sigma$ and
+proportional to $y_v$ at these places in split coordinates.
+It belongs to $A_E$, hence vanishes by the detection assumption.
+Degree-two injection gives $z$.
+
+\paragraph{Setting the second letters.}
+First take $\mu=0$ and $\Theta=0$. At each old place other than
+the two pivots take a basis of additive local classes modulo
+$D_v$, with one qualification. At a split place with $y_v=0$
+take only the annihilator of $\alpha_v$ in that quotient.
+Lift each of these test vectors to $a\in H_0$, with zero coset
+elsewhere in $\Sigma$ except at the pivots. The two obstructions
+$\tau,y$ can be paid there by the pivot condition.
+The local condition for the existence of $b'$ holds. Indeed at
+the other split places where $y=0$ we use elliptic isotropy
+or $\alpha=0$ at a pivot. All chosen $a$ are independent
+modulo $A_E$ by the designated cosets.
+
+Choose a positive element dual to $\alpha$, trivial on
+$\beta,\gamma$, and for each test a positive element dual to
+its $a$ and trivial on $A_E$. Both can kill all the old odd
+characters. Their commutator changes exactly that gauge reading
+by a unit, preserving all scalar primary entries and all
+abelian data. Set the total invariant with the proposed
+local gauges equal to zero. By global reciprocity applied to
+the genuine scalar cochains, the second letters then match
+at all the old places up to the allowed common frame change.
+Indeed where $y_v=0$ the possible residual difference is
+a multiple of $\alpha_v$, which is still a common change.
+Where $y_v\ne0$ the ordered $Z$ fixes that change and the
+full quotient was tested. At nonsplit places take the
+compatible identifications and the sign projections.
+At a pivot the prescribed $Y$ was already arranged, and
+at other places the pairing with an elliptic class costs zero.
+
+\paragraph{Solving the middle equation.}
+At an old place change the prescribed local comparison by the
+common frame change just obtained. At split places this is
+realized by adding $c\lambda$ times both comparisons. After
+restriction at nonsplit places make the same compatible
+identification. The actual $W$ can differ from its local
+continuation only by a scalar first Kummer class, by division of
+the difference by $\lambda^2$. Its contribution to the plane
+is on $gD_v$, which is pure in $L_v$. Thus the prescribed
+$m_v$ remains admissible with the actual scalar letters.
+At $o,p,q$ the first letters all vanish, second scalar letters
+belong to the scalar lines, and local matching follows by dividing
+first-kernel vectors as at the start of
+Section~\ref{sec:middlelocal}. More explicitly the plane action
+through its second digit agrees with the scalar one at these
+places by $D=0$. A scalar first-kernel coboundary realizing
+a second letter has a corresponding threefold coboundary with
+the same plane through the third letter. Any remaining difference
+at that letter is a pure local scalar Kummer, allowed on either
+axis. The middle letter is free for this construction.
+
+Consequently $dm=C_0-\tau'\cup\beta$ is everywhere locally
+soluble. Choose a global trial by degree-two injection.
+Obtaining the prescribed middle letters modulo $E_{0,v}$ is
+tested precisely by $\mu\in\mathcal U$, by Poitou--Tate and
+Lemma~\ref{frozen:split} on the middle line. At the new primes
+all these additive tests are literally zero. This use of
+Poitou--Tate is independent of enlarging the cochain set by
+$o,p,q$, since injectivity in degree two persists.
+
+For $\mu=\alpha$ the test is automatic. The matched two-letter
+cochain is a global Selmer lift already. The obstruction to a
+third letter tested against the rational torsion row $t_f$ is
+zero by the Cassels--Tate pairing. In the current global trial
+the plane equation and middle equation both hold. Its difference
+from the prescribed local lifts can be taken on the middle only,
+so the obstruction just stated is exactly the $\alpha$ test
+up to a nonzero factor. For $\mu=\beta$ take $a=b'=0$ and
+$z=z_\beta$ in \eqref{aone:gauge}. There are no new readings
+and the test follows from \eqref{aone:beta}.
+
+For a basis modulo $\alpha,\beta$ arrange the other tests
+simultaneously. At a split place with $y_v=0$ and $\alpha_v\ne0$
+choose the coset of $a$ to cancel the local invariant of
+$\mu\cup\beta$ against $\alpha_v$. Where $y_v=\alpha_v=0$
+the same invariant is already zero, since $u_*=(\beta,0)$
+is locally pure middle and the split grades identify.
+The pivots have $\alpha=\beta=0$, so they are free to absorb
+the two scalar tests. Take all other cosets zero. Obtain $a$
+and then $b',z$ as before. Commute an element dual to $\beta$
+and zero on $\alpha,\gamma$ with elements dual to these
+$\mu$ modulo $A_E$, taking all elements positive and zero
+on the odd characters. Such duals exist by the hypothesis
+on $\mathcal U\cap A_E$. These commutators preserve the
+scalar primary entries and the gauges with $\mu=0$.
+The $a\cup\alpha$ terms in $dz$ are unchanged, so we can
+set the remaining readings independently. Set each total
+invariant in \eqref{aone:gauge} equal to zero with the assigned
+local comparisons. Subtracting the identity for the actual
+global trial shows exactly that all prescribed differences of
+middle letters pass the global tests. This supplies a solution
+$P_3$ of \eqref{aone:compare} in the length-three Selmer group.
+
+\paragraph{Primary and secondary pairings.}
+Write $G_{\delta,2}=(0,g(\delta+\lambda Y_\delta))$
+for the pure trial over $\delta$. Local trials were assumed.
+For $\delta=\beta,\gamma$ a global $Y_\delta$ solving its
+cochain equation, with no local matching, exists by degree-two
+injection. This suffices to compute primary entries. The global
+trial is a cocycle through two letters. Thus the primary
+entries on $g\beta,g\gamma$ are the corresponding scalar
+entries times the nonzero $g$ metric. Indeed use the difference
+of the global and local trials, which is a pure $g$ difference
+at the second letter, and the ordinary scalar formula.
+For the same reason these rows have zero primary entry
+against $(n,0)$. At the three new sites one can use zero local
+trials for both $\delta$, which vanish there. The row $g\alpha$
+has a global Selmer lift $G_{\alpha,2}$ since the $Y$ gauges
+were arranged. Its common frame changes preserve the trials
+by adding $\lambda$ times a first class at split places.
+After removing torsion, the primary radical in grade $B$ is
+therefore exactly the span of $g\alpha$ and the $n$ row.
+
+Similarly $V_2=(0,g(y+\lambda Z))$ lifts $v_*$ through two
+letters, putting $v_*$ in the primary radical in grade $A$.
+For clarity we compute two entries of different orders using
+the same reasoning. The obstruction of $G_{\alpha,2}$ against
+$w_1$ is the first sum of \eqref{aone:private} up to a unit.
+Indeed take its third letter on the middle to be $\kappa$,
+so the middle equation holds by the first digits. In pairing
+the defect against $w_1$, the remaining plane terms vanish
+identically. We can use zero local lifts where $\mu_1\ne0$
+since the first two gauge-fixed letters vanish there.
+There is no contribution from any new site. The matched
+two-letter class equals
+\[
+                  -G_{\alpha,2}+\lambda u_*.
+\]
+Its obstruction vanishes by the constructed $P_3$, so the
+primary entry of $u_*$ against $w_1$ is nonzero.
+Applying the same calculation to $V_2$ against $(n,0)$
+with middle trial $\kappa'$ gives the second sum of
+\eqref{aone:private}. It is a nonzero secondary entry.
+
+We can freely complete the alternating form on
+$w_2,\ldots,w_j$ by Lemma~\ref{gen:change}. Indeed use positive
+commutators on elements dual to their middle coordinates, zero
+on $A_E,\mu_1$ and all odd data. All earlier varying conditions
+use at least one factor from $A_E$ or the odd data, so are
+preserved. The entries against $u_*$ and $w_1$ also remain
+fixed. Choose the remaining form nonsingular after orthogonal
+projection away from the pair $u_*,w_1$, since $j-1$ is even.
+Thus the primary radical in grade $A$ modulo torsion is
+precisely $v_*$. All choices of readings in the argument
+precede the application of the norm-plane theorem. The
+computations based on actual Kummers are implications of
+those choices, not additional Frobenius prescriptions.
+
+By the secondary and parity calculation at the end of
+Section~\ref{sec:middleprobe}, the resulting threefold
+three-primary groups on both grades are killed by $\lambda^2$,
+and the marked first class is genuine. Indeed on the primary
+radicals modulo torsion the secondary entry for $v_*$ and $n$
+is nonzero and the marked row has a three-letter lift.
+Consequently one kernel on $\Sha$ is zero and the other has
+dimension at most one, necessarily even.
+
+\paragraph{The fourth tests and the last adjustment.}
+Let $x$
+be the image of $P_3$ and let $z$ be the image of its
+two-letter truncation. Thus $z=\lambda x$. The latter need
+not yet be zero. We first test $x$ against the entire first
+kernel. It suffices to arrange zero against $(n,0)$ to show
+$z=0$. Indeed $\lambda\Sha_A[3^\infty]$ is spanned by
+the image of that row, by the radical computation and genuineness
+of the first marked class. By adjointness its annihilator
+is exactly the kernel of $\lambda$.
+
+For $\delta=\beta,\gamma$ the obstruction of $P_3$ against
+$-g\delta$ is the sum in \eqref{aone:four} up to a unit.
+We justify use of \eqref{middlefour:function} in this setting.
+Take the genuine scalar continuations through four letters,
+and for the threefold use \eqref{middlefour:Pfour} with plane
+$H_4-\lambda^2G^{-1}\eta_d-\lambda^3G^{-1}d_v$ and middle
+$\lambda\beta+\lambda^2m+\lambda^3 n_v$. The graph through
+two letters gives the cochain $X_v$ with top $f y-gY$.
+The global trial with $d_v$ omitted has defect in
+\eqref{middlefour:local} supported on the dual plane alone.
+Our $x_\delta$ has top $-g\delta$ and zero middle, and
+$[x_\delta\cup\eta]=0$, so the same differentiation as in
+\eqref{middlefour:function} gives precisely the claimed sum.
+Its old terms are unchanged. In fact a change of the unknown
+higher letters divides on both sides by $\lambda^2$ to give
+two-letter local Kummers. Pair the threefold difference
+against $-G_{\delta,2}$ locally, subtracting the scalar pairing
+on the plane with its metric. The coefficient of $\lambda$
+is $-[x_\delta\cup\partial X_v]$, as in the calculation
+following \eqref{middlefour:function}, now with zero middle
+test. This calculation only uses the \emph{local} trials of
+the same $\delta$ on both sides. Common frame changes add
+multiples of $\eta$ and pair trivially as well.
+At $o,p,q$ only the first bottom coordinate of $x_\delta$
+can be nonzero, whereas the first top coordinate of $X_v$
+is $y=0$. The fixed primitive is unramified. Thus all new
+terms are zero and \eqref{aone:four} applies.
+
+Finally add a multiple of $\lambda V_2$ to $P_3$ and the
+same multiple of $\lambda g(y+\lambda Z)$ to $H$.
+The latter adjustment is genuine. This preserves the graph
+and kills the test against $(n,0)$ by the nonzero secondary
+entry. It preserves the two tests just computed. Indeed
+the obstruction of $V_2$ against $g\delta$ is exactly the
+sum in \eqref{aone:vthird} times a unit, since the global
+pure trial has no $g$ defect. Frame changes act in parallel
+on both sides and the new sites have $\delta=0$.
+Thus the adjusted image is now in the first kernel and
+annihilates it. Its class can still belong to the radical,
+which on $\Sha$ is the span of the $n$ row. Subtract the
+corresponding multiple of the pure middle first class
+$(n,0)$ at the last letter, which is allowed by the free
+middle coordinate. This gives the desired genuine $P_3$.
+Recombination by the integral graph and the descent to $\Q$
+are exactly as at the end of Section~\ref{sec:scalarassembly}.
+\end{proof}
+
+\subsection{Creating the two nonzero entries}
+
+\begin{lemma}\label{aone:privatepair}
+In Proposition~\ref{aone:criterion} one may begin without the rows
+$w_1=(\mu_1,0)$ and $(n,0)$, omitting their hypotheses.
+Assume $\rho,\tau,y$ independent, and $b$ independent of $y$.
+Then a single auxiliary pair of split places supplies both rows
+and the two conditions \eqref{aone:private}, without changing the
+other hypotheses.
+\end{lemma}
+
+\begin{proof}
+All old data in this proof refer to the twist before adding the
+pair. Use the normalized split coordinates $(u,m)$ of
+Section~\ref{sec:grassmann}. Take two split primes $q_1,q_2$ of
+good reduction killing all $H_0$, with identical evaluations
+$\ell$ on the entire old $H_1$, where
+\[
+                  \ell(\tau)=\ell(\rho)=1,\qquad \ell(y)=0.
+\]
+Choose the ordered embeddings along with the Frobenius
+representatives. Each has an odd source $s_i$ of residue one,
+trivial at the old places and unramified elsewhere, by
+Poitou--Tate. Require
+\begin{equation}\label{aone:privatepairlinks}
+                 s_1(q_2)=s_2(q_1)=-1.
+\end{equation}
+To prescribe the second reading, take an additive character
+$a_1$ ramified of residue one at $q_1$ and unramified outside
+$q_1$ and the old set. Here its old localizations are free.
+The dual obstruction is the strict odd kernel, which is zero.
+Reciprocity gives $s_2(q_1)=a_1(q_2)$ with the chosen orientations.
+Choose $q_1$ first, then impose the two readings at $q_2$
+on $s_1,a_1$. The two signs and their separate inertia
+coordinates on restriction to the sign field give independence
+modulo the old fields.
+
+Impose also
+\[
+        \kappa(q_1)\ne\kappa(q_2),\qquad
+        \kappa'(q_1)\ne\kappa'(q_2).
+\]
+Here $\kappa,\kappa'$ are computed on the old fields. Their
+local restrictions are cocycles since $\alpha,y$ both vanish
+at the pair. There is no condition on $b(q_i)$.
+To see simultaneous feasibility, commute positive elements
+dual on the list $b,\alpha,y$. The pairs $(b,\alpha)$ and
+$(b,y)$ change the two readings independently by
+$d\kappa=-b\cup\alpha$ and $d\kappa'=-b\cup y$.
+This preserves all character values including
+\eqref{aone:privatepairlinks}. All prescriptions are on finite
+extensions. Chebotarev permits the specified representatives,
+including choices of the embeddings when a reading depends on them.
+
+Change the scalar digit by $\xi=s_1+s_2$.
+At each prime the local lines are those with digit
+$\tau+\xi$ on the scalar and plane coordinates and
+$\tau+\rho+\xi$ on the middle coordinate.
+Indeed the lines on the surface are split and inertia of the
+new scalar has nonzero residue. For either digit write $d$
+for its old common reading at $q_i$, namely $1$ and $-1$
+respectively. Denote $c_{ij}=s_i(q_j)$, including the diagonal
+on chosen lifts. An additive class of residues $m_1,m_2$ has
+readings $m_i c_{ii}+m_j c_{ij}$ at $q_i$ for $i\ne j$, by
+reciprocity with $s_i$. Its two local equations are
+\[
+              -m_j=(d-1)m_i,\qquad \{i,j\}=\{1,2\}.
+\]
+Thus there are no new additive plane or scalar residues.
+For the middle the solution is the line $(m_1,m_2)=(m,-m)$.
+Its generator is realized by an additive $\mu_1$ with zero old
+localizations, since the old odd tests are evaluated equally
+on the two primes. After subtracting this class all additive
+solutions are old.
+
+An odd class is $x+m_1s_1+m_2s_2$ with $x$ old.
+Its two equations are
+\[
+                    \ell(x)-m_j=(d-1)m_i.
+\]
+For the scalar lines this gives unique continuation.
+For the middle it gives $m_1+m_2=\ell(x)$, so one gains exactly
+$n=s_1-s_2$ on the middle. Thus the asserted new first spaces
+are exact. The characters $\alpha,\beta,\gamma,y$ continue
+literally, and one uses the new torsion rows.
+The independence of $\tau+\xi$ modulo $y,\rho,n$ follows
+from the two residues. The intersection condition on
+$\mathcal U$ persists by restriction to the old places.
+Finally the local sums in \eqref{aone:private} are the indicated
+differences of the readings, up to sign. The new places have
+zero comparisons. In \eqref{aone:four} the only possible
+nonzero coordinate of $x_\delta$ there is the first bottom
+one, and the fixed primitives are unramified. Thus every
+remaining fixed sum is preserved.
+\end{proof}
+
+\subsection{Changing two local comparisons on the test for $\beta$}
+
+For $\delta=\beta$ use $a_\beta=-\beta^2$ in
+\eqref{aone:four}. The following two observations concern that
+test alone. All comparisons may be made after restriction to
+the sign field.
+
+\begin{lemma}\label{aone:cyclicchange}
+At a place with $\beta\in\langle\alpha\rangle$,
+the contribution to \eqref{aone:four} for $\delta=\beta$
+is the same for any two local scalar choices and any two
+compatible local lifts of the mark through two letters.
+\end{lemma}
+
+\begin{proof}
+The case $\beta=0$ has zero test cocycle.
+Otherwise write $\beta=c\alpha$, $c=\pm1$.
+Let $P_0$ be the top vector $f$. Direct substitution gives
+\[
+   x_\beta=c\eta+dP_0,\qquad
+   [x_\beta\cup\eta]=0,\qquad
+                    c(\eta,\eta)=2(P_0,\eta).
+\]
+The last equality is pointwise, by
+$(\eta,\eta)=\beta^2-2\alpha^2$ and $(P_0,\eta)=\alpha\beta$.
+Use $R_g$ for the action on $M$ and write
+$Y=X'_v-X_v$, $\xi=\tau'_v-\tau_v$. Then
+$d_MY=-\xi\cup\eta$. The two local Kummer self-pairings
+through two letters have zero invariant. Subtract their
+coefficients of $\lambda$, using conjugation on the first
+argument. The resulting cochain
+\[
+ Q(g,h)=(\eta_g,R_gY_h)-(Y_g,R_g\eta_h)
+                    +\xi_g(\eta_g,R_g\eta_h)
+\]
+has zero invariant as well. Terms of the metric and action
+independent of the twist cancel. Taking the indicated
+coefficient computes the alternating trace pairing up to
+a unit.
+
+Expand the differential of the pointwise inner product
+$(\eta,Y)$, using
+$Y_{gh}=Y_g+R_gY_h+\xi_gR_g\eta_h$.
+Modulo coboundaries this gives
+\[
+ Q(g,h)\equiv 2(\eta_g,R_gY_h)
+       +2\xi_g(\eta_g,R_g\eta_h)+\xi_g(\eta_h,\eta_h).
+\]
+Also
+$[dP_0\cup Y]\equiv -[P_0\cup d_MY]$.
+On multiplying the preceding expression by $c$ and using
+$[x_\beta\cup\eta]=0$ we find
+\[
+ cQ(g,h)\equiv 2[x_\beta\cup Y](g,h)
+        +\xi_g\big(c(\eta_h,\eta_h)-2(P_0,\eta_h)\big).
+\]
+The second term is identically zero, proving the assertion.
+\end{proof}
+
+\begin{lemma}\label{aone:unramchange}
+Suppose the line action is unramified at a finite place.
+The same comparison holds if the restriction of $Y$ to
+inertia is a vector of unit Kummer characters over a finite
+unramified extension of the sign field at this place.
+\end{lemma}
+
+\begin{proof}
+Over the local sign field let $I$ be inertia and $\sigma$ a
+Frobenius lift. Since $\eta$ vanishes on $I$, the restriction
+$Y|_I$ is a homomorphism. The cocycle $[x_\beta\cup Y]$
+is zero when its first argument belongs to $I$.
+The Hochschild--Serre edge on this kernel of restriction
+is its class in
+$H^1(I,\mu_3)_\sigma$, the coinvariants for $\sigma$.
+Explicitly this is the class represented by
+$i\mapsto (x_\beta(\sigma),R_\sigma Y(\sigma^{-1}i\sigma))$,
+as follows by commuting a lift of $\sigma$ past a lift
+of inertia in the extension classified by the cocycle.
+The edge is injective on the kernel by cohomological
+dimension one of the unramified quotient.
+A unit Kummer over the unramified extension of degree $m$
+has zero class already in $H^1(I,\mu_3)_{\sigma^m}$:
+that class is the edge of the cup with the unramified
+character taking $\sigma^m$ to one, which annihilates
+units by local reciprocity. Passage to $\sigma$-coinvariants
+finishes the proof.
+\end{proof}
+
+\begin{lemma}\label{aone:vtransfer}
+Under the local trials and comparison in
+Proposition~\ref{aone:criterion}, the summand of
+\eqref{aone:vthird} vanishes whenever $\delta$ is a local
+multiple of $\alpha$.
+\end{lemma}
+
+\begin{proof}
+Work over the sign field and test against $\alpha$.
+Take a length-two Kummer lift $U_2$ of $u_*$, locally Kummer
+by subtracting the pure $g\alpha$ trial from the comparison.
+Pair it with $V_2=(0,g(y+\lambda Z_v))$. The coefficient
+of $\lambda$ shows that $y$ annihilates the second $g$ entry
+of $U_2$. Indeed $u_*$ has zero first $g$ entry and the action
+on $g$ is decoupled through first order, with diagonal metric.
+
+Now $-P_3+\lambda U_2$ continues the pure $g\alpha$ trial.
+Its third $g$ difference from the scalar is the second $g$
+entry of $U_2$ plus $(G^{-1})_{gg}\alpha$. Both terms pair
+trivially with $y$, the latter by scalar isotropy.
+Pair this continuation with a local Kummer continuation of
+$V_2$ and subtract the scalar pairing on the $g$ axis.
+In the coefficient of $\lambda^2$ only the two third $g$
+differences remain, since through that order the $g,g$
+action agrees with the scalar by $D_{gg}=0$.
+Both initial pairings vanish locally. Hence $\alpha$
+annihilates the other third difference.
+\end{proof}
+
+\begin{lemma}\label{aone:oppaway}
+In the ordered diagonal case of Section~\ref{sec:alocal} at a
+finite place away from three, if $\alpha=0$ and $\beta\ne0$
+locally, then $\rho$ is unramified.
+\end{lemma}
+
+\begin{proof}
+Work over the local sign field. Since $p=q=0$ locally, all
+four cross differences have one cube class $l$.
+If $\rho$ is ramified, so is $l$ by the opposition formula.
+Then $x,y$ have negative valuations prime to three, since
+$x,x-1$ and $y,y-1$ have the same classes.
+Their valuations agree and $v(x-y)>v(x)$ since $x-y$ is
+a cube. Normalize the scalar digit to zero and use the
+branch difference $P_x-P_y$. Its first Kummer is zero.
+The second coordinate on the other pair computes the skew
+plane entry, up to a unit, as in Proposition~\ref{alocal:beta}.
+The first middle digit is allowed here since it kills the
+plane and has image in the middle.
+
+Use nearby points of $T=y+(x-y)u$ with $u$ integral
+approaching the two branch points, by the smooth local parameter.
+For $i=3,4$, $j=1,2$ the ratios $(T-t_i)/(t_j-t_i)$
+are principal units. Use roots near one in
+\eqref{scalarkummer:coord}. The $D_{ij}$ agree between
+the two points since their defining values differ by
+principal units, cubes here. The $a_jl_{ij}$ terms for these
+pairs cancel since $a_1+a_2$ is fixed.
+For $i,j=3,4$ in either order the two values of each of
+$\xi,b$ agree relatively modulo the maximal ideal and
+have negative valuation. The linear factors in the $U$
+terms have valuation $v(\xi)$. Thus all corresponding
+ratios are again principal units. Take the root of the
+ratio of the two $v^3$ values congruent to one.
+The two $D_{ij}$ agree, since distinct cube roots of unity
+have distinct residues. This gives zero on the second
+coordinate of the other pair. Hence the skew entry
+$\beta$ vanishes, a contradiction.
+\end{proof}
+
+\subsection{An index-zero variant with one mixed row}
+\label{sec:aone:mixed}
+
+Use \eqref{aone:action}--\eqref{aone:differentials}.
+Suppose the initial groups, with independent generators in
+each row, are now
+\begin{equation}\label{aone:zerogroups}
+ \begin{aligned}
+ A_E&=\langle\alpha,\beta\rangle,& B_E&=\langle\tau,y\rangle,\\
+ A_P&=\langle t_f,t_g,v_*,w_1,\ldots,w_j\rangle,&
+ B_P&=\langle t_e,(0,g\alpha),w\rangle,\qquad w=(h,g\beta).
+ \end{aligned}
+\end{equation}
+Assume $j$ even and nonnegative. Use the same torsion and
+$v_*$ conventions as in \eqref{aone:groups}. The $w_i$ have
+middle coordinates independent modulo $\alpha,\beta$.
+Assume $\tau,\rho,y,h$ independent and $\langle\tau,y,h\rangle$ disjoint from $\langle\rho,b\rangle$. Here $h$ is an odd
+character, and a nonzero middle coordinate on the $\beta$
+row is essential. Use the same $\mathcal U$ as before.
+
+Require initial local Kummer comparisons with the indicated
+$y$, including the pure second trial
+\[
+                         V_{2,v}=(0,g(y+\lambda Z_v))
+\]
+in grade $A$, with $Z_v$ from the comparison.
+For each old place require the following properties.
+\begin{enumerate}
+\item Every change by $gD_v$ can be completed by a change in
+the middle to give a class in $L_v$. The required middle
+coordinate modulo $E_{0,v}$ pairs to zero with every $\mu_v$
+for $\mu\in\mathcal U$.
+\item At split places with $\alpha_v=y_v=0$ require
+$\mu_v\cup\beta_v=0$ in cohomology for every
+$\mu\in\mathcal U$.
+\item The character $\beta$ belongs to $\mathcal U$.
+\end{enumerate}
+Use the same pivot and detection hypotheses as before with
+$\gamma$ deleted. Good split places can be added for this purpose.
+There are no private rows or fixed test conditions to impose.
+
+For example, at a tame split place with $\alpha=0$,
+$\beta$ unramified, $\tau=y=Z_v=0$, these conditions hold
+if $L_v$ projects onto both unramified plane directions by
+unramified representatives and every $\mu\in\mathcal U$ is
+unramified there. No pure $g\beta$ trial is required.
+
+\begin{proposition}\label{aone:mixed}
+Under these hypotheses and the finiteness and prime inputs
+of Proposition~\ref{aone:criterion}, the same conclusion holds.
+\end{proposition}
+
+\begin{proof}
+We first arrange two tests by auxiliary switches so that
+the final norm operation can use fixed lower data.
+The auxiliary switches use Lemma~\ref{frozen:split} directly
+over $k$, without a norm-plane restriction. Choose their
+representatives by Chebotarev with all additive readings zero,
+$\rho(p)=b(p)=0$ and $\tau(p)=1$. Normalize the new residues
+as in that lemma. Include all prescribed fixed primitives in
+the Frobenius fields. In particular positive commutators dual
+to any two independent characters of either sign may be used
+at $p$, keeping all character readings unchanged.
+The place $o$ splits the fixed data. At $q$ take all
+old character readings zero and split the old primitives as
+well, which is compatible with the private readings on
+$X_o,Y_o$. Use the same letter $\xi$ for each switch. Thus
+\[
+       \tau'=\tau+\xi,\qquad
+       y'=y+d\xi,\qquad h'=h+c\xi,\qquad
+                    d=y(p),\quad c=h(p).
+\]
+Every old localization is preserved, with compatible twist
+identifications. The new groups at the three primes are
+direct sums of the same scalar line. The $\mu$ tests are
+unchanged by Lemma~\ref{frozen:split}, and the independence
+requirements persist by restriction to the old set.
+Include preceding sites in the old set at each further step.
+
+At all new places $y'=d\tau'$, $h'=c\tau'$. Use for
+$y'$ the corresponding scalar torsion cochains, with
+$Y=W=0$ in the initial local comparisons at these places.
+Since $\eta=0$ there, use the constant
+torsion comparison on $f$ in \eqref{aone:compare}.
+Indeed $\alpha=\beta=0$ gives the plane action equal to
+the scalar through the second digit. The middle after
+multiplying a first-kernel torsion trial by $\lambda$
+can require an adjustment at $\lambda^2$ on $f$.
+Use its actual middle correction for $m$. This is always
+allowed since $\beta$ and all the $\mu$ vanish here.
+The pure $V_{2,v}$ trial is exactly the $d$ multiple of
+the corresponding $g$ torsion cochains through two letters:
+the second middle correction is zero by $b=0$ locally.
+
+\paragraph{The test against the mixed row.}
+Fix old $d\kappa'=-b\cup y$ as before, using local
+solubility of the third middle equation. In an actual
+continuation of $V_{2,v}$ write $l_v$ for its third
+middle, and use $c_v$ as in \eqref{aone:vthird} on $g$.
+Define
+\begin{equation}\label{aone:mixedcharge}
+ \mathcal N=\sum_{\Sigma}\operatorname{inv}_v
+   \big(h\cup(l_v-\kappa')+G_{gg}\beta\cup c_v\big).
+\end{equation}
+Terms use the same sign and pairing normalization throughout.
+This number is independent of the local continuations by
+Kummer orthogonality and independent of the global primitive
+by reciprocity. At a terminal twist where the lower letters
+match and $y$ is genuine, it computes the next obstruction
+of $V_2$ against $w$ up to a unit. Indeed extend the genuine
+scalar $y+\lambda Z$ by one actual letter on $g$ and put
+$\kappa'$ on the middle at order two. The defect is solely
+on $f$ by $D_{gg}=0$. Only the local correction contributes.
+A compatible common frame change is harmless since it is
+applied to both local continuations. In explicit split
+coordinates it multiplies both by the same unit
+$1+c'\lambda+\cdots$. Their differences start at the
+third letter, so are unaffected.
+
+\paragraph{Arranging $\mathcal N\ne0$ and the $\beta$ test.}
+For an auxiliary switch with $d=1$, the fixed cost
+\eqref{aone:beta} can be prescribed at will. Indeed choose
+$dz=\beta\cup\alpha$ over the old set by scalar isotropy.
+The change in $C_0$ is $\alpha\cup\xi$, so the change
+in its indicated primitive is $z\cup\xi$.
+At the new places $\beta=0$, and the old comparisons after
+identification contribute no change. Thus a commutator dual
+to $\beta,\alpha$ at $p$ changes this cost by a unit.
+For $d=0$ there is no change.
+
+If $b\ne0$, first arrange the $\beta$ test in this way,
+then take another auxiliary switch with $c=1,d=0$.
+Keep the same $\kappa'$. The only new term in
+\eqref{aone:mixedcharge} is the negative of the reading
+of $\kappa'$ at $p$ times a fixed unit, since now
+$y'=0$ locally and the new trials can be zero.
+The commutator dual to $b,y$ gives a free reading.
+This sets $\mathcal N\ne0$.
+
+If $b=0$ globally, take $\kappa'=0$ and first switch
+with $d=c=1$. Use the normalized threefold action with
+the scalar divided out. At the new primes its middle
+entry from $g$ has vanishing first and second digits.
+Call the third coefficient there $B_3$. It is unramified.
+The chosen $g$ torsion continuation has third middle
+$B_3$, up to a fixed unit, by division of the first-kernel
+vector. Indeed the three-coefficient action on the middle
+from $g$ is divided by $\lambda$ in forming that Kummer.
+Consequently \eqref{aone:mixedcharge} changes by the new
+reading of $B_3$ times a nonzero scalar.
+
+This reading is free. In the normalized representation choose
+positive elements dual to $\alpha,\beta$ and zero on the
+odd data. The first has a first digit $A$ whose middle
+entry from $f$ is $-1$ and whose row and column on $g$
+are zero. The second has zero first digit, and its
+second digit $K$ has nonzero $f,g$ entry by
+$D_{fg}=-\beta$ in the graph. This last entry is nonzero
+independently of adding scalar matrices. The commutator
+is identity through the second digit and has third digit
+$AK-KA$. Its middle entry from $g$ is nonzero.
+Thus we can set $\mathcal N\ne0$. Now switch with $d=1,c=0$
+to arrange the $\beta$ test. This preserves $\mathcal N$
+since $\kappa'=0$ and $h',\beta$ are zero on all new sites.
+
+For these auxiliary changes an old coboundary in $y$ can be
+handled by the corresponding first-kernel coboundary on the
+scalar and plane axes. This costs nothing in the $\beta$
+test: at a nonsplit place the extra multiple of $\alpha$
+in the middle pairs trivially with $\beta$ after restriction
+since both are additive. For a change with $b=0$, the same
+coboundaries on the $g$ axis have identical third $g$ entries
+and zero third middle, using $D_{gg}=0$ and $b=0$.
+Thus the old terms asserted unchanged above are unchanged
+also at nonsplit places.
+
+\paragraph{Terminal argument.}
+Use the ordered point on $y$ exactly as in the proof of
+Proposition~\ref{aone:criterion}, requiring also $h(p)=0$.
+Now prescribe the primary entry $(\alpha,\beta)$ to be zero,
+again by a positive commutator over the nonnormal cubic.
+Both additive classes are genuine, by adjointness and the
+vanishing of the opposite first kernel on $\Sha$ supplied by
+the torsion and the ordered point. Repeat the $Y$ gauges and
+the middle tests \eqref{aone:gauge} with $\gamma$ deleted.
+The possible $W$ errors are harmless by the first local
+hypothesis. The second local hypothesis gives the only
+local assertion formerly needed from $u_*$. The tests
+$\alpha,\beta$ are respectively automatic by torsion and
+already paid by the auxiliary switches. Thus we obtain $P_3$.
+
+Complete a nonsingular alternating form on all the $w_i$ as
+before. The grade-$A$ primary radical modulo torsion is $v_*$.
+On grade $B$ the marked row is in the radical by $P_3$,
+so both nontorsion rows are in it. The secondary entry
+between $v_*$ and $w$ is $\mathcal N\ne0$, since the extra
+sites of the terminal operation have $h=\beta=0$.
+The parity argument gives a genuine first mark and
+$\lambda^2\Sha_i[3^\infty]=0$ in both grades.
+Add a multiple of $\lambda V_2$ and the corresponding
+genuine scalar adjustment to make the obstruction against
+$w$ zero. As the image of $w$ spans
+$\lambda\Sha_A[3^\infty]$, the resulting three-letter
+class on grade $B$ has image in the first kernel.
+Subtract a multiple of $\lambda^2 w$ to make it genuine.
+Its plane adjustment is allowed since $\beta$ is genuine
+on the scalar. This is why the test against $x_\beta$,
+including any comparison of the initial local choices
+on that test, is unnecessary in this variant.
+\end{proof}

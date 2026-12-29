@@ -1,0 +1,59 @@
+from fractions import Fraction as Q
+from math import prod,factorial
+from functools import lru_cache as cache
+a=(101,10057,9979,12347)
+b=(29,-73)
+e=(0,0,1,1)
+def f(v):return b[v//4]
+def h(v):return a[v%4]+e[v%4]*f(v)
+def div(v):
+    yield from (f(v)-x for x in b)
+    yield from (h(v)-ee*f(v)-x for ee,x in zip(e,a))
+def sec(x,y,m):
+    if m==0:return x or 1
+    r=Q(x-y,m)
+    if m<0:return 1/prod((x-i*r or Q(1) for i in range(m+1,0)),start=Q(1))
+    return prod((x-i*r or 1 for i in range(m+1)),start=Q(1))
+@cache(None)
+def edge(v,w,r):
+    if v//4==w//4: M=r;D=0
+    else: M=e[v%4]*r;D=r
+    tang=Q((f(v)-f(w)) if D else (h(v)-h(w)),r)
+    val=Q(sec(h(v)*3,h(w)*3,3*M),r)
+    for x,y,m in zip(div(v),div(w),[D,D]+[M-ee*D for ee in e]):
+        val/=sec(x,y,m)
+    return (M,D,tang,val,(h(v)*f(v)-h(w)*f(w))/tang,(h(v)**2-h(w)**2)/tang)
+def nb(v):return list(x for x in range(4*(v//4),4*(v//4)+4) if x!=v)+[v^4]
+@cache(None)
+def vert(v,flags):
+    l=len(flags)
+    z=Q(prod(x or 1 for x in div(v)),3*h(v))
+    return z**(l-1)*sum(1/w for w in flags)**(l-3)/prod(flags)
+@cache(None)
+def child(v,M,D):
+    if M==0 and D==0:return [((),1,1,0,0)]
+    out=[]
+    for w in nb(v):
+        for r in range(1,max(M,D)+1):
+            m,d,t,x,be,ae=edge(v,w,r)
+            if m>M or d>D:break
+            for i in range(M-m+1):
+                for j in range(D-d+1):
+                    for f1,n1,val1,b1,a1 in child(w,i,j):
+                        y=x*val1*vert(w,(-t,)+f1)/factorial(len(f1))
+                        for f2,n2,val2,b2,a2 in child(v,M-m-i,D-d-j):
+                            out.append(((t,)+f2,n1+n2,y*val2,be+b1+b2,ae+a1+a2))
+    return out
+def num(M,D,p=False):
+    out=[0]*(M+1); sz=0
+    for v in range(8):
+        for flags,n,x,bb,aa in child(v,M,D):
+            z=x*vert(v,flags)/(n*factorial(len(flags)))
+            sz+=1
+            for i in range(M+1):out[i]+=z*bb**(M-i)*aa**i
+    print(M,D,sz,*[str(x) for x in out], 'prim',out[0]/3**M)
+    return out
+
+if __name__=='__main__':
+    for m in range(1,4):
+        for d in range(3):num(m,d)

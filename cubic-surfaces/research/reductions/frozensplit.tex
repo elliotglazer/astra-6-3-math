@@ -1,0 +1,109 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\section{Two terminal split primes preserving the scalar images}\label{sec:frozensplit}
+
+Use the additive and odd conventions of Section~\ref{sec:grassmann}.
+Here put all earlier sites, even those with imposed local conditions,
+in the set $S$ used to record localizations. Enlarge it to kill the
+two class groups modulo three. Let $H_0,H_1$ be the full additive and
+odd groups unramified off $S$. The following auxiliary prime removes
+the need to prescribe mutual residue symbols between two primes
+obtained by a binary norm.
+
+\begin{lemma}\label{frozen:split}
+Choose a split site $o$ trivial on all old data, including the two
+scalar spaces. There are additive and odd characters $X_o,Y_o$ with
+residue one there, trivial at $S$, and unramified off $S,o$.
+Let $p,q$ be two further split primes, trivial on all the old additive
+characters and on the lines. Require
+\[
+ X_o(p)=-X_o(q)\ne0,\qquad Y_o(q)\ne0,\qquad
+ H_1(q)=0.
+\]
+At $p$ prescribe any odd evaluation compatible with these conditions,
+nonzero on each of a fixed list of torsion characters $\tau_i\in H_1$.
+Let $\xi$ be an odd switch trivial at $S$, equal to $Y_o$ at $o$,
+of residue one at $p,q$, and unramified off $S,o,p,q$.
+For each $i$ impose at $o,p,q$ the odd line spanned by $\tau_i+\xi$
+and its additive annihilator.
+
+The new relaxed additive group is literally $H_0$. The new relaxed
+odd group has the same image at $S$ and maps there injectively. In
+fact its continuation of $y\in H_1$ is
+\[
+                   y+\frac{y(p)}{\tau_i(p)}\,\xi .
+\]
+Thus any further conditions at $S$ may be imposed afterwards.
+\end{lemma}
+
+\begin{proof}
+The two characters at $o$ exist by the Poitou--Tate argument of
+Lemma~\ref{grassmann:formula}. Reciprocity gives $X_o(o)=Y_o(o)$
+on the chosen Frobenius lift. In the same way choose $X_q$ additive
+with residue one at $q$, trivial at $S$, unramified off $S,q$.
+Reciprocity with $Y_o$ gives $X_q(o)=Y_o(q)\ne0$.
+
+Write $\tau=\tau_i$. A new relaxed additive class of residues
+$m_o,m_p,m_q$ satisfies
+\[
+                 m_o\tau(o)+m_p\tau(p)+m_q\tau(q)=0
+\]
+by reciprocity against $\xi$ and the local conditions. Thus $m_p=0$
+and the class is $x+m_oX_o+m_qX_q$ for $x\in H_0$. At $o$ the first
+two terms satisfy the required condition, so $m_q=0$ by the nonzero
+unramified reading $X_q(o)$. At $p$ the class must now vanish, forcing
+$m_o=0$. Conversely all of $H_0$ satisfies the new conditions.
+Poitou--Tate gives the same odd image at $S$ as before. The displayed
+odd continuation meets the conditions by inspection. For injectivity,
+a new odd class zero at $S$ has equal residues at $p,q$ by reciprocity
+against $X_o$, using local orthogonality at $o$. Subtract that common
+multiple of $\xi$ and a multiple of $Y_o$ to kill all residues. The
+resulting old class vanishes at $S$, hence is zero. In a linear
+combination of $\xi,Y_o$ satisfying the new conditions, evaluation
+at $q$ forces the $Y_o$ coefficient to vanish. Evaluation at $p$
+then forces the other coefficient to vanish.
+\end{proof}
+
+Here is the compatibility check for use with a prescribed total Artin
+class over the cyclic cubic field $L$ cut out by an additive
+$a\in H_0$. Take a finite Galois extension large enough for all
+prescriptions and write $G_L$ for the subgroup fixing $L$. At $p,q$
+take Frobenius representatives in $G_L$ with product prescribed in
+$G_L^{\mathrm{ab}}$. Suppose the given product is positive, its
+readings on the old additive characters and $X_o$ are zero, and
+its image on the abelianization of the positive line data visible
+in $G_L^{\mathrm{ab}}$ is trivial. These are necessary hypotheses.
+In the case of the order-$27$ Heisenberg group with positive
+generators having additive and odd coordinates $a,\rho$, the center
+is odd as well. The line image of $G_L$ then has two commuting
+positive directions $\rho$ and the center, both negated by the
+involution. In a variant with an independent negative sign acting
+trivially on the entire Heisenberg group, the center must be checked
+in the given Artin class too.
+
+Assume that the scalar prescriptions agree with trivial line action,
+including the vanishing on $\rho$ when odd. Choose the first
+representative on the full positive group with the prescribed scalar
+readings and trivial line action. Scalar characters separate the
+elementary abelian quotient being specified, with $X_o,Y_o$
+independent of the old ones by their private ramification and opposite
+signs. A central reading independent of this quotient can be
+corrected by a commutator of two positive elements independent on
+$a,\rho$. Choose the second representative giving the remaining
+Artin class. The additive evaluations and sign are now correct.
+On the joint elementary abelian quotient of the positive part of
+$G_L$ given by the line data and the scalar characters, every odd
+direction is in the image of $[G_L,G_L]$, by commuting with the
+negative involution. Thus one can set the remaining odd evaluations
+and restore trivial line action. This reasoning also permits any
+additional lifts of the two representatives differing by elements
+of $[G_L,G_L]$ trivial on the specified quotient. If no particular
+evaluation at $p$ is required beyond nonvanishing on two characters,
+it suffices that each be nonzero on the allowed space, since two
+proper subspaces cannot cover it.
+
+In a terminal norm application $\xi$ denotes the actual change of
+parameter, with orientations normalized to residue one. The
+vanishing of the total readings on additive characters and $X_o$
+follows by reciprocity for $\xi-Y_o$ with the indicated local data.
+An additional line or central Artin constraint is a separate
+hypothesis, not implied by the scalar calculation.

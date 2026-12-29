@@ -1,0 +1,106 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+
+\section{The plane comparison away from three}
+\label{sec:scalaraway}
+
+Here we work in the graph model of
+Section~\ref{sec:middledirections} with anisotropic plane.
+Use the sign conventions of Section~\ref{sec:middleprobe},
+so in grade $B$ the threefold first kernel has middle character
+$\chi$ and constant plane $F$. The two independent Kummer
+rows globally in question are the middle torsion row and
+the marked row. Up to middle terms, nonzero scalar multiples
+and the choice of dual plane coordinates, their projections are
+\[
+                             G_F^{-1}r,\qquad Jr .
+\]
+Here $G_F$ is symmetric anisotropic, $J$ invertible skew.
+In particular $G_F^{-1}u$ and $Ju$ are independent for
+every nonzero column $u$. We require that the marked row
+be locally soluble on the threefold and that the scalar
+characters $r$ be locally soluble on the elliptic curve,
+as supplied by a local solution to the comparison problem.
+As before, let $D$ be the additive scalar condition,
+$\Pi$ the projected threefold condition, and $\Xi$ its pure
+plane subspace.
+
+\begin{proposition}\label{scalaraway:all}
+At every finite place away from three in this setting,
+\[
+                          \Xi\subset FD\subset\Pi .
+\]
+Thus there is no contribution to $h$ or $z_0$, including
+at the places retained from the quadratic direction algebra.
+\end{proposition}
+
+\begin{proof}
+The additive local cohomology $U$ has dimension two at
+split-sign places and one at nonsplit places. At a split
+place $D$ has dimension one and $\Xi=\Pi^\perp$ under the
+nondegenerate alternating form on the plane cohomology.
+There it is enough to show $FD\subset\Pi$, since $FD$ is
+its own annihilator.
+
+
+Suppose $r\ne0$ locally. Its entries span $D$ and the
+two specified rows give $FD\subset\Pi$. At a nonsplit
+place $D=U$ here, so this suffices.
+
+Suppose $r=0$. At a split place with $\tau\ne0$, division
+of the plane first-kernel points gives $F\tau$ on the
+plane, as required. At a nonsplit place with $\tau\ne0$
+we have $D=0$, by duality with the opposite torsion
+class $\tau$. Division of the plane first-kernel points
+in the opposite condition then supplies the full odd plane,
+so $\Xi=0$ as well.
+
+It remains to treat $r=\tau=0$ locally. The elliptic curve
+has good reduction, since this is the trivial twist of
+the curve $y^2+y=x^3$ in the scalar coordinates.
+Consequently $D$ is the unramified line. On the threefold
+Tate lattice $T_P$, let $R$ be the action of a generator
+of the pro-three tame inertia. Indeed inertia acts through
+the pro-three congruence group since the sign is unramified
+and the first kernel has trivial inertia. By the digit
+description, in coordinates $e,F$ we have
+\[
+            R\equiv 1+\lambda\operatorname{diag}(a,0,0)
+                                      \pmod{\lambda^2}.
+\]
+The Hermitian form is unimodular, and inertia acts isometrically.
+Every eigenvalue of $R$ is a three-power root of unity,
+congruent to one modulo $\lambda$ even in the valuation
+ring of the algebraic closure, hence belongs to $\mu_3$.
+
+
+If $a\ne0$, the operator $(R-1)/\lambda$ therefore
+splits off one nonzero eigenvalue by Hensel's lemma,
+leaving a unipotent action of $R$ on a plane reducing to
+$F$. This plane is anisotropic by reduction of a primitive
+vector. A unipotent isometry here is trivial: the square
+of its difference from the identity vanishes and its
+image under that difference is isotropic. If $a=0$,
+all eigenvalues of $R$ are one. Again $(R-1)^2=0$ by
+semistable monodromy as in
+Proposition~\ref{inertiadefinite:pair}. If the action is
+nontrivial, the image of $R-1$ over the fraction field
+is an isotropic line. Its primitive generator has unit
+$e$ coordinate by anisotropy of $F$. The perpendicular
+of this generator is precisely the fixed lattice, whose
+reduction thus projects onto $F$. In every case
+$T_P^I$ for inertia $I$ projects onto $F$.
+
+For clarity, a fixed vector $y\in T_P^I$ produces the
+unramified first Kummer with Frobenius value its reduction,
+in split coordinates. Indeed, on the rational fixed space
+Frobenius minus one is invertible by finiteness of the
+rational three-primary torsion over the local field. Solve
+$(\mathrm{Fr}-1)x=y$ in this space. The local torsion
+point $x\bmod T_P$ has the required Kummer cocycle, by
+dividing by $\lambda$. At nonsplit sign perform this
+calculation first over the unramified quadratic extension,
+then descend the plane values by normalized corestriction.
+Restriction on the constant unramified line is multiplication
+by two and the plane is constant. This proves the remaining
+case.
+\end{proof}

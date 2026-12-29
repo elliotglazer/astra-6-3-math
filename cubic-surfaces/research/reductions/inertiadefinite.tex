@@ -1,0 +1,331 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\section{Inertia on a definite pair}\label{sec:inertiadefinite}
+
+This section treats places away from three. In particular the
+argument applies at dyadic places. Take the positive local field
+to contain $\mu_3$, and use the joint three-primary representation
+after passage to the positive pro-three subgroup of
+Section~\ref{definitepair:field}. Write $p$ for the residue
+characteristic and $q$ for the residue cardinality. We use
+\[
+ F=\Q_3(\zeta),\qquad \OO=\Z_3[\zeta],\qquad
+ T=T_3J,\qquad M=T/\lambda T .
+\]
+The cyclotomic sign twist of $T$ is immaterial on this subgroup.
+Normalize the unimodular Hermitian form $\mathcal H$, linear in
+its first argument, as in the calculation of
+\eqref{scalarell:norm}. In particular
+\begin{equation}\label{inertiadefinite:sign}
+               \mathcal H\bmod\lambda=-(\, ,\,)_d
+\end{equation}
+in the coordinates of Lemma~\ref{definitepair:model}. Its
+complex signature is $(4,1)$, with the majority elliptic type
+positive. Inertia acts by isometries, since the three-adic
+cyclotomic multiplier is unramified.
+
+Wild inertia acts trivially, and the remaining inertia action
+factors through the pro-three tame quotient. We write $\tau$ for
+a generator of this quotient. We may multiply its operator by
+any deck power by taking a local cubic twist. This preserves
+$M$, the principal polarization and the deck type.
+
+\subsection{The sign on an elliptic summand of the special fibre}
+
+We first prove a criterion independent of the choice of definite
+pair. Pass to a finite Galois extension giving semistable
+reduction. Suppose that the toric Tate lattice $X_0\subset T$
+has rank one over $\OO$ and put $x=X_0/\lambda X_0\subset M$.
+All special fibres in this argument are geometric.
+
+\begin{lemma}\label{inertiadefinite:toric}
+Suppose that on $(X_0^\perp/X_0)[1/3]$ the operator of $\tau$
+is diagonalizable with two eigenspaces of $F$-dimensions one
+and two, and on $x^\perp/x$ it acts trivially.
+The rank-one eigenspace then comes from a principally polarized
+elliptic direct factor of the abelian part of the reduction.
+Its primitive lattice generator has Hermitian norm congruent to
+$1$ modulo three.
+\end{lemma}
+
+\begin{proof}
+Let $G$ be the connected special fibre and $B$ its abelian
+quotient. The torus has rank two over $\Z$ and $\dim B=3$.
+The fixed lattice of the inertia of the semistable extension
+is $X_0^\perp$. Moreover
+\[
+        T_3B=X_0^\perp/X_0,\qquad B[\lambda]=x^\perp/x
+\]
+with the quotient pairing. Indeed the fixed and toric lattices
+are saturated, with the latter the annihilator of the former,
+by \href{https://grothendiecksga.com/read/sga7/en/9-2.html}%
+{SGA~7~I, Expos\'e~IX, 2.2--2.5}. The comparison of pairings
+there and
+\href{https://grothendiecksga.com/read/sga7/en/9-5.html}%
+{ibid., Theorem~5.4} identify the abelian parts for a dual pair
+with perfect duals of each other. Applying this to the principal
+polarization gives an isomorphism $B\to B^\vee$. Reduction of
+the lattices gives the assertion about $B[\lambda]$ since
+$X_0$ is primitive in the unimodular lattice.
+
+For positivity, take an effective theta divisor after further
+finite extension and take its closure on the identity component
+of the N\'eron model. This is Cartier by regularity and its
+section is nonzero on the special fibre since the latter is
+irreducible and is not a component of the closure. The line
+bundle there is the pullback of one on $B$, unique modulo the
+line bundles associated to characters of the torus. Indeed $G$
+is a fibre product over $B$ of punctured line bundles in
+$\Pic^0 B$, so this follows by homotopy invariance and
+localization for the Picard group. The direct image of
+$\mathcal O_G$ is the sum of the character powers. Thus one
+such lift to $B$ is effective. Its associated homomorphism is
+the above isomorphism. To see this, use the Poincar\'e formula
+for the theta bundle $\mathcal L$,
+\[
+         m^*\mathcal L\otimes\mathrm{pr}_1^*\mathcal L^{-1}
+                         \otimes\mathrm{pr}_2^*\mathcal L^{-1}.
+\]
+Up to rigidification it agrees with the extended biextension,
+because two extensions on the product of identity components
+differ by a multiple of the principal special fibre. On passing
+from $G\times G$ to $B\times B$, any ambiguity is by separate
+character powers on the two factors and disappears from the
+normalized correspondence. An effective line bundle on an
+abelian variety whose associated homomorphism is an isogeny
+is ample. This gives the principal polarization on $B$.
+
+Deck and inertia act on $B$ preserving this polarization, by
+functoriality of the N\'eron model and the inertia descent
+action. Let $a$ denote the automorphism induced by $\tau$,
+and let $\alpha,\beta$ be its eigenvalues of multiplicities
+one and two, respectively. These belong to $\mu_3$ since they
+are individually defined over $F$, have finite order and belong
+to a three-group. View them also as deck powers.
+The operator
+\[
+                       e=\frac{a-\beta}{\alpha-\beta}
+\]
+is an actual endomorphism of $B$. In fact $a-\beta$ kills the
+whole \'etale kernel $B[\lambda]$ of $\alpha-\beta$ and hence
+factors through this isogeny. It is a symmetric idempotent
+as one sees on the rational Tate space by orthogonal
+diagonalization and faithfulness. Thus $eB$ is a principally
+polarized elliptic factor in a polarized product.
+
+The deck eigenbundles of the Lie algebra of the identity
+component have constant ranks, since the two characters
+remain distinct in characteristic $p\ne3$. The torus accounts
+for one of each, by its integral rank-two character lattice
+and $1+\sigma+\sigma^2=0$. Hence the entire Lie algebra of
+$B$, in particular the elliptic tangent, has the majority
+character. This implies the claimed norm comparison, including
+when $p=2$. For detail, an elliptic curve with this deck action
+has three geometric fixed points since the first kernel has
+order three. Its quotient is a projective line by Hurwitz.
+The local characters at the three points coincide by translation.
+Putting their images at $0,1,\infty$, the tame Kummer cover
+therefore has model
+\[
+                           y^3=t(t-1)
+\]
+with the appropriate choice of generator and a marked ramification
+point as origin. Indeed the three branch exponents agree modulo
+three. This smooth projective cubic with its origin lifts with
+good reduction and the same deck character. Using the same
+compatible roots of unity in the Weil pairings, the Hermitian
+norm specializes from that of a principal elliptic curve of
+majority type. This is one on a generator of its geometric
+Eisenstein homology, and changing a three-adic generator scales
+it by a unit norm, which is one modulo three.
+\end{proof}
+
+\subsection{A restriction on the rotation of inertia}
+
+Let $C$ be the nondegenerate $F$-space of a stable definite
+pair and put $W=C^\perp$, $L=T\cap C$, $L_W=T\cap W$.
+Use $Z=\langle z\rangle$, $u=(1,1,1)$ in the notation of
+Lemma~\ref{definitepair:model}. Assume that
+\begin{equation}\label{inertiadefinite:deep}
+        D=L/\lambda L=Z+\langle u\rangle,\qquad
+                    \mathcal H(L,L)\subset 3\OO .
+\end{equation}
+Let $w\in L$ lift $z$. Then $\mathcal H(w,w)/3$ has a
+well-defined residue modulo three independent of that lift,
+by integrality of the scaled form.
+
+\begin{proposition}\label{inertiadefinite:pair}
+Suppose that $\tau$ acts by a scalar on $C$ and that on
+the lines it induces a nonzero rotation $r_v$ with
+$\sum v_i=0$. Then $v$ has support two and
+\[
+                        v_3(\mathcal H(w,w))=1.
+\]
+No member of the local decomposition group acting scalarly
+on $C$ induces $r_u$.
+\end{proposition}
+
+\begin{proof}
+The scalar on $C$ is a cube root of unity by quasi-unipotence,
+the pro-three assumption and its belonging to $F$. Normalize
+it to one by a local cubic twist. Write $R$ for the resulting
+operator of $\tau$ and $N=R-1$. The formulas
+\eqref{definitepair:rotations} give
+\[
+ \ol N h=-v-(v\cdot v)z,\qquad
+ \ol N t=-(v\cdot t)z\quad(t\in E),\qquad \ol N z=0.
+\]
+Thus $\rank\ol N=2$ and $\ol N^2h=(v\cdot v)z$.
+
+The rational rank of $N$ is two or three. For the larger
+possibility project $T$ onto $W$. Its image is the whole dual
+$L_W^\#$ by primitivity and unimodularity. Moreover
+$L_W^\#/L_W$ and $L^\#/L$ are both identified by projection
+with $T/(L+L_W)$. Thus their common length is at least four
+by \eqref{inertiadefinite:deep}. As $N L_W^\#\subset L_W$,
+in rank three we would have $v_\lambda(\det(N|_W))\ge4$.
+Every eigenvalue of $R$ is a three-power root of unity, so
+each nonzero eigenvalue of $N$ has valuation at most one.
+This excludes rank three.
+
+It follows that $N(T)$ is saturated, and that $T^\tau=\ker N$
+reduces onto $\ker\ol N$. The operator $R$ on $W$ has a
+one-dimensional fixed space. Its eigenvalues all belong to
+$\mu_3$, since an eigenvalue of order at least nine would
+require degree at least three in addition to the fixed line.
+By semistable reduction and the monodromy theorem, the
+difference from the identity of a unipotent power of $R$ has
+square zero, as in
+\href{https://grothendiecksga.com/read/sga7/en/9-3.html}%
+{SGA~7~I, Expos\'e~IX, 3.3--3.6}.
+If all eigenvalues were one then $N^2=0$ and $N(T)$ would
+be isotropic, by $N^\dagger=-N$. This is impossible for a
+rank-two subspace of the nondegenerate three-space $W$.
+
+\paragraph{Simple eigenvalue one on $W$.}
+Call the other eigenvalues $\alpha,\beta$, allowing a
+Jordan block if they coincide. For $v=\pm u$ we have
+$\im\ol N=D$ and $\ker\ol N=D^\perp$.
+The reduction of $L_W$ is $D^\perp$ and the form on $L_W$
+has one unit elementary divisor, with both other valuations
+at least two by the discriminant identification. Split off
+a vector of unit norm to write
+\[
+    L_W=\OO e\perp L_0,\qquad
+                    \mathcal H(L_0,L_0)\subset\lambda^2\OO.
+\]
+Here $Ne\in\lambda L_W$, and $NL_0\subset\lambda^2 L_W$
+since $NL_W^\#\subset L_W$. All two by two minors of $N|_W$
+in this basis are divisible by $\lambda^3$, whereas the
+second characteristic coefficient $(\alpha-1)(\beta-1)$
+has valuation two. This excludes $v=\pm u$.
+
+Now $v$ is a permutation of $(1,-1,0)$. Lift $h$ to
+$h_0\in T$ and put
+\[
+       n_0=(R-\alpha)(R-\beta)h_0,\qquad
+                       c=(1-\alpha)(1-\beta).
+\]
+We have $\ol n_0=2z$. The operator defining $n_0$ is $c$
+times the orthogonal projection onto the rational fixed space,
+since the non-one primary spaces are perpendicular to it,
+including in the Jordan case. Therefore
+\[
+       \mathcal H(n_0,n_0)=\ol c\,\mathcal H(n_0,h_0),
+               \qquad \mathcal H(n_0,h_0)\equiv1\bmod\lambda
+\]
+by \eqref{inertiadefinite:sign}. In particular the norm has
+valuation one at three. Put $n=-n_0$, reducing to $z$.
+The same projection formula gives
+$\mathcal H(n,T^\tau)\subset3\OO$, so integrally
+\[
+                     T^\tau=\OO n\perp B_0 .
+\]
+The reduction of $B_0$ is a nondegenerate plane since
+$\ker\ol N=Z+v^\perp$, with $v^\perp$ in the three middle
+coordinates. Take $w_u\in L$ lifting $u$, and write
+\[
+            w=c_0 n+\lambda l,\qquad w_u=c_1 n+b,
+                    \qquad l,b\in B_0 .
+\]
+Here $c_0\equiv1\bmod\lambda$, and $\ol b$ is nonzero
+isotropic. By \eqref{inertiadefinite:deep}, $\ol l$ is
+orthogonal to $\ol b$, hence a multiple of it. This gives
+\begin{equation}\label{inertiadefinite:norm}
+      \mathcal H(w,w)/3\equiv \mathcal H(n,n)/3\ne0\pmod3.
+\end{equation}
+The last residue is $1$ if $\alpha\ne\beta$ and $-1$ if
+$\alpha=\beta$, by the formula for $c$.
+
+Suppose a member of the decomposition group induces $r_u$
+and acts scalarly on $C$. Divide its operator by this scalar,
+which is a unit congruent to one modulo $\lambda$, and call
+the result $Q$. It preserves $T^\tau$, since it normalizes
+inertia on the chosen twist, and it acts trivially on $L$.
+In particular
+\[
+                    (Q-1)T^\tau\subset W^\tau\cap T .
+\]
+The left side reduces onto $Z$ since $u\cdot-$ is nonzero on
+$v^\perp$. Choose $w_0\in W^\tau\cap T$ reducing to $z$.
+It is orthogonal to $w_u$, so writing $w_0=c'_0 n+\lambda l'$
+as above again gives $\ol l'$ proportional to $\ol b$.
+It follows that $\mathcal H(w,w_0)/3$ has the same nonzero
+residue as in \eqref{inertiadefinite:norm}. This contradicts
+the orthogonality of $C$ and $W$.
+
+\paragraph{Double eigenvalue one on $W$.}
+There is a Jordan block of length two at one, and one
+eigenvalue $\alpha\ne1$ on $W$. Let $X_0$ be the primitive
+line in $T$ spanning the image of $R^3-1$. It is isotropic
+and $R$ acts trivially on it. The fixed lattice for a
+semistable extension is $X_0^\perp$, since all nonzero
+powers of $R^3$ have this fixed lattice. Thus $X_0$ is the
+toric lattice. We have $N(T)\subset X_0^\perp$ by invariance.
+By saturation of $N(T)$ this gives
+\[
+            x=X_0/\lambda X_0\subset
+                         \im\ol N\cap\ker\ol N.
+\]
+For $v$ of support two we have $x=Z$, and for $v=\pm u$ we
+have $x\subset D$. In both cases $\ol N(x^\perp)\subset x$.
+In the second case, indeed, $\ol N$ is skew with image $D$
+and kernel $D^\perp$. The alternating form
+$(a,b)\mapsto(\ol N a,b)_d$ on $M/D^\perp$ vanishes on the
+line $x^\perp/D^\perp$.
+
+It follows that the hypotheses of
+Lemma~\ref{inertiadefinite:toric} hold, since the quotient
+by the toric and dual toric parts removes the Jordan block,
+leaving the single $\alpha$-line and two fixed dimensions.
+The image of $N(T)$ in $X_0^\perp/X_0$ is contained in the
+$\alpha$-line, by inspection on rational eigenspaces. Its
+reduction is the nonzero line $\im\ol N/x$.
+For $v=\pm u$ this is the isotropic line $D/x$. For support
+two it is the image of $v$ in $Z^\perp/Z$, of Hermitian norm
+$v\cdot v=2$ by \eqref{inertiadefinite:sign}. Both contradict
+the norm one of the lemma. This finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{inertiadefinite:exchange}
+Suppose the two distinct definite axes are exchanged by a
+negative element, with the nonsplit lattice, $D=Z+\langle u\rangle$ and common axis
+reduction $Z$. Then at a place as above no nonzero
+sum-zero rotation occurs as the image of $\tau$ on the lines.
+In the repeated-character case under
+\eqref{inertiadefinite:deep}, the local line group cannot be
+the full sum-zero rotation group $A$.
+\end{corollary}
+
+\begin{proof}
+In the exchange case, by Remark~\ref{definitepair:depth} both axis norms have
+three-adic valuation at least two, and the two elementary
+divisor lengths are at least two. A sum-zero rotation acts
+trivially on $D$, hence scalarly on the pair by the
+nonsplit basis of Lemma~\ref{definitepair:glue}, since a
+nontrivial character ratio would give a nonzero off-diagonal
+entry modulo $\lambda$. Proposition~\ref{inertiadefinite:pair}
+now excludes such nonzero inertia. For the repeated character
+all local actions on the pair are scalar. The group $A$ is
+noncyclic, so would require nontrivial inertia and would
+contain $r_u$, contrary to the same proposition.
+\end{proof}

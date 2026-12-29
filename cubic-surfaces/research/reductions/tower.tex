@@ -1,0 +1,368 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\section{One further layer, with quadratic conditions}\label{master:augmented}
+
+Fix an integer $m\ge2$, an actual mark $X_m$ and its local choices.
+Fix a common bound $H\ge m+2$ for the levels of the forms, and
+keep the same bound in earlier steps. If the desired final height
+is $N$, one can take $H\ge N+2$. Assume the local action at the
+ordinary scalar sites is scalar to this precision and preserves all
+the forms as in Section~\ref{master:observe}. No assumption on
+a large image is used in this section.
+
+Write
+\[
+  U_m=\lambda^m T/\lambda^{m+1}T,\qquad
+  \mathcal B_j=\{\mathbb B\ \text{as in Definition~\ref{master:pure}
+                  of level at most }H,\ d\mathbb B\text{ of level }\le j\}.
+\]
+For $\mathbb B\in\mathcal B_{m+1}$ let $C_g:M\to U_m^*$ be the
+outer coefficient of $\mathbb C=d\mathbb B$:
+\begin{equation}\label{master:topC}
+       C_g(w)(\lambda^m v)=\mathbb C_g(\wt w,\lambda^m\wt v),
+       \qquad E=C\cup\eta .
+\end{equation}
+Here and below an argument in an associated graded space can be
+lifted arbitrarily in expressions independent of that lift.
+The cochain $C$ is a $1$-cocycle with the usual conjugation action
+on homomorphisms, and $E$ is a $2$-cocycle in $U_m^*$. It is
+independent of the scalar twist. The outer coefficient has the
+symmetry
+\[
+             C_g(w)(\lambda^m v)=(-1)^{m+1}C_g(v)(\lambda^m w).
+\]
+
+
+\subsection{Dual pairs and their evaluation}
+
+Choose $S$ in the convention of \eqref{master:trace}, including
+the ordinary scalar primes. At any additional primes of good
+reduction use the unramified quotient for all prescribed data.
+Write $a$ for a normalized set lift of $\eta$ on the line group
+to a $1$-cochain in $T$, zero where $\eta=0$. Set $k_a=-da$,
+calculated in the current action; it is divisible by $\lambda$.
+Consider the finite group $\mathcal T_m$ of pairs
+\begin{equation}\label{master:T}
+  (\mathbb B,z),\quad \mathbb B\in\mathcal B_{m+1},\qquad
+  z\in C^1(G_{k,S},U_m^*),\qquad dz=-E .
+\end{equation}
+We require $z$ unramified at additional good primes and in the dual
+Kummer condition at ordinary scalar primes. Here $E=0$ literally
+at the latter places. There is no condition on $z$ at pointed
+places. We may retain exact cocycles rather than quotienting by
+coboundaries.
+
+Lift $z$ to a $1$-cochain $b$ with values in
+$(T/\lambda^{m+1})^*$, using the local unramified quotient where
+appropriate. With the current twist as base, use $b$ also on the
+group with a further scalar $s\in\langle\sigma\rangle$ by the
+rule
+\[
+                         b'(s,g)=s b(g),
+\]
+using the dual action. In formulas on a fixed twist we suppress the
+prime on $b'$. Define the following local term on a full lift $W$:
+\begin{equation}\label{master:Fflat}
+ F^\flat(W)_{012}=
+    \tfrac12\mathbb B_0(W_{01},W_{12})+
+    b_{01}(W_{12})+\tfrac12\mathbb C_{01}(a_{12},W_{12}).
+\end{equation}
+
+
+Put $v=X_m-a$. The differential of \eqref{master:Fflat} on full
+cocycles factors through $X_m$, and is given by
+\begin{align}
+ D^\flat(X_m)_{0123}
+ &=\tfrac12\mathbb C_{01}(v_{12},v_{23})+
+     \bigl((db)_{012}+\mathbb C_{01}(a_{12},-)\bigr)(X_{23})
+       \notag\\
+ &\quad-\tfrac12\mathbb C_{01}(a_{12},a_{23})
+       +\tfrac12\mathbb C_{01}((k_a)_{123},X_{13}).
+ \label{master:Dflat}
+\end{align}
+The subscript $m$ on $X$ is suppressed on the right. In fact the
+differential of the last term of \eqref{master:Fflat} is
+\[
+ \tfrac12\mathbb C_{01}
+       \bigl(a_{12},W_{23}\bigr)
+ +\tfrac12\mathbb C_{01}\bigl(a_{23},W_{12}\bigr)
+ +\tfrac12\mathbb C_{01}\bigl((k_a)_{123},W_{13}\bigr).
+\]
+Now use alternation. The coefficient in parentheses on the first
+line of \eqref{master:Dflat} kills $U_m$ by \eqref{master:T}.
+The other terms factor as claimed because $v,k_a$ are divisible
+by $\lambda$. This calculation takes place on the group of triples
+in Section~\ref{master:setup}. Projection from triples at full
+precision to triples at precision $m$ is onto, so $D^\flat$ is a
+cocycle there: pullback of cochains is injective. In particular we do
+not need to assume a global lift.
+
+Define
+\begin{equation}\label{master:aug}
+       \mathcal J_m(\mathbb B,z)=
+       \mathfrak t(D^\flat(X_m),(F^\flat(W))_v).
+\end{equation}
+
+
+Changing a lift of $z$ adds the pullback of a global cochain to the
+local term and its differential to $D^\flat$. The trace is unchanged,
+so $\mathcal J_m$ is additive. At pointed places the prism for
+\eqref{master:Dflat} shows that it only uses the specified comparisons.
+At an ordinary scalar place a change of lifts above $X_m$ changes
+$W$ by $dr$, $r\in\lambda^{m-1}T$, with $dr$ divisible by
+$\lambda^m$. Modulo coboundaries the $\mathbb B$ terms give zero
+there by $\mathbb C=0$. The additional term is the cup of $z$
+with a local Kummer class in $U_m$, of invariant zero.
+Indeed the difference in length $m+1$ belongs to the Kummer
+condition and the inclusion of the bottom layer has the preimage
+property noted above. This proves well-definedness. If a global
+$X_{m+1}$ exists, then
+\begin{equation}\label{master:comparison}
+                  \mathcal J_m(\mathbb B,z)=
+                    \mathcal I_{m+1}(\mathbb B)
+\end{equation}
+on that lift. Both additional terms of \eqref{master:Fflat} are
+then defined on the global data.
+
+\begin{proposition}\label{master:duality}
+There is a lift extending the pointed comparisons through length
+$m+1$ and annihilating all the pure observables for
+$\mathcal B_{m+1}$ if and only if $\mathcal J_m$ is identically
+zero on $\mathcal T_m$.
+\end{proposition}
+
+\begin{proof}
+Necessity follows from \eqref{master:comparison}. Consider first
+$\mathbb B=0$. Take an arbitrary cochain lift $U$ of $X_m$ through
+length $m+1$ and put $K=dU$, $h_v=U-W$ in $U_m$ using the local
+lifts at that precision. Then $d h_v=\res_v K$. The pure $b$ term
+satisfies
+
+\[
+ (D^\flat,F^\flat) =
+ (d(b\cup U),\res(b\cup U))+(z\cup K,(-z\cup h_v)_v).
+\]
+Thus the trace tests the relative lifting class against $z$.
+The allowed differences in the top layer are coboundaries at
+pointed places, Kummer at ordinary scalar places and unramified
+elsewhere. Every such local difference can be used. This follows at
+ordinary scalar primes by the Kummer inclusion and projection
+properties, and at pointed places by lifting the local vector.
+By perfect duality the annihilator of all these relative tests is
+the image of the allowed local differences: take the annihilator
+of that image in $H^1(G_{k,S},U_m^*)$, using local duality.
+Consequently vanishing gives an actual lift after adjusting the
+local choices. A compact coboundary gives the global correction
+and the change of comparison vectors at the same time.
+
+Fix such a lift. The homogeneous variations are global cocycles
+$Y$ in $U_m$ with the indicated local conditions, retaining
+$Y=dr_v$ at each pointed place as part of the data. We compute
+their effect on a form $\mathbb B$ before requiring $z$ to exist.
+Use \eqref{master:Fflat} with $b=0$, which still computes the pure
+observable since the last term is globally defined on length $m+1$.
+In \eqref{master:Dflat} the change is exactly $E\cup Y$: the formula
+with $b=0$ factors through length $m+1$. At an ordinary scalar
+prime the change in the local component is a coboundary. At a
+pointed place change $W$ by $dr$, lifting $r_v$ to $\lambda^mT$.
+Integration by parts gives, modulo coboundaries,
+\[
+ \delta F^\circ\equiv
+ \tfrac12\mathbb C_{01}(W_{12},r_1+r_2)
+            -\tfrac12\mathbb C_{01}(r_1,dr_{12}).
+\]
+
+
+The last term vanishes by the level bound. Adding
+$\tfrac12\mathbb C_{01}(a_{12},r_2-r_1)$ gives exactly
+$E_{012}r_2$, even when $dr_v=0$. In particular the variation
+on the homogeneous space is linear.
+
+Suppose this variation has zero trace for all such changes. Apply
+it first to any compact $1$-class $(Y,r)$ for $G_{k,S}$, using
+the zero class as local difference at the ordinary scalar and
+additional good places. At a good place of $S$ a comparison with
+$E\cup r$ is legitimate since both terms are unramified and their
+difference is closed. The variation is therefore the compact
+pairing against $E$. Hence $E$ is exact, and we can take
+$dz_0=-E$ on $G_{k,S}$. Using $-z_0\cup Y$ as global primitive,
+the pointed terms become
+$E\cup r_v+z_0\cup dr_v=-d(z_0\cup r_v)$. At ordinary scalar
+places what remains is $z_0\cup Y$. At additional good places
+use $(z_0-z_v^0)\cup Y$ for any unramified primitive
+$dz_v^0=-E$, which exists by procyclicity. Orthogonality of the
+localization images now says exactly that $z_0$ can be adjusted
+by a global cocycle to satisfy \eqref{master:T}. Conversely these
+conditions make every variation zero.
+
+Thus the image of $\mathcal T_m$ in $\mathcal B_{m+1}$ is the
+annihilator of the changes attainable by the homogeneous variations.
+By \eqref{master:comparison} the initial pure functional is zero
+on this annihilator if \eqref{master:aug} is zero. Finite abelian
+group duality gives a single variation cancelling the entire
+functional. This proves the proposition.
+\end{proof}
+
+
+Assume now that $\mathcal I_m$ vanishes on $\mathcal B_m$.
+Every value of \eqref{master:aug} is killed by three. Indeed
+$3z=0$, $3\mathbb B\in\mathcal B_{m-1}$ and one may use $b=0$
+for the multiplied pair. The extra term in \eqref{master:Fflat}
+is then globally defined on $X_m$. This argument is on actual
+solutions and places no exponent-three requirement on values
+used to extend the calculation to other inputs.
+
+\subsection{Pairs of zero trace}\label{master:zero}
+
+The following correction is useful because its vanishing is a
+formal identity. Suppose $\mathbb B$ has level at most $m+2$,
+$\mathbb C$ has level at most $m+1$, and there is a functional
+$\Omega$ on $\lambda^mT/\lambda^{m+2}T$ such that
+\begin{equation}\label{master:identity}
+        \mathbb B_0(X_{01},-)+d\Omega_{01}+b_{01}=0
+               \quad\text{on }\lambda^m T/\lambda^{m+2}T.
+\end{equation}
+Here $X$ is any lift of $X_2$ in this expression. The identity
+requires cancellation on the last layer by the first two terms
+alone, then determines $z$ as the restriction of $b$ to $U_m$.
+Differentiation gives $dz=-E$ since $d X=0$ through two layers.
+At ordinary scalar sites the first two terms are coboundaries on
+these two layers: $\mathbb C=0$ locally and $X_2$ is itself a
+coboundary. On the first layer $U_m^*$ this means that $z$ is
+Kummer by the bottom-layer preimage property, using duality on the
+length-two quotient. At good places it is unramified. Thus the
+data give an admissible pair.
+
+\begin{lemma}\label{master:invisible}
+Under \eqref{master:identity} the character \eqref{master:aug}
+is zero, even in the absence of an extension of $X_m$.
+\end{lemma}
+
+
+\begin{proof}
+Choose a global cochain $U$ lifting $X_m$ to precision $m+2$,
+$K=dU$. On full local lifts write $W=U+Z$. Thus $Z$ has order at
+least $m$ and $dZ=-K$. The same calculation is valid on the group
+of pairs $(g,W)$ over $G_{k,S}$ reducing to the specified $X_m(g)$,
+with the crossed multiplication law. On this group $W$ is a genuine
+cocycle. We have
+\begin{align*}
+ d\bigl(\mathbb B_0(U_{01},Z_{01})\bigr)
+   &=\mathbb C_{01}(U_{12},Z_{12})
+      -\mathbb B_0(U_{01},Z_{12})+\mathbb B_0(Z_{01},U_{12})\\
+   &\qquad-\mathbb B_0(U_{02},K_{012}).
+\end{align*}
+Terms with two top inputs vanish since $2m\ge m+2$.
+Consequently, modulo coboundaries,
+\[
+   F^\flat(W)-F^\flat(U)\equiv
+     -d\Omega_{01}(Z_{12})+
+       \tfrac12\mathbb B_0(U_{02},K_{012})
+     \equiv -\Omega_0(K_{012})+
+       \tfrac12\mathbb B_0(U_{02},K_{012}).
+\]
+Here we used $\mathbb C(a-U,Z)=0$. The right hand side is defined
+globally. Adding it to $F^\flat(U)$ gives a global primitive of
+$D^\flat$: after pulling back to the group of pairs this follows
+from the displayed identity, and every tuple of group elements
+lifts. It gives the same local terms modulo coboundaries.
+\end{proof}
+
+
+\paragraph{Removing affine readings.}
+Reserve split ordinary places with normalized inertia elements
+$\delta_i$ acting as $\sigma$ and with $X_2(\delta_i)=-\lambda w_i$
+for the complete list of line centres. Normalize $\beta$ on this
+calculation by
+$\beta(u,v)=e(\lambda u,v)$, with $e$ the alternating pairing
+on $T/\lambda^2$ from the Weil form divided by three.
+Suppose that, writing $z(\delta_i)$ as a vector via $\beta$ on
+the coordinates $\lambda^m v$, one has
+\begin{equation}\label{master:affinerem}
+\begin{gathered}
+ z(\delta_i)=P w_i+c,\qquad
+ P^\dagger=(-1)^mP,\qquad
+ P\rho_g=\chi(g)^m\rho_gP,\\
+ P\eta_g=\chi(g)^m\rho_gc-c .
+\end{gathered}
+\end{equation}
+The dagger on a residual matrix is the $\beta$-adjoint. Lift $-P$
+to an $\OO$-linear matrix $\Pi$ of the indicated adjoint sign,
+by averaging any lift with its signed adjoint. Choose a form
+$\widehat{\mathbb B}$ of level $m+2$ and a functional $\Omega$
+such that
+\[
+   \widehat{\mathbb B}(u,\lambda^m v)=e(\Pi u,v),\qquad
+   \Omega(\lambda^m v)=e(\wt c,v).
+\]
+For example apply the integral Weil form divided by three to
+$((-\lambda)^{-m}\Pi u,v')$ for the first form on $(u,v')$.
+This is alternating by the adjoint rule. The leading coefficient is
+equivariant by \eqref{master:affinerem}. Hence $d\widehat{\mathbb B}$
+has level at most $m+1$. In \eqref{master:identity} cancellation
+on $\lambda^{m+1}T$ is exactly the equation for $P\eta_g$.
+
+
+Thus the resulting $\widehat z$ has
+$\widehat z(\delta_i)=-P w_i-c$ because $\sigma\equiv1+\lambda$
+modulo $\lambda^2$. Adding this pair achieves
+$z(\delta_i)=0$ without changing the value in \eqref{master:aug}.
+This correction uses the actual two-layer representative $X_2$.
+
+\subsection{The discrepancy of a normalized pair}
+For a pair with $z(\delta_i)=0$, define
+\begin{equation}\label{master:delta}
+       N_g=z_g-C_g(\eta_g),\qquad
+       \Delta_g(a',w)=C_g(w)+a'N_g.
+\end{equation}
+Then $\Delta$ is a cocycle in
+$\Hom(V,U_m^*)$. Its matrix part $C$ satisfies the symmetry
+in \eqref{master:topC}. Indeed
+\[
+  z_{gh}=z_g+gz_h+C_g(\rho_g\eta_h),\qquad
+  N_{gh}=N_g+gN_h-(gC_h)(\eta_g).
+\]
+Let $\mathcal R_m$ denote the submodule of homomorphisms whose
+matrix part has that symmetry; the constant column is free. On
+$G_L$ the entries of $\Delta$ are additive. At the references
+$\Delta_{\delta_i}=0$ since every $\mathbb B$ is invariant under
+the scalar. If $\Delta$ vanishes on $G_L$, we call the pair
+\emph{inflated}, referring to the discrepancy and not to the
+higher coefficients. For such a pair $z$ is itself inflated as
+a cochain. Its lift $b$ can be taken zero on $G_L$.
+
+\begin{lemma}\label{master:deltazero}
+Suppose $\mathcal I_m$ vanishes on $\mathcal B_m$. If the class
+of $\Delta$ is zero in $H^1(k,\mathcal R_m)$, then
+$\mathcal J_m(\mathbb B,z)=0$.
+\end{lemma}
+
+
+\begin{proof}
+We can add the coboundary of any $(a',w)\mapsto Qw-a'\omega$
+in $\mathcal R_m$ to $\Delta$ without changing the value of the
+pair. Choose an alternating scalar-invariant form $\widehat{\mathbb B}$
+of level $m+1$ with
+$\widehat{\mathbb B}(w,\lambda^m v)=Q(w)(\lambda^m v)$.
+To see that there is such a lift, identify $Q$ on these coordinates
+with a matrix of adjoint sign $(-1)^{m+1}$ by $\beta$, lift it with
+this sign, and use the construction before \eqref{master:delta}
+with $\Pi$ equal to $\lambda$ times that lift. Use $\Omega$ of
+level $m+1$ on $T$ restricting to $\omega$ on $U_m$. The correction
+from \eqref{master:identity} has
+\[
+ \widehat z_g=-Q\eta_g-d\omega_g,\qquad
+ \widehat C_g=gQ-Q,\qquad
+ \widehat N_g=-(gQ)\eta_g-d\omega_g .
+\]
+This is the desired change. Use it to make $\Delta=0$. The remaining
+pair has $z=0$ and $\mathbb C$ of level at most $m$, so its trace
+is exactly $\mathcal I_m(\mathbb B)$ by \eqref{master:Fflat}.
+\end{proof}
+
+There are now three tasks. First one must annihilate the inflated
+pairs, up to the precise coboundaries of Lemma~\ref{master:deltazero}.
+Then one must control $\Delta$ on $G_L$. Finally the readings on
+the designated inertias must be dealt with up to
+\eqref{master:affinerem}. In particular a pairing calculation on
+elements of $G_L$ alone would leave even some first-order questions
+unanswered.

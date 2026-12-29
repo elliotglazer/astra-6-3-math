@@ -1,0 +1,300 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.97in,bottom=0.92in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{13293E}
+\definecolor{teal}{HTML}{00695F}
+\definecolor{mid}{HTML}{495D70}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The order-27 question for a pair of reciprocal cubic twists},pdfauthor={Cubic rational solubility research notes}}
+\pagestyle{empty}
+\setlength{\parskip}{5.2pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\emergencystretch}{1em}
+\newcommand{\parttitle}[2]{\noindent{\sffamily\bfseries\color{teal}\small #1}\par\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{teal}#1}\quad}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Kum}{\mathcal{K}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ct}{\mathrm{CT}}
+\newcommand{\Xlink}[2]{\href{https://arxiv.org/html/2612.32072v1\##1}{#2}}
+\begin{document}
+\color{ink}
+\parttitle{01 \quad THE RESULT}{An order-nine obstruction on a cubic twist}
+Let $p=1783$, $q=31$, $D=pq^2=1\,713\,463$ and $d=p^2q=98\,551\,759$. For a nonzero rational $m$ set
+\[
+ E_m:\ y(y+m)=x^3,\qquad T_m=(0,0).
+\]
+The substitution $(x,y)\mapsto(4x,8y+4m)$ identifies $E_m$ with $Y^2=X^3+16m^2$. In particular $E_D$ is the curve $A$ of
+the earlier mixed example. The parameters are reciprocal in the cube-class group since $Dd=(pq)^3$.
+
+\topic{Proposition.}
+The following are the rational ranks and the $3$-primary Tate--Shafarevich groups.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Curve & $\rk E_m(\Q)$ & $\Sh(E_m/\Q)[3^\infty]$\\
+\midrule
+$E_D$ & $1$ & $(\Z/9\Z)^2$\\
+$E_d$ & $3$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $\Sh(A/\Q)$ contains no element of order $27$. The proof is algebraic. It uses classical local duality and the Cassels--Tate pairing. It requires no conjectural finiteness assumption or BSD leading-term formula.
+
+\topic{The comparison.}
+Write $K=\Q(\zeta)$ for a primitive cube root of unity $\zeta$, $\theta=\zeta-\zeta^2$, $\lambda=1-\zeta$, and $\R=\Z_3[\zeta]$. The CM action $[\zeta](x,y)=(\zeta x,y)$ gives $\theta^2=-3$. We use
+\[
+ S_j(m)=\Sel^{\theta^j}(E_m/K),\qquad
+ W_j(m)=\im\big(S_j(m)\longrightarrow S_1(m)\big).
+\]
+The map uses $\theta^{j-1}$ on torsion. Both curves have the same four-dimensional $S_1=V$ in character coordinates. Their first divergence in the images $W_j$ is
+\[
+\begin{array}{c|cccc}
+ &j=1& j=2 & j=3 & j=4\\ \hline
+ \dim W_j(D)&4&4&4&2\\
+ \dim W_j(d)&4&4&4&4
+\end{array}
+\]
+We adapt \href{https://arxiv.org/abs/2612.32072}{Shisong Xu's reciprocal-twist method}, especially his equations (5.3)--(5.4). His family in (2.3) has $\lambda$-valuation two modulo three. Both our parameters are units there, and the primes over each rational prime occur together. We prove the required local comparison afresh.
+
+\topic{How the proof works.}
+Three points make every first class genuine on $E_d$. An explicit cyclic cubic field gives one particularly convenient lift. Transport to $E_D$ requires a correction at level four. At $31$ this correction represents the unit $13$, whose tenth power is $5$ modulo $31$. No global correction makes the lift Selmer everywhere. The module argument on page 6 recovers the entire $3$-primary group.
+
+\topic{Beyond this example.} Pages 8--9 give a positive-density family of reciprocal pairs for which at least one curve has rational rank at most one.
+
+{\small\color{mid}Research draft of 26 December 2026. The arithmetic has a standalone verifier. The mathematical argument is offered for independent review.}
+
+\newpage
+\fontsize{11.5}{14.35}\selectfont
+\parttitle{02 \quad THE FIRST DESCENT}{Why the reciprocal supplies every class}
+Put $F=K_\lambda$ and $U_i=1+\lambda^i\mathcal O_F$. Use $T_m$ to identify $E_m[\theta]$ with $\F_3$. For $a\in K^\times$ denote the character of $\sqrt[3]a$ by $\chi_a$, using $\zeta$ to read its exponent. The first Kummer map, up to a fixed nonzero scalar, is $[y]$ by the isogeny descent function with divisor $3(T_m)-3(O)$. At $T_m$ it gives $[1/m]$, since $y=x^3/(y+m)$.
+
+\topic{The place over three.}
+For $m=D,d$, the first local image is $U_2/U_4$ in $F^\times/F^{\times3}$. In fact $U_1=\mu_3 U_2$ and $U_2^3=U_4$ by the local logarithm. After removing a cube $\pm1$, the torsion class has depth two since $D,d\equiv7,4\bmod 9$. At $x=\lambda$ take the Hensel root near $-m$. Then
+\[
+ y/(-m)=1+\lambda^3/m^2+O(\lambda^6).
+\]
+These classes are independent. The local index is $3/|\theta|_F=9$ by the kernel and the differential, with $|\lambda|_F=1/3$.
+
+\topic{Other places.}
+At $v\mid pq$ the index is three, and the image is the line $[m]$ since its valuation is nonzero modulo three. The two parameters give the same line. At all other finite places the curves have good reduction away from three, hence the Kummer condition is unramified at every level. Here the discriminant is $-27m^4$.
+
+\topic{A four-dimensional bound.}
+Let $V$ consist of characters unramified off $3pq$ whose restriction at $\lambda$ lies in $U_2/U_4$. Each of $p,q$ splits in $K$. Since the Eisenstein integers are principal, the allowed global classes before the condition at three have basis $\zeta,\lambda$ and the four prime generators above $p,q$. At $\lambda$, $[\zeta],[\lambda]$ complement $U_2/U_4$. Thus projection to the four valuations identifies $V$ with $\F_3^4$.
+
+\topic{Three independent points on $E_d$.}
+Use the following points in the indicated order, with the given coordinates on $y(y+d)=x^3$.
+{\small\[
+\begin{aligned}
+P_1&=(-8055811526/164025,\ -80852854959368/66430125),\\
+P_2&=(6304975945585/24088464,\ 11043762205148164567/118226181312),\\
+P_3&=(32842087471682102649/131312989619344,\\[-2pt]
+   &\hspace{3.5em}128142989898862527364546832621/1504740234890111332672).
+\end{aligned}
+\]}
+At $\ell=29,53,59$, let $a^3=-d^2/4$ modulo $\ell$. The quadratic character of $x-a$ gives the usual two-descent homomorphism on the reduction, by the divisor of $x-a$. The last column gives the rows of an invertible matrix over $\F_2$.
+\[
+\begin{array}{c|c|c|c}
+\ell&a&(x(P_i)-a)_{i=1}^3 &\text{nonsquare bits}\\ \hline
+29&5 &(14,18,9)&110\\
+53&17&(46,5,3)&011\\
+59&32&(34,41,7)&100
+\end{array}
+\]
+ There is no rational two-torsion since $-d^2/4$ is not a cube. Dividing any relation by its common power of two now proves independence.
+
+\newpage
+\parttitle{03 \quad THE LOCAL COMPARISON}{Transport through two powers of $\theta$}
+Use the Kummer sequence at every level, with transition on the right given by multiplication by $\theta$,
+\[
+ 0\longrightarrow E_m(K)/\theta^j E_m(K)
+ \longrightarrow S_j(m)\longrightarrow\Sh(E_m/K)[\theta^j]\longrightarrow0.
+\]
+For $m=D,d$ the two eigenspaces of complex conjugation on $E_m(K)\otimes\Q$ are exchanged by $\theta$. Hence the free $\R$-rank in the $3$-adic completion is $\rk E_m(\Q)$. The torsion contributes one further dimension modulo $\theta$, since the kernel has order three. Indeed, the completion is finitely generated over $\R$ by Mordell--Weil, and the torsion has a single cyclic summand. The points on page 2 imply
+\[
+ 4\le\dim E_d(K)/\theta E_d(K)\le\dim S_1(d)\le\dim V=4 .
+\]
+Thus $E_d$ has rank three over $\Q$ and every class in $V$ comes from a point. The identical first local conditions give $S_1(D)=V$ too. The vanishing of $\Sh(E_d/K)[\theta]$ implies vanishing of its entire $3$-primary part, and restriction to $K$ is injective on $3$-primary classes over $\Q$.
+
+\topic{Coordinates.}
+Identify $E_m[\theta^j]$ with $\R_j=\R/\theta^j$ by compatible generators. The Tate module is free of rank one over the discrete valuation ring $\R$. Choose generators starting with $T_1$ and transport them by $(x,y)\mapsto((\sqrt[3]m)^2x,my)$. The action and the torsion Kummer cocycle are
+\[
+ \rho_m=\psi\zeta^{2\chi_m},\qquad \kappa_m=(\rho_m-1)/\theta,
+\]
+where $\psi$ is the action on $E_1$. Division takes place before reduction. The points of $E_1[3]$ are defined over $K$ (their finite abscissae are $0$ and the roots of $x^3=-1$). Thus $\psi\equiv1\bmod\theta^2$ and $\rho_m\equiv1+\theta\chi_m\bmod\theta^2$.
+
+\topic{The character difference.}
+An overbar conjugates coefficients in $\R$. The difference $\psi-\bar\psi$ is divisible by $\theta^3$ since $\theta^2=-3$ and conjugation acts trivially on the residue field. Put
+\[
+ \delta=(\psi-\bar\psi)/\theta^3\bmod\theta,\qquad
+ \rho_D-\bar\rho_d\equiv\theta^3\delta\pmod{\theta^4}. \tag{1}
+\]
+The second identity uses $\chi_D=-\chi_d$. Multiplicativity makes $\delta$ additive. It is unramified away from three and odd under complex conjugation on the Galois group, which switches the two CM actions. Of the basis $\chi_\zeta,\chi_3$ for such characters before the parity condition, only $\chi_3$ is odd. Here $\lambda^2=-3\zeta$ and $\chi_\zeta$ is even because conjugation inverts both the radicand and the chosen cube root of unity. At a prime over $7$, $\#E_1(\F_7)=9$, so the Frobenius roots are $(-1\pm3\theta)/2$. Their difference has valuation three. Consequently
+\[
+ \delta=c\chi_3,\qquad c\in\F_3^\times .
+\]
+At $p$ this character vanishes because $3^{594}\equiv1\bmod p$. The key local relation, including the extra digit used in division by $\theta$, is
+\[
+ \kappa_D+\bar\kappa_d\equiv\theta^2\delta\pmod{\theta^3}. \tag{2}
+\]
+
+\newpage
+\parttitle{04 \quad THE PLACE OVER THREE AND THE NORM WITNESSES}{A common local image and a special lift}
+Write $\Kum_j(m,v)$ for the local point image at level $j$. Under the inclusion of a smaller torsion module in a larger one, the preimage of the larger local point image equals the smaller one. This follows by mapping both cohomology groups to $H^1(K_v,E_m)$. Reduction to a lower level maps point images onto point images.
+
+\topic{Local lemma.}
+At $v=\lambda$ coefficient conjugation identifies $\Kum_2(d,v)$ with $\Kum_2(D,v)$. Indeed, by (1) it identifies the two $3$-torsion modules. On $H^1(F,E_D[3])$ the local Tate pairing from the Weil pairing is perfect and symmetric. The two Kummer images $L,L'$ after identification are self-annihilating by local duality. The identification changes the Weil pairing by at most a nonzero scalar.
+
+Let $i$ denote the map on $H^1$ from the first kernel and let $\pi$ be reduction to the first level. Then $\ker\pi=\im i$ is isotropic since the first kernel is a line. Both images project onto $U=U_2/U_4$, and both meet $\ker\pi$ in $i(U)$. By (2) they have a common vector projecting to the nonzero torsion class. Indeed, after coefficient conjugation the negative of one torsion cocycle is the other modulo $\theta^2$. Pick $z\in L$, $z'\in L'$ projecting to the same complementary basis vector of $U$. Then $b=z'-z\in\ker\pi$ is isotropic. Expanding the self-pairing of $z'$ gives $\langle b,z\rangle=0$ since $2$ is a unit. Also $b$ pairs trivially with $i(U)$ and with the common vector. Hence $b\in L^\perp=L$, proving the lemma.
+
+\topic{The cyclic cubic.}
+Let $L_0=\Q(w)$ with
+\[
+ w^3-w^2-594w-5283=0,\qquad \sigma w=(-w^2+13w+393)/3 .
+\]
+The polynomial is irreducible modulo two and its discriminant is $9p^2$. Substitution verifies the order-three automorphism and $\sigma^2w=(w^2-16w-390)/3$. Define $\alpha$ by $g|_{L_0}=\sigma^{\alpha(g)}$. We use the following three algebraic integers.
+\[
+\begin{aligned}
+ R&=33w^2+905w+6130, & N(R)&=3,\\
+ Q_0&=-11w^2-301w-2033, & N(Q_0)&=q,\\
+ U_0&=(-11615w^2+153407w+5026554)/3, &N(U_0)&=p .
+\end{aligned}
+\]
+Put $Z=U_0^2 Q_0$, of norm $d$. For example $U_0$ satisfies the monic equation
+\[
+ u^3-474278u^2-34609813u-1783=0.
+\]
+All three characteristic polynomials are checked in the verifier by summing and multiplying the conjugates. The simple roots $w\equiv46\bmod81$ and $w\equiv5\bmod31$ show that $\alpha$ is trivial locally at three and $q$. In particular $\alpha$ is a nonzero element of $V$, fixed under complex conjugation on characters. The discriminant shows that it is unramified outside $3p$, and $L_0$ is disjoint from $K$ by degree.
+
+\newpage
+\parttitle{05 \quad THE NONLIFTING CALCULATION}{The fourth digit fails at 31}
+For $B=Z,R$ choose $\nu_i^3=\sigma^i B$ for $i\in\F_3$. On $G_K$ define $k_i(g)$ by
+$g\nu_i=\zeta^{k_i(g)}\nu_{i+\alpha(g)}$. Set $h_B=-\sum_i i k_i$. One has $\sum_i k_i=\chi_{N(B)}$ by taking products, and $k_i(gh)=k_i(h)+k_{i+\alpha(h)}(g)$ by composition. Thus
+\[
+  h_B(gh)=h_B(g)+h_B(h)+\chi_{N(B)}(g)\alpha(h). \tag{3}
+\]
+These cochains are unramified outside $3pq$ by the discriminant and the norms. Where $\alpha$ is locally zero, $h_B$ is the character of $\sigma^2B/\sigma B$. With the embeddings on page 4 the data at both primes over $q$ are obtained from the same rational embedding of $L_0$.
+\[
+\begin{array}{c|c|c|c}
+ &(\sigma w,\sigma^2w)&(\sigma Z,\sigma^2 Z)&(\sigma R,\sigma^2R)\\ \hline
+ 3 &(3,6)\bmod27 &(1,1)\bmod9 &(7,4)\bmod9\\
+ q &(10,17)\bmod31 &(17,14)\bmod31 &(4,21)\bmod31
+\end{array}
+\]
+Thus $h_Z=0$ locally at both places, since a $3$-adic unit congruent to $1\bmod9$ is a cube and $14/17=-1$ modulo $31$. At three the ratio for $R$ is a rational unit, so its class lies in $U_2/U_4$. At $q$ it is $13\bmod31$ and $13^{10}\equiv5\bmod31$.
+
+\topic{A point lift.}
+By (3), $f_2=\alpha+\theta h_Z$ is an $\R_2$-cocycle for $E_d$, zero at $\lambda$ and above $q$. Take a level-two point cocycle lifting $\alpha$, available by page 3. Its difference from $f_2$ is $\theta\chi$ for a character unramified off $3pq$. At $\lambda$ the preimage property on page 4 gives $\chi\in U_2/U_4$ locally. Thus $\chi\in V$ and comes from a point. Inclusion of its class is again a point class, so $f_2$ lifts to a level-four point cocycle $f$. Lift a coboundary if necessary to give exact reduction as cochains.
+
+\topic{Transfer.}
+The formula
+\[
+                   g_4=\bar f+\theta^3 c h_R \quad\bmod\theta^4 \tag{4}
+\]
+is a cocycle for $E_D$ by (1) and (3), since $f\bmod\theta=\alpha$. The difference $(\rho_D-\bar\rho_d)(s)\bar f(t)$ is exactly $\theta^3\delta(s)\alpha(t)$, the additional term in the composition law for the correction. At $\lambda$ and above $q$, $f$ is divisible by $\theta^2$ as a cochain. Divide by $\theta^2$ to obtain a level-two Kummer cocycle by the preimage property. The local lemma then makes $\bar f$ Kummer at $\lambda$. Above $q$ the same follows from (2), since the local point images are generated by torsion at each level. Indeed the first local quotient is generated by $T_m$, and one iterates division modulo that generator.
+
+The correction in (4) is locally Kummer at $\lambda$. It fails at $q$ by the preimage property because a noncube unit cannot lie on the first line spanned by $[D]$, whose valuation is two modulo three. At $p$ relation (2) with $\delta=0$ transports torsion through level three. Here one can work with actual cocycles, since every coboundary is a multiple of $\theta\kappa_m$. At all good places away from three the cocycle is unramified. Thus $g_3=g_4\bmod\theta^3$ is Selmer.
+
+\newpage
+\parttitle{06 \quad THE GROUP STRUCTURE}{Why the failed lift decides the exponent}
+\topic{The class has no Selmer lift.}
+If a level-four Selmer class lifted $g_3$, adjust a representative by a coboundary so that it reduces to $g_3$ exactly. Its difference from $g_4$ is $\theta^3\chi$ for a global character. By the preimage property, $\chi$ is unramified away from $3pq$ and belongs to the first Kummer image at $\lambda$. This puts $\chi$ in $V=S_1(D)$, hence it is locally Kummer at $q$ too. That contradicts the failure on page 5.
+
+Put $N=\Sh(E_D/K)[3^\infty]$ and let $z$ be the image of $g_3$. By the Kummer exact sequences and surjectivity for point classes under reduction,
+\[
+                 z\in N[\theta^3],\qquad z\notin\theta N. \tag{5}
+\]
+In fact if $z=\theta z'$ then $\theta^4 z'=0$. Lift $z'$ to a Selmer class and correct its reduction by a point to obtain the impossible lift.
+
+\topic{The two signs.}
+Write $N=X\oplus Y$ for the $+,-$ eigenspaces of complex conjugation. Restriction and corestriction identify $X$ with $\Sh(E_D/\Q)[3^\infty]$ since $2$ is a unit. In character coordinates, conjugation permutes the four valuation coordinates of $V$ in pairs and changes signs because it inverts $\zeta$. Hence $V^-$ has dimension two. It is exhausted by $T_D$ and $(14q^2,q^4)\in E_D(\Q)$, giving the independent classes $[D]$ up to inversion and $[q]$. The map $V\to N[\theta]$ is equivariant by inclusion of the rational kernel. Thus $N[\theta]\subseteq X$ has dimension at most two. Multiplication by $\theta$ interchanges signs because complex conjugation negates $\theta$. It is injective on $Y$ because $N[\theta]\subseteq X$. Applying $\theta^2=-3$ to $X$ now gives
+\[
+               X[3]=N[\theta],\qquad 3X\subseteq\theta Y\subseteq X .
+\]
+
+\topic{Duality.}
+If $X$ were divisible then $\theta Y=X=\theta^2X$, so $Y=\theta X$ by injectivity. This would contradict (5). Since $X[3]$ is finite, the standard structure theorem for cofinitely generated $3$-primary groups writes $X$ as a direct sum of copies of $\Q_3/\Z_3$ and a finite group. Its nonzero quotient by its divisible part has a perfect alternating Cassels--Tate pairing. Each elementary divisor of the finite group occurs with even multiplicity. This uses both available dimensions of $X[3]$, leaving no divisible part. Thus $X\simeq(\Z/3^e\Z)^2$ for some $e\ge1$ and $Y$ is finite as well.
+
+The polarization descends to $\Q$, so the sign spaces are orthogonal. Rosati sends $\zeta$ to $\zeta^{-1}$, so $\theta$ has adjoint $-\theta$. Thus $\theta Y=X[3]^\perp=3X$ inside $X$. Two generators of $X$ now generate $N$ over $\R$ and $\theta^{2e-1}N=0$. Indeed $\theta^{2e-1}X=\theta(3^{e-1}X)=0$ as $X[3]=N[\theta]$. Since $|N|=3^{4e-2}$, comparing orders gives $N\simeq(\R/\theta^{2e-1})^2$. By (5), $2e-1\le3$. The point image in $V$ has dimension two, so equals $V^-$. As $\alpha\in V^+$ is nonzero, $\theta^2z$ is nonzero. Thus $e=2$. The same point dimension gives rational rank one. The other sign has $Y\simeq(\Z/3\Z)^2$ by the injection with image $3X$. This proves the proposition.
+
+\newpage
+\parttitle{07 \quad APPLICATION TO CUBIC SURFACES}{What the higher test can decide}
+\topic{Locating the first difference.}
+For $m=D$ set $J=\im(E_D(K)/\theta\to V)$. The Kummer exact sequences give
+\[
+              W_j(D)/J \simeq N[\theta]\cap\theta^{j-1}N .
+\]
+Indeed, lift an element of the intersection first to $N[\theta^j]$, then to $S_j(D)$. The reduced point classes persist at every level. Page 6 gives $N\simeq(\R/\theta^3)^2$. Thus all four first directions lift through level three. At level four only the two point directions lift. On $E_d$ all four are point directions at every level. This compares the images in the first space. No equality of the higher Galois modules is asserted.
+
+In \Xlink{S2.SS3}{Xu's equation (2.15)}, $V_j^{\rm Xu}=W_j(m)/\langle\chi_m\rangle$ removes the torsion line. On $E_D$ the first two pairings vanish. The third pairing is nondegenerate on the two-dimensional quotient by genuine point classes. Here $\theta$ is skew-adjoint and $\theta^2=-3$, so the third form is alternating. One can see its nondegeneracy directly by pairing a lift in $N$ with an element of $N[\theta]$. The annihilator of $N[\theta]$ is $\theta N$, so the induced pairing of $N/\theta N$ with $N[\theta]$ is perfect.
+
+\topic{A reusable stopping criterion.}
+For clarity, a genuine class means the Kummer image of a point. Suppose a rational cubic twist has the same four-dimensional first space with its negative eigenspace exhausted by two point classes. The two-sign proof on page 6 applies whenever some Selmer lift fails. In this case $X=(\Z/3^e\Z)^2$, the two remaining directions disappear together at level $2e$, and the rank is one. If instead the $3$-primary group is known to be finite of exponent dividing $3^b$ over $\Q$, with $b\ge1$, survival of even one additional direction to level $2b$ forces $X=0$. Injectivity on $Y$ then gives $N=0$, so every first direction is genuine. These statements use the same CM setup, including rational first kernel and the two signs.
+
+\topic{The additive classes over $\Q$.}
+For $\phi:E_m\to E_m/\langle T_m\rangle$ over $\Q$, identify the target over $K$ with $E_m$ so that $\phi$ becomes $\theta$. Restriction identifies $\Sel^\phi(\Q)$ with $V^+$ and detects genuine classes. Indeed the degree is two, so restriction identifies first-kernel cohomology with its invariant part and is injective on global and local $3$-primary $H^1(E_m)$.
+
+\topic{What remains open.}
+In the mixed case of the surface argument, the missing step needs a genuine nonzero additive class on the twist used by the other factors. Here $d/D=p/q$ is not a cube, and the two twists disagree about every nonzero additive direction despite their common first data. Exchanging the scalar parameter would require rechecking the other factors. Vanishing through one more level alone would still allow $e=3$ in the abstract group calculation. The method supplies a rejection test and a sufficient test with an exponent bound. Constructing a successful common twist remains open.
+
+\topic{Verification and sources.}
+Run \texttt{python -I -B verify\_xu.py}. It checks the arithmetic on pages 2--5 and examples on page 9. The cohomological deductions are mathematical arguments. Points and norm witnesses were found with PARI/GP. See \Xlink{S5}{Xu, Sect. 5} for the conjugate-action method, \href{https://arxiv.org/pdf/2103.08530\#page=40}{Morgan--Smith, Sect. 6.1} for local duality, and \href{https://arxiv.org/pdf/math/9911267\#page=2}{Poonen--Stoll, Sect. 1} for the Cassels--Tate pairing. The original example supplies an independent analytic rank argument.
+
+\newpage
+\parttitle{08 \quad EXTENSION TO A PRIME FAMILY}{An exclusion test for reciprocal pairs}
+Keep $p=1783$, $L_0,\sigma,R,\alpha$ as on page 4. In this extension replace $q$ by a prime $r$ with
+\[
+     r\equiv31\bmod 9p,\qquad p,\ 3\text{ both cubes modulo }r. \tag{6}
+\]
+Set $D_r=pr^2$, $d_r=p^2r$ and $b=\sigma^2 R/\sigma R$. The prime $31$ of the main example does not satisfy (6), which is why the explicit $Z$ was used there.
+
+\topic{Claim.}
+If $b$ is a noncube at a prime of $L_0$ above $r$, then the two images $W_4(d_r)$ and $W_4(D_r)$ cannot both be the full first space. In particular
+\[
+            \min\big\{\rk E_{d_r}(\Q),\ \rk E_{D_r}(\Q)\big\}\le1 .
+\]
+The noncube condition has relative density $2/3$ in (6), as shown on page 9.
+
+\topic{First spaces.}
+The bound from page 2 applies with $r$ in place of $q$. Both spaces attain dimension four. Take the two rational radicals $p,r$ and two Dirichlet characters of order three, one of conductor $p$ and one of conductor $r$, restricted to $K$. The latter two are independent, fixed by conjugation, and the radicals are independent and anti-invariant. The conductor-$p$ character is $\alpha$ up to scale, since $L_0$ is cyclic, split at three and unramified away from $p$. By Kronecker--Weber $L_0$ lies in $\Q(\zeta_p)$, since a cubic character modulo $p^n$ factors through $p$ for $p\ne3$.
+
+Indeed, $r$ is a cube modulo $p$ since $31^{594}\equiv1\bmod p$. Each Dirichlet character vanishes at the other prime and at three. Here we also use $3^{594}\equiv1\bmod p$. At its own prime $\ell$, it kills the uniformizer $\ell$ by local reciprocity for the cyclotomic extension. The local Kummer class therefore lies on the line $[\ell]$, the annihilator of $[\ell]$ under the perfect alternating cubic Hilbert symbol on the two-dimensional local space. The radical classes satisfy the same tame conditions and are units at three. Denote this common first space again by $V$.
+
+\topic{Normalizing the lift.}
+Suppose $W_4(d_r)=V$. Lift $\alpha$ to $S_4(d_r)$ and take the negative eigenspace projection under the natural action of complex conjugation. This preserves the specified reduction because multiplication by $\theta^3$ is anti-equivariant and $\alpha$ is fixed. Reduction to level two is equivariant. Locally at $\lambda$ this level-two class belongs to $i(U)$ in the notation of page 4, since $\alpha$ vanishes there.
+
+The natural local action is that of $\Gal(K_\lambda/\Q_3)$ on cohomology. On $U$ the negative line is generated by the rational unit class $[d_r]$. Indeed, conjugation acts on $U_j/U_{j+1}$ for radicals by $(-1)^j$, and identification with characters reverses the sign. Inclusion $i$ is equivariant and kills the torsion line by the coboundary $\theta\kappa_{d_r}$. Hence $i(U)^-=0$. Adjusting by a global coboundary gives a level-four cocycle $f$ zero modulo $\theta^2$ at $\lambda$.
+
+\newpage
+\parttitle{09 \quad EXTENSION TO A PRIME FAMILY}{The obstruction and its density}
+Use (4) for $d_r,D_r$. At $r$ the reduction $\alpha$ vanishes, so locally $f=\mu\kappa_{d_r}$ with $\theta\mid\mu$. This holds for cocycles because coboundaries are multiples of $\theta\kappa_{d_r}$ and $\kappa_{d_r}$ has nonzero first class. Now $\delta$ vanishes at $r$ by (6), so (2) transports this multiple through level four. The correction $c h_R$ gives the noncube unit at $r$. The arguments at $\lambda$ and $p$ are unchanged. Thus $g_3$ is Selmer on $E_{D_r}$ and has no level-four Selmer lift, by the first paragraph of page 6.
+
+\topic{Consequences.}
+For any such curve $W_4=V$ implies surjectivity $S_4\to S_3$. Reduce a level-three class to level one and subtract the reduction of a matching lift from level four. The difference comes by inclusion from $S_2$ by exactness and the local preimage property. Repeat on $S_2$ and then $S_1$, since $W_4=V$ also gives $W_3=W_2=V$. The resulting lifts, included at the appropriate levels, sum to the required lift. Thus $W_4(d_r)=V$ implies $W_4(D_r)\ne V$.
+
+On a curve with $W_4\ne V$, the group $N=\Sh(E_m/K)[3^\infty]$ has a finite cyclic $\R$-summand of length at most three by the formula on page 7 and the structure theorem over $\R$. If the rational rank were at least two then $\dim N[\theta]\le1$, so this would be the whole group. Lengths one and three contradict the square order of a finite group with perfect alternating pairing. Length two would give two sign spaces of order three, since $\theta$ interchanges signs and acts nontrivially. Their orthogonal perfect alternating pairings are impossible. This proves the rank bound.
+
+\topic{Density.}
+Let $F_0=K(\zeta_p,\sqrt[3]p)$, with $\zeta_p$ a primitive $p$th root of unity. This extension of $K$ is unramified over three since $p\equiv1\bmod9$. Adjoining $\sqrt[3]p$ to $K(\zeta_p)$ triples the degree since the nonnormal cubic field cannot lie in an abelian extension. In $F_0^\times/F_0^{\times3}$ the classes $\zeta,3,b$ are independent. Over the three primes of $L_0$ above three, the valuations of $b$ in $F_0$ are $0,2,-2$ in some order, by $N(R)=3$. Those of $3$ are all two, and $\zeta$ is not a cube because $K(\zeta_9)/K$ is ramified there.
+
+Put $H=F_0(\zeta_9,\sqrt[3]3)$ and $M=H(\sqrt[3]b)$. The identity $\sigma b/b=3/(\sigma^2R)^3$ implies that $M$ is Galois over $\Q$. In $\Gal(H/\Q)$ take the unique $\tau$ raising $\zeta_{9p}$ to its $31$st power and fixing $\sqrt[3]p,\sqrt[3]3$. It exists by independence and $p^{10}\equiv1\bmod31$. It is central, since it fixes all roots of both cubics and the cyclotomic group is abelian. Thus (6) is exactly the Frobenius condition $\operatorname{Frob}_r|_H=\tau$.
+
+There are three lifts of $\tau$ to $M$. One fixes $\sqrt[3]b$ and two move it. These alternatives are conjugacy-stable since the ratio of any conjugate of $\sqrt[3]b$ to itself lies in $KL_0(\sqrt[3]3)$ by the identity above, and $\tau$ fixes that field as $31$ splits in $L_0$. At $r$ the Frobenius ratio reduces to $b^{(r-1)/3}$. Chebotarev gives the claimed proportions. Since $[F_0:\Q]=6(p-1)$, the noncube set has density $2/(162(p-1))=1/144342$ among all primes.
+For $r=288877$ the residue $b^{(r-1)/3}$ is $36417$. For $r=4332721$ it is $1$. Passing this test alone gives no rational point.
+\end{document}

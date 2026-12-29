@@ -1,0 +1,225 @@
+"""Reproduce the analytic quotient for A: y^2=x^3+16*(1783*31^2)^2.
+
+Python 3.10+, standard library only, no inputs or file writes. Run with -I -B.
+Read order-27.md for the mathematical justifications and error bounds.
+The coefficient sieve adapts notes/alderliefste-mixed-check.py from
+the earlier mixed-example calculation.
+The script certifies an interval. Identifying its unique integer with the
+order of Sha uses the exact rank-one BSD formula.
+"""
+from fractions import Fraction as F
+from math import factorial, gcd, isqrt
+
+if not __debug__:
+    raise RuntimeError("Assertions must be enabled")
+
+P, Q = 1783, 31
+D = P * Q**2
+R = 3 * P * Q  # square root of the conductor
+TERMS = 655360
+
+
+def direct_trace(p, c):
+    count = 0
+    for x in range(p):
+        symbol = pow((x**3 + c) % p, (p-1)//2, p)
+        count += -1 if symbol == p-1 else symbol
+    return -count
+
+
+def coefficients(limit):
+    spf = list(range(limit + 1))
+    for t in range(2, isqrt(limit) + 1):
+        if spf[t] == t:
+            for i in range(t*t, limit + 1, t):
+                if spf[i] == i:
+                    spf[i] = t
+    # If ell = a^2 + 3b^2 is prime, the absolute trace for x^3+1 is 2a.
+    # Check the representation is unique (up to these signs) over the whole range.
+    base = [0] * (limit + 1)
+    for b in range(1, isqrt(limit//3) + 1):
+        for a in range(1, isqrt(limit-3*b*b) + 1):
+            ell = a*a + 3*b*b
+            if spf[ell] != ell:
+                continue
+            assert ell % 3 == 1 and base[ell] == 0
+            base[ell] = 2*a if (2*a) % 3 == 2 else -2*a
+            assert base[ell] % 3 == 2
+    c = 16 * D**2
+    an = [0] * (limit + 1)
+    an[1] = 1
+    for n in range(2, limit + 1):
+        ell = spf[n]
+        if R % ell == 0:  # additive bad primes
+            continue
+        if ell == n:
+            if ell % 3 == 1:
+                assert base[ell]
+                if ell < 17:
+                    an[ell] = direct_trace(ell, c)
+                else:
+                    t = base[ell] * pow(c, (ell-1)//6, ell) % ell
+                    an[ell] = t if t <= ell//2 else t - ell
+                assert an[ell]**2 <= 4*ell
+                if ell < 1000:
+                    assert base[ell] == direct_trace(ell, 1)
+                    assert an[ell] == direct_trace(ell, c)
+            # Cube bijection gives zero trace at good primes 2 mod 3.
+        else:
+            m = n // ell
+            an[n] = an[ell]*an[m] - (ell*an[m//ell] if m % ell == 0 else 0)
+    print("coefficients:", limit, "sum =", sum(an), "sum squares =", sum(x*x for x in an))
+    return an
+
+
+# All fixed-point calculations below use integers at scale S.
+S = 10**32
+PI = 314159265358979323846264338327950  # floor(pi*S)
+c = (2*PI)//R
+
+
+def prelude():
+    assert D == 1713463 and R == 165819 and D % 9 == 7
+    assert all(all(u % j for j in range(2, isqrt(u)+1)) for u in (P, Q))
+    d = 16*D**2
+    assert (d-1) % 9 == 0 and (-12*(d-1)-9) % 27 == 18
+    x, y = 14*Q**2, Q**4+(D-1)//2  # minimal coordinates
+    assert y*y+y == x**3+(D**2-1)//4
+    assert (2*y+1) % 3 == 0 and x % Q == 0 and x % P
+    assert (2*y+1) % Q == 0
+    assert pow(3,594,P) == pow(Q,594,P) == pow(P,10,Q) == 1
+
+    # Alternating Machin series and rational bounds used in the proof.
+    def atan(r, n):
+        return sum(F((-1)**k,(2*k+1)*r**(2*k+1)) for k in range(n))
+    lo = 16*atan(5,32) - 4*atan(239,33)
+    hi = 16*atan(5,33) - 4*atan(239,32)
+    assert PI < S*lo < S*hi < PI+1 and c*R <= 2*PI < (c+1)*R
+    assert S < 30000*c and 25000*(c+2) < S
+    assert 24*S < TERMS*c < TERMS*(c+2) < 25*S
+    def elower(n):
+        return sum(F(n**j,factorial(j)) for j in range(130))
+    assert elower(24) > 26*10**9 and elower(25) > 70*10**9
+    assert elower(25)+2*F(25**130,factorial(130)) < 8*10**10
+    assert elower(61) > 18*D**4
+    assert F(25**121,121*factorial(121)) < F(1,10**30)
+    assert F(2,57*3**57)*F(9,8) < F(1,10**27)
+
+
+def log1(x, y):
+    # 1 <= x/y <= 2. Hyperbolic arctan series.
+    z = (x - y)*S//(x+y)
+    z2 = z*z//S
+    a = 0
+    for j in range(55,0,-2):
+        a = S//j + a*z2//S
+    return (2*z*a)//S
+
+
+ln2 = log1(2,1)
+
+def lograt(x,y):
+    k = x.bit_length() - y.bit_length()
+    if k < 0:
+        x <<= -k
+    else:
+        y <<= k
+    if x < y:
+        x *= 2
+        k -= 1
+    assert y <= x < 2*y and abs(k) <= 10**6
+    return k*ln2 + log1(x,y)
+
+
+def T(x):
+    # T(t) = integral from 0 to t of (1-exp(-s))/s ds. x=t*S.
+    assert 0 < x <= 25*S
+    a = 0
+    for j in range(120,0,-1):
+        a = S//j - (x*a)//(S*(j+1))
+    return x*a//S
+
+
+def central_sum(an):
+    # Degree-four approximation at c, then Horner evaluation at exp(-c).
+    x = S-c+c**2//(2*S)-c**3//(6*S**2)+c**4//(24*S**3)
+    total = 0
+    for n in range(len(an)-1,0,-1):
+        total = an[n]*S//n + x*total//S
+    return x*total//S
+
+
+
+def deriv(an):
+    B = T(25*S)
+    total = 0
+    nonzero = 0
+    for n in range(1, len(an)):
+        if an[n]:
+            u = c*n
+            E1 = lograt(25*S,u) + T(u) - B
+            total += 2*an[n]*E1//n
+            nonzero += 1
+    print("nonzero coefficients",nonzero,"scaled derivative",total,"scale",S)
+    return total
+
+
+def period():
+    N=16384
+    def f(i):
+        # t=i/N. scaled 2/(3-3t^2+t^4)^0.5, 1/(1+t^3)^0.5, 2/(1+t^6)^0.5
+        return (isqrt(4*S*S*N**4//(3*N**4-3*i*i*N*N+i**4)), isqrt(S*S*N**3//(N**3+i**3)), isqrt(4*S*S*N**6//(N**6+i**6)))
+    mid=sum(sum(f(i)) for i in range(1,N))
+    a,b,e=f(0); A,B,E=f(N)
+    lo=(mid+a+B+E)//N
+    hi=(mid+A+b+e)//N+4
+    low,high=0,S
+    while high-low>1:
+        m=(low+high)//2
+        if D*m**3<=2*S**3:low=m
+        else:high=m
+    return lo*low//S,hi*high//S+1
+
+
+def regulator():
+    a,b=14*Q*Q,1
+    for k in range(7):
+        x=a*(a**3-2*D**2*b**3)
+        y=b*(4*a**3+D**2*b**3)
+        g=gcd(x,y)
+        a,b=x//g,y//g
+    assert max(abs(a).bit_length(), b.bit_length()) < 10**6
+    h=max(lograt(abs(a),1),lograt(b,1)+(2*lograt(D,1))//3)
+    return (h-21*S)//(4**7), (h+S)//(4**7)+1
+
+def interval(name, lower, upper, denominator=S, places=9):
+    def fixed(a):
+        i,f = divmod(a, 10**places)
+        return str(i)+"."+str(f).zfill(places)
+    assert 0 < lower < upper
+    print(name, "in", "[" + fixed(lower*10**places//denominator) + ",",
+          fixed(-((-upper*10**places)//denominator)) + "]")
+
+
+if __name__ == "__main__":
+    prelude()
+    an = coefficients(TERMS)
+    assert sum(an) == -294670 and sum(t*t for t in an) == 78689354630
+    assert all(abs(a) <= 2*n for n,a in enumerate(an))
+    eps = S//100000
+    central = central_sum(an)
+    interval("G(1)", central-eps, central+eps)
+    der = deriv(an)
+    interval("L'(A,1)", der-eps, der+eps)
+    w0,w1 = period()
+    interval("Omega", w0,w1)
+    h0,h1 = regulator()
+    interval("H(P)", h0,h1)
+    assert 48*S < 10*h0 < 10*h1 < 49*S
+    # Tamagawa product 18, torsion squared 9. H(P) equals Reg by the index proof.
+    l,u = (der-eps)*S, (der+eps)*S
+    lden,uden = 2*w1*h1, 2*w0*h0
+    assert 8099*lden < 100*l < 8100*lden
+    assert 8100*uden < 100*u < 8103*uden
+    interval("BSD quotient", l*uden, u*lden, lden*uden)
+    print("Unique integer 81. See order-27.md for the exact BSD input.")

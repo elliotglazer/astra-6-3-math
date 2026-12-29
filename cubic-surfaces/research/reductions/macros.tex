@@ -1,0 +1,64 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\documentclass[11pt,a4paper,oneside]{article}
+\usepackage[a4paper,textwidth=162mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,array,booktabs,graphicx,enumitem}
+\usepackage{xcolor}
+\definecolor{deep}{HTML}{173449}
+\definecolor{vermilion}{HTML}{9E422C}
+\definecolor{sea}{HTML}{086166}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\usepackage[expansion=false]{microtype}
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\ #1}{}}
+\fancyhead[L]{\footnotesize\color{deep}\nouppercase{\leftmark}}
+\fancyhead[R]{\footnotesize\color{vermilion}\textsf{RESEARCH DRAFT}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\emergencystretch}{2em}
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=*}
+\allowdisplaybreaks[2]
+\clubpenalty=5000\widowpenalty=5000
+\numberwithin{equation}{section}
+\newtheorem{mainclaim}{Theorem}
+\renewcommand{\themainclaim}{A}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}\nolimits}
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Br}{Br}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Pj}{\mathbf P}
+\newcommand{\A}{\mathbf A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ol}{\overline}
+\newcommand{\wt}{\widetilde}
+\newcommand{\wh}{\widehat}
+\newcommand{\inv}{^{-1}}
+
+\renewcommand{\paragraph}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}

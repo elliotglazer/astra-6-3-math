@@ -1,0 +1,1053 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\section{Coincident elliptic directions on the Fano surface}
+\label{sec:scalarell}
+
+We give a geometric test for the nonsplit lattice of
+Lemma~\ref{definitepair:glue}. The two elliptic maps on the first
+kernel have the same image line. Dividing their difference by
+$\lambda$ recovers a second direction. On the dual side this
+operation divides the degree of a map from the Fano surface by
+three. Counting the fixed points in a special fibre then gives
+a congruence modulo nine. Some fibres can contain curves, so we
+first establish the congruence with no proper-intersection
+assumption.
+
+\subsection{A congruence for a fibre}
+
+Work over a field $k$ of characteristic zero with $\mu_3\subset k$.
+Let $\mathcal S$ be the surface of lines on $F(x)=z^3$ and
+$X$ the branch cubic surface. Write $\sigma$ for the deck
+transformation. Its geometric fixed points on $\mathcal S$ are
+exactly the $27$ lines in $X$. Indeed a stable line off the
+hyperplane would contain the deck centre, which is outside the
+threefold. The two tangent weights at each fixed point coincide
+and are nonzero. At first order the two deformations into the
+extra coordinate are free because its cube occurs in the equation,
+and these account for the whole tangent space.
+
+\begin{lemma}\label{scalarell:degree}
+Assume the ground field is a number field and the action on
+the $27$ lines has three-power order and no fixed line. Let
+$f:\mathcal S\to B$ be a dominant equivariant morphism to a
+smooth projective surface with an action of $\mu_3$. Let
+$P\in B(k)$ be fixed, with the same nonzero character on both
+tangent directions. Write $n(P)$ for the number of geometric
+fixed points of $\mathcal S$ mapping to $P$. If $X(k)$ is empty,
+then
+\[
+                         \deg f\equiv n(P)\pmod 9 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $C$ be the equivariant virtual class of the derived pullback
+of $\OO_P$, that is, the alternating sum of the pullback Tor
+sheaves. Its Euler characteristic is $\deg f$. For instance,
+in Riemann--Roch the Chern character of $\OO_P$ has only a
+top term, the class of the point, and the degree of its pullback
+is the asserted degree.
+
+We explain why $C$ is represented in the equivariant Grothendieck
+group by a difference of equivariant sheaves supported on finitely
+many closed points. Its cohomology sheaves are supported on a
+scheme of dimension at most one. At the generic point of a curve
+in the fibre the local ring of $\mathcal S$ is a discrete valuation
+ring. The two pulled-back parameters at $P$ give a Koszul complex
+on two elements generating a nonzero ideal. After changing bases
+one element is zero. Thus the two cohomologies have equal length.
+On the free locus equivariant sheaves descend to the quotient
+under the finite \'etale cover, and generic lengths agree there
+as well, since the extension is unramified. Filtering by powers of
+the ideals of the curves, the classes therefore cancel after
+removing finitely many points. Indeed on each reduced curve two
+sheaves of equal generic rank become isomorphic on a dense open.
+The equality on the open gives the assertion by localization.
+Explicitly one can extend each such isomorphism by the closure of
+its graph in the sum of the two sheaves. The kernels and cokernels
+of its projections are supported on the removed points, and the
+closures respect the group action.
+
+The free quotient of $\mathcal S$ maps to $X$ by intersection of
+a line with the branch hyperplane. Each closed point of this quotient
+has degree divisible by three, by the zero-cycle criterion of
+Alexeev--Schreieder cited in Section~\ref{definitepair:field}.
+Free orbits of the virtual class therefore contribute multiples
+of nine to its Euler characteristic.
+
+At a geometric fixed line $L$ one may restrict the virtual class
+by derived tensor product with the residue field and evaluate the
+character at $\sigma$. This operation is additive since the surface
+is smooth. A virtual skyscraper of character $V$ at $L$ gives
+\[
+                \Tr(\sigma\mid V)(1-\zeta^a)^2
+\]
+by the Koszul resolution, where $a$ is the nonzero cotangent
+weight at $L$. Arbitrary finite length terms have the same formula
+by filtration, taking $V$ to be the sum of the successive fibre
+representations with the indicated signs. Restricting the original
+pullback gives zero if $f(L)\ne P$ and $(1-\zeta^b)^2$ otherwise,
+where $b$ is the nonzero cotangent weight at $P$. This follows by
+composition of derived pullbacks. Division by $(1-\zeta^a)^2$ and
+reduction modulo $1-\zeta$ thus give the virtual length modulo
+three, respectively zero and one. Each Galois orbit of fixed lines
+has cardinality divisible by three. The fixed terms consequently
+contribute $n(P)$ modulo nine, which proves the lemma.
+\end{proof}
+
+\subsection{The map to the surface quotient}
+
+Now pass to the field of the positive pro-three Sylow of
+Lemma~\ref{definitepair:fieldlemma}. Denote its line image by $S$.
+As in the preceding discussion, passing to this field does not
+affect the existence of a point. Use $M$, $E$, $Z$, $u$, $z$ and
+the positive trace form $(\, ,\,)_d$ of
+Lemma~\ref{definitepair:model}. Suppose two distinct elliptic
+characters of the majority deck type have nonsplit lattice.
+Over this field we have actual elliptic maps
+\[
+ i_j:E_j\longrightarrow J,\qquad i_j^\dagger i_j=[m_j],
+                  \qquad m_j>0\quad(j=1,2),
+\]
+where the adjoints use the principal polarizations. Choose them
+primitive at three, so the lattice generators $w_j$ of
+Lemma~\ref{definitepair:glue} are obtained from generators on
+$E_j$. In fact one can use the two connected elliptic subvarieties
+themselves. The axes of the finite homogeneous action are defined
+over the Eisenstein field and give the respective stable elliptic
+images. For distinct characters these are orthogonal. The common
+residual line is isotropic, since it pairs to zero with itself by
+orthogonality. Thus $3\mid m_j$ by the adjoint relation on first
+kernels. Put
+\[
+        a_j=m_j/3\bmod 3,\qquad
+        D=\langle v,y\rangle\subset M,\quad
+        v=w_1\bmod\lambda,\quad y=(w_1-w_2)/\lambda\bmod\lambda .
+\]
+Here we have chosen generators with the same reduction as in the
+gluing lemma. The actions on $D$ are unipotent, with fixed line
+$\langle v\rangle$.
+
+\begin{proposition}\label{scalarell:pair}
+Suppose the restriction to $D$ of the affine marking is a
+coboundary, in the sense that the cocycle
+\[
+                  g\longmapsto (\eta(g),-)_d|_D
+                     \quad\text{in } D^*
+\]
+is cohomologically zero. In the affine set of functionals on
+$D$ obtained by restricting the line labels, count the lines over
+each rational fixed target $P$, with a translation making the
+action linear. If one of the counts $n(P)$ satisfies
+\[
+                           n(P)\not\equiv 3a_1a_2\pmod9,
+\]
+then $X$ has a rational point over the original field.
+\end{proposition}
+
+\begin{proof}
+The homomorphism $i_1+i_2$ on $E_1\times E_2$ kills the order-three
+subgroup of opposite first-kernel points with cancelling images.
+Factor through the quotient by that subgroup to obtain $i:B_0\to J$.
+The image of $B_0[\lambda]$ is $D$. Indeed the quotient adds the
+divided difference to the direct-sum lattice, and the resulting
+two generators are independent on reduction by the gluing lemma.
+The dual homomorphism $q:J\to B=B_0^\vee$ uses the principal
+polarization of $J$. Give $B$ the contragredient deck action.
+On first kernels $q$ is restriction against $D$, after a fixed
+equivariant identification with $D^*$. This follows from the
+perfect isogeny pairing and its functoriality, since
+$\lambda^\dagger=-\lambda$ and the induced pairing on $M$ is
+proportional to $(\, ,\,)_d$.
+
+Base the Albanese map of $\mathcal S$ at one geometric branch
+line. The changes of this base point under Galois give precisely
+the marking, up to a common sign. After composition with $q$ the
+hypothesis therefore permits translation by an element of
+$B[\lambda]$ to give a morphism $f:\mathcal S\to B$ over $k$.
+The translation preserves deck equivariance. Its values on the
+fixed lines agree with the stated translated labels. Different
+choices merely permute the rational fixed targets.
+
+The composite with the dual isogeny $B\to E_1\times E_2$ has
+degree $m_1m_2$. To verify this, write $\Theta$ for the principal
+class of $J$ and $D_j$ for the pullback to $J$ of the origin
+under $i_j^\dagger$. The Albanese class of $\mathcal S$ is
+$\Theta^3/3!$ by Clemens--Griffiths, as recalled in
+\href{https://people.math.harvard.edu/~mpopa/papers/5GV.pdf\#page=12}%
+{Casalaina-Martin--Popa--Schreieder, \emph{Generic vanishing and
+minimal cohomology classes on abelian fivefolds}, p.~12}.
+The coefficient of $t_1t_2$ in
+\[
+          \int_J(\Theta+t_1D_1+t_2D_2)^5/5!
+\]
+is therefore the product of the two pulled-back divisor classes
+on $\mathcal S$. Over the complex numbers the integral is the
+determinant of the corresponding Hermitian form relative to the
+principal form. The two rank-one updates have orthogonal images,
+of relative eigenvalues $m_1,m_2$. Thus the coefficient is
+$m_1m_2$. In particular the morphism is dominant. The isogeny has
+degree three, so $\deg f=m_1m_2/3$. Both tangent characters on $B$
+coincide and are nontrivial by the common elliptic type.
+Lemma~\ref{scalarell:degree} proves the proposition.
+\end{proof}
+
+
+\subsection{Computing the three fibre counts}
+
+For clarity we fix the norm convention. On the complex integral
+homology use the unimodular Eisenstein Hermitian form obtained
+from the principal polarization, normalized to be positive on the
+majority elliptic type with norm one on a generator of a principal
+elliptic curve of that type. Here the Hermitian form corresponds
+to the alternating form by trace against a generator of the
+inverse different, chosen with the indicated sign. Indeed the
+alternating pairing of $a x$ with $y$ for all Eisenstein integers
+$a$ defines its trace-dual coefficient. The relation
+$\sigma^\dagger=\sigma^{-1}$ gives Hermitian symmetry after
+division by the imaginary generator of the inverse different,
+and the perfect alternating pairing gives a perfect Hermitian
+one. The determinant is a rational unit and equals $-1$ because
+the two deck multiplicities are four and one, giving Hermitian
+signature $(4,1)$. On reduction this form agrees with the first
+kernel pairing up to a common nonzero scalar, by the definition
+using a $\lambda$-division and the Weil pairing. It is therefore
+proportional to $(\, ,\,)_d$. The latter has square determinant
+on $M$, by the displayed basis of Lemma~\ref{definitepair:model}.
+In odd dimension the comparison of determinants forces the scalar
+to be $-1$. Orthogonality of $w_1,w_2$ now gives
+\begin{equation}\label{scalarell:norm}
+                -(y,y)_d=a_1+a_2 .
+\end{equation}
+In this computation a unit change in the choice of the generators
+has norm one modulo three.
+
+\begin{corollary}\label{scalarell:scalar}
+For $S=I$ the hypothesis on the marking in
+Proposition~\ref{scalarell:pair} always holds. The test gives a
+point except possibly for the unordered pairs $(a_1,a_2)=(0,1)$
+and $(1,1)$. In particular every exchange with $D$ totally
+isotropic in this case gives a point.
+\end{corollary}
+
+\begin{proof}
+Put $N=r_u-1$. Then $N^2=0$ and $NM=Z+\langle u\rangle$.
+We have $v\in NM$ and the marking on $r_u$ belongs to
+$\ker N=(NM)^\perp$. Thus its restriction annihilates $v$.
+This suffices for a coboundary, since on the two-dimensional
+unipotent dual the image of $N$ is exactly this annihilator.
+
+We can choose the marking so $\langle v\rangle=Z$. Indeed
+the centralizer of $I$ in the Weyl group acts transitively on
+the lines of $NM$. For a root $q$ of Hermitian norm one in the
+internal Eisenstein model, the product of the reflections in
+$q,\zeta_d q$ acts by a cube root on the complex line of $q$
+and fixes its Hermitian perpendicular. It centralizes $I$.
+For $q=e_1$ this fixes $z$ and adds a nonzero multiple of $z$
+to $u$ on reduction. For $q=u/\lambda_d$ it fixes $u$ on
+reduction and adds a nonzero multiple of $u$ to $z$, since
+the Hermitian pairing of $z$ with $q$ is $-1$. These two
+transvections suffice.
+
+By \eqref{definitepair:rotations} we may thus take
+$y=c_1e_1+c_2e_2+c_3e_3$ with $\sum c_i\ne0$, subtracting a
+multiple of $z$. Exactly two coefficients agree since either
+all distinct or all equal would give zero sum. By
+\eqref{definitepair:labels}, pairing with $z$ distinguishes
+the three cyclic pairs $(i,j)$. Within a pair, the variable
+part of the value on $y$ is
+\[
+                            c_i a-c_j b
+\]
+up to a common sign. This follows from the three traces of
+$\zeta_d^a/\lambda_d$. Simultaneous rotation changes both
+exponents by one. The lines mapping into the fixed subspace
+are precisely the nine from the pair with $c_i=c_j$.
+The three fixed targets thus receive $9,0,0$ lines in some
+order when that common coefficient is zero, and $3,3,3$
+otherwise. By \eqref{scalarell:norm} the former case is exactly
+$a_1+a_2=1$, since the normalized norm is $\sum c_i^2$.
+Consequently an inconclusive test requires
+\[
+ a_1a_2=
+ \begin{cases}
+     0,&a_1+a_2=1,\\
+     1,&a_1+a_2\ne1.
+ \end{cases}
+\]
+This gives just the two displayed possibilities. In a totally
+isotropic exchange both residues vanish by
+Remark~\ref{definitepair:depth}.
+\end{proof}
+
+\begin{corollary}\label{scalarell:rotations}
+Consider a nonsplit exchange with $S=\mathrm{Rep}, A$ or $V$.
+Write $D=Z+\langle y\rangle$ for $y\in E$ as in
+Proposition~\ref{definitepair:table}. If $y$ has just one nonzero
+coordinate, then $X$ has a rational point. The same conclusion
+holds for $\mathrm{Rep}$ when $D$ is totally isotropic and
+$y_2=y_3$.
+\end{corollary}
+
+\begin{proof}
+The value of the marking on $z$ is zero for every rotation.
+Its value on $y$ for $r_w$ is $w_1y_1-w_2y_2$. The condition for
+a coboundary is that this latter linear form be proportional to
+$w\cdot y$ on the subgroup in question. This holds for a single
+nonzero coordinate. Choose the branch pair not containing that
+coordinate. Its nine labels all have the same image, necessarily
+a fixed target since rotations preserve the pair. No other line
+has that image, as the value on $z$ distinguishes the three pairs.
+Thus $n(P)=9$ there. Since $\sum y_i^2=1$,
+\eqref{scalarell:norm} and equality of the exchanged norm residues
+give $a_1=a_2=-1$, so the test gives a point.
+
+For $\mathrm{Rep}$ write $w=(w_1,w_2,w_2)$.
+When $y_2=y_3$, the two linear forms above coincide.
+Total isotropy and $y\ne0$ imply that all three entries are
+nonzero. The pair $(2,3)$ has equal exponents added by each
+rotation, so its nine labels map to the three fixed targets,
+three to each. Again no other labels map to these targets.
+The two norm residues are zero by
+Remark~\ref{definitepair:depth}. Apply
+Proposition~\ref{scalarell:pair}.
+\end{proof}
+
+The congruence only supplies a sufficient condition. In particular
+the subgroup generated by a rotation followed by the three-cycle
+can have nonzero value of the marking on $z$ itself. In this
+case the first obstruction to using this particular map is already
+the rational translation in Proposition~\ref{scalarell:pair}.
+
+
+\subsection{The definite part for a scalar line group}
+
+\begin{proposition}\label{scalarell:three}
+Suppose $S=I$ and $X$ has points everywhere locally. If $X$
+has no rational point, then after the positive Sylow restriction
+the maximal definite summand of majority type has dimension at
+most three. Its elliptic characters occur without repetition
+and all their first kernels have the same isotropic image line.
+If there are three characters, their norm residues are necessarily
+$(0,1,1)$ in some order. In that case, in a suitable marking the
+three-dimensional first kernel of the summand is
+$Z+\langle e_1,e_2\rangle$ and its orthogonal complement is
+$Z+\langle e_3\rangle$.
+\end{proposition}
+
+\begin{proof}
+The indicated summand is generated geometrically by the images
+of the equianharmonic elliptic curve with a specified tangent
+character. Over the algebraic closure it is a product of copies
+of this curve compatibly with the deck, by the Eisenstein period
+lattice argument of Section~\ref{sec:definitepair}. The finite
+action on its integral Hom module, after factoring out the CM
+elliptic character, is a three-group. We include this finite
+action in Lemma~\ref{definitepair:fieldlemma}. It acts on
+reduction through $I$, since the scalar character is trivial
+there and the subvariety has saturated Tate lattice in $J$.
+
+Let $G_1$ be the kernel of reduction of this finite action.
+The group $1+\lambda^2\operatorname{Mat}_n(\OO)$ is torsion-free
+at three, since cubing increases the order of the difference
+from one by exactly two for orders at least two. Thus $G_1$
+embeds into the first additive congruence quotient, so is
+abelian of exponent dividing three. Its simultaneous eigenspaces
+split integrally. Indeed for $g\in G_1$ the three possible
+eigenvalues of $(g-1)/\lambda$ are distinct modulo $\lambda$,
+so the Lagrange projectors are integral. No element can permute
+three eigenspaces cyclically, as this would contradict
+$(g-1)^2=0$ on reduction by applying it to a nonzero vector in
+one summand. The full group therefore centralizes $G_1$ and
+is abelian since its quotient is cyclic. Its exponent divides
+three as well. Otherwise some $g$ would have $g^3=\zeta^{\pm1}$
+on a nonzero joint eigenspace. There $(g-1)^3$ is exactly
+$\lambda$ times an invertible matrix, whereas $(g-1)^2$ is
+divisible by $\lambda$. Taking sixth powers gives a contradiction.
+
+All characters consequently split over $\Q(\zeta)$ and their
+axes give actual elliptic maps using the corresponding scalar
+twists. A vector of nonzero residual norm on an axis would
+give a point by Proposition~\ref{axis:point}. Thus all axes
+reduce into the radical $Z+\langle u\rangle$ of $M^I$.
+Two independent images would give a point by
+the quotient argument~\ref{axis:quotient}. A repeated character
+would give two such images by taking two generators in its
+saturated lattice. Thus all character spaces have multiplicity one
+and their images on the first kernel coincide. Every pair has
+nonsplit lattice. The character ratios therefore factor through
+$I$ by Lemma~\ref{definitepair:glue}, allowing at most three
+distinct characters.
+
+Suppose there are three. Use the normalization of
+Corollary~\ref{scalarell:scalar} to take their common residual
+direction to be $Z$. Choose primitive generators $w_i$ with the
+same reduction and set
+\[
+                 y_j=(w_j-w_1)/\lambda\bmod\lambda
+                       \qquad(j=2,3).
+\]
+Each is in $Z+E$, with nonzero sum of its $E$-coordinates.
+These two sums are opposite since the two character ratios
+are the two nontrivial characters on $I$. By the pair test the
+only possibilities are $(1,1,1)$ and $(0,1,1)$ up to order.
+In the normalized residual Hermitian form the Gram matrix of
+$y_2,y_3$ is
+\[
+              \begin{pmatrix}a_1+a_2&a_1\\a_1&a_1+a_3\end{pmatrix}.
+\]
+This is also the dot Gram matrix of their $E$-coordinates.
+
+In the first possibility these coordinates each have two equal
+nonzero entries and one zero, by their norms and nonzero sums.
+The nonzero entries for the two vectors have opposite signs.
+Their dot product one then forces the same support, so that
+$y_2+y_3\in Z$. After unit rescaling of one generator without
+changing its reduction we have
+\[
+                          w_1+w_2+w_3\in\lambda^2T .
+\]
+Indeed their sum is already divisible by $\lambda$, with divided
+reduction in the common line, which can be cancelled by adding
+a multiple of $\lambda w_1$. Choose a Galois element inducing
+$r_u$, and divide its action by the eigenvalue on $w_1$. This
+operator $G$ has the same reduction as $r_u$ and the other two
+eigenvalues are $\zeta,\zeta^2$ in some order. But
+\[
+       (G-1)^2\frac{w_1+w_2+w_3}{\lambda^2}
+                    \equiv w_2+w_3\ne0\pmod\lambda ,
+\]
+contrary to $(r_u-1)^2=0$.
+
+In the remaining possibility the two coordinate vectors have
+dot square one and dot product zero. Thus they are coordinate
+vectors on different axes up to signs, which gives the asserted
+two spaces after a cyclic permutation.
+\end{proof}
+
+
+\subsection{A restriction on the scalar splitting field}
+
+\begin{proposition}\label{scalarell:inertia}
+In the three-character case of Proposition~\ref{scalarell:three}
+let $\alpha$ be the cubic character giving the action on the lines
+after positive Sylow restriction. It is unramified at every place
+of residue characteristic different from three. In fact the
+original splitting field of the lines has ramification indices
+prime to three at all such places.
+\end{proposition}
+
+\begin{proof}
+Write $C$ for the definite factor of dimension three and $W$
+for its orthogonal complement. Work in their saturated lattices
+$L_C,L_W$ inside the unimodular Hermitian lattice $T$ over
+$\OO=\Z_3[\zeta]$. Denote by $\rho_i$ the eigencharacters on
+the three elliptic lines over the field with image $U$.
+Rescale the generators by units as needed and write
+\[
+   (w_i,w_i)=m_i,\qquad
+   m_1=3^d b_1,\quad m_2=3 b_2,\quad m_3=3 b_3 .
+\]
+Here $d\ge2,\quad b_i\in\Z_3^\times,\quad b_2,b_3\equiv1\pmod3$.
+By the independence just proved, $L_C$ has basis
+$w_1,(w_2-w_1)/\lambda,(w_3-w_1)/\lambda$. Its determinant
+has $\lambda$-valuation $2d$. Its Hermitian dual modulo $L_C$
+is cyclic of this length with generator
+\[
+                     f=\sum_{i=1}^3 w_i/m_i .
+\]
+Indeed $f$ pairs integrally with the displayed basis, and its
+coefficient of $w_1$ in that basis has valuation $-2d$.
+
+This entire discriminant module has character $\rho_1$. In fact
+\[
+     (g-\rho_1(g))f
+       =\sum_{i=2}^3\frac{\rho_i(g)-\rho_1(g)}{m_i} w_i \in L_C .
+\]
+The two coefficients have valuation at least $-1$ and their sum
+is integral because the two character ratios are inverse cube
+roots of unity and $b_2\equiv b_3\bmod 3$.
+
+By unimodularity the discriminant module of $L_W$ is isomorphic
+to that of $L_C$ with its Galois action. Both are obtained by
+orthogonal projection from $T/(L_C+L_W)$, since a functional on
+either primitive summand extends to $T$. Diagonalize $L_W$ by
+splitting off a vector of unit norm. Take a basis in which the
+norms are $3^d b,b'$ for units $b,b'$ in $\Z_3$. The first basis
+vector reduces into $Z$, the radical of the reduced lattice.
+Write
+\[
+            g|_{L_W}=\begin{pmatrix}a&b_0\\c&e\end{pmatrix}.
+\]
+For $\alpha(g)\ne0$, formula~\eqref{definitepair:rotations} on
+$Z+\langle e_3\rangle$ gives $a,e\equiv1\bmod\lambda$
+and $b_0$ a unit. The orthogonality of the columns then gives
+$v_\lambda(c)=2d$. The discriminant character gives
+$a\equiv\rho_1(g)\bmod\lambda^{2d}$. In particular
+\begin{equation}\label{scalarell:det}
+          v_\lambda\det\big(g|_{L_W}-\rho_1(g)\big)=2d ,
+\end{equation}
+since the product of the two diagonal differences has strictly
+larger valuation than $b_0c$.
+
+For $g$ in inertia away from three, all eigenvalues are roots of
+unity by semistable reduction and Grothendieck's inertial criterion
+(see \href{https://math.stanford.edu/~conrad/DarmonCM/2011Notes/SemistableReduction.pdf\#page=20}%
+{Conrad, \emph{Semistable reduction}, Theorem~5.8}).
+They have three-power order because $g\in U$. The eigenvalues
+on $L_W$ have degree at most two over $\Q_3(\zeta)$, and
+$\rho_1(g)$ belongs to this field. They are therefore all cube
+roots of unity, since adjoining a primitive ninth root has
+degree three. The determinant in~\eqref{scalarell:det} is then
+zero or has valuation two, a contradiction.
+
+Finally, if the original line inertia had order divisible by
+three, a pro-three Sylow of the inertia image in the joint
+representation would contain an element with nontrivial line
+image. Conjugate this pro-three subgroup into $U$.
+The conjugated element is still inertial at a place above the
+same prime, contradicting what was proved.
+\end{proof}
+
+
+\subsection{The exchanged triple over the rationals}
+
+Here $X$ is defined over $\Q$, and $E_0=\Q(\zeta)$ in this
+subsection denotes the Eisenstein field. Retain the exceptional
+three-character case of Proposition~\ref{scalarell:three}.
+The intrinsic summands $C,W$ are defined over $\Q$ by
+Lemma~\ref{partition:minority}.
+
+\begin{lemma}\label{scalarell:exchangefield}
+The original line image has a normal Sylow three-subgroup.
+Every Galois element preserves the first elliptic axis and
+permutes the two others. If a negative element centralizing $I$
+exchanges these two and no negative element preserves both,
+then the line image over $E_0$ is exactly $I$ and its splitting
+field over $E_0$ is $\Q(\zeta_9)$.
+\end{lemma}
+
+\begin{proof}
+The radical $Z$ of the reduction of $C$ is invariant.
+On $Z^\perp/Z$ the action preserves the plane of $e_1,e_2$ and
+the line of $e_3$. The binary orthogonal group has order prime
+to three, so the full associated graded of $Z\subset Z^\perp$
+has image of order prime to three. Its kernel on $M$ is a
+three-group. This proves normality. Over the positive group
+the image on the Tate lattice and the lines has pro-three kernel
+over the residual action, by the congruence filtration. The
+same holds on including the finite action on the CM Hom module,
+which is recovered from the Tate action there by dividing by
+one elliptic character. For this purpose take the reference
+curve $y^2+y=x^3$, whose first kernel is rational over $E_0$.
+Thus the joint Sylow is normal too. Its three elliptic axes are
+permuted, and the valuation of the norm distinguishes the first.
+
+In the indicated case positive elements preserve all three axes.
+They centralize $I$ because the quotient of two distinct positive
+characters detects $I$. The negative elements centralize it too
+by hypothesis. For a positive element write $\delta=\pm1$ for
+its action on $Z$. In the basis used in
+Proposition~\ref{scalarell:three}, the divided differences have
+action $\delta$ modulo $Z$, since the three primitive generators
+are multiplied by units all reducing to $\delta$. Thus the
+$e_1,e_2$ plane has scalar action $\delta$. The same holds on
+$e_3$ by commuting with $r_u$ and using
+$(r_u-1)e_3=-z$. The action on the entire associated graded is
+scalar, and $-1$ cannot occur since a power would act by
+$-1$ on $M$, excluded in Lemma~\ref{definitepair:model}.
+Thus the positive line image is $I$.
+
+By Proposition~\ref{scalarell:inertia} its cyclic extension is a
+Kummer extension over $E_0$ unramified away from three.
+The Eisenstein integers are principal, so a defining radicand
+is represented modulo cubes by $\zeta^i\lambda^j$.
+Because complex conjugation centralizes $I$, it sends the
+radicand class to its inverse. Valuation at $\lambda$ forces
+$j\equiv0\bmod 3$. The nontrivial class therefore gives
+precisely $\Q(\zeta_9)$.
+\end{proof}
+
+\begin{proposition}\label{scalarell:dyadic}
+Under the exchange hypotheses in Lemma~\ref{scalarell:exchangefield},
+after a common cubic twist over $\Q_2$ the surface factor $W$
+has semistable reduction with torus of dimension two.
+The norm on the first elliptic axis has $3$-adic valuation
+exactly two.
+\end{proposition}
+
+\begin{proof}
+The first axis gives an elliptic curve over $\Q$ with $j=0$.
+Over the positive field it differs from $y^2+y=x^3$ by a
+cubic character since the first kernels are rational.
+At two the positive field is unramified quadratic. The inertia
+value of that cubic character can be removed by twisting by a
+power of the uniformizer $2$, since the tame cubic quotient on
+inertia is generated dually by adjoining its cube root.
+On the resulting twist the first elliptic curve has good
+reduction. If $\Phi$ is arithmetic Frobenius at two, its square
+acts by $-2$ on the elliptic Tate module. Indeed $\Phi$
+is semilinear for the nontrivial automorphism of $E_0$ and thus
+has trace zero, and its determinant is two.
+
+Inertia acts trivially modulo $\lambda$ on the full lattice.
+For an inertia element $g$ on $L_W$ its eigenvalues are therefore
+cube roots of unity, as in Proposition~\ref{scalarell:inertia}.
+One of them must be one. Indeed $g$ acts trivially on the
+cyclic discriminant of length $2d$ by the gluing calculation.
+Hence $\det(g-1)$ has valuation at least $2d$ if nonzero.
+If the other eigenvalue differed from one, the eigenspaces
+would split integrally by applying the two projectors to
+$(g-1)/\lambda$. The inertia image is procyclic by tameness,
+and it suffices to argue with a generator. Frobenius squared
+commutes with this generator in the distinct-eigenvalue case,
+since conjugation raises it to the fourth power. This would
+diagonalize $\Phi^2$ on reduction, whereas $\Phi^2$ has
+nontrivial unipotent reduction on $L_W$ by
+Lemma~\ref{scalarell:exchangefield}, since $4\not\equiv1\bmod9$.
+Thus inertia is unipotent, giving semistable reduction by
+Grothendieck's criterion.
+
+If reduction were good, the polynomial of $\Phi$ on $W$ over
+$\Q_3$ would be $X^4-tX^2+4$ with $t\in\Z$ and $|t|\le4$.
+Indeed $\Phi$ exchanges the two coefficient embeddings, and
+the polynomial is the polynomial of $\Phi^2$ on one embedding
+evaluated at $X^2$. Apply the Weil bounds and integrality
+for good reduction. Consequently
+\[
+             \det_{E_0\otimes\Q_3}(\Phi^2+2)=8+2t .
+\]
+By~\eqref{scalarell:det} this is nonzero and $9\mid 4+t$,
+which is impossible.
+
+The nonzero torus has even dimension by the deck action, so
+it accounts for all of the reduction. On its rank-two
+cocharacter lattice Frobenius has finite order and conjugates
+the deck to its inverse. Its square is one since on a rational
+Eisenstein line such a square is a positive rational norm of
+finite order. On Tate homology the toric part is the cocharacter
+lattice twisted by one, and the quotient is its dual twisted
+by one by polarization, as in
+\href{https://grothendiecksga.com/read/sga7/en/9-2.html}%
+{SGA~7 I, Expos\'e~IX, \S2}.
+Thus the two eigenvalues of $\Phi^2$ on one embedding are
+$4,1$, and the determinant in~\eqref{scalarell:det} is $18$.
+This gives $2d=4$.
+\end{proof}
+
+
+\subsection{An integral restriction at the other primes}
+
+\begin{lemma}\label{scalarell:detchar}
+For the polarized surface $W$ of signature $(1,1)$, on the
+positive group the determinant of the Tate action as an
+Eisenstein module is the cyclotomic multiplier times a fixed
+finite character with values in $E_0^\times$, independent of
+the Tate prime. In the situation of
+Lemma~\ref{scalarell:exchangefield} this character has order
+dividing three.
+\end{lemma}
+
+\begin{proof}
+On rational Betti homology choose an Eisenstein volume form
+$\omega$ and let $j$ be the conjugate-linear operator defined by
+$\mathcal H(x,jy)=\omega(x,y)$, using the Hermitian convention
+linear in the first slot. This is a rational endomorphism of
+the abelian surface up to isogeny. Indeed at the complex place
+the real complex structure has two distinct eigendirections
+with eigenvalues $i,-i$ on the complex two-space for one
+coefficient embedding. They are orthogonal for $\mathcal H$.
+The defining identity makes $j$ exchange them, so $j$ commutes
+with the complex structure. Clear denominators on the lattice
+and use algebraicity of maps of projective complex tori and
+rigidity of homomorphisms of abelian varieties.
+
+For a linear similitude $g$ of multiplier $\kappa$ and
+Eisenstein determinant $\Delta$, direct substitution gives
+\[
+                         g j g^{-1}=(\Delta/\kappa)j,
+\]
+using $\Delta\ol\Delta=\kappa^2$.
+The identity extends to the Tate spaces by comparison. Thus
+the Galois conjugates of $j$ belong to the $E_0$-line $E_0 j$.
+Indeed membership in this rational subspace of the geometric
+endomorphisms can be checked after scalar extension to a Tate
+field, by faithfulness there. Consequently the multipliers
+$\Delta/\kappa$ are a single finite character since every
+geometric endomorphism is defined over a finite extension.
+They are sixth roots of unity. In the exchange case the positive
+image at three is pro-three, so they are cube roots.
+\end{proof}
+
+\begin{proposition}\label{scalarell:norms}
+Assume the exchange hypotheses in
+Lemma~\ref{scalarell:exchangefield}. Use the primitive elliptic
+subvarieties, with their intrinsic principal polarizations,
+to measure the three norms. They have the form
+\[
+                  m_1=9b,\qquad m_2=m_3=3a
+\]
+where $a,b$ are positive norms of Eisenstein integers prime
+to three.
+\end{proposition}
+
+\begin{proof}
+The norm equality follows by conjugacy, and the valuations
+and $a\equiv1\bmod3$ were proved above.
+Take an inert prime $p\ne3$. On the Tate lattice at $p$ the
+three primitive elliptic lattices give the entire intersection
+with $C$. Indeed the two elliptic character ratios relative to
+the first one are the two nontrivial characters of the line
+extension over $E_0$. This follows at all primes by using the
+finite action on the geometric Hom space. The character
+projectors are integral, as the eigenvalue differences after
+removing the common Tate scalar are units at $p$.
+
+Suppose first that $p\mid a$. In the discriminant module of
+the intersection with $C$ the last two axes therefore give
+two nonzero cyclic factors over the unramified quadratic
+integer ring. The opposite discriminant is that for $W$,
+which is of rank two, so there are no other factors.
+Moreover the two residual characters occur on the reduction
+of $W$. To see this, for a lattice $L$ in $W$ the quotient
+$L^\#/L$ modulo $p$ is all of $L^\#/pL^\#$ when its two
+elementary lengths are positive. Determinant does not depend
+on the stable lattice. The discriminant comparison on the
+$C$ side uses the linear action on the projected vectors
+themselves. The two characters have product equal to the
+square of the first elliptic character $\rho_{1,p}$.
+Writing $\kappa_p$ for the cyclotomic multiplier, we get
+\[
+                \rho_{1,p}^2/\kappa_p\bmod p
+                    \quad\text{of order dividing three}
+\]
+by Lemma~\ref{scalarell:detchar}.
+
+For $p>2$ this is impossible. One can replace the elliptic
+curve by $y^2+y=x^3$, since the square of the quotient
+character for two such curves is cubic. This curve has good
+reduction with $p+1$ points over $\F_p$, since cubing is
+bijective. Thus on reduction the square of Frobenius equals
+$[-p]$. In the formal group the series $[p](s)$ has linear
+coefficient $p$, coefficients below degree $p^2$ divisible
+by $p$, and coefficient at degree $p^2$ a unit. All geometric
+$p$-torsion points reduce to the origin, and the parameter of
+any nonzero one has valuation $1/(p^2-1)$ by comparing the
+two least terms. Since the coefficient field is unramified
+at $p$, the inertia image on this Eisenstein line modulo $p$
+has order at least $p^2-1$, hence is all of
+$\F_{p^2}^\times$. The quotient of the squared character by
+its norm then has order $p+1>3$. This rules out every odd
+inert prime in $a$. The exponent of two is even by
+$a\equiv1\bmod3$.
+
+To handle $b$, note that for every inert prime $p\ne2$ the
+Hermitian form on $W$ has an isotropic line at $p$. Indeed
+the torus at two in Proposition~\ref{scalarell:dyadic} gives
+one on the Tate module at $p$, since the toric submodule is
+isotropic for the polarization and stable under the deck.
+Twisting at two does not change the geometric form.
+Consequently the determinant of $W$ has even valuation at
+$p$, by choosing a basis starting on this line. Unimodularity
+of the total lattice then gives the same even valuation parity
+for the determinant of $C$ and hence even $v_p(b)$.
+
+It remains to determine $b$ modulo three. At three take the
+basis of $L_W$ in the proof of
+Proposition~\ref{scalarell:inertia}, now with norms $9c,c'$,
+where $c'\equiv1\bmod3$ since the unit direction reduces to
+a multiple of $e_3$ modulo $Z$. For $g=\Phi^2$ the orthogonality
+of the columns gives
+\[
+            c_0/9\equiv -c\,b_0\pmod\lambda
+\]
+where $c_0$ denotes the lower left entry, $b_0$ the upper
+right. Hence the determinant in~\eqref{scalarell:det} divided
+by nine reduces to $c$ since $b_0^2\equiv1\bmod\lambda$.
+This determinant equals $18$, giving $c\equiv-1$.
+The determinant of $L_C$ is $9ba^2$ up to the norm of a unit,
+by its displayed basis of divided differences. The product
+of the determinants of $L_C,L_W$ is $-3^4$ up to the norm
+of a unit, since the gluing length is four and the original
+determinant is $-1$. Thus $bc\equiv-1\bmod3$, or
+$b\equiv1\bmod3$. The exponent of two in $b$ is even as well.
+The two norm assertions follow by unique factorization in
+the Eisenstein integers.
+\end{proof}
+
+
+\subsection{A replacement with three collinear Eckardt points}
+
+The next operation changes the surface while preserving its point
+problem. It uses isogenies only away from three. In particular it
+does not assert that a general isogeny preserves solubility.
+
+\begin{proposition}\label{scalarell:hecke}
+Under the exchange hypotheses of
+Lemma~\ref{scalarell:exchangefield}, solubility is equivalent to
+solubility over $E_0$ of a smooth cubic surface whose line field
+is $E_0(\zeta_9)$ and which has a Galois orbit of three collinear
+Eckardt points. The three elliptic norms on the replacement are
+$9,3,3$.
+\end{proposition}
+
+\begin{proof}
+In the geometric Hom module of the threefold $C$, with source
+a common principal equianharmonic elliptic curve, choose primitive
+generators of the three axes. They have the norms in
+Proposition~\ref{scalarell:norms}, since each elliptic subvariety
+is geometrically that elliptic curve. Divide the generators by
+Eisenstein integers of norms $b,a,a$ respectively. They now have
+norms $9,3,3$. These changes are units at three. Adjust their
+signs so their reductions still coincide, and continue to write
+$w_1,w_2,w_3$ for the resulting vectors.
+
+Keep the full lattice at three unchanged. Away from three take
+the direct sum lattice on $C$ from the new generators. It is
+self-dual and stable over $E_0$. On $W$ enlarge the old intersection
+to a stable self-dual lattice at each prime $p\ne3$ as follows.
+The old discriminant is the negative of that on $C$ before
+replacement, by the same orthogonal projection argument used
+above. At split primes one entire split side is its own
+annihilator. At inert primes the old discriminant on $C$ is
+the orthogonal sum of the three axis discriminants, all of even
+length by Proposition~\ref{scalarell:norms}. On each summand of
+length $2e$ take its submodule of length $e$. The resulting
+submodule is stable and equals its own annihilator. Transport
+it across the discriminant identification and take its preimage
+in the dual lattice on $W$. In both cases this gives the required
+lattice. Only finitely many primes are changed.
+
+These prescriptions yield a principally polarized isogeny
+replacement $J'$ over $E_0$. Indeed, writing $T'$ for the
+collection of new full lattices, choose an integer $n$ prime
+to three so that prime by prime
+\[
+                    T_pJ\subseteq n^{-1}T'_p
+                               \subseteq n^{-2}T_pJ.
+\]
+The associated finite subgroup in $J[n^2]$ is maximal isotropic
+for the $n^2$ pairing, by self-duality of $T'$. Take its
+quotient with the descended principal polarization. Its pullback
+is $n^2$ times the original polarization. Multiplication by $n$
+identifies the quotient lattice with $T'$ in the rational space
+with its original form.
+
+The entire pure Hom lattice now consists of
+\[
+          \sum_{i=1}^3 (t_i/\lambda)w_i,\qquad
+          t_i\in\Z[\zeta],\quad \sum_i t_i\equiv0\bmod\lambda.
+\]
+This follows at three by the basis of divided differences and
+at all other primes by construction. For the comparison with
+Tate lattices here, use the geometric product of copies of the
+source elliptic curve with Eisenstein action, as in
+Lemma~\ref{definitepair:characters}. The norm is
+$3|t_1|^2+|t_2|^2+|t_3|^2$, never one.
+By \href{https://www.math.colostate.edu/~achter/math/cubmod0912.pdf\#page=22}%
+{Achter, \emph{Arithmetic Torelli maps for cubic surfaces and
+threefolds}, Theorem~5.7 and Corollaries~5.8--5.9}, the geometric
+principally polarized fivefold with this action is therefore the
+intermediate Jacobian of a smooth cyclic cubic threefold.
+Indeed the excluded divisor in that description consists of
+products with a principal elliptic factor of the majority type,
+which would give a vector of norm one.
+
+Recover this cubic threefold in the projectivized tangent space
+at the origin by taking the tangent cone of the theta divisor
+at its unique triple point, translated to zero. This is defined
+over $E_0$ since changing a theta translate gives the same
+construction. Use the
+\href{https://purehost.bath.ac.uk/ws/portalfiles/portal/373426370/Prym_varieties_and_cubic_threefolds_over_Z.pdf\#page=112}%
+{tangent cone theorem, Proposition~4.4.24 and Lemma~4.4.28}.
+The two deck eigenspaces give a branch hyperplane and an isolated
+point, so its equation over $E_0$ is $F'(x)=c z^3$.
+Write $X'$ for its branch surface.
+
+The polarized geometric identifications with the Albanese of the
+recovered threefold inducing the specified projective identification
+form a torsor under a finite group of tangent scalars. These scalars
+have order at most two. To see this, on the pure summand the
+tangent matrix in a geometric elliptic basis has entries in
+$E_0$. Thus the scalar is a sixth root of unity. A scalar of
+order three would give a second Eisenstein action commuting with
+the deck, homogeneous on tangent spaces. The rational summand
+where it equals the deck, or its inverse, of tangent dimension
+four would be pure of majority type. This contradicts the
+dimension three of the maximal such summand, unchanged by the
+isogeny. In particular the identification preserves the specified
+deck since two order-three lifts of that same projective action
+cannot differ by a sign.
+
+The isogeny followed by such an identification carries the
+residual modules isometrically to one another, since its
+polarization multiplier reduces to one. Both residual forms are
+the same scalar multiple of intersection by the determinant
+comparison above. In two Weyl markings this isometry belongs to
+$W(E_6)\times\{\pm1\}$. Indeed the five-dimensional orthogonal
+group has order $2\cdot3^4(3^2-1)(3^4-1)=103680$, twice
+the Weyl group order, and $-1$ is absent from the Weyl action.
+Thus there is no negative sign in the Galois descent of the
+identification. Otherwise the Galois actions of some element,
+both in the Weyl group, would be conjugate up to $-1$ by an
+element normalizing that group. Consequently the line field
+of $X'$ over $E_0$ is still $E_0(\zeta_9)$. After changing a
+marking the isogeny identifies the mark classes up to sign
+by Lemma~\ref{fano:residual}. It does the same on every common
+scalar twist since it commutes with the deck.
+
+For sufficiency, a point of $X'$ over $E_0$ supplies a point
+of its Fano Albanese torsor on some scalar twist after at most a
+quadratic extension. Use the tangent construction of
+Section~\ref{basejoint:section}. For a rational point on a geometric line
+one can take the rational line itself if it is unique, and if
+there are two lines take a field of degree at most two defining
+one of them. An Eckardt point with three conjugate lines also
+allows a general rational tangent direction, since the quadratic
+term on the tangent plane vanishes. Otherwise a zero of the
+binary quadratic term over degree at most two gives the required
+direction. Transport the Kummer assertion across the isogeny
+using its inverse up to a prime-to-three multiplier and apply
+Lemma~\ref{fano:point}. Descend solubility to $\Q$ by the
+prime-to-three theorem. The reverse implication is identical.
+
+It remains to see the Eckardt points. The three vectors
+\[
+                       q_j=(w_2-\zeta^j w_3)/\lambda
+                           \qquad(0\le j\le2)
+\]
+belong to the displayed lattice and have norm two. Each
+$1-q_jq_j^\dagger$ is a polarized automorphism commuting with
+the deck. Its projective action on the branch hyperplane is a
+reflection with isolated eigenpoint the tangent direction of
+$q_j$. A smooth invariant cubic has equation
+$x^2 L+G=0$ in coordinates with this eigenpoint on the $x$-axis.
+Indeed an anti-invariant cubic would have a linear factor.
+The point is on the surface and its tangent section consists
+of three distinct geometric lines, since a repeated generator
+would force a singularity by varying $x$ on it. The three
+points are distinct and collinear in the projective line of
+the second and third elliptic directions. They are permuted
+transitively by the nontrivial quotient character on those
+axes.
+\end{proof}
+
+
+\subsection{A norm equation for the exchanged triple}
+
+\begin{corollary}\label{scalarell:equation}
+Under the hypotheses of Proposition~\ref{scalarell:hecke},
+unless a point has already been obtained, the replacement problem
+over $E_0$ has the following form. Put $L=E_0(\zeta_9)$.
+There are $a,t\in E_0^\times$, an element $r\in L$ with
+$r^3=a$ and $L=E_0(r)$, and three distinct $c_i\in E_0$ such
+that the surface has equation
+\begin{equation}\label{scalarell:binary}
+       \Nm_{L/E_0}\big(x+r y+z/r\big)
+                  =t\prod_{i=1}^3(w-c_i z).
+\end{equation}
+Moreover, writing $P(T)=\prod(T-c_i)$ and $d_i=P'(c_i)$,
+the polynomial
+\begin{equation}\label{scalarell:cubic}
+                      P(T)- a t\,d_1d_2d_3/27
+\end{equation}
+is irreducible with splitting field $L$.
+\end{corollary}
+
+\begin{proof}
+The products of the reflections in
+Proposition~\ref{scalarell:hecke} generate an order-three
+transformation diagonal on the elliptic axes, with inverse
+primitive cube roots on the second and third and identity on
+the complement. These eigenspaces are defined over $E_0$.
+In suitable coordinates the equation is therefore
+\[
+                   x^3+a y^3-3xy\,\ell(z,w)+f(z,w)=0 .
+\]
+Indeed the equation is invariant under each projective
+reflection with its specified linear lift. Both pure cube
+coefficients are nonzero by smoothness at the two eigenpoints.
+The three Eckardt points on $z=w=0$ show that $a$ generates
+the indicated Kummer extension. Put $Y=r y$, $Z_0=\ell/r$.
+Factoring $x^3+Y^3+Z_0^3-3xYZ_0$ gives the three planes
+\[
+           U_j=x+\zeta^jY+\zeta^{-j} Z_0\quad (j\in\F_3)
+\]
+on the left of the equation $\prod U_j=\ell^3/a-f$.
+Each contains one of the three Eckardt points, and the three
+binary roots on the right give the three lines through it.
+In particular the roots are distinct.
+
+Here is why these binary roots are rational over $E_0$.
+Use the marking from Proposition~\ref{scalarell:hecke}.
+The axes of the three $q_j$ on reduction are
+$\langle e_1+e_2+bz\rangle$, $b\in\F_3$, by the divided
+differences computation. In this paragraph $z$ in a lattice
+vector denotes the element of $M$. The action on the lines of
+the corresponding projective reflection is the negative of
+the orthogonal reflection in this axis. Indeed the action
+on the polarized Albanese differs from the indicated
+$1-q_jq_j^\dagger$ by at most a sign. For $b=0$ the negative
+reflection belongs to the Weyl group. In the Eisenstein coordinates
+of Lemma~\ref{definitepair:model} it is induced by
+\[
+               (x_1,x_2,x_3)\longmapsto
+                       (\ol{x_2},\ol{x_1},-x_3),
+\]
+which preserves the lattice and sends $\ell_{12}(0,0)$ to
+itself. It sends $\ell_{12}(a',b')$ to
+$\ell_{12}(-b',-a')$. The other two negative reflections are
+conjugate by $r_u$. The opposite sign in each case is impossible
+since $-1$ is outside the Weyl group.
+
+Thus each involution fixes a triple of the nine lines labelled
+$\ell_{12}$. Its fixed lines are exactly the lines through its
+Eckardt point. In fact any other fixed line would lie in its
+fixed plane, whose cubic section is smooth by the equation
+$x^2 L+G=0$ in reflection coordinates and smoothness of the
+surface. The three triples are disjoint. On these nine lines
+the product of two distinct reflections acts by simultaneous
+nonzero translation of the two indices, by the preceding
+formulas. This generates exactly the Galois permutations of
+the nine lines over $E_0$. The product preserves each value
+of the binary ratio $z:w$, since it acts only on $x,y$.
+Consequently each binary root is rational.
+
+If $\ell$ vanishes identically or vanishes at one of these
+roots, take $x=y=0$ there. Otherwise use $\ell$ as the new
+coordinate $z$ and write the binary form as on the right of
+\eqref{scalarell:binary}. We calculate the other eighteen lines
+directly. The three forms $U_j$ are independent. Any line
+outside the nine projects isomorphically onto the binary
+coordinate line, since a line meeting $z=w=0$ would pass
+through an Eckardt point already accounted for. Restricting
+the product equation to it gives a permutation $j(i)$ of the
+three indices and scalars $\delta_i$ with
+\[
+         U_{j(i)}=\delta_i(w-c_i z),\qquad \prod_i\delta_i=t.
+\]
+The relation $\sum_j\zeta^j U_j=3z/r$ gives
+\[
+         \delta_i=\frac{3}{r}\,\zeta^{-j(i)}
+                                \frac{s-c_i}{d_i}
+\]
+for one common parameter $s$. Indeed
+$\sum 1/d_i=\sum c_i/d_i=0$ and $\sum c_i^2/d_i=1$,
+by interpolation. The product gives~\eqref{scalarell:cubic}.
+Conversely each solution and matching determines exactly
+one line, since the remaining two Fourier combinations determine
+$x,y$. The count of eighteen implies three distinct roots.
+
+A generator of $\Gal(L/E_0)$ shifts the three $U_j$ together
+and acts on the matchings in precisely the same way as the
+corresponding power of the product of reflections. Their
+quotient therefore fixes the matching, and the product of
+reflections alone leaves $s$ unchanged by the displayed
+formula. On the original line labels that quotient is
+$r_{(0,0,\pm1)}$. To see this, the product on $M$ is
+$r_{(b,b,0)}$ for some $b=\pm1$ by direct multiplication of
+the two negative reflections. It agrees on the nine grid
+lines with $r_{(b,b,b)}$. The quotient fixes no line outside
+the grid by~\eqref{definitepair:labels}. Thus no root $s$ is
+fixed. All roots belong to $L$ since the lines are defined
+there, proving the claim.
+\end{proof}

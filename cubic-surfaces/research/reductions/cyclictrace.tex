@@ -1,0 +1,637 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\section{Elliptic switches and cyclic permutations of the frame}
+\label{sec:cyclictrace}
+
+We use the data of Proposition~\ref{cyclicbridge:target}.
+In the first part of this section the permutation of the frame
+need not be cyclic. We give the details of moving the first
+Cassels--Tate pairing, including its comparison with the
+\emph{initial} twist. We then treat a transitive cyclic permutation
+with at least two independent rotations. The auxiliary variables
+here, including $L$, are local to the argument for cyclic surfaces.
+
+\subsection{Local changes}
+
+The isogeny denoted by $\lambda$ on an abelian variety $U$ goes
+from $U$ to $U^\chi$ and its opposite goes from $U^\chi$ to $U$.
+Their composition is $-3$. The induced action on $U^\vee$ uses the
+inverse transpose of the deck transformation, so the adjoint of
+$\lambda$ is the negative of the opposite operator on the dual.
+Write
+\[
+ S(U)=\Sel_{\lambda:U\to U^\chi}(U),\qquad M_U=U[\lambda].
+\]
+We call this the primary group, and use $S(U^\chi)$ for the
+opposite group. We suppress the current common twist $t$ when
+there is no ambiguity. For the elliptic curves we identify
+$M_U$ with its one-dimensional character. Thus for the companion
+$E$ the primary character is $\epsilon$ and the opposite one is
+$\omega=\epsilon\chi$. A quadratic sign on a trace coordinate
+multiplies both of these characters by that sign. All characters
+and evaluations in this section are over $\F_3$.
+
+\begin{lemma}[Local changes]\label{cyclictrace:local}
+Let $U$ be such an elliptic curve over its field of definition
+$K_0$ (the ground field or an axis field).
+Write $\psi$ for its primary character. Suppose both $\psi$ and
+$\psi\chi$ are nontrivial. The Euler difference
+$\kappa(U)=\dim S(U)-\dim S(U^\chi)$ starts at zero if $\chi$
+splits locally at infinity, over $3$ and at all primes of bad
+reduction. At a new good prime away from $3$, ramify the twist
+with nonzero valuation modulo three. The changes are as follows.
+\[
+\begin{array}{cccll}
+ \chi&\psi&\Delta\kappa(U)&\text{primary}&\text{opposite}\\ \hline
+ -1&-1& 1 &\text{full}&0\\
+ -1& 1&-1 &0&\text{full}\\
+  1& 1& 0 &\text{transverse line}&\text{transverse line}\\
+  1&-1& 0 &0&0
+\end{array}
+\]
+In the third row take copies of $E$ over the same local field
+with relative rotations $\rho^{-m_i}$ on Frobenius and no other
+difference in action. The new slope on the $i$th copy in
+coordinates (inertia, Frobenius) is $s+u m_i$, with $s$ common
+and $u\ne0$ common. In the last row the entire local cohomology
+vanishes.
+\end{lemma}
+
+\begin{proof}
+The Kummer conditions on the opposite isogenies are exact
+annihilators by local Tate duality. For any choice of local
+subspaces $\mathcal L_v$ in $H^1(K_{0,v},\psi)$ that is
+unramified almost everywhere, the difference between the Selmer
+dimension and that for the orthogonal conditions equals
+\[
+   \sum_v(\dim\mathcal L_v-\dim H^0(K_{0,v},\psi))
+\]
+by the \href{https://www.asmith-math.org/CRMnotes.pdf#page=5}
+{Greenberg--Wiles formula}. The global invariant terms vanish
+by hypothesis. At a finite place with $\chi$ split locally the
+primary and opposite Kummer conditions identify, so each has half
+the dimension of the local cohomology. The local Euler formula
+gives a contribution zero away from $3$ and
+$[K_{0,v}:\Q_3]/2$ over $3$. The complex places contribute $-1$
+each. Good primes away from $3$ initially contribute zero by the
+unramified condition. This proves the initial assertion.
+
+After ramification the inertia invariants on the $3$-primary
+torsion are precisely the $\lambda$-kernel, by the scalar action
+of order three. The local Kummer calculation uses just rational
+$3$-primary torsion: the formal group is uniquely $3$-divisible
+and the remaining quotient is finite. Divide a rational target
+kernel point on the $\lambda^2$-torsion. Every nonzero such
+point gives a nonzero inertia value, as $\rho-1$ is an
+associate of $\lambda$. Thus the new primary condition has
+dimension one if $\psi\chi=1$ locally and zero otherwise, with
+zero unramified intersection. The old condition has dimension
+one if $\psi=1$ locally and zero otherwise. This gives the table
+by local duality. In the third row the first-order expansion of
+$\rho^{-m_i}$ on the same length-two module adds a nonzero
+constant times $m_i$ to the Frobenius coordinate of the
+generator, with the same nonzero inertia denominator in every
+coordinate, giving the slope assertion.
+\end{proof}
+
+We use three consequences. In either of the first two rows the
+shrinking group loses exactly the rank of the old unramified
+evaluations, and Euler comparison gives the growth on the other
+side. In the third row, if the evaluations of one old group
+surject onto the sum of the old local lines at all changing
+places, the opposite group can acquire no new classes.
+Indeed reciprocity against the old group forces zero inertia on
+that opposite side. In particular if the opposite group was zero
+it stays zero, the dimension of the first group stays fixed and
+its new classes surject onto the inertia coordinates by
+transversality and the dimension count. These statements apply to
+any finite simultaneous changes of the indicated kind.
+
+\paragraph{Ray conditions.}
+At each stage protect the initial places and all previously
+introduced primes. We may require any finite further places to
+be protected. Work with the maximal exponent-three quotient of
+a ray class field of the ground field of sufficiently high modulus
+there. If the product of the designated prime classes with their
+prescribed exponents is trivial in this quotient, taking a
+generator modulo ideal cubes gives a multiplier with precisely
+the designated valuations modulo three, a cube at the protected
+places. Indeed the correction by an ideal cube can be made prime
+to the modulus, and the ray congruences imply the local cube
+conditions. Away from the modulus and the designated primes the
+twist change is unramified; at these good places off $3$ the
+Kummer conditions remain unramified. Specifying a Frobenius
+element always means choosing a prime of the relevant finite
+Galois extension as well as its restriction, by Chebotarev.
+
+\subsection{A common change of the Cassels--Tate pairing}
+
+Let $U$ run through $E,\mathcal T,N$, their duals and
+the twists by $\chi$, or individual factors or Weil restrictions
+formed from the frame, defined over $k$, with the specified common twist. Put
+$M=M_U$. Identify $M_{U^\vee}$ with the ordinary linear dual
+$M^*$ by the isogeny Weil pairing of $M^\chi$ with
+$M_{U^\vee}$, using $\mu_3=\F_3(\chi)$.
+Write $\beta_U$ for this pairing with the two $\chi$'s removed.
+On a product of copies of $E$ with product polarization this is
+the dot product up to a common unit. Use the pairing
+\[
+ C_U:S(U)\times S(U^\vee)\longrightarrow\F_3
+\]
+induced by Cassels--Tate, using $\tfrac13\Z/\Z\simeq\F_3$.
+A simultaneous choice of sign for these pairings will not
+matter. In particular all the elliptic pairings, including those
+for Weil restrictions with product polarization, are alternating.
+
+Here the only additional quadratic signs allowed are those
+coming from the frame or $\chi$. Let $K_{\rm lin}$ split the frame, $\chi$ and the binary sign
+$\epsilon$, and write $H_{\rm lin}=G_{K_{\rm lin}}$. We use the
+field generated by just these data. On its Galois group over $k$
+there is a central element of order two acting by $-1$ on every
+$M,M^*$: take binary inversion alone. This uses the independence
+in Proposition~\ref{cyclicinit:marking}.
+
+\begin{lemma}[Simultaneous pairing changes]\label{cyclictrace:comparison}
+For finitely many pairs $x\in S(U),y\in S(U^\vee)$ a common
+additional twist can add any vector in the linear span of
+the following vectors, with one component per pair, for
+$h,h'\in H_{\rm lin}$:
+\begin{equation}\label{cyclictrace:antisym}
+       \beta_U(x(h),y(h'))-\beta_U(x(h'),y(h)).
+\end{equation}
+This uses one new prime with $\chi=1$, $\epsilon=-1$ and
+trivial action on the frame, keeping all the indicated primary
+and opposite Selmer groups unchanged.
+\end{lemma}
+
+\begin{proof}
+For each pair take a cochain $g_{xy}$ with
+\[
+                    dg_{xy}=\beta_U(x\cup y).
+\]
+Such a cochain exists: after adjoining $\zeta$ this follows
+from the opposite local Kummer conditions and the injection of
+the Brauer group into the sum of the local groups. Restriction
+has kernel killed by two. Here and below we may work through a
+common finite Galois quotient whose kernel over the linear data
+is a $3$-group, including the required ray quotient. In fact on
+the linear kernel the cocycles are additive, and on their common
+kernel the primitives are additive. Taking the cores of the
+resulting open subgroups preserves the $3$-group property.
+
+Lift binary inversion to an involution $\delta_0$ there and
+normalize all cocycles to vanish on it, changing primitives
+accordingly. The primitives then vanish on $\delta_0$ by
+their differential equation. To spell out the choice of
+quotient, one can first normalize on the quotient of the
+cocycles, then adjoin the primitives and again lift the chosen
+involution. Prescribe Frobenius to be $\delta_0$ times any product
+of commutators of elements of $H_{\rm lin}$. Its ray value is
+trivial. All the cocycles vanish literally at this Frobenius
+and locally at the new prime. The local cohomology of the
+kernels and their opposites is zero by unramifiedness,
+Frobenius $-1$ and $\chi=1$. Thus the Selmer groups are unchanged
+after twisting with valuation one modulo three.
+
+Here is the comparison for precision. Use the sequence
+\[
+       0\longrightarrow M^\chi\longrightarrow U^\chi[3]
+             \xrightarrow{\lambda^\chi}M\longrightarrow0
+\]
+and the cochain formula of
+\href{https://arxiv.org/pdf/2103.08530}
+{Morgan--Smith, Definition 3.2 and \S6.1}. For a cochain lift
+$f$ of $x$, a local Kummer cocycle lift $f_v$ and a global
+primitive $e$ of $(df)\cup y$, its local term is the invariant
+of $(f-f_v)\cup y-e$, with Weil pairings understood.
+We compare over $k(\zeta)$, which multiplies the result by two.
+For the Kummer cocycle $a$ of the new multiplier, the
+differential of the same lift changes by $u\,a\cup x$ with
+$u\in\F_3^\times$ common, because on this sequence the first
+increment of $\rho$ is a fixed unit times $\lambda$.
+Consequently the primitive can be changed by
+$-u\,a\cup g_{xy}$. At protected places $a$ is zero over the
+cyclotomic field. The two primes over the new prime contribute
+equally by conjugation, and there $x,y$ vanish, leaving just
+the invariant of $u\,a\cup g_{xy}$. All remaining terms are
+unramified in the comparison. For the latter assertion one
+can protect any further places needed for the cochain data
+before making the ray prescription. Alternatively, for $f$
+use a set-theoretic section of the finite module projection
+sending zero to zero, and observe that $dg_{xy}$ and $g_{xy}$
+are unramified away from a fixed finite set.
+
+By the local unramified character formula this gives the value
+of $g_{xy}$ on the prescribed Frobenius times a common unit.
+On a commutator the differential equation gives precisely
+\eqref{cyclictrace:antisym} up to sign, and these values add
+on products since the cocycles vanish on commutators. This
+proves the lemma.
+\end{proof}
+
+\begin{lemma}[The marked row]\label{cyclictrace:row}
+Write $F=N[\lambda]$ and $\theta=x_*$. Suppose that
+$\theta(H_{\rm lin})=F$. Start from the marked twist on
+which $\theta$ is Kummer. At any intervening ramified prime
+outside the protected initial set require $\theta$ locally
+trivial; keep all initial places locally unchanged.
+Then Lemma~\ref{cyclictrace:comparison} can make
+$C_N(\theta,-)$ identically zero. More precisely the annihilator
+of its possible increments consists of $y\in S(N^\vee)$
+of the form
+\[
+         y=P\theta,\qquad P:F\to F^*\text{ equivariant},
+              \qquad \beta_N(-,P-)\text{ symmetric}.
+\]
+Each such row entry is already zero.
+\end{lemma}
+
+\begin{proof}
+Vanishing in \eqref{cyclictrace:antisym} forces $y$ to
+vanish on $\ker(\theta|_{H_{\rm lin}})$ by surjectivity,
+and hence to factor there through an $\F_3$-linear map $P$
+on $F$. Conjugating gives equivariance, and the equation
+gives symmetry. The equality holds in global cohomology
+because the inflation group has a central involution acting
+by $-1$, so has vanishing first cohomology here. The converse
+is immediate.
+
+For $y=P\theta$ take this equality also on cocycles.
+The class belongs to the original dual Selmer group: at
+intervening ramified places it is locally trivial, and at all
+remaining places the local conditions agree. Compare directly
+with the initial parameter using the preceding formula, taking
+\[
+            g(s)=-\tfrac12\beta_N(\theta(s),P\theta(s)).
+\]
+This primitive has the required differential. At a changed
+ramified place write $\theta=dv$. Invariance and symmetry give
+$\beta_N(v,P\theta(s))=g(s)$. As local Kummer lifts use the
+old and new differentials of a common lift of $v$. Their
+difference is $u\,a\cup v$, so the change of the local lift
+term cancels the change of primitive. At a protected place the
+multiplier is locally a cube; elsewhere all data in the
+difference are unramified. Representatives of the marked
+cocycle and the section for its lift may be taken unramified
+outside the initial set. Thus the entry is zero as it was
+initially. Finite-dimensional duality and
+Lemma~\ref{cyclictrace:comparison} give the assertion.
+\end{proof}
+
+\begin{lemma}[Small groups]\label{cyclictrace:finite}
+Suppose $U$ is an elliptic curve or a Weil restriction with
+product principal polarization as above, and $S(U^\chi)=0$.
+If $\dim S(U)\le1$, both $3$-primary Tate--Shafarevich
+groups vanish. If $\dim S(U)\le3$ and $C_U$ is nonzero, the
+opposite $3$-primary group vanishes and $\lambda$ kills the
+primary one. In particular if $\Sha(\mathcal T^\chi)[3^\infty]=0$
+and $C_N(\theta,-)=0$, then $\theta$ is Kummer on $N$.
+\end{lemma}
+
+\begin{proof}
+All the $3$-primary groups used here are finite by the
+finiteness hypothesis and isogeny. The opposite operator on
+these groups is injective, so the primary one is surjective
+by duality. The primary kernel has even dimension since both
+orders are squares. Its dimension is bounded by $\dim S(U)$,
+and at least two if the pairing is nonzero. In both cases
+of the lemma the kernel therefore has nondegenerate restricted
+pairing. The image of the opposite operator is perpendicular
+to the kernel, so the primary operator is injective on that
+image. Thus multiplication by $-3$ is injective on the
+opposite group, as required.
+
+For the final implication,
+$\lambda:N^\vee\to (N^\vee)^\chi$ factors through
+$\mathcal T^\chi$, since in the dual lattices
+$\lambda\mathcal N^\vee\subset\OO^3$. Equivalently, dualize
+the factorization of $\lambda$ on $N^\chi$ by its inclusion
+in $\mathcal T^\chi$. Thus the primary Selmer group of
+$N^\vee$ maps onto its entire $3$-primary Tate--Shafarevich
+group. The vanishing row on $N$ suffices by perfect duality.
+\end{proof}
+
+\subsection{A simultaneous linear choice}
+
+\begin{lemma}\label{cyclictrace:linear}
+Let $Z^3=0$ on a finite-dimensional $\F_3$-space $D$.
+Suppose $B\subset\ker Z$ has dimension $n\ge4$ and each of
+at most two subspaces $V\subset D$ of dimension $3n$ satisfies
+\[
+              V\cap\ker Z=0,\qquad
+                 \dim(V\cap\ker Z^2)\le1 .
+\]
+
+There is a linear $f:D\to\F_3^n$ inducing an isomorphism on
+$B$ and such that
+\[
+               z\mapsto(f(z),f(Zz),f(Z^2z))
+\]
+is an isomorphism on each $V$.
+\end{lemma}
+
+\begin{proof}
+Fix an isomorphism on $B$ and extend uniformly at random. For
+one $V$ first expose $f$ on $\ker Z$. Since $Z^2V$ has
+dimension at least $3n-1$, the probability that $fZ^2$
+does not have rank $n$ on $V$ is at most
+$\tfrac12 3^{-2n+1}$. Indeed if
+$r=\dim(B\cap Z^2V)$, at most $(3^{n-r}-1)/2$ lines of
+nonzero functionals on the target can annihilate the image,
+each with probability $3^{r-\dim Z^2V}$. If
+$V\cap\ker Z^2=\langle z\rangle$ has dimension one, require
+also $f(Zz)\ne0$, at further cost at most $3^{-n}$.
+Next expose $f$ on $\ker Z^2$. On the $2n$-space
+$V'=\ker(fZ^2|_V)$ the image of $Z$ modulo $\ker Z$ has
+dimension at least $2n-1$, so $fZ|_{V'}$ has rank $n$
+except with probability at most $\tfrac12 3^{-n+1}$ by
+the same union bound. Its kernel now has dimension $n$
+and intersects $\ker Z^2$ trivially. On it the remaining
+map is a uniform square matrix, invertible with probability
+$\prod_{j=1}^n(1-3^{-j})\ge5/9$ by separating the first
+factor and using the sum bound on the rest.
+
+The product of the indicated success bounds is greater
+than $1/2$ already at $n=4$. Hence the two requirements can
+hold simultaneously.
+\end{proof}
+
+\subsection{The transitive cyclic case}
+
+\begin{proposition}\label{cyclictrace:theorem}
+Assume $a=1$ in \eqref{cyclicbridge:Daction}, and that the
+axes are transitively permuted. Over the field splitting their
+permutation and $\zeta$ suppose the rotations $(m_i)$ span
+a space of dimension at least two. With the initial marking
+of Proposition~\ref{cyclicinit:marking}, there is a common
+twist satisfying both conditions of
+Proposition~\ref{cyclicbridge:target}.
+\end{proposition}
+
+\begin{proof}
+Let $L/k$ be the cyclic cubic axis field and let $\tau$ be a
+generator. Its permutation module in three letters is a single
+Jordan block in characteristic three, so the rotations contain
+the augmentation plane
+$V_0=\{(v_i):\sum_i v_i=0\}$. This assertion is unchanged
+by passing from $(d_i)$ to $(m_i)$: the defining circulant
+is a unit in $\F_3[\tau]$ since its augmentation is one.
+
+Write $\mathcal T=\operatorname{Res}_{L/k} E_0$ and
+$F=N[\lambda]$. Use the following notation at the current
+parameter:
+\[
+   A=S(E/k),\quad A'=S(E^\chi/k),\qquad
+   G_0=S(E_0/L),\quad H_0=S(E_0^\chi/L).
+\]
+The primary characters over both fields are $\epsilon$ and
+the opposite ones $\omega$. Although the ambient cohomology
+over $L$ is acted on by $\tau$, the subspace $G_0$ need
+not be stable.
+
+The companion class $c$ lies in $A$ initially, since its
+image in $H^1(k,E)$ is the class of $C_1$. By
+Lemma~\ref{cyclicinit:filtration} the image of
+$\theta=x_*$ in the three coordinates over $L$ is
+$(\gamma_i)$, with successive differences $\res c$ up
+to orientation. In particular
+\[
+       D_0=\langle\gamma_0,\res c\rangle
+                  \subset H^1(L,\epsilon)
+\]
+is a two-space, and its fixed line is $\langle\res c\rangle$.
+Here $\gamma_0\in G_0$ initially. The functional
+$l_c(v)=v_1-v_0$ on $V_0$, applied to the projection of
+$\theta$, gives $c$ up to orientation over $k$ as well:
+restriction on $H^1(k,\epsilon)$ is injective because
+$\epsilon$ remains nontrivial over $L$. We use either
+orientation consistently.
+
+\paragraph{Evaluation freedom.}
+At a new prime split in $L$, choose the three places by
+conjugation under a lift of $\tau$ fixing both signs.
+On cohomology classes with active character (value $+1$ on
+the chosen Frobenius), evaluations have the form
+\begin{equation}\label{cyclictrace:eval}
+           z\longmapsto
+             \big(f(z),f(\tau z),f(\tau^2z)\big)
+\end{equation}
+up to reordering. On the primary side $f$ may be any
+functional on a prescribed finite space of classes and
+conjugates, required to vanish on $D_0$. On the opposite
+side $f$ is unrestricted. This includes the restrictions
+of classes from $k$. We may require simultaneously any
+permitted rotation vector when $\chi=1$, a trivial ray value,
+and literal vanishing of $\theta$ on that Frobenius.
+
+Indeed restrict over $L$ to the simultaneous kernel of the
+two signs. Independent scalar classes of a given type remain
+independent additive characters there by restriction of
+prime-to-three index. Their joint evaluation map therefore
+surjects. The types $\epsilon,\omega,\chi,1$ of primary,
+opposite, rotation and ray readings are distinct over $L$,
+so the four prescriptions are independent. For an inactive
+primary sign we can still set to zero the two values giving
+the plane projection of the particular cocycle $\theta$,
+using the same argument for the two independent translations
+on the sign kernel.
+
+To adjust the bottom coordinate use the shear in
+Lemma~\ref{cyclicinit:filtration}: a rotation adds a nonzero
+fixed multiple of the dot product with the plane reading to
+the bottom. The dot product is nonzero on the augmentation
+plane, for instance on $(0,1,-1)$ paired with itself.
+Commute a lift of this rotation with a translation of the
+specified plane reading on $H_{\rm lin}$. Both elements fix
+the two signs and $L$, and the translation has trivial
+linear action. Thus the commutator gives a nonzero bottom
+translation, leaving unchanged every ordinary scalar
+reading over $L$, the rotations and the ray value.
+This proves the asserted freedom.
+
+At primes inert in $L$ used below we need only prescribe the
+two signs, a ray value projecting to the chosen permutation,
+and zero on $\theta$. Include $L$ in the ray field. Start
+with any lift of signs and compatible ray value; they have
+coprime degrees. The full translation image on $H_{\rm lin}$
+adjusts $\theta$ arbitrarily without changing the ray value:
+commuting these translations with binary inversion multiplies
+them by $-2$ and kills the ray value. Inert primes can thus
+be used in pairs of inverse ray values or triples of the
+same value, with one multiplier for each pair or triple.
+
+\paragraph{Dimensions.}
+Throughout use ramified moves at new good primes with the
+above conditions, keeping $\theta$ locally zero there. In
+particular $c$ and every member of $D_0$ are locally zero
+there too. Hence $\theta$ remains Selmer, $c\in A$,
+$\gamma_0\in G_0$, and $h=\dim(G_0\cap D_0)$ does not
+change. It equals one or two: we do not require a special
+place excluding $\res c$.
+
+By Lemma~\ref{cyclictrace:local} the pair of Euler differences
+starts at $(0,0)$. Let $N_0$ and $P_0$ denote prime types with
+$\chi=-1$ and $\epsilon=-1,+1$, respectively, split in $L$;
+the two types give changes $(1,3)$ and $(-1,-3)$. Their
+inert versions give $(1,1)$ and $(-1,-1)$, respectively.
+For $h=2$ use one $N_0$ to reach $(1,3)$; for $h=1$
+use an inert triple of the first type and an inert pair of
+the second to reach $(1,1)$.
+
+Use $n$ further $N_0$ moves, first killing $A'$ and $H_0$
+by targeting a nonzero evaluation on any remaining class
+in either. They cannot increase. Continue to $n$ arbitrarily
+large. We now have
+\begin{equation}\label{cyclictrace:large}
+     \dim A=n+1,\qquad
+     \dim G_0=3n+2h-1,\qquad A'=H_0=0.
+\end{equation}
+
+In $H^1(L,\epsilon)/D_0$ put $B=\im(\res A)$, $V=\im G_0$
+and $Z=\tau-1$. Thus $Z^3=0$, $ZB=0$, $\dim B=n$,
+$\dim V=3n+h-1$. Also
+$\dim Z^2V\ge n-O(1)$: once the two opposite groups have
+vanished, the new classes in $G_0$ surject onto each triple
+of inertia readings by nesting and the dimension change.
+The joint map on these triples is surjective by induction.
+The operator $Z^2=1+\tau+\tau^2$ sums the three readings at
+each prime, and $D_0$ vanishes locally at all of them.
+
+\paragraph{Controlling the two kernels.}
+Use split primes $Q$ with $\chi=\epsilon=1$ and rotation
+vector $m=(0,1,-1)$. At each move choose an evaluation
+nonzero on $B$ and surjective onto the three scalar
+coordinates from $V$. This preserves
+\eqref{cyclictrace:large}. Write $r_j=\dim(V\cap\ker Z^j)$.
+A new class in $\ker Z$ has both inertia and Frobenius
+triples constant, so they vanish by the three distinct
+slopes of Lemma~\ref{cyclictrace:local}. In $\ker Z^2$ both
+triples have sum zero, which restricts the inertia to a
+space of dimension one, by the same slopes. Thus $r_1$
+decreases by at least the old evaluation rank on the first
+intersection, and $r_2$ by at least the old evaluation
+rank on the second minus one. Indeed, having zero inertia
+places a new class in the old space cut by the evaluations,
+and this argument passes to the quotient because $D_0$ is
+locally zero.
+
+While $r_1>0$ require the functional in
+\eqref{cyclictrace:eval} to detect a given nonzero vector
+of the first intersection and one of $B$. This succeeds
+for at least $4/9$ of functionals and prevents $r_2$ from
+increasing. Once $r_1=0$, while $r_2\ge2$ take independent
+$u,v$ in the second intersection. Then $Zu,Zv$ are
+independent and $u,v$ are independent modulo $\ker Z$.
+Require $f(Zu)\ne0$, nonvanishing on a chosen nonzero
+vector of $B$, and $(f(u),f(v))$ independent of
+$(f(Zu),f(Zv))$. At least $8/27$ of functionals work,
+giving rank at least two on the intersection. In every
+case the additional demand for surjectivity on $V$ costs
+at most $13\cdot3^{-\dim Z^2V}$ by testing the thirteen
+planes in the target of \eqref{cyclictrace:eval}.
+Indeed each nonzero linear combination of the translates
+has kernel contained in $\ker Z^2$. This cost stays small
+for $n$ large since $r_2$ never increases. We have obtained
+\begin{equation}\label{cyclictrace:short}
+                   r_1=0,\qquad r_2\le1 .
+\end{equation}
+
+\paragraph{The extra line when $h=2$.}
+Only in this case, make one more such move at a prime $q$,
+detecting the remaining line in the second intersection if
+present. This retains \eqref{cyclictrace:short}. The new $V$
+surjects onto the three inertia readings at $q$ by the local
+comparison. Choose $v\in V$ with nonzero sum of the inertia
+readings and
+\[
+                 Z^2v\notin B+Z(V\cap\ker Z^2).
+\]
+
+These exclude two proper subspaces since $\dim Z^2 V\ge3n$.
+Put $P=\langle v,Zv,Z^2v\rangle$ in the ambient quotient.
+Then $B\cap P=0$ by the fixed line of $P$, and
+$V\cap P=\langle v\rangle$. Indeed if $aZv+bZ^2v\in V$,
+applying $Z$ gives $aZ^2v\in Z(V\cap\ker Z^2)$, so
+$a=0$, and then $b=0$ by \eqref{cyclictrace:short}.
+
+Modulo $P$ the images of $B,V$ have dimensions $n,3n$ and
+the bounds \eqref{cyclictrace:short} persist. In fact for
+$x\in V$, $Z^2x\in P$ implies
+$x\in\langle v\rangle+(V\cap\ker Z^2)$. If also $Zx\in P$,
+the second summand has $Z$-image a multiple of $Z^2v$,
+necessarily zero by the choice of $v$, and hence vanishes.
+
+\paragraph{The final cut.}
+Use $P=0$ if $h=1$. In either case
+Lemma~\ref{cyclictrace:linear} now applies in the quotient
+by $P$, restricting the ambient space to the finite span of
+the indicated spaces and their translates. Lift its $n$
+functionals, vanishing on $P$ and $D_0$, for $n$ primes
+$P_0$ in one twist. Since $1,Z,Z^2$ and $1,\tau,\tau^2$
+are related by an invertible change of basis, the evaluations
+cut the groups exactly to
+\[
+ A=\langle c\rangle,\qquad A'=H_0=0,\qquad
+ G_0=
+ \begin{cases}
+      \langle\gamma_0\rangle & h=1,\\
+      D_0+\langle\alpha\rangle & h=2,
+ \end{cases}
+\]
+
+where in the second case $\alpha$ is any lift of $v$ in the
+preceding $G_0$. Here the Euler differences give the stated
+vanishing of both opposite groups. In particular
+$\cor_{L/k}\alpha$ has nonzero inertia at $q$, since $q$
+splits in $L$ and this reading is the sum of the three
+inertia values there.
+
+\paragraph{An independent alternating value.}
+Identify $G_0$ with $S(\mathcal T)$ by Shapiro, using the
+product polarization on $\mathcal T$. By
+Lemma~\ref{cyclictrace:row} we can make $C_N(\theta,-)=0$.
+For $h=2$ we claim we can impose simultaneously
+\[
+                C_{\mathcal T}(\res c,\alpha)\ne0 .
+\]
+Indeed $\res c$ is the diagonal reading of $c$. If the
+extra increment were dependent on the row increments, we
+would have
+\begin{equation}\label{cyclictrace:relation}
+             y+l_c\,\cor_{L/k}\alpha=P_1\theta
+                         \quad\text{in }H^1(k,F^*)
+\end{equation}
+for a primary class $y$ of $N^\vee$ and an equivariant
+linear map $P_1:F\to F^*$, absorbing common nonzero factors
+in the relation. To see this, apply
+\eqref{cyclictrace:antisym}. Contraction against the
+diagonal first reading uses the sum of the three coordinates
+of the second reading, precisely corestriction. Thus vanishing
+of the combined increments gives the factorization by the
+argument of Lemma~\ref{cyclictrace:row}. Here $l_c$ as a
+functional on $F$ means its pullback from the plane, with
+the coefficient character $\epsilon$ understood.
+
+At $q$ the right side of \eqref{cyclictrace:relation}
+vanishes, but $l_c\,\cor\alpha$ is not Kummer on $N^\vee$.
+Indeed the map $\mathcal T\to N^\vee$ dual to $\iota$ has
+kernel the diagonal first kernel. On first kernels its image
+is the dual of $V_0$ represented by triples modulo constants.
+A local triple whose image is Kummer must differ by a diagonal
+local class from a Kummer on $\mathcal T$, by exactness in
+Weil--Ch\^atelet cohomology. Modulo constants $l_c=(-1,1,0)$
+is a nonzero multiple of the rotation vector $m=(0,1,-1)$.
+The inertia and Frobenius triples in question therefore have
+the form $a m,b m$ up to constants, with $a\ne0$. The slopes
+on $\mathcal T$ are $s+u m_i$. The discrepancy of the
+Frobenius triple from these slopes applied to the inertia
+triple, modulo $\langle\mathbf1,m\rangle$, is $-ua\,m^2$
+with the square taken componentwise. This is nonzero because
+the entries of $m$ are distinct. The contradiction proves
+the claim.
+
+Apply Lemma~\ref{cyclictrace:finite} first to $E$, giving
+$C_t(k)\ne\varnothing$, then to $\mathcal T$, giving
+$\Sha(\mathcal T^\chi)[3^\infty]=0$. Its last assertion
+gives the desired Kummer property of $\theta$ on $N_t$.
+This proves the proposition.
+\end{proof}

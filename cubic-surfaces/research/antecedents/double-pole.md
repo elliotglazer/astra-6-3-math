@@ -1,0 +1,11 @@
+> **Edited working note.** Historical research. See the [provenance](../ORIGINS.tsv), [reading guide](../../RESEARCH.md) and [current proof](../../manuscript/cubic-surfaces.pdf).
+
+# A uniform word giving only the double pole
+
+29 December 2026. Check on decision_without_points' proposal. As in decision-product §§28–31 work on the cyclotomic kernel with α and θ₀ independent. Assume a∈ker ρ with α(a)=ϖ primitive of order n=3^r, θ₀(a)=0 and F∈ker ρ with α(F)=1, θ₀(F)=1. Use multiplicative α. Assume determinant-one congruence matrices of depth two lift in the joint kernel. Put H:v↦v₀ h(v,v₀) for v₀ the first vector of an integral hyperbolic pair, h linear on the left. Thus H²=0. Write q,C for the signed cocycle and cup primitive in §30.1, with scalar u on F. Gauge q(a)=0 at cost ≤1 digit of λ.
+
+Take d₀,b₀ in the joint character kernel lifting Δ=(4,4⁻¹,1) on that pair and its complement, and B=1+λ³H. Write d′=d₀^{3^k}, with k=5. For U(z)=Σ_{0≤i<3^k}z^i, we have q(d′)=U(Δ)q(d₀). The remainder polynomial modulo (z−4)(z−4⁻¹)(z−1) has all coefficients divisible by three. Indeed the three evaluations are divisible by 3^k, and each Lagrange denominator has 3-valuation two. Therefore −U(Δ)/(ϖ−1) acts by an integral polynomial in Δ and ϖ. Likewise for b′=b₀³ we have 1+B+B²=3B.
+
+The words [a,d₀],[a,b₀] have trivial character and matrix, and readings (ϖ−1)q(d₀),(ϖ−1)q(b₀). Conjugations by d₀ or b₀ and a realize the matrix polynomials above, with multiplication and powers realizing integral sums to any fixed precision. Apply these translations on the left of d′ and b′ to obtain d,b with q(d)=q(b)=0 simultaneously for all frequencies. The commutator [d,b] has matrix 1+3λ³(4^{2·3^k}−1)H. Its q and C are zero by the group law. A 3-adic integer power gives h_* of matrix 1+λ^M H for any sufficiently large odd M with q=C=0. All its ray readings vanish by the commutator.
+
+For A_ω=a^i F with ϖ^i=ω, use the references A_ωh_* and A_ω with weights +1,−1. Their q and C values agree, and q(A_ω)=ω q(F). The inverse in §30.1 with z=ωu is 1/(z−1)−λ^M z H/(z−1)². Thus the height difference is exactly λ^M z e(H q(F),q(F))/(z−1)². Summing over ω multiplies the common coefficient by n² u^n/(u^n−1)², by the logarithmic derivative identity. At signed frequencies of order exceeding n this gains 4r−2 digits. This does not bound the resonant local terms at levels ≤r.

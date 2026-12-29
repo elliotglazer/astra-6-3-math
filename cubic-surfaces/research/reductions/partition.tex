@@ -1,0 +1,143 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\section{Locating the remaining surfaces}\label{sec:partition}
+
+In this section $X$ is defined over $\Q$, with
+$X(\A_\Q)^{\Br X}\ne\varnothing$. We assume finiteness of the
+three-primary Tate--Shafarevich groups over number fields used
+in the preceding sections, and the auxiliary elliptic finiteness
+in Theorem~\ref{cmparity:main} when invoking it. We distinguish
+two decompositions. One is intrinsic to the complex fivefold and
+descends to $\Q$. The other depends on the arithmetic group we
+retain. In particular a geometric splitting of the definite part
+does not license an application of separate odd parities.
+
+\subsection{The intrinsic decomposition}
+Set $E=\Q(\zeta)$, $F=\Q_3(\zeta)$, and write $J=J_1$. The
+action of $\sigma^2$ has multiplicities four and one on the
+geometric tangent space at zero, by Section~\ref{sec:prymparity}.
+Write $D_-$ for the one-dimensional eigenspace.
+
+\begin{lemma}\label{partition:minority}
+There is a unique smallest geometric abelian subvariety $W$ of
+$J$ stable under the deck action whose tangent space contains
+$D_-$. It and its connected polarized complement $C$ are defined
+over $\Q$. We have
+\[
+       J\sim W\times C,\qquad m=\dim W,\qquad \dim C=5-m.
+\]
+Every geometric deck-linear map between these two factors
+in either direction is zero. The geometric algebra
+$D=\End^0_{\ol\Q,E}(W)$ is a field containing $E$. With the
+embedding of $D$ obtained by taking derivatives on $D_-$, one has
+\[
+       [D:E]\mid m,\qquad
+       \End^0_{K,E}(W)=D\cap K
+          \quad\text{for every number field }K\supset E .
+\]
+Consequently, if $\gcd([K:E],m)=1$, the $F$-algebra generated
+by $G_K$ on $V_3W$ is $\End_F(V_3W)$.
+\end{lemma}
+
+\begin{proof}
+The identity component of the intersection of two candidates
+again has the required tangent condition in characteristic zero.
+Choose one of least dimension. This proves existence and uniqueness.
+The minority line is defined over $\Q$ as a subspace, since Galois
+conjugation permutes the two nontrivial deck elements and preserves
+the multiplicities. Thus $W$ descends, as does its polarized
+complement. Any proper nonzero deck-stable subvariety of $W$
+would, together with its connected polarized complement in $W$,
+give two smaller factors, one containing the minority line on
+tangents. The complement is stable because the deck
+automorphisms preserve the polarization. This proves simplicity
+among deck-stable abelian subvarieties. Every nonzero deck-linear
+geometric endomorphism of $W$ is therefore an isogeny. A map from
+$C$ to $W$ cannot be surjective on tangent spaces, and one from
+$W$ to $C$ kills $D_-$, proving both vanishing assertions.
+
+The derivative on the minority line now embeds $D$ in $\ol\Q$,
+and its image on the deck algebra is $E$. This embedding is
+Galois equivariant, since the line descends and a change of
+basis of a line has no effect on scalars. Taking invariants
+gives the intersection formula. Rational homology has dimension
+$m$ over $E$ and is a vector space over $D$, giving the
+divisibility. Finally use the
+\href{https://www.jmilne.org/math/CourseNotes/AV.pdf}{Tate isogeny
+theorem over number fields} and the double-centralizer argument
+at the beginning of this draft. The common sign and any cubic
+scalar twist leave the $F$-algebra unchanged.
+\end{proof}
+
+
+\begin{proposition}\label{partition:four}
+Subject to the arithmetic arguments in this draft, if $m\ge4$,
+then $X(\Q)$ is nonempty.
+\end{proposition}
+
+\begin{proof}
+For $m=5$ apply Theorem~\ref{master:main} directly over $\Q$,
+using Lemma~\ref{partition:minority} with $K=E$. For $m=4$
+the complement is a majority elliptic curve over $\Q$.
+The same lemma shows that the rational algebra over $E$ on
+the fivefold is
+\[
+                     \End_F(V_3W)\times F .
+\]
+Indeed the two constituents are simple and inequivalent, so the
+image algebra projects independently to both simple quotients.
+Choose stable self-dual lattices by
+Lemma~\ref{properprecision:choices}. To keep the same algebra
+after changing the ground field, fix finitely many Galois
+elements giving an $F$-basis of the image algebra.
+Their actions modulo a sufficiently high power of three on the
+original lattice already certify linear independence by a
+nonzero minor. Include the corresponding finite quotient in the
+disjointness condition of Theorem~\ref{prymparity:main}.
+
+Apply that theorem with both ranks odd. This gives the two
+odd dimension conditions in Theorem~\ref{properprecision:main}.
+For the use of ranks here one can take the isogenous varieties
+on the separate self-dual lattices. Indeed the orthogonal
+decomposition comes from actual polarized abelian factors,
+and the procedure in Section~\ref{properprecision:lattices}
+is their product up to an isomorphism of the lattices at three.
+On each factor the sum of the two first-isogeny Selmer dimensions
+after removing torsion Kummers has the parity of its rank,
+as explained in Section~\ref{sec:prymparity}. The arithmetic
+constructions now give a twist on which $\eta$ is Kummer.
+Lemmas~\ref{fano:residual} and~\ref{fano:point} give a point,
+which descends in the sense of solubility through the extension
+of degree prime to three.
+\end{proof}
+
+\begin{proposition}\label{partition:three}
+Suppose $m=3$. Use the preliminary fields of
+Lemma~\ref{definitepair:fieldlemma}, including the finite
+action on the homogeneous complement. If the two positive
+characters on $U$ are distinct and one can choose the negative
+normalizer preserving both axes, then the preceding arguments
+give $X(\Q)\ne\varnothing$.
+\end{proposition}
+
+\begin{proof}
+The positive field has degree prime to three over $E$.
+The three-dimensional algebra is therefore full by
+Lemma~\ref{partition:minority}. Apply
+Proposition~\ref{definitepair:separate} and
+Corollary~\ref{properprecision:oddcase}. Orthogonality of the
+adelic point survives every field restriction used here
+by corestriction. Descend solubility to $\Q$ as before.
+\end{proof}
+
+The alternatives needing further attention when $m=3$ are
+therefore scalar repetition on $U$, and a pair exchanged by
+every available negative normalizer. There are arithmetic
+tests even in these two cases. For example, in the first one
+the only line groups left by
+Corollary~\ref{definitepair:fixed} and
+Corollary~\ref{axisquotient:scalar} are $A$ and $H_3$.
+An exchange with noncyclic original positive projective image
+is covered by Proposition~\ref{definitepair:separate}.
+These statements describe the scope of the deductions.
+They do not assert the existence of a surface realizing every
+entry of a finite group table.

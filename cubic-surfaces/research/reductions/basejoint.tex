@@ -1,0 +1,830 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\section{The first affine lift and the simultaneous quadratic conditions}
+\label{basejoint:section}
+
+In this section $k$ is the initial number field, $K$ will be a quadratic
+extension of $k$, and $G_F$ denotes the absolute group of a field $F$.
+Write $L_{\rm sp}/k$ for a finite Galois extension splitting the lines and
+$\mu_3$. We may include any prescribed finite Galois data in $L_{\rm sp}$.
+We use $\sigma=1+\lambda\bmod\lambda^2$ and the action
+$R_t(g)=\sigma^{\phi(g)}R(g)$ on $T=\chi T_3(J)$, with $\phi$ the
+cubic Kummer cocycle of $t$ in additive notation. In particular
+$T/\lambda T=M$, and $T/\lambda^2T$ with this action identifies with
+$J_t^\chi[3]$. The fixed line used for $\eta$ is denoted here by
+$L_0$. For a line $\ell$ write $w_\ell=\ell-L_0$ in $M$.
+We assume the cyclotomic sign is nontrivial for the assertion
+concerning parity.
+
+\begin{proposition}\label{basejoint:main}
+Suppose $X(\A_k)^{\Br X}\ne\varnothing$. There are a quadratic
+extension $K/k$ disjoint from $L_{\rm sp}$, a finite set $S$ of places of
+$K$ including infinity, the places over three, all ramification in
+$L_{\rm sp}K/K$ and all bad reduction of the initial pair, and the following
+construction. For any prescribed finite precision one can find
+$t\in K^\times$, a scalar cocycle for $t$ and a cocycle $X_2$ for
+$T/\lambda^2T$ on this twist reducing literally to $\eta$, with the
+following properties.
+\begin{enumerate}
+\item The places in $S$ and a finite additional set $Q_0$ are pointed.
+At the original prescribed places the local lifts come from
+tangent directions. At additional good places in $S$ they may be
+unramified lifts. Each $q\in Q_0$ has a local line and its lift
+comes from that line. The comparison at pointed places includes the
+choices of local frames.
+\item All further places of scalar ramification split completely in
+$L_{\rm sp}K/K$. At these places the untwisted action is trivial to the
+prescribed precision, the valuation of $t$ is $1$ modulo three,
+and $X_2$ has the form $(1-R_t)w$ with $w$ lifting a line centre
+$w_\ell$. There can be any fixed minimum number of these places for
+each $\ell$. Everywhere else off the pointed places the data are
+unramified.
+\item The cocycle gives a Selmer class. With the specified local lifts,
+$\mathcal I_2(\mathbb B)=0$ for every pure observable of
+Definition~\ref{master:pure} with $d\mathbb B$ of level at
+most two.
+\item If $\chi\ne1$, the sum of the two first Selmer dimensions
+modulo torsion Kummers can be required to be odd. The number of
+places used and the dimensions of the resulting first Selmer
+groups are bounded independently of the requested precision, for
+fixed minimum counts in (2).
+\end{enumerate}
+In choosing $K$ one can also preserve the original order generated
+over $\Z_3[\sigma]$ by the Tate image over the cyclotomic field,
+as well as the constraints on pure forms described below.
+\end{proposition}
+
+\subsection{Geometric local lifts and a first linear equation}
+
+A field point $y$ of the Albanese torsor of the Fano surface supplies
+lifts to all levels. In fact, for $j\ge1$ choose compatible divisions
+\[
+ \lambda^{j-1}b_j=a(L_0)-y,\qquad \lambda b_{j+1}=b_j .
+\]
+Here $b_j$ is a geometric point of $J_t^{\chi^{j-1}}$.
+Its coboundary is killed by $\lambda^j$, and viewed in
+$T/\lambda^j T$ with the twisted action it reduces to $\eta$ by
+multiplication by $\lambda^{j-1}$. Its image in the cohomology of
+the abelian variety is zero. A change of divisions adds a coboundary
+from $\lambda T$, and a change of the chosen cube root changes the
+scalar identification by a deck transformation. For $y=a(\ell)$,
+with $\ell$ defined over the field, the lift is
+$(1-R_t)\wt w_\ell$ for a lift $\wt w_\ell$ of $w_\ell$. At a
+good unramified place away from three any unramified cocycle to
+finite precision can be lifted unramified to every higher precision
+by lifting its value on Frobenius. Such lifts are locally Kummer by
+good reduction, the finite \'etale isogeny on the good models and
+Lang's theorem.
+
+On the open of $Q$ off the divisors $D_\ell$, a tangent direction
+gives the scalar $t=F(v)$ and the line spanned by $(P,0),(v,1)$
+on $Y_t$. Apply the preceding construction to its Albanese image.
+Changing the representative $v$ by a multiple of $P$ leaves these
+data unchanged. Rescaling $v$ multiplies $t$ by a cube, and the
+induced identification of the two threefolds takes the lines and
+the division data to one another. This gives the construction over
+$k(Q)$ and locally over this open using frames of the direction
+line. Finite levels of the cube root and division choices are
+\'etale there. More explicitly one may pull back any continuous
+finite cocycle invariant in cohomology under these changes. It is
+unramified on this open and evaluates at a point by the same rule,
+as seen on the henselian local ring with a chosen frame.
+
+At the generic point of $D_\ell$ the parameter in the local frame
+has order one by the local equation $tw^3=c$ of $p_t$ (use $c$
+as the varying scalar of the direction). Over the henselian
+valuation field the line $\ell$ itself is defined, by the constant
+finite \'etale scheme of lines. After adjoining the cube root of
+$c$ and going to the constant threefold, the moving line reduces to
+$\ell$. Indeed its second spanning vector now has last coordinate
+$c^{1/3}$. The difference of the two Albanese images lies in the
+kernel of reduction, where each division by $\lambda$ exists
+uniquely by Hensel's lemma in residue characteristic zero. By
+uniqueness these divisions are equivariant for the twisted actions.
+Consequently the local calculation of the lifted cocycle may use
+the constant line section $(1-R_c)\wt w_\ell$.
+
+We record how we use the adelic input. A Brauer class on $k(Q)$
+with zero residues at all prime divisors extends to the smooth
+proper $Q$ by purity, see
+\href{https://www.imo.universite-paris-saclay.fr/~jean-louis.colliot-thelene/BGgroup_book.pdf\#page=94}{Colliot-Th\'el\`ene--Skorobogatov,
+Theorem 3.7.2 and Corollary 3.7.3}.
+Its corestriction belongs to $\Br X$. Indeed each valuation over a
+prime divisor of $X$ has a centre on $Q$ by properness, so the
+residue formula for corestriction gives zero, and purity applies
+again. On the open where $q$ is finite \'etale, evaluation of this
+corestriction is the sum of the corestrictions on the fibre. Thus
+the sum of the invariants over both directions, counted over their
+own local fields, is zero on a Brauer--Manin family moved into
+this open. For a finite list of classes the moves at any specified
+places preserve all the evaluations by smoothness, density of the
+open in the local points and local constancy.
+
+\paragraph{Affine coordinates.}
+Put $V=\Lambda/3\Lambda=\F_3\oplus M$ using the projected
+$L_0$ as first basis vector, and put $D=V\chi$,
+$D^*=\Hom(D,\mu_3)=V^\vee$. In $V$ one has
+\[
+ g(s,m)=(s,\rho_gm+s\eta_g),\qquad r_\ell=(1,w_\ell),
+ \qquad g r_\ell=r_{g\ell}.
+\]
+Here $\rho$ acts on $M$. The $r_\ell$ span $V$ since line
+differences generate the root lattice. We use the same vectors
+in $D$ after the geometric identification $\mu_3=\F_3$.
+Choose a basis over $\OO=\Z_3[\sigma]$ to split the second layer,
+so $R_t$ acts by
+\[
+ (1+\lambda(f_g+\phi_g I))\rho_g
+\]
+with the semilinear action on $\lambda$ by $\chi$. The fixed
+$f$ refers to $t=1$. A pair $(\phi,X_2)$ with
+$X_2=\eta+\lambda\xi$ is equivalently a solution
+\begin{equation}\label{basejoint:equation}
+ B=(\phi,\phi\eta-\xi)\in C^1(D),\qquad
+ d B(g,h)=C(g,h):=(0,f_g\rho_g\eta_h).
+\end{equation}
+In $\phi\eta$ both entries are evaluated on the same group
+element. Indeed the cocycle equation gives
+$d\xi(g,h)=-(f_g+\phi_g I)\rho_g\eta_h$ in $M\chi$.
+The extra term from the action in $D$ cancels the cross term
+in the differential of the product. In particular $C$ is a
+cocycle, also directly by the first digit rule
+$f_{gh}=f_g+\chi_g\rho_g f_h\rho_g^{-1}$.
+Changes of divisions and of scalar identification act by
+$D$-coboundaries. On the stabilizer $H_\ell$ of a line the local
+line solution, using its constant-coordinate lift, is
+\begin{equation}\label{basejoint:line}
+  B_\ell+\phi r_\ell,\qquad B_\ell(g)=(0,f_g\rho_gw_\ell).
+\end{equation}
+This uses $w_\ell-\rho_gw_\ell=\eta_g$ there.
+
+\begin{lemma}\label{basejoint:absolute}
+Equation~\eqref{basejoint:equation} has a solution $B_0$ over $k$,
+without any local Kummer requirement.
+\end{lemma}
+\begin{proof}
+It has a solution locally at every place. Indeed choose a local
+point of $X$ in the indicated open and use a direction, then
+restriction and corestriction since the direction degree divides
+two. For the global obstruction use Poitou--Tate duality, in the
+form of
+\href{https://www.jmilne.org/math/Books/ADTnot.pdf\#page=73}{Milne,
+\emph{Arithmetic Duality Theorems}, I.4.10 and the formula after
+I.4.19}. Take a finite set of places containing infinity, the
+places over three and all ramification of the cochain data, using
+normalized continuous cochains throughout. It can be enlarged so
+every class of $D^*$ unramified off the set and locally zero on
+the set is everywhere locally zero. Indeed the strict kernel is
+finite, and adding places imposes further vanishing without adding
+ramification for such a class. One may eliminate each offending
+class by a single place.
+
+For each such strict cocycle $y$ choose $b$ with
+$d b=\langle C\cup y\rangle$ on the group unramified
+off this set, using $3$-cohomological dimension two. The
+obstruction against $y$ is, up to sign, the sum of invariants of
+\[
+                \langle B_v\cup y\rangle-b
+\]
+with $B_v$ any local solution. This does not depend on $B_v$
+since $y$ is locally trivial. Outside the set the invariant is
+zero, by using an unramified solution on the procyclic quotient.
+Replace $B_v$ by the geometric solution over $k(Q)$ in this
+formula. The resulting Brauer class is well defined, since a
+coboundary change adds a coboundary. Its only possible residues
+are at the $D_\ell$, where \eqref{basejoint:line} gives, up to
+sign, $y(-)(r_\ell)$ on $H_\ell$. This ordinary character of the
+field of the line vanishes locally everywhere and hence identically
+by Chebotarev. Corestricting and evaluating as above gives twice
+the obstruction, by restriction of $B_v$ to each direction field
+and independence of the local solution there. Thus the obstruction
+vanishes. Duality proves the lemma.
+\end{proof}
+
+Write $U=B-B_0$, now an ordinary $D$-cocycle. We first discuss two
+types of constraints on this variable, then choose the scalar and
+the cocycle jointly.
+
+\subsection{Tests at the lines and the finite set of pure forms}
+
+For a Galois equivariant alternating form
+$\Omega:D\times D\to\mu_3$ and $y\in Z^1(D^*)$ use the class
+\begin{equation}\label{basejoint:quad}
+ \tfrac12\Omega(U\cup U)+\langle U\cup y\rangle.
+\end{equation}
+On the geometric solution this gives a Brauer class unramified
+off the branch curves. Its residue character at $\ell$ in the
+order with the scalar in the first cup slot is
+\begin{equation}\label{basejoint:residue}
+       g\longmapsto \Omega(r_\ell,B_\ell(g)-B_0(g))
+                                      +y(g)(r_\ell),\quad g\in H_\ell .
+\end{equation}
+Here the first entry $r_\ell$ in the form is untwisted, removing
+the sign in the output. Formula~\eqref{basejoint:line} gives the
+result by alternation and anticommutativity, as the quadratic
+term on the scalar column alone is zero. We use one common sign
+for residue characters, so a scalar of valuation one at an
+otherwise unramified place reads its character on arithmetic
+Frobenius, up to this same sign.
+
+\paragraph{Precision of the pure conditions.}
+Recall that $\mathcal M=\Q_3/\Z_3(1)$, and an alternating form
+$\mathbb B:T\times T\to\mathcal M$ is required to be continuous,
+biadditive and invariant under simultaneous deck action. Its
+level is at most $j$ if it kills $\lambda^j T$ in either input.
+Write $\mathbb C=d\mathbb B$, independent of scalar twist.
+For fixed $j$ the group of forms with
+$\operatorname{level}(\mathbb C)\le j$ is finite modulo a divisible
+group giving zero pure values. Both the group and a finite set of
+representatives can be kept unchanged upon choosing $K$ disjoint
+from a suitable fixed finite extension.
+
+Indeed use the perfect alternating Tate pairing to write the forms
+as self-adjoint $\OO$-linear maps $T\to T[1/3]/T$. The
+$\OO$-linearity follows from deck invariance. A representative
+lifts on a free basis and can be made self-adjoint by averaging
+with its adjoint. Thus the parameter space is a rational vector
+space modulo a lattice. The constraints are integral rows on
+these parameters modulo $\Z_3$, formed by evaluating
+$(g\mathbb B-\mathbb B)(\lambda^j u,v)$ on a basis. Their
+$\Z_3$-span is finitely generated. Smith form gives the assertion
+on the group, with divisible part coming from the common
+\emph{rational} kernel. These are precisely the equivariant
+rational maps since $\lambda$ is rationally invertible.
+
+If the rational order over the cyclotomic field is full, these
+self-adjoint maps are scalars in $\Q_3$. More generally, multiply
+one by $3^a$ to give an integral map $P$. It is equivariant on
+each twist, also on $T_3(J_t^\chi)$. By the integral form of the
+\href{https://kskedlaya.org/weil-cohom/Weil-cohom-11.html}{Faltings
+isogeny theorem, Kedlaya, Corollary 9.4.3} it is in $\End_K(J_t^\chi)\otimes\Z_3$ over
+the field of the twist. Hence it preserves the local multiplication
+by $3^a$ Kummer condition. The pure functional has zero derivative
+cochain and its local term uses the Weil pairing on $J_t^\chi[3^a]$
+of two Kummer classes, one obtained by $P$. This follows by
+reducing the Tate pairing modulo $3^a$, using level $2a$.
+It is zero by local duality for the principally polarized variety.
+This argument also applies to unramified lifts and the line
+sections used here.
+
+To preserve the row span it suffices to retain the images of a
+finite set of generating elements to a precision at which the
+error in each row lies in three times the span. This is possible
+because the span has finite index in its saturation. Then apply
+Nakayama's lemma. One can do this for all $j$ at once by taking
+$j=0,1$, since $\lambda^2=-3$. Use the same argument for the
+$\OO$-span of the Tate images over the cyclotomic field, which is
+the generated order. Include the corresponding finite quotients
+in the disjointness requirement for $K$. In particular the
+construction below needs only finitely many test forms at $j=2$,
+fixed over $k$ before any target precision for the later argument
+is chosen. The same observation applies to $j=3$.
+
+\subsection{A cochain calculation for the pure conditions}
+
+Take a finite subgroup of forms representing the level-two
+constraints modulo their divisible part. Such a subgroup exists
+by the Smith decomposition, or by taking the subgroup generated
+by finitely many representatives of finite order. Choose an even $n\ge2$
+through which all its forms factor on $T$. Denote by
+$\mathcal X$ the pair consisting of the scalar and two-layer
+cocycle encoded by $B_0$. Neither local solubility of this pair
+in the prescribed Kummer groups nor a global higher lift is
+required.
+
+For each such $\mathbb B$ we use the cochains
+\[
+ F^\circ(W)_{012}=\tfrac12\mathbb B_0(W_{01},W_{12}),
+ \qquad
+ D^\circ(X_2)_{0123}
+             =\tfrac12\mathbb C_{01}(X_{12},X_{23})
+\]
+of Definition~\ref{master:pure}. Here the subscript $0$ on the
+form means transport to vertex zero, and all edges in a formula
+are transported as homogeneous cochains. On an actual $n$-layer
+lift, $d F^\circ(W)=D^\circ(X_2)$. The latter is already a
+$3$-cocycle on two-layer data by the cup rule and
+$d\mathbb C=0$.
+
+On $D\rtimes G_k$ take $U$ to be the tautological cocycle, the
+projection to the first coordinate, and let $X_2$ use $B_0+U$ in
+\eqref{basejoint:equation}. Thus its transports incorporate the
+changed scalar twist. The homogeneous cocycle
+\[
+           Z=D^\circ(X_2)-D^\circ(\mathcal X)
+\]
+is linear over $\F_3$ in the translation coordinates $r_i$ of its
+vertices $(r_i,g_i)$ and is unchanged by a common translation.
+Indeed the increment on edge $ij$ in the $D$ coordinate is
+$g_i^{-1}(r_j-r_i)$. A change in a transport or in an input of
+$\mathbb C$ costs one factor of $\lambda$, and the transported
+form $\mathbb C$ itself is unchanged by deck scalars.
+Two such factors kill the term since
+$\lambda^\dagger=-\lambda$ for the form and its level is at most
+two. In particular $Z$ takes values in $\mu_3$.
+
+Use the homogeneous prism $H$ from $(r,g)\mapsto(0,g)$ to the
+identity. In degree $a$ its value is the sum over $0\le i<a$
+with sign $(-1)^i$ of the cochain on the projected vertices
+through $i$, followed by the original vertices from $i$ onward.
+This gives $d HZ=Z$ on the vertex complex since $Z$ is
+zero on the projected vertices. For a cochain linear in the $r_i$
+let $\Sigma$ evaluate it on a common translation $r$, viewed as
+a functional of $r$. This operation commutes with the vertex
+differential. Thus
+\begin{equation}\label{basejoint:prism}
+ E=\Sigma HZ\in Z^2(k,D^*),\qquad
+ J^{\rm lin}_{012}=(HZ)_{012}-E_{012}(r_2),\qquad
+ Z=d J^{\rm lin}+E\cup U .
+\end{equation}
+Indeed $\Sigma Z=0$. The subtraction restores translation
+invariance, and the differential of the last-vertex term is
+$E_{012}(r_3-r_2)$. The formulas are $G_k$-equivariant. Both
+$E$ and $J^{\rm lin}$ are normalized and linear in the form. They vanish
+on restriction to the splitting kernel of the lines and sign,
+including arbitrary translations over that kernel. There both
+inputs to $\mathbb C$ are divisible by $\lambda$.
+
+Choose a normalized global primitive
+$d a_{\mathbb B}=D^\circ(\mathcal X)$ over $k$, possible
+by cohomological dimension. On actual local lifts set
+\begin{equation}\label{basejoint:gamma}
+ \Gamma(W)=F^\circ(W)-J^{\rm lin}(U)-a_{\mathbb B},\qquad
+                 d\Gamma=E\cup U .
+\end{equation}
+For global $U$, the pure value is the sum of local invariants of
+$\Gamma(W)-P$, with $d P=E\cup U$. In fact
+$J^{\rm lin}(U)+a_{\mathbb B}+P$ is then a primitive of
+$D^\circ(X_2)$. Primitives here and below are chosen unramified
+away from a finite set containing the input ramification and the
+places over three and infinity.
+
+\paragraph{Changes of frame.}
+These identities also hold on the group of triples
+\[
+ (g,i,w),\qquad g\in G_k,\quad i\in\F_3,\quad
+ w\in T/\lambda^nT,\quad w\bmod\lambda=\eta_g ,
+\]
+whose multiplication uses the action $\sigma^i R(g)$ on the
+translation and $\chi_g$ on the scalar coordinate. Indeed $w$ is
+the universal lift there. The map to $D\rtimes G_k$ given by
+\eqref{basejoint:equation} after subtraction of $B_0$ is a
+homomorphism. The frame group of all triples over $1\in G_k$ maps onto $D$.
+Concretely $(1,i,\lambda b)$ maps to $(i,-b\bmod\lambda)$.
+Conjugating a section by $s\mapsto h^{-1}sh$ with such a frame
+of image $r$ sends $U$ to $U+d r$. The change in
+$\Gamma$ is
+\begin{equation}\label{basejoint:frame}
+                E\cup r\pmod{\text{coboundaries}} .
+\end{equation}
+To see this, apply the prism between vertices $s(g)$ and
+$s(g)h$ to \eqref{basejoint:gamma}. Its projection to $G_k$
+is constant on every inserted edge, so only the insertion in the
+$U$ slot survives. The inserted edge reads $r$. All translations
+in the two-layer frame are therefore available, including the
+ones fixed by a local group, and higher changes with zero image
+in $D$ have no effect.
+
+\paragraph{Exact tests.}
+When $E=d e$ over the ground field, choose $e$ linearly
+in the exact $E$'s. Then
+\begin{equation}\label{basejoint:exact}
+                  \Gamma(W)-e\cup U
+\end{equation}
+is a two-cocycle on the triples. Its class is independent of
+frames, also directly by \eqref{basejoint:frame}. It gives a
+Brauer class on the open of $Q$ described above. We need the
+residue for sums of \eqref{basejoint:quad} and
+\eqref{basejoint:exact}, allowing arbitrary orders of the
+individual classes in the latter expression.
+
+For this purpose restrict the triples to the line section
+\[
+ (i,g)\longmapsto (g,i,(1-\sigma^i R(g))\wt w_\ell),
+                 \qquad (i,g)\in\mu_3\rtimes H_\ell .
+\]
+Modulo a class from $H_\ell$, the restriction of a class in
+$H^2(\mu_3\rtimes H_\ell,\mathcal M)$ is the cup of the scalar
+coordinate with an ordinary character of $H_\ell$ of exponent
+three. Indeed $H^2(\mu_3,\mathcal M)=0$ by divisibility, with
+trivial action of the normal subgroup. In the
+Hochschild--Serre sequence the edge map modulo inflation injects
+into $H^1(H_\ell,\Hom(\mu_3,\mathcal M))$. The latter coefficient
+has trivial action, and the cup just described realizes the
+characters, with the common cup sign. The character is unchanged
+if the centre lift is changed, since this conjugates the section
+by a frame. Our computation at $D_\ell$ proves that this is
+the residue character. The line curve has function field purely
+transcendental over the field of the line. At a good local line
+section where the fixed cochain data are unramified the same
+character on Frobenius gives the invariant for a scalar of
+valuation one, up to the same common sign as in
+\eqref{basejoint:residue}. The inflated class has zero invariant
+there. In particular all residues have exponent at most three,
+even for forms of higher level.
+
+\subsection{A quadratic field and the first finite support}
+
+Collect in a fixed finite normal extension $L_{\rm aux}/k$ all preceding
+finite data, including $L_{\rm sp}$, the fields for the order constraints,
+$B_0$, the untwisted Tate data to level $n$, and the chosen pure
+primitives. Include also the finite data of the line restrictions
+of their exact classes, with the inflated terms and cochains
+realizing the decomposition above. This is possible by continuity.
+Changes of the primitives $a_{\mathbb B}$ in an additive relation
+are global two-cocycles. We keep them as base classes, and include
+their finite data. Thus we need no additive section lifting
+higher-order cohomology classes to cochains.
+
+Consider for the moment sums of \eqref{basejoint:quad} and
+\eqref{basejoint:exact} over $k$ in which $y$ factors through
+$\Gal(L_{\rm aux}/k)$. Among these there are only finitely many
+residue-free classes. For these apply the corestriction argument
+above. Take a finite set $S_0$ of places of $k$ containing all
+ramification and bad places of the data, the places over three
+and infinity. Enlarge it so the indicated corestrictions are
+integral away from $S_0$, which is possible by spreading out on
+the proper variety. Enlarge it also for the global base classes
+in the additive relations. Move the given local points at $S_0$
+into the open with two distinct directions off the lines while
+preserving all these corestriction evaluations.
+
+Use weak approximation on square classes to choose $K/k$
+realizing the quadratic direction algebra at every place of
+$S_0$, split when the two directions are rational. Require
+ramification at a further odd prime unramified in $L_{\rm aux}$, to
+ensure disjointness. Over each place above $S_0$ use the geometric
+local data, taking both directions at a split place. Put
+$L=L_{\rm sp}K$ and $G=\Gal(L/K)$. Take $S$ above $S_0$ and include
+any further auxiliary good places needed to make the class group
+of the $S$-integers upstairs in $L$ trivial modulo three. Call
+the resulting local solutions $U_w$ with full lifts $W_w$.
+At additional good places use $U_w=0$ and unramified lifts.
+
+Over $K$ no new $E$ becomes exact, by restriction and
+corestriction in degree two with odd coefficients. Thus the pure
+exact terms are still defined over $k$. The choices of $\Omega$
+are the same by disjointness. For a sum with an arbitrary $y$
+over $K$, if all the residue characters vanish then $y$ factors
+through $\Gal(KL_{\rm aux}/K)$. Indeed on $G_{KL_{\rm aux}}$ each fixed term
+in \eqref{basejoint:residue} and each pure residue vanishes, so
+$y$ vanishes there on every spanning column $r_\ell$. The
+resulting cocycle descends via $\Gal(KL_{\rm aux}/K)=\Gal(L_{\rm aux}/k)$.
+Its residue equations hold downstairs as well, since on each
+line stabilizer all the characters factor through this quotient
+and the images of the stabilizers agree. The sum over $S$ of
+invariants for this combination therefore vanishes. Indeed at
+the originally chosen places it is the sum for the corestriction
+over $k$, and the additional good local terms are zero.
+
+Let $y$ now range through $Z^1(G_{K,S},D^*)$, where $G_{K,S}$
+permits ramification only on $S$. Include all $\Omega$ and
+all exact pure tests. This finite abelian group of parameters
+maps additively to the residue characters and to the sum of the
+local invariants at $S$. For the latter assertion the possible
+global base terms sum to zero by the choice of $S_0$ and global
+reciprocity. As just proved, the local sum factors through the
+image of the residue map. In particular that sum is killed by
+three. The image is an $\F_3$-space, and the evaluations of its
+characters on elements of the corresponding line stabilizers
+span its dual. Consequently the negative of the sum at $S$ is
+a linear combination of these evaluations.
+
+Realize the nonzero coefficients by distinct good primes $q$
+of $K$ off $S$. Prescribe the chosen Frobenius elements in a
+common finite normal quotient by Chebotarev, choosing a place
+above each prime. They fix the required line. Use the line
+solution at $q$ with local scalar valuation $1$ or $-1$, taking
+account of the common invariant sign. In forming the quotient
+one includes the fixed data and all the $y$'s. Denote the new
+set by $Q_0$, and also write $U_q,W_q$ for these local data.
+Thus all the tested invariant sums vanish on $S\cup Q_0$.
+The variant adding one further parity prime to $Q_0$ is justified
+at the end of the proof.
+
+\paragraph{First approximation.}
+Put $\Sigma=S\cup Q_0$. There is a cocycle
+$U^0\in Z^1(G_{K,\Sigma},D)$ with the prescribed local
+\emph{classes} on $S$ and the prescribed \emph{residues} on
+$Q_0$. Indeed in the Poitou--Tate localization sequence the
+annihilator of allowed changes at each $q\in Q_0$ is the
+unramified subgroup in the dual, since the allowed changes are
+unramified. Thus the global dual tests are precisely
+$H^1(G_{K,S},D^*)$, already included with $\Omega=0$ and no pure
+term. This applies also when $q$ has nontrivial line or
+cyclotomic Frobenius. At $q$ we have a literal unramified
+difference $U^0-U_q$, since coboundaries vanish on inertia.
+At $w\in S$ choose $r_w\in D$ with $U^0=U_w+d r_w$.
+
+\subsection{The equations that are not exact}
+
+For each form in the finite group of representatives take a
+primitive $P$ of $E\cup U^0$ on $G_{K,\Sigma}$. On $S$ use
+$\Gamma(W_w)+E\cup r_w$ as provisional local cochain. At
+$q\in Q_0$ use $\Gamma(W_q)+p_q$ where
+\[
+               d p_q=E\cup(U^0-U_q)
+\]
+on the unramified quotient. This is possible since that quotient
+is procyclic. Subtract $P$ at each place and sum the local
+invariants, obtaining a number $I^0_{\mathbb B}$.
+The indicated differences are cocycles by
+\eqref{basejoint:gamma}, and the sum is independent of primitive
+choices with these ramification conditions by reciprocity and
+the vanishing of unramified degree-two invariants.
+
+This is additive in the forms by the same reasoning. For
+$E=d e$ it is exactly the sum previously obtained for
+\eqref{basejoint:exact}, hence zero. Indeed take $P=e\cup U^0$
+and $p_q=e\cup(U^0-U_q)$, and use
+$d(e\cup r_w)=E\cup r_w-e\cup d r_w$.
+The provisional functional therefore factors through the image
+of the forms in $H^2(G_{K,S},D^*)$. In particular, exactness
+on this group implies absolute exactness and the primitives
+from $k$ apply.
+
+For a cocycle $T'$ in $Z^1(G_{K,S},D)$ locally of the form
+$d t_w$ at $S$, replace the chosen data by
+\[
+        U^0+T',\qquad (r_w+t_w)_{w\in S}.
+\]
+The change in $I^0_{\mathbb B}$ is
+\begin{equation}\label{basejoint:compact}
+ \sum_{w\in S}\cInv_w(E\cup t_w-P'),\qquad
+                  d P'=E\cup T'
+\end{equation}
+with $P'$ chosen on $G_{K,S}$. At $Q_0$ it serves also as the
+unramified correction. As $(T',t_w)$ varies these expressions
+give the full dual of $H^2(G_{K,S},D^*)$. To verify this first
+take $T'=0$ and vary the invariant $t_w$ independently. Local
+duality detects every class with nonzero localization. For a
+class vanishing at every $w\in S$, expression
+\eqref{basejoint:compact} is the strict-kernel pairing of
+Poitou--Tate with $[T']$, up to sign. This is the same formula
+as in Lemma~\ref{basejoint:absolute}, with the two cup slots
+interchanged by the cochain homotopy
+\[
+     d\big(E_{012}T'_{02}\big)=E\cup T'-T'\cup E .
+\]
+Locally its input is $E_{012}(t_2-t_0)$, precisely the
+difference of the two trivializations. Perfection of the
+strict-kernel pairing finishes the verification. The same
+calculation works with the Tate modification at the infinite
+places, which contribute zero at three.
+Choose one change so all $I^0_{\mathbb B}$ vanish, extending the
+negative functional from the image of the forms to the full
+finite vector space. Keep the notation $U^0,r_w$ for the
+corrected data.
+
+\subsection{Split primes realizing the missing local values}
+
+It remains to enforce the full classes at $Q_0$ while keeping
+these provisional values. We supply the scalar prime argument
+including the constraint on reciprocal symbols. Over $L$ write
+\[
+ \mathcal H=H^1(G_{L,\Sigma},\F_3),\qquad
+ \mathcal V=\bigoplus_{\nu\mid\Sigma}H^1(L_\nu,\F_3).
+\]
+Use the fixed identification with $\mu_3$ on this field and let
+$\Psi$ be the sum of local alternating Tate pairings. The map
+$\mathcal H\to\mathcal V$ is injective by the class group
+condition and class field theory, and its image is its own
+annihilator by Poitou--Tate. We use the normalization giving
+$u m'-m u'$ at a fresh place with coordinates Frobenius $u$ and
+tame inertia $m$, where the tame generator has Kummer value one
+for a uniformizer. Transport of scalar classes uses trivial
+coefficients, so $\Psi(gh,gh')=\chi(g)\Psi(h,h')$.
+
+For each $q\in Q_0$ fix a place $\nu$ of $L$ above it.
+Corestriction from the unramified cohomology at $\nu$ to that
+at $q$ is onto. In Frobenius coordinates it sends a vector of
+$D$ to its class modulo $\Frob_q-1$, as is seen by transfer
+on the cyclic list of cosets with exactly one crossing of the
+last coset. Here the upstairs Frobenius acts trivially on $D$.
+Use the spanning columns to write the required unramified
+deficits as
+\begin{equation}\label{basejoint:columns}
+    ([U_q-U^0])_{q\in Q_0}
+        =\sum_i \cor_{L/K}(h_i\otimes r_{\ell_i})
+                          \big|_{Q_0},
+\end{equation}
+with $h_i\in\mathcal V$ supported at a single such $\nu$ and
+unramified there. Include zero columns to give at least two
+occurrences of every label and any prescribed fixed minimum count.
+
+For each column introduce a distinct new prime $i$ split in
+$L/K$, with a distinguished place $\nu_i$. Require
+\[
+        x(\Frob_{\nu_i})=\Psi(h_i,x)\qquad (x\in\mathcal H).
+\]
+These requirements can be imposed with trivial untwisted Tate
+action to any fixed finite precision at least $n$, and with
+trivial Frobenius on $KL_{\rm aux}$. Indeed the functional on
+$\mathcal H$ is the reading on a power of inertia at the
+indicated place above $q$, or is zero. This element is trivial
+on the initial data, which are unramified at $q$. Apply
+Chebotarev in the normal compositum, choosing a place to
+specify the element itself.
+
+There is a unique scalar character $b_i$ upstairs unramified off
+$\Sigma$ and $\nu_i$, with residue one at $\nu_i$ and old
+localizations $h_i$. Indeed the local tuple with these
+specifications and arbitrary unramified part at $\nu_i$ pairs
+trivially with the relevant global dual tests. Those tests are
+unramified at $\nu_i$ and belong to $\mathcal H$, so this
+assertion is exactly the displayed Frobenius prescription.
+Poitou--Tate gives existence, and injectivity on the old tuple
+gives uniqueness. Set
+\begin{equation}\label{basejoint:finalU}
+            U=U^0+\sum_i\cor_{L/K}(b_i\otimes r_{\ell_i}) .
+\end{equation}
+We will choose actual cochain representatives by induction of
+modules below. This has the prescribed classes on $\Sigma$
+and residue $r_{\ell_i}$ at $i$. It is unramified elsewhere.
+At $i$ the remaining condition for the local line section is
+\begin{equation}\label{basejoint:defect}
+                  U(\Frob_i)=0\quad\text{in } V/\F_3 r_{\ell_i}.
+\end{equation}
+Indeed the original $B_0$ and $f$ vanish there, so
+\eqref{basejoint:line} applies. Changing a Frobenius lift changes
+the value only on the residue line.
+
+\paragraph{Freedom at distinct primes.}
+For $i\ne j$ and $g\in G$ consider the value of the transported
+character $g b_j$ on Frobenius at $\nu_i$. At a newly chosen $i$
+these values for all previous $j,g$ can be prescribed freely
+in addition to the requirements above. Over $L$ these characters
+are linearly independent modulo the old data, including the chosen
+higher precision, by their separate unit inertia readings at
+the places $g\nu_j$ where all the old data are unramified.
+Thus the joint specification is possible on the compositum.
+The reverse value, of $g^{-1}b_i$ at $\nu_j$, is $\chi(g)$
+times the first. In fact apply reciprocity to $b_i,g b_j$.
+Their old pairings vanish since the old columns are unramified,
+and the transported character has residue $\chi(g)$ at
+$g\nu_j$ in the normalized generators. In
+\eqref{basejoint:finalU} the transported column acts on $D$
+by $\chi(g)g$ with $g$ on the right acting on $V$. Hence the
+available changes in the two defects are the multiples of
+\begin{equation}\label{basejoint:edges}
+          \big(g r_{\ell_j},\,\chi(g)g^{-1}r_{\ell_i}\big).
+\end{equation}
+
+We justify that these changes can be used with \emph{fixed}
+single-prime terms. For each required position form a large
+pool of candidates, all of its prescribed type. Give each
+candidate the colour consisting of its contribution to its own
+defect, including $U^0$. The number of colours is bounded in
+terms of $V$. Between different pools prescribe the mutual
+symbols in advance, with one independently chosen vector of
+values for every pair of candidates in the forward order.
+Choose the primes successively as above. One can prescribe
+this array so that in any subpools of density at least the
+reciprocal of the colour bound, every specified pattern of
+mutual symbols occurs on a transversal.
+To see this, prescribe the vectors independently and uniformly.
+With pool size $N$ and $a\ge2$ fixed positions, a fixed list of
+subpools admits at least $cN^2$ transversals sharing no edge,
+by greedy selection. Each choice rules out at most
+$\binom a2 N^{a-2}$ of at least $c' N^a$ initial possibilities.
+Each selected transversal has fixed positive probability of a
+given pattern, independently. The probability of missing it is
+$\exp(-c''N^2)$ or smaller, enough for the union bound over at
+most $2^{aN}$ choices of subpools and finitely many patterns.
+Take a largest colour class in each pool. Only the selected
+primes will enter \eqref{basejoint:finalU}.
+
+\paragraph{The annihilator.}
+Suppose the functionals $d_i\in V^\vee$ kill their respective
+columns $r_{\ell_i}$ and annihilate every change
+\eqref{basejoint:edges}. At $g=1$ we get
+$d_i(r_{\ell_j})=-d_j(r_{\ell_i})$ for all $i,j$. Thus every
+relation on the columns holds on the functionals, by testing
+against the spanning columns. There is an alternating form
+$\Omega$ with $d_i=\Omega(r_{\ell_i},-)$. Using each label at
+least twice, the equations at arbitrary $g$ give
+\[
+             \Omega(x,g y)=\chi(g)\Omega(g^{-1}x,y)
+                         \qquad (x,y\in V).
+\]
+This is exactly equivariance on $D\times D$ with target
+$\mu_3$, and conversely all these forms give annihilators.
+
+For any one choice with the fixed single-prime terms, evaluation
+of this annihilator on the defects equals, up to the common
+sign, the sum at the new split primes of the invariants of
+$\tfrac12\Omega(U\cup U)$. This follows by the local cup
+formula with unit residue. The sum is zero by reciprocity for
+the global $U$, since the sum on $\Sigma$ was already made zero
+by \eqref{basejoint:quad} with $y=0$ and all other places are
+unramified. Hence a choice of the mutual symbols kills all
+the defects by linear algebra. This fixes the final primes and
+the cocycle class. The first coordinate of $B_0+U$ supplies
+$t$ by Kummer theory, and its second coordinate supplies $X_2$
+by \eqref{basejoint:equation}. At the new primes the action on
+the twist to the stipulated precision is scalar, and a lift
+of Frobenius may, if desired, be multiplied by inertia to give
+trivial scalar. Tame inertia of Kummer reading one acts by
+$\sigma$.
+
+\subsection{Verification on the pure conditions}
+
+We check that the induced corrections in
+\eqref{basejoint:finalU} preserve the compact calculation. This
+also specifies the local frames, which are needed even at places
+where several choices give the same two-layer cocycle.
+Use for a column the induced module
+$I=\operatorname{Ind}_{G_L}^{G_K}\F_3$ with map $\pi:I\to D$
+sending its identity basis vector to $r_{\ell_i}$. Take an actual
+cocycle $b'_i$ representing the Shapiro inverse of $b_i$.
+Then $T_i'=\pi b'_i$ represents the indicated corestriction.
+Use these representatives in \eqref{basejoint:finalU}.
+
+For each test, $\pi^*E$ has a primitive $e_i$ in the dual
+induced module on the finite quotient $\Gal(KL_{\rm aux}/K)$ itself.
+Indeed apply Shapiro there, using that the restriction of $E$
+to the subgroup over $L$ is zero as a cochain by
+\eqref{basejoint:prism}. Thus one can take the normalized
+primitive
+\[
+                 e_i\cup b'_i \quad\text{of}\quad E\cup T_i' .
+\]
+At $w\in S$ write $b'_i=d t_{i,w}$ locally, possible by
+local Shapiro and vanishing of the old column at those places.
+Use the actual frame $r_w+\sum_i\pi t_{i,w}$. The change in the
+local term cancels the added primitive modulo a coboundary since
+\[
+  E\cup\pi t_{i,w}-e_i\cup b'_i
+                         =d(e_i\cup t_{i,w}).
+\]
+At $q\in Q_0$ the added primitives are unramified. The final
+difference from $U_q$ is a coboundary $d r_q$. Both
+$E\cup r_q$ and the provisional unramified correction plus
+the added primitives are unramified primitives of the same
+cochain, so they agree in the local invariant. Use $r_q$ as
+frame in \eqref{basejoint:frame}. At the newly chosen split
+places $e_i$ is zero, since the Frobenius is trivial on $KL_{\rm aux}$.
+There $\mathbb C,E,J^{\rm lin}$ vanish on the local data,
+$a_{\mathbb B}$ and the original primitive $P$ are unramified,
+and the line lift is a coboundary. Thus $F^\circ$ is itself a
+coboundary there by the cup rule, and the contribution is zero.
+
+Consequently the true values are the zero provisional values.
+All frame lifts through the finite working precision may be
+continued to the Tate lattice. At every pointed place the
+specified comparison is now literal through level two. At an
+ordinary split scalar place one may take the actual line
+section. This proves the simultaneous vanishing for the finite
+representatives and hence for all pure conditions by the
+divisible-part argument. No inverse to the degree of $L/K$ is
+used.
+
+\subsection{Parity and bounds}
+
+To prove the parity assertion compare the dimensions $s_i$ of
+the two first Selmer groups for the twists. Their local
+conditions are exact annihilators by local duality for the two
+adjoint isogenies. Thus the change of $s_0-s_1$ is the sum of
+the changes of the dimensions of the positive local conditions.
+Indeed apply Poitou--Tate with the intersection condition and
+each of the two conditions in turn. The vector spaces of
+residual coefficients are fixed. At $S$ the scalar classes are
+fixed. At a fresh good place of Frobenius $g$ write
+$u_i(g)=\dim M_i^g$. Scalar ramification changes the local
+dimension from $u_0(g)$ to $u_1(g)$. For the latter computation
+inertia on the twisted three-primary torsion has fixed group
+exactly the first kernel. The local Kummer quotient for $\lambda_0$
+is computed on three-primary torsion since multiplication by
+three is invertible on a pro-residue-characteristic open subgroup
+and on the prime-to-three part of the remaining finite group.
+Thus the quotient is represented by $M_1^g$, with no nonzero
+element divisible through $\lambda_0$ locally. The same
+inertia argument at any one split reference place shows the
+global torsion Kummer dimensions are $\dim M_{i+1}^{G_K}$
+for the $i$th condition and do not vary.
+
+No further split site affects the difference, since $u_0=u_1$
+there. When $\chi\ne1$, in the finite quotient used to choose
+$Q_0$ take an element with negative sign and of two-power order,
+by raising a negative element to a suitable odd power. It fixes
+a line since there are $27$ lines. Every tested residue character
+at this line is zero on the element. A single further prime of
+this Frobenius with scalar valuation one can thus be added to
+$Q_0$ without changing any of the prescribed sums. It changes
+the parity since $u_1(g)-u_0(g)$ is odd. Indeed $g$ acts
+semisimply and orthogonally on $M$ of dimension five, so the
+other eigenvalues pair with their inverses. Choose whether to
+include it before forming $U^0$.
+
+Finally the finite quotient for the residue tests, the number
+of terms needed to represent the prescribed functional, and the
+number of columns per deficit are independent of the target
+precision. The extra splitting conditions on untwisted Tate
+data are imposed only when locating the split primes, where the
+Frobenius specifications on all original fields can be taken
+from inertia at the first support. At each added place the
+increase in the dimension of a global first cohomology group
+with this allowed ramification is at most the dimension of the
+residual module, by restriction to tame inertia. This gives
+the asserted bounds and completes Proposition~\ref{basejoint:main}.
+From this point the current field $K$ may be renamed $k$ and
+its splitting extension denoted by $L/k$ with group $G$.

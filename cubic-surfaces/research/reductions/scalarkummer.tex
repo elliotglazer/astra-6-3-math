@@ -1,0 +1,649 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+
+\section{A second Kummer coordinate on a cyclic trigonal curve}
+\label{sec:scalarkummer}
+
+Here we need to compare lifts on a Picard curve with lifts
+on an elliptic curve. The first projections are evaluations of
+linear factors. The next ones can still be calculated without
+performing division on the Jacobian. We give the cochain
+construction so that constants affecting this comparison can
+be tracked.
+
+Let $H$ be any characteristic-zero field containing $\zeta$.
+Use $n=4$ or $n=2$ and a curve $C$ with equation
+\[
+                 w^3=c\prod_{i=1}^n (T-t_i)
+\]
+with distinct $H$-rational finite labels. Use $w\mapsto\zeta w$
+to act on divisor classes and put
+$W=\{m\in\F_3^n:\sum m_i=0\}$. Use $\pi$ for the projection
+onto $W$ along the constants. Fix cube roots of $c$ and of
+each $t_j-t_i$, taking opposite roots of opposite elements.
+The corresponding characters are denoted by $C_0,l_{ij}$
+respectively.
+
+On the punctured base line take roots
+$w_i^3=T-t_i$ with $\prod_i w_i=w/\sqrt[3]{c}$ on the
+curve. Denote their Kummer characters by $a_i$. Put
+\[
+ \xi=\frac{w_i}{\sqrt[3]{t_j-t_i}},\qquad
+ b=\frac{w_j}{\sqrt[3]{t_i-t_j}},\qquad
+ v^3=\frac{1-\zeta\xi}{1-\zeta^2\xi},
+\]
+so that $\xi^3+b^3=1$. For each ordered pair use these
+choices and define $D_{ij}(g)$ modulo three by
+
+\[
+        gv/v=\zeta^{D_{ij}(g)}
+             U_{(a_i-l_{ij})(g)}(\xi,b),\qquad
+  U_0=1,\quad U_1=(1-\zeta^2\xi)/b,\quad U_2=b/(1-\zeta\xi).
+\]
+In fact $U_1(\xi,b)U_1(\zeta\xi,b)=U_2(\xi,b)$
+and the product of three consecutive factors is one.
+Applying $g$ to $hv/v$ gives
+\[
+              dD_{ij}=(a_j-l_{ij})\cup(a_i-l_{ij}).
+\]
+For the cochains below the products without a cup symbol
+are pointwise. Set
+\begin{equation}\label{scalarkummer:coord}
+   B_i=\frac{a_i^2}{2}
+       +\sum_{j\ne i}\left(-D_{ij}+a_j l_{ij}
+                                  -\frac{l_{ij}^2}{2}\right).
+\end{equation}
+
+\begin{lemma}\label{scalarkummer:cochains}
+For two $H$-points of $C$ off the branch set, take the
+differences of the evaluations of $(\pi a,\pi B)$ at the
+two points. These are cochains for their difference under
+the three-Kummer map of $\operatorname{Jac}(C)$. In these
+coordinates the three-torsion has underlying vector space
+$W\oplus W$ with action
+\[
+       (x,y)\longmapsto (x,y+N_gx),\qquad
+ (N_gx)_i=-C_0(g)x_i-\sum_{j\ne i}l_{ij}(g)(x_i-x_j).
+\]
+The deck transformation on divisor classes induced by
+sending points to $(T,\zeta w)$ acts by $(x,y)\mapsto(x,y-x)$.
+Its square minus itself takes $(x,y)$ to $(0,-x)$.
+\end{lemma}
+
+
+\begin{proof}
+Use the arithmetic fundamental group on the curve off
+the branch points. Since $\sum_i a_i=-C_0$,
+\[
+     dB_i=-\left(\sum_j a_j\right)\cup a_i+
+               \sum_{j\ne i} l_{ij}\cup(a_i-a_j).
+\]
+Consequently $(\pi a,\pi B)$ is a cocycle for the indicated
+action. On the geometric group of the curve this is a homomorphism.
+It kills inertia even at the omitted points. Indeed the $w_i$
+are unramified on the curve since all orders of $T-t_i$ are
+multiples of three. The zeros and poles of $v^3$ occur over
+$T=t_j$ and there all orders are multiples of three again,
+by $(1-\xi)(1-\zeta\xi)(1-\zeta^2\xi)=b^3$. Thus the
+homomorphism factors through the maximal elementary abelian
+three-quotient of the geometric group of the complete curve.
+
+Its first coordinate is onto $W$ by independence of the
+linear factors modulo cubes over the geometric function field
+of the base, imposing the one relation on passing to $C$.
+To see surjectivity on the second coordinate use conjugation
+by a geometric element $h$ of the group of the punctured
+base with $\sum_i a_i(h)=1$. The displayed differential
+holds there with its sum left unevaluated and $l_{ij}=0$.
+Thus $B(hgh^{-1})=B(g)+a(g)$ for $g$ in the geometric
+group of the punctured curve. This also gives the indicated
+deck action: the conjugation just computed corresponds
+to the inverse automorphism on divisor classes, as we
+explain below. Our quotient now has
+dimension $2(n-1)$, which is the full dimension by
+Riemann--Hurwitz and the identification of the geometric
+abelian group modulo three with the three-torsion of the
+Jacobian.
+
+
+For the convention and the point assertion one can use
+the following description of this last identification.
+Pull the multiplication-by-three covering back under
+the Abel map based at the unique point at infinity. It
+gives the full geometric quotient, e.g.\ by the Abel map
+on homology after embedding a finitely generated field
+of definition in $\C$. Write $Q$ for its generic division
+point. A geometric element $g$ records $gQ-Q$. A geometric
+lift $h$ as above satisfies $hQ=\sigma Q+T$ for a constant
+three-torsion point $T$, where $\sigma$ acts on points
+by multiplying $w$ by $\zeta$. Consequently
+$(hgh^{-1})Q-Q=\sigma^{-1}(gQ-Q)$. The same construction
+with an arithmetic element gives the ordinary three-Kummer
+cocycle at a section. Its difference from our cocycle,
+in the coordinates given by the geometric identification,
+factors through the constant Galois group. This difference
+cancels between the sections. One may choose the roots
+$w_i$ at each point arbitrarily subject to their product,
+by the first-coordinate surjectivity. The choices of $v$
+with given cube do not change the formula. Changing the
+paths at the two sections alters the result by a coboundary.
+\end{proof}
+
+
+\subsection{A mixed pairing at an isolated pair}
+
+Return to the split place $H$ of Section~\ref{sec:scalarplane}
+and $v(3)=1$. For $v(s)>0$, use $x,y,0,1$ in this order.
+Thus $r=(0,q)$ and $f=(1,0)^t$. Write $g=(0,1)^t$.
+
+\begin{proposition}\label{scalarkummer:isolated}
+Suppose $r\ne0$ and use the assumptions on the original
+comparison in Section~\ref{sec:middlemore}. For every
+$S\in\mathscr C$ the functional $\omega_{S,v}$ vanishes on
+the pure rows with plane in $fD_v$. In fact it vanishes on
+$V_{f,v}$ if it vanishes on the pure middle part $E_{0,v}$.
+\end{proposition}
+
+\begin{proof}
+We first show that every pure row in $fD_v$ has a local
+Kummer lift to length two whose second $g$ entry belongs to
+the sum of $D_v$ and the unramified line in cube classes.
+The entry is a character since the first row is supported
+on $f$ alone. Use the differences of points with
+$T=y+(x-y)u$ and $u$ integral as in
+Proposition~\ref{scalarplane:one}. These differences
+exhaust the pure rows stated there. We can avoid branch
+points by continuity in the local group, or simply use
+nearby points. For $i=3,4$ and $j=1,2$ we have
+\[
+  v\left(\frac{T-t_i}{t_j-t_i}-1\right)\ge3 .
+\]
+Take $w_i$ so that $\xi$ in
+Lemma~\ref{scalarkummer:cochains} agrees with one to
+valuation at least two, using compatible constant roots
+for both $j$. Indeed the logarithm gives this cube root.
+
+
+It follows that $a_i=l_{i1}=l_{i2}$. Thus for these
+ordered pairs $D_{ij}$ is the character of the displayed
+ratio $(1-\zeta\xi)/(1-\zeta^2\xi)$. Its quotient by
+the value at one is a unit of depth at least $3/2$
+in our normalization. Its cube root is in an unramified
+extension by the separable residue equation for cubing
+units of depth $1/2$. In the difference between two points
+the value at one cancels. The terms in $a_j l_{ij}$ for
+these pairs cancel as well, since $a_1+a_2$ is fixed.
+
+For the pair $i,j=3,4$ in either order, $\xi$ and $b$
+at the two points agree relatively to valuation at least
+two. Also $1-\zeta^l\xi$ has valuation
+$\min(0,v(\xi))$ for every $l$, since $T,T-1$ are
+both units or both have the same negative valuation.
+Consequently the ratios of the $U$ terms at the two
+points are one to valuation at least two. The quotient of
+the two values of $v^3$ in the cochain formula is one to
+valuation at least $5/2$, by subtracting the two fractional
+linear functions, whose determinant has valuation $1/2$.
+Here $v^3$ refers to the cube in that formula.
+Take its quotient root one to valuation at least $3/2$.
+The two $D_{ij}$ now agree: the ratio of their roots of
+unity is one to valuation strictly greater than $1/2$.
+Thus the second coordinate $B_3-B_4$ of a difference is
+unramified. Any change to the adapted Tate coordinates
+adds only a linear function of the first coordinates,
+which are in $D_v$. This proves the assertion about the
+length-two lift.
+
+
+Subtract a local multiple of the actual marked lift so that
+the trial has first plane entry proportional to $gq$.
+This does not affect the claimed pairing. Its second $f$
+entry lies in $D_v$ since the corresponding linear
+combination of the first scalar characters is zero.
+The functional on the pure row is the pairing of the trial
+with its length-two Kummer lift just obtained, because two
+Kummer lifts pair trivially. In the coefficient of $\lambda$
+the middle components contribute nothing. The two first
+plane rows are orthogonal. The possible terms from changes
+of basis or the next coefficient of the pairing are pairings
+between classes in $D_v$ and vanish as well. The remaining
+two terms pair $D_v$ with itself, or $q$ with an unramified
+class. The latter is zero since $x$ and $x-1$ have the
+same valuation. This proves the first claim. The second
+follows since the rows in $fD_v$ occur purely.
+\end{proof}
+
+
+\subsection{Unramified characters at two close pairs}
+\label{sec:scalarkummer:twins}
+
+The integral depth in this subsection gives $\lambda$ depth one.
+Let $H$ be $K$ or $K(i)$ as before. Suppose the finite labels
+are in two pairs, which after scaling and ordering are
+\[
+                0,\ b,\qquad 1,\ 1+b',
+\]
+with $b,b'$ of depths at least three divisible by three.
+Assume all finite differences are cubes over $H^{\rm nr}$.
+Use elliptic coefficient $C$ of valuation zero, with the
+new Picard coefficient divided by $C$ also a cube over
+$H^{\rm nr}$. We use representatives of the coefficients
+throughout. Choose the Picard coefficient of valuation zero
+too. Write $I'$ for the Galois group over
+$M'=H^{\rm nr}(\sqrt[3]C)$. The full three-torsions are
+constant there by Lemma~\ref{scalarkummer:cochains}.
+
+\begin{lemma}\label{scalarkummer:twin}
+Suppose $a$ is a nonzero unramified cube class of $H$.
+Take an elliptic length-two Kummer lift of $a$ using the
+coefficient $C$. It may be chosen so that the following
+two assertions hold.
+\begin{enumerate}
+\item On either difference vector of a single pair there
+is a Picard length-two Kummer with first entry $a$ times
+that vector. Its second entry restricted to $I'$ is the
+elliptic second entry times that vector.
+\item On the vector $(1,1,-1,-1)$ in pair order there is
+a Picard length-two Kummer with first entry $a$ times
+that vector. Its second entry restricted to $I'$ is also
+supported on this vector.
+\end{enumerate}
+Here support and normalization use the first-coordinate
+space $W$, and the induced identification of the bottom
+space by the deck operator.
+\end{lemma}
+
+
+\begin{proof}
+Over $M'$ every unit one to depth at least three is a
+cube, by Hensel on the equation for a root $1+\lambda z$
+with separable residue equation. This also holds over
+$H^{\rm nr}$. We evaluate \eqref{scalarkummer:coord} on
+differences of points whose individual label characters
+are zero on $I'$. Thus we need only the ratios
+\[
+                  V(\xi)=\frac{1-\zeta\xi}{1-\zeta^2\xi}
+\]
+in $M'^\times/M'^{\times3}$. Their classes are independent
+of the choice of root $\xi$ since the accompanying $b$
+of the cochain formula lies in $M'$.
+
+For a pair $t_i,t_j$ put $T=t_i+(t_j-t_i)u$. For $u$ of
+depth at least three the two external factors in the Picard
+equation agree with their values at $t_i$ to relative depth
+at least six. They may be replaced by those values in deciding
+the cube condition. We obtain the elliptic equation
+\[
+                 z^3=C' u(u-1),\qquad C'/C\in1+\lambda^3\OO_H
+\]
+after scaling by a cube. Indeed before this scaling the
+coefficient is the product of the Picard coefficient, the
+square of the gap and the two external differences. An
+unramified cube class is represented at depth three by the
+residue equation just used. Choose $z$ of depth one and solve
+for $u$ near zero. We can arrange $[1-u]=a$ by choosing the
+leading residue of $z$, since cubing is bijective on the
+residue field and the quotient at depth three is given by
+a nonzero trace functional. Use a reference point from
+$z_*$ of depth three, giving $u_*$ of depth nine. All
+label characters are zero on $I'$, and the difference has
+first entry $a$ on the pair up to orientation.
+
+
+Only the two internal ordered pairs of this cluster
+contribute to the second entry on $I'$. We check the claim
+for all other indices. Here changes are between $u$ and
+$u_*$, and agreement to relative depth $d$ means that
+the ratio is one to depth $d$.
+\begin{itemize}
+\item From label $t_i$ to an external label, $\xi$ has
+depth at least two, and $V(\xi)$ is one to depth three.
+From $t_j$ to an external label, $\xi$ has depth at least
+one and changes relatively to depth at least one. Thus
+the two $V$ values agree relatively to depth three, using
+the determinant $\zeta^2-\zeta$.
+\item From an external label to the pair, $\xi^3$ is
+one to depth at least three and changes to depth at
+least six. Take roots one to depth at least one, agreeing
+to depth at least four. We may ensure that both
+$1-\zeta\xi$ and $1-\zeta^2\xi$ have depth exactly one:
+when $\xi^3-1$ has depth three all three linear factors
+do, and for greater depth take the root closest to one.
+The two $V$ values then agree relatively to depth at least
+three.
+\item Between the two external labels $\xi$ has negative
+depth and changes relatively to depth at least four with
+compatible roots. This also gives the desired agreement.
+\end{itemize}
+The internal terms are precisely those for the elliptic
+equation with coefficient $C'$. Their sum on $I'$ for
+the difference is zero. Indeed on the twice-punctured
+affine line with coordinate $u$, the cochain
+$D_{12}+D_{21}+a_1a_2$ is a character, by its
+differential ($l_{12}=0$). Its geometric part is a
+linear combination of the two linear-factor characters
+by Kummer theory. Thus the sum vanishes on taking
+differences of sections on which both characters vanish.
+
+
+It remains to compare the two elliptic equations.
+Use the same $z,z_*$ and coefficient $C$ to obtain
+the desired elliptic lift over $H$. Its first coordinate
+is unchanged. Over $H^{\rm nr}$ the two curves identify
+by scaling $z$ by a unit one to depth at least one.
+The corresponding points on the curve with coefficient
+$C$ now differ by a formal point of depth at least two,
+using the origin $(0,0)$ and parameter $z$. To see this
+directly, the affine chart is smooth there with integral
+formal group: after scaling by units it is the smooth
+locus at a flex of an integral Weierstrass cubic. Equivalently
+translate the flex to the origin of the group law, using
+the smooth section and the group law on the smooth locus.
+On the formal group the deck difference has linear
+coefficient of depth one and no terms of degrees two
+or three, by equivariance for $z\mapsto\zeta z$.
+It maps the disk of depth one onto that of depth two
+by the simple-root criterion after scaling. Every point
+of depth one is itself divisible by this endomorphism
+over $H^{\rm nr}$: its first Kummer coordinate relative
+to the flex is given up to a unit factor in $\F_3$
+by $[1-u]$, which vanishes there. Thus the difference
+is divisible by three, by squaring the deck difference.
+This proves the equality of second entries on $I'$, since
+the first entries on that group are zero. The same $z$
+can be used for both pairs.
+
+For the remaining direction take $u=1/T$ near zero,
+and put $z=1/(w u)$. The equation is
+\[
+                   u=c z^3\prod_i(1-t_i u)
+\]
+with $c$ the Picard coefficient. As before use $z$ of
+depth one and a reference value of depth three. We may
+prescribe $[1-u]=a$. All four label characters vanish on
+$I'$. In the first row $[-]$ denotes the cube class:
+
+\[
+ [T-t_i]=[1-t_i u]-[u],\qquad
+ [u]=[c]+2[1-u].
+\]
+Thus the first difference has the indicated two pairs
+of entries. Within either pair $\xi^{-1}$ has depth at
+least two, so $V(\xi)$ differs from its limiting value
+at infinity by a cube over $M'$. Between the two pairs,
+$\xi^{-1}$ has depth at least one, and changing the first
+index within its pair gives a relative change of depth
+at least one, since the cubes agree relatively to depth
+at least three. The two $V$ classes therefore coincide.
+This gives the asserted support in $W$.
+\end{proof}
+
+\begin{proposition}\label{scalarkummer:unram}
+At an original place over three with $v(s)=0$ assume $r$
+is nonzero and unramified. For every $S\in\mathscr C$ the
+functional $\omega_{S,v}$ vanishes on $V_{f,v}$ with the
+choice of $f$ in Proposition~\ref{scalarplane:one}.
+\end{proposition}
+
+\begin{proof}
+Since $D$ contains the unramified line, $C$ has unit class:
+it pairs with that line to zero by scalar torsion.
+Use the two pairs $0,y$ and $1,x$ in the close case,
+and the scaled pairs of Section~\ref{sec:scalarplane}
+in the distant case. All their depths are multiples
+of three by the norm or the displayed formula in that
+section. In the close case both $[x]$ and $[y]$ are
+unramified: $[x\bar x]=[y\bar y]=0$ and $p,q$ are
+unramified. Thus the lemma applies in the close case.
+In the distant case $b_0=3$.
+In scaled coordinates the common class $l$ of the two
+gaps may be ramified. The new coefficient has class
+$[C]+l$, by Section~\ref{sec:scalarplane}, and the
+cross differences are unramified classes. On each pair
+the internal elliptic coefficient therefore still differs
+from $C$ by an unramified class since $3l=0$.
+
+We record the variation of the calculation with $I'$
+needed in this case. The plane is exactly the two pair
+difference lines, so only assertion (1) of the lemma is
+needed. Use the points near $t_i$ there. Over inertia $I$
+all $a_j$ are unchanged between the two points: the
+internal relative variables have classes $[u],[u-1]$
+changing by unramified classes. In particular all the
+quadratic products in \eqref{scalarkummer:coord} cancel
+on differences. Within each pair the sum of the two
+$D$ terms also cancels on $I$ by the two-label character
+argument, applied in the coordinate with those labels
+at zero and one. This argument needs only equality of
+the restrictions of the two characters at the two
+points. It applies to every reversal of indices.
+
+From an external label to the internal pair,
+$a_j-l_{jk}=0$ on $I$ for external $j$ and internal $k$.
+Thus $D_{jk}$ is just the Kummer character of $V$ there.
+The same relative-depth-three comparison as in the lemma
+applies. Reversal handles the other orientation.
+Between the external labels, $\xi$ has negative depth.
+The two values of $\xi$ and likewise of the accompanying
+$b$ in the cochain formula agree relatively to depth at
+least four, for compatible roots, since their cubes agree
+relatively to depth at least six. Thus the two $V$ values
+have ratio one to depth at least five and the two $U$
+values have ratio one to depth at least four.
+Take the ratio of cube roots equal to one to depth
+at least three. Comparing the two defining formulas,
+the difference of $D$ is zero on $I$, since a third
+root of unity one to depth greater than one is one.
+The roots used here may be taken compatibly: arrange
+the two external ratios first, then use the internal
+ones to meet the product constraint.
+
+Thus the middle entry vanishes even on $I$. On $I'$
+the internal normalized characters $a_i-l_{ij}$ vanish,
+so that the two internal terms give exactly the elliptic
+answer as in the lemma. This proves the required version
+of (1) in the distant case.
+
+
+All first Picard Kummer rows at this place are unit
+classes in every coordinate. Indeed over any finite
+extension the valuations of the four finite differences
+from a point on the curve are multiples of three.
+For negative valuation of $T$ they are equal, so the
+claim follows by taking their sum. In one of the pair
+disks two differences may have positive valuation. If
+their valuations agree apply the same argument to twice
+that valuation. Otherwise the smaller valuation is the
+pair depth, divisible by three. Thus the larger one is
+also divisible by three. Use norms of the point evaluations
+to obtain the assertion for divisors: one can represent
+each rational degree-zero class by a divisor avoiding the
+branch points, because infinity is rational.
+
+Take the lift of the pure row $Sr$ supplied by the lemma,
+decomposing the vector in $W$ according to the two pair
+directions and the remaining direction. Compare its
+second entry with that of \eqref{middlemore:trial}.
+We may use the scalar lift from the lemma since other
+choices contribute only scalar Kummers in the plane
+and do not affect this pairing. On $I'$ the first letter
+vanishes and so does $\delta_S=-r^t S r/2$.
+The second entries consequently agree on $I'$ along
+both pair directions. Changes of coordinates respecting
+the deck filtration contribute only first letters and
+cause no difference there.
+
+The discrepancy on either pair direction is thus a
+character in the span of the unramified line and $[C]$:
+these span the characters vanishing on $I'$. The
+unramified entries pair trivially with all first rows
+by the unit assertion. We can also ignore $[C]$ in
+any pair coordinate, and in all coordinates for the close
+case. Indeed division of first-kernel points there
+gives $\pm[C]$ times the identity up to a matrix of
+unramified characters, by the first-digit formula.
+
+
+In the distant case the remaining direction is the
+middle one and both vanish there on $I$: for the trial
+use the quadratic formula for $\delta_S$, and for the
+lift use the preceding variation on the lemma. In the close case it is the
+plane direction perpendicular to $f$, which is
+orthogonal to $V_{f,v}$. This proves the proposition.
+\end{proof}
+
+\paragraph{The consequences for the fourth test.}
+At an original place as in either
+Proposition~\ref{scalarkummer:isolated} or
+Proposition~\ref{scalarkummer:unram} we can use zero
+correction on $G_{{\rm mid},v}$ for each $S\in\mathscr C_0$.
+Indeed the private rows of $B_0$ with prescribed
+$E_{0,v}$ entries in Section~\ref{sec:middlemore}
+test the pure middle part individually. Use the
+plane-division observation at the end of that section
+for the remaining requirement of
+Lemma~\ref{middlemore:ordered}. This uses that $r$ and
+the line action descend from $\Q_3$; the scalar at the
+tangent place need not descend. If $r$ is zero the trial
+discrepancy already annihilates $V_v$ by scalar
+orthogonality. Thus in the signed configuration the
+fourth local test at three is reduced to $v(s)=0$ with
+close pairs and with some ramification in $r$.
+
+
+\subsection{Independent characters in the original direction algebra}
+
+\begin{lemma}\label{scalarkummer:independent}
+Suppose $r$ has rank two at $\Q_3$. Take the product of
+the quadratic direction algebra with the quadratic sign
+algebra as the original places over three, with common
+multiplicity prime to three. At these places conditions
+(a) and (b) of Section~\ref{sec:middlemore} hold with
+zero corrections, assuming the stated vanishing elsewhere
+on the global rows, and the prescribed private tests there.
+\end{lemma}
+
+\begin{proof}
+The scalar class $C$ belongs to the field of the tangent
+direction. If the direction algebra splits over $\Q_3$
+then $C=0$ in additive notation at each place by
+Proposition~\ref{scalaratthree:plane}. Thus even if
+the two scalar values differ they are identified by a
+cube change. If the algebra is a field all the factors
+of its product with the sign algebra are conjugate over
+$\Q_3$, with conjugate scalar data.
+
+For $S\in\mathscr C_0$, the functional on $V_v$ kills
+$E_{0,v}$ independently at each factor by the extra
+middle tests. Thus it is a functional of the plane
+projection there. On $F R_v$ its readings are the
+same on all the original factors: the trial, the pairings
+and the plane characters are carried to one another by
+conjugation or by the local scalar identification. Indeed
+$\delta_S$ is the prescribed quadratic expression in
+$r$, the scalar second letters are immaterial on $V_v$
+by orthogonality, and the plane has the constant action.
+A change of identification adds a multiple of the first
+letter, itself locally Kummer. The four global matrix
+rows supply the whole projection $F R_v$ since $r$ has
+rank two. Their sums of readings vanish, so the readings
+vanish individually as the number of equal factors is
+prime to three.
+
+
+Over $K$ the scalar space has dimension two, so this
+suffices. Over $H=K(i)$ it has dimension three. If
+$C\ne0$, it supplies the extra direction, since it
+comes from a nonsplit-sign quadratic field and cannot
+lie in the span of the two additive characters, by
+the opposite signs under conjugation over that field.
+Apply the plane-division observation following
+Corollary~\ref{middlemore:span}. If $C=0$, the
+configuration and the trial on $V_v$ descend to
+$K$. More precisely use the scalar lift over $K$,
+available by normalized norm for the first characters.
+The functional is invariant under $\operatorname{Gal}(H/K)$,
+so it suffices to evaluate on the averages under that
+group. Their projected plane components lie in $FD_K$
+by the same norm argument, hence are already covered.
+\end{proof}
+
+
+\subsection{The remaining ramified direction}
+
+If $r$ has rank one with ramification at three,
+$v(s)=0$ and $v(v_0)>0$, then the integral depth of $y$
+is a multiple of three greater than three. Indeed at exact
+depth three, $[x]$ is a nonzero unramified class:
+the leading term of $\bar y/\lambda^3$ belongs to
+$\F_3^\times$. Ramification of either $p$ or $q$ would
+give rank two since $[x/\bar x]=p+q$.
+We thus have $[x]=0$, $h=[y]$ a ramified anti-invariant
+unit class, and $r=(h,h)^t$. Put $g=(1,-1)^t$ and
+$f=(1,1)^t$.
+
+\begin{lemma}\label{scalarkummer:ramified}
+In this case the elliptic coefficient class $C$ must be a unit.
+If $C\notin\langle h\rangle$, then
+$\omega_{S,v}$ vanishes on $V_v$ for every $S\in\mathscr C$.
+\end{lemma}
+\begin{proof}
+Use the three evaluation coordinates of
+Section~\ref{sec:scalarcluster}. The complete first Kummer
+space is a direct sum on the three axes
+\[
+                 (1,f),\qquad (1,-f),\qquad (0,g).
+\]
+The first two scalar spaces are $\mathscr D(C+h)$ and
+$\mathscr D(C-h)$ in some order. Indeed on each of the
+two deep pairs the ratio of the two variable linear
+factors gives the corresponding elliptic evaluation
+up to a nonzero scalar, and the other two factors do
+not vary modulo cubes. Taking differences between points
+in the disk gives the indicated axis by the three
+evaluations. This is the two-pair calculation of
+Section~\ref{sec:scalarplane}, retaining the middle coordinate.
+
+
+For the last axis use $T=1/u$ with $u$ integral and
+$1-u$ a unit. The other two factors coincide with the
+factors at $0,1$ modulo cubes, and the equation becomes
+the elliptic one of coefficient $-C$ in additive class
+notation. The evaluation gives $[1-u]$ on the axis up
+to sign. The coefficient class is itself there by
+division of the $g$ kernel vector, since $g^tr=0$.
+Interchanging $u,1-u$ and then using inversion as needed
+gives the whole $\mathscr D(-C)$. The three spaces have
+the full dimension by the square relation.
+
+Hence $h$ belongs to both $\mathscr D(C)$ and
+$\mathscr D(-C)$ by the scalar and marked first
+conditions. If $Sr$ has nonzero $f$ component, its
+purity forces $h$ to belong also to $\mathscr D(C+h)$
+and $\mathscr D(C-h)$, by the first two axes.
+Here is the finite check, per ramified line in the
+anti-invariant space over $K$, using the loop for the
+elliptic spaces in Section~\ref{sec:scalarplane}.
+For $[H:K]=1,2$ respectively, among all classes $C$
+the first two tests leave $7,13$ possibilities, all
+of valuation zero modulo three. Adding the last two
+tests leaves just $0,h,-h$ for each field. To reproduce
+this, take each $h$ with coordinates $(0,1,0,1,0,j)$,
+$j=0,1,2$, in the six entries there. Increment the count
+if adjoining $h$ to each indicated elliptic list increases
+none of their ranks. The anti-invariant ramified classes
+are exactly these three and their negatives.
+
+
+If $C\notin\langle h\rangle$ we consequently have
+$Sr=c'Jr$ for some $c'\in\F_3$. Subtract $c'$ times the
+marked comparison. The remaining second plane is in $FD_v$,
+and the remaining middle component is $-c'\delta_J$
+because $\delta_S=0$ here. Locally $\delta_J$ is a character
+already over $\Q_3$, since $r$ has rank one. Its class on the
+sign field is in the span of $h$ and the unramified line.
+The middle part of $V_v$ consists of units, by the same
+valuation argument as in Proposition~\ref{scalarkummer:unram}.
+It also annihilates $h$, by pairing with the division rows
+$(-r^td,\tau d)$, since $\tau\in D_v$. Thus the remaining
+pairing is zero on $V_v$.
+\end{proof}

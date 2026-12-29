@@ -1,0 +1,744 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\section{The fourth comparison with a single coupled direction}
+\label{sec:middlefour}
+
+The following is a conditional version of the matching argument
+for a primary radical on the plane side larger than the marked
+line. We will test the \emph{specified} marked length-three
+lift against the whole first plane radical. This is needed even
+when the argument with three letters has already established
+that the first marked class is genuine. We give the local
+hypotheses explicitly, including those on the auxiliary
+completions.
+
+\subsection{The data}
+
+Use the graph lattice of Section~\ref{sec:middledirections}.
+Write $G$ for the plane metric reduced modulo $\lambda$,
+divided by the middle norm. Normalize the dual plane coordinate
+by $G$. In the order dual plane, middle, plane the module of
+the fivefold is then
+\[
+ M=\{(d,m,p)\},\qquad
+ R_g(d,m,p)=(d+r_g m+D_g p,\ m-r_g^t p,\ p),
+\]
+where $D_g+D_g^t=-r_g r_g^t$, and the pairing is
+\[
+      [(d,m,p),(d',m',p')]=d^tp'+p^td'+mm'.
+\]
+Indeed, in the lattice coordinates the scalar component of the
+elliptic pair minus the threefold plane component is $\lambda d$
+in undualized coordinates. The indicated action and pairing
+are the Witt coordinates, with bottom coordinate multiplied by
+$G$. We use the scalar graph hypotheses that the action modulo
+$\lambda$ has image $H_3$, that the sign is independent of
+$H_3$, and that the mark is a cocycle
+\[
+             \eta=(\eta_d,\delta_J,Jr)
+\]
+through $H_3$, with $J$ invertible skew. The twist acts on the
+whole lattice by the same scalar as on the elliptic pair.
+
+\subsection{Leaving extra pure middle classes}
+
+Here is a supplement to
+Proposition~\ref{middledirections:one}. For this paragraph
+keep the notation of Section~\ref{sec:middlegraph}, using
+$G_{\rm mid}$ for the space called $G$ there.
+We allow any $b\ge0$ additional local places of the second
+kind among the large number already available. Use the middle
+lines at these $b$ places, separately supported there, to
+form $B_0\subset E_0$. One can arrange
+\begin{equation}\label{middlefour:extra}
+  H^\perp\cap T=\widehat G\oplus B_0\subset G_{\rm mid},
+  \qquad \dim(H\cap T^\perp)=n+b .
+\end{equation}
+The $n+b-1$ tests other than the character from $R_1$ may be
+taken on private pairs disjoint from these places. The first
+$B_P$ space acquires just the $b$ additional pure middle
+classes, the plane projections being unchanged.
+
+In fact, in the last step of
+Proposition~\ref{middlegraph:selection} impose $g+b$ dual
+coordinates instead of $g$, using the $b$ coordinates of
+$B_0$ and keeping $g$ independent coordinates away from
+them. Choose $\widehat G$ after these coordinates, still
+including $\tau+\rho$, which has nonzero entries on all the
+fresh middle lines. Thus $\widehat G$ projects isomorphically
+to the original $G_{\rm mid}/E_0$. The extra conditions say
+that $b$ of the new coordinates of the graph map vanish.
+The quotient dual to the remaining choice loses exactly
+$b$ dimensions, and the domain modulo the extra private
+pairs loses the same $b$. The isomorphism completion in
+that proof goes through unchanged. The additional places
+may be taken in arbitrarily large numbers independently
+of $b$, so the old-coordinate surjectivity used there is
+unaffected.
+
+In the application $T$ sees just one direction $u$ on
+$R_1^*$. Choose the ordered norm character $\alpha$ first,
+as in Lemma~\ref{middleaxis:ordered} if that lemma is used.
+If $\alpha(u)\ne0$, take $\beta(u)=0$. Otherwise take any
+independent $\beta$. After rescaling, the coupled direction
+in character coordinates is now $u=e_\alpha$ or $e_\beta$.
+When $u=e_\beta$, read the pure character in
+Proposition~\ref{middledirections:one} as $\alpha$.
+Changing character coordinates requires changing plane
+coordinates contragrediently. This preserves skewness of $J$
+and the formulas for the module.
+
+\begin{proposition}\label{middlefour:result}
+Assume the local matching through length three of
+Section~\ref{sec:middlelocal}, with $U=-G^{-1}\eta_d$ in
+\eqref{middlelocal:prescribed}. Use the terminal norm-plane
+input, the scalar hypotheses and the finiteness assumptions
+of Section~\ref{sec:middleprobe}. Assume the initial
+$\alpha$ has a length-two scalar Selmer lift.
+Use the graph configuration of
+Proposition~\ref{middledirections:one} with
+\eqref{middlefour:extra}, $b\ge4$ even, $n+b\ge5$ and $d_B$ even.
+Specifically, we use the following data.
+\begin{enumerate}
+\item The first scalar spaces have bases as in
+\eqref{middleprobe:configuration}. The $B_P$ space modulo
+the one torsion row consists of $B_0$ and the pure plane
+rows $(0,Sr)$ with $u^tSu=0$. The latter have basis $J$ and
+the two symmetric matrices in
+\[
+                       \mathscr C=\{S=S^t:u^tSu=0\}.
+\]
+The plane component of torsion is $-G^{-1}r$ with
+$u^tG^{-1}u\ne0$.
+\item Modulo its two torsion rows $A_P$ has independent middle
+components, one the pure character $\nu$ in $R_1$ vanishing
+on $u$, the rest independent modulo $R_1$. They include
+four pure private tests $\mu_i$ as in
+Section~\ref{sec:middleprobe}, with a separate pivot. Indeed
+the pure plane kernel of $A_P$ has dimension one as in
+Proposition~\ref{middledirections:one}, and is congruent
+to the pure middle class $\nu$ modulo torsion. We use
+$\rho\ne0$ and the second-kind additions of
+Section~\ref{sec:middlegraph}.
+\item The tests \eqref{middlelocal:test} are sums of tests
+with zero odd row modulo the local odd scalar conditions and
+pure plane tests. This follows from the same graph argument
+since \eqref{middlefour:extra} still gives
+$H\cap E_0^\perp\subset G_{\rm mid}^\perp$.
+\end{enumerate}
+Use the following local hypotheses at the initial recorded places.
+\begin{enumerate}
+\item[(i)] At split coupled places of
+Lemma~\ref{middledirections:coupled}, $r_v=u a_v$
+for $a_v$ a multiple of $\tau_v$, in coordinates where
+Frobenius acts trivially on the lines.
+\item[(ii)] At places with trivial lines and mark assume
+$\Pi_v=FD_v$, or use the single-axis hypothesis of
+Lemma~\ref{middleaxis:ordered} and local zero comparisons.
+In particular the latter places have $r=0$ and use
+$Y_v=0$ with compatible zero third letters. Include the
+private places and pivot among the places with
+$\Pi_v=FD_v$. Here $D_v$ denotes the local additive
+elliptic condition, distinct from the matrix $D_g$.
+\item[(iii)] Good unramified places away from three may have
+nontrivial lines. Use the unramified comparisons there.
+\item[(iv)] Allow one place of the full plane type of
+Proposition~\ref{scalaratthree:plane}, with $r$ independent,
+$D_v=U_v$ and $L_v=0\oplus FU_v$. Identical copies with
+the same scalar and a total multiplicity prime to three
+are allowed too.
+\end{enumerate}
+Assume these types exhaust the initial recorded places.
+As in Section~\ref{sec:middlelocal}, use actual local
+comparisons, including the ordered first division at (ii)
+when a plane test is needed.
+
+Then there is a terminal choice giving
+\eqref{middlelocal:prescribed} with genuine elliptic and
+threefold lifts, allowing the indicated changes by matrix
+multiples of $r$ at the last elliptic letter and leaving the
+last middle letter free.
+\end{proposition}
+
+We prove the proposition in the rest of this section.
+At a place of type (ii) with $\Pi_v=FD_v$ we may use any
+local scalar second letters above zero. Indeed these vary
+the plane of the second comparison by a vector in
+$(D_v^\perp)^2$, so the trial remains locally Kummer.
+For a comparison through length three one should preserve
+the original local second letters, unless a compatible third
+comparison is known. We will change them only at direct
+sum places of the private type, where the calculation
+following \eqref{middlelocal:prescribed} applies.
+
+\subsection{A preliminary switch}
+
+The point of the preliminary switch is to make one primary
+pairing with $\nu$ nonzero before restricting commutators to
+the field of the ordered character. This is particularly
+important if $\nu=\alpha$.
+
+Use one positive split prime $p_0$, trivial on the old
+additive letters and on the lines. Choose its odd
+evaluation nonzero on $\tau$ and zero on $\rho$ and $B_0$.
+This is possible by restriction to the private sites and
+the independent supports of $B_0$. Choose a scalar switch
+$\xi_0$ of residue one there and trivial on the old local
+groups in cohomology. Poitou--Tate gives it by the additive
+triviality. The one-prime analogue of
+Lemma~\ref{frozen:split} follows directly: an additive residue
+is zero by pairing against $\xi_0$, since the local condition
+annihilates $\tau_*+\xi_0$ and $\tau_*(p_0)\ne0$ for
+$\tau_*=\tau,\tau+\rho$. The odd continuation of $y$ is
+$y+y(p_0)\xi_0/\tau_*(p_0)$, and a multiple of $\xi_0$
+alone cannot satisfy this new condition. Thus all the first
+spaces persist, the pure letters literally, and the displayed
+graph properties still hold with the extra local conditions.
+In particular $B_0$ stays fixed. For a global use of the
+old graph test, first impose the direct sum conditions at
+$p_0$ and remove this place by the continuation formula.
+
+The primary scalar entry on $r$ stays zero. Indeed the only
+off-diagonal primitive needed for its change has differential
+$\alpha\cup\beta$ and can be taken through the lines, using
+the central coordinate. Its new reading is zero. Apply
+Lemma~\ref{gen:change} and alternation. In particular the
+new $\alpha$ has a global length-two Selmer lift.
+
+We can impose on this latter lift the specified original
+second letters of $\alpha$ outside the private sites,
+up to common changes of division at split places with
+$\alpha_v\ne0$. At the pivot normalize the lift using the
+torsion shift, retaining the local comparison by the direct
+sum property. At the other places use the argument of
+Section~\ref{sec:middleprobe} for $z_a$, now with
+$\gamma=\alpha$. Use additive tests $a_v$ in the quotient
+by the scalar condition. At a split place impose
+$\operatorname{inv}(a_v\cup\alpha_v)=0$, and at a nonsplit
+place take every vector. Extend by zero cosets elsewhere
+except the pivot, as there. Then $a\cup\alpha$ has a global
+primitive $z_a$. The same closed cochain with $U_\alpha$
+shows that the desired old pairing can be prescribed by the
+single reading $z_a(p_0)$, with all nondesignated places
+contributing fixed terms. The ambiguity at a split place
+is precisely the line of $\alpha_v$. In forming the local
+orders at such a place choose the common scalar identification,
+or shift both lower comparisons by the appropriate multiple
+of the first letters. The ordering uses the lift obtained
+this way. At (iii) all prescribed lower comparisons stay
+unramified. At $p_0$ itself the lines and mark are trivial
+and the local lifts can be chosen by the direct sum rule.
+
+Now impose the four primary entries on $\nu,\mu_i$ to be
+$1,0,0,0$. The local products $\nu\cup\mu_i$ are zero and
+have global primitives. These are precisely the readings for
+the changes of the four entries, up to a common nonzero unit.
+The $\mu_i$ and the $a$'s are independent modulo $R_1$ by
+their local cosets, since all $a$'s are locally scalar
+Kummer at the private places.
+Commutators of positive elements reading $\alpha$ or $\nu$
+with elements trivial on $r$ and dual to the $a$'s or
+$\mu_i$ give all the readings independently, by the cup
+differentials. They preserve all the first evaluations and
+the line condition. This is an ordinary Chebotarev choice
+over $k$ before the terminal norm-plane problem.
+
+Drop the preliminary subscripts. At the private places
+and pivot take the ordered scalar point realizing the
+new $\alpha$ lift. This is possible by the direct sum
+calculation: $r$ vanishes there, and the change of the
+second letter belongs to the line of $\tau$. Elsewhere use
+the fixed comparisons. In particular the abelian checks
+of Lemma~\ref{middlelocal:kernel} are available without
+cyclically shifting the private orderings. Use
+Lemma~\ref{frozen:split} for the terminal primes, killing
+$B_0$ and $\rho$ at $p$. The same independence holds as
+before. The global scalar letters now are genuine by the
+terminal argument of Section~\ref{sec:middleprobe}, and
+we make the old second-letter prescriptions of that
+section. At places of (ii) requiring zero comparisons
+this gives zero second letters over the sign field,
+and Lemma~\ref{middleaxis:ordered} applies to the ordered
+character.
+
+\subsection{Corrections confined to the middle coordinate}
+
+For $S\in\mathscr C$ put $\delta_S=-r^tSr/2$. Consider
+the trial \eqref{middleprobe:trial}. At (i) subtract the
+multiple $k$ of the marked trial for which $Sr=kJr$
+locally. The remaining plane letter $(S-kJ)Y_v$ is in
+the scalar Kummer line in each coordinate since
+$(S-kJ)r=0$ locally. The remaining middle letter
+$\delta_S-k\delta_J$ is also a multiple of the ramified
+character by cyclicity, and $\delta_S=0$ here. The
+discrepancy can therefore be corrected by adding
+$\lambda\gamma_{S,v}$ in the middle coordinate with
+$\gamma_{S,v}$ in the same line, by surjectivity of the
+plane projection of the ramified space. This uses the
+identification of grades at a split place.
+
+At (ii) the pure bottom plane belongs to $L_v^\perp$:
+where $\Pi_v=FD_v$ use $Y_v\in(D_v^\perp)^2$, and
+otherwise use the zero comparisons. At (iii) the trial
+is locally Kummer by the unramified condition. At the
+fresh places it is locally Kummer by direct sums.
+At (i) the indicated correction pairs trivially with
+every global first row on $B$. For the pure rows this
+uses the disjoint supports of $B_0$ and the coupled
+places. For torsion its middle component is ramified
+in the same coordinates.
+
+The primary pairing on $B_P$ therefore has no cross
+entries between $B_0$ and the pure matrix rows. The
+remaining entry between the two symmetric rows is fixed
+by the old comparisons as in Section~\ref{sec:middleprobe}.
+
+Suppose this entry is zero. At (iv) the discrepancy of
+each symmetric trial then annihilates all four global
+matrix and torsion rows by the sum formula for the
+primary pairing, including vanishing against torsion.
+Those rows span the local condition, by independence
+of the characters and the nonzero coefficient from
+torsion. Thus the trial is locally Kummer here too.
+For repeated identical places, the entries in this
+calculation are equal, since the scalar second letter
+modulo coboundaries is unique as $D_v^\perp=0$.
+The total multiplicity is invertible.
+
+Choose one global middle correction $\gamma_S$ on the
+old group. Locally this may be changed by $T_v^\perp$,
+the pure middle part of $L_v^\perp$. The global tests
+are $H^\perp\cap T$, which belong to $G_{\rm mid}$ and
+at (i) are therefore on the ramified line. All tests on
+the indicated correction vanish. At $p_0$ use its direct
+sum condition in making this choice as explained above.
+The corrections are additive, so vanish at the terminal
+primes. We obtain global locally Kummer trials
+\begin{equation}\label{middlefour:trial}
+    (\lambda\Delta_S,Sr+\lambda SY),
+                 \qquad \Delta_S=\delta_S+\gamma_S .
+\end{equation}
+As before, common shifts by multiples of $r$ at split
+places are harmless. For $J$ take $\Delta_J=\delta_J$.
+In what follows the extra constructions for symmetric
+matrices are needed only if the indicated primary entry
+on them is zero.
+
+\subsection{The primary and secondary entries}
+
+On the $b$ additional $B_0$ classes prescribe a
+nonsingular alternating form. Their supports are disjoint.
+For the change formula of Lemma~\ref{gen:change}, use
+commutators of positive elements dual to these odd
+classes and trivial on all additive characters. They may
+also be made zero on $\tau,\rho$. These commutators lie
+over $L$, and the middle metric is nonzero. The changes
+give the alternating entries independently.
+
+For $A_P$ subtract torsion to arrange that each odd
+plane component vanishes at $p$, as in
+Section~\ref{sec:middlegraph}. Keep the pure rows as
+they are. All these representatives then vanish also
+at $q,o$ and are literally old classes. Require
+\eqref{middleprobe:Lzero} for each private $\mu_i$,
+with both components zero. This preserves the entries
+$1,0,0,0$ just arranged, since $L_i$ contains the
+primitive against $\nu$. For any extra tests with
+zero odd row use Lemma~\ref{middlelocal:kernel}.
+In particular its abelian compatibility applies to all
+the $\alpha$ readings. The commutators used for the
+scalar second-letter gauges may be taken trivial on
+the $\mu_i$ on the entry with $r=0$, so preserve the
+$\beta$ readings on the private tests too.
+
+All primary entries on $A_P$ between representatives
+other than $\nu$ are free using positive commutators
+on $\ker r$ dual to their independent middle projections,
+zero on the odd data. For the mixed representatives
+use the primitive of the full product, which is locally
+zero in cohomology by split isotropy and vanishing of
+additive degree two at nonsplit places. These commutators
+preserve the readings with one factor from $r$.
+Thus after pairing $\nu$ with $\mu_1$, take the
+radical modulo torsion to be zero if the symmetric
+entry on $B_P$ is nonzero, and exactly
+$\langle\mu_2,\mu_3\rangle$ otherwise. Indeed the
+dimension modulo torsion is $2+b-d_B$, even, and
+the fixed entries of $\nu$ with the two reserved
+vectors vanish. Entries of $\nu$ on the remaining
+basis do not hinder a nonsingular completion, as
+one can first subtract multiples of $\mu_1$ there.
+
+In the former case Lemmas~\ref{middlelocal:kernel}
+and \ref{middleaxis:ordered} now suffice, as in the
+argument following Lemma~\ref{middlelocal:PT}. In the
+latter case use the secondary computation of
+Section~\ref{sec:middleprobe} on the private tests,
+with $w_S=c_S=0$ in \eqref{middleprobe:corrected}.
+Prescribe a perfect pairing of the symmetric plane
+against $\mu_2,\mu_3$, and zero entries on $J$.
+For the other tests with zero odd row use
+Lemma~\ref{middlelocal:kernel} as before. These
+controls are compatible: the additional tests can
+use the operations with $[z,h]$ in that lemma
+trivial on the private $\mu_i$. All three-letter
+operations preserve the primary entries and the
+scalar gauges. We track their interaction with the
+fourth-letter abelian data below.
+
+The rank argument at the end of
+Section~\ref{sec:middleprobe} now applies. In
+particular, writing $D_i$ for the three-primary
+Tate--Shafarevich groups in this paragraph only, we
+have
+\[
+         K_i\cap\lambda^2D_i=0,\qquad K_i=D_i[\lambda],
+                         \quad i=A,B .
+\]
+Hence $\lambda^2D_i=0$ on both grades: otherwise
+the last nonzero element of a chain of iterates of
+$\lambda$ contradicts one of these equalities.
+In particular $R_B=K_B\cap\lambda D_A=\lambda D_A$.
+Let $x_3$ be the image in $D_B$ of a solution of the
+third-letter matching. Such a solution exists by the
+two lemmas just used. Its truncation $x_2=\lambda x_3$
+vanishes if and only if $x_3$ annihilates $R_B$ by
+adjointness. The symmetric rows span $R_B$ since
+the marked row is genuine by the same rank argument.
+It is these last two tests that we must impose.
+Once imposed, a genuine continuation of the prescribed
+two-letter lift differs at the bottom from the matched
+three-letter cochain by a first Selmer class on $B$.
+Equality of truncations here may be made literal by
+a coboundary. Since the plane part of every such class
+is a matrix multiple of $r$, the difference is absorbed
+in the genuine scalar lifts and the free middle letter.
+
+\subsection{A pair of cochains for the fourth test}
+
+Fix $S\in\mathscr C$. We construct an old cocycle
+$x_S=(d_S,\Delta_S,Sr)$ in $M$ and an old additive
+cochain $P_S$ with
+\begin{equation}\label{middlefour:cochains}
+ dd_S=-r\cup\Delta_S-D\cup Sr,\qquad
+ dP_S=[x_S\cup\eta].
+\end{equation}
+Here $D$ is again the matrix in the action on $M$,
+and the bracket denotes cup followed by the indicated
+pairing. All these choices can be made linearly in $S$.
+The first right hand side is closed by the action
+formula. It is zero in cohomology locally. At (i) one
+can write
+\[
+       x_S=k\eta+(d',\Delta_S-k\delta_J,0),
+\]
+where the middle difference is proportional to $\tau_v$.
+Indeed $T_v$ is the full middle space, by the two components
+in Lemma~\ref{middledirections:coupled}. Thus there is no
+ambiguity in the ramified correction. Take $d'$ to be the
+corresponding multiple of $u\tau_v^2/2$, with square
+pointwise. At (ii) the first right side vanishes, at (iii)
+the data are unramified, and at (iv) additive degree two
+vanishes. This gives the first cochain globally.
+
+We make the indicated choice at (i) modulo $D_v^2$, and at
+(iii) choose the unramified solution modulo $D_v^2$.
+The second right side is now locally exact. At (i) use
+$[\eta\cup\eta]=0$ in cohomology by symmetry. The extra
+term involving $d'$ pairs trivially with $Jr$ since
+$u^tJu=0$, and the two middle terms both come from
+the same character. Changes in $D_v^2$ pair trivially
+with $Jr$ at split places. At (ii) the mark vanishes.
+The remaining cases follow from the same unramified
+and degree-two arguments.
+
+At a private place additionally choose $d_S$ so that
+$x_S$ is a local Kummer of the fivefold. Indeed
+$\Delta_S$ there lies on the line of $\tau+\rho$ by
+\eqref{middlefour:trial}. Dividing the middle kernel
+point on the fivefold gives this line with zero plane
+component: apply the first digit to the middle vector,
+using $r=0$. Choose the corresponding dual plane part
+modulo $D_v^2$. Every change in $D_v^2$ is itself
+locally Kummer by division of dual plane kernel points,
+since the scalar twist is ramified there.
+
+All these choices modulo $D_v^2$ are possible by changing
+$d_S$ by additive global characters. The only test in each
+coordinate is $\tau$, met by leaving the pivot free. The
+pivot has zero mark and no private tests. Thus both equations
+of \eqref{middlefour:cochains} follow by the same degree-two
+injection. The cocycles and cochains are chosen before the
+terminal primes.
+
+Let $Y,Z$ be the scalar continuations in a solution of
+\eqref{middlelocal:prescribed}. Extend the genuine scalar
+lifts to four letters, denoting them by $E_4$. Thus
+\[
+ E_4=r+\lambda Y+\lambda^2 Z+\lambda^3 W .
+\]
+We may take such extensions: the plane adjustments in
+Lemma~\ref{middlelocal:PT} at the third letter are genuine
+first classes. Fix constant lifts of the matrices and use
+the same lifts for all projections. At each local place
+write a Kummer continuation of the matched threefold cochain as
+\begin{equation}\label{middlefour:Pfour}
+ (\lambda\delta_J+\lambda^2 m+\lambda^3 n_v,\
+  J E_4-\lambda^2G^{-1}\eta_d-\lambda^3G^{-1}d_v).
+\end{equation}
+Represent the coefficients of the original graph over
+$\OO$ using the chosen lifts. Changing how the fixed first
+letters lift only changes the corresponding fixed terms.
+
+Put $X_v=(d_v,m,JY)$ in $M\chi$. On the graph lattice the
+two projections in \eqref{middlefour:Pfour} and $JE_4$
+give the two-letter lift $\eta+\lambda X_v$ on the fivefold.
+In fact both projections are multiplied by $\lambda$ from
+the original lattice coordinates. The difference of the
+projected planes is the dual component times
+$\lambda^2G^{-1}$, and the projected middle is the middle
+component times $\lambda$. This checks the cocycle equation
+through precisely the required precision.
+
+Separating off the scalar first digit as in
+\eqref{basejoint:equation}, we obtain
+\begin{equation}\label{middlefour:local}
+           d_M X_v=C-\tau'\cup\eta ,
+\end{equation}
+where $C$ is fixed. Here $d_M$ denotes the cochain
+differential using the indicated signed action. Explicitly,
+if $(1+\lambda f_g)R_g$ is the action through two letters
+after removing the scalar first digit, then
+$C(g,h)=-f_g R_g\eta(h)$. In particular all unknown scalar
+third and fourth letters have disappeared from this equation.
+
+Choose a fixed scalar two-cochain with
+$d\Theta_0=-[x_S\cup C]$. Juxtaposition in parentheses
+denotes pointwise product. The sum of invariants of
+\begin{equation}\label{middlefour:function}
+ \Theta_0-[(x_S\tau')\cup\eta]+\tau'\cup P_S
+                           -[x_S\cup X_v]
+\end{equation}
+is, up to a common nonzero unit, the required test of $x_3$
+against the symmetric row. Indeed
+$d(x_S\tau')=-x_S\cup\tau'-\tau'\cup x_S$ with the natural
+interchange of factors. Thus the differential of the first
+three terms is $-[x_S\cup(C-\tau'\cup\eta)]$.
+To check the obstruction formula, use the global trial
+$X^0=(0,m,JY)$ instead of $X_v$. The differential of the
+whole expression is then
+\[
+                 [x_S\cup(d_M X^0-C+\tau'\cup\eta)] .
+\]
+The second factor is supported on the dual plane alone,
+since the middle and plane equations already hold. Its
+dual plane coordinate is the defect of the plane in
+\eqref{middlefour:Pfour} with $d_v$ omitted, multiplied
+by $-G$. The scalar projection has no defect. The middle
+defect of the threefold at the fourth letter is paired
+with zero. Thus this is the usual primitive for the
+obstruction against $(0,Sr)$, up to the indicated unit.
+Replacing $X^0$ by $X_v$ gives the local correction as
+in \eqref{middleprobe:local}. This proves the formula.
+
+\subsection{Independence of the higher local choices}
+
+We check that at the old places the invariant in
+\eqref{middlefour:function} is fixed. First keep $Y$
+literally fixed and compare two choices. Use restriction
+to the sign field, dividing the sum of invariants by two,
+so the old scalar digits are fixed. Denote differences
+by a prefix $\partial$. The differences of the scalar
+and threefold four-letter cochains are divisible by
+$\lambda^2$. After division they are locally Kummer
+through length two, since the inclusion of the two-letter
+kernel into the four-letter kernel preserves the image in
+the cohomology of the abelian variety. They are
+\[
+ \partial Z+\lambda\partial W,\qquad
+  \big(\partial m+\lambda\partial n,\
+     J\partial Z+\lambda(J\partial W-G^{-1}\partial d)\big).
+\]
+The letters in this display can equivalently be defined by
+the differences, so that the choices of lifts of residue
+coefficients do not matter.
+
+Take the pairing of the threefold difference against
+\eqref{middlefour:trial}, putting the trial first and
+conjugating it. Subtract the pairing of the two scalar
+columns $S(r+\lambda Y)$ and
+$J(\partial Z+\lambda\partial W)$ with the same plane metric.
+Both invariants vanish by local Kummer orthogonality, since over the sign field one may use any matrix on the scalar
+copies. For the Hermitian notation, taking the coefficient
+of $\lambda$ over $\OO/\lambda^2$ is the alternating
+trace pairing up to a unit, and the other coefficient is
+obtained by multiplying one Kummer by $\lambda$.
+After subtraction the coefficient of $\lambda$ at $g,h$ is
+\[
+  -\Delta_S(g)\partial m(h)
+        -(Sr(g))^t(\partial d(h)+r_g\partial m(h))
+        =-[x_S\cup\partial X_v](g,h).
+\]
+Indeed the first column below the middle diagonal of the
+threefold action has first digit $-G^{-1}r_g$, by the
+isometry and the upper row $-r_g^t$. The common scalar
+terms and any next coefficient of the plane metric cancel.
+This proves independence of all the unknown higher letters.
+
+A common change $Y\mapsto Y+c r$ at a split place is
+realized by adding $c\lambda$ times both local lifts,
+changing $X_v$ by $c\eta$. This has zero pairing with
+$x_S$ by \eqref{middlefour:cochains}. A compatible
+change of scalar identification has just this effect on
+the sign field. At a private place a change by $\tau d$
+in $Y$ can be made by adding the two projected
+coboundaries of the plane vector $Jd$.
+This amounts to changing $X_v$ by the Kummer of the
+first-kernel vector $(0,0,Jd)$ of the graph. In fact
+the action is trivial modulo $\lambda$ here. Taking the
+graph coboundary and dividing by $\lambda$ gives this
+Kummer, while the two projections to the ordinary lattices
+each multiply by $\lambda$. It pairs to zero by our local
+choice of $x_S$. This completes the old-place check.
+
+\subsection{The two terminal readings}
+
+At a terminal representative $f$ impose
+\begin{equation}\label{middlefour:vanish}
+                      d_S^\alpha(f)=0
+                     \qquad(S\in\mathscr C).
+\end{equation}
+Here the superscript selects the first coordinate. At the
+terminal places the mark is trivial, $\Delta_S=0$, and $x_S$
+is an unramified dual plane vector. Therefore the invariant
+of $[x_S\cup X_v]$ is zero. Indeed the inertia value of
+$Y_\alpha$ is zero by the ordering, and the remaining column
+$J e_\beta$ pairs to zero by \eqref{middlefour:vanish}.
+Thus the new part of \eqref{middlefour:function} is just
+a common nonzero unit times the sum of the two evaluations
+of $P_S$. The auxiliary $o$ is split in all the fixed data.
+Both the imposed zero and this last reading are independent
+of conjugation over $L$: there $r(g)$ is a multiple of
+$e_\beta$, and in the formulas for conjugating $f$ the
+only possible contribution to $P_S$ pairs $d_S(f)$
+with $Jr(g)$. The readings at $f$ are taken after killing
+the lines and all old additive characters.
+
+We give the compatibility check with all the earlier
+readings. Use positive $g_\alpha,g_\beta$ mapping under
+$r$ to the coordinate columns, and put
+$z=[g_\alpha,g_\beta]$, with commutator $aba^{-1}b^{-1}$.
+Its matrix $D_z$ is nonzero skew. For $r(g)=w$ the element
+$N_w=[g,z]$ is trivial on the lines and
+\begin{equation}\label{middlefour:N}
+              x_S(N_w)=(-D_z S w,0,0).
+\end{equation}
+Indeed $R_g,R_z$ commute, and the middle component of
+$x_S(z)$ is zero since $S$ is symmetric. This computation
+does not use the values of the auxiliary additive corrections.
+
+For any $S$ with $S_{\beta\beta}=0$, the first coordinate
+$d_S^\alpha$ is a character on $G_L$, by
+\eqref{middlefour:cochains}. To make its total Artin
+constraint zero, multiply the local plane element by a base
+scalar at an extra good place with prescribed positive
+Frobenius $h$. This acts on that total by the transfer
+of $h$, up to inversion, since the scaled local ideal is
+a base ideal and the norm is unchanged modulo cubes.
+Such a place can be taken after fixing all the cochains,
+by Chebotarev. Use an initially unramified local plane
+element made of units. It exists for sufficiently large
+residue field with the prescribed unramified norm class:
+the unramified character is a local Kummer on the
+good curve, and one may avoid a fixed finite number of
+exceptional reductions. In fact the coset of points over
+the residue field has size at least one third of the group
+order by cyclicity of the kernel, tending to infinity by
+the Hasse bound. Its lift gives the required units via
+the ordered divisions. Scaling leaves the local comparison
+unchanged under the indicated identification. These places
+just prescribe auxiliary factors in the fixed ideal in the
+norm-plane theorem. No Selmer condition changes there.
+
+Take first $h=g_\beta$. Its three conjugates in the transfer
+have product with first reading
+\[
+                     d_S^\alpha([g_\alpha,z])
+                      =-e_\alpha^t D_z S e_\alpha .
+\]
+Indeed the conjugates are $h,zh,[g_\alpha,z]z^2h$ and
+the reading is additive on $G_L$. This controls the
+off-diagonal coefficient. If $u=e_\beta$, take also
+$h=g_\alpha$. Its transfer is represented by $g_\alpha^3$.
+The first reading is $-S_{\alpha\alpha}$ since
+\[
+ x_S(g_\alpha^3)
+   =(R_{g_\alpha}-1)^2x_S(g_\alpha)
+   =(-e_\alpha e_\alpha^tS e_\alpha,0,0).
+\]
+The two transfers preserve the prescribed lower data.
+The line group has exponent three and class two.
+In the transfer for $g_\beta$ a primitive with differential
+a cup of two characters has conjugate values in arithmetic
+progression, and its three cross terms agree. For $g_\alpha^3$
+one uses the sum of three equal values and three equal
+cross terms. This applies also to odd characters on the
+positive group.
+
+For the first representative the individual readings
+with $S_{\beta\beta}=0$ can be set to zero by multiplying
+by powers of $[g_\alpha,z]$ and, when needed, $g_\alpha^3$.
+Multiply the second by the inverse changes so as to preserve
+the product in the abelianization over $L$. For the first
+operation use \eqref{middlefour:N}. The second readings now
+vanish by the adjusted total. When $u=e_\alpha$ there is
+one further matrix with $S_{\beta\beta}=1$. For this one
+adjust both representatives separately by $[g_\beta,z]$,
+a commutator over $L$, which works by
+\eqref{middlefour:N}. Thus \eqref{middlefour:vanish}
+has been achieved after the degree-two choices.
+
+One can now make the third-letter choices described above.
+They preserve \eqref{middlefour:vanish}. In fact
+$[g_\beta,[g,h_i]]$ has no effect on $x_S$ since $r(h_i)=0$,
+so $[g,h_i]$ has trivial line image, zero middle and
+zero plane in $x_S$. Also $[z,h_i]$ has no effect:
+$r(h_i)=r(z)=0$ and the action of $z$ adds only a
+term from the plane. The transfers for the private
+$S_{\alpha\alpha}$ readings have $r(h)=0$. In this case
+the conjugate dual values of $x_S$ in the transfer are
+in arithmetic progression, since the plane part is zero,
+the middle part is constant and the action on $h$ is
+trivial on lines. Their product thus has zero dual value.
+These checks also apply to the extra zero-odd-row tests
+in Lemma~\ref{middlelocal:kernel}.
+
+Finally use the commutators $[g_\beta,N_w]$ over $L$.
+Here $\eta(N_w)=0$ since the mark factors through the
+lines. By the second equation of
+\eqref{middlefour:cochains} the change of $P_S$ is
+\[
+                (-D_z S w)^t J e_\beta ,
+\]
+a fixed nonzero unit times $w^t S e_\beta$. These
+commutators preserve $x_S$ and all the previous data:
+$N_w$ is trivial on the lines, its value on $x_S$ is a
+fixed dual vector, and it vanishes on all primary
+characters and two-letter primitives. In particular
+the differentials \eqref{middleprobe:LV} give zero
+change of the three-letter readings. If $u=e_\alpha$
+this controls both entries. If $u=e_\beta$ there remains
+$S_{\alpha\alpha}$. Use $[g_\beta,g_\alpha^3]$, again a
+commutator over $L$. The same calculation applies, now
+with dual vector $-e_\alpha S_{\alpha\alpha}$ by the
+cube formula. The change is a nonzero multiple of this
+last entry, and all earlier data are again preserved.
+
+Thus both invariants of \eqref{middlefour:function}
+can be set to zero in the finite Frobenius problem. The
+unramified auxiliary places used for transfers are chosen
+before applying the norm-plane theorem. These operations
+do not require adjusting anything after the primes have
+been selected. The argument following
+\eqref{middlefour:trial} and the two matching lemmas
+therefore give the claimed genuine comparison.
+\hfill$\square$

@@ -1,0 +1,640 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\section{Two prime ideals on a relative cubic norm plane}
+\label{sec:normprimes}
+
+The prime ideals needed on the trace-zero plane can be found
+by treating the condition on a product as one bilinear equation
+over the base field. A small-prime sieve gives a lower bound
+for one variable. A second moment over the other variable
+then restores primality. In this argument a cross product of
+two vectors in three variables determines the remaining
+variable up to scalars, and the content of that cross product
+is the important finite-place condition.
+
+All number fields and all the Frobenius data below are fixed
+before increasing the height parameter. Constants may depend
+on them and on the local data. No effective bound for the
+first solution is needed.
+
+\subsection{Statement}
+
+Let $k$ be a number field of degree $d$, let $L/k$ be a cubic field,
+and put $V=\ker\ell$ for a nonzero $k$-linear map $\ell:L\to k$.
+Fix a finite Galois extension $M/L$. Let $J_1,J_2$ be nonzero
+fractional ideals of $L$. At finitely many finite places $v$ of $k$
+prescribe $a_v,b_v\in(L\otimes_k k_v)^\times$, local generators of
+$J_1,J_2$, with $\ell(a_v b_v)=0$. At infinity prescribe
+$a_\infty,b_\infty\in (L\otimes\mathbb R)^\times$ with the same
+relation. Fix open neighborhoods of these data, as small as desired.
+The finite set $S$ includes the primes over which $M/k$ ramifies
+(i.e. the ramification of a normal closure), the support of both ideals,
+and the finitely many bad primes of the trace lattice and coordinates
+described below. At additional good places one can always choose local
+units satisfying the relation, by enlarging the fixed exceptional set
+to include small residue fields. At bad places local input is required.
+
+For $i=1,2$ prescribe $g_i\in G=\operatorname{Gal}(M/L)$. The compatibility
+condition is the following. Write $r_i$ for an element of $L^\times$
+sufficiently close to the corresponding specified generator at all $S$
+and with the prescribed real signs. Require
+\begin{equation}\label{normprimes:eq1}
+ \operatorname{Art}_{M^{[G,G]}/L}((r_i)J_i^{-1})= g_i^{\rm ab}.
+\end{equation}
+The ideal is prime to all $S$, and weak approximation and the conductor
+show this is well-defined. We use arithmetic Frobenius in both expressions.
+
+\begin{theorem}\label{normprimes:theorem}
+For all sufficiently large $B$ and a sufficiently large fixed
+$M_0$ there are $a\in J_1,b\in J_2$ such that
+\begin{enumerate}
+\item $\ell(ab)=0$, and all the finite conditions hold,
+\item $a/A,b/B$ satisfy the infinite conditions, where
+  $T=(\log B)^{M_0}$ and $A=B^2/T$,
+\item $(a)=J_1\mathfrak P,\ (b)=J_2\mathfrak Q$ for primes of absolute
+  degree one, with Frobenius conjugate to $g_1,g_2$ respectively.
+\end{enumerate}
+The primes below $\mathfrak P,\mathfrak Q$ are distinct, even as
+rational primes, since the norms have orders $A^{3d}$ and $B^{3d}$.
+The proof gives $\gg A^{2d} B^{2d}/(\log B)^2$ pairs.
+
+\end{theorem}
+
+\begin{corollary}[Product form]\label{normprimes:product}
+Suppose only $w_v\in V_v\cap L_v^\times$ is specified,
+with $J$ the ideal of these local elements at $S$ and trivial elsewhere.
+Here $V_v=V\otimes_k k_v$ and $L_v=L\otimes_k k_v$. At infinity also prescribe such a $w_\infty$.
+Then one gets $w\in V$ with $(w)=J\mathfrak P\mathfrak Q$, the stated
+Frobenius classes, and $w,w/(AB)$ close to the corresponding finite
+and infinite data respectively. The only condition is that \eqref{normprimes:eq1} for
+$w,J$ holds with right hand side $g_1^{\rm ab}g_2^{\rm ab}$.
+\end{corollary}
+\begin{proof}
+Take $J_1$ a prime outside $S$ whose inverse has Artin symbol
+$g_1^{\rm ab}$ and put $J_2=J/J_1$. At the original places take
+$a_v=1,\ b_v=w_v$. At the newly added place take any local generator
+of $J_1$ and divide a unit of the plane by it to obtain $b_v$.
+These changes do not alter the stated Artin symbols, by unramifiedness
+at this place. Indeed $r_1$ can be taken positive at the real places
+and congruent to one at the original conductor, so only the inverse
+ideal contributes to the first Artin symbol. The second equality
+follows by multiplication. Apply Theorem~\ref{normprimes:theorem}
+and put $w=ab$.
+\end{proof}
+
+Any separable irreducible homogeneous binary cubic over $k$ is
+$c N_{L/k}(s-\gamma t)$ with $c\in k^\times$, $L=k(\gamma)$ cubic,
+after a coordinate choice. Thus one can prescribe the bad-place factors,
+leave exactly two new primes of valuation one, and prescribe their
+Frobenius in any fixed extension of $k$ subject to the following rule.
+Pass to a common Galois overfield $M/k$. Each prescribed conjugacy
+class must admit a representative fixing the chosen root, hence in
+$\operatorname{Gal}(M/L)$, and the two representatives must satisfy
+the product condition \emph{over $L$}. This is often stronger than the
+condition over $k$. The result does not prescribe mutual residue symbols
+of the two fresh primes.
+
+\subsection{Prime weights with auxiliary Frobenius}
+
+We prove Theorem~\ref{normprimes:theorem} in the remainder of this section.
+We start with one variable. Use coordinates on the
+lattice $J\subset L_\infty=L\otimes\mathbb R$ and normalize real volume by its covolume.
+For one set of data satisfying \eqref{normprimes:eq1}, a scale $X$, and an archimedean
+center $z_*\in (L\otimes\mathbb R)^\times$, there is a nonnegative weight $P_X(z)$ supported on
+the desired prime elements with prescribed Frobenius and on an
+arbitrarily small fixed neighborhood of $z_*$ for $z/X$. It is
+$O(\log X)$. At $S$ it is supported on small additive balls $\mathcal C$
+about the prescribed local generators. There is a compactly supported
+smooth nonnegative function $w$ on the infinite space, positive near
+$z_*$, with the following distribution. For any fixed $H,K$, in boxes
+in the scaled coordinates, and any residue class of any
+$\mathcal O_k$-modulus of norm $\le(\log X)^H$, we have
+\begin{equation}\label{normprimes:eq2}
+ \sum P_X(z)= X^{3d} \int_{\rm box} w(u)\,du
+       \cdot \mu_{\rm prime}(\text{residue class})
+       +O_{H,K}(X^{3d}(\log X)^{-K}).
+\end{equation}
+Here $\mu_{\rm prime}$ is the product of normalized additive probability
+on $\mathcal C$ at $S$ and normalized probability on the local generators
+of $J$ at every other place. This means a unit in \emph{each} $L$-factor.
+Coordinate changes into a sublattice of $\mathcal O_k^3$ of fixed index
+only affect a constant in $w$ if volume is renormalized.
+
+For the prime element estimate we use
+\href{https://doi.org/10.4099/jjm1924.26.0_1}{Mitsui,
+\emph{Generalized prime number theorem}}, in the
+fractional ideal formulation of
+\href{https://arxiv.org/pdf/2209.11816\#page=10}{Kai,
+\emph{Notes on Mitsui's prime number theorem with Siegel zeros},
+Theorem~3.1.1}. For any fixed field $H_0$ of degree $n$,
+fixed fractional ideal $I$, and any generating class modulo
+$\mathfrak q I$ of $I$ with $N\mathfrak q\le(\log Y)^C$,
+the sum over $u$ in the class with $(u)I^{-1}$ prime,
+weighted by $\log N((u)I^{-1})$, in a box in a fixed
+compact unit patch dilated by $Y$, is
+\[
+       \frac{c_{H_0}\operatorname{vol}(\mathrm{box})}
+                   {NI\,\phi_{H_0}(\mathfrak q)}
+                 +O_{C,K}(Y^n(\log Y)^{-K})
+\]
+for every fixed $K$, with ordinary infinite volume,
+$c_{H_0}>0$, and $\phi_{H_0}(\mathfrak q)$ the number of
+generating residues. Open or half-open boxes give the same
+estimate by the elementary lattice count for the faces.
+
+We recall why a possible exceptional zero in this statement
+can be discarded at polylogarithmic modulus. For a primitive
+quadratic Hecke character $\psi$ of fixed field and conductor
+norm $Q$, one has $1-\beta\gg_\epsilon Q^{-\epsilon}$ for each
+real zero $\beta$ close to one. To see this, if necessary
+fix another character $\psi_0$ with a real zero
+$\beta_0>7/8$ arbitrarily close to one. Form the Dedekind
+zeta function $Z$ of the biquadratic extension given by the
+two distinct characters. It factors into the original zeta
+function and the three primitive Hecke factors of
+$\psi_0,\psi,\psi_0\psi$. For $X_0=(Q+2)^A$ shift the
+integral of $Z(\beta_0+s)\Gamma(s)X_0^s$ from $\Re s=2$
+to $\Re s=-1/4$. Its initial value with the usual
+normalization is at least $\exp(-1/X_0)$ by nonnegativity
+and the unit ideal. The potential residue at zero vanishes.
+The shifted integral is
+$O_{\psi_0}((Q+2)^{C'}X_0^{-1/4})$ for a constant $C'$
+depending only on the base field. This is the polynomial
+strip bound from the functional equation and convexity,
+since the product character has conductor norm
+$O_{\psi_0}(Q)$.
+Take $A>4C'+4$ fixed. The residue of $Z$ at one is
+therefore $\gg_{\psi_0} X_0^{\beta_0-1}$. Given $\epsilon$,
+convexity in a sufficiently narrow strip at one and Cauchy's
+inequality give
+$|L(1,\psi_0\psi)|+|L'(\sigma,\psi)|
+\ll_{\epsilon,\psi_0}(Q+2)^{\epsilon/4}$
+for $\sigma$ sufficiently close to one. Choosing
+$A(1-\beta_0)<\epsilon/2$ proves the claimed bound by the
+mean-value theorem. If no such $\psi_0$ is available the
+bound already holds. Fixed exceptional characters cause
+no difficulty. Thus for $Q\le(\log Y)^C$ the exceptional
+term of Kai's theorem is absorbed in the displayed error
+by taking $\epsilon$ small enough. This argument is
+ineffective.
+
+Return to \eqref{normprimes:eq2}. By compatibility, Chebotarev in the compositum with
+a sufficiently deep narrow ray field gives a prime $p_0$ of $L$ of
+absolute degree one with Frobenius $g$ up to conjugacy and a generator
+$z_0$ of $Jp_0$ in the required neighborhoods and signs. We may exclude
+all fixed primes.
+Indeed, choose the ray modulus supported above $S$
+sufficiently deep, including all real places. On its
+intersection field with $M$ the Artin class of $(r)J^{-1}$
+and $g$ agree by \eqref{normprimes:eq1}. Thus this ray
+class and $g$ can be prescribed together. A prime in that
+ray class gives the asserted generator by multiplication
+of $r$ by a totally positive element congruent to one at
+the prescribed precision. Primes of absolute degree greater
+than one have density zero. Similarly the choice of prime
+above $p_0$ with Frobenius $g$ over $L$ gives relative
+degree one on restriction to $M^{\langle g\rangle}$.
+Put $H_0=M^{\langle g\rangle}$ and choose a prime
+$P_0$ of $H_0$ over $p_0$ of relative degree one with Frobenius $g$
+in $M/H_0$. For $u$ in $I=P_0^{-1}$ with $(u)I^{-1}=P$ prime and
+$P$ of absolute degree one, set
+\[
+ z=z_0 N_{H_0/L}(u).
+\]
+Then $(z)=J N_{H_0/L}(P)$. Impose signs $u>0$ at all real embeddings
+and $u$ near 1 at all primes over $S$, sufficiently deep that $P$ has
+Frobenius $g$ in the cyclic extension $M/H_0$. This forces the desired
+class below. We may take the image of the principal unit groups under
+norm to be a full small principal unit group at each component over $S$,
+since on sufficiently deep principal units logarithm identifies norm with
+trace on fractional ideals. If necessary restrict further by taking the
+preimage of a smaller ball. The pushforward of normalized measure is
+normalized measure there. These finite balls can be arranged to contain
+the specified local generators. Fix the norm subgroups using $M/H_0$
+before prescribing the precision on $z_0$ in the ray class. At every other prime, including $p_0$, after
+local identification of $I$ with the free rank-one module, norm carries
+the generator measure onto the generator measure, by unramifiedness
+and surjectivity on local units. The fixed multiplier $z_0$ compensates
+for $P_0^{-1}$.
+
+In infinite coordinates choose a small smooth weight on
+$u/Y$, $Y=X^{1/[H_0:L]}$, positive at one preimage of $z_*$ under
+$u\mapsto z_0N(u)$. A preimage with all real coordinates positive
+exists by the signs. This norm map is a submersion there. Its volume
+pushforward has a smooth density positive near $z_*$. Define $P_X(z)$
+by summing these weights times $\log NP$ over all such lifts $u$.
+There are boundedly many lifts per $z$. Each lift uses one of
+boundedly many primes above the given prime, and the ratio of lifts
+using the same prime is a unit in a fixed compact region. The prime theorem above
+applies to all required residue classes upstairs, their total number
+polylogarithmic. Subdivide the scaled infinite coordinates by boxes
+of mesh $(\log X)^{-C_1}$ to handle the smooth weight and the preimages
+of target boxes. The boundary tubes have volume $O((\log X)^{-C_1})$
+by submersivity on a fixed compact patch, uniformly in the box.
+Increase $C_1$ and the log saving in Mitsui as needed.
+Discarding prime ideals of higher absolute degree costs
+$O(X^{3d/2}(\log X)^2)$, by the same bounded-unit observation.
+This proves \eqref{normprimes:eq2}.
+
+\subsection{Lattices and the rough lower bound}
+
+Choose dual bases for the nondegenerate pairing $(a,b)\mapsto\ell(ab)$
+and clear fixed denominators, so $J_1,J_2$ become full lattices
+in $\mathcal O_k^3$, equal to it outside $S$, and the equation is
+$a\cdot b=0$. At good primes the pairing on the integral lattices is
+perfect up to a unit, of the form $\operatorname{Tr}_{L/k}(uab)$
+with $u$ a local unit. Shrink the fixed neighborhoods as needed.
+In all archimedean boxes the vector lengths at \emph{each} embedding are
+comparable to the corresponding scale $A$ or $B$. For an integral
+vector $x$ put $c(x)=\sum_i x_i\mathcal O_k$ and
+$H(x)=\prod_{v\mid\infty}\|x_v\|^{d_v}$ with $d_v=1,2$.
+For both prime weights, $c(a),c(b)$ are fixed ideals $c_1,c_2$ supported
+on $S$. This follows at $S$ by shrinking, and elsewhere since a single
+prime ideal of absolute degree one cannot be divisible by the
+extension of a whole base prime, whose norm is the cube of the
+base norm. Call vectors with those precise contents
+primitive in what follows.
+
+For any nonzero $x$ the lattice of $y\in\mathcal O_k^3$ with
+$x\cdot y=0$ has real covolume
+\begin{equation}\label{normprimes:eq3}
+ \asymp H(x)/Nc(x)
+\end{equation}
+in its $2d$-plane, because the image is $c(x)$ and the product of nonzero
+singular values of the real map is $H(x)$. Its last minimum is
+$\ll \max_v\|x_v\|$ by the evident two-independent-coordinate
+syzygies and a fixed integral basis of $k$. We use the elementary
+fundamental-domain lattice estimate. For a ball of radius $Y$ when
+the last minimum is $O(Y)$, the count in a translate is
+$O(Y^{2d}/\mathrm{covol})$, with error from its volume approximation
+$O((\mathrm{last\ minimum})Y^{2d-1}/\mathrm{covol})$.
+Indeed a covering radius is bounded by a constant times the last
+minimum, and one uses the boundary neighborhood of the ball.
+
+We will use twice the bound
+\begin{equation}\label{normprimes:eq4}
+ \sum_{0<\max_v\|x_v\|\le Y}
+ \frac{Nc(x)}{H(x)}\,1_{Nc(x)>Z}\ll Y^{2d}/Z
+ \quad (Z\ge1),
+\end{equation}
+also with $Z=1$ and weak inequality. For fixed ideal $I$ and embedding
+lengths $\asymp U_v$, let $U=\prod U_v^{d_v}$. If a nonzero vector
+in $I^3$ is present then $U\gg NI$. Each coordinate has $O(U/NI)$
+choices by packing after scaling, since a nonzero difference has
+absolute norm at least $NI$. Thus the contribution for $c(x)=I$
+is $\ll U^2/(NI)^2$. Sum over ideals, using the ordinary $O(x)$
+bound for the number of ideals of norm $\le x$, then over dyadic
+lengths at all embeddings.
+
+Take the preceding prime weights on $a,b$, writing $F(a),P(b)$ for them.
+We may shrink the support of $F$ around the specified center after
+choosing $P$. Put $R=T^\delta$, with $\delta>0$ fixed sufficiently
+small depending only on the fields and the fixed lattice data.
+Let
+\[
+ V(R)=\prod_{\mathfrak l\nmid S,\ N\mathfrak l\le R}
+                  (1-1/N\mathfrak l),
+\]
+with $\mathfrak l$ running over prime ideals of $L$.
+By Mertens' estimate for the fixed field, $V(R)\asymp1/\log R$.
+Define $Q(b)$ supported on the same fixed finite balls and archimedean
+patch as the model in \eqref{normprimes:eq2}, with weight $w(b/B)$ times the fixed
+normalization for those finite balls, multiplied by
+\begin{equation}\label{normprimes:eq5}
+ \frac{1_{c(b)=c_2}}{V(R)}
+ \prod_{\mathfrak l\nmid S,\ N\mathfrak l\le R}
+                         1_{b\notin\mathfrak l J_2}.
+\end{equation}
+The fixed normalization is the reciprocal of the additive probability
+of the balls in $J_2$ at $S$, in the lattice volume convention of \eqref{normprimes:eq2}.
+Thus without the two sieving conditions, $Q(b)V(R)$ has the density
+in \eqref{normprimes:eq2} with unconditioned additive measure away from $S$.
+
+We prove
+\begin{equation}\label{normprimes:eq6}
+ \sum_{a\cdot b=0}F(a)Q(b)\gg A^{2d}B^{2d}.
+\end{equation}
+Temporarily omit the content condition in \eqref{normprimes:eq5}. Apart from
+$O(A^{3d}(\log B)^{-4d})$ vectors $a$ in the support of $F$, the
+first minimum of the plane lattice is at least
+$A^{1/2}/(\log B)^2$. Indeed for every possible nonzero shorter $b$,
+\eqref{normprimes:eq3} bounds the count of orthogonal $a$ by $O(A^{2d}Nc(b)/H(b))$.
+Apply \eqref{normprimes:eq4}. By Minkowski's second theorem and fixed content the
+remaining plane lattices have last minimum
+$\ll A^{1/2}(\log B)^{4d}$.
+By \eqref{normprimes:eq2}, and $F\ll\log B$, the good $a$ have total weight $\gg A^{3d}$.
+
+For each such $a$, the archimedean part of its plane contains a
+ball of radius $cB$ where $w$ is bounded below by a fixed positive
+constant, by continuity and our initial archimedean relation.
+At the finitely many places of $S$ we may require fixed coordinate
+residues on $b$, inside its balls, cutting out a coset of bounded
+index in the plane lattice. This coset exists since the relation
+has the specified solution for the initial $a_v$ and remains soluble
+locally in these balls for all sufficiently close $a$, by solving
+in one nonzero coordinate. Use the Chinese remainder theorem on the
+plane lattice, which is projective of rank two over $\mathcal O_k$.
+This gives a base count of order
+\[
+ B^{2d}/A^d=T^d
+\]
+before the roughness test.
+
+For each good $k$-prime $\mathfrak p$ of norm $q\le R$, exclude
+the residues on the plane that vanish in at least one factor over
+$\mathfrak p$ of norm $\le R$. Write $g(\mathfrak p)$ for their
+proportion. The prime $a$ is a unit at these places, so multiplication
+by $ua$ identifies this with the trace-zero plane in the degree-three
+\'etale algebra over $\mathbb F_q$. In the split case the excluded
+subsets are up to three distinct lines through zero. In the
+$(1,2)$ case the degree-one zero set is a line, the degree-two
+one is the origin. In the inert case the sole zero set is
+the origin. Consequently
+\begin{equation}\label{normprimes:eq7}
+ g(\mathfrak p)=\sum_{\mathfrak l\mid\mathfrak p,\ N\mathfrak l\le R}
+                     1/N\mathfrak l + O(q^{-2}),\qquad
+ \prod_{\mathfrak p}(1-g(\mathfrak p))\asymp V(R).
+\end{equation}
+All factors are positive after inclusion of the small primes in $S$.
+For a squarefree modulus of norm $D_0$ the joint density of excluded
+residues is the product of these $g$'s. The lattice error is relatively
+$O(D_0(\log B)^{4d} T^{-1/2})$ for each residue class, and hence also
+for the count of the union of the relevant classes. Indeed the
+sublattice contains the original lattice multiplied by the integer
+$D_0$ up to a fixed factor for $S$.
+
+Here is a direct lower sieve to keep track of required uniformity.
+Break the primes into blocks
+$R^{2^{-j-1}}<q\le R^{2^{-j}}$, $j\ge0$. In a block the sum of
+$g$'s is bounded absolutely and the product of the surviving densities
+is bounded below, by Mertens over $k$. Use the even Bonferroni
+upper polynomial $U_j$ through order $2K_0(j+1)$ in the excluded
+indicators and the odd lower one $L_j$ one order further.
+A lower bound for the complete surviving indicator is
+\[
+ \prod_j U_j - \sum_j (U_j-L_j)\prod_{i\ne j}U_i.
+\]
+This follows from $U_j\ge 1_{\rm survive}\ge0$ by telescoping.
+Under independent densities, the mean of $U_j-L_j$ is bounded by
+$C^{m_j}/m_j!$ with $m_j=2K_0(j+1)+1$, whereas the means of $U_j$
+are bounded below. Choose $K_0$ fixed so the sum of relative
+differences is at most $1/2$. The expected lower bound is then
+$\gg V(R)$. Every occurring modulus has norm at most $R^{C_0}$
+for a fixed $C_0$, since $\sum m_j2^{-j}$ converges. The sum of
+absolute coefficients times multiplicative densities is
+$\ll(1+\log\log R)\prod_{\mathfrak p}(1+g(\mathfrak p))
+\ll(1+\log\log R)/V(R)$.
+Choose $\delta C_0<1/8$ and then $M_0$ so large that the combined
+lattice error is $o(V(R))$ relative to the initial volume.
+This proves \eqref{normprimes:eq6} without the content condition.
+
+Any failure of the omitted content condition has
+$Nc(b)>R^{1/3}$, since a common good base prime of smaller norm
+would have been excluded. For all such $b$ in the patch sum \eqref{normprimes:eq3}
+for $a$, using $A\gg B$, then \eqref{normprimes:eq4}. The deleted weighted mass
+is $\ll A^{2d}B^{2d}(\log B)(\log R)R^{-1/3}=o(A^{2d}B^{2d})$
+for $\delta M_0$ sufficiently large. This proves \eqref{normprimes:eq6}.
+
+\subsection{Model comparison for small congruences}
+
+For $Q$ the analogue of \eqref{normprimes:eq2} holds with the same $w$, replacing the
+finite measure away from $S$ by the product of local densities
+\begin{equation}\label{normprimes:eq8}
+ d\mu_{\rm rough,\mathfrak p}=
+    1_{\mathrm{primitive\ at\ }\mathfrak p}
+    \prod_{\mathfrak l\mid\mathfrak p,\ N\mathfrak l\le R}
+       \frac{1_{b_{\mathfrak l}\ {\rm unit}}}{1-1/N\mathfrak l}
+       \ d\mu_{\rm add,\mathfrak p}.
+\end{equation}
+These are subprobabilities. The primitive restriction is redundant if
+any local component is required to be a unit. Otherwise it removes
+mass $(N\mathfrak p)^{-3}$, possible only for $N\mathfrak p>R^{1/3}$.
+The product is interpreted on a cylinder event by including the total
+masses at the other places.
+
+To prove this, in the roughness product truncate inclusion-exclusion
+by Bonferroni after the two adjacent orders around $(\log\log B)^2$.
+The sum of the unconditional additive densities of all terms at the
+boundary order $j$ is at most
+$(C+\log\log R)^j/j!$, smaller than every fixed negative power of
+$\log B$. This also bounds the main terms of the error on any extra
+residue restriction. For the primitive condition, only the base primes
+with no component tested in the roughness product need to be used.
+Expand by M\"obius inversion on their ideals up to norm $(\log B)^{K_1}$.
+The absolute tail, applied to the \emph{actual} roughness indicator first,
+is $O(B^{3d}(\log B)^{-2K_1})$ before the normalizing factor $1/V(R)$. Indeed the count for each all-coordinate divisor $I$ is
+$O(B^{3d}/(NI)^3)$ by packing as in \eqref{normprimes:eq4}. The same holds in the additive
+model. Now apply the roughness truncation separately in the finitely
+many primitive sieve terms. There are only
+$\exp(O((\log\log B)^3))=B^{o(1)}$ terms and all moduli, including
+any fixed power of $\log B$ used in the test residue class, have
+norm $B^{o(1)}$. In each term the box count with the smooth weight
+differs from the volume times residue density by $O(B^{3d-1+o(1)})$,
+by ordinary lattice counting (one may pass to a rational integer
+modulus of size $B^{o(1)}$). Taking $K_1$ large enough proves
+the analogue of \eqref{normprimes:eq2}, with arbitrary log saving.
+
+For a $k$-ideal $\mathfrak n$ with $N\mathfrak n\le(\log B)^H$,
+consider the event
+\begin{equation}\label{normprimes:eq9}
+ b\times b'\equiv0\pmod{\mathfrak n}
+\end{equation}
+in two independent residue vectors. For either finite model in each
+coordinate its mass is
+$\ll(\log\log B)^C/(N\mathfrak n)^2$ for some fixed $C$.
+Moreover, replacing one prime measure by the rough measure changes
+this mass by at most
+\begin{equation}\label{normprimes:eq10}
+ \ll \frac{(\log\log B)^C R^{-1/3}}{(N\mathfrak n)^2}.
+\end{equation}
+The same bound holds in total variation restricted to \eqref{normprimes:eq9}. Indeed,
+at primes of $S$, both measures are equal and have bounded density,
+and $b'$ has fixed content. A vector with a unit coordinate spans a
+free direct summand of rank one, so \eqref{normprimes:eq9}, for fixed $b'$, requires
+$b$ to be a multiple of $b'$ modulo the given prime power once
+the fixed content of $b'$ is removed. This has additive probability
+$O_S((N\mathfrak n_S)^{-2})$ at $S$. At good places both vectors
+are primitive and $b$ must be a multiple by a unit. The density
+cost for conditioning on any of the local units at primes dividing
+$\mathfrak n$ is $\ll(\log\log B)^C$, by Mertens (each component
+has norm at most $(\log B)^{3H}$). A difference can arise there
+only at a component of norm $>R$. The sum of changes of normalization
+is $O((\log\log B)/R)$, up to the same density cost. The probability
+cost of allowing such a nonunit is bounded by the same quantity times
+$(N\mathfrak n)^{-2}$ up to that density cost, since dependence with a unit
+multiplier forces $b'$ to have the same nonunit, so first restrict
+$b'$ with probability $1/N\mathfrak l$, then use the multiple count.
+Away from the modulus and $S$ the total lost mass is $O(R^{-2/3})$
+by \eqref{normprimes:eq8}. This proves \eqref{normprimes:eq10}.
+
+\subsection{Bilinear comparison}
+
+Write $G(b)=P(b)-Q(b)$, bounded by $O(\log B)$. We claim
+\begin{equation}\label{normprimes:eq11}
+ \sum_{a\cdot b=0} F(a)G(b)=o(A^{2d}B^{2d}).
+\end{equation}
+On the first vector choose a smooth nonnegative $\psi$ equal to
+one on the scaled support of $F$ and compactly supported where
+each embedding vector is nonzero. By Cauchy the square of the left
+side is bounded by $O(A^{3d}(\log B)^2)$ times
+\[
+ \mathcal E=\sum_{c(a)=c_1}\psi(a/A)
+                \left|\sum_{a\cdot b=0}G(b)\right|^2.
+\]
+It suffices to show $\mathcal E=o(B^{6d}T^{-d}(\log B)^{-2})$.
+Expand in $b,b'$. For proportional pairs there are $O(1)$ choices
+of $b'$ for each $b$, since both have fixed content and balanced
+embedding lengths, so the multiplier is a unit in a fixed compact
+region. By \eqref{normprimes:eq3}, orthogonal $a$ contribute $O(A^{2d}/B^d)$ for each
+pair. The total here is $O(B^{6d}T^{-2d}(\log B)^2)$.
+
+For independent pairs put $x=b\times b'$ and $I=c(x)$. Every $a$
+in the sum is $t x$ for $t\in k^\times$ with $(t)I=c_1$.
+There are $O(1)$ such $t$ in the support of $\psi$, by the same
+unit argument. The following tail estimates are relative to all
+$O(B^{6d})$ boxed pairs with the stipulated fixed contents, using
+the trivial weight bound. Put $D=(\log B)^H$, choosing the fixed
+$H$ much larger than $dM_0+100$.
+
+\begin{itemize}
+\item The pairs with some $\|x_v\|<B^2/D$ have proportion $O(1/D)$.
+  At that embedding the second vector must lie within $O(B/D)$
+  of a fixed real or complex line. Ordinary lattice boxes give
+  this estimate uniformly, since $\|b_v\|\asymp B$.
+\item For independent pairs, $NI>D$ has proportion $O(D^{-1/2})$.
+  For any ideal $J$ of norm at most $D^4$, the proportion with
+  $J\mid I$ is $\ll(NJ)^{-2}$, by conditioning on the first
+  vector and counting the allowed residues of the second as in
+  \eqref{normprimes:eq9}, now just with additive counts. If all prime factors of $I$
+  have norm $\le D^{1/2}$ one can multiply until obtaining a
+  divisor of norm between $D^{1/2}$ and $D$, and sum this estimate.
+  For a prime $\mathfrak p$ of norm $>D^{1/2}$ choose an index $i$
+  with $b_i$ nonzero modulo $\mathfrak p$. By independence there
+  is an index $j$ with $b_i b'_j-b_j b'_i$ nonzero in $k$.
+  Fix $b,b'_i,b'_j$. There are $O(\log B)$ candidate primes
+  by the norm of this minor, and for the last coordinate the
+  congruence prescribes one residue class, with
+  $O(1+B^d/N\mathfrak p)$ possibilities by packing.
+  To obtain the stated bound without a log loss, sum the
+  small-ideal estimate also for $D^{1/2}<N\mathfrak p\le D^2$.
+  Above $D^2$ the crude $O(\log B)$ suffices.
+\item Let $\tau_D(I)$ count ideal divisors of norm at most $D$.
+  Its fourth moment on independent pairs is bounded absolutely.
+  Indeed, group the four divisors by their least common multiple
+  $J$, of norm at most $D^4$, and bound the total by
+  $C\sum_J \tau(J)^4/(NJ)^2<\infty$.
+\end{itemize}
+
+We may smoothly cut away the range $\|x_v\|\le B^2/(2D)$, with
+transition at $B^2/D$. In the remaining sum enumerate $\mathfrak h$
+with $N\mathfrak h\le D$ as candidate contents and $t$ satisfying
+$(t)\mathfrak h=c_1$. Replace the exact test $I=\mathfrak h$ by
+\begin{equation}\label{normprimes:eq12}
+ \sum_{\substack{\mathfrak h\mathfrak j\mid I\\
+                  N(\mathfrak h\mathfrak j)\le D}}
+                  \mu(\mathfrak j).
+\end{equation}
+This replacement is exact for $NI\le D$. On the tail the absolute
+sum over $\mathfrak h,\mathfrak j,t$ for any one pair is
+$O(\tau_D(I)^2)$, since for each $\mathfrak h$ at most boundedly many
+$t$ can meet the archimedean test. Cauchy and the three preceding
+bounds show all errors so far are
+$O(B^{6d}(\log B)^2D^{-1/4})$, apart from the already counted
+proportional pairs.
+
+Partition the scaled cross lengths at the infinite places smoothly
+into dyadic intervals with
+$\|x_v\|/B^2\asymp u_v\gg D^{-1}$ and $u_v\ll1$. Write
+$u=\prod u_v^{d_v}$. For a fixed such box and $\mathfrak h$, there
+are $O(1)$ possible multipliers $t$, since
+\begin{equation}\label{normprimes:eq13}
+ |t|_v\asymp(Tu_v)^{-1},\qquad N\mathfrak h\asymp T^d u.
+\end{equation}
+The archimedean volume in the normalized pair coordinates is
+$O(u^2)$, using distance to the line at each embedding. All the
+weight functions in these coordinates, including $\psi(t x/A)$,
+have sup norm bounded and Lipschitz norm bounded by a fixed power
+of $\log B$ by \eqref{normprimes:eq13}. No nonsmoothed boundary for $a$ remains.
+
+For each term of \eqref{normprimes:eq12} the finite event is exactly \eqref{normprimes:eq9} with
+$\mathfrak n=\mathfrak h\mathfrak j$. On the scaled archimedean
+pair coordinates use boxes of a sufficiently fine fixed inverse
+power of $\log B$. The distribution estimates \eqref{normprimes:eq2} and \eqref{normprimes:eq8} apply
+independently to the two coordinates. All accumulated errors,
+including smooth approximation, can be made
+$O(B^{6d}(\log B)^{-K})$ for any fixed $K$, since all moduli, choices
+of residues, indices in \eqref{normprimes:eq12}, multipliers per dyadic cell and
+numbers of boxes are bounded by fixed powers of $\log B$.
+First choose the mesh sufficiently fine, then take the saving in
+\eqref{normprimes:eq2} and its rough counterpart sufficiently large for this fixed mesh.
+The main finite factor from $G(b)G(b')$ is bounded by \eqref{normprimes:eq10}, expanding
+the second difference and applying \eqref{normprimes:eq10} to the first.
+Consequently the remaining contribution in absolute value is
+\[
+ \ll B^{6d}(\log\log B)^C R^{-1/3}
+    \sum_{(u_v)} u^2
+       \sum_{N\mathfrak h\asymp T^du}\frac1{(N\mathfrak h)^2}
+       \sum_{\mathfrak j}\frac1{(N\mathfrak j)^2}
+ \ll B^{6d}T^{-d}(\log\log B)^C R^{-1/3}.
+\]
+Indeed the middle sum is $O(1/(T^du))$ and $\sum_{(u_v)}u$ is
+bounded. This proves \eqref{normprimes:eq11} upon choosing $\delta M_0>30$ as well
+as the earlier conditions on $M_0$, and then $H$ sufficiently large.
+Combining \eqref{normprimes:eq6} and \eqref{normprimes:eq11} proves the theorem.\hfill$\square$
+
+\subsection{The ordered elliptic specialization}
+
+For clarity we give the specialization used for two scalar
+characters. Suppose $k$ does not contain $\zeta$, and let
+$L/k$ be the cyclic cubic cut out by an additive $\alpha$.
+Use a model $E_t$ given by $y^2=x^3+D_0t^2$, with
+$D_0\in-3k^{\times 2}$. On the sign twist, $\lambda$
+has rational first kernel. Identify curves geometrically
+and write $T_0=(0,t\sqrt{D_0})$. For a first division $Q$
+above a local point $P$ having character $\alpha$, use
+the sign convention
+$gQ=\chi(g)(Q+\alpha(g)T_0)$.
+The ordered entries $w_j=2t/x(Q+jT_0)$ satisfy
+$g w_j=w_{j+\alpha(g)}$ and are the roots of
+\[
+             D_0 w^3+3x(P)w+2t=0 .
+\]
+Indeed $x(\lambda Q)=-(x(Q)^3+4D_0t^2)/(3x(Q)^2)$
+by the addition law. Thus the entries specify a local
+element of trace zero and norm $-2t/D_0$. Avoid the
+exceptional fibres by a sufficiently small and divisible
+local translation, also when specified divisions are
+being retained.
+
+Conversely, from a global trace-zero element $w\ne0$,
+put $t'=-D_0N_{L/k}w/2$. The polynomial with the three
+ordered conjugates as roots has the displayed shape
+for some $x\in k$. No roots coincide since a nonzero
+trace-zero element generates $L$. The discriminant
+$-108(x^3+D_0t'^2)/D_0^3$ is a square, so there is a
+point on $E_{t'}$ with abscissa $x$.
+Fixing the order of the conjugates also fixes the sign of
+the division above the corresponding point. In fact
+\[
+ x(Q+T_0)-x(Q-T_0)=-4t'\sqrt{D_0}\,y(Q)/x(Q)^2
+\]
+for $T_0$ with the new parameter. The two signs over the
+first abscissa therefore yield the two opposite orders,
+and equivariance gives the required character $\alpha$.
+This also proves continuity of the ordered local choices.
+
+Apply Corollary~\ref{normprimes:product} with
+$\ell=\operatorname{Tr}_{L/k}$, allowing any fixed
+auxiliary factors of the local orders and the generators
+at infinity. The scalar at each recorded place then
+agrees with its prescription modulo cubes by close
+approximation. The two new prime divisors are of
+valuation one, since the two ideals are prime of
+absolute degree one with distinct underlying rational
+primes. When the Galois prescription includes the
+normal closure over $k$ of the test fields, we get the
+indicated Frobenius representatives at the primes of
+$L$ on the specified sheet, up to conjugacy over $L$.
+In particular the chosen entry can be indexed $w_0$
+there. This is the terminal norm-plane input, subject
+in each application to the abelian compatibility
+\eqref{normprimes:eq1} over $L$.

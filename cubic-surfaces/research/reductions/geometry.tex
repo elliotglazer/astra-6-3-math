@@ -1,0 +1,1504 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\section{Equianharmonic plane sections}\label{sec:geometry}
+
+We construct a surface of plane sections, a finite cover of it with a marked
+point, and a family of curves on that cover. Two features will be important.
+The initial marking can be made in degree prime to three. On the final
+surface the first cohomology modulo three vanishes, but the branch divisors
+retain a six-dimensional space of relations in addition to the constant
+relation. The latter space accounts for the fixed abelian factor of the
+Prym.
+
+Throughout the geometric argument we may work over $\C$, with comparison
+for geometric finite covers and cohomology. Cohomology without a coefficient
+ring in this argument has coefficients in $\F_3$. Write $X=\{\Phi=0\}$,
+let $\mathcal T_\Phi$ temporarily denote the symmetric trilinear polarization
+with $\mathcal T_\Phi(x,x,x)=\Phi(x)$, and put
+$q_v=\mathcal T_\Phi(v,-,-)$. The hyperplane class on $X$ is $H_X=-K_X$.
+Write
+\begin{gather*}
+ R_X=H_X^\perp\subset\Pic\ol X,\qquad
+ b_X=-\,\text{intersection on }R_X,\\
+ \Lambda=R_X^\vee=\Pic\ol X/\Z H_X,\qquad
+ \mathcal R=R_X/3\Lambda .
+\end{gather*}
+The identification with the dual uses orthogonal projection. In a blowup
+marking the line classes are
+\[
+ e_i,\qquad h-e_i-e_j\quad(i<j),\qquad
+ Q_i=2h-\sum_{j\ne i}e_j,\qquad H_X=3h-\sum_{i=1}^6 e_i.
+\]
+Here $h^2=1$, $e_i^2=-1$ and the basis is orthogonal.
+The discriminant of $R_X$ is three, $\Lambda/R_X$ is the degree modulo
+three, and the radical of $R_X/3R_X$ is $3\Lambda/3R_X$, the line of $H_X$
+in the ambient lattice modulo three. In particular $\mathcal R$ has a
+nondegenerate form of dimension five.
+
+The full line group excludes a geometric Eckardt point. Indeed the Weyl
+group is transitive on tritangent triples, since a line stabilizer is
+transitive on the ten lines meeting it and these pair into five triples
+through that line. Along a fixed line the tangent plane defines a
+degree-two map to the pencil through the line. Its defining normal
+quadratics have no common zero by smoothness. The fibre at a given plane
+is the intersection with the residual conic, with multiplicities.
+Concurrency throughout the tritangent triples would give five distinct
+branch values instead of two. Below the hypothesis of no Eckardt points is
+geometric. We will also use the full \emph{geometric monodromy} of the
+lines over the space of smooth complex cubic surfaces
+(\href{https://home.hiroshima-u.ac.jp/ichiro-shimada/preprints/WE6/WE6Paper/WE6.pdf}
+{Shimada, \emph{Zariski pairs on cubic surfaces}, Theorem 2.2, after Harris}).
+This use does not require the arithmetic line group to remain full over
+auxiliary fields.
+
+\subsection{The quartic and its boundary}
+
+Let $S$ in the dual projective space be cut out by the degree-four
+Aronhold invariant of the restricted ternary cubic. Here are formulas
+fixing a normalization and justifying the features of the invariant we
+need. For a ternary cubic $G$ let $G_{ijk}$ be its third derivatives.
+Take four vertices numbered $1,\dots,4$ and the four faces of a tetrahedron,
+each face ordered by increasing vertex number. For each face $f$ assign the
+three indices $1,2,3$ bijectively to its vertices, denoting the resulting
+permutation by $\pi_f$ and the index at $v$ by $i(v,f)$. Set
+\[
+ \mathfrak a(G)=\frac1{24}
+ \sum_{(\pi_f)}\ \prod_f\operatorname{sgn}(\pi_f)
+ \prod_v G_{i(v,f_1)i(v,f_2)i(v,f_3)},
+\]
+where $f_1,f_2,f_3$ meet at $v$. Each alternating contraction contributes
+one determinant under coordinate change.
+Thus on planes this gives a section
+of $\OO(4)$ by taking the determinant of the dual of the tautological
+plane bundle. Direct substitution gives
+\begin{align*}
+ \mathfrak a(xyz)&=1,\\
+ \mathfrak a(x^3+y^3+z^3+cxyz)&=c^4-216c,\\
+ \mathfrak a(x^3+y^2z+p xz^2+qz^3)&=-48p,\\
+ \mathfrak a(x^2z+xy^2+p y^2z+qyz^2+r z^3)&=16p^2-48r .
+\end{align*}
+For clarity, only products using each coordinate four times occur.
+For the four specializations above the nonzero contributions required
+in that order come from the following signed monomials in the
+contraction, after collection of identical terms.
+\[
+ G_{123}^4,\quad
+ -G_{111}G_{123}G_{222}G_{333},\quad
+ -G_{111}G_{133}G_{223}^2,\quad
+ G_{113}^2G_{223}^2,\quad
+ -G_{113}G_{122}^2G_{333}.
+\]
+The first contributes also in the second specialization. These
+coefficients can be checked by fixing the first face assignment,
+running over the $6^3$ others, and summing also over common
+permutations of the three indices.
+
+Every smooth plane cubic over $\C$ has Weierstrass form by choosing a flex.
+The third formula shows that $\mathfrak a=0$ on such cubics precisely at
+$j=0$, equivalently on the Fermat orbit, since a separable binary cubic is
+a sum of two cubes after a change of coordinates. The three coordinate
+points in a diagonal form are intrinsic. They are the points with polar
+of rank one on the plane, called the vertices. At an ordinary node a
+section has form $xyz+f(x,y)$, and all four factors in the contraction
+must use $z$, giving invariant one. A doubled line in a section of a
+smooth cubic surface is impossible, as the normal derivative would have
+a zero on that line. The singular sections on $S$ are therefore
+irreducible cusps and a line with a smooth conic tangent to it. The latter
+are tacnodes. The two ramification points on each line counted above give
+exactly $54$ of them, since a degenerate conic there would give concurrency.
+
+The parabolic curve $\Gamma=X\cap\{\det q_v=0\}$ is smooth and connected.
+On $X$ the rank of $q_v$ is two plus the rank of the second fundamental
+form. The latter cannot have rank zero, since the tangent section would
+have a triple point. At rank one take a local graph with quadratic term
+$x^2$. Vanishing of the differential of the parabolic determinant would
+kill the $xy^2$ and $y^3$ coefficients in its cubic term, giving a doubled
+line on the tangent section. The Hessian does not vanish on all of $X$,
+since the Gauss map is finite by ampleness of its pullback of $\OO(1)$
+and separable in characteristic zero. This also gives ordinary nodal
+sections at a general tangent plane, so $\mathfrak a$ is nonzero as a plane
+polynomial. Connectedness of $\Gamma$ follows from ampleness. It has
+degree $12$ and genus $19$ by adjunction. The Gauss map identifies it
+with the normalization of the boundary in $S$, as each boundary section
+has a unique singular point.
+
+Let $B_{\rm ord}^0$ be the normalization of $S$ ordering the three vertices
+on smooth sections. We describe the local models first.
+At a cusp and a tacnode one may use the last two ternary forms displayed
+above. At $p=q=0$ and $p=q=r=0$, respectively, the parameter monomials span
+the quotient by the infinitesimal coordinate changes, by multiplying each
+partial derivative by the three variables. The corresponding local
+deformation algebras at $z=1$ have bases $1,x$ and $1,y,y^2$, with
+$x=-y^2/2$ in the second algebra. An infinitesimal variation of the
+plane adds a linear form times a transverse derivative which is a unit
+at the singularity. Thus it surjects on these algebras. The implicit
+function theorem gives the two charts, with an extra smooth parameter
+in the cuspidal case.
+
+At a cusp the equation is $p=0$, and the vertices are
+$[1:0:0]$ and $[0:\pm\sqrt{3q}:1]$, with values $1,4q,4q$.
+Ordering branches simply along $q=0$. At a tacnode the polar at $[u:v:1]$
+is proportional to
+\[
+ \begin{pmatrix}
+  1&v&u\\ v&u+p&pv+q\\ u&pv+q&qv+3r
+ \end{pmatrix}.
+\]
+Rank one gives $u=v^2-p$, $v^3-2pv-q=0$, $3r=p^2$.
+With distinct roots these vectors are independent by the Vandermonde
+determinant, and mixed polars vanish since they lie in two distinct
+rank-one images. The vertex values are $(3v_i^2-2p)^2/3$.
+Consequently the ordered normalization is the smooth root plane
+$\sum v_i=0$ over the $(p,q)$-plane, with the three ramification curves
+$v_j=v_k$ meeting transversely in pairs. The local ordering group is the
+full $S_3$.
+
+At a smooth Fermat section the invariant detects the $x_1x_2x_3$ term
+to first order. The other nine monomials span the orbit tangent space.
+Thus $S$ is singular there exactly if the transverse quadratic derivative
+is diagonal. Translating the three variables by multiples of the normal
+coordinate $z$ puts the ambient cubic in the form
+\[
+ \sum_{j=1}^3 x_j^3+z^2\sum_{j=1}^3 b_jx_j+c z^3 .
+\]
+Every $b_j$ is nonzero. Otherwise the cubic splits off a single cube,
+and a flex tangent of the smooth residual ternary cubic yields three
+concurrent lines upon adjoining that cube. Setting $z=\sum \ell_jx_j$,
+the first nonzero term in the invariant is a nonzero multiple of
+$\sum_{\rm cyc} b_1\ell_2\ell_3$. It is nonsingular, so the additional
+singularities are isolated ordinary nodes away from the boundary.
+
+In particular $S$ is an integral normal quartic, since a multiple or
+reducible hypersurface would have a positive-dimensional singular set.
+The local ordering group at a tacnode shows that $B_{\rm ord}^0$ is
+connected. Over each additional node the ordering cover is locally split,
+since the vertices are distinct and vary regularly on the Fermat orbit.
+Indeed the ordered orbit is the finite \'etale cover obtained by fixing
+the ordered coordinate lines in the projective automorphism group of
+the Fermat equation. Let $B_{\rm ord}$ resolve the six copies of each
+additional node by ordinary blowup. Let $B'$ be its further blowup at
+the $54$ points over the tacnodes. Write $\Gamma_i$ on $B_{\rm ord}$
+for the boundary curve with surviving vertex $i$, and $\Gamma_i'$ on $B'$
+for its strict transform. Each is a copy of $\Gamma$ by the charts above.
+The $\Gamma_i$ meet pairwise at the same $54$ points. On $B_{\rm ord}$
+the pulled-back plane hyperplane class $H$ satisfies
+\[
+ H^2=24,\qquad H\cdot\Gamma_i=24,\qquad
+ K_{B_{\rm ord}}=\sum_i\Gamma_i,\qquad \Gamma_i^2=-36 .
+\]
+The second formula uses the quadratic Gauss map, the third ramification
+and the crepant resolution of a nodal quartic, and the last adjunction.
+
+\subsection{The one-vertex surface}
+
+\begin{lemma}\label{geometry:incidence}
+Let $\mathcal V=B_{\rm ord}^0/\langle(23)\rangle$ remember the first
+vertex. Denote the plane and vertex hyperplane classes by $H_V,L_V$.
+Then $H_V$ is ample and
+\[
+ H_V^2=12,\qquad H_VL_V=16,\qquad L_V^2=8.
+\]
+A general curve of $|L_V+3mH_V|$ for $m\gg0$ has plane incidence
+degree $16+36m$. It is smooth and geometrically integral, avoids all
+tacnodes and additional nodes, and meets both boundary types transversely.
+\end{lemma}
+
+\begin{proof}
+Both maps are regular by the charts. The use of the contracted model
+$\mathcal V$, finite of degree three over $S$, gives ampleness of $H_V$
+also in the presence of extra nodes. A vertex $v$ has $\rank q_v\le3$,
+since its restriction to the plane has rank one. The Hessian quartic in
+vertex space is integral. Indeed a rank-three point is smooth on it, as
+the derivative is a nonzero multiple of $\mathcal T_\Phi(r,r,-)$ for the
+radical $r$, which cannot vanish by smoothness of $X$. The locus of lower
+rank is finite since a curve in it would meet $X$ and give an Eckardt
+point.
+
+For general $v$ on the Hessian with $\Phi(v)\ne0$, the binary orthogonal
+complement of $v$ modulo the radical has two null directions, giving two
+planes through $v$ on which the restriction has rank one. Each section
+is a cube plus a binary cubic, hence belongs to $S$. Singular sections
+do not account for general $v$ since cusps and tacnodes have finitely
+many rank-one polar points by the charts. This gives $L_V^2=8$.
+For a general ambient point $x$ the condition that one of the two planes
+contain it is
+\[
+ \Phi(v)\mathcal T_\Phi(v,x,x)-\mathcal T_\Phi(v,v,x)^2=0 .
+\]
+On a general plane curve section of the Hessian this condition has
+degree $16$. Rank-two points are avoided. At the finitely many points
+with $\Phi(v)=0$ the second term is nonzero for general $x$, and other
+exceptional cases on the curve can be avoided as well. The equation
+factors locally as the two plane equations. A general $x$ lies on at
+most one of the two at any intersection, since their common lines over
+the curve sweep out at most a surface. Thus $H_VL_V=16$. The remaining
+claims follow by Bertini and jet separation for high powers of $H_V$.
+\end{proof}
+
+\subsection{Binary identifications and cyclic covers}
+
+A smooth marked section has form $a x^3+g_H(y,z)$, where the binary
+plane complementary to the marked vertex is its restricted polar kernel.
+For a separable binary cubic $g$ over the ground field, parametrize
+isomorphisms from the three projective roots of $g$ to those of $g_H$.
+Each bijection is induced by a unique projective transformation. For a
+linear lift $\phi_H$ write $g_H\circ\phi_H=d_Hg$ and set
+\[
+ \alpha_g=a/d_H\pmod{\text{cubes}}.
+\]
+All changes of lifts and of the marked vertex frame are absorbed by
+cubes. If $g$ is the actual binary form at a chosen rational marking,
+the identity gives a point $p_g$ on this parameter space. Take
+$t_0=\alpha_g(p_g)$ in compatible local frames. We denote the companion
+plane cubic by $\mathcal E_t=\{t x^3+g(y,z)=0\}$ and its Jacobian by $E_t$.
+
+\begin{lemma}\label{geometry:binary}
+The isomorphism surface has a smooth projective model $S_g$. Geometrically
+it is a cyclic triple cover of $B'$ branched along $\Gamma'_2,\Gamma'_3$,
+with three disjoint curves $R_i$ over $\Gamma'_1$, indexed here by
+$i\in\F_3$. They correspond arithmetically to the three roots of $g$.
+The orders of $\alpha_g$ are one modulo three along the $R_i$ and zero
+modulo three along every other prime divisor. Over each tacnode
+exceptional curve of $B'$ there is a rational bridge connecting the two
+ramification curves and meeting each $R_i$ once. The root ordering of
+$g_H$ over a general preliminary curve as in Lemma~\ref{geometry:incidence}
+is geometrically connected of degree six.
+\end{lemma}
+
+\begin{proof}
+Over an algebraic closure use $g=y^3+z^3$. In the three ordered vertex
+lines the restricted equation becomes
+\[
+ \alpha x_1^3+x_2^3+\beta x_3^3=0,\qquad
+ \alpha=\Phi(v_1)/\Phi(v_2),\qquad
+ \beta=\Phi(v_3)/\Phi(v_2).
+\]
+Here $v_i$ are local vertex frames. An identification of the triples
+orders the two binary Hessian axes and then gives a scalar $s$ with
+$s^3=\beta$. In these frames $y=x_2$, $z=sx_3$, and $\alpha_g=\alpha$.
+Intrinsically $s$ is a map from the third vertex line to the second,
+preserving the cubic values. The cusp model gives the following
+representatives of the orders, using regular nonvanishing vertex frames,
+\[
+\begin{array}{c|rrr}
+ &\Gamma_1&\Gamma_2&\Gamma_3\\ \hline
+ \alpha&-2&2&0\\
+ \beta&0&2&-2 .
+\end{array}
+\]
+At a tacnode each vertex value has order four on the exceptional
+curve by the root formulas. At any additional node all three values
+are units. Thus over $B'$ the normalization in $s$ is smooth, with
+just the two stated branch curves. Indeed near a smooth component
+remove cube factors and use a cube root of a transverse parameter,
+up to an \'etale change for units. Over $\Gamma_1'$ the two coalescing
+values have ratio a cube in the residue field, equal to one in the
+displayed cusp frames. The three sheets split there. Over each tacnode
+exceptional line one gets a cyclic cover branched at two distinct
+points, hence a rational curve, with the three indicated intersections.
+The asserted orders of $\alpha_g$ follow by ramification.
+
+Cyclic relabelling acts on $s$ by a root of unity and a transposition
+exchanges the two binary axes and inverts $s$ up to a root of unity.
+These actions extend over the boundary by normalization over $B'$,
+and the blowups used there are equivariant. Twisting by the isomorphisms
+of the reference triples gives the model over the ground field.
+
+The surviving smooth binary flex at a cusp of type 1 distinguishes
+the three lifts, equivalently the cancelling factor in
+Lemma~\ref{geometry:ratios} below. This proves the statement on labels.
+On the preliminary curve the ordering of the two axes is ramified at
+the type 1 boundary. On this double cover the value ratio has order
+$2$ or $-2$ at a transverse point of the other boundary. Both boundary
+types are met by ampleness. The successive covers of degrees two and
+three are thus connected.
+\end{proof}
+
+For $t\ne0$ the normalization $Z_t^0$ of $S_g$ in $u^3=\alpha_g/t$
+is a smooth cyclic cover geometrically, with deck generator
+$\sigma:u\mapsto\zeta u$ for a chosen primitive cube root $\zeta$.
+At each ramification curve the normal weight is the same, since
+the branch exponents are all one. The isomorphism on the smooth
+section locus sends the first coordinate to $u x$ and the other two
+by $\phi_H^{-1}$. In particular a point of $\mathcal E_t$ gives a
+rational map $Z_t^0\dashrightarrow X$ wherever the frames are defined.
+The simultaneous relation of the three $R_i$ in $\Pic/3$ follows
+from the divisor of $\alpha_g$.
+
+\begin{lemma}\label{geometry:ratios}
+For a geometric line $L\subset X$ let $(x_1,x_2,x_3)$ be the diagonal
+coordinates of its intersection with the moving plane. In the split
+chart put $g_i(L)=x_2+\zeta^i s x_3$. Index the three $R_i$ by the
+cancelling factor. Then
+\[
+ \operatorname{div}(g_i(L)/g_j(L))\equiv R_i-R_j
+        \pmod{3\operatorname{Div}(S_g)} .
+\]
+Over each $R_i$ all the line evaluations on $Z_t^0$ specialize to the
+same binary flex $O_i$ of $\mathcal E_t$.
+\end{lemma}
+
+\begin{proof}
+The ratios are intrinsic in the ordered chart because the three factors
+take values in the same vertex line. Their product is $-\alpha x_1^3$.
+No $x_j$ vanishes identically since the ordering group is transitive.
+At a smooth section use primitive coordinates with $\alpha,\beta$ units.
+At most one factor vanishes, so the product proves the required orders
+modulo three.
+
+At a general cusp the section point avoids both the singular point and
+the smooth flex. Indeed the former traces $\Gamma$ and the latter
+cannot trace a line. To see the latter assertion, approach a tacnode
+along the discriminant where $v$ is the double root. Scaling
+$x=v^2 X$, $y=vY$, $z=Z$ identifies the sections for $v\ne0$ in the
+tacnode chart with the fixed cuspidal cubic having
+$(p,q,r)=(3/2,-2,3/4)$. Its two points on $Z=0$ have contact two with
+their tangents, by substitution of $Z=0$ and $X+pZ=0$, respectively.
+The flex therefore has $Z\ne0$ and tends to the tacnode point in the
+original plane. The 54 limiting points are not collinear.
+
+At $\Gamma'_1$ the surviving coordinate $x_1$ is a unit, while the
+coalescing coordinates have simple poles in the transverse parameter
+of the ordered surface. This follows by inverting the two binary
+columns $[0:\pm\sqrt{3q}:1]$ of the cusp chart. Exactly one $g_i$
+cancels its pole and the product makes it a unit. On taking the cube
+root defining $Z_t^0$ the new first coordinate has order $-2$ whereas
+the other two have order $-3$, giving the asserted flex. At
+$\Gamma'_2$ and $\Gamma'_3$ the orders of $(x_2,sx_3)$, now on $S_g$,
+are respectively $(0,-1)$ and $(-3,-2)$. In each case the $g_i$ have
+equal orders.
+
+At a tacnode exceptional valuation all $x_i$ have the same order.
+Indeed the ordering permutations preserve this valuation downstairs
+on $B'$, and permute the normalized vertex columns in the chart while
+preserving the section point, for which a representative can be taken
+over the unordered field. Both $\alpha$ and $s$ are units, so all
+three factors have equal order by the product. Extra nodal exceptionals
+have smooth sections and were covered by the first argument. Finally
+the evaluations are morphisms on $Z_t^0$ since rational maps from
+a smooth variety to an abelian variety extend, after choosing one flex
+as origin. This gives the statement on the entire ramification curves.
+\end{proof}
+
+\subsection{Deformation at the additional nodes}\label{geometry:deformation}
+
+To calculate geometric cohomology we will first use a general complex
+cubic. We justify this reduction here. The extra singularity condition
+on $S$ is proper. In the normal form $\sum x_i^3+z^2\sum b_ix_i+cz^3$
+there are at most three moduli after rescaling $z$, whereas cubic
+surfaces have four. For the general cubic the Hessian has only ordinary
+nodes. Indeed for fixed $v$ the map $\Phi\mapsto q_v$ onto symmetric
+matrices is surjective. The rank-two stratum is smooth of codimension
+three, with normal coordinates the three entries of its symmetric
+Schur complement. The lower rank strata have codimension at least six.
+Generic smoothness in this incidence thus gives transverse rank-two
+points only, ordinary nodes in the determinant. Rank-three points were
+treated above.
+
+Deform $X$ over a small complex disk to this general open, keeping
+every fibre without Eckardts. The tacnode and ordinary cusp charts
+work with parameters. Near each additional node the analytic Morse
+lemma with parameters gives $xy=z^2-a(t)$ with $a$ nonzero off the
+origin. After $t=s^2$ write $a(s^2)=b(s)^2$ and use the modification
+\[
+ xV=(z-b)U,\qquad (z+b)V=yU,\qquad [U:V]\in\Pj^1.
+\]
+In the chart $U=1$, $z=b+xV$ and $y=(2b+xV)V$ with $s,x,V$ free.
+The second chart is symmetric. This is proper, unchanged off the node,
+smooth over the disk and has the minimal resolution on the central
+fibre. Apply it on each disjoint sheet there. The tacnode blowups and
+cyclic normalizations elsewhere occur in smooth families, independently
+of these patches.
+
+Proper differentiable local triviality now transports fundamental
+groups, their characteristic finite covers, cup products and the
+boundary cycle classes. One can lift vector fields tangent to the
+boundary strata in the displayed local charts and glue by a partition
+of unity. In particular divisibility by three of boundary combinations
+is preserved, by the injection $\Pic/3\hookrightarrow H^2(-,\mu_3)$.
+The line Kummer characters used below transport as well. Their finite
+\'etale coverings vary over the locus of smooth sections, and generating
+loops can be taken in that locus since the complement has real
+codimension at least two. At an additional exceptional the elliptic
+curve has good reduction. Thus no local constancy of the whole Picard
+group is being assumed. We use the full complex monodromy only over
+the general open, to which restriction from the smooth-cubic parameter
+space preserves line monodromy by perturbing loops.
+
+\section{The elementary cover and its cohomology}\label{geometry:cohomology}
+
+Write $V_3=H^1(B_{\rm ord})$ and $M_3=V_3^*$. We will prove the
+following assertions over the algebraic closure.
+
+\begin{proposition}\label{geometry:pro3}
+Pullback identifies $V_3$ with $H^1(B')$ and $H^1(S_g)$. The line
+Kummer maps identify $V_3$ with $\mathcal R$ geometrically. Each
+transposition of ordered vertices acts by $-1$ on $V_3$.
+The maximal pro-three quotient of each of these three fundamental
+groups is elementary abelian of rank five. Consequently the connected
+elementary cover $\wt B'\to B'$ with group $M_3$ pulls back to the
+connected elementary cover $Y\to S_g$, and
+\[
+ H^1(\wt B')=H^1(Y)=0 .
+\]
+Each $R_i$ splits completely on $Y$.
+\end{proposition}
+
+We use the general complex cubic first, with no additional nodes and
+a nodal Hessian. The preceding deformation argument transfers the
+conclusions to the stated geometric class.
+
+\subsection{The quotient surfaces}
+
+The quotient by a transposition has vanishing first cohomology.
+For $(23)$ it is the smooth one-vertex model. By the polar description
+of Lemma~\ref{geometry:incidence} it is birational to a double cover
+of the resolved Hessian. Away from the nodes the discriminant is the
+determinant of the nondegenerate ternary quotient of $q_v$ by its radical
+times $-\Phi(v)$, up to squares. Indeed one splits off $v$ and takes
+the negative determinant of the remaining binary form. Its odd locus is
+the parabolic curve. At a node a nonsingular binary block splits off.
+The remaining Schur complement is symmetric of size two with three
+independent linear coordinates. Along the exceptional conic of the
+resolution it has rank one generically nearby on the Hessian and its
+nonzero pivot has order one there. As $\Phi$ is a unit at that node, the
+exceptional conic is a branch component. This gives a smooth double cover
+branched on the disjoint union of the parabolic curve and the nodal
+exceptionals, using normalization and removal of local squares.
+
+The ramified inverse images of the exceptional conics have square $-1$.
+Contract them to smooth points. The resulting map to the nodal Hessian
+is proper with finite fibres, hence finite. The complement of the
+parabolic ramification is therefore a smooth affine surface. Such a
+surface has vanishing $H_c^1$ by the affine CW dimension bound and
+Poincar\'e duality. Restriction on $H^1$ to the ramification curve is
+injective, and the involution fixes the curve pointwise. The whole
+$H^1$ therefore descends from the nodal Hessian by averaging, since
+two is invertible. That quartic has vanishing $H^1$. For example its
+resolution is a K3 surface and collapsing the disjoint exceptional
+trees does not create first cohomology. This proves the assertion by
+birational invariance between smooth projective surfaces.
+
+It follows that every transposition negates $V_3$ and that
+$\rho=(123)$ acts trivially on it. Also $H^1(B_{\rm ord}/\langle\rho\rangle)
+=0$. Indeed this quotient is a double cover of $S$ with branch the
+singular-section boundary. The boundary supports an ample divisor,
+since the discriminant of a ternary cubic is a positive determinant
+weight invariant, nonzero generically on $S$. Its inverse image
+contains all the singularities of the quotient. The same affine
+complement and involution argument applies, now using $H^1(S)=0$ for
+a smooth quartic.
+
+\subsection{A code on the 54 fixed fibres}
+
+For $a\in V_3$ lift $\rho$ to its constant $\F_3$-torsor, commuting
+with the deck translations and fixing one chosen point over a tacnode.
+The lift exists by invariance. Its cube is the identity since it is a
+translation fixing a point. Shifting the lift by a deck translation gives
+all the other lifts, also of order three. The shifts on the fibres at the
+$54$ fixed points form a word in $\F_3^{54}$, well-defined up to a common
+constant. If they all agree, make them all zero.
+The torsor then descends
+to an unramified torsor on the quotient, by taking small invariant
+balls at the fixed points. Hence $a=0$. Thus the code of words including
+the constants has dimension $1+\dim V_3$.
+
+The code is self-orthogonal for the usual dot product. Remove small
+invariant open balls about the fixed points and divide by $\rho$. The
+boundary consists of identically oriented lens spaces with tangent
+weights $(\zeta,\zeta^2)$ by the root plane model. The torsor descends
+on the punctured quotient. Evaluate its degree-one class cupped with its
+mod-three Bockstein on the whole boundary. The result is zero since
+the class extends over the oriented four-manifold. On each lens space
+the Bockstein $H^1\to H^2$ is an isomorphism, since no nonzero character
+of its order-three fundamental group lifts to $\Z/9$. The restricted
+class evaluates on the covering generator as the shift up to sign. By
+duality the contribution is a fixed nonzero scalar times the square of
+the shift. Summing and polarizing gives the assertion.
+
+We compute the possible words using geometric monodromy. The two
+critical points on a marked line vary \'etale over the smooth-cubic
+locus, even when critical points of different lines coincide. There
+is a loop fixing all lines and switching some but not all pairs.
+To see this take coordinates $[u:v:y:z]$ and vary
+\[
+ yuv+z(v^2+t u^2)+G,\qquad G\in(y,z)^2
+\]
+with $G$ a general homogeneous cubic, keeping $y=z=0$ marked. At $t=0$
+there is one ordinary node at $[1:0:0:0]$ by Bertini off the marked line
+and the quadratic part $vy+a y^2+b yz+c z^2$ with $c\ne0$. The critical
+value is $-t^2/(4c)+O(t^3)$, since $y=O(t^2)$ and
+$z=-t/(2c)+O(t^2)$. Thus Picard--Lefschetz monodromy acts by a reflection
+twice, fixing all lines.
+On the marked line the two
+critical points $v=\pm\sqrt t\,u$ exchange. A line of the central
+surface disjoint from the node persists with two distinct critical
+points, since its normal bundle is $\OO(-1)$ and the degree-two tangent
+map remains base-point-free. Such lines can be seen by projection from
+the node. In the model $uQ_2+Q_3=0$ the smooth conic $Q_2=0$ meets
+$Q_3=0$ in six simple points, since tangency would create a further
+singularity. A chord through two of the six gives a line off the node
+on cancelling their common factors. Perturb the loop into the general
+open if necessary.
+
+The kernel of line monodromy acting on the 27 pairs is a group of
+switches. Its characters on the pair differences are distinct and
+nontrivial. Indeed equality of these characters defines a Weyl-invariant
+equivalence relation. The action on lines is primitive by the stabilizer
+orbit lengths $1,10,16$, since neither $11$ nor $17$ divides $27$.
+The loop just constructed excludes equality throughout, and transitivity
+excludes a trivial character. Projecting the code to any such character
+is possible since the switch group has order prime to three.
+A nonzero projection would put that pair difference in the code,
+contrary to its norm $2$. Thus words are functions $b(L)$ of the 27
+lines, repeated twice.
+
+For a root reflection the differences of $b$ on its six exchanged
+pairs are constant when oriented by the root. For the root
+$2h-\sum e_i$ the pairs are $(e_i,Q_i)$, freely permuted by the
+coordinate permutations. Subtracting the reflected word, then
+subtracting its transform under a transposition of unequal pairs,
+would give a word of norm $8$ modulo three, counting duplicates. This
+proves the assertion by conjugacy. Write $a_i=b(e_i)$. Coordinate
+transpositions give
+\[
+ b(h-e_i-e_j)=a_0-a_i-a_j,\qquad b(Q_i)=d_0+a_i .
+\]
+Reflection in $h-e_1-e_2-e_3$ sends $e_1$ to $h-e_2-e_3$ and
+$h-e_4-e_5$ to $Q_6$, giving $d_0=2a_0-\sum a_i$. Thus
+$b(L)=D\cdot L$ with $D=a_0h-\sum a_i e_i$. Direct summation gives
+\[
+ \sum_L (D\cdot L)^2=-6D^2+5(D\cdot H_X)^2 .
+\]
+It follows that $D\cdot H_X=0$ modulo three. Constants come precisely
+from the hyperplane line, since the lines span the Picard lattice.
+This bounds $\dim V_3$ by five and embeds it in $\mathcal R$ as a
+geometric monodromy module. The latter module is irreducible. A nonzero
+vector has nonzero pairing with some root, so subtracting a reflection
+gives a root multiple, and the roots form one orbit spanning the lattice.
+
+\subsection{The five line Kummer characters}
+
+Let $E$ be the Jacobian of the generic plane section over $\C(S)$.
+Use $\lambda=\sigma-\sigma^2$ on the Jacobian, where $\sigma$ is the
+CM unit acting as $\zeta$ on a regular differential. Then
+$\lambda^2=-3$. Its kernel is constant after ordering the vertices.
+In diagonal coordinates $\operatorname{diag}(1,\zeta,\zeta^2)$ is
+fixed-point-free on the curve, hence is a translation. It commutes
+with rotation on a single coordinate, which induces $\sigma$ on the
+Jacobian by the plane residue formula. This nonzero translation therefore
+generates $E[\lambda]$.
+
+Each $r\in R_X$ gives a point $P_r$ by restriction. The kernel of its
+$\lambda$-Kummer map on $R_X/3R_X$ over $\C(S)$ is totally isotropic
+for $b_X$ modulo three. To verify this, restrict to a general hyperplane
+section of $S$. The surface of its plane cubics is smooth with integral
+fibres. The singular fibres are cusps with transverse smoothing by the
+local formula.
+A geometric line supplies a section. For a degree-zero
+divisor on the generic fibre the negative square of an extension to
+the surface is an integer depending only on the class, since all fibres
+are integral and vertically supported divisors are sums of fibres.
+Call this integer its height. For $P_r$ it is $4 b_X(r,r)$, since
+projection to $X$ has degree four. Indeed planes through a general
+point cut four points on that plane section of the quartic.
+
+Multiplication by $\lambda$ multiplies this height by three. To see it
+directly, make a finite base change of degree $d$ trivializing the
+elliptic fibration birationally, possible by the diagonal form, and
+resolve the map to the product with a fixed elliptic curve. Pullback
+multiplies the square by $d$. The pulled back degree-zero divisor is
+orthogonal to every vertical component by projection, as is the pullback
+of the corresponding graph minus the zero section from the product.
+Their difference modulo principal divisors is vertical, so the squares
+agree. On the product the negative square is twice the degree of the
+map to the elliptic curve, zero for a constant map. This proves the
+multiplier assertion. Consequently $\lambda$-divisibility forces
+$b_X(r,r)=0\bmod 3$, and polarization proves total isotropy.
+A six-space with radical of dimension one has isotropic subspaces of
+dimension at most three. The Kummer image has dimension at least three.
+Restriction to $\C(B_{\rm ord})$ kills at most one dimension by
+inflation-restriction, as $H^1(S_3,E[\lambda])$ injects into
+$H^1(A_3,E[\lambda])$.
+
+These classes are unramified. At good reduction the isogeny is
+\'etale on the abelian scheme. A transverse cusp gives a type II fibre.
+Over the strict henselization every section specializes in the smooth
+locus of the integral cuspidal model, since passage through its singular
+point would make a uniformizer belong to the square of the maximal
+ideal by the transverse equation. Its smooth group has additive special
+fibre, on which $\lambda$ is an automorphism since $\lambda^2=-3$.
+Thus division is possible by Hensel lifting. The ordering map is finite,
+and purity now gives classes on $B_{\rm ord}$. They form a nonzero
+monodromy-stable subspace, therefore all of $V_3$. In this comparison
+the fixed identification of the translation with $1$ is unchanged by
+varying the cubic with ordered vertices. Under determinant-one coordinate
+changes of diagonal frames preserving their ordering the translation
+is unchanged, and the same holds under arbitrary diagonal changes.
+
+The kernel on $R_X/3R_X$ is one-dimensional and is the radical.
+Indeed a nonradical vector in an invariant line would give a root by
+reflection and hence the whole lattice modulo three. The induced
+identification with the code of offsets is unique up to a nonzero
+scalar, since an equivariant endomorphism preserves the negative
+eigenline of every root reflection, and the roots are conjugate.
+In particular, using a tacnode over $e_6$ as origin, the displacement
+in the elementary covering at the pair for a line $L$ is
+\[
+ d_L:\ D\longmapsto D\cdot (L-e_6)
+ \qquad(D\in\mathcal R)
+\]
+in a suitable normalization. The class of $D$ in this formula may be
+represented by any lift in $R_X$.
+
+Write $\tau$ for the geometric generator $s\mapsto\zeta s$ over $B'$.
+The $\tau$-invariant classes on $S_g$ descend. Lift $\tau$ to their
+torsors fixing a chosen point above the first of its two ramification
+curves. The shift is zero along this connected curve and also along
+the other one, since the $54$ rational bridges have trivial restricted
+torsors and $\tau$ fixes their endpoints. The quotient torsor is
+unramified. Pullback on $H^1$ is injective since the cyclic field
+extension is ramified.
+
+No extra Jordan block occurs. Otherwise nilpotence of $\tau-1$ gives
+$u$ with $(\tau-1)u$ the pullback of $0\ne a\in V_3$. Take any path
+between two tacnodes on $\Gamma_2$ and its cyclic translate on
+$\Gamma_3$. Lift their strict transforms to the fixed curves on $S_g$
+and join them with opposite orientations by the two corresponding
+bridges. These loops, based by paths in the first fixed curve, are
+$\tau$-fixed even in the fundamental group since the bridges are
+simply connected. Evaluation of $a$ on a projected loop gives the
+difference of its two offsets up to sign, by comparing transport with
+its translate under $\rho$. Thus the loops detect every invariant class,
+whereas $(\tau-1)u$ vanishes on all of them. This proves
+$H^1(S_g)=V_3$. Since $(23)$ fixes $\Gamma_1$ pointwise and negates
+$V_3$, restriction to each $R_i$ vanishes. This proves the claimed
+splitting.
+
+\subsection{The maximal three-group quotient}
+
+We give the group argument since vanishing of first cohomology
+\emph{on the cover} will be needed for marked monodromy.
+Use a fixed tacnode over $e_6$ as base point. The monodromy of this
+pointed family has index at most two in the stabilizer $W(D_5)$ of
+$e_6$, as the marking chooses one of two points. The root sublattice
+perpendicular to $e_6$ has determinant four, so maps isomorphically
+modulo three to $\mathcal R$. Its simple roots can be taken to be
+the successive differences of $e_1,\ldots,e_5$ and $h-e_1-e_2-e_3$.
+The group acts by signed permutations with an even number of sign
+changes. Its commutator contains all even sign changes and $A_5$,
+as is seen by commuting a double sign change with a permutation.
+The five coordinate characters and ten pair characters are all
+distinct on the sign subgroup, since only complementary subsets have
+the same character. As $A_5$ is transitive on each list and the sign
+subgroup has order prime to three, $V_3$ and $\bigwedge^2 V_3$ are
+irreducible and inequivalent even for the pointed monodromy.
+
+The Bockstein on $V_3$ is injective. Suppose $a\ne0$ lifts to
+$u:\pi_1(B_{\rm ord})\to\Z/9$. Write $\rho^*u-u=3b$, and
+$s^*u=-u+3c$ for a transposition $s$. Here $b,c\in V_3$.
+Then $(s\rho s)^*u-u=3b$, whereas $(\rho^{-1})^*u-u=-3b$,
+so $b=0$. The pointed lift of $\rho$ on this torsor commutes with the
+deck group and has order three. All its shifts at fixed points thus
+reduce to zero modulo three, contrary to the injective offset map.
+
+The cup product on $\bigwedge^2 V_3$ is also injective. Otherwise it
+vanishes by irreducibility. For any $a,b\in V_3$ there is then a
+homomorphism $(a,b,u)$ to the order-$27$ Heisenberg group, with
+\[
+ u(gg')=u(g)+u(g')+a(g)b(g').
+\]
+Indeed the obstruction is $a\cup b$ in group cohomology, and degree
+two group cohomology injects into that of the surface by the low terms
+for its universal cover. The difference $u\circ\rho_*-u$ belongs
+to $V_3$ and is independent of the lift. It is bilinear by adding
+solutions and alternating by the choice $u=a^2/2$ for $a=b$. This
+construction is equivariant for pointed monodromy, so the resulting
+map $\bigwedge^2 V_3\to V_3$ vanishes. Thus $\rho$ lifts to commute
+with the Heisenberg group.
+
+Take $a,b$ with offsets from $e_1-e_2,e_3-e_4$ respectively.
+The resulting Heisenberg cover is connected since the image surjects
+onto the first two coordinates and commutators give the centre. On the
+intermediate cyclic cover of $a$ the lift fixes exactly the three points
+over every tacnode $q$ with $a(q)=0$. On the subgroup with first coordinate
+zero, the last coordinate defines a cyclic torsor over that intermediate
+cover. Its shifts above such $q$ are
+$z_q+j b(q)$, $j=0,1,2$, in some order. Indeed the fibre action in a
+right torsor trivialization is left multiplication by $(0,b(q),z_q)$,
+and changing the intermediate point conjugates this element by a lift
+of $j$.
+
+Apply the lens space calculation on the intermediate cover, whose
+tangent representations are unchanged. It gives
+\[
+ 0=\sum_{a(q)=0}\sum_{j=0}^2(z_q+j b(q))^2
+   =-\sum_{a(q)=0} b(q)^2 .
+\]
+But $\sum_q b(q)^2=0$ and $\sum_q a(q)^2 b(q)^2=8\ne0$ modulo
+three. Only the four lines $h-e_i-e_j$ with $i\in\{1,2\}$ and
+$j\in\{3,4\}$ contribute, twice each. This proves the asserted
+injectivity.
+
+The two images are disjoint by their distinct representation types,
+hence
+\[
+ H^2(M_3,\F_3)=V_3\oplus\bigwedge^2 V_3
+       \longrightarrow H^2(B_{\rm ord})
+\]
+is injective. The decomposition is the cyclic group calculation and
+K\"unneth, with the first summand given by Bocksteins. Any larger
+finite three-group quotient, combined with $M_3$ by taking the image
+in the product, would have a nontrivial kernel over $M_3$. Its space
+of characters to $\F_3$ has a nonzero invariant vector by the fixed
+vector property for three-groups. Factoring out the kernel of that
+character gives a central extension of $M_3$ by $\F_3$. Its class
+inflates to zero and it must split, yielding an impossible extra
+independent character. Blowups do not affect this conclusion.
+
+For $S_g$ consider any lift of its elementary quotient to such a
+central extension. Its difference under $\tau$ is a character,
+which vanishes on the fixed loops just constructed, hence is zero.
+Thus the pointed action of $\tau$ lifts commuting with the extension.
+As before it fixes all fibres along both ramification curves, using
+the rational bridges. Descent gives an \'etale torsor over $B'$ whose
+elementary quotient is the original one by uniqueness of pointed
+lifting. The extension therefore splits by the result for $B'$.
+The finite-group argument applies again. Finally a nonzero character
+on either elementary cover gives a strictly larger finite three-group
+quotient by intersecting the kernel with its finitely many conjugates.
+This finishes the proof of Proposition~\ref{geometry:pro3}.
+
+\section{Relations among the lifted branch curves}\label{geometry:relations}
+
+Geometrically take the origin of $M_3$ over a tacnode on $e_6$.
+Use the strict transforms of the three lifted cusp curves through
+that origin as zero labels. Indexed by $i\in\F_3$ as in
+Lemma~\ref{geometry:ratios} and by $v\in M_3$ above $\Gamma_1'$,
+the $729$ resulting components on $Y$ are written
+$\mathcal R_{i,v}^{\mathrm{br}}$. They are smooth, connected and
+disjoint. The transformation $\tau$ translates $i$ by a unit, leaving
+$v$ unchanged.
+
+\begin{proposition}\label{geometry:affine}
+The following geometric relation space has dimension seven.
+\[
+ \sum_{i,v} a_{i,v}[\mathcal R_{i,v}^{\mathrm{br}}]=0
+         \quad\text{in }\Pic(Y_{\ol k})/3
+ \quad\Longleftrightarrow\quad
+ a_{i,v}=p(v)+ci,\quad p\text{ affine linear},\quad c\in\F_3.
+\]
+The assertion persists under blowups off these curves.
+\end{proposition}
+
+\begin{proof}
+Every lifted rational bridge meets all three sheets for a common
+$v$ once each. Therefore $\sum_i a_{i,v}=0$, or equivalently
+$a_{i,v}=p(v)+iq(v)$.
+
+\paragraph{The sheet-constant case.}
+Suppose $q=0$. The divisor pulls back from
+$\sum_v p(v)\Gamma'_{1,v}$ on $\wt B'$, using integral representatives.
+Its cube root as a bundle on $Y$ is unique since $H^1(Y)=0$.
+It is $\tau$-invariant and can be linearized by rescaling a lift.
+Twist by integral combinations of the disjoint ramification components
+to make all stabilizer weights zero, using their nonzero normal weights.
+The adjusted line bundle descends, as is seen locally by averaging
+a frame with nonzero value on the fixed locus. Cubing and using
+injectivity of pullback on line bundles, by the norm and
+$\Pic(\wt B')[3]=0$, gives functions $b,c_0$ on $M_3$ with
+\[
+ \sum_v \big(p(v)\Gamma'_{1,v}+b(v)\Gamma'_{2,v}
+                        +c_0(v)\Gamma'_{3,v}\big)=0
+                         \quad\text{in }\Pic(\wt B')/3 .
+\]
+The three labels meeting a fixed lifted exceptional are
+$v,v+d_L,v-d_L$, up to interchanging the last two globally.
+Indeed the transpositions lift at the chosen origin with linear
+part $-1$ and have unique fixed sections on their fixed curves.
+The differences of those three sections at any tacnode are the offsets
+of the products of the transpositions divided by two, giving the stated
+sign convention. Intersecting with the lifted exceptional gives
+\[
+ p(v)+b(v+d_L)+c_0(v-d_L)=0 .
+\]
+
+For $D=ah-\sum_{i=1}^5 b_i e_i$ with $\sum b_i=3a$, take
+$z_i=a-b_i$. Then $2a=\sum z_i$ and $D^2=-\sum z_i^2$.
+Substitution of the lines shows that the directions $d_L$ are zero,
+the ten coordinate functionals $\pm z_i$, and the sixteen half-sign
+vectors with an odd number of negative signs. Comparing the two signs
+of the coordinate directions makes $b-c_0$ constant. Comparison with
+$d_L=0$ then gives
+$\sum_{r\in\F_3} c_0(v+r d_L)=0$ in all these directions.
+The coordinate sums imply degree at most one in each variable of
+the unique polynomial representative with individual degrees at most
+two. In a half-sign direction the sum now picks out terms with two or
+four direction factors. The corresponding characters on the parity
+coset are independent, since complements have odd cardinality.
+Thus every second mixed derivative is zero and $c_0$ is affine.
+The same holds for $p$ and $b$.
+
+\paragraph{Reduction to the possible mixed terms.}
+Applying $\tau-1$ shows that $q$ is affine. The vector $i$ is already
+a relation by Lemma~\ref{geometry:ratios}, using $g_1/g_2$. Taking
+a deck difference and subtracting a multiple of this vector gives
+that every first difference of $p$ is affine. Hence the reduced
+polynomial of $p$ has total degree at most two, by taking coordinate
+differences. Its quadratic part is determined by the linear part of
+$q$ by the sheet-constant case. This equivariant map from a submodule
+of $V_3$ to $\Sym^2 V_3$ vanishes, since the latter has only trivial
+and pair characters on the even sign changes. Here the geometric
+family may keep the chosen tacnode and the three sheets marked.
+Passing to the sheet stabilizer only removes a solvable quotient.
+The even sign changes extended by $A_5$ are perfect by the same
+commutator calculation as before. Changing the lift at the chosen
+tacnode adds translations and does not affect the leading parts.
+Thus both $p$ and $q$ are affine.
+
+\paragraph{Producing the linear relations.}
+Let $U_0=S_g\setminus\bigcup_i R_i$ and $\wt U_0$ its inverse image.
+Identify $\mu_3$ with $\F_3$ geometrically. By localization and the
+Kummer injection on $\Pic/3$, relations are precisely the residue
+vectors of $H^1(\wt U_0)$, and determine these classes uniquely by
+$H^1(Y)=0$.
+
+Put $a=[\alpha_g]\in H^1(U_0)$. It has common residue one along
+the three $R_i$. For $h\in V_3$ one has $a\cup h=0$ on $U_0$.
+Indeed over this open the Jacobian of the diagonal cubic is a cubic
+twist with character $a$. The extension
+\[
+ 0\longrightarrow E[\lambda]\longrightarrow E[\lambda^2]
+       \xrightarrow{\lambda} E[\lambda]\longrightarrow0
+\]
+of two constant modules of order three has class a nonzero multiple
+of $a$. The twist acts by a primitive CM unit on a free
+$\Z[\zeta]/(3)$-module of rank one. Each line Kummer class lifts
+by $\lambda^2$-division of the same point. These covers extend over
+$U_0$ by purity, since at every divisor there the first coordinate can
+be rescaled to make $\alpha_g$ a unit, giving good reduction and
+\'etale division. The connecting homomorphism proves the vanishing.
+
+Lift $(h,a)$ on $\pi_1(U_0)$ to the Heisenberg group as before.
+On $N_0=\pi_1(\wt U_0)$ its third coordinate is a character,
+whose conjugate by an element mapping to $y\in M_3$ differs by
+$h(y)a|_{N_0}$ up to a fixed sign. Thus its residue vector has
+constant $q$ and affine $p$ with linear part $\pm h$. Subtracting
+constant and sheet relations produces every affine $p$.
+
+\paragraph{Excluding the mixed terms.}
+For a line $L$ let $\psi_L=[g_1(L)/g_2(L)]\in H^1(U_0)$.
+Its residues are $i$. We normalize line characters so that
+\[
+ \psi_L-\psi_{L'}=h_{L-L'}.
+\]
+Indeed on the elliptic curve the ratio of the tangent equations has
+divisor three times the difference of the two flexes. That difference
+generates the $\lambda$-kernel. Taking a cube root gives the \'etale
+cover classified by that difference in the dual elliptic curve, up to
+a constant twist. In more detail the three eigensheaves are the powers
+of that degree-zero bundle, so the pullback on Jacobians has exactly
+the cyclic kernel it generates. The dual isogeny is an associate of
+$\lambda$. Evaluation at two section points and subtraction cancels
+the constant twist and yields the stated Kummer formula.
+
+If a mixed term occurs, subtraction of the known relations and
+irreducibility give all vectors $i h(v)$. Fix $L$ and put
+$\psi=\psi_L$. The unique corresponding character $\vartheta$ on
+$N_0$ satisfies, with a consistent convention on translations,
+\[
+ \vartheta(gng^{-1})-\vartheta(n)=h(\bar g)\psi(n),
+       \quad n\in N_0,\quad \bar g\in M_3 .
+\]
+This follows from the residue vectors and their injectivity. Hence
+$h\cup\psi$ is inflated from $H^2(M_3,\F_3)$. Indeed choose a set
+section $s_0$ of $\pi_1(U_0)\to M_3$ and extend $\vartheta$ by
+$\vartheta(ns_0(x))=\vartheta(n)$. Its coboundary differs from the
+cup cocycle up to sign by a function of the two images in $M_3$,
+necessarily a cocycle. Apply the classifying map to obtain the same
+assertion in $H^2(U_0)$.
+
+Inflation into the latter group is injective. We proved this for
+$S_g$ by splitting every central extension admitting a lift. The
+kernel on removing the three curves is the span of their common
+class by localization and Lemma~\ref{geometry:ratios}, a line by
+intersection with a bridge. This stable line misses both irreducible
+summands and their sum. Taking the exterior-square part of the unique
+preimage of $h\cup\psi$ thus defines a linear map
+$D_1:V_3\to\bigwedge^2 V_3$.
+
+In the geometric family with reference binary $y^3+z^3$ and fixed
+$\zeta$, the ordered ratios vary with the lines. This time no tacnode
+is marked and monodromy on the lines is full. The ratios are
+unchanged by choices of frames since their factors take values in the
+same line. Consequently for a monodromy element $w$,
+\[
+ wD_1(h)-D_1(wh)= wh\wedge h_{wL-L}.
+\]
+Contracting by $\xi\otimes(u\wedge v)\mapsto \xi(u)v-\xi(v)u$
+sends the map $u\mapsto u\wedge v$ to $4v$. It would follow that
+$w\mapsto h_{wL-L}$ is a coboundary. This is impossible. By the
+kernel of the line Kummer map there would be $D_0$ perpendicular to
+$H_X$ modulo three with $L-D_0$ fixed modulo $\langle H_X\rangle$.
+Each root reflection changes this class by a multiple of the root,
+independent of $H_X$ modulo three. Thus $L-D_0$ is perpendicular to
+all roots, so proportional to $H_X$, contrary to
+$(L-D_0)\cdot H_X=1$ modulo three. This finishes the proof.
+\end{proof}
+
+\section{Evaluation and arithmetic of the labels}\label{geometry:evaluation}
+
+Return to a number field $k$ and take a marked one-vertex plane
+of smooth section $\mathcal E_{t_0}$ given by $t_0 x^3+g(y,z)=0$.
+The identity identification of its binary triple gives $p_g\in S_g(k)$,
+with $\alpha_g(p_g)=t_0$ in a local frame. Use the elementary cover
+$Y\to S_g$ pointed at a lift $p\in Y(k)$ of $p_g$. This is obtained
+by twisting the descent by the negative of the cocycle on the fibre,
+or directly by using the rational point to split the arithmetic
+fundamental group and taking the characteristic geometric quotient
+$M_3$. The pointed cover is unique up to unique pointed isomorphism.
+Put $Z_t=Z_t^0\times_{S_g}Y$, with projection $p_t:Z_t\to Y$.
+
+\subsection{The sixfold}
+
+Let $E_t$ be the Jacobian of $\mathcal E_t$ with CM generator
+$\sigma$ induced by rotating the first coordinate, and put
+$\OO=\Z[\zeta]$. Its three flexes with $x=0$ form a torsor under
+$E_t[\lambda]$. Thus $E_t[\lambda]\simeq\F_3(\epsilon)$, where
+$\epsilon$ is the sign on the roots of $g$, since every permutation
+of three letters is affine and its linear part is the sign.
+For a lattice $L$, write $L_{\OO}=L\otimes\OO$. All CM tensor products
+carry the simultaneous semilinear action on the two factors, with
+complex conjugation on $\OO$ for $\chi=-1$.
+
+Use the following lattices and abelian varieties, with $t$ suppressed.
+\[
+ \begin{aligned}
+ M&=(R_X)_{\OO}+\lambda\Lambda_{\OO},&
+ J&=\lambda^{-1}M=\Lambda_{\OO}+\lambda^{-1}(R_X)_{\OO},\\
+ A'&=E_t\otimes R_X=\Hom(\Lambda,E_t),&
+ B&=E_t\otimes_{\OO}M,\qquad A=B^\chi .
+ \end{aligned}
+\]
+The expression $\Hom$ on an integral lattice denotes the corresponding
+power of the abelian variety with descent. The positive Hermitian
+extension of $b_X$ on $M$ is integral, by $3\Lambda\subset R_X$ and
+$\lambda\ol\lambda=3$. It is unimodular since the determinant on
+$(R_X)_{\OO}$ is three and the index enlargement has order three,
+using elementary divisors $(3,1,1,1,1,1)$ for $R_X\subset\Lambda$.
+Likewise $h=3b_X$ is unimodular on $J$. One has
+\[
+                 A=\Hom_{\OO}(J,E_t).
+\]
+Indeed the bilinear dual of $M$ for the extension of $b_X$ without
+conjugation is $M$ as well, since $M$ is stable by coefficient
+conjugation. The dual of $J$ is therefore $\lambda M$ and multiplication
+by $\lambda$ identifies it with $M^\chi$. The dual Hermitian form
+is $b_X/3$ on $\lambda M$, corresponding to $b_X$ on $M^\chi$.
+
+These forms define principal polarizations. In a CM basis the
+positive unimodular Hermitian matrix is taken relative to the product
+principal polarization. It is represented by a line bundle, since
+diagonal entries are multiples of coordinate polarizations and
+off-diagonal pairs are obtained by pulling back along sums of two
+coordinates with CM coefficients and subtracting the diagonal terms.
+Positivity of the Riemann form follows from positivity of the matrix.
+The construction is preserved by arithmetic transport.
+
+There are maps
+\[
+ A\xrightarrow{\lambda'} A'\xrightarrow{a} B,\qquad
+ a\lambda'=\lambda,
+\]
+induced by $\lambda M\subset (R_X)_{\OO}\subset M$.
+The first map restricts evaluation on $J$ to $\Lambda_{\OO}$.
+At three one has $M=R_X+\lambda\Lambda$ and
+$\lambda M=3\Lambda+\lambda R_X$, with completed integral lattices
+understood. In particular
+\begin{equation}\label{geometry:F}
+ F=A[\lambda]=\F_3(\epsilon)\oplus\epsilon\chi\mathcal R .
+\end{equation}
+Here the first coordinate corresponds to $\lambda\Lambda$ in
+$M/\lambda M$. On $F$ the map $\lambda'$ is projection onto $\ker a$
+by this first coordinate, up to sign. Indeed for a projected line
+$\ell=L-H_X/3$ multiplication sends $\lambda\ell$ to $-3\ell$,
+generating the radical of $R_X/3R_X$. Pairing $3\ell$ with an
+arbitrary projected divisor by $b_X$ gives its degree modulo three.
+Thus $\ker a$ consists of the maps $D_1\mapsto\deg(D_1)z$ with
+$z\in E_t[\lambda]$. The degree here is well-defined modulo three.
+
+\begin{proposition}\label{geometry:labels}
+There is a geometric morphism $\Psi:Z_t\to A$ with
+$\Psi(\sigma z)=\sigma\Psi(z)$ whose Galois transports differ by
+translations in $F$. It maps the ramification curves to the elements
+of $F$, each exactly once. With the coordinates in \eqref{geometry:F}
+these values give the labels $(i,v)$ above, after compatible choices
+of origins and units. In particular the labels form an affine
+Galois space with translation class
+\[
+ \theta=(c,b)=-\partial_\lambda f(x_0)\in H^1(k,F),
+ \qquad f(x_0)\in B(k)\quad(t=t_0).
+\]
+Here $x_0$ is the marked point on $Z_{t_0}^0$ above $p_g$ with $u=1$
+and $f$ is the undivided incidence map constructed below.
+The first class $c$ is that of the binary flex torsor. The action on
+labels and the class $\theta$ are independent of the subsequent cubic
+twist $t$.
+\end{proposition}
+
+\begin{proof}
+Choose a geometric binary flex $O$ and first use $t=t_0$.
+The smooth-section trivialization on $Z_t^0$ gives the map
+\[
+ f_O:Z_t^0\longrightarrow A',\qquad
+ f_O(x)(D_1)=\operatorname{res}_x(D_1)-\deg(D_1)O,
+\]
+where the restriction is transported to the companion cubic. This
+factors through $\Lambda$ since the hyperplane class restricts to
+$3O$. It extends by the extension theorem for maps to abelian
+varieties, or by resolving the indeterminacies and contracting the
+rational exceptional trees in the target.
+A change of $O$ adds an element
+of $\ker a$, so $f=a f_O$ is defined over $k$. Both maps intertwine
+the deck action with the CM scalar since the chosen flex is fixed.
+At the ramification curve of block $i$ the value of $f_O$ is
+$\deg(-)(O_i-O)$ by Lemma~\ref{geometry:ratios}. In particular $f$
+vanishes there.
+
+Pull back $\lambda:A\to B$ along $f$. The deck generator acts on
+the division variable $y$ by $\sigma$, and fixes all sheets over the
+ramification locus since there $y\in F$. The quotient is \'etale over
+$S_g$. Indeed on a strictly henselian neighborhood at the ramification
+the \'etale division cover is trivial and the generator fixes each
+sheet. Each sheet therefore descends separately. The construction
+is invariant under inversion of the generator.
+
+The component specified by $\lambda'y=f_O$ is geometrically connected.
+Its group of translations is the root summand of \eqref{geometry:F}.
+For $r\in R_X$, evaluation of $y$ at $r/\lambda$ divides
+$f_O(r)$ by $\lambda$. The resulting characters are the pullbacks of
+the root Kummer characters computed in Proposition~\ref{geometry:pro3}.
+Indeed the twist isomorphism sends the original line restrictions to
+these section points and acts on the cyclic kernel independently of
+the chosen cube root. The characters remain independent in dimension
+five on $Z_t^0$, since no nontrivial \'etale triple cover becomes
+trivial after this ramified cyclic triple cover. Hence the translation
+group of order $3^5$ is exhausted. Geometrically the quotient of this
+component by the lifted generator is consequently the elementary
+cover. The component itself is its base change to $Z_t^0$, by the
+same descent on individual sheets.
+
+Choose $y_0$ with $\lambda'y_0=f_O(x_0)$ and put
+$h_0(\gamma)=\gamma y_0-y_0$. Then $h_0$ has values in $F$ and
+class $\partial_\lambda f(x_0)$, and
+$\lambda'h_0(\gamma)=\deg(-)(O-\gamma O)$. The descent
+$y\mapsto\gamma y-h_0(\gamma)$ preserves the component and fixes the
+mark, so gives precisely the pointed twist defining $Y$. Taking
+$\Psi=y$ yields the displayed class on labels. Changing $t$ uses a
+common cubic twist on $Z_t$ and the target, through the commuting
+scalars $\sigma$ which act trivially on $F$. Thus it does not change
+the class.
+
+For the explicit identification of labels use the orthogonal
+decomposition
+\[
+ J/\lambda J=\F_3[\ell]\oplus \mathcal R,\qquad
+  r\bmod 3\Lambda\longmapsto r/\lambda \bmod\lambda J.
+\]
+Indeed $\lambda J=(R_X)_{\OO}+\lambda\Lambda_{\OO}$, and modulo
+$\lambda$ the norm of $\ell$ for $h$ is $3(4/3)=4\equiv1$,
+the mixed terms vanish and the second form is $b_X$. Evaluation on
+$\ell$ is the flex coordinate. For a fixed $i$ displacement by $v$
+on the second summand is evaluation of the root Kummer classes
+on $v$, giving a bijection by Proposition~\ref{geometry:pro3}.
+In the signed coordinates this identifies $v$ with the corresponding
+vector via $b_X$ up to a common unit by the scalar endomorphism
+calculation. The unit does not affect the quadratic form.
+
+There is no additional dependence of the root coordinate on $i$.
+To see this, use geometric split frames, in which $s^3=\beta$,
+$u^3=\alpha/t$ and the trivialization is
+$(x_1,x_2,x_3)\mapsto(ux_1,x_2,sx_3)$. Rotate $s$ by $\zeta$,
+leaving $u$ and the point of $\wt B'$ fixed. For $r\in R_X$ a
+$\lambda$-division of its restriction to the \emph{original} Jacobian
+is defined over $\C(\wt B')$, by the unramified Kummer calculation on
+$B'$. Transport that division by the displayed trivialization. Under
+rotation of $s$ it transforms by $\sigma$, since on the Jacobian the
+third and first coordinate rotations give the same scalar, as seen
+on the regular differential. Any other division differs by a constant
+in $E_t[\lambda]$, fixed by this scalar. Thus the same transformation
+rule holds for the evaluation of $\Psi$ on $r/\lambda$. At the fixed
+fibres of the first-coordinate rotation its values are fixed by
+$\sigma$, proving independence of $i$. This also shows directly that
+the root translations use the common elementary cover over $B'$.
+\end{proof}
+
+In particular the constant-coefficient deck module on $S_g$ is
+$\epsilon\chi\mathcal R$, in the identification by $b_X$.
+Equivalently the binary ordering changes the two-axis orientation
+by the relative sign $\epsilon\chi$, since the split reference triple
+has sign $\chi$. That transposition acts by negation, and its cyclic
+translations act trivially on the geometric first cohomology.
+
+\subsection{The fixed subspace on a transverse slice}
+
+Let $D\subset Y$ be a smooth geometrically connected curve through
+$p$, transverse to all the branch curves, with the same positive
+number $n$ of intersections on each, $3\mid n$. Write $\Omega$ for
+the union of these blocks of letters and $\ell_x=(i,v)$ for the
+label of $x\in\Omega$. The cover $C_t=Z_t\times_Y D\to D$ has
+branch set $\Omega$. Use $P,Q,j,W,U$ as in
+Lemma~\ref{prym:modules}, with $b_0=p$.
+
+\begin{lemma}\label{geometry:moment}
+The evaluation induces $s:Q\to A$. Put $r=sj$ and
+$I=s^\vee:A\to P$ using the principal polarization. On
+$U\subset Q[\lambda]$ one has
+\[
+      s\Big(\sum m_x e_x\Big)=\sum m_x\ell_x\in F ,
+\]
+with the right side independent of the origin. The class
+$\eta$ of \eqref{prym:branch} maps to $\theta$ and so does its
+distinguished lift under $r$. The map $jI$ identifies $F$ with the
+linear functions on the labels modulo constants inside $U$.
+Both $I$ and $jI$ are injective on three-primary torsion.
+\end{lemma}
+
+\begin{proof}
+Galois translations cancel on degree-zero divisors. The sum of the
+three conjugate evaluations vanishes by $1+\sigma+\sigma^2=0$, so
+the homomorphism factors through $Q$. The fixed-point values prove
+the formula, and \eqref{prym:branch} gives the translation cocycle,
+up to the coboundary of the initial label.
+
+Under the principal polarizations $I$ is pullback of degree-zero
+line bundles. A $\sigma$-invariant such bundle on $A$ is trivialized
+by $1-\sigma$ and corresponds to a character of its kernel $F$,
+by duality of isogenies. With the linearization normalized at zero,
+the weight at $y\in F$ is evaluation of that character at $-y$ up
+to the choice of character convention. Indeed for a lift $z$ with
+$(1-\sigma)z=y$ the shift is $\sigma z-z=-y$. On $C_t$ the bundle
+is thus represented modulo pullbacks by the ramification coefficients
+given by this linear function up to a common unit. To see this, twist
+by ramification points to cancel the fibre weights, possible since
+all normal weights are the same and primitive. The result descends.
+Changing a linearization changes the coefficient vector by a constant.
+More precisely, with our origins the function attached to
+$(j_0,w)\in F$ is a fixed nonzero multiple of
+\[
+                   (i,v)\longmapsto j_0 i+b_X(w,v).
+\]
+Indeed in a CM basis the duality character for $1-\sigma$ with the
+product polarization is the product of the same nontrivial cyclic
+pairing in each factor, by the perfect duality of the isogeny with
+its dual. Composing one argument with the polarization matrix thus
+gives its bilinear reduction modulo $\lambda$. Conjugation is trivial
+in this residue field. The orthogonal decomposition of $J/\lambda J$
+above and its dual give the displayed formula. All labels occur,
+so the resulting map is injective on $F$, and the six functions
+obtained are precisely the linear functions modulo constants.
+Injectivity on three-primary torsion follows by taking the
+last nonzero term under powers of $\lambda$ of any prospective kernel
+element, using equivariance and $\lambda^2=-3$.
+\end{proof}
+
+More explicitly, $I(F)$ is a distinguished lift of the linear
+functions to $W$, since $I$ is obtained from actual bundles on the
+ambient space. The same description gives the corresponding map on
+$H^1$ for the modules and all their sign twists, by applying Galois
+cohomology to these equivariant homomorphisms. No splitting of the
+whole branch sequence is asserted.
+
+We record two refinements used in taking lifts. First, an affine
+function $a$ on the labels has, for integral coefficient lifts, a
+unique ambient division
+\[
+ 3L_a=\sum_{i,v} a_{i,v}[\mathcal R_{i,v}^{\mathrm{br}}]
+ \quad\text{in }\Pic(Y_{\ol k})
+\]
+by Propositions~\ref{geometry:affine} and~\ref{geometry:pro3}.
+Taking the same combination of ramification curves upstairs and
+subtracting $p_t^* L_a$ gives the lift in $I(F)$ upon restriction
+to $C_t$. Indeed the linearization argument applies on the whole of
+$Z_t$. The descended bundle after subtracting the weights has its
+cube prescribed, by injectivity of $p_t^*$ on $\Pic(Y_{\ol k})$
+using norm and absence of three-torsion. This determines it uniquely.
+The constant vector gives zero by the divisor of $u$. Thus these lifts
+are compatible with arithmetic transport of the coefficients.
+
+Second, at the initial twist let $z_0\in Z_{t_0}(k)$ above $p$ have
+$u=1$. For the degree-one divisor class $\mathcal P_x$ used in
+\eqref{prym:branch} one has
+\[
+ r(\mathcal P_x-z_0)=\ell_x-\Psi(z_0).
+\]
+Indeed both sides use the same origin, and the degree-zero pullback
+correction evaluates to zero. The right hand side is independent
+of the slice and the particular letter with this label. Here
+$\Psi(z_0)$ uses the same translate as the ramification values.
+
+\subsection{A quadratic relation from the principal polarization}
+
+Use signed orthonormal coordinates on $\mathcal R$ and identify its
+dual by $b_X$. Put
+\[
+             q(i,v)=i^2+\sum_{j=1}^5 v_j^2 .
+\]
+A change of origin adds an affine function. In particular it leaves
+the class of the following sum unchanged modulo three.
+
+\begin{lemma}\label{geometry:theta}
+There is a Galois-invariant integral class $\mathcal N$ in
+$\Pic(Y_{\ol k})$ and a unit $\kappa\in\F_3^\times$ such that
+\[
+ [\mathcal N]\equiv\kappa\sum_{i,v} q(i,v)
+                         [\mathcal R_{i,v}^{\mathrm{br}}]\pmod3 .
+\]
+On a slice as above the resulting class of the branch combination
+after correction using ambient affine divisions is, up to a unit,
+a Kummer class from $J_D(k)/3$.
+\end{lemma}
+
+\begin{proof}
+The principal polarization on $A$ has a unique symmetric representative
+$\Theta$ invariant under $\sigma$. Indeed the symmetric representatives
+form a torsor under $A^\vee[2]$, on which $\sigma-1$ is invertible.
+Linearize with trivial action at zero. The normalized weights on $F$
+are a common nonzero multiple of the reduction of the Hermitian form
+of the polarization. For the bundle of the origin on an elliptic
+factor, the canonical linearization has trivial weight away from zero
+and a primitive weight at zero from the normal line. Normalization
+therefore gives $\kappa_0 x^2$ on the three fixed points, with
+$\kappa_0\ne0$.
+Pullback along a CM linear functional gives its square
+times $\kappa_0$ modulo $\lambda$. Tensor products and inverses give
+the corresponding sums and differences. The matrix construction above
+gives exactly $\Theta$ by uniqueness. Thus the decomposition of
+$J/\lambda J$ and its dual in Proposition~\ref{geometry:labels}
+give the weights $\kappa_0 q(i,v)$.
+
+Put $\mathcal L=\Psi^*\Theta$ and $\mathcal N=\Nm_{p_t}\mathcal L$.
+Then $p_t^*\mathcal N=3\mathcal L$ in additive notation. Translation
+of $\Theta$ by a point of $F$ changes it by three-torsion, so
+$3\mathcal L$ is Galois-invariant. Injectivity of $p_t^*$ proves
+invariance of $\mathcal N$. Cancel the weights by twisting $\mathcal L$
+by integral multiples of ramification curves. These multiples reduce
+to the computed weights up to a common nonzero scalar since the normal
+weights are the same. The resulting bundle descends. Its norm is thus
+divisible by three, proving the displayed congruence.
+
+Explicitly choose integral representatives of $\kappa q$. Write
+$Z_q$ for their branch sum downstairs and $Z_q^{\rm ram}$ for the
+ramification sum upstairs. Correct their degrees on the slice by
+subtracting $3d p$ downstairs and $\pi^*(d p)$ upstairs, with
+$3d=\deg (Z_q|_D)$, possible since $3\mid n$. For the following
+calculation these corrections are understood.
+
+Write $Z_q=\mathcal N+3M_q$ on the ambient surface before correction.
+Restrict and correct $\mathcal N$ and $M_q$ to degree zero by the
+marked point, compatibly with this equality. The former restriction
+$N_D$ belongs to $J_D(k)$ by invariance. Take $x$ with $3x=N_D$
+and write $M_D$ for the latter restriction. A lift to $W$ is
+\[
+        Z_q^{\rm ram}-\pi^*(M_D+x).
+\]
+Its Galois difference, after subtracting the lift of the affine
+difference of weights, is $-\pi^*(\gamma x-x)$ at $\gamma$. Indeed
+$\gamma M_q-M_q$ is the unique ambient division of the difference
+of the branch combinations. This proves the Kummer assertion.
+\end{proof}
+
+\section{Geometric monodromy of the marked slices}\label{geometry:slices}
+
+\begin{lemma}\label{geometry:transvections}
+Let $T$ be a symplectic space over $\F_3$. A family of symplectic
+transvections whose directions span $T$ and have connected graph of
+nonorthogonal pairs generates $\operatorname{Sp}(T)$.
+\end{lemma}
+
+\begin{proof}
+Take both signs on the directions and close under the generated group.
+The graph remains connected, since each transvection leaves an
+orthogonal direction fixed and otherwise takes a direction to another
+neighbor of its own. Nonorthogonal vectors in this set have both their
+sum and difference in it, by the transvection and its inverse.
+
+Write a nonzero vector as a shortest sum of vectors $a_i$ of the set.
+They are pairwise orthogonal. For any $b$ of the set, two equal
+nonzero pairings $(a_i,b)=(a_j,b)$ are impossible, since $a_i+b$
+and $a_j-b$ would then be nonorthogonal and could be combined.
+Consequently $b$ meets at most two summands, with opposite pairings
+if two. Some $b$ meets exactly one, say $a_1$, since the sum pairs
+nontrivially with some member. If there is another summand $a_2$,
+its direction differs from that of $a_1$ by minimality of the length.
+Take a shortest graph path from $a_1$ to $a_2$. The sum $c$ of its
+interior vectors belongs to the set by successive addition and pairs
+nontrivially with both endpoints, since there are no chords. If $b,c$
+are orthogonal replace $b$ by $b+a_1$. Now one of $c\pm b$ gives
+equal nonzero pairings with $a_1,a_2$, impossible. Thus all nonzero
+directions occur.
+
+All transvections generate the symplectic group by symplectic basis
+reduction. Indeed one may send a nonzero vector to any vector pairing
+nontrivially with it by a transvection in their difference, and otherwise
+pass through an intermediate vector pairing nontrivially with both.
+With one basis vector fixed, apply the same argument within the affine
+space of vectors pairing to one with it. Difference directions now
+preserve that first vector, and the intermediate vector exists by
+avoiding two proper hyperplanes over $\F_3$. Induct on the orthogonal
+complement of the pair.
+\end{proof}
+
+\begin{proposition}\label{geometry:relative}
+Use the complete system of a sufficiently large power of a fixed ample
+bundle on $Y$ through the simple mark $p$ off the boundary. Assume the
+common branch degree $n$ of each of the $729$ blocks is divisible by
+three. Over the open of smooth transverse members, write
+\[
+ T=H_1(D,\F_3)=J_D[3],\qquad L=\F_3[\Omega],
+ \qquad N_{\rm aff}\subset L
+\]
+with $N_{\rm aff}$ the seven-dimensional space of functions affine
+in the labels, constant within each block. The geometric monodromy
+on $T$ and the letters is the full product
+$\operatorname{Sp}(T)\times G_b$ with $G_b=\prod_{i,v} S_n$.
+On the sequence
+\begin{equation}\label{geometry:markedsequence}
+ 0\longrightarrow T\longrightarrow
+ H_1(D,\Omega\cup\{p\},\F_3)\longrightarrow L\longrightarrow0
+\end{equation}
+the kernel of this product action induces exactly the shears
+$\Hom(L/N_{\rm aff},T)$.
+The corresponding shears of the sequence for
+$W$ in \eqref{prym:exact} are all maps $U/jI(F)\to T$,
+with an independently free $T$-coordinate on a chosen degree-one
+letter in the marked sequence.
+\end{proposition}
+
+\begin{proof}
+Let $Y_p$ be the blowup of $p$, with exceptional $E_0$.
+Subtract $E_0$ once from the pulled-back class. This is very ample
+for all sufficiently large powers, by relative very ampleness of
+$-E_0$ and twisting on the base. On $Y$ any fixed bounded number of
+jets is separated for high powers, uniformly even for moving points,
+by applying relative Serre vanishing to the universal ideals of
+subschemes of bounded length. Thus the system on $Y_p$ separates
+the needed jets off $E_0$ and gives the complete linear system of
+degree one on $E_0$. The imposed excess multiplicity at $p$ has
+codimension two. Each smooth member meets $E_0$ once and the blowdown
+identifies it with its image.
+
+The discriminant of singular members is irreducible as the image
+of the projectivized conormal bundle. Its general point gives one
+ordinary node off the exceptional and branch curves, and an integral
+member transverse to the branch elsewhere. Indeed impose a double
+point at a general point. Jet separation gives a nonsingular quadratic
+part generically. After blowing up this point and subtracting twice
+the exceptional, the strict system is free with surface image, giving
+irreducibility and smoothness of a general strict transform by Bertini.
+The intersection conditions away from that point are independent.
+In particular the ordinary nodal incidence is generically finite
+over its image, so the discriminant is a hypersurface.
+
+In a general pencil the vanishing cycles span $T$. Blow up the base
+points and apply van Kampen over the complement of the critical
+values using one exceptional section. Filling a nodal fibre kills
+the loop about the value and its vanishing loop in the fibre. This
+last description follows from the local smoothing $xy=t$ by collapsing
+the central circle of the annulus. The monodromy relations are then
+redundant by the Dehn twist formula. Abelianization modulo three
+therefore gives the span assertion from $H^1(Y_p)=0$. Meridians
+give transvections by Picard--Lefschetz, and are conjugate by
+irreducibility of the discriminant. See also
+\href{https://www.imo.universite-paris-saclay.fr/~luc.illusie/vanishing1b.pdf}
+{Illusie, \emph{Vanishing cycles over general bases}, \S5.1 and
+Theorem 5.2} for the vanishing-cycle formulation. They normally
+generate the fundamental group of the smooth system since the
+parameter projective space is simply connected, by perturbing
+bounding discs transverse to the smooth discriminant locus.
+Removing the further smooth tangency loci does not decrease this
+linear image, by perturbing loops. The directions form one orbit,
+and every generating transvection preserves each connected component
+of the graph of nonorthogonal pairs. Thus the graph is connected and
+Lemma~\ref{geometry:transvections} applies.
+
+For one and two ordered distinct points of a specified branch curve
+the incidence of members containing them is a projective bundle over
+an irreducible configuration space. Passing to the open implies double
+transitivity on that block. An ordinary tangency on it alone on a
+smooth member gives a transposition supported in that block, trivial
+on $T$. Such a member exists by the same jet separation and Bertini,
+and the meridian is a transposition since the local constant coefficient
+can vary. Conjugate to get all internal permutations, proving the
+product assertion.
+
+The coefficient at $p$ in \eqref{geometry:markedsequence} brings
+the total degree to zero. The sequence records simultaneous divisions
+by three of these degree-zero divisors. Indeed join the ends of an
+integral lift of such a boundary by paths and take a third of the
+Abel--Jacobi integral. Adding closed paths changes the result by their
+homology modulo three. Changing the integral coefficients by multiples
+of three adds the corresponding integral Abel--Jacobi value.
+This construction commutes with continuation of the pairs. On the
+degree-zero subspace of letters, the class with boundary $m$ and
+division $h$ goes to $\sum m_x R_x-\pi^*h$ in $W$, for integral
+representatives summing to zero and $R_x$ the ramification point
+above $x$. This sends the kernel $T$ by $-\pi^*$ and gives the
+sequence of \eqref{prym:exact} after quotienting by the constant
+vector with its canonical lift. For that lift one may use the
+ambient division from the divisor of $u$ as above. In particular no
+choice of a cube root of the twist enters the linear or marked
+translations.
+
+Let $\mathcal M\subset\Hom(L,T)$ be the translation image and let
+$K_0\subset L$ be its common annihilator. This additive subgroup is
+a submodule under the product action. As a module over the symplectic
+group it lies in a direct sum of copies of the natural simple module
+with scalar endomorphism algebra. Indeed invariance under all
+transvections gives simplicity by taking differences, and commuting
+with them preserves each direction. Submodules of a semisimple module
+are semisimple. Consequently $\mathcal M=\Hom(L/K_0,T)$ and $K_0$
+is stable by $G_b$.
+
+For a vector constant on each block with integral coefficient lifts
+$a_{i,v}$ use the divisor
+\[
+ B_a=\sum_{i,v}a_{i,v}\mathcal R_{i,v}^{\mathrm{br}}
+                    -n\Big(\sum_{i,v} a_{i,v}\Big) E_0
+       \quad\text{on }Y_p .
+\]
+If this vector lies in $K_0$, monodromy on the third roots of
+$B_a|_D$ factors through $\operatorname{Sp}(T)\times G_b$.
+The central element $(-1,1)$ acts on this affine space by a map
+with a unique fixed point, preserved by the entire group. Hence
+there is a root on the generic curve. More precisely the root scheme
+is finite \'etale with an invariant geometric point and the marked
+section removes the obstruction to representing the generic Picard
+point by a line bundle.
+
+The universal projective incidence is a projective bundle over
+$Y_p$, smooth with Picard group the direct sum of the pullback of
+$\Pic(Y_p)$ and the hyperplane from the parameter space. Extend
+the generic root by divisor closure on this incidence. Its cube
+differs from the pullback of $B_a$ only by vertical divisors.
+Every fibre over the parameter space has dimension one, so vertical
+prime divisors lie over divisors. Each is a full pullback because
+the generic fibre over every divisor is reduced and irreducible,
+including the nodal discriminant as proved above. Comparing Picard
+summands gives $3\mid B_a$ in $\Pic(Y_p)$. Conversely such division
+gives a root on the family. Since $3\mid n$, the block-constant
+part of $K_0$ is exactly $N_{\rm aff}$ by
+Proposition~\ref{geometry:affine}.
+
+If a vector in $K_0$ is nonconstant on a block, subtract a
+transposition to get every two-letter difference there by conjugacy.
+Their span contains the whole block sum since $3\mid n$. A single
+block indicator is not affine on the labels, a contradiction.
+Thus $K_0=N_{\rm aff}$. All its vectors have degree zero and the
+quotient of this space by simultaneous constants gives $jI(F)$ by
+Lemma~\ref{geometry:moment}. Extending maps on the degree-zero
+subspace to $L$ gives the claimed additional free coordinate. The
+canonical divisions of the affine functions are preserved under
+arithmetic transport by uniqueness on the ambient surface, so the
+same description governs the available variation above any given
+arithmetic lift.
+\end{proof}

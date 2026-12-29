@@ -1,0 +1,280 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+
+\section{One plane direction at all quadratic completions over three}
+\label{sec:scalarplane}
+
+The following comparison uses the signed, ordered Picard model of
+Section~\ref{sec:scalaratthree}. Its conclusion applies to \emph{every}
+field factor obtained by adjoining $\zeta$ to an arbitrary quadratic
+\'etale algebra over $\Q_3$. In particular the choice of the quadratic
+algebra may come from the two local tangent directions.
+We explain the finite parts of the calculation in detail.
+In this section cube classes are written additively. Normalize
+$v(3)=1$ unless using the integral $\lambda$-valuation.
+
+Let $K=\Q_3(\lambda)$ and $i^2=-1$. A field factor $H$ as above is
+$K$ or its unramified quadratic extension $K(i)$: the two quadratic
+fields other than $K$ give the same compositum. Write
+$\mathscr D(a)\subset H^\times/H^{\times3}$ for the Kummer
+space of $z^3=a u(u-1)$, using the coordinate $[u]$ as in
+Section~\ref{sec:scalarcluster}. When a coefficient is specified
+only by its class, take any representative.
+Write the threefold as
+\[
+ Y^3=cT(T-1)(T-x)(T-y)
+\]
+and use the three evaluations in the order of
+Section~\ref{sec:scalarcluster}. For the projected plane $\Pi$
+use the last two of them. Set
+\[
+        A=[x\bar x]=[y\bar y],\qquad C=[c]+A,\qquad
+        D=\mathscr D(C).
+\]
+
+This is the scalar matching in the graph model. In fact, on
+the first pair the diagonal compression of the evaluation matrix
+of Proposition~\ref{scalaratthree:plane} is
+\[
+    -[c]-2[x-y]-\tfrac12\big([x]+[x-1]+[y]+[y-1]\big)=-C,
+\]
+and likewise on the second pair. Hence the scalar character
+vanishes at $[c]=-A$. The corresponding elliptic coefficient
+has zero class, since division at a branch gives its class up
+to a unit. Changing both coefficients by the same factor is
+the common cubic twist, by the identical generator on majority
+differentials. This proves the normalization without a choice
+of sign for the Tate pairing.
+
+Write $p=[x/y]$, $q=[x/(x-1)]$ and $r=(-p,q)^t$. Assume as
+before that
+\[
+                p,q\in D,\qquad r,Jr\in\Pi
+\]
+where the last two rows are those from torsion and the mark.
+Use the metric proportional to the identity in these coordinates.
+We use $D$ over the sign field in this section.
+
+\begin{proposition}\label{scalarplane:one}
+Fix $s,v_0$ by $s^3=x-y$, $x+y-1=\lambda v_0$, as in
+Section~\ref{sec:scalaratthree}. There is one line
+$\langle f\rangle$, chosen from the original labels over $K$,
+such that
+\[
+        fD\subset\Pi,\qquad
+        F\otimes\langle p,q\rangle\subset\Pi
+\]
+for both possible fields $H$ and every compatible twist.
+It can be chosen as follows.
+\begin{enumerate}
+\item If $v(s)>0$, take $f=(1,0)^t$. If $v(s)<0$, interchange
+the two pairs first and use the same rule in the new coordinates.
+
+\item If $v(s)=0$, order $x,y$ so $s\equiv1\bmod3$.
+For $v(v_0)>0$ use $f=(1,1)^t$, with $v(0)=+\infty$.
+For $v(v_0)<0$ both coordinate lines work.
+The case $v(v_0)=0$ cannot occur here.
+\end{enumerate}
+In particular $z=z_0$ for a direct sum of these sites.
+If there are any defects in the two local inclusions they
+are supported on the axis perpendicular to $f$ in both $X$
+and $Z$.
+\end{proposition}
+
+\begin{proof}
+The second inclusion follows from the first. Indeed, paired
+against any nonzero row vanishing on $f$, the two columns
+$r,Jr$ give two independent linear combinations of the formal
+variables $p,q$, since $-1$ is nonsquare in $\F_3$.
+Also $\Xi=\Pi^\perp$ over the sign field, and $D$ is Lagrangian.
+This proves the assertions about the defects.
+
+\paragraph{An isolated pair.}
+Suppose that two labels $a,b$ are closer to each other than
+to either of the other finite labels by more than $3/2$
+in valuation. In the coordinate $T=b+(a-b)u$, for $u$
+integral the other factors may be replaced by their values at
+$b$ modulo cubes. Thus for $a=x,b=y$ the point equation
+becomes that of the elliptic curve with coefficient
+\[
+              [c]+2[x-y]+[y]+[y-1]=C.
+\]
+Here $[y]=[x]$, $[y-1]=[x-1]$. On differences of two
+such points, the first and last evaluations vanish, since
+$[u]+[u-1]$ is fixed. The remaining evaluation is a unit
+multiple of the difference of the $[u]$ coordinates.
+
+These differences generate $D$: taking $u$ close to zero
+and close to one recovers the coefficient class and then
+every integral evaluation. Inverting $u$ treats all remaining
+evaluations, since $u(u-1)$ changes by a cube. For the
+elliptic curve the evaluations on points suffice by the
+identification of the curve with its Jacobian using infinity.
+
+If $v(s)>0$ then the other distances have valuation at most
+zero and the gap is at least three. For $v(s)<0$ use
+$T\mapsto(T-y)/(x-y)$ to interchange the pairs. This changes
+$s$ to $-1/s$ and preserves the signed conditions. Thus
+we may now suppose $s$ is a unit, $s\equiv1\bmod3$.
+A unit $v_0$ gives different norm valuations modulo three
+and is excluded.
+
+\paragraph{Two opposite close pairs.}
+If $v(v_0)>0$ we have $v(y)=v(x-1)\ge3/2$. Moreover
+$A=0$ since $x\bar x$ is one modulo nine. First suppose
+both distances have valuation strictly greater than $3/2$.
+Put $h=[y]$, so $[x-1]=-h$ and $h\in D$ since $[x]=0$ and
+$p\in D$. Apply the isolated pair calculation at $y,0$ and
+at $x,1$ separately. The coefficients are $C+2h$ and $C-2h$.
+The two plane evaluations on differences now agree: at $y,0$
+they vary as $-[u-1]$ and $[u]$, at $x,1$ as $[u-1]$
+and $-[u]$. We obtain
+\[
+       f\bigl(\mathscr D(C+h)+\mathscr D(C-h)\bigr)\subset\Pi .
+\]
+For both fields $H$ the following small computation gives
+$\mathscr D(C)$ in the sum in parentheses.
+
+
+\paragraph{The finite calculation.}
+Here and in the next calculation use $[H:K]=d\in\{1,2\}$.
+We give complete loop instructions so the numerical assertions
+can be checked using ordinary arithmetic in rings of size
+at most $9^4$. A companion check is in
+\texttt{checks/scalar-plane.py}. Work modulo nine on units.
+The cube-class coordinates for $H=K(i)$ have representatives
+generated by
+\[
+       \lambda,\quad 1+\lambda,\quad 1+i\lambda,\quad
+                      4,\quad 1+3i,\quad 1+3\lambda .
+\]
+For $K$ omit the two generators involving $i$. Indeed,
+from depth two to depth four cubing on principal units
+is an isomorphism by logarithms. At depths one and two
+the displayed units generate the two residue grades.
+At depth three divide by the image of
+$z\mapsto z-z^3$ on the residue field, by expanding
+$(1+\lambda z)^3$. This image is zero for degree one and
+$\F_3 i$ for degree two. This proves the coordinate rule.
+
+Start each list $\mathscr D(C)$ with the vector $C$.
+For each unit residue $a$ modulo nine and $0\le j\le3$
+use $u=\lambda^j a$ whenever $u-1$ is a unit. Insert
+$[u]$ in the list with $C=-[u]-[u-1]$. Take spans over
+$\F_3$. For each $C$ the rank is $d+1$, so local duality
+or the square relation gives equality with $\mathscr D(C)$.
+For each $h$ in the anti-invariant space of $K$ generated by
+$(1+\lambda)/(1-\lambda)$ and $1+3\lambda$, keep just $C$
+with $h\in\mathscr D(C)$.
+
+The counts and the maximum extra rank in adjoining the
+generators of $\mathscr D(C)$ to the combined lists for
+$C+h,C-h$ are
+\[
+\begin{array}{c|rr|r}
+ d& h=0 & h\ne0 &\text{maximum extra rank}\\\hline
+ 1&81&114&0\\
+ 2&729&690&0 .
+\end{array}
+\]
+
+\paragraph{The borderline distances.}
+Now $v(y)=3/2$. Write $y=\lambda^3 a$.
+Since $A=0$, $a\bar a$ is one modulo nine.
+Up to conjugating the initial data we may use
+\[
+      a=\zeta^j(1+3\lambda k)\pmod9,\qquad 0\le j,k<3 .
+\]
+Indeed a unit in $K$ modulo nine is uniquely of the form
+$\pm\zeta^j(1+3l+3\lambda k)$ and the norm condition gives
+$l=0$. Conjugating changes the leading sign of $a$ through
+the factor $\lambda^3$. Use $x=1-\bar y$.
+
+For $v(v_0)<0$ put $b_0=-1-2v(v_0)$, the integral
+$\lambda$-valuation of $1/y$. The case $b_0=1$ is impossible:
+\[
+    (x\bar x)/(y\bar y)=1+s^3/(y\bar y)
+\]
+would be one modulo three but not modulo nine.
+For $b_0>3$ both original pairs are isolated as above,
+with scalar coefficient $C$, so both axes work.
+When $b_0=3$ replace the coordinate by $T/y$.
+The new labels in original order are
+\[
+             1+s^3/y,\quad 1,\quad 0,\quad 1/y .
+\]
+
+We can replace $s^3/y,1/y$ by the common value
+$\epsilon=\lambda^3 4^j$, $0\le j<3$, up to conjugation
+and relative precision modulo nine. Indeed $s^3$ is one
+modulo nine, and $y=(1-s^3+\lambda v_0)/2$ agrees with
+$\lambda v_0/2$ at this precision. We have
+$[x/y]=[x/(x-1)]=[1+\epsilon]$ and
+$[y]=[\bar y]$. The new coefficient class is therefore
+$[c]+4[y]=C+[\epsilon]$.
+
+Here is the second loop. Call the preceding two borderline
+configurations the close and distant cases, respectively.
+Both have pairs
+\[
+                 0,\ b,\qquad 1,\ 1+b',
+                 \qquad v(b)=v(b')=3/2 .
+\]
+In the close case $b=y$, $b'=x-1$ and in the distant case
+we can use $b=b'=\epsilon$. Generate test coordinates $T$
+by the following rules, using all unit residues $a_0$ modulo nine.
+\begin{enumerate}
+\item Use $a_0$ when $a_0-1$ is a unit, and
+$1/(\lambda^l a_0)$ for $1\le l\le3$.
+\item Use $t+\lambda^l a_0$ for $t=0,1$ and $l=1,2$.
+\item For $(t,z)=(0,b),(1,b')$ use $t+z u$, where
+$u=a_0$ with $a_0-1$ a unit, or
+$u=\lambda^l a_0,1-\lambda^l a_0$ for $1\le l\le3$.
+\end{enumerate}
+
+For each point compute the four classes of its differences
+from the finite labels in original order. They depend only
+on the indicated residue data: for the last rule, the two
+differences in the same pair are exactly $z u,z(u-1)$ and
+the others are units. For the second rule the two close
+differences have integral $\lambda$-valuation at most two.
+This proves also the asserted invariance under varying $b,b'$
+at the stated relative precision.
+
+Index the point by the negative sum of its four classes
+in the close case, and by that value minus $[\epsilon]$
+in the distant case. Thus a point indexed by $C$ lifts
+to the Picard curve at that coefficient. In each list
+take the span of the three evaluation coordinates
+\[
+        (A_1+A_2-A_3-A_4,\ A_1-A_2,\ A_3-A_4)
+\]
+of all four-tuples $(A_1,A_2,A_3,A_4)$ in the list.
+These are evaluations on differences from infinity, since
+the three functions are one at infinity. Keep $C$ when
+$p,q\in\mathscr D(C)$. The ranks of these spans are
+$3(d+1)$, so the point rows exhaust the Kummer spaces.
+Project away the first coordinate, giving $\Pi$, and
+retain those $C$ with $r,Jr\in\Pi$. In the close case
+adjoining $(u,u)$ for the basis $u$ of $\mathscr D(C)$
+never increases the rank. The counts by increase
+$0,1$ on adjoining $(u,-u)$ instead are
+\[
+\begin{array}{c|c|rr}
+ d&j&0&1\\\hline
+ 1&0&25&2\\
+ 1&1,2&7&0\\
+ 2&0&61&182\\
+ 2&1,2&7&6
+\end{array}
+\]
+
+for each individual pair $j,k$. In the distant case
+both increases are zero for all $27,243$ retained classes
+respectively for each $j$. This proves the proposition.
+\end{proof}
+
+In particular, after splitting the sign at the original places
+one can use the same ordered character in
+Lemma~\ref{middleaxis:ordered} at all these places, provided
+the old orderings are available in the indicated gauge.
+Nothing here selects those orderings globally.

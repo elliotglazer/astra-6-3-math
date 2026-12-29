@@ -1,0 +1,357 @@
+
+\clearpage
+\section{What the affine decision problem would still require}\label{sec:affine}
+
+For this section the ground field is $\Q$. All dimensions of singular
+loci refer to their geometric reduced supports. The reduction here can
+be read without the proposed descent. Put
+\begin{itemize}
+\item[\textup{(E)}] $\Sha(E)[3^\infty]$ is finite for every elliptic
+curve $E/\Q$.
+\item[\textup{(W)}] Every smooth cubic surface over $\Q$ with full
+line group or line group $W^+$ and with points everywhere locally
+has a rational point.
+\end{itemize}
+
+\begin{proposition}\label{affine:decision}
+Assume \textup{(E)} and \textup{(W)}. The following problems reduce
+algorithmically to one another.
+\begin{enumerate}[label=(\roman*)]
+\item Decide if a single polynomial over $\Q$ in any finite number
+of variables of total degree at most three has a rational zero.
+\item Decide if a smooth projective cubic surface over $\Q$ whose
+line group does not contain $W^+$ has a rational point.
+\end{enumerate}
+The reduction of \textup{(ii)} to \textup{(i)} requires neither
+hypothesis. In the other direction the residual surface test is needed
+only for a cubic whose cone directions have been removed and whose
+homogeneous equation then has four variables.
+\end{proposition}
+
+The rest of this section proves the proposition. The issue with using
+a surface decision procedure in higher dimension is that enumerating
+sections can find a point, but need never certify the absence of one.
+It is the implication \textup{(W)} that provides a negative search in
+these dimensions through Lemma~\ref{conclusion:sections}.
+
+
+\subsection{The omitted hyperplane}
+
+Factor over $\Q$ and handle each factor separately, with constant and
+linear inputs immediate. Complete the square on a complement to the
+radical for a quadratic input. A nonzero linear part on the radical
+gives a solution. Otherwise one needs to represent a scalar by a
+nonsingular quadratic form. Zero is represented. For a nonzero scalar
+use Hasse--Minkowski on the homogenized form. An isotropic vector at
+infinity suffices because a hyperbolic plane represents every scalar.
+
+Homogenize an irreducible cubic, recording the homogenizing linear
+form $L$ on the vector space $V$. The question is whether
+$F(v)=0,\ L(v)\ne0$. If the cubic is geometrically reducible, its
+three linear factors are conjugate. A rational zero lies in all three
+kernels. Expand one linear factor in a basis of its field of definition
+over $\Q$ and check $L$ on the common rational kernel.
+
+In the geometrically integral case let $B$ be the symmetric
+trilinear polarization with $B(v,v,v)=F(v)$. Compute
+$R=\{z:B(z,V,V)=0\}$. This space commutes with extension of scalars
+and consists of the cone directions. If $L$ is nonzero on $R$ there
+is a solution. Otherwise pass to $V/R$, descending both $F$ and $L$.
+Thus a rational vertex lying entirely at infinity has not been counted
+as an affine point. Write $n$ for the new dimension of $V$, and
+$X=\{F=0\}\subset\Pj^{n-1}$. We have $n\ge3$.
+
+If $n\ge4$, any rational point suffices. In fact
+\href{https://arxiv.org/pdf/math/0005146}{Koll\'ar, \emph{Unirationality
+of cubic hypersurfaces}, Theorem 2} gives unirationality of a
+geometrically integral cubic hypersurface of dimension at least two
+which is not a cone and has a point over the perfect ground field.
+Over each of our infinite fields this gives Zariski density, also
+over the completions when starting with a local point. In particular
+one can avoid the omitted hyperplane. This proves the reverse
+reduction for surfaces by dehomogenizing. All factorization, singular
+locus and dimension tests here are finite by polynomial arithmetic
+and elimination. On a smooth cubic surface one can also compute
+the line group by solving for the $27$ lines in Grassmannian charts
+and computing the Galois group of their splitting field.
+
+
+\subsection{Plane cubics and a finite excluded set}
+
+A singular geometrically integral plane cubic has a unique singular
+point since two force their line into the cubic. The point is rational
+and has multiplicity two. Residual intersection with lines through it
+gives a point off any finite forbidden set.
+
+Let $C$ be a smooth plane cubic with Jacobian $E$. Its flexes, given by
+$3P\sim\mathcal O_C(1)$, form a torsor under $E[3]$. Take the
+corresponding $\xi\in H^1(\Q,E[3])$. Its image in $H^1(\Q,E)$ is
+the class of $C$ up to sign. These data are computable before knowing
+a rational point. For example, take a geometric flex as origin over a
+finite splitting field and use the pointed elliptic curve to compute
+the Galois action on differences. The linear part of the induced
+descent datum gives $E$ over $\Q$, the translation part gives $\xi$.
+One can implement the descent even by enumeration of Weierstrass
+models over $\Q$ and pointed isomorphisms over finite extensions,
+testing the compatibility on differences. The Jacobian assures
+termination. Comparison of cocycles on finite modules can be made
+on a common finite quotient by inflation--restriction.
+
+Compute successively for $r\ge1$
+\[
+ I_r=\im\big(\Sel_{3^r} E\xrightarrow{[3^{r-1}]}\Sel_3 E\big)
+                         \subset H^1(\Q,E[3]).
+\]
+This is effective finite descent, as in
+\href{https://math.mit.edu/~poonen/f01/weakmw.pdf}{Poonen's notes
+on weak Mordell--Weil, Theorem 2}. Each $I_r$ contains the Kummer
+image $K_3$ of $E(\Q)/3E(\Q)$, and
+$I_r/K_3=3^{r-1}\Sha(E)[3^r]$ by naturality. Thus \textup{(E)}
+gives $I_r=K_3$ for every sufficiently large $r$ without a prior
+bound on $r$. Run two searches, for a point on $C$ and for $r$
+with $\xi\notin I_r$. Exactly one succeeds since $C$ has a rational
+point if and only if $\xi\in K_3$.
+
+
+A point found at infinity gives an origin. Compute $E(\Q)_{\rm tors}$
+using division polynomials and a bound from reduction at two distinct
+good primes. The product of the two reduced group orders is a multiple
+of the torsion order by injectivity away from the respective residue
+characteristics. Test whether any torsion point is affine. If none
+is, search simultaneously for an affine point and for $r$ with $I_r$
+equal to the Kummer image of this torsion group. Equality certifies
+rank zero by Mordell--Weil, and in rank zero it eventually occurs.
+Positive rank gives infinitely many points and only finitely many
+can be at infinity.
+
+\subsection{Two negative tests and the low-dimensional singular cases}
+
+In a projective Hasse-principle case run two searches in parallel,
+for a rational point and for a prime power $p^r$ admitting no
+primitive solution after clearing denominators. The latter is a
+complete negative search at finite places by compactness of the
+primitive vectors in $\Z_p^n$. Oddness on the sphere gives a real
+zero. This requires no effective uniform threshold for good primes.
+
+On a smooth projective geometrically integral variety where the
+Brauer--Manin obstruction is the only obstruction one can instead
+use \href{https://math.mit.edu/~poonen/papers/Qpoints.pdf\#page=249}
+{Poonen, \emph{Rational Points on Varieties}, \S8.2.6}.
+Alongside the search for points, enumerate finite families of
+Azumaya algebras and test for a Brauer--Manin obstruction. Properness
+gives compactness and a finite witness in the empty case. This does
+not require computing a generating set for the entire Brauer group.
+
+For the singular cases we use
+\href{https://arxiv.org/pdf/0808.0125}{Browning, Lemmas 3 and 4
+and the paragraph following Lemma 4}. A singular cubic surface
+without a rational point must have three conjugate double points.
+The \href{https://www.imo.universite-paris-saclay.fr/~jean-louis.colliot-thelene/CTSalberger.pdf}
+{theorem of Colliot-Th\'el\`ene and Salberger} gives a rational point
+in the presence of local points everywhere. Hence the first test
+suffices. For a smooth surface use \textup{(W)} and the same test
+for either large group and the given decision procedure otherwise.
+
+
+For a singular threefold without a rational point, the singular locus
+must consist of exactly three, six or nine isolated double points.
+For three, one is rational or they form a conjugate triple. For six,
+the Hasse principle follows from
+\href{https://api.pageplace.de/preview/DT0400.9783110285581_A19815788/preview-9783110285581_A19815788.pdf\#page=89}
+{Coray, Lewis, Shepherd-Barron and Swinnerton-Dyer,
+\emph{Cubic threefolds with six double points}, Lemma 3.4,
+Corollaries 3.5 and 3.7 and Lemma 3.8}. In general position one uses
+the equivalence in Corollary 3.5 with existence on a smooth cubic
+surface carrying a double-six. Thus the first test also handles these
+two counts and all other singular cases except nine.
+
+For nine singular points first test for a rational one. Otherwise
+\href{https://arxiv.org/pdf/1210.5178}{Shepherd-Barron,
+Lemma 3.1 and Proposition 3.2} give nine ordinary nodes and the grid
+of nine planes. Blow up the reduced finite node scheme. Existence
+of a rational point on $X$ is equivalent to existence on the smooth
+projective blowup, by the density argument above in one direction
+and the blowdown in the other. By Theorem 4.5 and Proposition 4.7
+of the same paper, nonemptiness of the Brauer--Manin set of this
+blowup suffices. This is the second negative test.
+
+\subsection{Slicing a singular cubic}
+
+Let $n\ge6$ and put $c=\operatorname{codim}_X\operatorname{Sing}X$,
+with $c=\infty$ in the smooth case. For $c\le2$ a general rational
+five-variable section has a positive-dimensional singular locus by
+the projective dimension inequality. Thus it has a point by
+Browning's Lemma 4. Suppose now $c\ge3$.
+
+\begin{lemma}\label{affine:slice}
+If $X$ has points everywhere locally then it has an everywhere
+locally soluble five-variable section in any prescribed nonempty
+Zariski open of the relevant Grassmannian defined over $\Q$.
+\end{lemma}
+
+
+\begin{proof}
+At each step write $Z\subset\Pj^m$ for the current hypersurface.
+Choose a pencil all of whose geometric hyperplane sections of $Z$
+are integral. Indeed a nonintegral section is singular along a locus
+of dimension at least $m-3$. Since $\dim\operatorname{Sing} Z\le m-4$,
+the offending hyperplane is tangent on a locus of dimension at least
+$m-3$ on $Z^{\rm sm}$. The Gauss map has source dimension $m-1$,
+so the closure of these hyperplanes has dimension at most two. A
+general pencil avoids this closure. Its axis may be taken outside
+the locus of axes contained in $Z$.
+
+A general section is smooth outside the original singular locus
+by Bertini and cuts the dimension of that locus down by one if
+nonempty. It remains nonconical. A vertex would be an original
+singular point whose nonzero polar quadric vanishes on the
+hyperplane. Each quadric has at most two hyperplane factors, so
+these hyperplanes also have proper closure.
+
+The geometric integrality of \emph{all} members persists at almost
+all primes. In the bundle of hyperplanes parametrized by the pencil,
+the condition of a zero form or of a linear factor is closed by
+projective multiplication of forms. Project the resulting closed
+subset to the prime spectrum using properness of the parameter line.
+Its image misses the generic point. For all sufficiently large
+remaining primes the uniform Lang--Weil estimate, subtracting the
+smaller singular locus of bounded degree, gives a smooth residue
+point on every member and hence a local point.
+
+At each remaining place, including infinity, take a smooth local
+point off the axis where the pencil map is submersive, using
+unirationality and generic smoothness. The implicit function theorem
+gives a nonempty open of locally soluble parameters. Weak approximation
+then gives a rational choice within any prescribed dense open,
+provided that the pencil was taken general for that open. To impose
+an open on the final section, pull it back to the flag bundle and
+project to each earlier stage. The flag projections are open. This
+allows the indicated choices successively.
+\end{proof}
+
+For $c\ge4$ this gives a smooth everywhere locally soluble threefold.
+Use Corollary~\ref{conclusion:high} under \textup{(W)}, also for a
+smooth threefold originally given. The only remaining dimension
+case is $c=3$, when a general threefold section has a nonempty finite
+singular locus. The nine-node case requires care.
+
+
+\subsection{Lifting the nine planes}
+
+\begin{lemma}\label{affine:divisor}
+Work over an algebraically closed field of characteristic zero.
+Suppose $n\ge6$ and $\dim\operatorname{Sing}X=n-5$. Let $H$ be a
+general vector five-space. Each projective plane on $X_H$ is cut
+out on $H$ by a linear divisor on $X$. There are only finitely
+many such divisors.
+\end{lemma}
+
+\begin{proof}
+Write the plane as $\Pj P$, choose
+$H=P\oplus\langle e_1,e_2\rangle$, and put $q_z(x)=3B(x,x,z)$ on
+$P$ and $q_i=q_{e_i}$. The common projective zeros of $q_1,q_2$
+are singular on $X_H$ and hence finite. The two quadrics form
+a regular sequence with no nonzero linear syzygy. Choose a linear
+form $\alpha$ avoiding these zeros. It is a non-zero-divisor
+modulo $(q_1,q_2)$ by the complete intersection property.
+
+The plane lifts along every formal variation of $H$. To see this,
+use the reduced incidence of pairs $(P,H)$ with $F|_P=0$ in the flag
+variety. The projection to five-spaces is proper and generically has
+finite fibres, because the tangent vectors in the fibre are linear
+syzygies between $q_1,q_2$. Discard the images of nondominating
+components. After further shrinking, generic smoothness in
+characteristic zero gives an \'etale map. The assertion follows by
+formal lifting.
+
+For $z\notin H$ vary $H$ by replacing $x\in P$ with
+$x+\tau\alpha(x)z$, keeping $e_1,e_2$ fixed. The lifted plane
+has a graph parametrization
+\[
+ x+\tau\alpha(x)z+\sum_{i=1}^2\sum_{j\ge1}\tau^jL_{ij}(x)e_i
+\]
+with $L_{ij}$ linear. At first order $\alpha q_z+\sum_i L_{i1}q_i=0$.
+Cancel $\alpha$ modulo $(q_1,q_2)$. Degree shows that $q_z$ lies
+in their constant span, as it does also for $z\in H$. Thus
+$W=\{z:q_z=0\}$ has dimension $n-2$ and $W\cap H=P$.
+
+
+For $z\in W\setminus H$ lack of a linear syzygy gives $L_{i1}=0$.
+At second order $3\alpha^2 B(x,z,z)+\sum_i L_{i2}q_i=0$.
+Cancel $\alpha^2$ in the same way. There are no linear forms in the
+ideal other than zero. Thus $B(x,z,z)=0$ and $L_{i2}=0$. The third
+order gives $\alpha^3 F(z)+\sum_i L_{i3}q_i=0$, forcing $F(z)=0$.
+Hence $F|_W=0$.
+
+Finally for any such linear divisor its two normal quadrics have
+common zeros of dimension at most $n-5$ inside $\Pj^{n-3}$. They too
+have no linear syzygies. Differentiating on graphs into $V/W$ gives
+zero tangent space to the parameter scheme of these divisors at every
+point, proving finiteness.
+\end{proof}
+
+Suppose $c=3$, with local points everywhere but no rational point.
+Use Lemma~\ref{affine:slice} to choose a general rational $H$
+for Lemma~\ref{affine:divisor}. As there are only finitely many
+linear divisors, we may require the expected dimensions of the
+intersections with $H$ of all pairwise and triple intersections
+and sums of them. The soluble three- and six-singularity cases are
+excluded, so we have the grid of nine planes of Shepherd-Barron on
+$X_H$. Denote their lifts by $W_{ij}$ in vector notation. Two planes
+in a row meet in a projective line and the third is in their span.
+Consequently the corresponding two lifts span a hyperplane. This
+hyperplane contains the third lift, since otherwise its intersection
+with that third lift would cut $H$ in vector dimension two instead
+of three. The same holds in each column. We obtain six distinct
+hyperplanes with equations $x_i=0$, $y_j=0$, and
+$W_{ij}=\{x_i=y_j=0\}$.
+
+On $\ker x_i$ the restriction of $F$ is a nonzero scalar times
+$\prod_j y_j$, since the three factors there are nonproportional.
+The scalars agree on comparing two rows. Indeed $\ker x_i\cap\ker
+x_{i'}$ is not contained in any $\ker y_j$, as that would identify
+two divisors in a column. Subtract this common multiple of $\prod_j y_j$
+from $F$. The result is divisible by every $x_i$, whence
+\[
+                   F=a\prod_i x_i+b\prod_j y_j,\qquad ab\ne0.
+\]
+Nonconicality forces $n=6$ and the six forms independent.
+
+
+The geometric singular locus now consists of the nine lines joining
+each of three coordinate vertices to each of the opposite three.
+The vertices are the intersections of lines and the bipartition is
+intrinsic up to exchange. Thus the two triples of coordinate hyperplanes
+are stable over some $K/\Q$ of degree at most two. Normalize the
+forms equivariantly in each orbit by evaluating at one $K$-vector
+off all six hyperplanes. Over $K$ the equation is then
+\[
+                     N_{E/K}(u)=b_0 N_{L/K}(v)
+\]
+for cubic \'etale algebras $E,L$, with $b_0\in K^\times$.
+The coordinates identify the ambient space with $E\oplus L$ by
+independence after base change. If one algebra is not a field,
+a nonzero element of norm zero in that summand gives a point.
+Otherwise, at each completion $b_0$ is a quotient of local norms.
+This follows from the local point if both local algebras are fields,
+and otherwise a degree-one factor gives all norms. The local choices
+can be made idelic since units are norms of units at unramified
+places. By \href{https://arxiv.org/pdf/1203.0359}{Pollio and
+Rapinchuk, Proposition 13}, the multinorm principle holds for two
+separable extensions of the same prime degree, so $b_0$ is a
+quotient of global norms. This gives a point over $K$.
+A quadratic point descends by taking its line with its conjugate.
+The line is either contained in the cubic or gives a rational residual
+point. This contradicts the assumption and completes the reduction
+in Proposition~\ref{affine:decision}.
+
+\paragraph{Computable bounds.}
+A decision procedure gives a computable bound on the least height of
+a solution for soluble inputs with given bounds on coefficient height
+and number of variables. Enumerate the finitely many inputs, decide
+each, search for points on the positive instances and take a maximum,
+including $1$ for the empty case. Conversely any recursive upper
+bound gives a finite search. The equivalence says nothing about
+practicality. In particular, a bound on insolubility certificates for
+curves alone would not provide this bound for surfaces.
+

@@ -1,0 +1,118 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\section{Uniformly bounding the gluing}
+\label{sec:uniformgluing}
+
+Here we use weak Bombieri--Lang in arbitrary dimension over
+number fields. The bound below need not be effective.
+The method of making many moduli points over one field of
+bounded degree is due to
+\href{https://arxiv.org/abs/2612.13015}{\c{T}urca\c{s},
+\emph{On Serre's uniformity question and the Bombieri--Lang
+conjecture}, \S\S2--4}. We use the scalar automorphisms of a
+polarization kernel, which commute with Galois independently
+of the field of definition of the individual elliptic axes.
+
+\begin{proposition}\label{uniformgluing:bound}
+In Lemma~\ref{partition:minority}, give $C,W$ the polarizations
+induced by the principal polarization of $J$. Their kernels
+have uniformly bounded order as $X$ varies over $\Q$.
+In particular, in the nonsplit exchange of
+Section~\ref{sec:deepexchange}, $m_*$ is bounded.
+\end{proposition}
+
+\begin{proof}
+Write $R=\Z[\zeta]$. Use the field $E=\Q(\zeta)$, where
+the deck action is defined. The addition map
+$C\times W\to J$ is the quotient by the graph of an
+anti-isometry $a:D_C\to D_W$ on the two polarization kernels.
+Indeed $C\cap W$ is the kernel of the restricted polarization
+on either side by the dual exact sequence and connectedness of
+the complement. The kernel of addition is maximal isotropic for
+the product polarization because the target is principally
+polarized. The graph is $R$-linear and Galois stable.
+
+Write $n$ for the exponent of $D_C$. For a prime $\ell$ set
+$k=v_\ell(n)$. For every
+\[
+ u\in U_{\ell,k}=
+ \{u\in (R/\ell^k R)^\times:\ u\bar u=1\}
+\]
+use scalar $u$ on the $\ell$-primary part of $D_C$ and identity
+on its other parts. This gives a Galois-equivariant isometry $u'$
+by the Rosati involution. Gluing by $a u'$ gives a principally
+polarized fivefold $J_{u'}$ over $E$ with a polarized deck
+operator. Here one uses the quotient by the maximal isotropic
+graph. The induced geometric principal polarization, viewed as a
+map to the dual, descends by uniqueness. Both $C$ and $W$ embed
+in the quotient and the polarizations pull back to the given ones.
+
+We count the image of the scalar action on $D_C[\ell^\infty]$.
+Indeed its annihilator in $R\otimes\Z_\ell$ is invariant
+under the bar involution, by the perfect alternating pairing.
+At a split prime this means equal lengths on the two factors,
+and at an inert prime the uniformizer is $\ell$. At three we
+may have annihilator $(\lambda^{2k-1})$ instead of
+$(\lambda^{2k})$. In this case we count only the image of
+$U_{3,k}$, losing at most a factor of three.
+For $\ell\ne3$ the size of $U_{\ell,k}$ for $k>0$ is
+$\ell^{k-1}(\ell-1)$ or $\ell^{k-1}(\ell+1)$, by the split
+description or surjectivity of the unramified norm.
+At three its order is at least
+\[
+ \frac{|(R/3^kR)^\times|}{|(\Z/3^k)^\times|}=3^k .
+\]
+Consequently the number of distinct graphs tends to infinity
+with $\ell^k$.
+
+Only a bounded number of these graphs can have isomorphic
+geometrically polarized targets. First require the isomorphism
+to respect the deck operators. By
+Lemma~\ref{partition:minority} and the deck-linear isogeny,
+the marked factors $C,W$ are intrinsic on each target.
+An isomorphism restricts to polarized automorphisms of the
+two factors taking one graph to the other. These automorphism
+groups have bounded order in bounded dimension, since they
+are finite by Rosati positivity and inject on three-torsion
+by torsion-freeness of the integral principal congruence
+kernel at level three. The same bound on the polarized
+automorphism group of a target bounds the number of possible
+deck operators after the marking is forgotten.
+
+Choose $N=61$ or $67$, distinct from $\ell$. Since
+all graphs agree off $\ell$, every $J_{u'}[N]$ is
+isomorphic as a Galois module to $J[N]$. In fact first
+quotient $C\times W$ by the common prime-to-$\ell$ part of
+the graph. All subsequent maps to the targets, including
+$J$, have $\ell$-power degree. Thus all those polarized targets
+have symplectic full level $N$ over the same
+$L=E(\mu_N,J[N])$, whose degree is bounded in terms of $N$
+alone. Nonisomorphic polarized targets give distinct points
+of $\mathcal A_5(N)$ over $L$.
+
+By
+\href{https://www.math.u-bordeaux.fr/~ybrunebarbe/Articles/A\%20strong\%20hyperbolicity\%20property.pdf}
+{Brunebarbe, Theorem~1.4}, every positive-dimensional
+geometric subvariety of $\mathcal A_5(N)$ is of general type,
+as $N>12\cdot5$. Hence, for fixed $N$, the number
+of such points is bounded in terms of $[L:\Q]$ by
+\href{https://nyjm.albany.edu/j/1996/Abramovich-Voloch.pdf}
+{Abramovich--Voloch, Theorem~1.7}, applied to this single
+variety over $\Q(\mu_N)$. We use exactly the argument of
+\href{https://arxiv.org/pdf/2612.13015\#page=9}
+{\c{T}urca\c{s}, Lemma~2.2} with dimension five and these
+levels replacing dimension two and level $29$. In particular
+the fibre-power hypothesis there is Abramovich's theorem,
+and for a single variety only the number-field version of
+weak Lang is needed.
+
+This bounds every prime power dividing $n$ by the same constant,
+hence bounds $n$, and $|D_C|\le n^{2\dim C}$. Finally the
+geometric elliptic axes of the nonsplit exchange have diagonal
+Gram matrix $m_*I_2$, and their sum has index three in the
+full pure lattice. Indeed at three this is the nonsplit
+description. Away from three the two projections are integral
+because a suitable finite character action separates the
+axes by a unit difference there. Their sum therefore gives an
+isogeny of degree three onto $C$ from the product of the two
+elliptic curves, and $|D_C|=m_*^4/9$.
+\end{proof}

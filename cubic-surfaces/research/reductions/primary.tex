@@ -1,0 +1,164 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\section{Which entries must be protected?}\label{gen:CT}
+From now on work over $K$ and write $L=L_0K$, $G=\Gal(L/K)$,
+$\rho_i=\chi^i\rho$. We can stop if $\eta=0$, since
+Lemma~\ref{fano:point} gives a $K$-point and the quadratic
+extension has degree prime to three. Suppose henceforth that
+$\eta\ne0$.
+
+\paragraph{The two-layer extension.}
+Use the sequence
+\[
+ 0\longrightarrow M_{i+1}\longrightarrow A_{i+1}[3]
+       \xrightarrow{\lambda_{i+1}} M_i\longrightarrow0 .
+\]
+Identifying the underlying geometric spaces, twisting by a scalar
+$b$ changes the action by a shear from quotient to submodule with
+parameter $a\in Z^1(K,\F_3(\chi))$, a fixed nonzero multiple of
+the Kummer cocycle of $b$. This follows from
+$\sigma^j=1+cj\lambda$ modulo $\lambda^2$ for a fixed
+$c\in\F_3^\times$. Choose once the identification with the scalar
+Kummer coefficient so that the shear has parameter $a$ itself.
+At a split prime away from three we normalize the tame generator
+so a uniformizer gives value one. Frobenius is arithmetic.
+All split-prime cup evaluations then use the same nonzero scalar,
+since the normalized valuation and Frobenius pair by local
+reciprocity.
+
+\begin{lemma}[Change of the primary pairing]\label{gen:change}
+Take representatives $x,y$ in one $C_i(t)$. There is a cochain
+$P_{xy}$ satisfying
+\[
+             dP_{xy}=\beta(x\cup y)\quad\text{in }C^2(K,\F_3).
+\]
+Compare twists $t$ and $tb$ with the same $x,y$ in both Selmer
+groups. Suppose $b$ is a local cube at the protected places
+and both twists, $x,y$ and $P_{xy}$ are unramified elsewhere,
+except at finitely many new primes split in $L$.
+At the exceptional split primes suppose $x,y$ are literally zero
+on the chosen decomposition groups and $P_{xy}$ is unramified.
+Then up to a fixed unit depending only on conventions and grade,
+\[
+ \mathcal C_i^{tb}(x,y)-\mathcal C_i^t(x,y)
+              =\sum_{\mathfrak q}
+          \operatorname{ord}_{\mathfrak q}(b)\, P_{xy}(\Frob_{\mathfrak q}) .
+\]
+The sum is over those exceptional primes. The protected places
+include infinity, three and all bad places for the original pair
+at $t=1$.
+\end{lemma}
+\begin{proof}
+Locally where $\chi$ is trivial the cup is zero in cohomology by
+self-duality of the Kummer image. At the other places
+$H^2(K_v,\F_3)=0$. Restricting to $K(\mu_3)$ and using Brauer
+reciprocity and transfer proves global vanishing. When needed we
+can take the primitive in the Galois group unramified outside a
+finite set $\Sigma$ containing the ramification of the data, the
+places over three and infinity, provided localization on
+$H^1(G_{K,\Sigma},\mu_3)$ there is injective. Then localization
+in $H^2$ with constant coefficients is injective by Poitou--Tate.
+This requirement can always be imposed in advance by adding
+places detecting the finite strict kernel. A nontrivial Kummer
+class is detected by Chebotarev after restriction to $K(\mu_3)$,
+and adding a place cannot introduce new strict classes.
+
+Use the cochain construction of
+\href{https://arxiv.org/pdf/2103.08530}{Morgan--Smith, Definition
+3.2 and \S6.1}. Take a global cochain lift $N$ of $x$ through
+the displayed sequence and local Kummer lifts $N_v$ through
+$\lambda_i\lambda_{i+1}=[-3]$ on $A_{i+1}$ agreeing with $x$ on
+projection. Such lifts exist by the Kummer maps and adjustment
+by local coboundaries. Use additive notation and omit the
+coefficient pairings in the next calculation.
+Choose $dR=(dN)\cup y$, possible by $\operatorname{cd}_3(K)=2$
+with $R$ taking values in $\mu_3$. The local terms are the
+invariants of
+$(N-N_v)\cup y-R$. The extension shears change $dN$ by $a\cup x$,
+so take $R'=R-a\cup P_{xy}$. At a protected place write $a=db_v$
+in additive cochains. The local isomorphism gives
+$N_v'=N_v-b_v x$. The change of the local two-cochain is the
+coboundary of $b_v P_{xy}$. At a place of good unramified data
+use unramified local lifts and a lift $N$ obtained by a fixed
+linear section. The difference has zero invariant. At the
+exceptional places use zero local lifts. Only $a\cup P_{xy}$
+contributes, proving the formula.
+\end{proof}
+
+\paragraph{Removing the remaining rigid entries.}
+For $y\in I_0$ use representatives of $\eta,y$ on $G$ and choose
+$P_{\eta y}$ linearly. On $G_L$ these primitives are additive.
+Take a sufficiently large old set $\Sigma$ and consider the
+maximal elementary abelian $3$-extension of $K$ unramified off
+$\Sigma$. It is finite. On the kernel of this extension inside
+$G_L$ the simultaneous readings
+\[
+                    s\longmapsto (y\mapsto P_{\eta y}(s))
+\]
+have image exactly the annihilator of $I_0\cap\mathcal Y$.
+Indeed if one reading vanishes there, the character on $G_L$
+extends to a global character by linear extension on the elementary
+quotient. After subtracting it the primitive descends to $G$,
+since its differential already does. Thus (ii) holds and (i) holds
+by construction. Conversely when (ii) holds, subtraction of a
+primitive on $G$ leaves a global character, unramified off $\Sigma$
+by taking $\Sigma$ sufficiently large. This proves the assertion
+by duality.
+
+By Proposition~\ref{gen:start} the linear functional to be
+cancelled already vanishes on $I_0\cap\mathcal Y$. Choose one
+prime split in $L$ in the trivial elementary ray class for
+$\Sigma$ with the needed readings, by Chebotarev. Ramify there
+to valuation one modulo three preserving the old local classes,
+as in Proposition~\ref{gen:start}. Lemma~\ref{gen:change} applies
+because all inflations are literally zero on the local group.
+The spaces $I_i$ are unchanged and we now have
+\begin{equation}\label{gen:rigid}
+                \mathcal C_0(\eta,I_0)=0 .
+\end{equation}
+The dimension difference has not changed. In all later
+constructions keep the finitely many primitives just used
+unramified outside the old places. Each further simultaneous
+change will have total reading zero on them.
+
+\paragraph{The goal for both radicals.}
+Let $T_i^0$ be the Kummer image in $C_i$ of $M_{i+1}^G$.
+The split ramified prime above gives
+\[
+   \dim T_i^0=h_{i+1},\qquad T_i^0\cap I_i=0 .
+\]
+Indeed division of a nonzero rational kernel element is detected
+by scalar inertia there, where inflations vanish. Always
+$T_i^0\subseteq\operatorname{rad}\mathcal C_i$.
+We will arrange
+\begin{equation}\label{gen:rad}
+    \operatorname{rad}\mathcal C_0=T_0^0\oplus\F_3\eta,\qquad
+    \operatorname{rad}\mathcal C_1=T_1^0.
+\end{equation}
+
+\begin{lemma}\label{gen:radproof}
+Under the finiteness assumption, \eqref{gen:rad} implies
+$X(k)\ne\varnothing$.
+\end{lemma}
+\begin{proof}
+Write $D_i=\Sha(A_i)[3^\infty]$. The finite groups $D_i$ carry
+perfect alternating pairings. The radical on $D_i[\lambda_i]$
+is
+\[
+         D_i[\lambda_i]\cap\lambda_{i+1}D_{i+1}
+                     =\lambda_{i+1}D_{i+1}[3]
+\]
+by adjointness and the composition formula. The form on $C_i$
+is its pullback along the Kummer surjection, with rational classes
+mapping to zero. If $\eta$ has nonzero image, the radical on
+$D_0[\lambda_0]$ has dimension one and that on $D_1[\lambda_1]$
+has dimension zero. Thus
+\[
+          \dim D_1[3]=1+\dim D_1[\lambda_1]
+\]
+is odd by nondegeneracy on the right. This contradicts the
+even dimension of $D_1[3]$ for a perfectly paired finite alternating
+$3$-group (split off hyperbolic pairs of maximal order).
+Hence $\eta$ maps to zero, so $T_t(K)\ne\varnothing$. Apply
+Lemma~\ref{fano:point} and descend the quadratic extension by
+Alexeev--Schreieder.
+\end{proof}

@@ -1,0 +1,217 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\section{Division data and relative cup products}\label{master:setup}
+
+\subsection{The lattice and its signs}
+We use $k$ for a current number field except where a change of base
+is explicitly being made. Put $\OO=\Z_3[\zeta]$, with $\zeta^{-1}$
+acting as $\sigma$, so that
+\[
+              \lambda=\sigma^2-\sigma,\qquad
+              \sigma\equiv 1+\lambda\pmod{\lambda^2}.
+\]
+Take the identification from $Y_t$ to $Y_1$ multiplying the last
+coordinate by $t^{1/3}$. The transported action on geometric points
+is the old action multiplied on the left by $\sigma^{\phi(g)}$,
+where $\zeta^{\phi(g)}=g(t^{1/3})/t^{1/3}$. We use the same
+convention for further twists, with $\phi$ measured relative to the
+current parameter.
+
+Take
+\[
+    T=T_3(J)\chi,\qquad T_i=T\chi^i,\qquad
+    T_i/\lambda^a T_i\simeq A_{i+a-1}[\lambda^a]\quad (a\ge 1).
+\]
+The isomorphism sends a vector $v$ to $\lambda^{-a}v$ modulo the
+actual Tate lattice; the index on $A$ is taken modulo two. In
+particular $T/\lambda T=M$, $\lambda^iT/\lambda^{i+1}T=M\chi^i$.
+The notation incorporates the current scalar twist whenever there is
+one. The lattice is free of rank five over the discrete valuation
+ring $\OO$. The action $R$ is semilinear with respect to $\chi$.
+The unlabelled lattice carries the unimodular alternating Weil form
+with target $\Z_3(1)$ and adjoint $\lambda^\dagger=-\lambda$.
+On residual inputs use $\beta$ of Section~\ref{fano:class}.
+
+
+At length $a$ the local Kummer condition means membership in the
+image for the isogeny with kernel $A_{i+a-1}[\lambda^a]$ above.
+The Cartier dual of $T_i/\lambda^a$ is $T_{i+a}/\lambda^a$,
+using the pairing induced by the Weil form with $\lambda^{-a}$
+on one argument. The two local conditions are exact annihilators.
+The projection to a shorter length sends local Kummer classes
+onto local Kummer classes. A class in a shorter module belongs to
+the local condition if and only if its image under a bottom-layer
+inclusion does, provided the indices change to keep the source
+abelian variety fixed. Indeed the image in $H^1$ of that abelian
+variety is the same. These are the usual exactness and local duality
+properties of isogeny Selmer groups; see
+\href{https://www.jmilne.org/math/Books/ADTnot.pdf}{Milne, \emph{Arithmetic Duality Theorems}, I},
+and \href{https://arxiv.org/pdf/2103.08530}{Morgan--Smith, \emph{The Cassels--Tate pairing for finite Galois modules}}.
+At good places off three the condition is unramified.
+
+Fix a geometric line $L_0$ and use the cocycle
+$\eta_g=gL_0-L_0$ and the centres $w_l=l-L_0$ in $M$, with the
+line classes interpreted by Lemma~\ref{fano:residual}. The convention
+for an affine action is $g*w=\eta_g+\rho_gw$, $\rho$ denoting the
+linear residual action. Thus $g*w_l=w_{gl}$, and a fixed line gives
+the representative $\eta_g=(1-\rho_g)w_l$. Below we use
+$V=\F_3\oplus M$ with its linear action
+\[
+             g(a,w)=(a,\rho_gw+a\eta_g),\qquad D=V\chi .
+\]
+The columns $r_l=(1,w_l)$ span $V$.
+
+
+\subsection{Cochains and local data}
+
+All cochains are continuous. On the absolute group or a quotient
+unramified outside $S$ we use the inhomogeneous convention
+$d u(g,h)=u_g+g u_h-u_{gh}$. Equivalently write on a simplex
+$u_{01},u_{12},u_{02}$ for transported values, so
+$(d u)_{012}=u_{01}+u_{12}-u_{02}$. Cup products multiply values
+in adjacent slots with this transport. The coboundary of a
+zero-cochain $b$ is $d b(g)=(g-1)b$. We take normalized cochains
+throughout, and put $\mathcal M=\Q_3/\Z_3(1)$,
+$U^*=\Hom(U,\mathcal M)$ for a finite module $U$.
+
+A \emph{mark of length $j$} is a global cocycle $X_j$ in
+$T/\lambda^j$ reducing literally to $\eta$, with the following local
+conditions. At every place there is an actual local Kummer lift $W$,
+that is, a compatible family to arbitrary finite precision with
+the prescribed reduction. Three types of places are used.
+\begin{enumerate}[label=\arabic*.]
+\item At a finite set of pointed places, including places over three
+and the original places of bad reduction, we fix a local scalar
+and a cocycle $W^0$ over that scalar to full precision. In comparing
+with $X_j$, allow a local identification of the two cubic twists
+and an additive coboundary by a vector in $\lambda T$. We retain
+the scalar identification and the comparison vector through
+precision $j$. In particular an invariant comparison vector
+modulo $\lambda^j$ is still data.
+\item At the remaining places of scalar ramification the old
+variety has good reduction, the prime is off three, the residual
+splitting field $L$ splits completely at the prime, and the
+inertia generator acts by $\sigma$. We call these the ordinary
+scalar places. Use ordinary local Kummer conditions and retain the
+first centre of $X_2$ whenever $j\ge 2$.
+
+\item At other places take unramified data. At the archimedean
+places one may simply use the odd-primary vanishing in positive
+degrees.
+\end{enumerate}
+The field $L$ contains the line and sign fields and will sometimes
+be enlarged in advance. At an ordinary scalar prime the full lift
+is a coboundary $(1-R)w$. Indeed over this local field the
+three-primary part of the completion of rational points comes
+from torsion, by the open pro-residue-characteristic subgroup.
+Inertia fixes only $\lambda$-torsion. A Kummer cocycle from this
+torsion is represented on the Tate lattice as a coboundary of a
+vector in $\lambda^{-1}T$, up to the indexing of signs.
+Its value on inertia reduces to zero since $\eta$ does. Thus the
+vector belongs to $T$, as $\sigma-1$ has valuation one. Equivalently
+one can argue at each finite precision and pass to the inverse limit.
+Hence the centre $w\bmod\lambda$ equals $-X_2(\tau)/\lambda$
+for $\tau$ acting by $\sigma$. Our use of these places ensures
+that the centre is a line centre. Later digits of $w$ are free subject
+to the given cocycle. At an unramified place any unramified
+cocycle lifts unramified, by lifting its Frobenius value.
+
+\subsection{The trace convention}
+
+Take $S$ to include all ramification in a calculation, as well as
+the places above three and the archimedean places. We use
+$G_{k,S}$ of cohomological dimension two at three. For a scalar
+$3$-cocycle $D_3$ with values in $\mathcal M$ and local
+$2$-cochains $F_v$ with $dF_v=D_3|_v$ write
+\begin{equation}\label{master:trace}
+        \mathfrak t(D_3,(F_v))=
+          \sum_{v\in S} \cInv_v(F_v-P|_v),\qquad dP=D_3 .
+\end{equation}
+
+
+Here one may use a finite scalar module containing all values in
+question. Changes of $P$ give zero by reciprocity. On enlarging $S$,
+use unramified $F_v$ at the new places; their contributions vanish.
+One can equally use absolute cochains and take the sum over all
+places, with everything factoring through unramified data outside
+a finite set. For compact support the cone differential is
+$(K,h)\mapsto (dK,\res K-dh)$. In particular the trace kills
+$(dC,(\res C+dR_v)_v)$.
+
+We use the following form of Poitou--Tate duality. Pair an absolute
+$2$-class $B$ in a finite $G_{k,S}$-module with a compact $1$-class
+$(Y,r)$ in its dual, $dY=0$, $\res Y=dr$. This is the trace of
+$(B\cup Y,(B\cup r)_v)$, up to the common sign convention. It is
+a perfect pairing. Likewise a compact $2$-class $(K,h)$ pairs with
+an ordinary $1$-class $y$ by the trace of
+$(K\cup y,(h\cup y)_v)$. We use the usual Tate modification
+at infinity. For the cone and pairing see
+\href{https://arxiv.org/pdf/1104.1484}{Lim, \emph{Poitou--Tate duality over extensions of global fields}, \S\S4.1--4.2}.
+In particular the annihilator of the image in the direct sum of
+local first cohomology groups is the global image for the dual
+coefficients. We shall also use this last assertion with some local
+conditions imposed and others quotiented out; this follows by
+taking orthogonal complements in the finite direct sum.
+
+
+\subsection{Quadratic conditions to be retained}\label{master:observe}
+
+Take an alternating biadditive form
+$\mathbb B:T\times T\to\mathcal M$ invariant under simultaneous
+multiplication by $\sigma$, with finite image and continuous.
+This means $\lambda$ moves to the other slot with a minus sign.
+Say a form has level at most $a$ if it factors through $T/\lambda^a$
+in each variable. Write $\mathbb C=d\mathbb B$ for its Galois
+coboundary. Scalar twisting does not change this cochain on the base.
+We shall work at finite heights and take all $\mathbb B$ up to a
+fixed, sufficiently large finite level. This bound may be increased
+to accommodate a finite list of forms in an initial construction.
+
+\begin{definition}\label{master:pure}
+Let $\mathbb C$ have level at most $j$. For a mark $X_j$ with
+the indicated local lifts, the \emph{pure observable} is the scalar
+$\mathcal I_j(\mathbb B)=\mathfrak t(D^\circ,(F^\circ)_v)$, where
+\[
+ F^\circ(W)_{012}=\tfrac12\mathbb B_0(W_{01},W_{12}),\qquad
+ D^\circ(X_j)_{0123}=\tfrac12\mathbb C_{01}((X_j)_{12},(X_j)_{23}).
+\]
+Here $\mathbb B_i$ denotes the form transported from vertex $i$.
+In particular $\mathbb C_{01}=\mathbb B_1-\mathbb B_0$.
+\end{definition}
+
+The defining cochain identity follows from the product rule.
+At a pointed place, changing $W$ by $dr$, $r\in\lambda^jT$,
+has no effect, since every remaining term after integration by
+parts has $\mathbb C$ applied to $r$. At an ordinary scalar place
+one need only know $w$ through precision $j-1$, as
+$W=(1-R)w$ and both $R-1$ and $W$ are divisible by $\lambda$.
+
+
+Indeed a primitive coboundary removes the term with $\mathbb B$
+leaving only a term with $\mathbb C$ on $w$ and $W$. We will
+also require that the local action on the fixed lattice at ordinary
+scalar places is scalar through the needed precision. The
+cyclotomic action at that precision is then trivial by the Weil
+pairing, so $\mathbb C=0$ there. The conditions
+$\mathcal I_j(\mathbb B)=0$ are necessary for a global lift
+through the level of $\mathbb B$ with these local data, by taking
+$P=F^\circ$ of that lift. They become the same conditions on
+any extension of $X_j$ with its pointed comparisons.
+
+\paragraph{Frames.}
+The discrepancy between two local representatives is most easily
+handled by a simplicial prism. We recall the convention.
+Write a scalar and a division cocycle together as a homomorphism to
+the group with entries $(g,s,W)$, with linear part $sR(g)$
+and translation part $W$, reducing to $\eta_g$ modulo $\lambda$.
+The projection to $g$ is the ordinary local inclusion. A change of
+frame is conjugation by $(1,s_0,r)$, $r\in\lambda T$. Either
+direction of this conjugation may be used with the corresponding
+sign. For two such maps $f_0,f_1$ related by a natural transformation,
+insert the connecting edge between the $i$-th and $(i+1)$-st
+vertices of the target simplex after the first $i$ arrows of
+$f_0$, and use $f_1$ on the remaining arrows. Sum with signs $(-1)^i$.
+This defines a homotopy $H$ with $dH+Hd=f_1^*-f_0^*$ by cancellation
+of internal faces. The connecting edge has trivial action on scalar
+coefficients. Thus the change in a local term $F$ is $H(dF)$ modulo
+coboundaries. It is enough to know the frame in the quotient through
+which $dF$ factors, even when $F$ itself refers to higher layers.

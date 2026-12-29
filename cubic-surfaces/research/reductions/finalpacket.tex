@@ -1,0 +1,1437 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\section{Stopping the descent with the integral Galois order}
+\label{sec:finalpacket}
+
+A solution at a large finite height does not by itself show that the
+class survives descent.  We shall change the twist once more and bound
+the entire space of classes surviving a certain finite height.  Parity
+then determines its image at every greater height.  The height used here
+is chosen before the number of auxiliary primes in the construction is
+known.
+
+In these sections $k$ is the working field, after the change of
+base in Proposition~\ref{basejoint:main}. We use the signs and
+absolute groups of Section~\ref{sec:affineswitch}, writing
+$G_L=\Gamma_L$, $G_{k,S}=\Gamma_{k,S}$ and similarly for other
+fields. Write $K=k(\bmu_3)$, assume $K\ne k$, and put
+$F=\Q_3(\bmu_3)$, $\OO=\Z_3[\sigma]$.  We use $T=T_3(J)\chi$,
+$\lambda=\sigma^2-\sigma$, $\ol\lambda=-\lambda$ and
+$\sigma\equiv1+\lambda\bmod\lambda^2$. Write $T_s=T\otimes s$ for
+$s=1,\chi$, and $M_s=T_s/\lambda$.  The two residual modules have
+underlying vector space $M$, of dimension five, and symmetric pairing
+$\beta$.  Identify $s$ also with its value $+1$ or $-1$ on a
+sign-reversing element.  We write $R$ for the semilinear action on $T$ at
+the current twist. The order
+\[
+             A=\OO[R(g):g\in G_K]\subseteq\End_{\OO}(T)
+\]
+is unchanged by scalar twisting.  Our hypothesis in this section is
+\begin{equation}\label{packet:full}
+                 A[1/3]=\End_F(T[1/3]).
+\end{equation}
+Only the rational span occurs here.  In particular we impose no
+irreducibility condition modulo $\lambda$.
+
+\begin{theorem}[Finite stopping]\label{packet:main}
+Suppose \eqref{packet:full} holds. Use the initial and marked
+interpolation results of Propositions~\ref{basejoint:main}
+and~\ref{master:tower}
+with the choices specified below.  There is a twist on which the image
+of $\eta$ in the Weil--Ch\^atelet group of $J$ is divisible to arbitrary
+$3$-power height in $\Sha(J)$.  In particular, if $\Sha(J)[3^\infty]$
+is finite for the twists under consideration, $\eta$ is a Kummer class
+on one such twist.
+\end{theorem}
+
+\paragraph{Interface with marked interpolation.}
+We specify the inputs to make clear the order of the quantifiers.
+Take the residual splitting field $L/k$, with group $G$, large enough
+to split also $D/\lambda D$ for the fixed order $D$ defined below.
+Enlarge the original set of places for the scalar source lemma over
+$L$.  Use the following features of the preceding constructions.
+\begin{enumerate}[label=(\roman*)]
+\item The initial lift $X_2$ is pointed at a set of scalar inertia
+generators $\delta_l\in G_L$, one for each of the $27$ lines, acting
+by $\sigma$. In the convention $X_2=\eta+\lambda\xi$,
+$-\xi(\delta_l)=w_l$, and the differences of the $w_l$ span $M$.
+We use the optional place of negative sign described below in forming
+the initial support. Perform the direct insertion for the inflated
+discrepancies at stage $m=2$ before introducing auxiliary classes.
+The size of this whole initial set $S_0$ is bounded independently
+of the desired height, by the bounds in
+Proposition~\ref{basejoint:main} and Section~\ref{master:depthtwo}. Its locations may depend on that height.
+\item In going from $X_m$ to $X_{m+1}$ use the variations with
+$2m-1,2m-2$ slots, and for $m\ge3$ also $2m-3$ slots. In the last
+case the end with the hub uses triple prescriptions alone, with no
+pair prescriptions. Physical Frobenius references are the
+$\delta_l$. The number of successive applications at each $m$ is
+bounded independently of the dimensions of the test spaces.
+In any application we may keep a fixed finite list of extra outputs
+of smaller support at their original values.
+\item The pure observables through level $m+1$ have support at most
+$2m-2$ on these scalar-reference continuations, including the
+single-slot cancellation. At $m=2$ we also use the explicit
+evaluation of the inflated discrepancies on one and two slots.
+\end{enumerate}
+Here and below a support bound counts the distinct binary variables
+in an additive summand.  These inputs concern the marked solution.
+We prove separately that it and the auxiliary solutions can be
+prepared on the same twist.
+
+\paragraph{Parity.}
+Let $H_s$ denote the residual Kummer Selmer group with coefficients
+$M_s$, and $H_s^{\rm tor}$ the Kummer image of rational
+$3$-primary torsion in the target of the isogeny. A scalar inertia
+generator forces every rational $3$-primary torsion point into the
+kernel of $\lambda$. Thus $H_s^{\rm tor}$ has dimension
+$\dim M_{s\chi}^{G_k}$, unchanged by all our twists. Its nonzero
+classes read nontrivially on scalar inertia since
+$(\sigma-1)/\lambda$ is a unit. In particular a nonzero inflated
+$\eta$ stays nonzero modulo torsion. We may suppose it is nonzero.
+
+Arrange that
+\begin{equation}\label{packet:parity}
+             \sum_s \dim H_s/H_s^{\rm tor}\quad\text{is odd}.
+\end{equation}
+In the finite initial Frobenius problem take an element of $2$-power
+order of negative sign. Such an element exists by the sign quotient
+and fixes some line since the set has odd size. Every additive
+residue character of $3$-power order on the stabilizer of this
+line vanishes there. Thus a further good place with this Frobenius
+and with scalar ramification about this centre may be included
+or omitted. At an unramified good place of negative sign the local
+condition in $M$ has dimension $\dim M^{\Frob=1}$. At the newly
+ramified place it has dimension $\dim M^{\Frob=-1}$. Indeed at
+a place away from three the quotient on local points has the size
+of the kernel on the torsion calculation with the two signs
+exchanged. More explicitly, the formal pro-residue-characteristic
+subgroups contribute zero, and on the finite $3$-primary subgroups
+the new scalar inertia makes $\lambda$ zero in both directions.
+The two dimensions differ by an odd number, since the other
+eigenvalues occur in inverse pairs and the element is semisimple.
+The difference of the global Selmer dimensions changes by that
+local difference by Poitou--Tate. All additional places used for
+the initial split corrections and later variations have sign $+1$,
+so their contributions to this difference vanish by local duality.
+This proves the choice in \eqref{packet:parity}.
+
+\paragraph{Strategy.}
+We introduce many copies of $M$ in both residual Selmers. We call
+each such pair of copies a packet. We control their obstruction
+pairings by solving a second interpolation problem, this time for a
+lattice in the full Galois algebra. In particular we arrange
+nonsingular blocks at two consecutive grades $b,b+1$. These packets
+then cease to lift. Their effect on later grades will come from
+elimination in a matrix of cochain equations. This distinction
+matters since one cannot evaluate an ordinary higher pairing on
+a class which has already failed to lift.
+
+\subsection{An exact extraction lemma}
+\label{packet:extraction}
+
+We will need a little more information than vanishing of lower
+outputs. The next argument keeps track of the outputs on an interval
+of grades subsequent to the first nonzero change.
+
+\begin{lemma}\label{packet:words}
+Fix a finite abelian $3$-group $D_0$. For each of finitely many labels
+$i$, take arbitrarily many disjoint copies of a path with
+$r_i\ge r>0$ slots, one binary variable per slot. Suppose the outputs
+are maps of the variables to $D_0$ with support bounds strictly
+below $2r$. Given $3^e$ annihilating $D_0$, with sufficiently many
+copies one can make choices indexed by $a_i\in\Z/3^e$ such that each
+designated output has the form
+\[
+                     f(0)+\sum_i a_i f_i.
+\]
+Here $f_i=0$ if its bound on label $i$ alone is below $r_i$.
+If that bound is $r_i$ and the terms of that size on the label are
+just the complete individual paths, with common coefficient $c_i$,
+then $f_i=c_i$. Several outputs are allowed by taking products.
+\end{lemma}
+
+\begin{proof}
+Use inclusion--exclusion to write each map as an additive sum over
+sets of variables. By finite Ramsey, retain ordered copies of each
+label such that the coefficient of any set of size below $2r$ depends
+only on the labels and the ordered lists of the nonempty slot sets
+used in successive copies. Indeed start with common indices for
+the copies and colour each list of fewer than $2r$ indices by all the
+indicated choices. After passing to a homogeneous set for each length,
+assign successive disjoint intervals to the labels.
+
+For one label take the free associative algebra over $\Z/3^e$ on
+letters $X_I$ indexed by nonempty subsets of the slots, of weights
+$|I|$. Kill words of weight at least $2r$. For a mask $M$ of the
+active slots of one copy put
+\[
+               g_M=1+\sum_{\varnothing\ne I\subseteq M}X_I.
+\]
+Inverses are positive powers since the group of these unipotent
+units is finite. For an ordered list $J$ of slots disjoint from $M$
+form the words
+\[
+ U_{\emptyset}(M)=g_M,\qquad
+ U_{Jj}(M)=U_J(M\cup\{j\})\,U_J(M)^{-1}.
+\]
+For $U=U_{1\cdots r_i}(\emptyset)$, deleting all letters containing
+any one slot gives $1$, by cancellation at the corresponding step.
+Hence $U-1$ has weight at least $r_i$. If $r_i<2r$ the coefficient
+of the single letter on all its slots is one. We have
+$U^{a_i}=1+a_i(U-1)$.
+
+Use on successive copies the masks of a positive word for this
+power, leaving unused copies off. The coefficient of
+$X_{I_1}\cdots X_{I_j}$ in the product of the $g_M$ counts, modulo
+$3^e$, the choices of increasing copies on which the indicated
+subsets of variables are on. This count multiplies exactly the
+corresponding homogeneous coefficient of the output. Contributions
+from two distinct labels require weight at least $2r$. The claims
+now follow from the two weight assertions and the one-letter
+coefficient.
+\end{proof}
+
+In particular, to retain a further group of outputs in a group
+$D_1$ of bounded size, the reductions modulo three of the admissible
+parameters lose at most $\log_3|D_1|$ dimensions. Take the kernel
+of the linear change and then reduce. This order of operations
+avoids any assumption of additivity after extracting digits.
+
+\subsection{The auxiliary order and the recording conditions}
+\label{packet:order}
+
+Let $\kappa$ denote the $3$-adic cyclotomic character and
+$\nu=\chi\kappa$. Write $\mathcal H$ for the perfect Hermitian
+pairing on $T$, conjugate-linear in the first argument. In terms of
+the alternating Weil pairing $e$ we can use
+\[
+       \mathcal H(v,w)= e(v,\lambda w)+\lambda e(v,w)
+\]
+with a choice of coefficient generator. Its reduction induces
+$\beta$ up to the fixed normalization. Indeed the alternating
+pairing is perfect and $\lambda^\dagger=-\lambda$, so the right
+radical of $e(v,\lambda w)\bmod 3$ on $T$ is exactly $\lambda T$.
+The similitude multiplier of $\mathcal H$ under the semilinear
+action is $\nu$.
+
+Choose $\gamma\in G_k\setminus G_K$ and form the order
+\[
+ D=A\oplus A\iota,\qquad
+ \iota a=R(\gamma)aR(\gamma)^{-1}\iota,\qquad
+ \iota^2=R(\gamma^2).
+\]
+The symbol $\iota$ acts semilinearly. In particular this is a
+left $\OO$-lattice. One can realize the indicated sums by their
+actions on the two signs, using $R(\gamma)$ and $-R(\gamma)$ for
+$\iota$ respectively. Write $R_g\in D$ for the untwisted-sign
+action of $g$ at the current twist. The involution $\epsilon$
+fixes $A$ and negates $\iota$, so $a\lambda=\lambda\epsilon(a)$.
+The Hermitian adjoint on $A$ extends to the anti-involution
+$\iota^\dagger=\nu(\gamma)\iota^{-1}$ and commutes with
+$\epsilon$. These claims follow from
+$R_g^\dagger R_g=\nu(g)$ and stability of $A$ under adjoint.
+
+Use the Galois lattice with underlying module $D$ and action
+by left multiplication by $R_g$. We have a biadditive pairing
+\begin{equation}\label{packet:pairing}
+ \Psi(a,b)=\epsilon(a)^\dagger b,\qquad
+ \Psi(R_g a,R_g b)=\kappa(g)\Psi(a,b),\qquad
+ \Psi(b,a)=\epsilon(\Psi(a,b)^\dagger).
+\end{equation}
+The target in this formula is the additive module $D$ with only
+cyclotomic action. The identities persist modulo every $\lambda^j$.
+We use the entire residual module $V=D/\lambda D$, which can be
+larger than the image on $M$. The translates of $1$ span $V$ over
+$\F_3$ since the $R_g$ span $D$ over $\OO$. Scalar twisting on the
+left changes neither this property nor the action on $V$.
+For each $v\in T_s$ evaluation $a\mapsto a v$ is a homomorphism of
+Galois lattices at every twist, $\OO$-linear in $a$. We can evaluate
+the same cocycle on arbitrary vectors in both signs.
+
+\paragraph{Local conditions.}
+At the fixed original set $S_0$ require the auxiliary global
+cocycles to be locally zero in cohomology. At a new active scalar
+place the action of inertia is generated by $\sigma$ and the
+Frobenius is trivial modulo $\lambda$ on $D$. Use the reductions of
+the integral graph cocycles
+\begin{equation}\label{packet:graph}
+              g\longmapsto (R_g-1)(\sigma-1)^{-1}v,\qquad v\in D.
+\end{equation}
+Here division acts on the left. The local sign is trivial, and
+$R_g-1$ kills the denominator. The graph is free in the inertia
+coordinate. Its local cups under \eqref{packet:pairing} vanish at
+all precisions. Indeed the integral classes are torsion since
+they are rational coboundaries, whereas the second local
+cohomology of the free target with cyclotomic action is torsion
+free by the local invariant isomorphism and inverse limits. This
+argument works for the ordinary scalar graphs in the two Tate
+lattices as well. At good places outside the construction use the
+unramified condition.
+
+\begin{proposition}[Recording the packet obstructions]
+\label{packet:record}
+Fix a precision $B\ge2$. For arbitrary $N$ and a matrix
+$W\in M_N(D/\lambda^B D)$ satisfying
+\begin{equation}\label{packet:adj}
+          W\equiv 0\bmod\lambda,\qquad
+          W_{ij}=\epsilon(W_{ji}^\dagger),
+\end{equation}
+one may introduce $N$ packets and choose $N$ unramified good
+places $p_i$ called recording places. There is a direct summand
+$U\subset\Z_3^N$ of bounded codimension and an additive family
+of global cocycles $Z(z)$, $z\in U$, in $D/\lambda^B D$ satisfying
+the above conditions away from the recording places and
+\begin{equation}\label{packet:records}
+       Z(z)(\Frob_{p_i})=z_i\cdot1,\qquad
+       Z(z)(\tau_{p_i})=(Wz)_i.
+\end{equation}
+The residual class is the packet with coordinates $z_i\cdot1$.
+The residual Selmers of $T_s$ gain exactly $N$ copies of $M_s$.
+Analogous assertions on residual growth hold for $V$, its Tate
+dual and their sign twists.
+
+These conditions may be attained together with the marked lift
+through any prescribed finite height at least $B+1$, using the
+inputs stated above. The codimension bound depends only on the
+fixed initial bounds, $D$ and $B$, independently of the height,
+$W$ and $N$.
+\end{proposition}
+
+We first give the auxiliary construction. We address the
+simultaneity claim at the end of its proof.
+
+\paragraph{Adding the packets.}
+Take $N$ disjoint blocks with one common reference $\delta=\delta_*$
+from the original set, with zero cross readings. Use the scalar
+source and duplicate constructions of Lemmas~\ref{affineswitch:sources}
+and \ref{affineswitch:duplicate}. On the paired diagonal of each
+block use the scalar raw matrix $C=uu^t$, with
+$\sum u_i=0$, $\sum u_i^2=1$. For instance take a pair of ones and
+a pair of minus ones and include spare zero pairs. Use enough copies
+of each subtype in its prescribed congruence class modulo three to
+apply the duplicate construction and make the whole block balanced.
+This matrix annihilates constants. Only identity orientations are
+needed here. Complete the antidiagonal so that the leading equation
+is invertible there for every required residual module and dual.
+
+The residual equation on the paired diagonal is
+$(1-uu^t)m=\mathbf1\,z_0(\delta)$ for the old input $z_0$.
+The constant solution has zero old localization by balance.
+The additional kernel $u\otimes M_s$, or $u\otimes V$ in the
+auxiliary case, has zero old localization as well. This proves
+the asserted residual growth, also for unrestricted original local
+conditions. The same argument applies to duals since all entries
+on this diagonal are scalar and symmetric. For the marked first lift
+the constant solution retains the original centre at $\delta$.
+
+In block $i$ take two of its normalized tame inertias with $u$-values
+differing by one. Denote their quotient by $g_i$. Its action on the
+twisted Tate lattices, the order, and the cyclotomic coefficients is
+trivial, since the two scalar actions coincide. Its residual reading
+on an arbitrary continued class is exactly the $i$-th packet coordinate,
+and its two-layer marked reading is zero. Choose distinct $p_i$ by
+Chebotarev with Frobenius agreeing with $g_i$ on all this finite
+data, including the actions and required roots of unity through
+precision $B$, and the residual readings for every indicated module,
+including unrestricted old classes. At a recording place the two
+local coordinates, Frobenius and normalized tame inertia, are free
+through that precision. Normalize the generators compatibly with
+the same coefficient choice in local duality.
+
+Further variations are locally trivial at the recording places.
+Retain the identity local transport there. The packet representatives
+and their duals have zero readings on every pre-existing $\delta_l$,
+because their original localizations vanish and these elements act
+trivially on the residual modules. On every subsequent invertible
+block with these references their residual continuations are
+therefore literally the old cocycles. The old unrestricted parts
+continue with unchanged residual localizations by the inverse
+calculation of Lemma~\ref{affineswitch:continuation}. Here the word unrestricted
+applies only at the initial $S_0$.
+
+\subsection{The obstruction over the order}
+\label{packet:obstruction}
+
+Suppose \eqref{packet:records} holds through length $r<B$ on a
+chosen direct summand $U_r$ with additive lifts on an integral
+basis. At $r=1$ use all of $\Z_3^N$. In extending one digit, the
+correcting coefficient is $V\chi^r$. At $S_0$ retain a local
+coboundary witness for each column and lift that witness too.
+This makes the correcting condition zero in local cohomology
+without supposing that every coboundary divisible by $\lambda$
+divides to a coboundary. At the records specify both readings to
+the next precision. The correcting condition there is zero also.
+At other active places use \eqref{packet:graph}. All local
+conditions admit lifts.
+
+The obstruction is the relative degree-two class of a raw global
+lift and the differences from local lifts, modulo the local
+correcting conditions. It vanishes exactly when its pairings with all
+dual residual Selmer classes vanish. We recall the argument to fix
+the convention for this use of
+\href{https://www.jmilne.org/math/Books/ADTnot.pdf#page=65}{Poitou--Tate
+duality, Milne, \emph{Arithmetic Duality Theorems}, I.4.10}.
+The global differential is locally exact. Its strict class is tested
+by everywhere locally trivial dual classes. When that class
+vanishes, subtract a global primitive. The remaining discrepancies
+are local degree-one classes. Modulo the local conditions they
+come from a global correction exactly when they pair to zero
+with the dual Selmer group. Changing the global primitive makes no
+difference by reciprocity. This is also the relative cup formula
+obtained by subtracting the global primitive of the degree-three
+cup from its local primitives.
+
+Every dual test is unramified at the recording places. In fact,
+pair it with an arbitrary residual packet in $V\chi^r$ supported on
+one index. All local cups away from the recording places vanish.
+There the Frobenius reading of the packet is unrestricted on its
+index, and hence reciprocity kills the corresponding inertia of
+the test. Consequently the dual space consists of all the residual
+dual packets and a complement of dimension bounded by the initial
+unrestricted cohomology with dual coefficients. This bound is
+independent of all later support sizes.
+
+\paragraph{Symmetry with prescribed local values.}
+Let $Z_i^0$ be the residual packet with value $1\in V$ at index
+$i$. The $i$-th packet tests are exactly the cocycles
+\begin{equation}\label{packet:tests}
+       g\longmapsto\big[d\longmapsto
+        l\big(\epsilon^{r+1}(Z_i^0(g))^\dagger d\big)\big],
+        \qquad l\in\Hom_{\F_3}(V,\F_3).
+\end{equation}
+Indeed
+$\Psi(a,\lambda^r d)=\lambda^r\epsilon^{r+1}(a)^\dagger d$.
+The graph conditions pair to zero by \eqref{packet:graph}, and $1$
+on the recording Frobenius gives the arbitrary functional $l$.
+In particular no perfect pairing on the order is being assumed.
+
+Denote the obstruction on column $z$ against a combination $z'$
+of \eqref{packet:tests}, before applying $l$, by
+$B_r(z',z)\in V$. The first variable ranges over $\F_3^N$.
+When both variables belong to $U_r\bmod 3$ one has
+\begin{equation}\label{packet:sym}
+        B_r(z',z)=(-1)^r\epsilon^{r+1}
+                               \big(B_r(z,z')^\dagger\big).
+\end{equation}
+To prove this, use raw lifts $\wt Z,\wt Z'$ through length $r+1$
+and local corrections $a,a'$ in the last layer such that the
+corrected cochains are the chosen local lifts. The sum of the local
+cups of these lifts under \eqref{packet:pairing} is zero.
+At $S_0$ both classes are zero and at the scalar sites use graph
+orthogonality. At the records the sum is, up to a common sign,
+\[
+              \sum_i z'_i(Wz)_i-
+                      \epsilon\big((Wz')_i^\dagger\big)z_i=0
+\]
+by \eqref{packet:adj} and centrality of the integer coordinates.
+In the differential of $\Psi(\wt Z'\cup\wt Z)$ the two terms are
+$\Psi(d\wt Z'\cup\wt Z)$ and $-\Psi(\wt Z'\cup d\wt Z)$.
+Before taking their difference, local primitives are
+$-\Psi(a'\cup\wt Z)$ and $\Psi(\wt Z'\cup a)$, respectively.
+Their difference minus the global primitive is the negative
+of the local cup just computed, since the two correcting layers
+have zero product. Taking the relative traces and using graded
+commutativity in degrees one and two gives \eqref{packet:sym},
+since transposing the pairing on $\lambda^r V$ acts by
+$(-1)^r\epsilon^{r+1}(-^\dagger)$.
+
+\paragraph{The two terminal pairs.}
+We show that, preserving the lower equations, the available
+changes of the packet part of $B_r(e_j,z)$ span the matrices
+\begin{equation}\label{packet:move}
+ \begin{split}
+ &\epsilon^{r+1}(Z_j^0(h'))^\dagger Z^0(z)(h)\\
+ &\hspace{9mm}{}+(-1)^r
+                 \epsilon^{r+1}(Z_j^0(h))^\dagger Z^0(z)(h'),
+ \end{split}
+ \qquad h,h'\in G_L,\quad Z^0(z)=\sum_i z_iZ_i^0 .
+\end{equation}
+It suffices to use products of $g_i$ and their conjugates for
+$h,h'$. These act trivially on the Tate lattices, have zero
+two-layer marked reading and are trivial on the finite data
+unramified at the growth sites before growth.
+
+For $r=1$ take an ordinary balanced block with reference $\delta$,
+scalar raw matrix zero on the paired diagonal. Use a commutator
+$[h,h']$ on one duplicate pair of Frobenii, with the standard
+antidiagonal padding. The commutator fixes all old scalar characters
+over $L$, and fixes the two residual inputs. The column and test
+read zero at these sites and stay unchanged. The scalar cup of
+the two inputs has a global primitive by the Brauer local-global
+principle, since they pair trivially at every place. Use the
+allowed-ramification group, enlarged beforehand for the scalar
+class group if necessary. On changing by a scalar class $A_1$ the
+new differential is changed by $A_1$ cupped with the column.
+If $dH$ is the scalar cup of column with test, integrate by parts
+on $A_1\cup H$. At each old place write $A_1=dc_v$. The identity
+$d(c_v H)=A_1\cup H+c_v\,dH$ accounts for the change of local
+transport. The remaining terms are the readings of $H$ on new
+Frobenii. The common reading cancels by balance and the commutator
+adds the alternating product on $h,h'$, giving \eqref{packet:move}
+up to a common nonzero factor.
+
+For $r\ge2$ use the raw inverse \eqref{affineswitch:inverse} with
+all old equations left as outputs. Use the transported local
+coboundary equations at $S_0$ and the prescribed coordinates
+\eqref{packet:records} at the records. Their constant terms enter
+no positive-support symbol. At a previous scalar site the graph
+is free in its inertia input and the action unchanged. In the
+first erroneous grade the local discrepancy, after subtracting a
+chosen primitive for the strict global error, is a cocycle. At
+the original sites it is enough to retain the actual cocycle
+coordinates, including the local witnesses, before passing to
+the obstruction. These are finite spaces. The strict and old
+projections therefore have the usual fixed interpretation of
+Lemma~\ref{affineswitch:fixed}.
+
+For precision, we give the leading calculation in this situation.
+Both inputs in the pairing vanish on the common reference.
+The residual column thus needs no new source. Each higher step
+can use at most one new scalar slot and one inverse slot in a term
+of maximal support, giving a bound $2j$ in grade $j$. A final
+source has zero old output against the packet test by the old
+output formula and the zero reading of the test on $\delta$.
+This applies also to source contributions of smaller support.
+Thus the final projected bound in grade $r$ is $2r-1$.
+Use the path
+\[
+       P_0,\ Q_1,\ P_1,\ \ldots,\ Q_{r-1},\ P_{r-1},
+\]
+where the $P$ slots are scalar and the $Q$ slots inverse. In
+each $P$ choose a weight $e$ of nonzero sum, and in each $Q$
+a weight $u$ of zero sum and nonzero squared sum. Use the pair
+and triple prescriptions of Lemma~\ref{affineswitch:templates}, in
+the distinguished orientations given here.
+\begin{align*}
+ (Q_1,P_0)&\quad u\otimes e\ \text{times evaluation at }h,\\
+ (Q_{r-1},P_{r-1})&\quad u\otimes e\ \text{times evaluation at }h',\\
+ (Q_{i+1},P_i,Q_i)&\quad u\otimes e\otimes u
+                                  \qquad(1\le i\le r-2).
+\end{align*}
+Use the required exchanges and set the other free symbols zero.
+The inverse is the identity on each paired diagonal. The first
+nonconstant array is the pair with the column evaluated at one
+end. Each following triple transmits the vector, multiplying it
+by a nonzero squared sum and a nonzero sum. Constant arrays
+cannot contribute since at least one $Q$ weight then contracts
+against a constant. In particular all intermediate arrays are
+balanced, including any incidental constant terms. With disjoint
+copies there is no transfer from one path to another at this
+support.
+
+To justify the last contraction even on the auxiliary order, let
+$z_1$ be the preceding balanced source with its coefficient, and
+$y$ a packet test. The scalar cup $z_1\cup y$ has a primitive
+$P$ with $dP=-z_1\cup y$ by the balanced source argument preceding
+Lemma~\ref{affineswitch:reading}. The final leading differential
+$-A_1\cup z_1$ similarly has a primitive $Y$. Thus
+$Y\cup y+A_1\cup P$ is closed. At old places its class is
+$(Y+c_v z_1)\cup y$ since $A_1=dc_v$. At the fresh places $y$
+is zero. Hence the terminal value is, up to normalization, the
+sum of the readings of $P$ on the distinguished Frobenii of the
+last scalar slot. This is the last pair prescription. This
+argument uses ordinary evaluation on a module and its dual.
+It requires no averaging over $G$ and no self-duality of $V$.
+There are two complete traversals. Reversal changes the sign of
+$r-2$ triples, giving \eqref{packet:move} by \eqref{packet:tests}.
+All lower errors have bound at most $2r-2$. Applying
+Lemma~\ref{packet:words} to simultaneous copies obtains arbitrary
+sums of these changes while preserving all lower equations.
+
+\paragraph{Solving the equations.}
+On the $i$-th packet the elements $g_i$ and their conjugates
+have readings spanning $V$ and zero on every other index.
+Thus \eqref{packet:move} gives an arbitrary off-diagonal entry
+and its required transpose by taking one reading $1$ and the other
+arbitrary. On a diagonal the symmetrization is onto since two is
+invertible. This gives every matrix with symmetry
+\eqref{packet:sym} on the entire index space. It also gives every
+rectangular matrix on the retained columns obeying that symmetry
+on their common square. Indeed extend a basis, transpose the
+off-block entries and use zero on the complementary square.
+We can therefore annihilate the packet obstructions. It suffices
+to prescribe independent coordinates, since
+\eqref{packet:sym} holds whenever the lower lifts are actual.
+
+The remaining obstruction is a linear map on the retained columns
+modulo three with bounded-dimensional target, the original dual
+complement. For this linearity use additive lifts and witnesses on
+the integral basis, including the records. Restrict to a lifted
+basis of the kernel of that map. The extension criterion now gives
+actual lifts to length $r+1$. The loss in codimension at this
+step is bounded independently of $N$.
+
+\subsection{Preserving the two systems simultaneously}
+\label{packet:interleave}
+
+We give the details of the overlap of this argument with marked
+interpolation. Additional equations imposed at their values at zero
+are always on the current fixed data. Their number may depend on
+$N$ but is independent of the number of fresh copies used in a
+single extraction.
+
+\paragraph{Initialization.}
+Use the direct insertion at $m=2$ before growth, as stipulated
+above. Growth itself uses one reference on each whole block
+and the constant affine solution, with additional paired
+entries only at the identity orientation. The same holds for
+the first programming step $r=1$. Its commutator choices are
+trivial on the pre-growth data, since each $g_i$ is trivial
+there, including the quotient used for the single-slot
+Shapiro primitive. Choose that primitive before growth and use
+throughout a quotient unramified at the growth places. Neither
+operation changes the already treated inflated
+values at $m=2$. Indeed the linear term vanishes by the
+single-slot calculation of \ref{master:tower}. In the two-slot
+calculation the extra identity-orientation entries contract against
+the normalized discrepancy at the identity, hence give zero.
+Antidiagonal padding acts by zero on paired inputs. In particular
+growth has no cost depending on the desired height other than
+the original precision choices.
+
+\paragraph{During a marked step.}
+At the start of step $m$ keep the auxiliary columns through length
+$\min(m,B)$. Use the raw cochain continuation with unchanged
+record coordinates and transported local witnesses. Both the
+packet columns and the packet tests vanish at every designated
+reference, including when distinct references are used on one
+block. In grade $j$ the bound is therefore $2j$, and on projecting
+to packet tests it is at most $2j-1$, by the last-source
+calculation just made. This bound only uses the zero readings
+and the fixed strict representatives. If $m\le B$, keep all
+old errors through grade $m-2$ zero, and in grade $m-1$ keep
+their projections to packet tests zero. This involves smaller
+support for the arities $2m-1$ and $2m-2$.
+
+For $m\ge3$ the possible term of support $2m-3$ on these last
+tests vanishes on the triple-only hub configurations in
+\ref{master:tower}. We spell this out since their endpoint
+inverses need not be the identity. Put $r=m-1$. The nonterminal
+terms through grade $r-1$ of support $2j$ in grade $j$ have
+balanced source arrays. At the first step a nonconstant
+pre-inverse reading would require a pair with the old input.
+That prescription is zero. An array constant by type can become
+a type constant plus an isotropic row weight times a vector
+under the seed or hub inverse. These arrays are balanced.
+At later steps a nonconstant reading must propagate along the
+triple chain. Indeed a scalar differential slot contracted with a
+zero-sum probe contributes zero, and a repeated block costs
+support. At an internal block the inverse acts as the identity
+on paired inputs and the transmitting weight has sum zero.
+A contribution starting from an incidental response at one end
+cannot reach the other end before the first step and $m-2$
+transmissions, hence cannot do so in grade $m-2$. The same is
+true on each of the lanes meeting the hub. These observations
+prove the required balance without assuming that the hub
+inverse preserves arbitrary incoming arrays.
+The terminal primitive calculation with the balanced last
+source now gives a pair with the old gauged test. All such
+pair symbols were set to zero. For $m=3$ only the first,
+already balanced response precedes this contraction. Thus the
+support drops strictly below $2m-3$ on the hub as required.
+If several arities are used in a single extraction, this last
+calculation is needed only on restriction to the lowest arity.
+One can use the separate label argument of
+Lemma~\ref{packet:words} to keep the lower outputs fixed.
+
+After each such step we recover actual lifts to the retained
+length by restricting columns against the bounded original
+dual complement as above. This is why we did not impose zero
+on every old test in the last grade. The operation changes
+only the auxiliary witnesses. By the bound on the number of
+substeps this costs bounded codimension for each $m\le B$.
+
+\paragraph{During a packet step.}
+After obtaining $X_{m+1}$ for $2\le m<B$, prescribe the next
+packet digit $r=m$ using the two terminal pairs. Use only
+$\delta_*$ as physical reference. The marked output in grade $m$
+has bound $2m-1$ by the improved bound for the explicit first
+lift in Lemma~\ref{affineswitch:degree}. In this configuration the
+possible top term actually gives zero old output. The first
+source has constant centre on every block and the same centre
+on all blocks. The two orientations of the first differential
+on these identical affine columns cancel. Equivalently any
+triple transmission from a constant source contracts a zero-sum
+probe. An incidental type constant remains constant on the paired
+diagonal. In subsequent steps an incoming triple from a constant
+array is again zero, and no pair with an old input can enter,
+since the preceding term of maximal support is a fresh source.
+All constant arrays give zero old output by balance. The strict
+error has smaller support, since the leading differentials have
+global primitives. At pointed old places one uses the matching
+local primitive of a balanced source as in
+\eqref{affineswitch:oldoutput}, including the coboundary change
+in the local comparison.
+
+Consequently all marked errors can be kept at zero, and the pure
+observables retained too by (iii), in extracting
+\eqref{packet:move}. These choices preserve the required geometric
+centre at the new places. For $m>B$ the smallest marked arity
+$2m-3$ exceeds $2(B-1)$, so one keeps all raw auxiliary outputs
+through length $B$ without any further loss. This proves the
+simultaneity assertion and completes the proof of
+Proposition~\ref{packet:record}.
+
+\subsection{Choosing two consecutive obstruction matrices}
+\label{packet:couplings}
+
+By \eqref{packet:full} fix an odd $b\ge7$ sufficiently large
+that $\lambda^{b-1}\End_{\OO}(T)\subset A$. Take $B=b+2$ in
+Proposition~\ref{packet:record}. In disjoint paired sets of
+indices use matrices
+\begin{equation}\label{packet:hyperbolic}
+          W=\begin{pmatrix}
+                0&D_1\\ \epsilon(D_1^\dagger)&0
+             \end{pmatrix}
+\end{equation}
+where the adjoint on matrices includes transposition. Use
+either $j=b$ or $j=b+1$ and prescribe the action of $D_1$ on
+both $T_s$ to be divisible by $\lambda^j$, with any prescribed
+pair of invertible matrices on $M$ after division and reduction.
+Indeed in an entry $a+a'\iota$ the two terms act by the same
+and by opposite maps on the two signs. Lift the half-sum and
+half-difference, undoing the invertible reduction of $\iota$
+in the second term. Multiplication on the left by $\lambda^j$
+puts both coefficients in $\lambda A$. The adjoint entries
+have the same divisibility of action. This argument only asks
+the action to be divisible by $\lambda^j$ on the actual
+lattices. The entries need not be in $\lambda^jD$.
+
+For each $j$ use all pairs of invertible matrices of size five,
+each repeated in many multiplicity coordinates. The pairing
+between the multiplicity spaces of the two halves of a given
+type is the ordinary dot product. Intersect $U$ over
+$\Z_3$ separately with each coordinate half. These intersections
+are saturated since $U$ is a direct summand, and have codimension
+at most that of $U$ in their respective halves. After reduction
+the dot product therefore has rank at least the multiplicity
+minus twice that codimension. Take mutually dual subspaces of
+that rank and lift in the indicated intersections.
+
+Evaluation of \eqref{packet:records} on any vector of $T_s$
+gives a genuine Selmer lift of each retained packet through
+length $j$. Its grade-$j$ obstruction against any residual
+test is read solely at the recording places, since every other
+condition is satisfied through length $j+1$. There it is the
+inertia error paired with the unramified reading, namely the
+prescribed action of $W/\lambda^j$ paired by $\beta$, up to
+a fixed normalization unit. In particular it is zero on tests
+with no packet coordinates. We have thus obtained nondegenerate
+paired summands at grades $b,b+1$ for both signs. Their inverse
+off-diagonal couplings also run over all pairs of invertible
+matrices, since duality with $\beta$, transposition and inversion
+are bijections. All complementary residual dimensions together
+are bounded by a constant $c$ independent of the common
+multiplicity and of the marked height. Indeed only a fixed
+finite number of types is used. The dimensions of the original
+cohomology groups are bounded using the inertia sequence and the
+bound for $|S_0|$. We take $c\ge1$ large enough for these bounds
+in what follows.
+
+For clarity, choose the data in this order. First fix the
+working field and the finite residual splitting field, the
+integer $b$, the original support bound and the finite list of
+matrix types. The only losses in packet index dimension used in
+Proposition~\ref{packet:record} are kernels of maps to the old
+unrestricted dual complements in the first $B$ steps, with
+boundedly many applications per step. Thus the preceding $c$
+can be fixed now. Next choose the height $d_0$ of
+Section~\ref{packet:gap}, and make all the original precision
+choices of Propositions~\ref{basejoint:main}
+and~\ref{master:tower}, including the preliminary insertion at
+$m=2$. Only now are arbitrary multiplicities required. For
+each fixed multiplicity the numbers of copies of binary paths
+in the successive extractions may depend on all the data already
+chosen. They contribute no further term to $c$.
+
+\section{A matrix for the higher obstructions}
+\label{packet:presentation}
+
+We give a cochain presentation that will also control changes to
+the transpose entries of a matrix of obstruction equations.
+This avoids using a higher pairing outside its domain of definition.
+For the rest of the argument the auxiliary order is no longer a
+coefficient module. All equations concern the polarized lattice
+$T$ and its other sign.
+
+\subsection{The raw cochain equations}
+\label{packet:raw}
+
+Fix an old twist with all places presently in use in a finite
+set $S$. Use the invertible binary families of
+Section~\ref{sec:affineswitch}. The binary variables will be
+denoted collectively by $a$, with $a=0$ giving the old twist.
+We work at finite precision as high as necessary.
+
+Join the two signs of cochains by letting $\lambda$ act by
+multiplication by $\lambda$ from one sign to the other. This
+commutes with the differential. For a free coordinate module
+over $\OO$ on signed generators, its part of sign $s$ has
+$\Z_3$-coefficients on the generators of that sign and
+$\lambda\Z_3$-coefficients on the others. We always lift
+residual bases respecting those signs. Linear operations with
+these choices are $\OO$-linear on the joined modules. This also
+works on cochains. A basis of locally constant residual functions
+can be lifted by choosing locally constant lifts and extending
+linearly. Successive subtraction and division by $\lambda$
+then works to every finite precision, with only finitely many
+basis elements used for any one cochain.
+
+Use as columns representative global cocycles forming bases of
+$H^1(G_{k,S},M_s)$ and as rows the quotients of local degree-one
+cohomology at $S$ by Kummer, together with the strict degree-two
+coordinates, in the respective correcting signs. At zero in grade
+zero the map is localization with zero strict coordinate. Its kernel
+in sign $s$ is $H_s$, and its cokernel is perfectly dual to
+$H_{s\chi}$ by the relative cup identification used above.
+
+Retain the projection of the global differential to residual
+coboundaries and the fresh graph equations as selected equations.
+Leave \emph{all} the old rows unselected. For a residual column
+$z$ start with its continued cochain
+\[
+                       z+\sum_i a_i S_i(z),
+\]
+where $S_i(z)$ is the balanced global source of the inverse
+solution on block $i$. For an inflated column with a chosen actual
+first lift, instead start with the explicit two-layer continuation
+of \eqref{affineswitch:firstchange}--\eqref{affineswitch:affine}. Its residual cochain is unchanged.
+For a torsion column use the actual Kummer cocycle at all
+precisions. This is the differential of a lift of the corresponding
+invariant in the opposite sign, divided by $\lambda$.
+
+Solve the selected equations using the raw inverse of
+\eqref{affineswitch:iteration}. Denote the resulting cochains by $Y(a)$
+and their unselected outputs by the rectangular matrix $M(a)$,
+distinguished by its argument from the residual coefficient
+space $M$. Choose the starting lifts to be old restricted cochains
+at the origin, using actual old lifts where prescribed. The
+projection to global coboundaries can be chosen compatibly with
+the old group since the old second cohomology injects after
+adding the fresh places. Indeed if an old cocycle becomes a
+differential, subtract from its primitive global sources with
+the same new inertia readings and descend. The strict degree-two
+classes may be represented on the old group by the strict-kernel
+calculation of Lemma~\ref{affineswitch:fixed}.
+
+At $S$ project first onto local Kummer cocycles, including
+coboundaries, and on a complement project onto the coordinates
+of the residual cohomology modulo Kummer. Lift bases of the
+Kummer part by compatible divisions of points and lifts of
+coboundaries. These generate the corresponding space to every
+precision. Indeed a Kummer cocycle with zero first layer divides
+to a Kummer cocycle in the opposite sign by the inclusion of
+the smaller torsion group in the same abelian variety. Use the
+fixed local scalar transports in these projections.
+
+\begin{lemma}\label{packet:kernel}
+The kernel of $M(a)$ through length $d$ represents all ordinary
+Selmer lifts through that length, modulo coboundaries. In grade
+$j$ the cochains and outputs have support bound $2j+1$. On an
+explicitly continued inflated column their bound is $2j-1$ for
+$j\ge1$, with the zeroth grade constant.
+\end{lemma}
+
+\begin{proof}
+Vanishing of all outputs gives a true lift by the first-error
+calculation of Lemma~\ref{affineswitch:fixed}. For the converse take an
+actual lift and subtract the corresponding residual column
+combination and a lift of the residual coboundary. The difference
+still satisfies the selected equations. Divide by $\lambda$.
+At the residual level the selected kernel is precisely the old
+unrestricted cocycles continued by the fresh graphs. Indeed the
+selected global projection detects the entire residual differential
+of a cochain, and the fresh inverse is unique on the source
+coordinates. Iteration therefore gives the desired representation.
+Only the selected equations are used during subtraction.
+The degree estimates follow from Lemma~\ref{affineswitch:degree}.
+The ordinary column starts in support one at grade zero. A
+positive weight $l$ of the operator costs at most $l$ new
+variables followed by at most one inverse variable. A torsion
+column satisfies the same estimate since before division its
+support in grade $j+1$ is at most $j+1$.
+\end{proof}
+
+\subsection{Reconstruction and adjointness}
+\label{packet:hermitian}
+
+For a solved column $Y$ write
+\[
+       Q_Y=d_aY,\qquad L_{Y,v}=Y|_v-K_{Y,v}.
+\]
+At old places $K_{Y,v}$ is the chosen Kummer projection. At a
+fresh place choose it to match the two generator readings, using
+the scalar graph with the given inertia in the active case and
+the unramified cocycle with the given Frobenius otherwise.
+It is important that $Y$ itself need not yet be a cocycle.
+
+There is a linear reconstruction
+\begin{equation}\label{packet:reconstruction}
+                         (Q,L)=\mathcal R(a) M(a)
+\end{equation}
+on all column families, with $\mathcal R(a)$ of support at most
+$j$ in grade $j$. To see this, consider on pairs $(Q,L)$ the
+linear map with the following components.
+\begin{enumerate}[label=(\alph*)]
+\item $d_aQ$ and $(\res_v Q-d_aL_v)_v$,
+\item both generator readings of $L_v$ at every fresh place and
+the Kummer projections of $L_v$ at old places,
+\item the global coboundary projection of $Q$,
+\item the old output coordinates, namely the strict component
+of $Q$ and the old local quotient coordinates of $L$.
+\end{enumerate}
+For our pairs only the last component can be nonzero.
+Modulo $\lambda$ the map is independent of the switches and
+is injective. A pair in its kernel has $Q$ a locally exact
+cocycle, hence zero by its two global projections. Then each
+$L_v$ is a cocycle. At old places the two projections kill it,
+and at fresh places both generator readings are zero and the
+residual action trivial. Take a fixed left inverse modulo
+$\lambda$ and lift by triangular inversion. Changes in weight $l$
+of the displayed map have support at most $l$, including the
+old transports. This proves \eqref{packet:reconstruction}.
+At the residual level the inverse on the last component can use
+the old strict representatives with local primitives, taking
+unramified primitives with zero Frobenius at the fresh places.
+This is the relative cohomology interpretation of the full
+residual output space.
+
+\paragraph{The trace pairing.}
+Compute on the cochains over $k$ itself. For the pair of
+signs $s,t$, project the Hermitian pairing on coefficients
+\emph{before} taking cups, by
+\[
+       p_{s,t}(b)=(b-st\,\ol b)/2,\qquad s,t\in\{+1,-1\}.
+\]
+The result is $G_k$-equivariant with target $\OO(\kappa)$:
+the extra action over the negative coset is $-st$ times
+conjugation. Since $p_{-s,t}(\lambda b)=\lambda p_{s,t}(b)$,
+and likewise in the other sign, these coefficient pairings
+join to a sesquilinear pairing of the signed modules. This
+avoids any appeal to conjugacy of restrictions of cochains
+which need not be cocycles. Use the allowed-ramification group
+containing every potential switch site, including inactive ones.
+Choose on the $\Z_3$ scalar coordinates, and extend
+$\OO$-linearly, the following functionals. Take linear
+extensions $I_v$ of the local invariant on scalar two-cocycles,
+and a degree-three functional $I$ such that
+\[
+                      I(dC)=\sum_v I_v(C|_v)
+\]
+on all global scalar two-cochains. These choices can be made
+compatibly through the needed precisions. Indeed scalar
+two-cocycles lift as cocycles, by cohomological dimension two
+at three, locally and globally. Choose bases and lifts of
+the cocycles and of complements. Global reciprocity gives the
+displayed prescription on boundaries independently of the
+preimage. The boundaries can be used as part of a lifted basis
+because a differential divisible by $\lambda$ divides to a
+differential, by the same lifting of two-cocycles. The trace
+choices can also agree with the old ones on inflated cochains,
+taking $I_v$ zero on unramified cochains at the new places.
+This is consistent since unramified degree-two cohomology
+vanishes, and inflation is injective on the relevant old
+cochain groups. Fix these choices simultaneously before
+varying the binary parameters.
+
+For columns $Y,Z$ the two expressions
+\begin{align}
+        & I(Y\cup Q_Z)+\sum_v I_v(K_{Y,v}\cup L_{Z,v}),
+             \label{packet:right}\\
+        & I(Q_Y\cup Z)-\sum_v I_v(L_{Y,v}\cup Z|_v)
+             \label{packet:left}
+\end{align}
+are equal. Expand $d(Y\cup Z)$ and use that the cup of
+$K_{Y,v},K_{Z,v}$ has zero local invariant. The Hermitian version
+of this last assertion follows from local Kummer duality for the
+Weil pairing by allowing scalar multiples over $K$. Equivalently
+lift the local Kummer cocycles to even length, where the torsion
+is ordinary $3$-power torsion, and reduce. Restriction to $K$
+detects the vanishing of a local invariant over $k$ since the
+local extension has degree at most two.
+
+By \eqref{packet:reconstruction}, \eqref{packet:right} is a
+matrix $B_1(a)M(a)$, while \eqref{packet:left} has the form
+$M(a)^\dagger B_2(a)$ with dagger denoting conjugate transpose.
+Both $B_1(a)$ and $B_2(a)^\dagger$ induce the same perfect pairing
+of the residual kernel with the residual cokernel. In fact $L$
+is a primitive of the localized strict representative in the
+relative cocycle, and the signs of the local terms in the two
+orders are precisely the cup Leibniz signs. Relative graded
+commutativity in degrees one and two gives equality. This is the
+pairing over $k$ since $p_{s,t}$ preserves the residual pairing
+on opposite signs. It follows
+that
+\begin{equation}\label{packet:hermit}
+ B(a)=\tfrac12\big(B_1(a)+B_2(a)^\dagger\big),\qquad
+ B(a)M(a)=(B(a)M(a))^\dagger .
+\end{equation}
+The coefficients of $B(a)$ have support bound $2j+1$ in grade
+$j$. Use \eqref{packet:reconstruction} for one argument and
+Lemma~\ref{packet:kernel} for the other, writing $K_{Y,v}=Y|_v-L_{Y,v}$.
+The action in the cup has support at most its weight. Scalar
+traces and parity projection introduce no variables.
+
+\paragraph{Removing the unit pivots.}
+Choose bases of the kernel and image of the residual map and
+complements. Write $J(a)$ for the embedding of the remaining
+columns obtained by solving the image rows using the invertible
+block of $M(a)$. Let $M'(a)$ be the remaining output after
+substitution. Then
+\[
+      B'(a)=J(a)^\dagger B(a)|_{\rm remaining\ outputs}
+\]
+is invertible by residual duality, and $B'(a)M'(a)$ is Hermitian
+by \eqref{packet:hermit}. This works even if the original map
+was rectangular.
+
+We shall use the matrix with fixed row identification
+\[
+                         C(a)=B'(0)M'(a).
+\]
+It is Hermitian at zero and has the correct kernel for every
+$a$. Assume $M(a),B(a)$ agree with their values at zero modulo
+$\lambda^p$. Then the same is true of $J(a)$ and $B'(a)$.
+Modulo $\lambda^{2p}$ the change of $C(a)$ is a fixed linear
+function of $M(a)-M(0)$, obtained by differentiating the
+unit-pivot elimination and multiplying by $B'(0)$. This follows
+by dropping products of two changes in the ordinary inverse
+formula. On each column on which $M'(0)$ vanishes through $j$
+layers, $j\le p$, the difference
+\[
+                   C(a)-B'(a)M'(a)=O(\lambda^{p+j}).
+\]
+In particular transpose entries between two such columns obey
+the Hermitian relation modulo $\lambda^{p+j}$, even when one
+of the columns cannot lift a single step beyond $j$.
+
+Use the actual torsion columns in these matrices. They are
+identically zero as outputs and at zero their paired rows vanish
+as well. For the upper bound on surviving residual classes modulo
+torsion we may omit them and their paired rows. Indeed subtracting
+the corresponding columns does not change the equations and
+dropping a row can only enlarge their kernel.
+
+\subsection{The interval without pivots}
+\label{packet:gap}
+
+Apply this presentation at the prepared twist, initially without
+any last variations. At grade $j$, on the residual coordinates
+still retained, divide the Hermitian matrix by $\lambda^j$ and
+reduce. Its leading form is alternating in each sign separately
+if $j$ is odd, and symmetric between opposite signs if $j$ is
+even. Indeed conjugation negates $\lambda$, and the parity
+projection has $b=-st\,\ol b$. Split off a nonsingular part by
+a change of basis respecting signs, then use block elimination
+by an integral congruence. This is integral since the remaining
+entries were all divisible by $\lambda^j$. Each split has even
+rank. The residual coordinates surviving at any given length
+are exactly the ones left after removing all earlier pivots.
+The leading form on them is the ordinary derived obstruction
+by the residual identification in \eqref{packet:hermit}. Thus we
+may take the prescribed packet blocks at $b,b+1$, taking the
+orthogonal complement of their leading matrices.
+
+Beyond $b+1$ there are at most $c$ individual coordinates to
+eliminate. Use a marked height
+\[
+                         d_0=10b+30(c+1)+100.
+\]
+There is an odd number $\ell=2p-b$ with $p>b+10$,
+$\ell+8<d_0$, and no pivot order between $\ell-6$ and
+$\ell+6$ inclusive. Indeed start at $p=b+11$ and use disjoint
+intervals whose centres differ by fourteen. There are more than
+$c$ of them. We obtain mutually orthogonal initial blocks
+\[
+                        P,\quad Q,\quad L_{\rm lo},\quad H
+\]
+where $P,Q$ comprise the prescribed nonsingular parts of orders
+$b,b+1$, $L_{\rm lo}$ all other pivots of orders at most $\ell-7$,
+and the entries on $H$ have order at least $\ell+7$. We use the
+letters for both the spaces and the corresponding matrices.
+The combined dimension of $L_{\rm lo},H$ is at most $c$. Moreover
+$\dim H$ is odd by \eqref{packet:parity}. The mark belongs to $H$
+with its prescribed first correction, since projecting its lift
+off any of the lower pivots loses no first digit. We work at
+precision greater than $d_0$ if needed in computing these fixed
+basis changes. Equivalently use the indicated finite precisions
+and lift the congruence matrices arbitrarily beyond them.
+
+These choices can be made before specifying the final fresh
+places. In enlarging the group for a binary family use the
+inflated old lifts at zero, the compatible projections and the
+trace extensions specified above. In particular the matrix at
+zero on the retained old columns is independent of the family.
+At a new inactive place the old cochains and the chosen local
+Kummer projection there are unramified, so the extra terms at
+zero in \eqref{packet:right} and \eqref{packet:left} contribute
+nothing.
+
+\section{Weighted variation and the last surviving class}
+\label{packet:variation}
+
+\subsection{Separating the high columns}
+\label{packet:readings}
+
+Choose a homogeneous basis of $H$ containing $\eta$. Give weight
+one to a basis of the part represented modulo torsion by inflated
+classes from $G$, and weight zero to a complement. In the former
+case subtract torsion and choose actual inflated representatives.
+For the weight-one columns use their actual first lifts at the
+origin. The effective sign of a column of sign $s$ and weight $w$
+is $\chi^w s$. Thus $\eta$ has weight one and effective sign
+$\chi$. The high columns may be used directly as the input
+columns in Lemma~\ref{packet:kernel} since at zero they are true
+lifts through $\ell+7$. If a column is altered by positive-order
+multiples of others, always use the resulting first correction
+when computing a weight-one reading.
+
+Let $z$ denote a column of sign $s$, and write
+$Z_2=z+\lambda\xi_z$ when it has weight one. Use the scalar
+references and the geometric endpoint choices of
+\eqref{affineswitch:endpoints} and Lemma~\ref{affineswitch:geometric}.
+Write $R(h)=1+\lambda f(h)\bmod\lambda^2$ for $h\in G_L$, and
+$\rho_s$ for the residual action. Put
+\[
+         v_i(z)=
+           \begin{cases}
+             z(\delta_i)& w=0,\\
+             -\xi_z(\delta_i)& w=1.
+           \end{cases}
+\]
+Use the following vector-valued readings, extended linearly
+within each effective sign.
+\begin{equation}\label{packet:reading}
+\begin{array}{c|c|c}
+ & w=0&w=1\\ \hline
+ 1& v_i-v_j & v_i-v_j\\[2pt]
+ 2& \chi(g)\rho_s(g)v_i-v_i &
+                         \rho_s(g)v_i+z(g)-v_i\\[2pt]
+ 3& z(h)-f(h)v_j+\sum b_q v_{j(q)}
+    & -\xi_z(h)-f(h)v_j+\sum b_q v_{j(q)}
+\end{array}
+\end{equation}
+Here $g\in G$, $h\in G_L$. In the third row use the same
+coefficients on spare sites as for the distinguished geometric
+mark, namely
+\[
+          \sum b_q=0,\qquad
+          \sum b_q w_{j(q)}=f(h)w_j+\xi(h).
+\]
+These coefficients exist because the centre differences span $M$.
+The same linear inverse gives the displayed readings on all the
+other columns. In the top-path formula use the negative of each
+weight-one reading because the inertia of its first correction
+is minus the corresponding centre. We incorporate this convention
+in the notation $R_i(z)$ for a reading.
+
+\begin{lemma}\label{packet:separate}
+In each effective sign the readings separate all high columns.
+\end{lemma}
+
+\begin{proof}
+Absorb the minus sign into the coefficients of the weight-one
+combination. Let the combined readings of a column $z$ of weight
+zero and sign $s$ and a column $x'$ of weight one and sign
+$\chi s$ vanish. The first row makes the combined reference
+value a constant $c_0$. The second gives
+\[
+                      x'(g)=c_0-\rho_{\chi s}(g)c_0 .
+\]
+The inflated combination thus vanishes in cohomology. Its basis
+coefficients are zero, so that $c_0$ is invariant in sign
+$\chi s$. The last row now says $z(h)=f(h)c_0$ for all $h\in G_L$.
+This is precisely the restriction of the torsion Kummer cocycle
+of $c_0$. By inflation--restriction $z$ is inflated modulo torsion,
+so its weight-zero coefficients are zero as well.
+\end{proof}
+
+Choose a finite list separating both spaces, of length bounded
+in terms of $c$. To probe an individual packet choose at the
+other endpoint the first row of \eqref{packet:reading} using the
+two equal-centre inertias defining $g_i$ in that packet. On
+ordinary residual classes it gives exactly the packet reading,
+in particular on the retained multiplicity combinations.
+
+\subsection{The cross entries}
+\label{packet:cross}
+
+For $p$ as in Section~\ref{packet:gap}, take $p+1$ inverse
+blocks and $p$ intervening scalar blocks. The first endpoint is
+any of \eqref{packet:reading} and the last is the packet probe
+just described. For the test use a residual packet column $Z$,
+in its ordinary, weight-zero interpretation. Denote the two
+readings by $R_i$ and $R_*$. The top mixed contribution to the
+row $Z$ and column $z$ in grade $p+w$ has $2p+1$ slots. Up to
+the common nonzero normalization of the path it equals
+\begin{equation}\label{packet:symbol}
+      \beta(R_i(z),R_*(Z))+(-1)^p\beta(R_*(z),R_i(Z)).
+\end{equation}
+The sign of $Z$ is $\chi^{p+1}$ times the effective sign of $z$.
+
+For weight one this is the two-endpoint computation of
+Proposition~\ref{affineswitch:pathvalue}, applied with $p+1$ as the input
+length. For weight zero the balanced source occurs already in
+grade zero. Each of the $p$ stages of maximal support must insert
+one scalar differential and one inverse block on distinct slots.
+The first differential therefore uses the two orders
+$A_i\cup S_j(z)+A_j\cup S_i(z)$, with $A_i,A_j$ the scalar
+changes in the two slots. The balanced scalar and source on
+different blocks have locally zero cup upstairs, giving the
+same primitive calculation as for weight one. All subsequent
+steps are identical. Each reversed triple changes the sign and
+each internal squared probe sum is nonzero. The starting
+inertia on the weight-zero column has the positive sign in the
+displayed readings. These computations give
+\eqref{packet:symbol}. Disjoint paths have no other
+maximal-support terms. The argument reads only the residual
+packet test in the final source output, so makes no assumption
+on higher lifts of $Z$.
+
+The last probe may be a linear combination of individual
+probes, implemented by taking the corresponding linear
+combination of paths. Within each half of each multiplicity
+type impose that $R_*$ vanish on every column of $H$ with its
+assigned weight, and on $L_{\rm lo}$ with weight zero. This
+costs at most $5c$ scalar conditions per half. Take mutually
+dual subspaces for the inverse dot pairing on the two halves.
+Their dimensions still tend to infinity with the multiplicity.
+These restrictions apply to the probes only. No columns are
+discarded from the equations. The reverse term of
+\eqref{packet:symbol} now vanishes on the columns under
+consideration.
+
+\paragraph{Two families at once.}
+Use one family of paths with $r=2p+1$ slots ending at probes
+of $P$, and a second with $r'=2p+3$ ending at probes of $Q$,
+with $p+1$ replacing $p$ in the latter. Apply
+Lemma~\ref{packet:words} simultaneously to the required raw
+outputs. Give each path type its own label, imposing the desired
+linear combinations on the resulting parameters. Because
+$r'<2r$, the dependence of an output of bound $r'$ on the
+second family can be computed with the first family absent.
+Its dependence on the first family alone can include extra
+linear terms. We do not assume independence of consecutive
+grades in the raw outputs.
+
+Write $\Delta$ for change from zero. Through grade $p-1$ the
+matrices $M(a),B(a)$ stay fixed. On a weight-one column $M(a)$
+stays fixed even through grade $p$, by
+Lemma~\ref{packet:kernel}. Thus the first change in that column
+of $C(a)$ on the packet rows is the residual projection of the
+change in $M(a)$, and likewise at grade $p$ in weight zero.
+Indeed the unit-pivot correction contributes the old image,
+killed by residual duality. When the column has a nontrivial
+first correction one takes the actual lifted column in this
+calculation. Addition of $\lambda$ times another column changes
+the first lift by precisely its residual value, as accounted
+for in \eqref{packet:reading}.
+
+Impose via the integer parameters the conditions
+\begin{equation}\label{packet:direct}
+       \Delta C_{L_{\rm lo}+H,L_{\rm lo}+H}
+                              =0\pmod{\lambda^{\ell+5}} .
+\end{equation}
+The raw bound through grade $\ell+4$ is at most
+$2(\ell+4)+1<2r$. Also $\ell+4<2p$, so that the change in the
+fixed-row matrix is linear in the raw change to this precision.
+The size of the output group in \eqref{packet:direct} is
+bounded independently of the multiplicities. Thus this
+requirement costs only bounded codimension on reduction of the
+parameters. We can take the kernels separately on each family.
+The earlier conditions of support below $r$ cost no codimension
+regardless of the size of their output groups.
+
+Let $D_w$ be the diagonal matrix of the $\lambda^{w_i}$ on $H$.
+In the fixed congruence coordinates at zero, we have
+\begin{equation}\label{packet:couple}
+ \begin{aligned}
+  \Delta C_{P,H}&=\lambda^p(U+\lambda U_1+O(\lambda^2))D_w,\\
+  \Delta C_{Q,H}&=\lambda^{p+1}(V_0+O(\lambda))D_w.
+ \end{aligned}
+\end{equation}
+Here $U$ is given by the first family in \eqref{packet:symbol},
+and the dependence of $V_0$ on the second family is given by its
+corresponding symbols. In fact at its top support a first-family
+probe reads zero on $Q$, while a second-family probe reads zero
+on $P$. Thus $U_1$ is independent of the second family. A possible
+constant term of $V_0$ after fixing the first family is allowed.
+These facts are statements about differences in the truncated
+additive group. They do not require expanding higher digits of
+one family linearly after the other has been chosen.
+
+The reverse blocks agree with the Hermitian transposes in
+\eqref{packet:couple} modulo $\lambda^{p+b}$ by
+Section~\ref{packet:hermitian}. With $H$ replaced by $L_{\rm lo}$
+we need only divisibility by $\lambda^p$ for $P$ and
+$\lambda^{p+1}$ for $Q$, in both directions. The latter follows
+from \eqref{packet:symbol} with ordinary readings, and transpose
+agreement modulo $\lambda^{p+1}$ since the smallest remaining
+pivot order is at least one.
+
+\subsection{Eliminating the packets}
+\label{packet:eliminate}
+
+Work through length $\ell+5$. The perturbed matrix on $P+Q$
+is invertible over the fraction field with inverse of order at
+least $-b-1$. Its elimination against the other rows and
+columns is integral since every cross entry has order at least
+$p$. In taking the Schur complement the change of its inverse
+costs order at least $3p-2b-2\ge\ell+5$, so we may use the
+initial inverse. The high transpose errors cost order at least
+$2p+b-(b+1)=2p-1\ge\ell+5$.
+
+By \eqref{packet:direct} and \eqref{packet:couple} the remaining
+matrix on $L_{\rm lo}+H$ changes only in orders at least $\ell$.
+Eliminating $L_{\rm lo}$ affects $H$ only in orders at least
+$2\ell-(\ell-7)$. In particular any solution through length
+$\ell+5$ projects to a solution on $H$ of this effective system,
+and all its lower coordinates reduce to zero. These statements
+hold also in a truncated presentation. Lift the entries
+arbitrarily and eliminate using integral row and column
+operations, since the cross entries have strictly higher order
+than the relevant pivot divisors. The lower block equations
+then force their variables to be divisible by $\lambda$.
+
+Write $A_P,A_Q$ for the initial blocks after division by
+$\lambda^b,\lambda^{b+1}$ respectively, and use bars on neither
+matrix when reducing modulo $\lambda$. The effective matrix on
+$H$ is
+\begin{equation}\label{packet:effective}
+ \lambda^\ell D_w^\dagger
+            (F_0+\lambda F_1+O(\lambda^2))D_w
+                       \pmod{\lambda^{\ell+5}} .
+\end{equation}
+In particular, over $\F_3$,
+\begin{align}
+        F_0&=(-1)^{p+1} U^t A_P^{-1} U,\label{packet:F0}\\
+        F_1&=F_{1,P}+(-1)^{p+2}V_0^t A_Q^{-1}V_0,
+                                                    \label{packet:F1}
+\end{align}
+where $F_{1,P}$ is fixed after the first family is chosen.
+The signs shown use conjugation on the left power of $\lambda$
+in \eqref{packet:couple}. Use integer lifts of the first
+coefficients when reading the second. The left factor
+$D_w^\dagger$ in \eqref{packet:effective} is important on the
+weight-one columns. The resulting $F_0$ is alternating within
+each effective sign separately and $F_1$ is symmetric between
+the opposite effective signs, zero on each sign. This follows
+from the Hermitian transpose estimates, the parity rule and
+the fact that $\ell$ is odd.
+
+\begin{lemma}\label{packet:attain}
+The two forms in \eqref{packet:F0} and \eqref{packet:F1} can be
+prescribed arbitrarily subject to these symmetries.
+\end{lemma}
+
+\begin{proof}
+First ignore the bounded-index constraints in
+\eqref{packet:direct}. For $F_0$, take the two probe directions
+of a coupled pair of multiplicity indices and use independent
+parameters on them for any two endpoint readings $R_i,R_j$.
+The product term gives in each effective sign the alternating
+difference of
+\[
+                        R_i(v)^t B_s R_j(v')
+\]
+and its transpose, up to a unit. Here $B_s$ is the inverse
+coupling with the fixed identifications by $\beta$, and the
+effective signs can be permuted according to the transmission
+parity. The two matrices vary independently over the invertible
+matrices. Differences of invertible matrices span the whole
+matrix algebra over $\F_3$. Indeed $I$ and $I+E_{ij}$ are both
+invertible, also when $i=j$. We may therefore separate the two
+signs and every individual product of scalar readings in their
+span. By Lemma~\ref{packet:separate} these alternating
+differences span the full prescribed space.
+
+The quadratic part of the second-family change of $F_1$
+likewise spans the bilinear forms between the two effective
+spaces. Here the two off-diagonal choices separate the two
+orders of an opposite-sign product. More explicitly one may
+place the two readings on the first and second halves of a
+coupled pair in that order. The product with its positive
+argument in the first half uses one of the two inverse
+couplings, and the product with its positive argument in the
+second half uses the other. Taking differences isolates either.
+
+For each family every nonzero linear combination of the desired
+coordinates thus has quadratic polar rank tending to infinity.
+Indeed the same finite list of paired constructions is repeated
+on arbitrarily many independent, mutually orthogonal
+multiplicity directions. Restriction to a subspace of codimension
+$d$ decreases polar rank by at most $2d$. Apply this to the
+bounded costs of \eqref{packet:direct}. A quadratic polynomial
+over $\F_3$ of polar rank $R$ has additive character average of
+absolute value at most $3^{-R/2}$ for a nontrivial character.
+Square the absolute value and sum the first differences, for
+which only translations in the radical contribute. Thus a
+vector of $t$ such outputs attains every prescribed value as
+soon as $3^{R/2}>3^t-1$ for the minimum rank of nonzero tested
+combinations, by Fourier inversion. Here $t\le c^2$. Apply
+this first to $F_0$ and then to $F_1$. The constant and linear
+terms arising from $F_{1,P}$ and from the old part of $V_0$
+do not affect the bound. The two families were constrained
+separately, so the second choice preserves the first. All
+multiplicity bounds can be taken uniformly in the high spaces
+since their dimensions, the number of readings and all residue
+fields are bounded.
+\end{proof}
+
+\subsection{Conclusion of finite stopping}
+\label{packet:end}
+
+\begin{proof}[Proof of Theorem~\ref{packet:main}]
+The effective negative space contains $\eta$. The total
+dimension of $H$ is odd. If the positive effective dimension
+is even, take $F_0$ nondegenerate on that space and with
+radical exactly $\langle\eta\rangle$ on the other. Otherwise
+take its positive radical to be a line and its negative radical
+to be a plane containing $\eta$. In this case choose $F_1$ on
+the radical to pair the positive line with the second negative
+direction and to kill $\eta$. In either case we obtain
+\begin{equation}\label{packet:radical}
+                  \operatorname{rad}(F_1|_{\Ker F_0})
+                               =\langle\eta\rangle .
+\end{equation}
+
+A vector killed by $F_0+\lambda F_1+O(\lambda^2)$ modulo
+$\lambda^2$ reduces into \eqref{packet:radical}. Its reduction
+lies in $\Ker F_0$, and testing the next equation against that
+kernel gives the asserted restriction. For a high solution $y$
+of \eqref{packet:effective} apply this to $D_wy$. Its reduction
+only has weight-zero coordinates, whereas $\eta$ has weight one.
+Hence $D_wy$ is divisible by $\lambda$. Apply the same argument
+to $D_wy/\lambda$. There is still sufficient precision, since
+the left factor $D_w^\dagger$ costs at most one grade after
+dividing by $\lambda^\ell$. It follows that the reduction of
+$y$ on its weight-one coordinates is proportional to $\eta$,
+and its weight-zero coordinates were already zero modulo
+$\lambda$. The lower eliminations and
+Lemma~\ref{packet:kernel} show that the image of the combined
+Selmers of length $\ell+5$, modulo torsion, is contained in
+the line of $\eta$. The continuation of this residual class
+was literally $\eta$ since it is inflated.
+
+On this final twist perform the ordinary Hermitian elimination
+of Section~\ref{packet:gap} afresh, to any finite height.
+The sum of the two dimensions of the residual images modulo
+torsion starts odd and decreases only by even numbers. It must
+therefore equal one at every height at least $\ell+5$, and the
+image is always the indicated line. Torsion classes have actual
+lifts through every length, so $\eta$ itself lifts through
+every length. In odd length $2n+1$ the projection on the
+torsion subgroups is multiplication by
+$\lambda^{2n}=(-3)^n$ on the same abelian variety. Passing
+to Weil--Ch\^atelet groups exhibits the desired divisibilities
+inside $\Sha(J)$ because all local lifts are Kummer.
+This proves the theorem.
+\end{proof}
+
+\begin{remark}
+The use of \eqref{packet:full} is substantive. It supplies the
+two independent sets of invertible matrices in
+Lemma~\ref{packet:attain}. A proper rational order may restrict
+these matrices even if one permits arbitrarily large $b$.
+The theorem makes no assertion in that case.
+\end{remark}

@@ -1,0 +1,92 @@
+"""Finite verification for u8-monodromy.md. Run with Python 3, no dependencies.
+Conventions: F4=0,1,w,w+1=3 with w^2=w+1. Addition is xor. A matrix is a
+tuple of rows, and Hermitian forms are conjugate-linear in the first input.
+"""
+W = [[0]*4,[0,1,2,3],[0,2,3,1],[0,3,1,2]]
+def mult(x,y): return W[x][y]
+def dot(v,a):
+ z=0
+ for x,y in zip(v,a): z^=W[x][y]
+ return z
+def gram(n):
+ return [[{0:1,1:1,-1:1,2:3,-2:2}.get(j-i,0) for j in range(n)] for i in range(n)]
+def rank(A):
+ a=[row[:] for row in A]
+ i=0
+ for j in range(len(a[0])):
+  k=next((k for k in range(i,len(a)) if a[k][j]),None)
+  if k is None:continue
+  a[i],a[k]=a[k],a[i]
+  x=a[i][j];a[i]=[W[W[x][x]][y] for y in a[i]]
+  for k,row in enumerate(a):
+   if k!=i and row[j]:a[k]=[x^W[row[j]][y] for x,y in zip(row,a[i])]
+  i+=1
+ return i
+def bfs(n):
+ G=gram(n)
+ a=tuple([1]+[0]*(n-1))
+ stack=[a]; seen={a}
+ while stack:
+  x=stack.pop()
+  for i in range(n):
+   y=x[:i]+(x[i]^W[3][dot(G[i],x)],)+x[i+1:]
+   if y not in seen:seen.add(y);stack.append(y)
+ return seen
+
+def verify_arc(sign):
+ def unit(i):
+  return tuple(int(j==i) for j in range(12))
+ def adjacent(v,i,sign):
+  a,b=v[i:i+2]
+  p=(W[3][a]^W[2][b],a) if sign==1 else (b,W[3][a]^W[2][b])
+  return v[:i]+p+v[i+2:]
+ def conj(v,i):
+  return adjacent(adjacent(adjacent(v,i+1,-sign),i,1),i+1,sign)
+ def direction(i):
+  return adjacent(tuple(2 if k==i else 1 if k==i+1 else 0 for k in range(12)),i+1,sign)
+ def arrow(v,i):
+  c=adjacent(v,i+1,-sign)
+  return c[i]^c[i+1]
+ wt=(1,2,3)*4
+ for j in range(12):
+  for i in range(8):
+   v=unit(j)
+   assert adjacent(adjacent(v,i,1),i,-1)==v
+   assert dot(wt,conj(v,i))==dot(wt,v)
+   assert conj(v,i)==tuple(a^W[arrow(v,i)][b] for a,b in zip(v,direction(i)))
+ dirs=[direction(j) for j in range(8)]
+ assert all(dot(wt,x)==0 for x in dirs)
+ H=[[W[2][arrow(x,i)] for x in dirs] for i in range(8)]
+ assert rank(H)==8
+ for i,row in enumerate(H):
+  for j,v in enumerate(row):
+   assert v==W[H[j][i]][H[j][i]]
+   f=lambda k:(1,3,2)[k%3] if sign==-1 else 1
+   normalized=W[W[f(i)][f(i)]][W[v][f(j)]]
+   x=gram(8)[i][j]
+   assert normalized==(x if sign==1 else W[x][x])
+ print("Arc direction",sign,"Gram rank",rank(H))
+
+def check_three():
+ # All diagonal phases and the reflection with centre (1,1,1)
+ basis=((1,0,0),(0,1,0),(0,0,1))
+ stack=[basis]
+ seen={basis}
+ while stack:
+  mat=stack.pop()
+  for row in basis+((1,1,1),):
+   new=tuple(tuple(x^W[W[3][dot(row,v)]][a] for x,a in zip(v,row)) for v in mat)
+   if new not in seen:seen.add(new);stack.append(new)
+ assert len(seen)==648
+ print("U3 order",len(seen))
+
+if __name__=="__main__":
+ verify_arc(1)
+ verify_arc(-1)
+ orbits=bfs(8)
+ G=gram(8)
+ for v in orbits:
+  assert dot([W[x][x] for x in v],[dot(a,v) for a in G])==1
+ assert len(orbits)==(4**8-2**8)//2==32640
+ print("U8 orbit size",len(orbits))
+ check_three()

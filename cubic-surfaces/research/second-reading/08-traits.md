@@ -1,0 +1,51 @@
+# The two trait comparisons in §§5.4 and 6.5
+
+Reviewed manuscript SHA-256 **9db67b13a45891d593caaad6cb92d6932e1777f474334833770f4eee99a31e7a**.
+
+**Finding.** The argument proves the claimed geometric triviality of the old specialized torsor on the ordinary split matching parameter, given the stated inputs. I found no counterexample or required mathematical change in these comparisons. The distinction between the generic point of the tail divisor and its intersection with the old special fibre is essential.
+
+I checked the relative lifting with a prescribed plane, the coefficient choices, properness, ramification, the restriction of (17) and (18), and the use of this result for étale sheets. I use as inputs the evaluation and component results of §§3–4, (14), the divisorial classification and modified-fibre vanishing in §§5.1–5.3, the existence and spread of the pointed covers and (18), and the étale-sheet lemma of §6.2. I have not independently proved those inputs or reviewed the later arithmetic argument.
+
+## The prescribed family can be retained
+
+At a geometric generic boundary divisor take a transverse disk with parameter $s$, so the local equation of the divisor has valuation one. Choose the line $f_z$ to meet the old and joint coefficient opens generically, allowing independent auxiliary coefficients $\theta$. The joint open projects onto a set containing a dense open of old coefficients. A general line through $f_0$ meets this latter open. There are finitely many missing divisors. At each one's generic point the affected source points are finite and independent of $h$. The roots of an independent general $h$ avoid their projections and the zeros of $g$. The $3e$ attaching sections thus separate over the complete local base, by simple-root lifting. Their old frames are unchanged.
+
+Use the family of §4.2 already blown up over $u$, then base change by $u=z^M v$. The $s$-modifications take place in the relatively smooth locus away from the attachments. Choose a relative étale coordinate there over the full base, with restriction giving the old coordinate on the prescribed axis. Over $s=0$ the inverse image of coordinate zero has a section through the indicated point by henselianity. Locally retain this section. The blowup is étale locally the base change of the point blowup over $\Omega[[s]]$. Further infinitely near centres are the constant sections of this same model, including at crossings. This uses flat base change from the one-parameter model and étale localization. [Stacks, 0805](https://stacks.math.columbia.edu/tag/0805). The model is flat over $\Omega[[s]]$ by torsion-freeness. Its exceptional Cartier divisors extend, with strict transforms expressed using total transforms and the appropriate multiplicities. Choosing these coordinates first and restricting to $v=0$ ensures that the old modification in $z$ agrees with the required plane.
+
+Lift the old section in $z$. At each attachment use §3.4 with a general admissible start to lift the endpoint vector smoothly over $\Omega[[s,z]]$. The same start admits a smooth vector at the chosen common triple value. The remaining tail coefficients give ordinary interpolations by the free evaluations. The open conditions at the closed point persist on the local base. On each tail the vanishing after subtracting twice the triple point and once the attachment gives the needed node values by the conductor and evaluation sequences. In the union sequence with the modified old curve, this supplies the surjection to all attachment values. Together with §5.3 this gives the full tangent vanishing.
+
+Here is why the last lift fixes the **entire** plane. Put $B=\Omega[[s,z,v]]$. For a small extension the reduction ideal on the curve is the tensor product of the special structure sheaf with the kernel, by flatness. Local lifts differ by a cocycle in (10) tensored with that kernel. The vanishing kills the obstruction, so the section chart is smooth at the closed point. [Stacks, 02HX](https://stacks.math.columbia.edu/tag/02HX). A smooth affine neighbourhood there contains the image of $\operatorname{Spec}(B/(v))$ since the latter is local. Lift successively to $B/(v^j)$ by formal smoothness and take the inverse limit of these affine ring maps. [Stacks, 02H6](https://stacks.math.columbia.edu/tag/02H6). This gives an actual section over $B$. The identical argument fixes the $s$-axis in §5.4. No properness of the target of sections is needed for this step.
+
+## Where properness enters
+
+For the first nonzero coefficient $c_{j_0}(z)$ of the good polynomial in $u$, put $d'=\operatorname{ord}_z c_{j_0}$. After (19), division by $z^{Mj_0+d'}v^{j_0}$ gives a unit for $M>d'$. Take $\ell\mid M$ and later $\ell\mid b$ for the root $v=V^b$. The bad locus in the formal base is contained in $zv=0$, independently of $s$.
+
+Inverting $s$ removes the modifications and the twisting corrections. On $v=0$ the generic old map is a generization of the ordinary punctured $s$-axis in the old chart. With the chosen tails it lies in $I$ at that generic point. By §4.4 its further generization lies in the selected final chart. At every height-one prime away from $zv=0$, including $(s)$, the coefficient map extends into the good open. The valuative criterion extends the generic point of map space to the **proper final compactification** over this valuation ring. Its finite étale cover therefore pulls back unramified. This argument requires neither a map of the full disk to the compactification nor a point of the unmodified chart on $s=0$.
+
+At each remaining valuation every index is bounded by the degree of the finite cover. Taking $z=Z^a$ and $v=V^b$ with orders divisible by the relevant degree factorials, including those for the coefficient covers, kills ramification in characteristic zero at every prime above it. [Stacks, 0BRM](https://stacks.math.columbia.edu/tag/0BRM), [09E7](https://stacks.math.columbia.edu/tag/09E7). Normalization is finite on the excellent regular rooted base. For each dominating factor the local dimensions agree by going down and incomparability. Purity therefore gives a finite étale extension over all of $A=\Omega[[s,Z,V]]$. [Stacks, 0BMB](https://stacks.math.columbia.edu/tag/0BMB). Actions and torsor identities extend by uniqueness for finite étale algebras over normal integral rings. [Stacks, 0BQL](https://stacks.math.columbia.edu/tag/0BQL).
+
+In the single-parameter application to $J_{\rm vec}$ in §6.3, the same argument over $\Omega[[s,w]]$ compares the extension with the smooth tail chart at $(w)$. Both covers there have the same generic identification, hence identical reductions over $\Omega((s))$. For the old open cover that direct properness argument is unavailable.
+
+## The two restrictions
+
+Write $F=\operatorname{Frac}(\Omega[[s,Z]])$ and $L=\Omega((s))$. The exact order of comparisons is
+
+| Ring | Residue field | Identification |
+|---|---|---|
+| $A_{(V)}$ | $F$ | The final extension agrees with pullback from the rooted tail chart |
+| $R=(A/(V))_{(Z)}$ | $L$ | The final restriction agrees with the pushout of the rooted old pullback |
+| $A/(Z,V)$ | $\Omega$ | The final restriction extends across the closed point of the transverse disk |
+
+At the first ring $s,Z$ are units and $w=z^{M/\ell}V^{b/\ell}$. The coefficient and chart data on the special fibre are admissible by the preceding generization argument. Use the algebraic spread near $w=0$ of §§6.3–6.4. If working with a completed tail trait one may instead complete $A_{(V)}$, which preserves $F$. The generic isomorphism extends uniquely, so reduction gives precisely $E_0$ over $F$. Formula (18) is available over this field by its arithmetic normalization.
+
+The final coefficient group extends already on $\Omega[[Z,V]]$, the old one on $\Omega[[Z]]$. Both are constant since these rings are strictly henselian. [Stacks, 04GK](https://stacks.math.columbia.edu/tag/04GK). **Suggested clarification in §6.5.** Extend (17) on the coefficient disk $V=0$, with target the restriction of the final coefficient group. The generic injection there extends as the same injection of constant groups. No claim about a pre-existing inclusion over $V\ne0$ is needed.
+
+At the second ring $s$ remains a unit. The old family at its closed point is precisely the unmodified split interpolation over $L$, so the rooted old cover is finite étale along this trait. Its pushout and the final restriction are finite étale over $R$ with the isomorphism (18) over $\operatorname{Frac}R=F$. Normality extends this isomorphism uniquely. Its reduction identifies the pushout of the old specialized torsor over $L$ with the generic fibre of the third row. This avoids assuming (18) on the singular old coefficient or on $s=0$.
+
+## Detection and limits of the argument
+
+The third row is strictly henselian, so its torsor is split. For a constant finite abelian group $P$, the class over $L$ is a continuous homomorphism from the absolute Galois group to $P$. Composition with (17) is injective. Constancy matters. For a procyclic group with generator $\sigma$ acting on $\mathbf F_3^2$ by $(x,y)\mapsto(x+y,y)$, the nonzero cocycle sending $\sigma$ to $1$ in the trivial first-coordinate subgroup becomes the coboundary of $(0,1)$ in the larger module. This possible failure is excluded here.
+
+No root of $s$ has been taken. For each prime of the original finite normalization above the boundary divisor, a special point above it after transverse base change has a generic generization by flatness over the disk. The generic algebra splits over $L$. In that factor the old uniformizer has valuation one and is a unit times the upstairs uniformizer to the ramification index. This forces index one at the chosen prime. Residue extensions are separable. Purity on $J_{\rm split}$ and (14) now give geometric triviality. Enlarging the algebraically closed constants preserves the connected components detecting splitting.
+
+Finally §6.2 injects the unrooted étale part into this rooted specialization. The pointing in all monic directions supplies a sheet, and its restriction to the connected equal-sheet parameter selects a unique section of the trivial étale part on the connected matching open. This uniqueness preserves the arithmetic pointing. Rooting a trait alone would give no such existence statement, as $y^3=z$ illustrates.

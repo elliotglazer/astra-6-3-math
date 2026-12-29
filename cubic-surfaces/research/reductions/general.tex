@@ -1,0 +1,542 @@
+% Historical TeX, edited for the research archive. See research/ORIGINS.tsv.
+\input{macros.tex}
+\providecommand{\mathscr}[1]{\mathfrak{#1}}
+\hypersetup{pdftitle={Cubic surfaces and a condition on the three-torsion of a cyclic cover},
+pdfsubject={A proposed criterion for the Brauer--Manin obstruction to be the only obstruction}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\bmu}{\boldsymbol\mu}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\op}{\mathrm{op}}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\small\color{vermilion} RESEARCH DRAFT\quad / \quad 21 DECEMBER 2026}
+\vspace{4mm}
+
+{\LARGE\bfseries\color{deep} Cubic surfaces and the three-torsion\\[2pt] of a cyclic cover\par}
+\vspace{4mm}
+\noindent
+\emph{A proposed argument. Its validity depends on the pairing and
+interpolation arguments below, which warrant independent checking.}
+
+\medskip
+Let $k$ be a number field with $\mu_3\not\subset k$ and let
+$X:F(x_0,\ldots,x_3)=0$ be a smooth cubic surface. Consider the
+Albanese fivefold $J$ of the Fano surface of lines on $F(x)=z^3$.
+For $\sigma:z\mapsto\zeta_3 z$ put $\lambda=\sigma-\sigma^2$ and
+$M=J[\lambda]$, a five-dimensional $\F_3$-space.
+Let $L_0=k(\mu_3,\text{lines of }X)$. Over $L_0$, $M$ is constant,
+$\lambda^2=-3$ and for $s\in G_{L_0}$ there is a map
+\[
+ f(s):M\longrightarrow M,\qquad
+    u\longmapsto(s-1)\wt u,\qquad
+   \lambda\wt u=u,\quad \wt u\in J[3].
+\]
+Let $\mathscr D$ be the algebra generated on $M$ by the Galois
+action and the operators $f(s)$. This definition uses only finite
+Galois data. Rescaling $F$ adds scalar matrices to the $f(s)$ and
+does not change $\mathscr D$.
+
+\begin{mainclaim}\label{gen:thm}
+Suppose $\mathscr D$ acts irreducibly on $M$. Assume finiteness of
+the $3$-primary Tate--Shafarevich groups of principally polarized
+abelian fivefolds over quadratic extensions of $k$. Then
+\[
+                X(\A_k)^{\Br}\ne\varnothing
+                 \quad\Longrightarrow\quad X(k)\ne\varnothing.
+\]
+\end{mainclaim}
+
+This test allows reducible Galois action on $M$: it suffices that
+the extra operators destroy all common invariant subspaces. We do
+not assume that this must happen. The large line groups
+$W(E_6)$ and its index two subgroup already act irreducibly. For
+them a much shorter argument uses elementary Selmer dimension
+changes and needs only local points.
+
+\paragraph{Plan.}
+We vary the scalar in the cyclic cover. A fixed cocycle $\eta$
+measures the existence of a rational origin on the Albanese torsor.
+The Brauer condition on $X$ controls some rigid entries in its
+Cassels--Tate row. We create many auxiliary Selmer classes, prescribe
+their residues at selected primes and replace one last prime to
+vary the other entries of two alternating pairings simultaneously.
+This puts $\eta$ in the radical while forcing the opposite radical
+to consist of known rational classes. The parity of finite
+Tate--Shafarevich groups then suffices.
+\section{The class of the Fano surface}\label{fano:class}
+For any field $K$ of characteristic zero used below, let $G_K$ be its
+absolute Galois group. Write $\chi$ for its mod $3$ cyclotomic character
+with values in $\{\pm 1\}$. We use additive notation for abelian
+varieties and cocycles.
+
+For $t\in K^\times$, let $Y_t\subset\Pj^4$ be the threefold $F=t z^3$,
+let $S_t$ be its Fano surface of lines, and let $J_t=\operatorname{Alb}(S_t)$.
+Write $T_t=\operatorname{Alb}^1(S_t)$ for the Albanese torsor, with
+its canonical map $a:S_t\to T_t$. We will use the following geometric
+facts in characteristic zero, which can be checked over $\C$.
+\begin{enumerate}[label=(\alph*)]
+\item $J_t$ is the five-dimensional intermediate Jacobian of $Y_t$ over
+$\C$, and differences under $a$ are Abel--Jacobi images of differences
+of lines. The map $a$ is an embedding.
+\item The image of $(s,s')\mapsto a(s)-a(s')$ is a theta divisor
+$\Theta$ on $J_t$ with its reduced structure. The cohomology class of
+$a(S_t)$, in any translation to $J_t$, is $\Theta^3/3!$.
+\end{enumerate}
+See \href{https://publications.ias.edu/sites/default/files/intermediatejacobian.pdf}{Clemens--Griffiths, (0.7)--(0.10)}
+and \href{https://arxiv.org/pdf/1304.5588}{Beauville, p.~3}. In particular,
+$\Theta$ itself is defined over $K$ by the difference map and its
+polarization is preserved by automorphisms of $Y_t$.
+
+\begin{lemma}\label{fano:point}
+If $T_t(K)\ne\varnothing$, then $X(K)\ne\varnothing$.
+\end{lemma}
+\begin{proof}
+Use a $K$-point to identify $T_t$ with $J_t$. The self-intersection
+of $a^*\Theta$ on $S_t$ is a zero-cycle class over $K$ of degree
+$\Theta^5/3!=20$. Thus some closed point on $S_t$ has degree prime
+to three. Over its residue field there is a line on $Y_t$. This
+line gives a point of $X$ by intersecting it with $z=0$, or taking
+any point on it if the line is contained in $z=0$. Apply
+\href{https://arxiv.org/pdf/2609.15930v3}{Alexeev--Schreieder,
+Theorem 1.2} over $K$: a cubic surface acquiring a point over a
+finite extension of degree prime to three already has one over the
+ground field.
+\end{proof}
+
+\paragraph{Two isogenies.}
+Fix a primitive cube root $\zeta$ and let $\sigma$ denote the
+automorphism $z\mapsto\zeta z$, also acting on $J_t$. On $J_t$,
+$1+\sigma+\sigma^2=0$. Indeed, the quotient by this finite group is
+$\Pj^3$, so the invariant subspace of $H^3(Y_t,\Q)$ over $\C$ is
+zero. This follows by taking invariants in the pushforward of the
+constant rational sheaf along the finite quotient, whose higher
+direct images vanish. Apply (a) and functoriality, or the
+norm of the graph correspondence. Thus
+\[
+ \lambda=\sigma-\sigma^2,\qquad
+ \lambda^2=[-3],\qquad \lambda^\vee=-\lambda .
+\]
+The last identity uses the principal polarization and $\sigma^\vee
+=\sigma^{-1}$. Since $g\lambda=\chi(g)\lambda$ on homomorphisms,
+we obtain over $K$ a pair of degree $3^5$ isogenies
+\[
+   A_0=J_t \ \xrightarrow{\ \lambda_0\ }\ A_1=J_t^\chi
+        \ \xrightarrow{\ \lambda_1\ }\ A_0 ,
+        \qquad \lambda_0^\vee=-\lambda_1 ,
+\]
+using the same geometric map in both directions and indexing modulo
+two. The superscript is quadratic twist by inversion. The modules
+$M_i=A_i[\lambda_i]$ are Cartier dual under the isogeny pairing,
+$M_1=M_0\otimes\chi$. Further changing $t$ is a cubic twist. Its
+geometric identifications differ by powers of $\sigma$, which acts
+trivially on $\ker\lambda=J_t[1-\sigma]$. Thus the two modules and
+their perfect duality have fixed identifications for all $t$.
+
+\paragraph{The five-dimensional module.}
+Let $D=\Pic X_{\ol K}$, $H=-K_X$, $R=H^\perp\subset D$, and let
+$\Lambda=R^*$ for the intersection form, viewed inside $R_\Q$.
+Orthogonal projection $p$ away from $H$ maps $D$ onto $\Lambda$.
+Indeed, $D$ is unimodular, $R$ primitive, and $H^2=3$. The image
+modulo $R$ is cyclic of order three generated by
+$\ell=p(L)=L-H/3$ for any line $L$. Thus
+\[
+             M=R/3\Lambda
+\]
+has dimension five over $\F_3$ and carries a perfect symmetric
+intersection pairing. In a marking $D=\Z h\oplus\bigoplus_{j=1}^6\Z e_j$,
+the form has diagonal $(1,-1,\ldots,-1)$ and
+$H=3h-\sum e_j$.
+Simple roots for the line group $W$ are
+\[
+       \alpha_i=e_i-e_{i+1}\quad(1\le i\le5),\qquad
+       \alpha_6=h-e_1-e_2-e_3.
+\]
+They form a basis of $R$ and are differences of line classes.
+
+\begin{lemma}\label{fano:residual}
+There is an isomorphism
+$M\simeq M_0$ sending $L-L'$ to $a(L)-a(L')$. Under this
+identification the class
+\[
+             \eta(g)=g\ell-\ell\bmod 3\Lambda
+                 \quad\text{in }H^1(K,M)
+\]
+maps to $[T_t]$ under $M_0\hookrightarrow A_0$, for every $t$.
+\end{lemma}
+
+\begin{proof}
+Send a degree-zero sum of lines of $X$ to the same sum under $a$.
+Linear equivalence on $X$ pushes to rational equivalence of
+one-cycles on $Y_t$, so (a) gives a well-defined homomorphism
+on $R$. Every line here is fixed by $\sigma$, so its differences
+land in $M_0$, killed by three. For any line $L$ on $X$ the inverse
+image of its image by the projection $Y_t\to\Pj^3$ is the triple
+line $3L$. Hence $3L$ is rationally equivalent on $Y_t$ to a plane
+section, as is $H$ on $X$ pushed forward. This kills $3\ell$, so
+the map kills $3\Lambda$. It is equivariant and nonzero by (a).
+
+The reflection $r_i$ in $\alpha_i$ acts by
+$x\mapsto x+(x\cdot\alpha_i)\alpha_i$. Thus $M$ is irreducible for
+$W$. A nonzero submodule contains some $\alpha_i$ by the perfect
+pairing, and then every simple root by connectedness.
+It remains irreducible for $W^+$. A simple $W^+$-submodule and its
+conjugate span $M$, and if distinct their direct sum has even
+dimension. This proves the isomorphism for full line group. Taking $a(L)$
+as the geometric origin gives the asserted torsor cocycle. The
+identifications for different $t$ preserve the branch lines.
+
+For the isomorphism at every surface, work over $\C$ in the connected
+open parameter space of smooth cubic forms with $t\ne0$. Differences
+of lines define a homomorphism of local systems: the line scheme is
+finite \'etale, the relative Albanese is an abelian scheme, and
+differences under the Albanese map are canonical. Equivalently, work
+on small simply connected neighbourhoods with all lines labelled.
+Torsion sections are locally constant in a flat trivialization. The
+monodromy is $W$. Indeed contracting an ordered six of pairwise
+disjoint lines gives six ordered points of the plane in general
+position. Conversely, blowing up such a configuration and choosing
+an anticanonical embedding and an equation gives a surface so marked.
+These data form an irreducible parameter space (the bases and the
+equation vary in frame bundles or scalar torsors). Thus monodromy is
+transitive on the ordered sixes, on which $W$ acts simply transitively.
+Irreducibility gives the isomorphism fibrewise.
+\end{proof}
+
+Normalize a symmetric form $\beta$ on $M$ using the isogeny pairing,
+identifying $\mu_3$ with $\F_3$ geometrically. With the twisted
+coefficient the pairing between $M_i$ and $M_{i+1}$ takes values in
+$\mu_3$. One can use the Weil pairing on $J[3]$ of a lift through
+$\lambda$ of the first argument with the second argument.
+The ambiguity lies in the isotropic subgroup $M=\lambda J[3]$.
+Symmetry follows from alternation and $\lambda^\vee=-\lambda$.
+The form is a nonzero multiple of the intersection form: by
+monodromy the comparing endomorphism commutes with all reflections,
+hence is scalar on each root with the same scalar on adjacent roots.
+Thus either form can be used for cup-product vanishing.
+
+\section{A double cover and its Brauer classes}\label{gen:brauer}
+We will choose the starting parameter for the twist over a quadratic
+extension $K/k$ while prescribing evaluation sums for the original
+ground field $k$.
+
+\paragraph{A surface of directions.}
+Write $Q$ for the pairs $(P,l)$ of a point of $X$ and a line in
+$\Pj^3$ on which $F$ has at least a triple zero at $P$, including
+the case $l\subset X$. There are maps
+\[
+ S_t \xleftarrow{b_t}\wh S_t\xrightarrow{p_t}Q
+           \xrightarrow{q} X,\qquad \pi_t=q p_t .
+\]
+The first blows up the 27 points corresponding to lines on $X$.
+Indeed a line on $Y_t$ projects to a line $l$ since the projection
+centre is off $Y_t$. It carries a linear form $z$ satisfying
+$F|_l=t z^3$. Adjoin a point $P$ on $l$ in the kernel of $z$.
+Near $L\subset X$ the four coefficients of $F|_l$ in a moving frame are
+\'etale coordinates on the Grassmannian. The derivative has kernel
+$H^0(L,N_{L/X})=0$. Thus the two coefficients of $z$ are parameters
+on $S_t$ there, and adjoining the kernel blows up their origin.
+In a local frame write $F|_l=c u_P^3$, with $u_P$ a linear form
+cutting out $P$. On $Q$ near $(P,L)$ we have the coordinate of $P$
+in the moving frame and $c$. The map $p_t$ is given by $z=w u_P$
+with $tw^3=c$. Thus $Q$ is smooth there and $p_t^*D_L=3E_L$ for
+the curve $D_L=\{(P,L)\}$ and exceptional curve $E_L$, each mapping
+isomorphically to $L$. Elsewhere $p_t$ is \'etale, giving smoothness
+of $Q$ everywhere.
+
+The second fundamental form of $X$ is nondegenerate generically:
+its Gauss map pulls the hyperplane class back to an ample class, so
+is finite onto its image and has generic rank two. Thus $q$ has
+generic degree two. The two directions represented by $v$ modulo $P$
+satisfy
+\[
+           F_3(P,P,v)=F_3(P,v,v)=0
+\]
+for the trilinear polarization $F_3$. For $P$ off the lines the
+class of $F(v)$ modulo cubes is well defined, and at $t=F(v)$ the
+line $[a:b]\mapsto[aP+bv:b]$ gives a point over this direction.
+
+\paragraph{Characters.}
+Let $\Gamma$ be the line image over $k$. For any character
+$\xi:\Gamma\to\Z/3$ vanishing on elements fixing a line put
+\[
+       B_\xi=(\xi,\Nm_{k(Q)/k(X)}F(v))\in\Br k(X),
+\]
+using a representative of the generic direction over $k(Q)$.
+This class belongs to $\Br X$. At a prime divisor other than a line,
+choose primitive integral representatives at each valuation above it,
+first for $P$, then for $v$ in the tangent quotient. These exist by
+smoothness. If $F(v)$ reduced to zero the reductions would span a
+line on $X$ containing the generic point of this divisor. Thus all
+orders before normalizing are multiples of three. At a line the
+residue field kills $\xi$, since its Galois group fixes that line.
+Apply the residue formula and purity.
+
+\paragraph{The rigid classes.}
+Put $G=\Gal(L_0/k)$. In this and the next section $gL$ and $g\ell$
+use its image in $\Gamma$. Let $\mathcal Y$ consist of
+the classes $y\in H^1(G,M)$ satisfying
+\begin{enumerate}[label=(\roman*)]
+\item $y$ restricts to zero on $\langle g\rangle$ for every $g$
+fixing a line,
+\item $\beta(\eta\cup y)=0$ in $H^2(G,\F_3)$.
+\end{enumerate}
+It suffices in (i) to test elements of a fixed Sylow $3$-subgroup:
+restrict to the three-part of each cyclic group and conjugate.
+
+\begin{lemma}\label{gen:lift}
+Every $y\in\mathcal Y$ lifts to $\wh y\in H^1(G,R/3R)$ with zero
+image in $H^1(G,\F_3^{27})$ under $D\mapsto(D\cdot L)_L$.
+\end{lemma}
+\begin{proof}
+The extension $0\to M\to\Lambda/3\Lambda\to\F_3\to0$ has
+class $\eta$ by the lift $\ell$ of $1$. Its dual under intersection
+is
+\[
+       0\to\F_3\to R/3R\to M\to0 .
+\]
+The obstruction to a lift is therefore zero by (ii). The first
+copy of $\F_3$ maps to the diagonal in the permutation module,
+since all projected lines give $1$ in the quotient.
+By Shapiro's lemma the further test on a lift is vanishing of
+$\wh y(g)\cdot L$ when $gL=L$.
+
+Restrict to a Sylow $3$-subgroup $P$ of $G$. We will alter a lift
+on $P$ by a scalar character and then corestrict and divide by
+$[G:P]$. For a line-fixing $g\in P$ the reading
+$\wh y(g)\cdot L$ is independent of the fixed line $L$.
+Indeed by (i) the value $\wh y(g)$ differs from a coboundary
+evaluated at $g$ by a scalar in the kernel. A coboundary reads zero
+on every fixed line. These scalar readings are conjugacy invariant
+in $P$ and additive on each such cyclic group.
+
+Here is a direct description of their extension to $P$.
+On the Fermat cubic the diagonal scalings
+$(\zeta^{a_1},\zeta^{a_2},\zeta^{a_3},1)$ and the cycle $(123)$
+generate a group $\F_3^3\rtimes C_3$ acting faithfully on the 27
+lines. The lines pair off the four coordinates, with independent
+choices of a cube root of $-1$ as ratio within each pair. This
+group has order $81$, the full three-part of $|W|=51840$, and acts
+through $W$ by preservation of the line configuration. Since $P$
+injects into $W$, we can place it in this group. An element with
+nontrivial permutation part fixes no pairing. The diagonal elements
+fixing a line are the union of the three axes with basis vectors
+\[
+                    (1,1,0),\quad(1,0,1),\quad(0,1,1).
+\]
+If $P$ consists of diagonal elements, the axes present in $P$ are
+independent. Otherwise $P$ contains all three axes or none. In
+the first case the readings agree on these three generators, so
+their linear extension is permutation invariant and extends with
+value zero on the cycle. In the second case use zero. Thus one
+character cancels all the readings on $P$, as required.
+\end{proof}
+
+\begin{lemma}\label{gen:BG}
+For every $y\in\mathcal Y$ there is a class $\B_y\in\Br_1 Q$
+whose pullback to $\wh S_t$ corresponds modulo constants to the
+image of $y$ under the principal polarization and pullback from
+the Albanese torsor, up to a fixed sign. The class is independent
+of $t$.
+\end{lemma}
+\begin{proof}
+For $D\in R$ denote by $I(D)\in\Pic^0(\ol S_t)$ the image of its
+line-difference class by the incidence polarization, choosing the
+sign so that the incidence correspondence acts by $I$. Then
+\begin{equation}\label{gen:incidence}
+     b_t^* I(D)=\pi_t^*D+\sum_L (D\cdot L) E_L .
+\end{equation}
+Indeed the line incidence correspondence is the composition of the
+universal line correspondence and its transpose, with induced map
+on the Albanese equal up to sign to the principal polarization. See
+\href{https://arxiv.org/pdf/1102.2550}{Shen, following Definition
+5.3, Theorem 5.6 and its proof}.
+For differences of lines the composition pushes $D$ to $Y_t$,
+pulls it back to the universal line and projects to $S_t$.
+On the open omitting the 27 centres the inverse image of $X$ on
+the universal line is the section of intersection points, with
+multiplicity one. The refined pullback for this square of divisors
+has no excess, giving the pullback by the intersection-point map.
+This gives \eqref{gen:incidence} up to exceptional classes.
+Intersection with $E_L$, using $E_L^2=-1$, determines their
+coefficients.
+
+Over the algebraic closure $p_t^*$ on Picard groups is injective.
+A class in its kernel is killed by three by norm. A nontrivial
+such class would give an \'etale cyclic triple cover split after
+pullback. This would factor $p_t$ through that cover, impossible
+for a ramified finite map of degree three.
+
+Lift the values of a cocycle $\wh y$ as in Lemma~\ref{gen:lift}
+to $D_g\in R$. There exist integers $a_L$ with
+$(D_g\cdot L)\equiv(ga-a)_L\bmod 3$. Put
+\[
+       B_g=q^*D_g+\sum_L\frac{(D_g\cdot L)-(ga-a)_L}{3}D_L
+                     \quad\text{in }\Pic(\ol Q).
+\]
+Its pullback is $b_t^*I(D_g)$ minus the coboundary of $\sum a_LE_L$.
+The first term factors through the cocycle $y$. Injectivity now
+shows that $B_g$ is a cocycle, explicitly independent of $t$.
+The Hochschild--Serre sequence over the number field supplies the
+class $\B_y$ modulo constants. The calculation commutes with
+extension of the ground field.
+\end{proof}
+
+We also use $q_*\B_y\in\Br X$, defined by corestriction on the
+function fields. Residues of a corestriction are sums of
+corestrictions of residues. Every valuation upstairs concerned
+here has a centre on the proper surface $Q$ and hence zero residue.
+Use purity on $X$. On the finite \'etale locus this pushforward
+specializes by corestriction on the entire fibre.
+
+\section{Choosing the initial scalar}
+For a number field $K$, define the local conditions at a place $v$
+and their Selmer groups by
+\[
+ \begin{split}
+ L_{i,v}(t)&=\im\big(A_{i+1}(K_v)/\lambda_i A_i(K_v)
+                    \longrightarrow H^1(K_v,M_i)\big),\\
+ C_i(t)&=\{x\in H^1(K,M_i):x_v\in L_{i,v}(t)\text{ for all }v\},
+           \qquad s_i(t)=\dim_{\F_3} C_i(t).
+ \end{split}
+\]
+The two local conditions are exact annihilators by local Tate duality
+for dual isogenies, as in \href{https://arxiv.org/pdf/2103.08530}{Morgan--Smith,
+Proposition 6.1}. Away from $3$ at places of good reduction of both
+varieties they are the unramified conditions. Indeed the isogeny is
+finite \'etale on the good models, and Lang's theorem gives surjectivity
+onto the unramified cohomology on reducing. This applies at every
+good place for the pair at $t=1$, of residue characteristic different
+from three, if $\operatorname{ord}_v(t)$ is divisible by three. The
+cubic twist is then unramified.
+
+Write $\mathcal C_i$ for the alternating form on $C_i$ obtained
+from the principal polarization and the Cassels--Tate pairing on
+$\Sha(A_i)$. We identify $\tfrac13\Z/\Z$ with $\F_3$.
+Let $I_i$ denote the subspace of $C_i$ inflated from $G$,
+assuming the extension to $K$ preserves $G$. Put $h_i=\dim M_i^G$.
+
+\begin{proposition}\label{gen:start}
+Given an adelic point of $X$ orthogonal to $\Br X$, one may choose
+a quadratic field $K/k$ linearly disjoint from $L_0(J[3])$ and a
+$t\in K^\times$ such that
+\begin{enumerate}
+\item $\eta\in C_0$ and $I_0$ satisfies (i) of the definition of
+$\mathcal Y$,
+\item $\mathcal C_0(\eta,y)=0$ for every $y\in I_0\cap\mathcal Y$,
+\item $(s_0-h_1)-(s_1-h_0)$ is odd and $t$ has valuation one
+modulo three at some good prime split in $L_0K/K$, away from three.
+\end{enumerate}
+Here and below good for an added prime refers to the pair before
+ramifying there.
+\end{proposition}
+
+\begin{proof}
+Fix a finite set of places of $k$ covering infinity, the primes
+over three, bad reduction at $t=1$, and ramification of $L_0$.
+Enlarge it so all finitely many $\B_y$ and $q_*\B_y$, as well as
+the $B_\xi$, are integral outside the set. We also require that
+every unramified twist of $\wh S_1$ there have local points,
+including over extensions. This holds after removing finitely many
+more primes. The twists have smooth proper reduction, geometrically
+isomorphic to the original reduction, and the uniform Lang--Weil
+bound followed by Hensel's lemma applies.
+
+At the places on our list move the given points $P_v$ slightly
+off the 27 lines and into the open of two distinct directions
+where the displayed expressions for $B_\xi$ specialize. Smoothness
+and local constancy preserve the evaluations. Choose a quadratic
+extension $K/k$ realizing the two-direction algebras at these places,
+by weak approximation on square classes. Impose ramification at
+one further odd prime unramified in $L_0(J[3])$. Put $L=L_0K$.
+At all places $w$ over the list, prescribe $t_w$ by the direction
+formula, using both directions when the algebra splits. Then
+\[
+     \sum_w\operatorname{inv}_w(\xi,t_w)
+       =\sum_v\operatorname{inv}_v B_\xi(P_v)=0 .
+\]
+In the elementary ray quotient
+\[
+ \A_K^\times\big/\Big(K^\times\A_K^{\times3}
+                         \prod_{w\ \mathrm{off\ list}}\OO_w^\times\Big)
+\]
+the prescribed id\`ele is thus a product of uniformizer classes of
+primes whose Frobenius fixes a line. Indeed any character killing
+all these uniformizers factors through $\Gamma$ by Chebotarev at
+primes split in the line field, then kills all the specified elements
+by Chebotarev again. Class field theory identifies these characters
+with exactly the $\xi$ above. Hence we obtain a global $t$ with the
+given local classes and valuations divisible by three elsewhere
+except at primes fixing a line.
+
+At each of those extra primes a local line on $X$ furnishes a
+rational exceptional curve on $\wh S_t$. Thus $\eta$ is locally
+Kummer everywhere by Lemma~\ref{fano:residual} and good reduction.
+For later changes protect the old places, including all auxiliary
+primes used so far, by requiring the next scalar factor to be a local
+cube there.
+
+At a fresh prime $\mathfrak q$ with Frobenius $g$ put
+$u_i(g)=\dim M_i^g$. Ramifying there to valuation one modulo three
+changes the local Kummer dimension from $u_i(g)$ to $u_{i+1}(g)$
+and gives a condition transverse to the unramified subgroup.
+Indeed scalar inertia fixes exactly $M_i$ on the new $3$-primary
+torsion. Away from three one computes the local Kummer quotient
+on primary torsion, since multiplication by three is invertible
+on the complementary subgroup (pass to a pro-residue-characteristic
+open subgroup and its finite quotient). Thus its representatives
+are precisely $M_{i+1}^g$. A nonzero one has no inertia-fixed
+preimage under $\lambda_i$, since any preimage is killed by three.
+This proves both assertions. By the Poitou--Tate dimension formula
+for dual Selmer structures the change of $s_0-s_1$ is
+$u_1(g)-u_0(g)$, summed if several primes are used.
+
+For each line-fixing element of a Sylow $3$-subgroup, including
+the identity, choose three primes with this Frobenius and with the
+same class in the elementary ray quotient for the protected set.
+This is possible by Chebotarev after choosing one lift to the
+compositum. Their product class is trivial, so we can ramify to
+valuation one at all three, keeping the old conditions. This
+preserves $\eta$, gives the split prime required in (3), and
+forces (i) on $I_0$ by transversality.
+
+If the parity in (3) is wrong, take one further Frobenius $g$ of
+$2$-power order with $\chi(g)=-1$, available by taking an odd power
+of any negative element. Its prescribed ray class can be trivial
+since the intersection is elementary of exponent three.
+Ramifying preserves $\eta$ by vanishing of cohomology on a
+$2$-group. The change is odd since $\rho(g)$ is orthogonal in odd
+dimension and eigenvalues other than $1,-1$ pair with their
+inverses. Here $\rho$ denotes the action on $M$.
+
+Finally take $y\in I_0\cap\mathcal Y$. By the homogeneous-space
+definition of the Cassels--Tate pairing, e.g.\
+\href{https://arxiv.org/pdf/1703.04992}{Harpaz, Definition 3.11},
+the desired pairing is the sum of evaluations on $T_t$ of the
+Brauer class coming from the image of $y$ in $H^1(K,J_t^\vee)$.
+Pull this class back to $\wh S_t$. Its pullback agrees with
+$p_t^*\B_y$ up to sign and a single global constant by
+Lemma~\ref{gen:BG}. One may subtract that constant on $T_t$.
+At the original places use the points over the prescribed
+directions. At every other place use the local points already
+constructed, except possibly at the parity prime. There one
+may evaluate after an unramified extension of $2$-power degree
+giving a rational line. Indeed the class on $T_t$ is locally
+constant in the sense of coming from the local ground field,
+since the image of $y$ in $H^1(K,J_t^\vee)$ is locally zero.
+Thus restriction multiplies its invariant by that degree.
+All classes involved can be taken $3$-primary by projection, so
+this multiplication is injective.
+
+Off the original list the evaluations of $\B_y$ vanish by
+integrality. On the list the sum over the local quadratic
+algebra is precisely the evaluation of $q_*\B_y$ at $P_v$.
+Summing gives zero by the Brauer hypothesis.
+\end{proof}
+
+\input{primary.tex}
+\input{matrix.tex}
+\input{motion.tex}
+\end{document}

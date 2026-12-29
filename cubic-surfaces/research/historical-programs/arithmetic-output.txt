@@ -1,0 +1,10 @@
+prime, root, x-root, square-class bits: 29 5 [14, 18, 9] [1, 1, 0]
+prime, root, x-root, square-class bits: 53 17 [46, 5, 3] [0, 1, 1]
+prime, root, x-root, square-class bits: 59 32 [34, 41, 7] [1, 0, 0]
+L: discriminant 28611801 norms [3, 31, 1783, 98551759]
+prime, other roots, conjugates of R and Z: 3 [3, 6] [7, 4] [1, 1]
+prime, other roots, conjugates of R and Z: 31 [10, 17] [4, 21] [17, 14]
+q-adic unit for h_R: 13 tenth power mod 31: 5
+All reciprocal points, square classes, cyclic cubic field identities and local residue tests pass.
+prime-family example 288877 cubic residue values [36417, 36417, 36417]
+prime-family example 4332721 cubic residue values [1, 1, 1]
