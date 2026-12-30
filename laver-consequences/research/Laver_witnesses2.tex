@@ -1,0 +1,1522 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{microtype,graphicx,booktabs,tabularx}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\THuge}{T_{\rm H}}
+\newcommand{\TEmb}{T_{\rm E}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\crit}{\operatorname{cr}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\KK}{\mathsf K}
+\newcommand{\bad}{\operatorname{Bad}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Cone}{\operatorname{cone}}
+\newcommand{\Ob}{\operatorname{Obs}}
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+\title[Finite witnesses and simultaneous bounds from classical Laver tables]{Finite witnesses and simultaneous bounds\\ from classical Laver tables}
+\begin{abstract}
+Let $q(k)$ be the first order at which the period of the first row of a
+classical Laver table reaches $2^k$. We give an explicit bound on the lengths
+of proofs in finite-order arithmetic for which a single value of $q(k)$
+suffices to answer successive requests for witnesses. Inputs may depend on
+earlier replies. A universal condition on a reply can be required to hold up
+to the largest number reached in the entire play. We use the finite
+interpretation of \cite{R} and the scaling lemma of Hu. We also give a method
+of extracting a fixed trial length from a proof in a stronger theory.
+Applications include the finite sums and products theorem and a common
+interval free of obstructions for several minor-closed classes. For graphs we
+compare the optimal uniform interval bound in both directions with the length
+of a controlled bad sequence.
+\end{abstract}
+\maketitle
+
+\section*{Introduction}
+
+Write $p_m$ for the period of the first row of the classical Laver table on
+$2^m$ elements. Put
+\[
+ q(k)=\min\{m\ge1:p_m\ge2^k\},\qquad
+ t_0=1,\qquad t_{i+1}=2^{t_i}.
+\]
+We treat $q$ as a partial function. Write $\LT$ for the assertion that $q$ is
+total. Our first bounds require only the particular value of $q$ that occurs
+in the statement.
+
+A bound for the last exception to an eventual assertion can be noncomputable
+even when the assertion has a short proof. There is more room if we ask how
+long an interval of agreement we can guarantee. For example, a single
+threshold will give an interval $(M,M']$ on which every short provably
+eventual arithmetic assertion holds for every small input. The right endpoint
+can exceed the value at $M$ of every function with a short proof of totality.
+One may make successive choices of such functions after seeing the preceding
+values.
+
+Here and below a bounded formula is arithmetical with bounded quantifiers and
+with exponentiation available. Use the classical tableau of \cite[\S1.2]{R}
+for
+\[
+ \T=Z_\omega+\operatorname{Th}_{\Pi^0_1}(\N).
+\]
+The finite types have full comprehension, induction and extensionality. There
+is no choice scheme. A proof may use finitely many true universal arithmetic
+premises with bounded matrices. Their statements count toward its length. We
+specify the accounting in \S\ref{sec:logic}. Natural numbers include zero.
+
+\subsection*{The bound}
+For $k\ge5$ let $r$ be the unique nonnegative integer with
+$4^{r+1}<k\le4^{r+2}$. Define
+\begin{align*}
+ f(d)&=d2^d,& g(d)&=f^{\circ 2^d}(d),&
+ d_0&=1,& d_{i+1}&=g(d_i),\\
+ n&=f(f(d_r)),& h&=2^n-6,& L&=t_h,& X&=2^{L^2}.
+\end{align*}
+The dependence of $n,h,L,X$ on $k$ will usually be implicit. Superscript
+$\circ a$ denotes iteration $a$ times, including the identity for $a=0$.
+
+For $5\le k\le16$ one has $n=8$ and $L=t_{250}$. At $k=17$ one has $d_1=8$ and
+$n=2048\cdot 2^{2048}$. In general $h\ge\max(250,k)$. A useful feature is that
+the bound applies to one proof with free input parameters, even if their
+eventual values have descriptions longer than the proof.
+
+We use a finite game to state the result. A request for an ordinary
+existential witness is a special case in which there are no tests to postpone.
+
+\begin{theorem}\label{thm:game}
+Suppose $k\ge5$ and $q(k)$ exists. Consider any finite list of sentences
+\begin{equation}\label{eq:target}
+       \forall\vec u\,\exists\vec v\,\forall\vec z\
+                    R(\vec u,\vec v,\vec z)
+\end{equation}
+with bounded matrices, each having a $\T$-proof of length at most $L$. Empty
+blocks are allowed. The respondent has a winning strategy in the following
+game of $X$ rounds.
+
+The questioner can stop at any time. Initially the bound is $X$. On each round
+the questioner picks a sentence from the list and values of all its inputs at
+most the current bound. The respondent gives values of its existential
+variables, each strictly below $q(k)-1$. Enlarge the bound to the maximum of
+its old value and these replies. At the end, every matrix requested must hold
+for its input and reply and for every tuple $\vec z$ bounded componentwise by
+the \emph{final} bound.
+\end{theorem}
+
+The construction will also show $X<q(k)-1$. For an empty final block, a single
+reply is an actual witness. A universal theorem is charged once at its general
+proof length. There is no cost for substituting numerals for the inputs.
+
+\begin{corollary}\label{cor:point}
+For a proof of length $a$ of $\forall\vec u\,\exists\vec v\,R(\vec u,\vec v)$
+as above and supplied input $\vec u$, take the first $k\ge5$ such that
+$L(k)\ge a$ and $X(k)\ge\max(\{0\}\cup\{u_i\})$. If $q(k)$ exists, bounded
+search below $q(k)-1$ in each coordinate succeeds.
+\end{corollary}
+
+The search for $k$ terminates since $g(d)\ge4d$ for $d\ge1$. Given the list of
+formulas and the threshold one can also solve the finite game by backward
+induction. This assertion does not require a decision procedure for truth of
+the extra premises.
+
+\subsection*{The argument}
+The fixed-threshold calculation in \cite{R} starts with eight steps of a line
+of rows. It is important there that a particular first segment survive all
+subsequent doublings. We construct longer first segments. A product of square
+scalings suffices for every power of four. A row with four prescribed
+successive values then changes the available length $d$ to $g(d)$, keeping the
+old line as a prefix. We repeat this operation before entering the
+configuration of \cite{R}.
+
+The logical point is that a long chain on which some requirements hold can be
+replaced by a slightly shorter one on which more requirements hold. The
+replacement may change the chain. Equalities to the finitely many numerical
+replies already given keep their values fixed. This allows universal tests to
+be postponed until the last round.
+
+For theories extending set theory we give a second argument using Hu's finite
+trials. It supplies a search for a proof of a \emph{particular} sufficient
+trial length. A single bounded certificate can then describe a table of
+replies valid on every branch of a finite game. We give applications to sums
+and products, to a time bound for computing floors of real towers, to
+Friedman's finite functions, and to excluded minors.
+
+\subsection*{Dependencies}
+Sections \ref{sec:lines}--\ref{sec:logic} use the finite-table identities and
+low configuration in \cite[\S2]{R}, the quantitative interpretation in
+\cite[\S\S5--9]{R}, and the translation and scaling lemmas in
+\cite[\S\S10--11]{H}. We reproduce the insertion argument because it must
+apply to new rows. Section \ref{sec:trials} uses the trial construction and
+interpretation in \cite{H} independently of the quantitative interpretation in
+\cite{R}. The comparison for graphs in \S\ref{sec:graphs} is independent of
+both interpretations. We take the cited results as mathematical inputs. In
+particular \cite{G,A} are proposed proofs in the collections maintained by
+Elliot Glazer. The quantitative interpretation is a paper argument. The extent
+of the Lean verification is specified in \cite[\S10]{R}.
+
+\section{Lines of rows at successive scales}\label{sec:lines}
+
+The table $A_m$ has rows indexed by residues modulo $2^m$, with zero last. Its
+operation satisfies
+\[
+ a\st1=a+1\bmod 2^m,\qquad
+ a\st(b\st c)=(a\st b)\st(a\st c).
+\]
+Write $J_i$ for row $i\bmod 2^m$, $j=J_1$, and $v_m$ for the $2$-adic
+valuation capped at $m$, with $v_m(0)=m$. Rows act on the points $0,\ldots,m$
+by
+\[
+ P(x)=v_m(P\st 2^x),\qquad \crit P=v_m(P).
+\]
+We often omit parentheses on point arguments. We recall the rules of
+\cite[\S2.1]{R}. Actions are inflationary, fix points below the critical point
+and are strictly increasing until they attain $m$. The row
+$P\circ Q=P\st(Q+1)-1$ acts by composition, with identity $J_0$. We have
+\begin{equation}\label{eq:act}
+ \begin{aligned}
+ (P\st Q)(Px)&=P(Qx), & \crit(P\st Q)&=P(\crit Q),\\
+ (P\circ Q)\st R&=P\st(Q\st R),&
+ P\st(Q\circ R)&=(P\st Q)\circ(P\st R).
+ \end{aligned}
+\end{equation}
+Congruence $\equiv_a$ of rows modulo $2^a$ is respected by both row
+operations. If $P\equiv_a Q$, then $A\st P\equiv_{A(a)}A\st Q$. One may read
+equality of outputs from a congruence if one output is strictly below its
+cutoff. Also $P\st Q\equiv_{\crit P}Q$. Projection to a smaller table caps
+each point expression at the smaller order.
+
+Work for now at $m=q(k)$. The periods stay constant or double, and $2^i$ gives
+zero in the first row precisely when the period divides $2^i$. Projection
+therefore gives
+\begin{equation}\label{eq:orbit}
+            j(i)=q(i+1)-1<m\qquad(0\le i<k).
+\end{equation}
+In particular $j(0)=1$, $j(1)=2$ and $j(2)=4$. These three values follow in $A_5$.
+
+\begin{definition}
+Write $\LL(p;x,y;d)$ if $p<x=x_0<\cdots<x_d=y<m$ and for each $i<d$ there is a
+row $P_i$ of critical point $p$ with $P_i(p)=x_i$ and $P_i(x_i)=x_{i+1}$. We
+call the points together with these rows a line. In an expression $A:p\mapsto
+x\mapsto y$ only the point equations are asserted unless the critical point is
+specified.
+\end{definition}
+
+A line transports under $A$ when $A(y)<m$. Apply $A$ to the points and
+$A\st(\cdot)$ to the rows. Given $\LL(p;x,y;d)$ and $\LL(x;y,z;e)$ we obtain
+\begin{equation}\label{eq:double}
+                      \LL(p;x,z;d2^e).
+\end{equation}
+Indeed each successive row of the second line fixes $p$ and sends $x$ to the
+current endpoint. Append the image of the line constructed so far. The
+original line remains an initial segment.
+
+\begin{lemma}\label{lem:four}
+Suppose $\LL(0;1,x;d)$ is given.
+\begin{enumerate}
+\item If $A:0\mapsto1\mapsto x\mapsto y$ with $y<m$, we obtain $\LL(0;1,y;f(d))$.
+\item If in addition $\LL(x;y,z;e)$ is given, we obtain $\LL(0;1,z;f^{\circ
+2^e}(d))$.
+\item If $A:0\mapsto1\mapsto x\mapsto y\mapsto z$ with $z<m$, we obtain
+$\LL(0;1,z;g(d))$.
+\end{enumerate}
+Each construction keeps the given line as a prefix.
+\end{lemma}
+\begin{proof}
+Transport by $A$ to get $\LL(1;x,y;d)$, and use \eqref{eq:double}. For the
+second assertion start with the single action $A$. Given a list of actions
+$0\mapsto1\mapsto x_i\mapsto x_{i+1}$ from $x$ to a current endpoint $w$, the
+next row $P$ of the second line fixes $0,1$ and takes $x$ to $w$. Append the
+list obtained by applying $P\st(\cdot)$ to the actions. This doubles the
+number of actions and advances the endpoint by one step. Apply the first
+assertion successively along the resulting list of length $2^e$. For the last
+assertion transport the original line by $A\circ A$. Its images of $0,1,x$ are
+$x,y,z$, so we can take $e=d$.
+\end{proof}
+
+\begin{lemma}\label{lem:scale}
+Put $N=4^r$, so $4N<k\le16N$. For every power of four $P\le N$ there is a row
+$W_P$ fixing $0,1$ and satisfying
+\[
+         W_P(j(t))=j(Pt)\qquad (0\le t\le4).
+\]
+There is a line $\LL(0;1,j(P);d_i)$ for $P=4^i\le N$.
+\end{lemma}
+\begin{proof}
+For $0\le i<k-1$ let $Y_i=j\st J_{2^i-1}$ and $U_i=Y_i\st j$. By \cite[Lemma
+10.1]{H} the row $J_{2^i-1}$ takes $0,1$ to $i,i+1$ respectively. For $i=0$
+use the identity. Thus $Y_i$ fixes zero and takes $1,2$ to $j(i),j(i+1)$.
+Hence
+\[
+ \crit U_i=0,\qquad U_i:0\mapsto j(i)\mapsto j(i+1).
+\]
+Strict increase yields $j(i+1)\ge2j(i)$. In particular $m>j(4N)\ge2^{4N}$.
+
+Write $P=4^a$. For each nonzero bit $i$ of $2a$ set $E_i=2^{2^i}$. Here
+$i\ge1$ and $E_i^2<m$. By \cite[Lemma 11.1]{H} the row $D_i=J_{2^{E_i}-2}$
+acts by $t\mapsto E_it$ for $0\le t\le E_i$. Thus $V_i=j\st D_i$ has critical
+point $2$ and $V_i(j(t))=j(E_it)$ on this range. Apply the $V_i$ in order of
+increasing $i$. Before bit $i$ the partial product $P'$ of the scales
+satisfies
+\[
+      P'\le 2^{\,2^i-2}=E_i/4,
+\]
+since the low bit is absent. Therefore $P't\le E_i$ for the four required
+positive inputs. The final indices are at most $4N$. This gives $W_P$, with
+$W_1=J_0$.
+
+Set $K_P=W_P\st j$. By \eqref{eq:act},
+\[
+ K_P:0\mapsto1\mapsto j(P)\mapsto j(2P)\mapsto j(4P).
+\]
+For $P=1$ the line from 1 to $j(1)=2$ is witnessed by $j$. Apply
+Lemma~\ref{lem:four}(3) for $P=1,4,\ldots,4^{i-1}$.
+\end{proof}
+
+\section{From a line to a chain of columns}\label{sec:columns}
+
+We isolate the small configuration needed below. We change some row names to
+avoid conflicts with the numerical functions. By \cite[\S\S2.2--2.3, equations
+(2)--(9)]{R}, when $j(4)<m$ there are points and rows with
+\begin{equation}\label{eq:small}
+\begin{gathered}
+ 1<a<\delta<b<c<u<\rho<j(4),\qquad J_{13}:0\mapsto1\mapsto4\mapsto a,\\
+ h_0=g_0\st g_0,\qquad z=h_0\st g_0,\qquad K=S\st g_0,\qquad \crit S=1,\\
+ g_0:0\mapsto1\mapsto a\mapsto b,\qquad S:1\mapsto a\mapsto u,\\
+ z:0\mapsto a\mapsto b,\qquad z(1)=\delta,\qquad z(\delta)<\min(u,g_0(\delta)),\\
+ K:0\mapsto a\mapsto u,\qquad K(1)=b,\qquad K(c)=\rho,\\
+ H_1:0\mapsto a\mapsto c,\qquad H_1(1)=b,\qquad
+ K\equiv_\delta z,\qquad K\equiv_u g_0\circ g_0 .
+\end{gathered}
+\end{equation}
+Here $a=J_7(2)$, and $g_0,h_0,H_1$ denote $g,h,H$ of that reference. The
+hypothesis on the order used in the low calculations there follows from
+$m>j(4)\ge16$.
+
+\begin{proposition}\label{prop:long}
+Transport \eqref{eq:small} by $W_N$ and denote the resulting points and rows
+by primes. There is a line
+\begin{equation}\label{eq:long}
+  \LL(a';u',\rho';M),\qquad M=g(n)-n,\qquad
+                    \rho'<j(4N)\le q(k)-1 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+All listed point values through $\rho$ have images strictly below $j(4N)$. The
+inequality involving $g_0(\delta)$ survives even if its larger side saturates,
+since $W_N(z(\delta))<W_N(u)<m$. Congruences transport with their cutoffs.
+
+Start with Lemma~\ref{lem:scale} at $P=N$. Apply Lemma~\ref{lem:four}(1) with
+$K_N$, giving a line ending at $j(2N)$ of length $f(d_r)$. Now $W_N\st J_{13}$
+takes $0$ to $1$ to $W_N(4)=j(2N)$ to $a'$. A second application gives
+$\LL(0;1,a';n)$. Its $H_1'$-image is $\LL(a';b',c';n)$. Apply
+Lemma~\ref{lem:four}(2) with $g_0'$ and this image. The result runs from $1$
+to $c'$ and has length $g(n)$. Delete the first $n$ steps, ending at $a'$,
+then transport by $K'$. The final bound follows from \eqref{eq:orbit}.
+\end{proof}
+
+\begin{definition}\label{def:edge}
+A column of height $d$ is $X_0<\cdots<X_d<m$. Write $X\to Y$ if $X_d<Y_0$ and
+for every $1\le i\le d$ there is a row $P_i$ with
+\begin{equation}\label{eq:edge}
+ \crit P_i\ge X_0,\qquad P_i(X_j)=Y_j\ (j<i),\qquad
+                      P_i(Y_{i-1})\le Y_i .
+\end{equation}
+\end{definition}
+
+The last inequality controls a different argument at each position. The
+following proof spells out how it is retained. For this proof only drop primes
+from the transported configuration, including $a,u,\rho$.
+
+\begin{lemma}\label{lem:insert}
+The line \eqref{eq:long} gives an edge of height $D_*=\lfloor(M+1)/2\rfloor$
+with last point at most $\rho$.
+\end{lemma}
+\begin{proof}
+We use the insertion of \cite[\S4]{R}. First let $R$ be any one of the new
+line rows, of critical point $a$ and with $R:a\mapsto x\mapsto y$, where $u\le
+x<y\le\rho$. Set
+\[
+       T=R\st S,\qquad G=R\st g_0,\qquad A=G\st g_0.
+\]
+Then $\crit T=1$, $T(1)=G(1)=x$, $T(x)=R(u)\le y$ and $G(x)=R(b)<y$. From
+$G\equiv_a g_0$ we obtain
+\[
+ G\st G\equiv_{G(a)} A,\qquad A\st G\equiv_{A(a)} A\st g_0 .
+\]
+Since $A(1)=x$ and $A(x)=G(a)$, we have
+\[
+  (A\st g_0)(1)<(A\st g_0)(x)=A(a)<A(x)=G(a)<m .
+\]
+Reading the two congruences gives $R(\delta)=((G\st G)\st G)(1)=(A\st
+g_0)(1)<G(a)$. Also
+\[
+ G\circ G\equiv_{R(u)}R\st K=T\st G\equiv_{T(a)}T\st g_0 .
+\]
+At $a$ the last output is strictly below $(T\st g_0)(x)=T(a)<T(x)=R(u)$.
+Reading at $a$ and $1$ now gives
+\[
+ R(z(\delta))<G(R(\delta))\le G(G(a))<T(a),\qquad
+                 (T\st g_0)(1)=R(b).
+\]
+Strictness on the left uses $R(z(\delta))<R(u)\le y$. Since
+$\delta<z(\delta)$, transporting $K\equiv_\delta z$ also gives
+\begin{equation}\label{eq:insert}
+              T\st g_0\equiv_{R(\delta)}R\st z .
+\end{equation}
+
+At stage $l$ keep two lists
+\[
+ 0=U_0<1=U_1<\cdots<U_l<V_0<\cdots<V_{l+1}\le x
+\]
+and rows $K_i$ for $1\le i\le l$, congruent to each other at a common cutoff
+above $V_1$, satisfying
+\begin{align*}
+ K_i(U_j)&=V_j\quad(0\le j\le i),&
+ K_i(V_0)&=V_{i+1},&
+ K_i(V_i)&<V_{i+2}\quad(i<l).
+\end{align*}
+In addition keep $D,\omega$ with
+\begin{equation}\label{eq:low}
+\begin{gathered}
+ D(0)=V_0,\quad D(1)=\omega,\quad D(V_0)=V_1,\quad V_0<\omega<V_1,\\
+             K_i\equiv_\omega D,\qquad D(\omega)<V_2 .
+\end{gathered}
+\end{equation}
+Initially use $l=1$, $U=(0,1)$, $V=(a,b,u)$, $K_1=K$, $D=z$, $\omega=\delta$.
+
+Put $v=(T\st D)(1)$ and replace the data by
+\begin{align*}
+ U'&=(0,1,T(U_1),\ldots,T(U_l)),\\
+ V'&=(T(V_0),v,T(V_1),\ldots,T(V_{l+1})),\\
+ K'_1&=T\st D,\qquad K'_{i+1}=T\st K_i .
+\end{align*}
+Since $T(0)=0$ and $T(1)>1$, we have $T(V_0)<v<T(\omega)<T(V_1)$. All rows
+agree at cutoff $T(\omega)$ and so send $1$ to $v$. The other alignments
+follow from \eqref{eq:act}. For the new inequality use
+\[
+ (T\st D)(v)<(T\st D)(T(\omega))=T(D(\omega))<T(V_2)=V'_3 .
+\]
+The old inequalities transport and the final value is at most $T(x)\le y$.
+
+It remains to reconstruct \eqref{eq:low}. Denote the new lists by $U,V$. We
+maintain the additional representation
+\[
+ K_1=A_0\st z,\qquad A_0=P\circ T\circ R_*,
+\]
+where $P$ is a composition of rows of critical point greater than 1 and $R_*$
+is the preceding line row or the identity. At the first insertion take both
+$P$ and $R_*$ to be identities. Write
+\begin{align*}
+ Y&=A_0\st g_0,& Z&=P\st(R\st z),& W&=A_0\st h_0,\\
+ t&=P(R(a))=A_0(1),& \zeta&=P(R(\delta)).
+\end{align*}
+As $R_*\st g_0\equiv_a g_0$, equation \eqref{eq:insert} gives $Y\equiv_\zeta
+Z$. To read $Y(1)$ use the stronger intermediate cutoff $P(T(a))$. Indeed
+$b=z(a)<z(\delta)$ gives
+\[
+ P(R(b))<P(R(z(\delta)))<P(T(a))\le A_0(a)=V_0<m.
+\]
+Consequently $Y(1)=P(R(b))$. We have
+\[
+ Y(0)=Z(0)=t,\quad Z(1)=\zeta,\quad Z(t)=Y(1),\quad
+ t<\zeta<Y(1),\quad Y(t)=V_0,\quad Z(\zeta)<V_0 .
+\]
+Now $\crit W=t$, $W(t)=V_0$, and $K_1=W\st Y$. Since $W$ fixes $1$,
+$W(Y(1))=V_1$. Also $W(V_0)=K_1(V_0)=V_2$. Set $D=W\st Z$ and
+$\omega=W(\zeta)$. Then $V_0<\omega<V_1$, $K_1\equiv_\omega D$ and
+$D(\omega)=W(Z(\zeta))<V_2$. The three required point equations follow from
+\eqref{eq:act}. The common cutoff above $V_1$ gives the congruence for all
+$K_i$.
+
+For the next row $T'$ the new first row will be
+\[
+ T'\st D=\big((T'\st W)\circ(T'\st P)\circ T'\circ R\big)\st z.
+\]
+Both leading factors are compositions of rows of critical point greater than
+1, by \eqref{eq:act} and $t>1$. This proves the representation inductively.
+
+After $M$ insertions $l=M+1$. Select the even indices from $0$ through
+$2\lfloor l/2\rfloor$ in both lists. Use $K_1$ at position 1 and $K_{2i-2}$ at
+position $i\ge2$. The inequality in \eqref{eq:edge} follows respectively from
+$K_1(V_0)=V_2$ and $K_{2i-2}(V_{2i-2})<V_{2i}$. The top is at most $\rho$.
+\end{proof}
+
+Restore primes and project to $A_{\rho'+1}$. The edge survives, since all
+required outputs are at most $\rho'$. In this table an edge truncates to any
+smaller height and transports under any row keeping its last point below the
+cap. Edges are transitive. For $U\to V\to W$ with witnesses $P,R$ at index
+$i$, use $R\st P$. The row $R$ fixes $U$, and
+\[
+ (R\st P)(W_{i-1})=R(P(V_{i-1}))\le R(V_i)<R(W_{i-1})\le W_i.
+\]
+Given a height $d$ edge, truncate the edge by one and transport the truncation
+by $P_d$. The new edge begins at the truncated second column and ends at most
+at the former top. Repeating on the last edge and truncating earlier columns
+gives
+\begin{equation}\label{eq:chain}
+ B\to T^0\to\cdots\to T^w
+ \qquad(H\ge1,\ H+w\le D_*)
+\end{equation}
+at height $H$. We will keep $B$ fixed when replacing chains.
+
+\section{Successive witnesses}\label{sec:logic}
+
+\subsection{Proof size and the interpretation}
+We give the precise part of the interpretation of \cite{R} used here. Count at
+least one symbol for each inference and each explicit syntax node, including
+terms, cut formulas, induction and comprehension matrices and extra premises.
+Identical subderivations can be shared. The primitive logical operations are
+$\neg,\wedge,\exists$. Use their expansions for the other connectives.
+Numerical terms allow zero, successor, addition, multiplication, truncated
+subtraction, exponentiation, division and remainder. The length convention is
+the one in \cite[\S1.2]{R}, including the treatment of implicit sorts. For
+counting proofs by binary length below, use a fixed decidably parsable
+injective serialization whose bit length dominates this charge. Include the
+finite derivations of the arithmetic side conditions (\texttt{Eqn} and
+\texttt{Conflict} in the source calculus).
+
+Fix the base column $B$ as in \eqref{eq:chain}. A column $T$ is usable if
+$B\to T$. Let $s(a)$ be the smallest last coordinate attainable in $a$ edges
+of height $H-1$ from the truncation of $B$, with value $\rho'+1$ if there is
+no such chain. A number $a$ is available at $T$ if $s(a)<T_0$. Truncating
+paths shows that availability is downward closed. In particular
+\begin{equation}\label{eq:support}
+              a\le s(a)<T_0\le\rho' .
+\end{equation}
+Every $a\le i$ is available at $T^i$ in \eqref{eq:chain}, by truncating the
+part through the preceding column, starting at $B$.
+
+For a finite list $\Gamma$ of requirements with numerical parameters, write
+$\Gamma\Downarrow_b$ if there is no chain of $b$ edges of usable columns at
+whose first column the parameters are available and the requirements hold. Say
+that $\Gamma$ is realizable for $b$ steps otherwise. We use the evidence
+$V(A)$ of \cite[(18)--(19)]{R}, writing $\bar A$ for the dual in negation
+normal form. In particular
+\[
+ V(\exists x\,A)=\KK[x;V(A)],\qquad V(\forall x\,A)=[x;\KK V(A)] .
+\]
+Here a command $[x;\Delta]$ rejects the joint requirements $\Delta$ for each
+eligible new $x$ at the tested actions, and $\KK U=[U]$ is the corresponding
+unbound rejection. In particular by the identity action a command and all its
+premises are incompatible at the same column. Only numerical bindings are
+needed outside the interpretation of the proofs themselves.
+
+We use the following costs. The constants leave space for both instantiation
+and the final arithmetic check.
+\begin{equation}\label{eq:cost}
+\begin{aligned}
+ D&=1000(L+1),& C&=4^{D+1},& H&=10^6(L+1),\\
+ P&=1000(L+1)^2(C+2),&&&
+ W&=10^{10}(L+1)^5(C+2).
+\end{aligned}
+\end{equation}
+For clarity we list the inputs from \cite[\S\S5--9]{R}.
+\begin{enumerate}
+\item Requirements persist along an edge. Arbitrary predicates of the current
+numerical parameters with their ordinary truth values are allowed as rank zero
+requirements. In particular we can fix a variable to an external numerical
+value. This adds no term to the source proof.
+\item If $\Gamma,\Delta(x)\Downarrow_b$ with $x$ fresh for $\Gamma$, then on
+any chain of $b+1$ edges starting with $\Gamma$ the command $[x;\Delta(x)]$
+holds at the end. This is \cite[(20)]{R}, with empty validity condition for
+numbers. The unbound form gives $\KK U$ from closure with $U$. Cut on a
+formula costs $C+1$ beyond the larger of the two closure costs, by
+\cite[(21)]{R}.
+\item If $A$ is bounded of size at most $L$ and false at the fixed numerical
+parameters, $V(A)$ with these parameters closes in at most $P$ steps. The same
+holds for the opposite sign when $A$ is true. This is \cite[(30)]{R}. It
+includes naming a bounded witness even if the bound term has a very large
+value.
+\item For a proved sentence $F$ of the allowed length, $V(\bar F)$ closes in
+at most $W-P-C-10$ steps. This is the proof simulation of \cite[\S9]{R} before
+its final cut. To see that the outer shape of $F$ is immaterial here, the
+simulation starts at a tableau closing $\neg F$, translates extensional
+membership, and charges for the rules on each branch. The bound before the
+final cut is at most
+\[
+ L\cdot10^4(L+1)\cdot50(L+1)(C+2)+L(P+L+C+1).
+\]
+The second term allows for discharging the true universal premises. The
+subsequent extraction in that reference uses the existential shape of its
+target.
+\end{enumerate}
+In these statements the extensional translation has maximum sort $I\le4(L+1)$
+after renumbering. Formula ranks are at most $5I+4D+2$, and the auxiliary
+coordinates of \cite[\S9]{R} fit within $H$. A list of extra requirements
+needs their maximum rank. In particular the number of previously retained
+formulas does not enter the height bound. In the projected table the arguments
+of \cite[\S\S5--9]{R} use only the edge conditions, the cap and $B$. No
+identification of $\rho'$ with a particular row expression in that table is
+needed.
+
+\subsection{Changing realizations}
+\begin{lemma}\label{lem:moves}
+The following changes are possible starting with requirements realizable for
+$b$ steps. In each change all old requirements may be kept.
+\begin{enumerate}
+\item For $b\ge2W$ one can adjoin $V(F)$ for any sentence on the list,
+retaining $b-W$ steps.
+\item For $b\ge1$ and $V(\exists x\,A(x))$ among the requirements one can
+choose a numerical value $a$ and adjoin $V(A(w))$ and $w=a$, for a fresh
+numerical variable $w$, retaining $b-1$ steps.
+\item For $b\ge1$ and $V(\forall x\,A(x))$ among the requirements one can
+adjoin $V(A(w))$ at any available, fixed numerical parameter $w$, retaining
+$b-1$ steps.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If the positive extension in the first assertion closes in $b-W$ steps, so
+does the negative extension by the fourth cost above. Cut gives closure in at
+most $b-W+C+1\le b$ steps, a contradiction.
+
+For the second assertion, if the extension with fresh $w$ before fixing its
+value closes in $b-1$ steps, abstraction gives $[w;V(A(w))]$ at the last
+column. This contradicts the persisting existential evidence. Take a
+realization of the extension and fix $w$ to its value there. For the last
+assertion put the given parameter and its value among the requirements at the
+start, which is possible by availability. Closure after adding its instance
+would give $\KK V(A(w))$ at the end by unbound abstraction. The persisting
+universal evidence rejects this at the identity. These arguments preserve the
+values of parameters fixed by rank zero requirements, even if the realizing
+chain changes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:game}]
+We check first that the chain may be long enough. Since $n\ge8$ and $h=2^n-6$,
+we have $n\le h$. The inequality $f(a)\ge2^a$ gives
+\[
+ M\ge t_{h+6}-n,\qquad D_*>t_{h+2}.
+\]
+For $L=t_h\ge t_{250}$ the elementary cost estimate is
+\begin{equation}\label{eq:slack}
+ H+X+2WX+2W+P+2L+10<2^{3L^2}<t_{h+2}.
+\end{equation}
+Indeed $\log_2 W<3000(L+1)$ and $3L^2<2^L$. For later use, $h\ge\max(250,k)$.
+When $r=0$ this follows from $k\le16$. Otherwise $d_r\ge N$ and $n\ge N+7$, so
+$2^n-6\ge16N$.
+
+Begin at $T^X$ in \eqref{eq:chain} with at least $2WX+2W+P+2L$ edges left. By
+\eqref{eq:support} even the initial bound is strictly below $\rho'$. Fix a
+fresh numerical parameter to $X$ at $T^X$ and keep that equality throughout.
+Maintain the requirements that fix all previous inputs and replies, together
+with the universal evidence left by each request. The current maximum is
+available in a realizing chain, initially by construction and subsequently by
+retaining its numerical value. Thus every allowed next input can be fixed at
+the start of such a chain.
+
+Adjoin the proof conclusion by Lemma~\ref{lem:moves}(1), take all input
+instances by (3) and all replies by (2). Retain the remaining evidence for
+$\forall\vec z\,R$. At most $W+2L\le2W$ edges have been used. All new replies
+are below $\rho'<q(k)-1$ by \eqref{eq:support}. The invariant holds for the
+new maximum. This prescription depends only on the history. For definiteness
+choose the lexicographically first tuple of replies admitting the required
+realization.
+
+After the last move fix any earlier request and any tuple of test values at
+most the final maximum. They can be fixed in the final realization by downward
+closure. Use at most $L$ more steps to instantiate the test block. Falsity of
+the resulting bounded formula would give closure in $P$ steps, contrary to the
+remaining length. This argument is separate for each test. It never spends a
+step for every value below an endpoint.
+\end{proof}
+
+\begin{corollary}\label{cor:lower}
+For $k\ge5$ a $\T$-proof that $q(k)$ exists, expressed as the existence of a
+table order satisfying the bounded period test, has length greater than
+$L(k)$.
+\end{corollary}
+\begin{proof}
+The standard full finite-type hierarchy satisfies $\T$, so a proof supplies
+existence. The game with empty input and test blocks would then give a
+qualifying order strictly below $q(k)-1$. For the bounded test one may code
+$A_m$ in base $d=2^m$ below $d^{d^2}$, check its defining equations, and check
+the first row at column $2^{k-1}$ for a nonzero value.
+\end{proof}
+
+\subsection{Universal premises of unknown truth}
+
+It is useful to have a recursively recognizable set of requests. Allow a
+tableau of length at most $L$ in pure $Z_\omega$ with a displayed list of all
+its additional closed premises
+\[
+                 P_j=\forall\vec w\,B_j(\vec w)\quad(j<l)
+\]
+where $B_j$ is bounded. Charge for the premises as before, but make no test of
+their truth. Call this a conditional proof. A reply may either answer the
+original request or give $j<l$ and a tuple $\vec w$ with $\neg B_j(\vec w)$.
+In the latter case the numerical entries must also be below $q(k)-1$ and enter
+the new maximum. The index $j$ itself is at most $L$. There are no further
+tests on a correct counterexample.
+
+\begin{proposition}\label{prop:premises}
+Theorem~\ref{thm:game} holds for conditional proofs with this rule. The
+resulting game on all conditional proofs of at most $L$ bits is computable
+from the specified threshold.
+\end{proposition}
+\begin{proof}
+At the start of a request decide the signs of the premises successively,
+keeping those already selected. From realizability for $b$ steps at least one
+sign of $P_j$ can be adjoined for $b-C-1$ steps. Otherwise cut would give
+closure within $b$. If the negative sign is chosen, take witnesses by
+Lemma~\ref{lem:moves}(2), fixing their values. The resulting bounded negative
+evidence must be correct by the cost $P$ for false evidence. Return this
+tuple.
+
+If all signs are positive, the negative conclusion closes in their presence by
+the source proof simulation. The premises already occur as evidence wherever
+used, so there is no charge for proving them true. Apply the cut argument of
+Lemma~\ref{lem:moves}(1) and continue as before. In this application it is
+enough to have $b'\ge2W$ steps \emph{after} selecting the signs. This holds
+even at the start of the last round by the reserve in \eqref{eq:slack}. The
+total loss in one round is at most
+\[
+                    L(C+1)+W+2L<2W .
+\]
+Thus all terminal checks still fit. All legal requests can be enumerated from
+their bit strings. Every play has bounded length, and the final tests,
+including the tests of counterexamples, are decidable. Backward induction
+computes a strategy.
+\end{proof}
+
+\subsection{A common interval}
+For each conditional proof $\pi$ of $\forall u\,\exists v\,A(u,v)$ with $A$
+bounded, let $c_\pi(i)$ be the least $a$ such that either $A(i,v)$ for some
+$v\le a$, or some additional premise has a counterexample with all entries at
+most $a$. Search for this minimum is computable. Indeed if there is no
+counterexample the proof is sound in the full hierarchy. Let $\mathcal P_L$ be
+the finite set of all such conditional proofs of at most $L$ bits and put
+\[
+ C_L(y)=\max\big(\{y+1\}\cup
+       \{c_\pi(i):i\le y,\ \pi\in\mathcal P_L\}\big).
+\]
+For genuine $\T$-proofs the first alternative in the definition of $c_\pi$ is
+the only one possible. In particular $C_L$ dominates the least witnesses for
+all such short proofs, even though the genuine proofs need not form a
+decidable family as $L$ varies.
+
+\begin{theorem}\label{thm:interval}
+Under the hypotheses on $k$ in Theorem~\ref{thm:game} there is an $M$ with
+\[
+                 X\le M<C_L^{\circ L}(M)<q(k)-1
+\]
+such that for every $\T$-proof of at most $L$ bits of
+$\forall u\,\exists v\,\forall z>v\ R(u,z)$ with $R$ bounded, we have
+\[
+ R(i,z)\qquad(0\le i\le L,\quad M<z\le C_L^{\circ L}(M)).
+\]
+One can compute such an $M$ from $k$ and $q(k)$.
+\end{theorem}
+\begin{proof}
+Play the game of Proposition~\ref{prop:premises}. Request each conditional
+proof of the indicated tail form, at each input up to $L$. There are fewer
+than $(L+1)2^{L+1}$ such requests. Let $M$ be the maximum reached. From any
+current maximum $y$ request a proof and input attaining $C_L(y)$, using the
+elementary successor theorem at $y$ if necessary. Its fixed tableau has symbol
+length less than $t_{250}$ and may be added separately. Every winning reply,
+including a counterexample, reaches at least the indicated minimum. Since
+$C_L$ is nondecreasing, after $L$ more rounds the maximum is at least
+$C_L^{\circ L}(M)$. The total number of requests is less than $X$. For each
+genuine proof in the first group a counterexample is impossible, so the
+terminal condition gives the assertion. The entire play can be computed
+without distinguishing the genuine proofs.
+\end{proof}
+
+The distinction between the interval and a final tail is essential. For a
+program $e$, the assertion that $e$ does not halt for the first time at step
+$z$ holds eventually, uniformly provably in elementary arithmetic by cases on
+whether a halting step exists. A computable bound on all last exceptional
+times would decide halting. If $\LT$ holds, $q$ is itself computable by finite
+search, so it cannot provide such a bound either.
+
+\section{Extracting a fixed trial length}\label{sec:trials}
+
+There is a second way to obtain a bound from a proof. It applies to
+\[
+ \THuge=\ZFC+\{\text{there is an $i$-huge cardinal}:i=1,2,\ldots\}.
+\]
+We use the separate axioms and the convention for hugeness of \cite[\S2]{H}.
+Write $\TEmb$ for $\mathsf{ZF}$ augmented, for each standard $i\ge0$, by the
+existence of an elementary embedding $V_\lambda\to V_\mu$ for limit ordinals
+$\omega<\lambda<\mu$, with the critical point and its first $i$ iterates below
+$\lambda$. Elementarity of the set embedding is expressed using set
+satisfaction. By \cite[Theorem 18.1]{H} the theories have the same arithmetic
+theorems. We will need this comparison only on standard proofs.
+
+\subsection{A numerical certificate for a proof}
+For a fixed bounded formula $\theta(x,\vec y)$ let $\bad_\ell(\theta)$ say
+that there is a trial in the sense of \cite[Definition 5.3]{H}, of length
+$\ell$ at some level $s$, admitting an $x$ for which
+\[
+                   \neg\exists\vec y<s\ \theta(x,\vec y).
+\]
+This is a first-order arithmetic sentence for each positive integer $\ell$.
+For clarity we specify the finite test. Use columns of height
+$H\ge\max(6,\ell)$ in $A_s$, a base $B$ consisting of the first $H+1$ points
+of the orbit of the critical point of a nonidentity row under that row, and
+available columns $T$ satisfying $B\to T$. In Hu's formulation an edge witness
+fixes every point below the first point of its source column. Let $\mathcal A$
+consist of rows fixing every point through $B_H$. At time $T_0$ a positive
+cell consists of
+\[
+              B_H<p_c<A^c_0<\cdots<A^c_5<T_0 .
+\]
+It is eligible if some $Q\in\mathcal A$ fixes all points below $A^c_0$, takes
+$A^c_i$ to $T_i$ for $i\le5$, and satisfies $Q(T_5)\le T_6$. Require a chain
+$T^0\to\cdots\to T^\ell$, two eligible cells $c,d$ at $T^0$ with $A^c_5<p_d$,
+and a row $P\in\mathcal A$ fixing everything below $p_c$ such that $Pc=d$ and
+$PT^i=T^{i+1}$ for $i<\ell$. Admission means $e(x)<T^0_0$, where $e$ is the
+support computed from $B$ at height $H-1$ as in \S\ref{sec:logic}, allowing
+all rows. The test at a given $s$ is finite, including the search over $x<s$.
+
+Hu's finite witnesses theorem proves in $\PA$ the existence of a sufficient
+length from the given proof. For an algorithm searching for a proof about a
+specified integer, there is a further quantifier issue. In general
+$\PA\vdash\exists l\,A(l)$ does not give a standard $l$ with $\PA\vdash A(\bar
+l)$. We give the additional argument.
+
+\begin{theorem}\label{thm:certificate}
+If $\THuge$ proves $\forall x\,\exists\vec y\,\theta(x,\vec y)$, there is a
+standard $\ell\ge1$ such that
+\begin{equation}\label{eq:certificate}
+                    \PA\vdash\neg\bad_{\ell}(\theta).
+\end{equation}
+One can find such an $\ell$ and a proof by simultaneous search. This step uses
+no Laver threshold.
+\end{theorem}
+\begin{proof}
+Pass to a standard $\TEmb$ proof. If \eqref{eq:certificate} fails for every
+standard $\ell$, the theories $\PA+\bad_\ell(\theta)$ are separately
+consistent. Truncation to any smaller positive length preserves the offending
+input. Thus compactness gives a single model $\mathfrak M$ of $\PA$ in which
+failing trials exist at every standard positive length.
+
+We explain the change of interpretation in \cite[\S\S6--9]{H} needed here.
+Work externally with standard syntax, standard finite lists of names, and
+standard lengths in the definition of openness. All finite tests, slot
+operations, and realizations at a specified length are computed in $\mathfrak
+M$. The levels and the numbers assigned to names may be nonstandard. We use
+the finite lemmas on qualification, compression, and records in
+\cite[\S\S5--7]{H}. For any fixed standard formula their rank and edge costs
+are standard integers. These lemmas are proved in $\PA$ before assuming the
+existence of failing trials of every length.
+
+More precisely, take the conditions of \cite[\S8.1]{H}. They require tests on
+qualified names, pairings using the first edge of the synchronized chain, and
+named records built on earlier edges. Reserve a bottom name for the offending
+input. Call a condition open if for each positive standard $a$ there is in
+$\mathfrak M$ a realization of length $a$ on a failing trial, with the
+required height. The initial condition is open by taking sufficiently long
+trials and truncating. Advancing the first column or acting simultaneously on
+a realization preserves the requirements whenever the indicated images are
+defined. In particular the level and the offending number in that realization
+are unchanged by these operations.
+
+We check the extension argument since a bound on a discarded prefix is crucial
+here.
+\begin{enumerate}
+\item For a command on old names, try adjoining fresh qualified witnesses to
+its failure. If this is not open, the failure of openness occurs at some
+\emph{standard} length $a$. In a sufficiently long realization the command
+must hold at column $a+1$. Otherwise the compression lemma applied to the
+first $a$ edges realizes that witness extension at length $a$. Discarding the
+first $a+1$ edges leaves arbitrary standard length for the extension by the
+command.
+\item A new paired name is obtained by taking the image under the
+synchronizing row and discarding one edge. The pairing equation then holds at
+the new first edge by slot composition.
+\item A record request with its named parameters and required cell comparisons
+present uses the old first edge as the retained earlier edge. The
+qualification bound of \cite[\S7]{H} for its fixed formula discards a standard
+number of edges. Arbitrary standard length remains.
+\end{enumerate}
+Schedule the countably many requests fairly, repeating the inspection of any
+request until its prerequisites are met. The choices are made externally.
+Every finite group of selected requirements has a common realization in
+$\mathfrak M$ at every standard length. A selected command is equivalent to
+the absence of a named tuple realizing its premises. One direction uses the
+identity in a common realization, the other the first extension above.
+
+For precision, the rest of the interpretation uses the following consequences
+of \cite[\S\S8.2--9]{H}. The decision equivalence gives the truth equations by
+external induction on each standard formula. Pairings give the elementary
+shift, and the record requests give the exact rows for definable classes and
+relations. Induction in the bottom arithmetic requires care. A counterexample
+at a named $v$ would select the base, rejection at $v$, and the command
+excluding a failure of the induction step. Realize these three tests together
+with adequate standard height. If $v$ has value $a$ in this realization, the
+short-edge lemma of \cite[\S5]{H} supplies $a$ short edges below its first
+column's top. The finite descent of \cite[\S8.3]{H} from rejection at $a$ to
+rejection at zero takes place \emph{inside} $\mathfrak M$ by arithmetic
+induction for this fixed test. It works for nonstandard $a$. It does not ask
+for openness at length $a$. Hence bottom induction holds. The bounded truth
+predicate for $\theta$ agrees with this arithmetic by induction on its syntax.
+For a bounded existential, a witness below a named term value is present in a
+common realization, so a command excluding all such witnesses would fail
+there.
+
+Apply now the segment and extensional quotient argument of \cite[\S9]{H} to
+this external structure. It uses the truth equations, elementary shift,
+definable rows and bottom induction just obtained. Separation and replacement
+are needed for each standard formula. For each standard $i$ the verification
+of the $i$th embedding axiom uses finitely many successive segments. In that
+verification the transfer of the single formula for satisfaction of set
+structures covers the internal codes and assignments of the segment, including
+its nonstandard ones. Restricting the outside syntax to standard formulas
+therefore does not weaken the embedding axiom to a scheme of individual
+preservation statements. We get a model $N_0$ of $\TEmb$ whose natural numbers
+are exactly the bottom labels modulo equality, with the indicated arithmetic.
+
+Apply the given standard proof in $N_0$ to the reserved input. Choose bottom
+names for its finitely many witnesses. Their positive bounded test and the
+naming requirements have a common realization in $\mathfrak M$. There every
+witness is strictly below the level $s$, and the reserved name denotes that
+trial's offending $x$. This contradicts failure in that very realization. The
+contradiction proves \eqref{eq:certificate}. Enumerating pairs of numerals and
+$\PA$ proofs in order of total code length now terminates.
+\end{proof}
+
+\subsection{The size of the common range}
+We keep the length obtained in Theorem~\ref{thm:certificate}. The following
+calculation makes explicit which preliminary values of $q$ are used. Set
+\begin{equation}\label{eq:hu}
+\begin{aligned}
+ H&=\max(6,\ell+1),& \delta&=1+H2^H,& a&=H+(\ell+2)\delta,\\
+ \lambda_0&=0,& \lambda_{i+1}&=q(\lambda_i+1)-1,& b&=\lambda_{a+\delta}.
+\end{aligned}
+\end{equation}
+Suppose the indicated values exist. Let $N_0$ be the first number $2^{2^j}$ at
+least $\max(16,b)$ and put $k_0=bN_0+2$. The symbols $H,a,b,N$ in this
+subsection are local.
+
+\begin{theorem}\label{thm:range}
+For $k\ge k_0$ with $q(k)$ defined, take $N$ largest of the form $2^{2^j}$
+with $bN\le k-2$ and put $i=\log_4 N$. Then every
+\[
+             x\le 2^{d_i}
+\]
+has witnesses $\vec y<q(k)-1$ for $\theta(x,\vec y)$. This range includes
+$x\le2^k$.
+\end{theorem}
+\begin{proof}
+We describe the change to \cite[Proposition 12.1]{H}. Work at $s=q(Nb+1)$, so
+$j(Nb)=s-1$. The fixed initial orbit in \eqref{eq:hu} exists there by
+projection. As in Lemma~\ref{lem:scale}, $s>j(Nb)\ge2^{Nb}>N^2$. Put $V=j\st
+J_{2^N-2}$ and $K=V\st j$. Since $b\le N$, square scaling and \eqref{eq:act}
+give
+\[
+ \alpha_0=0,\qquad \alpha_t=K^t(0)=j(N\lambda_{t-1})
+                     \quad(1\le t\le a+\delta+1).
+\]
+Powers of rows here are compositions. In particular $\alpha_1=1$,
+$\alpha_2=j(N)$, and $\alpha_{a+\delta+1}=s-1$.
+
+We use the synchronization part of that proposition unchanged. With
+$B=(\alpha_0,\ldots,\alpha_H)$ set $u_0=H+1$, $u_t=\sum_{v<t}u_v-1$ for $1\le
+t\le H$ and
+\[
+ R_t=K^t\st K,\qquad J=R_0^{u_0}\circ\cdots\circ R_H^{u_H}.
+\]
+The sum of the $u_t$ is $\delta$. Each $R_t$ fixes points below $\alpha_t$ and
+advances orbit points from index $t$ by one. Thus $(JB)_v$ has index
+$v+\sum_{t\le v}u_t$. The product through $R_{v-1}^{u_{v-1}}$ agrees with $J$
+before $v$ on $B$ and sends $(JB)_{v-1}$ to $(JB)_v$ by the recursion for
+$u_v$. These are the edge witnesses. The synchronized chain $C_j=J^j B$, $0\le
+j\le\ell+2$, ends at top $\alpha_a$. The first seven coordinates of $C_0,C_1$
+furnish the two prospective cells. Their eligibility equations and the initial
+intervals fixed by the witnesses are precisely those in the synchronization
+calculation of \cite[\S12]{H}.
+
+The change concerns the number of edges prepended to this chain. Set
+\[
+                  Y=K^a\circ(K\st K^{\delta-1}).
+\]
+The factor on the right fixes zero and sends $Kz$ to $K^\delta z$. Hence
+\[
+          Y0=\alpha_a,\qquad Y1=J\alpha_a,\qquad
+                         Y(j(N))=s-1 .
+\]
+Use Lemma~\ref{lem:scale} in $A_s$ with threshold index $Nb+1$. Its largest
+admissible power of four is at least $N$ since $b\ge4$. Transport the line
+$\LL(0;1,j(N);d_i)$ by $Y$. We get
+\[
+                     \LL(\alpha_a;J\alpha_a,s-1;d_i).
+\]
+Start a list of rows with $J$, which sends $B$ to $JB$ and $\alpha_a$ to the
+first point of this line. At each step append the image of the whole list
+under application by the line row. It fixes $B$ and $JB$ pointwise, as both
+tops are below $\alpha_a$. We have thus constructed $D=2^{d_i}$ rows $A_t$ and
+points
+\[
+ \alpha_a=w_0<\cdots<w_D=s-1,\qquad
+ A_tB=JB,\qquad A_tw_t=w_{t+1}.
+\]
+At step $t$ transport the full current chain by $A_t$ and prepend $B\to JB$.
+Carry the synchronized part, cells and witnesses along by \eqref{eq:act}. Each
+new top is $w_{t+1}<s$. As in the last part of \cite[\S12]{H}, the transported
+$C_0$ is now $D$ edges above the base, the two cells are above $B_H$, and the
+transported $C_2,\ldots,C_{\ell+2}$ form a trial. Truncation gives
+$e(D)\le(C_0)_{H-1}<(C_2)_0$, so all inputs through $D$ are admitted.
+
+Apply \eqref{eq:certificate} and $s=q(Nb+1)\le q(k-1)\le q(k)-1$. The next
+allowed scale is $N^2$, whence $k\le bN^2+2\le2N^3$. Finally $d_i>2(4^i)^3$
+for $i\ge2$. At $i=2$ use $d_1=8$ and $d_2\ge f(f(8))$. The induction step
+follows from $g(d)\ge d2^d$. This proves the last assertion.
+\end{proof}
+
+Under $\LT$ the preprocessing in \eqref{eq:hu} terminates. For the eventual
+assertion alone there is also a shorter argument. Apply Hu's Theorem 18.2 to a
+program that collects the answers for all $x\le2^k$ on input $k$. The point of
+Theorems~\ref{thm:certificate} and \ref{thm:range} is to give a search for a
+sufficient standard trial length, followed by specified preliminary threshold
+calls and a single threshold for a whole range of inputs.
+
+\subsection{One table of replies}
+There is a useful way to avoid coding a tree of strategies. It also gives a
+comparison between the two witness arguments.
+
+\begin{proposition}\label{prop:replies}
+Fix a finite list of \eqref{eq:target} provable in $\THuge$, and a positive
+integer function $D(x)$ provably computable there. Under $\LT$, for every
+sufficiently large $k$ and every $x\le2^k$, the game with initial bound $x$
+and $D(x)$ rounds admits one table of replies with code $C<q(k)-1$. The same
+request always gets the same answer. All its commitments hold simultaneously
+for all tests through $C$. One may replace this test bound by $F(C)$ for any
+fixed $\THuge$-provably computable $F\ge\mathrm{id}$, and require
+$F(C)<q(k)-1$.
+\end{proposition}
+\begin{proof}
+Reason in $\THuge$. For each formula and input choose the least code of a
+globally correct reply, using the full last universal block in the definition.
+Set $b_0=x$. Given $b_i$, let $b_{i+1}$ be one plus the maximum of $b_i$ and
+every entry of these replies for all inputs bounded by $b_i$. This is a finite
+recursion of length $D(x)$ by separation and replacement. Code all the bounds
+and the single table through input bound $b_{D(x)-1}$ in $C$ so that $C$
+dominates all entries. Global correctness gives all required tests through
+$F(C)$.
+
+Now forget the leastness and global correctness requirements. Check the
+bounds, table coverage, the inequalities ensuring that each next bound
+suffices, and all tests up to $F(C)$. Include computation records for $D,F$
+and, if desired, for the entire finite checker in a further witness. The test
+cutoff depends on the core code $C$ alone. Thus we have a bounded-matrix
+universal-existential theorem. Apply Theorems~\ref{thm:certificate} and
+\ref{thm:range} to this theorem with the explicit output $F(C)$ included.
+Induction on the round number shows that the $i$th bound covers all inputs at
+the start of round $i+1$.
+\end{proof}
+
+The same construction works for all $\ZFC$-proofs through $x$ bits of formulas
+of the indicated form, with the list varying with $x$. In $\THuge$ take an
+inaccessible $\kappa$. The set $V_\kappa$ satisfies $\ZFC$ with the correct
+arithmetic. Its satisfaction relation verifies every proof on the finite list
+and supplies the truth used in the definition of the replies. Use a universal
+finite checker with a separate computation record for the variable bounded
+formulas. This avoids a uniform bounded truth definition for formulas of
+arbitrary depth.
+
+\section{Two quantitative applications}\label{sec:quant}
+
+\subsection{Monochromatic sums and products}
+Write $[M]=\{1,\ldots,M\}$. Given $r,d,b,D\ge1$ and $R\ge2$, let
+$S(r,d,b,D,R)$ be the least $M$ such that for every coloring of $[M]$ with $r$
+colors there are positive multiples $a_1,\ldots,a_d$ of $b$ satisfying
+\begin{equation}\label{eq:separate}
+ a_1>R,\qquad
+ a_i>R\left(\sum_{j<i}a_j+\prod_{j<i}a_j\right)^D\quad(2\le i\le d),
+\end{equation}
+with all nonempty subset sums and products in $[M]$ and of one color. Require
+the two maps on nonempty subsets to be injective separately, and their images
+to intersect exactly in the singleton values.
+
+For completeness, existence in $\ZFC$ follows directly from \cite[Theorem
+1.1]{S}. Refine a coloring of the positive integers by residues modulo $b$ and
+ask for $\max(d,2)$ terms with \eqref{eq:separate}. The common residue of two
+terms and their sum equals its double, hence is zero. Take the first $d$
+terms. A value with largest index $i$ exceeds every value using smaller
+indices. For two equal sums cancel common terms, and for two equal products
+cancel common factors. In either case a nonempty remainder on just one side is
+impossible, and two nonempty disjoint remainders have different largest
+indices. For a sum and a product of the same largest index $i$, the sum is
+less than $2a_i$, whereas a nonsingleton product is at least $2a_i$. Equality
+forces both to be that singleton. Finally the bad colorings of initial
+intervals form a finitely branching tree under restriction. An infinite branch
+contradicts what we just proved.
+
+Let $\Phi$ be the resulting uniform arithmetic assertion with the five
+parameters universally quantified and the witness $M$. Inside the scope of
+$\exists M$ take the disjunction of the failure of the displayed parameter
+restrictions and the assertion that $M\ge1$ works. This puts all five
+universal quantifiers before $\exists M$. A bounded checker can use a string
+in base $r+1$ of length $M$ for a coloring, a string in base $M+1$ of length
+$d$ for the tuple and $d$ bits for a subset. Running sums and products are at
+most $dM$ and $M^d$. The same bounds allow copies of the computation for two
+subsets to be compared. This fixes a bounded presentation up to elementary
+changes of coding provably correct in $\PA$.
+
+\begin{corollary}\label{cor:hindman}
+Assume the uniform $\PA$ theorem of \cite[Theorem 1]{G}. One can compute an
+integer $k_S$ without any calls to $q$, such that whenever $k\ge k_S$ and
+$q(k)$ exists,
+\[
+ S(r,d,b,D,R)<q(k)-1
+ \quad\text{for every admissible tuple bounded by } X(k).
+\]
+Moreover one may request such witnesses successively for $X(k)$ rounds with
+later parameters as large as earlier replies.
+\end{corollary}
+\begin{proof}
+Rename the parameters $m,q,N$ in \cite[Theorem 1]{G} as $d,b,M$. Its interval
+assertion includes both injectivity statements and the exact intersection. On
+inadmissible inputs use the dummy witness zero. These changes and the bounded
+coding above are elementary in $\PA$. Search the pure $Z_\omega$ tableaux in
+order of code length for a proof of $\Phi$. The arithmetic rules and induction
+interpret $\PA$, so the search terminates under the stated hypothesis. For the
+length $a$ of the proof found take $k_S$ least with $k_S\ge5$ and $L(k_S)\ge
+a$. Theorem~\ref{thm:game} applies for every subsequent $k$.
+\end{proof}
+
+This procedure gives a precise remaining question at the first threshold. A
+tableau of length at most $t_{250}$ for $\Phi$ would imply, in particular,
+\[
+                     S(32,32,32,32,32)<q(5)-1
+\]
+whenever $q(5)$ exists. We have not bounded the length of that translation.
+The manuscript proof of provability in $\PA$ does not supply the required
+symbol count.
+
+\begin{corollary}\label{cor:period}
+For all sufficiently large orders $m$, every $p_m$-coloring of $[m]$ has a
+sequence of $p_m$ multiples of $p_m$ satisfying the conclusion above with
+$D=R=\max(2,p_m)$.
+\end{corollary}
+\begin{proof}
+If the periods are bounded they are eventually constant, and one finite Ramsey
+number suffices. Otherwise apply \cite[Theorem 18.2]{H} to the $\ZFC$ search
+for $S(2^k,2^k,2^k,2^k,2^k)$ for $k\ge1$. When $p_m=2^k$ the result is
+eventually smaller than $q(k)-1\le m$. Restrict the coloring to the shorter
+interval.
+\end{proof}
+
+This last conclusion uses neither the $\PA$ assertion nor a hypothesis of
+unbounded periods. The same proof allows replacing $p_m$ throughout the
+parameters by any fixed positive $\ZFC$-provably computable function of $p_m$,
+retaining the lower bound 2 on $R$.
+
+\subsection{Floors of real towers}
+For a numerical majorant given by iteration, one can account directly for the
+proof of totality. Write
+\[
+ G_1(x)=2^x,\qquad G_{i+1}(x)=G_i^{\circ x}(1)\quad(i\ge1).
+\]
+Thus $G_i(x)=2\uparrow^i x$ in Knuth's notation.
+
+\begin{lemma}\label{lem:arrows}
+For $k\ge5$ with $q(k)$ defined,
+\[
+                 G_{10}(a+3)<q(k)-1
+                 \qquad(0\le a\le G_{L+1}(L)).
+\]
+\end{lemma}
+\begin{proof}
+We detail the small proof needed for this comparison. Put
+$\pi(a,b)=2^a(2b+1)$, which exceeds both inputs. Define $D(i,x,v,z)$ by the
+following constructors, taking the least relation closed under them.
+\begin{align*}
+ &D(0,x,2^x,\pi(2^x,0)),\qquad
+ D(i+1,0,1,\pi(1,0)),\\
+ &D(i+1,x,u,w)\ \wedge\ D(i,u,v,r)
+     \ \Longrightarrow\quad
+          D(i+1,x+1,v,\pi(v,\pi(w,r))).
+\end{align*}
+Induction on $z$ gives $v<z$ and $v=G_{i+1}(x)$. In the recursive case
+evaluate the left premise first, then the right one, and use the iteration
+equation for $G_{i+2}$.
+
+Here is a bounded formula for the relation. Quantify a bit table of length
+\[
+                   (i+1)(x+z+1)(z+1)^2
+\]
+on indices $j\le i$, $a\le x+z$, $b,c\le z$. The index of the bit is
+$(((c(i+1)+j)(x+z+1)+a)(z+1)+b)$. Use division by the corresponding power of
+two and remainder modulo two. Require each bit to equal the disjunction of the
+two base tests and the recursive test. For the latter require $j,a>0$ and some
+$u,w,r<c$ with $u<w$, $c=\pi(b,\pi(w,r))$ and bits $(j,a-1,u,w)$ and
+$(j-1,u,b,r)$ set. Require the target bit to be set. The recursion is
+triangular in $c$. All needed indices fit since the only new second argument
+is $u<w<c$. Induction on $c$ proves agreement with the constructor definition,
+including when the bounding box is enlarged.
+
+Use the universal closures of the three constructor statements as true
+$\Pi^0_1$ premises. For $E(i,x)=\exists v\,\exists z\,D(i,x,v,z)$ put
+$A(i)=\forall x\, E(i,x)$. The first constructor gives $A(0)$. Assuming
+$A(i)$, prove $E(i+1,x)$ by induction on $x$. Its base is the second
+constructor. Given witnesses $u,w$ for its induction hypothesis, instantiate
+$A(i)$ at $u$ to obtain $v,r$ and use the third constructor. This proves
+$A(i+1)$, completing the outer induction.
+
+We give size details to make clear the margin in the charge. With variables as
+arguments, replace any constructor conclusion with terms by universal
+variables and antecedent equations for those terms. To use such a conclusion,
+name the values of the terms, instantiate at those names, and close the
+contrary equations by arithmetic. In a branch with $\neg E$, instantiate the
+two negated existentials with the two named outputs and close against the
+resulting positive $D$. For $\neg A$ first take its counterexample variable.
+The outer induction uses the base and step just given, and the inner induction
+uses one base and one step. In the inner step split the two existential pairs
+before instantiating the last constructor. This needs no decomposition of a
+$D$ in a collision.
+
+For a crude count, each bit test uses fewer than $100$ arithmetic nodes and
+each pairing term with variable arguments fewer than $20$. There are fewer
+than $20$ bit tests in the defining condition before expanding equivalences.
+Write the four universal index bounds, three existential bounds and the table
+bound using $\neg,\wedge,\exists$. There are fewer than $100$ logical
+operations along any path before expansion, each adding at most ten levels,
+and arithmetic terms have depth below $10^3$. The guarded constructors and
+induction formulas add fewer than $100$ further levels. In the induction steps
+write $i+1$ and $x+1$ as successors. Use variables for the predecessors and
+successors, with their successor equations in the guards, so the induction
+hypotheses match literally. The tableau just described uses two induction
+rules, three constructor instantiations with fewer than $20$ variables each,
+fewer than $100$ term namings and fewer than $100$ remaining quantifier or
+conjunction steps per branch. Even allowing $10^6$ levels for the branch and
+$10^6$ levels for each formula tree, branching at most four, the total charge
+is below $2^{10^8}<t_{250}$. This is a direct upper estimate with unshared
+trees.
+
+Request the proved sentence at $i=x=L$. It returns $v=G_{L+1}(L)$ and
+$z\ge2^v$, since the outside pair has first coordinate $v$. Now $a+3\le v+3\le
+z$. Request it again at $i=9$, $x=a+3$. The value returned gives the claimed
+inequality.
+\end{proof}
+
+Let $\tau_0=1$ and $\tau_{a+1}=(3/2)^{\tau_a}$. The explicit time estimate in
+\cite{A} for computing $\lfloor\tau_a\rfloor$ is $G_{10}(a+3)$ bit operations.
+Taking that estimate as input, Lemma~\ref{lem:arrows} bounds the time for the
+full floor, hence also its parity by reading the low bit, for every indicated
+height. The proof charged here is only for the numerical majorant. No estimate
+of the length of a formalization of the transcendence argument enters.
+
+\section{The optimal interval for excluded minors}\label{sec:graphs}
+
+Graphs are finite, simple and considered up to isomorphism. We include the
+empty graph. Write $G\preceq H$ for the minor relation and $|G|$ for the
+number of vertices. For a minor-closed class $\mathcal C$ write $\Ob(\mathcal
+C)$ for its minor-minimal nonmembers. These form an antichain. Conversely any
+antichain occurs this way, by excluding every graph containing one of its
+members as a minor.
+
+A membership algorithm for $\mathcal C$ does not give a uniform computable
+bound on the orders in $\Ob(\mathcal C)$. Given a machine $e$ with a possible
+first halting step $t\ge1$, accept $G$ if the machine has not halted by step
+$|G|$. This is minor closed. If $t$ exists its only obstruction is the
+edgeless graph on $t$ vertices. Otherwise there are no obstructions. A bound
+obtained from the algorithm would decide whether $e$ halts. We now ask for a
+uniform bound on the first interval free of obstructions.
+
+Fix a strictly increasing function $g:\N\to\N$ with $g(x)>x$ and an integer
+$t\ge1$. In this section $g$ is independent of the numerical function in the
+introduction. Put $a_i(k)=g^{\circ i}(k)$. Define $L_t(k)$ to be the greatest
+length of a sequence
+\[
+ (c_i,G_i)_{1\le i\le l},\qquad
+ c_i\in[t],\qquad |G_i|\le a_i(k),
+ \qquad i<j,\ c_i=c_j\ \Longrightarrow\ G_i\npreceq G_j .
+\]
+We suppress $g$ in the notation. Robertson and Seymour's theorem \cite{RS}
+rules out an infinite such sequence by restriction to a single recurring tag.
+The tree of finite sequences is finitely branching. Hence $L_t(k)$ is finite
+and computable from $g$ by searching for its first empty level.
+
+Write $M_t(k)$ for the maximum over $t$ minor-closed classes of the least
+$N\ge k$ for which all their obstruction sets miss the orders in $(N,g(N)]$.
+The upper bound below also proves that this maximum exists. Define $E_a$ to be
+the edgeless graph of order $a$ and $\Cone(G)$ to be $G$ with one new vertex
+adjacent to every old vertex.
+
+\begin{lemma}\label{lem:cone}
+If $\Cone(G)\preceq\Cone(H)$, then $G\preceq H$. When $|G|>0$, the same
+implication holds if isolated vertices are added to the host.
+\end{lemma}
+\begin{proof}
+Use disjoint connected branch sets for the source vertices. If the host apex
+is unused or lies in the branch set of the source apex, discard the latter
+set. Otherwise exchange the set containing the host apex with the set of the
+source apex. The new apex set is adjacent to every other set because it
+contains the host apex. The displaced ordinary vertex has every required
+adjacency because it receives the old apex set. Discard the new apex set. All
+remaining sets lie in $H$. When $G$ is nonempty every vertex of its cone has a
+neighbor, so no branch set can use an isolated host vertex.
+\end{proof}
+
+\begin{theorem}\label{thm:graph}
+For every such $g,t,k$,
+\begin{equation}\label{eq:sandwich}
+ M_t(k)\le g^{\circ L_t(k)}(k)
+           < g^{\circ L_t(k)}(k+1)\le M_t(k+1).
+\end{equation}
+In particular the uniform interval problem and the controlled bad sequence
+problem bound each other with a shift of one in the starting order.
+\end{theorem}
+\begin{proof}
+If all $l$ successive intervals $(a_{i-1}(k),a_i(k)]$ contain an obstruction
+of at least one of the classes, choose one such obstruction at each step and
+tag it by its class. They have strictly increasing orders. Within a class they
+are distinct and incomparable. Hence $l\le L_t(k)$. Among the first $L_t(k)+1$
+intervals one is empty, proving the first inequality. The middle inequality is
+strict by strict increase of $g$.
+
+For the last inequality take a longest sequence at $k$. Replace $G_i$ by
+\[
+ H_i=\Cone(G_i)\ \sqcup\ E_{a_i(k+1)-|G_i|-1}.
+\]
+The subscript is nonnegative since $a_i(k+1)\ge a_i(k)+1$. Within one tag the
+larger order prevents a later graph from being a minor of an earlier one. An
+earlier $G_i$ with a later occurrence of its tag cannot be empty. Its cone has
+no isolated vertices. If $H_i\preceq H_j$ for such $i<j$, Lemma~\ref{lem:cone}
+gives $G_i\preceq G_j$, a contradiction. Thus the $H_i$ form an antichain
+within each tag.
+
+Take the classes having exactly these obstructions in their respective tags.
+For $k+1\le N<a_{L_t(k)}(k+1)$ let $i$ be the first index with $a_i(k+1)>N$.
+Then $a_{i-1}(k+1)\le N$, so
+\[
+               N<|H_i|=a_i(k+1)\le g(N).
+\]
+This excludes every earlier starting point, including those off the chosen
+sequence of endpoints.
+\end{proof}
+
+There is also an exact finite search for $M_t(k)$. Put $U=g^{\circ
+L_t(k)}(k)$. Enumerate $t$ antichains of graphs of orders at most $g(U)$.
+Every tuple so obtained is realized by forbidding its members. Truncating any
+actual tuple of obstruction sets at $g(U)$ preserves all tests starting at
+$N\le U$. Taking the maximum of the finite answers therefore gives $M_t(k)$.
+For fixed $g$ one also has
+\[
+                         M_{s+t}(k)\ge M_t(M_s(k)).
+\]
+Indeed take classes attaining $M_s(k)$ and adjoin classes attaining $M_t$ at
+that endpoint. The two groups exclude the consecutive ranges of earlier
+starts.
+
+\begin{corollary}\label{cor:runs}
+Take $t=1$ and $g(x)=x+1$. Let $A(k)$ be the longest run of consecutive
+obstruction orders starting at $k+1$, over all minor-closed classes. Write
+$L(k)=L_1(k)$ just in this corollary. Then
+\[
+ k+2A(k)\le L(k)\le A(k+1),\qquad
+ L(k+2)\ge L(k)+2^{L(k)}-1 .
+\]
+\end{corollary}
+\begin{proof}
+Here $M_1(k)=k+A(k)$, giving the upper estimate on $L(k)$ by
+\eqref{eq:sandwich}. Choose one obstruction at each order in a longest run.
+Append $E_{k+A(k)-1},E_{k+A(k)-2},\ldots,E_0$. Every obstruction before the
+last has an edge, since an edgeless graph is a minor of every graph of at
+least its order. The last obstruction exceeds every appended order. This gives
+a bad sequence of length $k+2A(k)$.
+
+For the other estimate replace term $G_i$ of a longest bad sequence by the block
+\[
+          \Cone(G_i)\sqcup E_j,\qquad j=2^{i-1},2^{i-1}-1,\ldots,0 .
+\]
+Orders decrease within a block, and Lemma~\ref{lem:cone} excludes earlier
+minors across blocks. Only the last original graph could be empty. Block $i$
+begins at position $i+2^{i-1}-1$ and its first graph has at most
+$k+i+1+2^{i-1}$ vertices, exactly within the new allowance. Summing the block
+lengths gives the claim.
+\end{proof}
+
+\section{One bound for arithmetic and graphs}\label{sec:joint}
+
+Fix binary codings of programs and $\ZFC$ proofs. For program searches stated
+for positive inputs only, return zero on input zero. Use a deterministic
+machine convention and let $\Tot(e)$ be its usual arithmetic totality
+assertion. Put
+\begin{equation}\label{eq:diag}
+ B_k(n)=n+1+\max\big(\{0\}\cup
+   \{e(i):i\le n,\ \Tot(e)\text{ has a $\ZFC$-proof of at most $k$ bits}\}\big).
+\end{equation}
+This is strictly increasing in $n$. For each $\ZFC$-provably total program
+$e$, the function $b(k)=B_k(k)$ exceeds $e(k)$ as soon as $k$ reaches the
+length of a proof of $\Tot(e)$. In $\THuge$ one proves totality by using the
+correct arithmetic of $V_\kappa$ for an inaccessible $\kappa$, checking the
+finite list of proofs and running the indicated computations. The same
+reflection verifies the eventual assertions used below.
+
+\begin{theorem}\label{thm:joint}
+Assume $\LT$. For all sufficiently large $k$, put $b=b(k)$. There is a
+computable bound $U(k)<q(k)-1$ such that for any $b$ minor-closed classes one
+can find
+\begin{equation}\label{eq:joint}
+                   k\le N<B_k(N)\le U(k)
+\end{equation}
+with the following two properties.
+\begin{enumerate}
+\item No one of the classes has an excluded minor of order in $(N,B_k(N)]$.
+\item For every $\ZFC$-proof of at most $k$ bits of $\forall u\,\exists
+v\,\forall z>v\,R(u,z)$ with bounded $R$, every $i\le k$ and $N<z\le B_k(N)$
+satisfy $R(i,z)$.
+\end{enumerate}
+The same bound may be taken to exceed $S(b,b,b,b,b)$ for $b\ge2$ and
+Friedman's threshold $F(b)$ defined below. The computation of $U$ does not use
+the classes or $q$.
+\end{theorem}
+\begin{proof}
+Put $a_0=k$, $a_{j+1}=B_k(a_j)$. Construct a tree whose $j$th entry, $j\ge1$,
+is of one of two kinds.
+\begin{enumerate}
+\item A graph of order in $(a_{j-1},a_j]$ with a tag in $[b]$, incomparable
+under minors with all earlier graphs of that tag.
+\item A proof from the second part of the theorem, an input $i\le k$ and a
+$z\in(a_{j-1},a_j]$ with $\neg R(i,z)$.
+\end{enumerate}
+The tree is finitely branching and each level is computable. Work in $\THuge$.
+For fixed $k$ only finitely many entries of the second kind are possible along
+any branch. Indeed there are finitely many proof-input pairs, each verified by
+reflection, and the intervals are disjoint. An infinite branch would therefore
+give an infinite antichain with a fixed tag. By \cite{RS} and finite branching
+a first empty level $l$ exists.
+
+Use $a_l$ as the initial bound. If every one of the first $l$ intervals failed
+a requirement, choose a corresponding arithmetic failure whenever possible,
+and otherwise an obstruction tagged by a class witnessing failure. Distinct
+chosen obstructions within that class are incomparable. The choices form a
+node on the empty level. This contradiction gives \eqref{eq:joint}. With
+membership deciders for the classes one can find an interval by finite search,
+testing each nonmember and its proper minors. Without a presentation of the
+classes the uniform output is the bound.
+
+Increase $a_l$ to one plus the maximum of $a_l$ and the two finite thresholds
+in the statement, using $\max(b,2)$ in the sums and products term. The
+procedure for $F$ is verified below. The combined program is provably total in
+$\THuge$. Apply \cite[Theorem 18.2]{H} to its successful computation relation,
+including the output as a witness. This gives $U(k)<q(k)-1$ eventually.
+Alternatively Theorems~\ref{thm:certificate} and \ref{thm:range} give a
+procedure for finding a sufficient cutoff under $\LT$.
+\end{proof}
+
+In particular the choice of the left endpoint is allowed to depend on the
+classes. A common left endpoint fixed in advance for all classes would fail
+even for the class excluding $E_{N+1}$. The first part of
+Theorem~\ref{thm:joint} deliberately quantifies over arbitrary classes, with
+no restriction on the complexity of membership.
+
+\subsection{A totality assertion beyond ZFC}
+Here is the definition of $F$ and the promised verification. For $d,p\ge1$ and
+$M\ge1$ let $U$ assign to each $A\subseteq\{0,\ldots,M-1\}^d$ a function
+$U_A:A\to A$. Write $|x|=\max_j x_j$. Require that for every $A,x$ either
+$U_{A\cup\{x\}}$ extend $U_A$ or some $y\in A$ satisfy
+\[
+             |y|>|x|,\qquad |U_A(y)|>|U_{A\cup\{x\}}(y)|.
+\]
+For every such assignment ask for $E^d\subseteq A$, $|E|=p$, such that
+\[
+     \big|\{U_A(z):z\in E^d,\ |U_A(z)|<\min_j z_j\}\big|\le d^d .
+\]
+This is the sup norm case of Friedman's Proposition B \cite{F}. Let $F(k)$ be
+the first $M$ working for all $1\le d,p\le k$. Each test is finite. Success
+persists to larger $M$ by restriction of the assignment, so a maximum of
+finitely many individual bounds suffices.
+
+Friedman's upper bound uses the assertion that for every positive $d$ there is
+a $d$-subtle cardinal. A measurable cardinal suffices uniformly. To see this,
+fix a normal measure on $\kappa$. Every two-coloring of increasing $d$-tuples
+has a homogeneous set in the measure. For the induction step choose, for each
+first coordinate, a homogeneous set of tails by the preceding arity. Take the
+diagonal intersection of these sets and restrict the first coordinates to a
+measure-one set with one chosen color. The base case is the ultrafilter
+property.
+
+Now let $f$ assign to each $d$-element set $a$ a subset of $\min a$. For every
+$\beta<\kappa$ choose a measure-one set $X_\beta$ homogeneous for the bit
+$\beta\in f(a)$. Intersect the diagonal intersection of the $X_\beta$ with any
+prescribed club. If $a,a'$ are $d$-element subsets of this intersection, every
+$\beta<\min(a\cup a')$ has the same membership bit in $f(a)$ and $f(a')$,
+since both tuples lie in $X_\beta$. Thus any $d+1$ elements give the required
+homogeneous set. The normal-measure argument is uniform in the arity, so the
+single measurable supplied in $\THuge$ is enough for the search.
+
+Conversely \cite[Lemma 3.11 and Theorem 5.91]{F} imply that totality of $F$
+gives, over $\ZFC$, consistency of $\ZFC$ with the separate axioms asserting a
+$d$-subtle cardinal for each positive standard $d$. Assuming that scheme
+consistent, $\ZFC$ cannot prove totality of $F$. This is a statement about the
+search itself. The eventual growth comparison for $F(b(k))$ in
+Theorem~\ref{thm:joint} uses the upper bound in the stronger theory.
+
+\subsection{Returning to table orders}
+
+Suppose the searches used to define $U$ are total, as follows for example from
+$\THuge$ in the ambient theory. Write $W(k)=U(k)$. Without assuming $\LT$, for
+all sufficiently large table orders $m$,
+\[
+                         W(\log_2 p_m)<m .
+\]
+If the periods tend to infinity, this follows by taking $k=\log_2 p_m$ and
+using $q(k)\le m$. If they stabilize, the left side is eventually a single
+fixed natural number, using totality of the indicated searches in the ambient
+mathematics. Only in the first case does this give an unbounded family of
+input sizes. In neither case does a bound for the first good interval compute
+the last obstruction.
+
+\begin{thebibliography}{99}
+\bibitem{F}
+H.~M. Friedman, \emph{Finite functions and the necessary use of large
+cardinals}, Ann. of Math. (2) \textbf{148} (1998), 803--893.
+\href{https://arxiv.org/abs/math/9811187}{arXiv:math/9811187}.
+
+\bibitem{G}
+\emph{Monochromatic finite sums and products in Peano arithmetic},
+\href{https://github.com/elliotglazer/peano-proofs/blob/public-v1.40.0/releases/v1.0.0/164.tex}{Peano
+proofs, report 164}, Theorem~1. Source in release \texttt{public-v1.40.0},
+directory \texttt{releases/v1.0.0}.
+
+\bibitem{A}
+Astra 6.3 mathematics, \emph{Primitive Recursive Schanuel}. See the
+\href{https://github.com/elliotglazer/astra-6-3-math/blob/exponential-graph-v1.0.0/exponential-graph/manuscript/exponential-graph.tex}{exponential
+graph manuscript} at tag \texttt{exponential-graph-v1.0.0}, corollaries with
+source labels \texttt{towercor} and \texttt{numericaloffset}.
+
+\bibitem{H}
+B.~Hu, \emph{Classical Laver tables and the Wholeness Axiom},
+\href{https://hexagonmath.org/pdf/2612.03816v1}{Hexagon 2612.03816v1},
+December 2026.
+
+\bibitem{R}
+hzyhhzy, \emph{Proof lengths for fixed Laver table thresholds},
+\href{https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/finite-order/proof-length/README.md}{Laver
+table results}, revision \texttt{d73664270064}, December 2026. See
+\texttt{finite-order/proof-length/README.md}.
+
+\bibitem{S}
+OpenAI, \emph{Monochromatic finite sums and products in the positive
+integers},
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Monochromatic-finite-sums-and-products-in-the-positive-integers-September-23-2026/paper.pdf}{preprint},
+September 2026.
+
+\bibitem{RS}
+N.~Robertson and P.~D. Seymour, \emph{Graph Minors. XX. Wagner's conjecture},
+\href{https://doi.org/10.1016/j.jctb.2004.08.001}{J. Combin. Theory Ser. B
+\textbf{92} (2004), 325--357}.
+\end{thebibliography}
+\end{document}

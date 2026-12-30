@@ -1,0 +1,227 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in,top=1.04in,bottom=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{152F47}
+\definecolor{teal}{HTML}{006A67}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={A single Laver threshold for finite-order proofs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\scshape Laver tables and finite witnesses}
+\fancyhead[R]{\small\color{ink}18 December 2026}
+\fancyfoot[L]{\small\color{teal}Research note}\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 0.6pt minus 0.5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\hd}[1]{\par\medskip{\color{ink}\large\bfseries #1}\par\nobreak}
+\newcommand{\tagline}[1]{\par{\color{teal}\small\bfseries\MakeUppercase{#1}}\par\nobreak}
+\newcommand{\RR}{\mathrm{R}}
+\newcommand{\HU}{\mathrm{H}}
+\newcommand{\RefR}{\hyperlink{refR}{[R]}}
+\newcommand{\RefH}{\hyperlink{refH}{[H]}}
+\newcommand{\RefF}{\hyperlink{refF}{[F]}}
+\newcommand{\RefS}{\hyperlink{refS}{[S]}}
+\newcommand{\RefG}{\hyperlink{refG}{[G]}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\crit}{\operatorname{cr}}
+\newcommand{\FS}{\mathrm{FS}}
+\newcommand{\FP}{\mathrm{FP}}
+\newcommand{\st}{\mathbin{*}}
+\newcommand{\stext}[1]{\textcolor{ink}{\textbf{#1}}}
+\newcommand{\secpage}[2]{\clearpage\tagline{#1}{\LARGE\color{ink}\bfseries #2\par}\vspace{4pt}}
+\newcommand{\src}[2]{\par\hangindent=2em\hangafter=1\hypertarget{ref#1}{\textbf{[#1]}}\quad #2\par}
+\linespread{1.055}
+\raggedbottom
+\begin{document}
+\tagline{Proof theory \enspace / \enspace finite combinatorics}
+{\color{ink}\fontsize{23}{27}\selectfont\bfseries A single Laver threshold\\for finite-order proofs\par}
+\medskip
+Let $p_m$ be the first-row period of the classical Laver table of size $2^m$. Write
+\[
+ q(k)=\min\{m\ge1:p_m\ge 2^k\},\qquad t_0=1,\quad t_{i+1}=2^{t_i}.
+\]
+Use $q(k)$ only when it exists. Let $\LT$ mean that it exists for every $k$. Here are two ways to turn proofs into finite bounds. The first is pointwise and uses proof length. The second applies to much stronger theories.
+
+\hd{1\quad A bound with no unspecified cutoff}
+Use the calculus and symbol count of \RefR, \S1.2, for
+$\T=Z_\omega+\Th_{\Pi^0_1}(\N)$. Here $Z_\omega$ has the finite types with full comprehension, induction and extensionality. There is no choice scheme. The additional true universal arithmetic premises count toward the proof length.
+
+\stext{Theorem 1.} Suppose $k\ge5$ and $q(k)$ exists. If $\exists y\,R(y)$, with $R$ bounded in arithmetic with exponentiation, has a $\T$-proof of length $L$, then
+\[
+ \boxed{\quad L\le t_{\max(250,k)}
+      \quad\Longrightarrow\quad \exists y<q(k)-1\ R(y).\quad} \tag{1}
+\]
+This is a proposed extension of the fixed $q(5)$ result of \RefR. Pages 2--4 give the argument. It uses Hu's finite scaling lemma and the paper proof of the quantitative interpretation in \RefR. The extension has not been machine-checked.
+
+\stext{Extraction.} For a supplied proof, let $k$ be the least integer at least 5 satisfying the length test in (1). One evaluation of $q(k)$ suffices. Search below $q(k)-1$, including a computation certificate in $y$ if the original test is only semidecidable. For a uniform theorem, first specialize the proof at the required input and count the resulting symbols. This procedure assumes the proof and any true premises are given. It does not decide truth of those premises.
+
+\hd{2\quad A recent example}
+Let $S(r,d)$ be the least $M$ such that every $r$-coloring of $[1,M]$ has a $d$-element set $A$ with $\FS(A)\cup\FP(A)$ inside the interval and all of one color. Both operations range over nonempty subsets. The 2026 sums-and-products theorem \RefS\ and finite branching prove that $S$ is total. By Hu's Theorem B \RefH, under $\LT$,
+\[
+ S(k,k)<q(k)-1 \qquad\text{for all sufficiently large }k.
+\]
+Page 5 strengthens this comparison. Applying (1) at a particular $k$ requires a proof in its specified calculus. No length estimate for a translation of the recent proof is assumed here.
+
+\secpage{Theorem 1 \enspace / \enspace first step}{Rescaling one step of a line}
+In $A_m$ take residues modulo $2^m$, with 0 last. Identify rows with their indices, put $J_i=i\bmod 2^m$ and $j=J_1$, and write
+\[
+ P(x)=v_2(P\st 2^x)\ \text{capped at }m,\quad v_2(0)=+\infty,\qquad
+ \crit P=\min(v_2(P),m).
+\]
+Here $\st$ denotes the table product, determined by $a\st1=a+1$ modulo $2^m$ and left distributivity. The action is increasing strictly before saturation. Row composition acts by composition of maps. By \RefR, \S2.1,
+\[
+ (A\st P)(Ax)=A(Px),\qquad \crit(A\st P)=A(\crit P).
+\]
+Products and compositions of rows transport under $P\mapsto A\st P$. Congruence $\equiv_d$ modulo $2^d$ transports to $\equiv_{A(d)}$. A congruence identifies two outputs when one lies strictly below the cutoff.
+
+Work at $m=q(k)$ with $k\ge5$. The first-row period stays constant or doubles, so $j(i)=q(i+1)-1$ for $0\le i<k$. Indeed $j(i)$ is the last level where the column $2^i$ is zero. In particular $j(0)=1$, $j(1)=2$, $j(2)=4$ and $j(4)<m$.
+
+\hd{A supply of intermediate points}
+Write $\LL(p;x,y;n)$ for $x=x_0<\cdots<x_n=y<m$ with each step witnessed by a row of critical point $p$ sending $p\mapsto x_i\mapsto x_{i+1}$. Such a line transports under any row which keeps $y$ below $m$.
+
+For $0\le i<k-1$ set $Y_i=j\st J_{2^i-1}$ and $U_i=Y_i\st j$. The translation lemma of \RefH, \S10, gives $J_{2^i-1}(0)=i$ and $J_{2^i-1}(1)=i+1$ (identity for $i=0$). Thus $Y_i$ fixes 0 and takes $1,2$ to $j(i),j(i+1)$, respectively. Consequently
+\[
+  \crit U_i=0,\qquad U_i:0\mapsto j(i)\mapsto j(i+1).
+\]
+In particular $j(i+1)\ge2j(i)$ by strict increase. This argument uses only the finite table, as in \RefH, \S12.
+
+\hd{Choosing the scale}
+For $5\le k\le16$ put $N=1$ and take $V$ to be the identity row. Otherwise take the largest $N=2^{2^b}\ge4$ with $4N+1\le k$. Then $k\le4N^2$, and $m>j(4N)\ge2^{4N}>N^2$. By \RefH, Lemma 11.1, $D=J_{2^N-2}$ acts by $i\mapsto Ni$ for $0\le i\le N$. The row $V=j\st D$ has critical point 2 and $Vj=jD$ as actions. In both cases
+\[
+ V0=0,\qquad V1=1,\qquad V2=j(N),\qquad V(j(4))=j(4N)<m. \tag{2}
+\]
+The last identity uses the scaling law only at input 4. It keeps the entire configuration below $j(4)$ available even when its points greatly exceed $N$.
+
+\secpage{Theorem 1 \enspace / \enspace second step}{Using the longer line twice}
+Here is the precise input from \RefR, \S\S2--3. All point equations refer to a table where $j(4)<m$. With the row names of that proof there are points
+\[
+   1<a<\delta<b<c<u<\rho<j(4)
+\]
+and rows $g,h,z,S,K,H$ with $h=g\st g$, $z=h\st g$, $K=S\st g$, and
+\[
+\begin{array}{lll}
+ g:0\mapsto1\mapsto a\mapsto b, & \crit S=1, & S:1\mapsto a\mapsto u,\\
+ z:0\mapsto a\mapsto b, & z(1)=\delta, & z(\delta)<\min(u,g(\delta)),\\
+ K:0\mapsto a\mapsto u, & K(1)=b, & K(c)=\rho,\\
+ H:0\mapsto a\mapsto c, & H(1)=b, & K\equiv_\delta z,\quad K\equiv_u g\circ g .
+\end{array} \tag{3}
+\]
+Also $\LL(0;1,a;8)$ begins with $1\to2$. Indeed $j,J_3$ give the two steps up to 4, and their $J_{13}$-image gives $\LL(1;4,a;2)$. Each of those two steps doubles the previous line without changing its beginning.
+
+\hd{Refining the first step}
+Transport (3) and the eight-step line by $V$, writing primes for images of points and rows. By (2) the endpoints stay below $m$. The transported line starts with $1\to j(N)$. Replace this first step by the $N$ steps witnessed by $U_0,\ldots,U_{N-1}$ on page 2. Keep the seven remaining steps. We now have
+\[
+ \LL(0;1,a';n),\qquad n=N+7.
+\]
+Transport this \emph{refined} line by $H'$ to obtain $\LL(a';b',c';n)$.
+
+\hd{Two successive doublings}
+Start with the action $g':0\mapsto1\mapsto a'\mapsto b'$. If a list of three-step actions of the form $0\mapsto1\mapsto x_i\mapsto x_{i+1}$ runs from $x_0=a'$ to $x_l=y$, take the next line row $P:a'\mapsto y\mapsto y'$. Its critical point is $a'$, so it fixes 0 and 1. Transport the list by $P$ and append it. This gives $2l$ actions ending at $y'$. Iterating yields $2^n$ actions ending at $c'$.
+
+For each such action $A:0\mapsto1\mapsto x\mapsto y$, the current line $\LL(0;1,x;d)$ maps under $A$ to $\LL(1;x,y;d)$. Each step in this image fixes 0 and doubles the current line by appending its image. Thus the next length is $f(d)=d\,2^d$, and the earlier line remains a prefix. After all actions delete the first $n$ steps, ending at $a'$, and apply $K'$. The result is
+\[
+  \boxed{\LL(a';u',\rho';M),\qquad M=f^{\circ 2^n}(n)-n.} \tag{4}
+\]
+The starting point $u'$ and the critical point $a'$ matter in the next step.
+
+\secpage{Theorem 1 \enspace / \enspace last step}{From the line to the witness budget}
+\stext{Checking the insertion hypotheses.}
+The rows of (4) need not be images under $V$. We check why they can still be used in \RefR, \S4. Drop primes on (3) and (4) for the insertion calculation. All of (3) transports, since $V$ fixes 0 and 1, preserves the products and carries the cutoffs to their images. Even if $V(g(\delta))$ saturates in the original notation, $V(z(\delta))<V(u)<m$ ensures strictness.
+
+For a new line row $R:a\mapsto x\mapsto y$ with $\crit R=a$ and $u\le x<y\le\rho$, set $T=R\st S$, $G=R\st g$, $A=G\st g$. Then $T(1)=G(1)=x$, $T(x)=R(u)\le y$ and $G(x)=R(b)<y$. Since $G\equiv_a g$,
+\[
+ G\st G\equiv_{G(a)} A,\quad A\st G\equiv_{A(a)} A\st g,\quad
+ (A\st g)(1)<(A\st g)(x)=A(a)<A(x)=G(a)<m.
+\]
+Consequently $R(\delta)=((G\st G)\st G)(1)=(A\st g)(1)<G(a)$. Also
+\[
+ G\circ G\equiv_{R(u)} R\st K=T\st G\equiv_{T(a)}T\st g.
+\]
+Here $(T\st g)(a)<(T\st g)(x)=T(a)<T(x)=R(u)$. Reading at $a$ and 1 and using $K\equiv_\delta z$ gives exactly the insertion inequalities and congruence
+\[
+ R(z(\delta))<G(R(\delta))\le G(G(a))<T(a),\qquad
+ (T\st g)(1)=R(b),\quad T\st g\equiv_{R(\delta)} R\st z.
+\]
+For the last congruence we used $R(\delta)<G(a)$ together with $R(z(\delta))<T(a)$ and $\delta<z(\delta)$, the latter from (3) since $z(0)=a>0$.
+
+The initialization uses $(0,1)$, $(a,b,u)$, $K,z,\delta$. The update and reconstruction in \RefR, \S\S4.2--4.3 use these relations, $h=g\st g$, $z=h\st g$, and the fixed positions $0,1$. Thus \S4.4 gives a strong edge of height $\lfloor(M+1)/2\rfloor$ with top at most $\rho'$ in the original primed notation. Project to $A_{\rho'+1}$. Every required point and output is below this cap, so the edge survives.
+
+In detail, the edge has increasing columns $X,Y$ of height $d$ with $X_d<Y_0$. At position $i=1,\ldots,d$ a row of critical point at least $X_0$ sends $X_j$ to $Y_j$ for $j<i$ and takes $Y_{i-1}$ at most to $Y_i$. These are exactly the conditions needed for the height-to-length conversion in \RefR.
+
+\hd{Counting}
+By \RefR, \S\S4.4--9, an edge of height $H_0+W$ in this table forces a witness below $\rho'$ for proofs of length at most $L$, where
+\[
+ D=1000(L+1),\quad H_0=10^6(L+1),\quad W=10^{10}(L+1)^5(4^{D+1}+2).
+\]
+Indeed the edge yields $W$ successive edges of height $H_0$, and every available number is below $\rho'$ by (16) of \RefR. Take $s=\max(250,k)$ and $L=t_s$. Then $H_0+W<2^{10^5(L+1)}<t_{s+2}$. For $N=1$ we have $2^n=256$. For $N\ge4$ we have $2^n=2^{N+7}\ge4N^2+250$ and $k\le4N^2$. Thus $2^n\ge s+6$ in both cases. Since $f(d)\ge2^d$, $M\ge t_{s+6}-n>2t_{s+2}$ (here $n\le s+7$). Finally $\rho'<j(4N)\le q(k)-1$ by (2). \hfill$\square$
+
+\secpage{Applications \enspace / \enspace eventual bounds}{How large a Ramsey problem fits?}
+Write $T_H$ for $\ZFC$ together with one axiom asserting an $n$-huge cardinal for each positive \emph{standard} $n$. Hu's Theorems A and B \RefH\ give, over PA, the equivalence of $\LT$ with uniform arithmetic $\Sigma^0_1$ reflection for $T_H$, and the following consequence of $\LT$. For each deterministic program provably total in $T_H$, for all sufficiently large $k$, every input $x\le k$ has a successful computation with code below $q(k)-1$. The cutoff can depend on the proof. The eventual comparisons below use Hu directly and are independent of Theorem 1.
+
+\hd{The period as the number of colors}
+For fixed $r,d$, the colorings of $[1,M]$ avoiding the configuration defining $S(r,d)$ form a finitely branching tree under restriction. An infinite branch contradicts \RefS. Testing an entire level is finite, so $\ZFC$ proves termination of search for the first empty level. Moreover $S$ is nondecreasing in both arguments.
+
+\stext{Corollary 2.} For all sufficiently large table orders $m$, every $p_m$-coloring of $[1,m]$ admits $p_m$ distinct positive integers whose nonempty subset sums and products all lie in $[1,m]$ and have one common color.
+
+\stext{Proof.} If the periods are bounded they stabilize, and one fixed finite Ramsey number suffices. Otherwise apply Hu to the search for $S(2^k,2^k)$. For $p_m=2^k$ we have $q(k)\le m$, and $k$ tends to infinity. Thus $S(p_m,p_m)<q(k)-1\le m$ eventually. \hfill$\square$
+
+This deduction needs no assumption of unboundedness in the final statement. The bounded case also explains its limitation. To get a growing guarantee from it one needs $\LT$. More generally one may replace both occurrences of $p_m$ by $g(p_m)$ for any fixed positive integer function $g$ provably total in $\ZFC$.
+
+\stext{What an explicit version would require.} Suppose the proofs in $\T$ of the finite statements $S(x,x)\downarrow$ have lengths at most $C(x+1)^2$, for instance by specializing a uniform proof at unary numerals. Set $s=\max(250,k)$. If $k\ge5$ and $C\le t_{s-1}$, then $2^k\le t_{s-1}$ and $C(2^k+1)^2<t_s$. Theorem 1 gives $S(2^k,2^k)<q(k)-1$ whenever $q(k)$ exists. Thus $C\le t_{249}$ would suffice even for $S(32,32)<q(5)-1$. Verifying this hypothesis requires controlling the translation, including any use of choice.
+
+\hd{Simultaneous growth beyond any fixed ZFC program}
+Fix a finite-alphabet proof system. Let $B_k(n)$ be $n+1$ plus the maximum of 0 and all outputs on inputs $i\le n$ of programs with a $\ZFC$ proof of totality of length at most $k$. This is provably computable in $T_H$. An inaccessible $\kappa$ suffices, since $V_\kappa$ verifies the proofs with the correct natural numbers. Enumerate the finite list and run the programs. The resulting diagonal $b(k)=B_k(k)$ eventually exceeds each $\ZFC$-provably total program's output.
+
+In particular, under $\LT$ the \emph{single} computation on input $k$ that determines $b(k)$ and then finds $S(b(k),b(k))$ has a complete record below $q(k)-1$ for all sufficiently large $k$. This is a very loose upper bound. A direct combinatorial estimate could be vastly smaller.
+
+\secpage{Applications \enspace / \enspace strength and limits}{Two quite different kinds of ineffectivity}
+\hd{A finite threshold whose totality goes beyond ZFC}
+For each $d,p\ge1$ consider assignments $A\mapsto U_A$ on subsets of $[0,M)^d$ with $U_A:A\to A$. Write $|x|=\max_i x_i$. On adjoining $x$, either the new function extends the old one or some $y\in A$ satisfies
+\[
+ |y|>|x|,\qquad |U_A(y)|>|U_{A\cup\{x\}}(y)|.
+\]
+Friedman's Proposition B \RefF\ says that for large enough $M$ every such assignment admits $E^d\subseteq A$, $|E|=p$, with at most $d^d$ distinct outputs $U_A(z)$ for $z\in E^d$ satisfying $|U_A(z)|<\min_i z_i$.
+
+Let $F(k)$ be the first $M$ working for all $1\le d,p\le k$. The finite test is decidable and success persists by restriction. Friedman proves the needed existence from $\ZFC$ plus $\forall d\ge1\,\exists\kappa\ (\kappa\text{ is }d\text{-subtle})$, available in $T_H$ (a normal measure gives stationary homogeneous sets for each finite arity). Conversely, Proposition B implies Proposition A, which by \RefF, Theorem 5.91, implies consistency of the corresponding scheme of subtle cardinals. Thus, assuming that scheme consistent, $\ZFC$ cannot prove this search total. Under $\LT$, Hu gives $F(k)<q(k)-1$ eventually. This upper bound uses no inference from unprovability to growth.
+
+\hd{Excluded minors and a uniform interval}
+Given a membership decider for a minor-closed class, no algorithm bounds the orders of \emph{all} its excluded minors. For a machine $e$, accept a graph $G$ just when $e$ has not halted within $|V(G)|$ steps. If it first halts at $t>0$, the only excluded minor is the edgeless graph on $t$ vertices. A uniform bound would decide halting even for these elementary membership tests. Under $\LT$ the function $q$ itself is computable, so access to it cannot change this conclusion.
+
+Yet under $\LT$, for all sufficiently large $k$, \emph{every} minor-closed class has some
+\[
+  k\le N<B_k(N)<q(k)-1
+  \quad\text{with no excluded minor of order in }(N,B_k(N)].
+\]
+Indeed set $a_0=k$, $a_{i+1}=B_k(a_i)$. Form the finitely branching tree of pairwise minor-incomparable graphs with graph $i$ of order in $(a_i,a_{i+1}]$ (start at 0, use canonical finite labels). By \RefG\ there is no infinite branch. Search for the first empty level of length $l$ and return $a_l$. This is provably total in $T_H$, so Hu bounds $a_l$ as claimed. A class meeting all $l$ intervals with obstructions would supply a node there, since its obstructions form an antichain. The bound is uniform in the class, while the interval may depend on it.
+
+\secpage{Scope and references}{What one can extract from a proof}
+\hd{A concrete test for a proposed application}
+For a given arithmetic instance $R$, first decide what a successful certificate would look like. For sums and products it suffices to give an integer $M$. A coloring is a base-$r$ string of length $M$ (handle $r=1$ separately). Subsets of the interval use $M$ bits, and partial products are bounded by $M^M$. A bounded formula with exponentiation can check every coloring and every candidate subset. Alternatively include a full finite computation record in the witness.
+
+Given a proof of this existential statement in the calculus of \RefR, Theorem 1 gives the following rule, writing $\log_2^* L=\min\{i:L\le t_i\}$:
+\[
+ \begin{array}{c|c}
+ \text{length of the instance proof} & \text{bound when the threshold exists}\\ \hline
+ L\le t_{250} & q(5)-1\ \text{(strict)}\\
+ L> t_{250} & q(\log_2^* L)-1\ \text{(strict)}
+ \end{array}
+\]
+The qualification concerns existence of the indicated Laver threshold. In particular a proof of the existence of $q(k)$ itself in this calculus must exceed the budget in (1). Otherwise the ordinary finite-type hierarchy first gives existence, and then (1) would produce a qualifying level below the least one.
+
+A proof of $\exists M\,\forall z>M\,R(z)$ with decidable $R$ is a different input. A proposed $M$ generally has no finite certificate. Replacing the tail by a finite interval gives a useful weaker question, as on page 6. Neither Hu's theorem nor (1) supplies a general algorithm for the last exception.
+
+\hd{Sources and verification status}
+{\small
+\src{R}{\href{https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/finite-order/proof-length/README.md}{hzyhhzy, \emph{Proof lengths for fixed Laver table thresholds}}, 12 December 2026. See \S\S1--4 for the calculus and configuration, \S\S5--9 for the finite interpretation and \S10 for the division between paper and Lean proofs.}
+\src{H}{Boyang Hu, \href{https://hexagonmath.org/pdf/2612.03816v1}{\emph{Classical Laver tables and the Wholeness Axiom}}, Hexagon 2612.03816v1, 18 December 2026. Lemmas 10.1 and 11.1, Proposition 12.1, Theorems 18.1--18.2 and Corollary 18.3. See also the \href{https://github.com/Rogerhu12/laver-reflection}{Lean project} for the scope of formalization.}
+\src{S}{OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Monochromatic-finite-sums-and-products-in-the-positive-integers-September-23-2026}{\emph{Monochromatic finite sums and products in the positive integers}}, 23 September 2026, Theorem 1.1. See the \href{https://github.com/cadamcat/hindman-sums-products-lean4}{Lean proof} of the finite configuration theorem. This is not a proof-size certificate in the calculus of [R].}
+\src{F}{Harvey M. Friedman, \href{https://arxiv.org/abs/math/9811187}{\emph{Finite functions and the necessary use of large cardinals}}, Annals of Mathematics 148 (1998), 803--893. Introduction, \S2 and Theorem 5.91.}
+\src{G}{Neil Robertson and P. D. Seymour, \href{https://doi.org/10.1016/j.jctb.2004.08.001}{\emph{Graph Minors. XX. Wagner's conjecture}}, Journal of Combinatorial Theory B 92 (2004), 325--357.}
+}
+\end{document}
