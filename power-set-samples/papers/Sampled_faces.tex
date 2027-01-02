@@ -1,0 +1,253 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9.15in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\Ar}{\operatorname{Ar}}
+\newcommand{\ev}{\forall^{\!*}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\lex}{\mathrm{lex}}
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\title[Projection through a sample]{How many samples does a diameter edge need?}
+\begin{abstract}
+The diameter-edge condition can discard every unsampled
+projection coordinate. Test dimension on the face labels in
+one specified sample. Project through the next sample and
+the scheme gives the arithmetic of set theory without Power
+Set. Project through the second sample after it and one gets
+all of ZFC arithmetic. The result holds whether the dimension
+test uses every label of the face or only the middle sample.
+\end{abstract}
+\maketitle
+
+\section{The two choices}
+
+Take the ordered diameter-one simplex, visible distances,
+mixed distance products and nested samples of
+\cite[\S1]{G}. Write $F=D_i$, $G=D_{i+1}$ and $H=D_{i+2}$.
+At $b\in F$ take the full nonempty set $X$ maximizing
+\[
+                      A(x,b)-\lambda x\qquad (x\in H)
+\]
+for a visible table on $H$ and $\lambda\ge0$. These are the
+faces of the lifted polyhedron there. Fix $r=1$ or $2$ and
+a positive standard integer $l$. Put
+\[
+ Y=X\cap D_{i+r},\qquad
+ K=D_{\min(i+r+l,d)}\cap[1,b],\qquad
+ \Delta_Y=\operatorname{conv}\{u_y:y\in Y\}.
+\]
+Project orthogonally onto the affine span of the $u_k$ with
+$k\in K$. Use just the following condition, with empty hull
+of dimension $-1$.
+\begin{quote}
+If projection preserves the dimension of $\Delta_Y$, there
+is a diameter edge $y<v$ in $G$ whose head has precisely
+$X$ as its earlier diameter neighbors in $H$.
+\end{quote}
+In particular the required neighborhood is always $X$, even
+when $Y$ only records its middle-sample part.
+
+\begin{theorem}
+For either $r$, the selection and eventual schemes over
+$\PA$ of \cite{G} have common arithmetic theory
+\[
+   \begin{array}{c|cc}
+           & l=1 & l\ge2\\ \hline
+    r=1,2 & \Ar(\ZFC^-) & \Ar(\ZFC)
+   \end{array}
+\]
+where $\ZFC^-$ uses Collection and well-orderability and omits
+Power Set. This holds also with the two prescribed lengths,
+or with arbitrary distinct Euclidean points and the table
+condition of \cite{G}. The difference is strict assuming
+consistency of $\ZFC^-$.
+\end{theorem}
+
+Thus a three-sample test can use $Y=X\cap G$ and project
+through $H$. For the full arithmetic one further sample
+suffices in this version. With $Y=X$ the corresponding
+comparison is between four and five samples. We make no
+claim here for $r=2,l=0$.
+
+\section{Lower bounds}
+
+Work in the standard-stage union $U$ of a nonstandard passing
+list as in \cite{G}. We detail which parts of that proof
+survive sampling. A singleton face always triggers the
+condition, even when $Y$ is empty. The tail of the required
+edge is the unique member of the face, so it lies in $G$.
+Small positive tilts therefore give first occurrence.
+Also any face contained in $[1,b]$ triggers the condition,
+since $K$ contains all of $H$ through $b$. This gives the
+singleton rows, pairs, formula interpretation and trimmed
+rows of \cite[\S\S4--5]{G}.
+
+We can use the sharper bound from \cite[Lemma 2]{D}.
+For clarity the two applications of its clause (a) here
+are as follows. Request $\{x\}$ at $x$, giving a true first
+member. For the omitted-witness score at $u$ request
+$\{\beta,u\}$ with $\beta<u$. Both faces are fixed by
+projection and their row indices lie in the middle sample.
+The extra requirement there that the index exceed the old
+maximum is unused in that lemma. The selector argument now
+puts a common witness for two available sections from
+$D_j$ in $D_{j+2}$ whenever one exists, for standard $j\ge3$.
+It uses only sums, minima and restriction by off-diagonal
+penalties after the initial Boolean closure. These calculations
+hold over the ordered fields of \cite[\S2]{G} as well.
+
+In the bounding argument of \cite[\S5]{G} let $b$ be the fixed
+anchor and $T$ the parameter-free family of first trimmed
+representatives. Each contains $b$ in its row and exceeds it.
+Take $X=T\cap H$ when nonempty. We need a chain of distinct
+traces only on the labels in $Y$. Indeed a column $k<b$
+gained at a step of the chain gives the affine functional
+\[
+             \|u_x-u_k\|^2-\|u_x-u_b\|^2.
+\]
+It factors through projection for $k\in K$, is strictly
+negative on the preceding rows and zero thereafter. Together
+with ones these columns certify affine independence of the
+projections by a triangular minor. This also handles original
+affine dependences since then such a minor forces independence
+on the particular tested list. The required edge bounds
+\emph{all} of $X$ by $\max G$. A violation anywhere in $T$
+would descend into $H$ by the unary test at $\max G$, so
+$T$ is bounded even if $X$ was empty.
+
+For Replacement the prescribed trimmed rows are
+$[1,x]\cup\{b,y_x\}$ with $x<b<y_x$. For an index in
+$D_{i+r}$ the greatest member below $b$ belongs to $D_{i+r+1}$
+by unary descent. Thus $K$ contains the distinguishing
+endpoints of these initial segments whenever $l\ge1$.
+This proves Replacement, including the ambient formulas used
+in \cite{G}. Initial segments of the interpreted order are
+sets, and taking least witnesses gives Collection.
+
+For Power Set the rows are $C_v\cup\{b,v\}$ with $v>b$,
+where the strictly nested cuts $C_v$ consist of proper
+prefix codes below $b$ at the first ordinal of failure.
+Two sampled copies in $D_{i+r}$ differ below $b$.
+The two-section bound puts a difference in $D_{i+r+2}$
+by applying it to membership and nonmembership below $b$.
+The fixed $b$ is parameter-free definable. For $l\ge2$
+the triangular argument therefore bounds all subset labels
+as in \cite{G}. Its arithmetic argument proves both lower
+bounds.
+
+\section{Upper bounds}
+
+For the full upper bound the two-length construction of
+\cite[\S3]{G} still works. Any two reserved copies in $G$
+that agree on the full prefix have coincident projections
+also on the smaller target. Since the original points form
+a simplex and both copies are in $Y$, dimension drops.
+
+Now suppose $l=1$. Use the ordinal construction, pair types
+$\tau_{d-j}$ and relevant pairs of \cite[\S2]{U} in the theory
+$T^-$ there. Its arithmetic equals $\Ar(\ZFC^-)$.
+Successive samples will impose the following requests.
+As before take a unit coordinate vector for each relevant
+pair type and give each irrelevant pair its own separate
+coordinate. All positive labels are the ordinals of the
+final sample in increasing order. Use the two prescribed
+lengths. Incidence and equality determine the distances,
+and the extension requests for relevant pairs give all
+mixed products.
+
+For $b\in F$, partition the ordinals by
+$\tau_{d-i-2}(x,b)$. All $(x,b)$ in $H$ are relevant.
+Make the following reservations.
+\begin{enumerate}
+\item In $G$ take the least member of each nonempty cell.
+For each nonempty subset of these first members take an
+upper point above $\max F$ with exactly that set as row.
+For every nonempty bounded union of cells take such a
+representative of the union as well.
+\item In $D_{i+r}$ reserve two points from each unbounded
+union of cells. Take them above $\max D_{i+r-1}$ and
+require their rows to agree through $\max D_{i+r-1}$ on
+$D_{\min(i+r+1,d)}$.
+\end{enumerate}
+Positive tilt selects a subset of first members, regardless
+of the final numbering. Zero tilt selects the trace of a
+union of cells. In the bounded case the corresponding
+row and a first member give the edge. In the unbounded
+case the reserved pair belongs to $Y$ and has equal
+projections, preventing the dimension hypothesis.
+
+\subsection*{Scheduling the reservations}
+We verify the quantifiers because the sample containing the
+two points may now be $H$. Write $B=D_j$ for a sample already
+settled and $C=D_{j+1}$ for the next sample to form. Ordinary
+requests are the relevant-pair extension witnesses and the
+first members in item 1. All row representatives requested
+in item 1 can be taken above $\max B$. The unbounded
+classes requiring two places in $C$ are already known.
+They are indexed by anchors of $B$ when $r=1$, and of
+$D_{j-1}$ when $r=2$, omitting nonexistent triples.
+They depend on no future choices.
+
+For example, with $m$ the half-size of $B$ and $T$ a bound
+on all type counts, an upper capacity of
+\[
+                 m+4m^2T^2+2m(T+4\cdot 2^T)
+\]
+suffices. The terms cover old points, extension witnesses,
+first members, both kinds of row representatives and duplicate
+places. Take the next half-size also above all ordinary
+natural requests. Fill $C$ except for the reserved pairs,
+using upper padding above $\max B$. At a terminal sample
+choose the pairs agreeing on the already fixed finite prefix
+through $\max B$ in $C$. This is possible by finite coloring,
+since all reserved points are higher.
+
+Otherwise the ordinary requests for $D_{j+2}$ are unions
+of finite lists $R(t)$ for $t\in C$. An extension witness
+uses one partner in $B$, while a first member uses only
+its single anchor. In particular even the first members
+for future tilted faces obey this restriction. The extra
+row representatives and future reserved points themselves
+will all be above $\max C$.
+
+Thin each unbounded candidate class for $C$ to an unbounded
+fiber of $R(t)\cap[0,\max B]$. This uses only the set of
+finite subsets of an ordinal. If every fiber were bounded,
+Replacement on the set of colors would bound the class.
+Let $E$ be the finite union of the selected colors, the
+corresponding request traces from the fixed part of $C$,
+and that fixed part through $\max B$. Require the half-size
+$n_{j+2}$ to meet the capacity bound and exceed all natural
+numbers in $E$. After it is given, thin again by incidence
+on $E\cup[0,n_{j+2})$ and take two fresh points per class.
+All of $D_{j+2}$ through $\max B$ must lie in this finite
+set, however its own reservations are filled. This proves
+item 2. All natural requests from $C$ now fit as well.
+
+Thus at each step the next threshold is fixed before the
+next half-size, even though the preceding reservations are
+completed only once that size is given. Iterating through
+the prescribed standard length gives successive eventuality,
+and hence selection. This completes the proof.
+
+\begin{thebibliography}{9}
+\bibitem{G} \emph{Diameter edges, lifted faces and the arithmetic
+of set theory}, companion paper.
+\bibitem{D} \emph{One more sample for Power Set}, companion paper.
+\bibitem{U} \emph{The exact strength of one label without delay},
+companion paper.
+\end{thebibliography}
+\end{document}

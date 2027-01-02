@@ -1,0 +1,463 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9.15in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\Ar}{\operatorname{Ar}}
+\newcommand{\ev}{\forall^{\!*}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[Two steps for clipping]{Two rounds of distance products\\for entrywise interpolation}
+\begin{abstract}
+On shrinking finite orders with a common first point, two rounds
+of distance products and linear combinations suffice to apply
+an arbitrary function entrywise to a visible table. Even clipping
+at one can require two rounds. This sharpens the five-round lemma
+in the companion paper. For min-plus squares alone we give two
+obstructions. The first occurs on a passing triple of the
+six-vertex problem. The second persists for arbitrarily many
+rounds without the face tests. Nevertheless the full arithmetic
+equivalence holds on the original nonzero labels for one motion
+of order three if a path may also return to its starting copy.
+\end{abstract}
+\maketitle
+
+\section{Three competing turns}
+
+Let $X\subseteq Y\subseteq Z$ be nonempty finite ordered sets
+with the induced orders and a common least element $p$. On each
+square take a rational linear space of tables containing $1$,
+$[x<y]$ and $[x>y]$. Call its tables visible. Write $I=[x=y]$
+and $D=1-I$. From one set to the preceding one require visibility of
+\[
+          (B\star C)(x,y)=\min_z\big(B(x,z)+C(z,y)\big)         \tag{1}
+\]
+whenever $B,C$ are visible on the larger set. The turn $z$
+runs over that set. One round permits all such products in parallel
+and their linear combinations.
+
+\begin{theorem}\label{two}
+If $A$ is visible on $Z^2$, every rational-valued function of
+$A(x,y)$ is visible on $X^2$. Two rounds are best possible, even
+for $0\le A\le2$ and the function $t\mapsto\min(t,1)$.
+\end{theorem}
+
+\begin{proof}[Proof of sufficiency]
+The first round makes available on $Y^2$ the restriction of $A$,
+the column function $a(y)=A(y,y)$ and the indicator $[y=p]$.
+Use respectively
+\[
+       (LD)\star A,\qquad 0\star(A+LD),\qquad
+       0\star[z\ge y],
+\]
+where $L$ exceeds the oscillation of $A$. Thus in the second
+round we may freely adjust the costs at $z=x,y,p$ by constants
+times $[z=x],[z=y],[z=p]$, respectively. Adjustments add if
+two labels coincide.
+
+\subsection*{Distinct labels}
+Put $g_z=A(z,y)+t a(z)$ for a rational $t$ to be chosen.
+Give each of $x,y,p$ a discount $H$, with additional costs $u,v$
+at $x,y$. This is a single product (1), since $a(z)$ and $[z=p]$
+can be charged on the first leg. When $x,y,p$ are distinct
+the result, up to the constant $-H$, is
+\[
+                   F(u,v)=\min(g_x+u,g_y+v,g_p).
+\]
+Only finitely many adjustments will be used, so choose $H$
+sufficiently large throughout. On a coincidence there is a unique
+turn receiving at least two discounts. It wins for all adjustments
+and the answer there is affine in $u,v$.
+
+For small rational $\epsilon>0$ take
+\[
+  \frac{F(u+\epsilon,v)-F(u,v)
+           -F(U+\epsilon,v)+F(U,v)}{\epsilon}
+\]
+using the actual products, with $U$ large enough that the first
+term in the minimum cannot win at $U$ on distinct triples.
+This vanishes on coincidences. Elsewhere it is the indicator of
+\[
+                  g_p-g_x>u,\qquad g_y-g_x>u-v.               \tag{2}
+\]
+Indeed the first difference sees precisely a strict win by $x$.
+There are only finitely many positive winning margins for any
+chosen adjustments. Take $\epsilon$ below all of them.
+The two thresholds in (2) are independent. Differences of these
+upper rectangles isolate every pair of values in the finite
+range, still giving zero on coincidences.
+
+These two differences determine $g_x-g_p$ and $g_y-g_p$, namely
+\[
+ \begin{split}
+     A(x,y)-A(p,y)+t(a(x)-a(p)),\\
+     a(y)-A(p,y)+t(a(y)-a(p)).
+ \end{split}                                                   \tag{3}
+\]
+Choose $t$ so that each value in (3) determines its constant
+and linear coefficients among the finitely many possibilities.
+Only finitely many intersections of distinct lines are excluded.
+The slope of the second line gives $a(y)$ since $a(p)$ is fixed.
+The two constant coefficients then give $A(p,y)$ and $A(x,y)$.
+Thus the required values on distinct triples, extended by zero,
+are visible.
+
+\subsection*{Coincidences}
+Give one distinguished label in the list $x,y,p$ a discount
+$2H$ and the others $H$ each. Only when the latter two coincide
+away from the distinguished label can there be two competing
+turns. In all other cases the largest total discount is unique.
+Adjust the cost at the distinguished label by $u$. The same
+difference against a large $U$ as above gives arbitrary threshold
+tests on the difference of the two competing costs, extended by
+zero elsewhere. Use the following three choices.
+\[
+\begin{array}{c|c|c|c}
+ \text{desired locus}&\text{distinguished}&g_z&
+             \text{difference up to sign}\\ \hline
+ x=y\ne p&p&a(z)&a(x)-a(p)\\
+ x=p\ne y&y&A(x,z)&A(x,y)-a(p)\\
+ y=p\ne x&x&A(z,y)&A(x,y)-a(p)
+\end{array}
+\]
+Each gives arbitrary functions of $A(x,y)$ on its locus.
+Subtracting the first locus indicator from $I$ gives the
+indicator of $(p,p)$. This finishes the construction.
+\end{proof}
+
+\begin{proof}[Proof of necessity]
+Take three distinguished points $x_1<x_2<x_3$, with two
+additional points before them and two after them. Keep the
+three distinguished points and the least point on restriction.
+Set $d_1=1/2$, $d_2=1$, $d_3=3/2$. Make $A$ symmetric, with
+$A(x_i,x_i)=d_i$. On the two additional points on each side
+give row $x_i$ the values $d_i-1/2,d_i+1/2$. Put one everywhere
+else. Start with the span of $1$, the two strict orders and $A$.
+A Gram table proportional to $I$ adds nothing.
+
+For every first-round product its three values at $(x_i,x_i)$
+are affine in $d_i$. Indeed, let $\beta,\gamma$ be the
+coefficients of $A$ in the inputs. Subtract $(\beta+\gamma)d_i$
+from the path costs. At $z=x_i$ the remaining cost is independent
+of $i$. On either side of $x_i$ the only variable contribution
+is $(\beta+\gamma)(A(x_i,z)-d_i)$, and both endpoints of the
+common range $[-1/2,1/2]$ for the parenthesis occur on each side.
+Hence the remaining minimum is independent of $i$. The smaller
+space spanned by the prescribed tables and all products still
+has this affine dependence. The clipped values $1/2,1,1$ violate
+it.
+\end{proof}
+
+All choices in the construction use finite rational inequalities.
+For instance, try consecutive integers for $t$ until distinct
+lines separate, and use thresholds just outside the range and
+between consecutive values. The number of steps in the theorem
+counts changes of sample, irrespective of the number of parallel
+products. The argument works internally in $\PA$.
+
+\begin{corollary}\label{compose}
+The relational composition in \cite[Lemma 5]{M} also takes
+at most two rounds, including the product itself.
+\end{corollary}
+\begin{proof}
+For visible bits $R,S$ form $T=(1-R)\star(1-S)$ on $Y^2$,
+with turns in $Z$. In this first round also form the indicators
+$u(x)$ that row $x$ of $R$ is empty and $v(y)$ that column
+$y$ of $S$ is empty, by products with zero. Both can be used
+as functions of the turn $z$ in the next round. The desired bit
+on $X^2$ is
+\[
+             [T(x,y)=0]=1-T(x,y)+u(x)v(y),
+\]
+since $T$ equals two exactly when both emptiness tests hold.
+Carry $T$ back by $(LD)\star T$. For the last product use the
+three competing turns above with $g_z=2u(z)+v(z)$. The pair
+of differences determines both $g_x$ and $g_y$ since $g_p$
+is fixed. On each two-label locus the single difference with
+$g_p$ suffices, and the all-equal case is constant. This gives
+$u(x)v(y)$ in the same round.
+\end{proof}
+
+\section{What goes wrong for squares}
+
+Suppose that (1) is required only for $B=C$, writing
+$S(B)=B\star B$. Keep the nonzero labels only, as in \cite{M}.
+We give two limitations on recovering mixed products this way.
+Neither decides the arithmetic strength of squares on these
+labels.
+
+\begin{proposition}\label{passing}
+There is a passing three-sample instance of the six-vertex rule
+of \cite{M} in which the least spaces for squares fail the
+mixed-product condition already at the middle sample.
+\end{proposition}
+\begin{proof}
+Use sizes $(1,9,10)$, taking initial segments of the given
+sizes in each half of $[1,20]$. Write $F,G,H$ for these samples,
+$c=11$ and $K=[1,c]$. Thus $F=\{1,11\}$. Assign to the eight
+labels $12,\ldots,19$ the eight rows
+\[
+                T,\quad T\cup(K\setminus F)\qquad(T\subseteq F)
+\]
+in any order. Give $20$ the row $G$ and all remaining labels
+empty rows. As usual $M$ has diagonal $40$, with $M_{xy}=0$
+for $x<y$ exactly when $x$ belongs to the row at $y$, and is
+symmetric.
+
+For completeness the terminal pair diagrams over $F$ have
+two singleton groups in $F$, one group $K\setminus F$, and
+four groups above $c$ classified by row trace on $F$.
+The last label belongs to the group of trace $F$.
+Every first point is in $G$, and every union within $K$ is
+represented by construction. A union above $c$ gives in $G$
+two labels per selected group. One group gives only two points.
+Two or more give a parallelogram among four projected points,
+since the two rows of each group differ by the same indicator of
+$K\setminus F$. Such a four-term relation precludes a unique
+relation supported on six labels. This verifies all three tests,
+even on arbitrary unions of diagram groups. The tests on a triple
+use only the terminal space.
+
+At the terminal sample the least space is the span of the
+constants, the two strict orders and $M$. For each $x\in G$
+both off-diagonal Gram bits occur in row $x$ of $H$. The last
+label gives zero. For $x\in F$ an empty row above $c$ gives one,
+for a lower label outside $F$ use another lower label, and
+for $x>c$ use another label of $G$ above $c$. Consequently
+\[
+              S(B)(x,x)=\min_z\big(B(x,z)+B(z,x)\big)
+\]
+is independent of $x\in G$ for every terminal $B$. The two
+order contributions on a distinct pair have constant sum.
+Thus every member of the least middle space has constant
+diagonal. The mixed product $0\star[z\ge y]=[y=1]$ does not.
+\end{proof}
+
+\begin{proposition}\label{arbitrary}
+Without the face tests there is no bound on the number of
+rounds of squares needed to obtain the first-point indicator
+from order and Gram tables. Even clipping a given additional
+table can fail for arbitrarily many rounds.
+\end{proposition}
+\begin{proof}
+Fix any depth $d\ge1$. Start with $n_0\ge3$ and let every
+increment be at least $2^{d+1}$. Take initial segments in both
+halves as before and $M=2NI$. For $r=2^{d-j}$ let the space
+on $D_j^2$ consist of all functions of
+\[
+                    \max(-r,\min(r,y-x)).
+\]
+These spaces contain the prescribed tables.
+
+To check a square let $r$ now denote the radius on the larger
+sample. For $x\le y$ in the smaller one set $\delta=y-x$.
+Only the unordered pairs of increments
+$\{z-x,y-z\}$ truncated at radius $r$ matter. An exterior turn
+on either side gives the same possibilities as $z=y+s$ with
+$1\le s\le r$. These turns are present by the size increment.
+If $\delta<2r$ the endpoints lie in the same half and every
+intermediate turn is present. For $\delta\ge2r$ all intermediate
+possibilities after truncation have the form $\{k,r\}$ with
+$0\le k\le r$, realized by $z=x+k$. Thus the answer depends
+only on $\min(2r,\delta)$. Reversing endpoints negates both
+increments and gives the analogous assertion. This proves
+closure under the required squares. All diagonals are constant.
+
+For the clipping assertion enlarge each space by the span of
+$h(x)-h(y)$ where $h(x)=[x=1]$. Closure persists since the
+two differences telescope on every path. The table
+$A=1+h(x)-h(y)$ takes values in $[0,2]$. If its clipping were
+visible on the first sample, so would be the sum of that
+clipping and its transpose, since the spaces are transpose
+invariant. This sum must depend only on truncated difference,
+as the added terms cancel. But the sum is one at $(1,2)$ and
+two at $(2,3)$.
+\end{proof}
+
+The last example has empty rows and fails the realization test.
+Proposition~\ref{passing} uses the face tests but concerns just
+one round. A proof for unmarked squares on passing lists of
+unbounded depth would have to use more than the general algebraic
+closure in Proposition~\ref{arbitrary}.
+
+\section{One motion without an auxiliary vertex}
+
+There is a positive result if a broken path through the middle
+copy is allowed to return to the first copy. Use the rule of
+\cite[\S1]{M}, with no origin in the pair tables or as a turn.
+Replace the path requirement by the following one. In dimension
+$3N+2$ take any Euclidean motion $T$ of order three with visible
+cross distances $\|u_x-Tu_z\|$ at the larger sample. Require
+visibility at the smaller sample of both tables
+\[
+      \min_z\big(\|u_x-Tu_z\|+\|Tu_z-T^k u_y\|\big),
+                         \qquad k\in\{0,2\}.                  \tag{4}
+\]
+The action on the origin is unrestricted. All three face tests
+are unchanged.
+
+\begin{theorem}\label{return}
+With (4), the schemes of hitting every definable unbounded class
+with parameters and of successive eventuality, each at every
+standard depth, both give exactly $\Ar(\ZFC)$ over $\PA$.
+It suffices to replace the return requirement $k=0$ by
+visibility of $d(x)+d(y)$, where $d(x)=\min_z\|u_x-Tu_z\|$.
+\end{theorem}
+\begin{proof}
+The equivalent matrix operations are
+\[
+       S(A)=A\star A,\qquad H(A)=A\star A^\top.
+\]
+Indeed the same-copy return uses the reverse of a first leg.
+Conversely prescribe distances $R+\epsilon A(x,y)$ between
+each copy and its cyclic successor, starting with three
+orthogonal copies whose circumcenters form an equilateral
+triangle in a separate plane. The vertices are affinely
+independent, so small perturbations of their distances are
+realizable by positive definiteness of the Gram matrix of
+differences. Cyclic permutation extends to an order-three
+isometry as in \cite[\S2]{T}. Subtract $2R$ and divide by
+$\epsilon$ in (4). The weaker nearest-distance requirement
+similarly gives $\min_z A(x,z)+\min_z A(y,z)$.
+The same least-space calculation as in
+\cite[Lemma 2]{M} gives a rational test. Both operations are
+special cases of mixed products on the record spaces of
+\cite[\S3]{M}, which are closed under transpose. The
+nearest-distance sum is given by two mixed products with zero.
+This gives the upper bound.
+
+For the converse take a passing list of nonstandard depth and
+work on the union $U$ of the standard samples as in
+\cite[\S5]{M}. A table is available if it restricts to an
+internal visible table on each standard sample. Each formula
+below for an output stage uses turns at the next stage.
+We may assume $n_0\ge2$ by the compactness construction there.
+Put $p=1$ and $V=U\setminus\{p\}$. For any table on $V$,
+availability means availability of its extension by zero.
+
+The only use of the extra operation is
+\[
+             H([x\le z])(x,y)=[x=p]+[y=p]=B(x,y),
+\]
+since $p$ simultaneously minimizes both costs. Consequently
+the weaker requirement gives the same table. For large $L$,
+\[
+      S(A+LD)-LD-A=\min(A(x,x),A(y,y))
+\]
+by considering the endpoints. Taking $A=B/2$ gives
+$I_p=[x=y=p]$. Thus $J=1-B+I_p$ is the constant one on $V$,
+extended by zero. Also
+\[
+           S(A-LB)+L(B+2)=A(x,p)+A(p,y).                     \tag{5}
+\]
+Forcing the turn at $p$ in the two order tables gives
+$[x\ne p]$ and $[y\ne p]$, so both orders on $V$ are
+available by subtracting their boundary entries.
+
+We recall the interpolation argument of \cite[\S3]{T}.
+For $A$ available on $V$, take
+$S(A+(s/2)B-LI_p)$ for rational $s$ and sufficiently large $L$.
+On $V^2$ this caps the square with turns in $V$ at $s$.
+With one or two endpoints equal to $p$ the values are
+$3s/2-L$ and $2s-2L$ respectively. Subtract these known terms.
+Varying $s$ permits interpolation on the internally finite
+range of the square. Apply this to $A+L'D_V$, with $D_V$
+inequality on $V$ and $L'$ large. The diagonal values
+$2A(x,x)$ are separated from the off-diagonal range. Read
+the diagonal separately and subtract it from $A$. Repeating
+then reads any function of the off-diagonal values since the
+square there just adds $L'$. All of this works stage by stage.
+
+There is one issue peculiar to (4). The first point has arbitrary
+incidences and remains a genuine label in all three tests.
+Put $C=M-2NI$ and $b(x)=C(x,p)$. By (5) the table
+\[
+                C(x,y)-b(x)-b(y)
+\]
+is available and vanishes on the boundary. Its diagonal on
+$V$ is $-2b(x)$. Thus $b(x)[x=y]$ on $V$ is available.
+Applying the endpoint minimum formula to this table and
+its negative recovers the sum of the two diagonal values
+at the endpoints, by adding their minimum and maximum.
+To keep this sum on $V^2$, one may use the square restricted
+to turns in $V$ from the preceding paragraph. This recovers
+$C$ on $V^2$ by addition. Also the individual unary indicators
+of $b$ on $V$ are available once we have the relation algebra
+on $V$, by composing the diagonal with the full relation.
+
+Here are the details justifying that application. Every nonempty
+face requested in the proof on $V$ can be exposed on the full
+sample while excluding $p$. Add a sufficiently large multiple
+of $J(x,a)$ for one parameter $a\in V$ from the old sample.
+Hence first-witness descent on $V$ and the realization of
+singletons and doubletons there hold as in \cite[\S4]{T}.
+The maximum grows strictly by the empty face. The least label
+$q=2$ of $V$ can be read as in that paper. Explicitly,
+$S([p<x\le y]+3I_p)$ is $[x=q,y=p]$, by using $p$ on
+$V^2$, a turn above $y$ at $(p,y)$ for $y\ne p$, and a least
+available positive turn other than $p$ at $(x,p)$.
+Apply (5) and subtract the boundary entry to obtain $[x=q]$
+on $V$. Transpose the calculation for $[y=q]$. The proof
+of \cite[\S4]{T} now applies verbatim. Interpolation of squares
+and descent give relational squares. Splitting into the singleton
+$q$ and the two colors according to membership of $q$ in the row
+then gives all mixed relational products on $V$.
+
+Finally restore $p$. For every available unary bit $f$ on $V$
+in both positions, let $A(x,y)=f(x)$ on $V^2$, zero elsewhere.
+Force a turn at $q$ by subtracting $L([x=q]+[y=q])$, using
+the full unary indicators of $q$ obtained above before
+subtracting their boundary entries. The analogue
+of (5) gives
+\[
+           A(x,q)+A(q,y)= f(x)[x\ne p]+f(q)[y\ne p],
+\]
+where $f(p)=0$ by convention. Subtract the known last term and
+then $A$ to obtain the boundary column $f(x)[y=p]$.
+Transposition gives the boundary row.
+
+Consider the relations on $U$ whose $V$-square belongs to
+the relation algebra just obtained, whose boundary row and
+column on $V$ are unary bits of that algebra, and whose entry
+at $(p,p)$ is arbitrary. They and their transposes are available.
+They contain order, equality and incidence, the latter using
+$1-b(x)$ for membership of $p$ in a row at $x\in V$.
+They are closed under Boolean operations and composition.
+Indeed split the intermediate point between $V$ and $p$.
+Inside $V$ use composition, with unary sets represented by
+their diagonals and projections obtained by composing with
+the full relation. A turn at $p$ contributes just a rectangle
+or a unary set on the other blocks.
+
+Thus on the original $U$ we have exactly the closure used
+in \cite[\S\S5--8]{M}. First-witness descent follows directly
+by exposing sums of indicator columns on the full sample.
+The same pairing, set interpretation and compactness arguments
+apply with the original rows, including their $p$ coordinate
+in the projection test. This proves the lower bound.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{M} \emph{Minkowski sums, two-edge paths and the
+arithmetic of set theory}, companion paper.
+\bibitem{T} \emph{One Euclidean motion and the six-vertex rule},
+companion paper.
+\end{thebibliography}
+\end{document}

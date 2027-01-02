@@ -1,0 +1,697 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9.15in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\Ar}{\operatorname{Ar}}
+\newcommand{\ev}{\forall^{\!*}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[One motion and the six-vertex rule]{One Euclidean motion and the six-vertex rule}
+\begin{abstract}
+Take a simplex, move it by an isometry, and repeat the same motion.
+The shortest broken paths from the first copy to the last through
+vertices of the middle copy suffice for the six-vertex rule to give
+exactly the arithmetic of ZFC. Motions of order three suffice.
+For involutions both schemes are provable in Peano arithmetic.
+The origin participates as an ordinary
+vertex. In matrix terms we require only min-plus squares. A turn at
+the origin supplies arbitrary truncations. To recover mixed relational
+products we use the first positive vertex and the singleton and
+doubleton rows already forced by the face tests.
+\end{abstract}
+\maketitle
+
+\section{The rule}
+
+Fix $0<n_0<\cdots<n_d$ and $N=2n_d$. Take an ordered simplex
+$u_0=0,u_1,\ldots,u_N$ in $\R^{3N+2}$ whose Gram table $M$
+has diagonal $2N$ on the positive labels and off-diagonal entries
+zero or one. Thus $M_{0x}=M_{x0}=0$. Write
+$P(t)=\{x:0<x<t,\ M_{xt}=0\}$. Any such rows are possible by
+strict diagonal dominance on the positive labels.
+
+Take nested samples $D_i$ consisting of the first $n_i$ labels of
+$[1,n_d]$ and any $n_i$ of $[n_d+1,N]$ including $w=n_d+1$.
+Put $E_i=D_i\cup\{0\}$. Choose points $p_i(x,y)$ indexed by
+$E_i^2$, in any finite dimension and allowing repetitions.
+A table on $E_i^2$ is \emph{visible} if its values are an affine
+function of these points. Require visibility of
+\[
+                      [x<y],\qquad [x>y],\qquad M_{xy}.
+\]
+
+\subsection*{Consecutive samples}
+For each Euclidean isometry $T$ of order three such that
+$\|u_x-Tu_y\|$ is visible on $E_{i+1}^2$, require visibility on
+$E_i^2$ of
+\[
+     \min_{z\in E_{i+1}}
+         \big(\|u_x-Tu_z\|+\|Tu_z-T^2u_y\|\big).              \tag{1}
+\]
+Thus $T^3=1$ and the motion may move the origin. The same condition can be stated
+using just convex hulls of vector sums, as shown below.
+\subsection*{Three consecutive samples}
+Write $F=D_i$, $G=D_{i+1}$, $H=D_{i+2}$, $c=\max F$ and
+$K=H\cap[1,c]$. In a product of $|F|$ copies of the space at
+$H$, form
+\[
+     C=\conv\{v_x:x\in H\},\qquad
+     v_x=(p_{i+2}(x,a):a\in F).
+\]
+For each face of $C$, including the empty face and $C$, take
+$X$ to be all labels on it and put $Y=X\cap G$. Require
+\begin{enumerate}
+\item[(i)] If $X\ne\varnothing$, then $\min X\in G$.
+\item[(a)] If $X\subseteq K$, then $P(v)\cap H=X$ for some
+$v\in G$ above $c$.
+\item[(b)] Suppose all points of $X$ exceed $c$. Project the
+$u_y$, $y\in Y$, orthogonally onto the span of the $u_z$, $z\in K$.
+If these labels are distinct vertices of an iterated pyramid
+over the cyclic four-polytope on six vertices, require
+$X\subseteq[1,\max G]$. Zero pyramid steps are allowed.
+\end{enumerate}
+
+\begin{theorem}\label{main}
+Let $L$ mean that these data exist. Each of the following schemes
+over $\PA$ has deductive closure $\Ar(\ZFC)$, the arithmetic
+theorems of $\ZFC$ on its natural numbers. The depth $d$ ranges
+over standard nonnegative integers.
+\begin{enumerate}
+\item Every arithmetically definable unbounded class of positive
+integers, with number parameters, contains a list of length $d+1$
+satisfying $L$.
+\item $\forall n_0>0\ \ev n_1\cdots\ev n_d\
+L(n_0,\ldots,n_d)$, where $\ev$ means for all sufficiently large
+integers.
+\end{enumerate}
+\end{theorem}
+
+Taking inner products with the independent $u_z$, $z\in K$, and
+subtracting from one gives the same affine test on the vectors
+$\one_{P(y)\cap K}$. Equivalently, as in \cite[\S2]{M}, their
+affine relations must have dimension one with a generator having
+three positive and three negative entries to trigger (b). Zeros
+are allowed.
+
+The two successive motions in \cite[\S2]{M} could be chosen
+independently. In (1) the motion determines both legs. The price
+is to use the original simplex vertex $0$ also in the pair
+configuration. The three face tests still use only positive labels.
+We prove the arithmetic equivalence without assuming any finite
+equivalence of the two path rules.
+
+\section{A square in place of a product}
+
+Write $\W_i$ for the linear space of visible tables, and for
+$A$ on $E_{i+1}^2$ write
+\[
+     S(A)(x,y)=\min_{z\in E_{i+1}}\big(A(x,z)+A(z,y)\big),
+                     \qquad x,y\in E_i .                       \tag{2}
+\]
+
+\begin{lemma}\label{sq}
+Condition (1) is equivalent to $S(\W_{i+1})\subseteq\W_i$.
+The equivalence persists with all isometries allowed, or with
+only order-three motions whose cross distances lie arbitrarily
+close to a common positive constant.
+\end{lemma}
+\begin{proof}
+The isometry makes (1) exactly the square of the cross distances.
+Conversely let $m=|D_{i+1}|$. Place three congruent copies of the
+sample simplex in mutually orthogonal $m$-dimensional direction
+spaces. Arrange their circumcenters as an equilateral triangle
+of side one in a plane orthogonal to the three spaces. All cross
+distances have the same value $R$. The $3m+3$ vertices are
+affinely independent since their differences span the three
+direction spaces and the plane of the triangle.
+
+Given $A\in\W_{i+1}$, prescribe the distance from vertex $x$ in
+copy $r$ to vertex $y$ in copy $r+1$ to be $R+\varepsilon A(x,y)$
+for each $r$ modulo three. Every cross pair is prescribed exactly
+once, even for nonsymmetric $A$. Retain all distances within
+each copy. For sufficiently small $\varepsilon>0$ these distances
+are realizable. The Gram matrix of differences from one vertex
+has entries $(d_{0a}^2+d_{0b}^2-d_{ab}^2)/2$ in terms of
+the new distances, where $0$ here denotes that base vertex.
+It remains positive definite by continuity. We have
+$3m+2\le 3N+2$ dimensions available. Move the first copy back
+to its given position. The cyclic shift of copies preserves
+distances and hence extends uniquely to an isometry of their
+affine span. Its cube fixes an affine basis so is the identity.
+Extend by the identity in orthogonal directions to obtain $T$.
+Condition (1) gives visibility of
+$2R+\varepsilon S(A)$. Subtract and divide.
+\end{proof}
+
+Equivalently set
+\[
+       B_i(x,y)=\conv\{p_{i+1}(x,z)+p_{i+1}(z,y):z\in E_{i+1}\}.
+\]
+Equal convex combinations of $p_i(x,y)$ must give equal Minkowski
+combinations of $B_i(x,y)$. Indeed minima of linear functionals
+determine a compact convex set by separation and commute with
+Minkowski combinations. On these hulls their values give (2) up
+to a constant. Each affine relation on the points is proportional
+to a difference of probability vectors. Respecting all such
+relations is precisely visibility.
+
+\subsection*{The arithmetic test}
+As in \cite[Lemma 2]{M}, take the least spaces. Start with the
+span of constants and the three prescribed tables at every sample.
+Working backwards, add the span of all squares from the next
+space. Each space is realizable by using basis tables as coordinates,
+and a face exposed in smaller spaces remains exposed in larger
+ones. Thus testing these spaces suffices. For each choice of
+minimizers in (2) the input coefficients satisfy rational linear
+inequalities and the output is linear. Compute the span of the
+images by testing for vectors outside the span already found,
+using rational elimination and the dimension bound. Face tests
+also reduce to linear feasibility. These finite calculations
+are verifiable in $\PA$. Below we use the rational spaces.
+
+\subsection*{The upper bound}
+The witnesses in \cite[\S3]{M} work. Recall the construction
+of their pair coordinates. At the last sample a tuple records
+its order and incidence diagram. At earlier samples append to
+the diagram the set of next-sample records of its one-point
+extensions. For tuples including $0$, record the positions of
+the zeros and use the ordinary record after deleting them.
+Equal records stay equal on selecting coordinates, permuting or
+repeating them, by induction. Use a unit vector per pair record.
+For equal pair records the sets of possible pairs of next records
+of $(x,z)$ and $(z,y)$ agree, by selection from the extensions.
+The case $z=0$ follows by using any positive extension and
+deleting it. Thus every square is visible. On positive labels
+the faces are unchanged. The successive eventuality proof of
+\cite[\S3]{M} now gives the upper bound for both schemes.
+
+\section{Reading entries from squares}
+
+Let $M^*\models\PA$ have a passing list of nonstandard depth.
+Put $U=\bigcup_{i<\omega}D_i$ and $U^+=U\cup\{0\}$, using
+standard stages only. Take order and rows restricted to $U$.
+A table on $U^+$ is \emph{available} if its restriction to each
+standard $E_i^2$ belongs to the corresponding internal rational
+space. For a table on $U$ this means availability of its extension
+by zero on the extra row and column. In calculations for a fixed
+output stage $i$ use inputs at $i+1$. Large constants may be
+chosen separately at each such stage. We never assume that a
+visible table remains visible on restriction.
+
+\begin{lemma}\label{entry}
+The constant one, both order indicators and equality are available
+on $U$. Available tables on $U$ admit entrywise rational
+piecewise linear functions, including interpolation on any fixed
+finite range. The indicators $[x=1]$ and $[y=1]$ are available
+on $U$.
+\end{lemma}
+\begin{proof}
+First work on $U^+$. Write $D=[x\ne y]$. For $L$ large,
+\[
+       S(A+LD)-LD-A=\min\{A(x,x),A(y,y)\}.                    \tag{3}
+\]
+Only an endpoint can minimize, since any other turn pays $2L$.
+Apply (3) to $M$ and $-M$ and divide by $2N$ with the appropriate
+signs. We obtain $J=[x,y>0]$ and $1-I_0$ with
+$I_0=[x=y=0]$. Put $B=1-J+I_0=[x=0]+[y=0]$. Forcing the turn
+at the origin gives
+\[
+            S(A-LB)+L(B+2)=A(x,0)+A(0,y).                    \tag{4}
+\]
+For the two orders this gives $[y>0]$ and $[x>0]$. Hence we
+can subtract the boundary terms from both orders. For instance
+$[x<y]$ loses $[y>0]-J$. Equality loses $I_0$.
+
+Now let $A$ be available on $U$, extended by zero. Denote by
+$S_+(A)$ the square with turns only in $D_{i+1}$ and endpoints
+in $D_i$. For any rational $s$ take
+\[
+                   S\big(A+(s/2)B-LI_0\big).
+\]
+On positive endpoints the result is $\min\{s,S_+(A)\}$.
+With one zero endpoint the turn $0$ wins for large $L$, giving
+$3s/2-L$, and with two zeros it gives $2s-2L$. Subtract these
+boundary terms using $B,I_0$. Thus any function of $S_+(A)$
+on its internally finite rational range is visible at the output
+stage, extended by zero. Indeed constants and the functions
+$t\mapsto\min(s,t)$ span all tables of values on a finite ordered
+set by linear interpolation. This last assertion is local to
+the stage.
+
+Write $D_+$ for inequality on $U$ and $a_x=A(x,x)$. By the
+same endpoint calculation,
+\[
+ S_+(A+LD_+)(x,y)=
+   \begin{cases}
+       2a_x & x=y,\\
+       L+A(x,y)+\min(a_x,a_y)&x\ne y .
+   \end{cases}                                               \tag{5}
+\]
+Choose $L>4\max |A|+1$ on the input sample. The two ranges are
+disjoint. Interpolate to give $f(a_x)$ on the diagonal and zero
+elsewhere. In particular $a_x[x=y]$ is available at every stage.
+Subtract this diagonal from $A$ and repeat (5). The off-diagonal
+entries are now $L+A(x,y)$, separated from zero on the diagonal.
+Interpolation gives $f(A)$ there, and we add the previously
+obtained diagonal. Here $f$ is any fixed rational piecewise
+linear function with internally given coefficients.
+
+Finally (a) on the empty face gives $\max D_{i+1}>\max D_i$.
+Put $A(x,y)=[0<x\le y]$ and take $S(A+3I_0)$. On positive
+endpoints the origin gives zero. At $(0,0)$ any positive turn
+gives zero. At $(0,y)$, $y>0$, a turn above $y$ gives zero by
+strict growth. At $(x,0)$, $x>0$, the value is
+$\min_{z\in D_{i+1}}[x\le z]=[x=1]$. We have obtained precisely
+the table $[x=1,y=0]$. Apply (4) to it and subtract the table
+itself to get $[x=1]$ on $U$, extended by zero. Transposing the
+calculation gives the other indicator.
+\end{proof}
+
+\section{From squares to mixed products}
+
+Let $\B$ be the binary relations on $U$ whose indicator and its
+transpose are available on $U$. By Lemma~\ref{entry}, $\B$ is a
+Boolean algebra closed under transpose. It contains equality,
+order, the first-point indicators and $E(t,x)=[x\in P(t)]$.
+Indeed $M$ already vanishes at the boundary and on positive
+pairs the desired incidence is the conjunction of $t>x$ and
+$M_{tx}=0$.
+
+\begin{lemma}\label{descent}
+Let $F=D_i$ and $G=D_{i+1}$. A satisfiable finite conjunction of
+conditions $R(x,a)$ with $R\in\B$, $a\in F$, has a least witness
+in $U$, lying in $G$. One can also prescribe the entire order and
+incidence diagram over $F$ of a given witness. If $R\in\B$ then
+its relational square $R^2$ belongs to $\B$.
+\end{lemma}
+\begin{proof}
+For a witness in $D_t$ with $t\ge i+2$ expose the face on $D_t$
+where the sum of the required bits attains their number. Each
+parameter belongs to $D_{t-2}$. A whole diagram uses an internally
+finite sum of basic columns, since its pattern is read from the
+witness on this sample. By (i) descend to a no larger witness
+in $D_{t-1}$. Iterate to $G$. Any witness already in $G$
+contributes directly. The nonempty internal trace on $G$ has a
+minimum, and any smaller witness would descend.
+
+For $x,y\in F$ a witness to $R(x,z)\land R(z,y)$ can therefore
+be found in $G$ whenever one exists. Hence the indicator of
+$R^2$ on $F$ is $1-\min\{1,S_+(1-R)\}$, with relations identified
+with their indicators on positive pairs. This is visible by the
+truncation calculation in Lemma~\ref{entry}. Repeat with
+$R^\top$ for the transpose.
+\end{proof}
+
+By (a) every singleton and doubleton in $F$ occurs as a row
+above $c$ in $G$. Expose the selected labels by the sum of their
+equality indicators. An error anywhere on $U$ would occur on $H$
+by Lemma~\ref{descent} over $G$, taking a conjunction for each
+possible kind of error. Thus these are exact rows on $U$.
+
+\begin{lemma}\label{mixed}
+The algebra $\B$ is closed under relational composition.
+\end{lemma}
+\begin{proof}
+Use composition from left to right. For a partition into finitely
+many blocks whose unary indicators belong to $\B$ in both
+positions, suppose $R\subseteq C\times D$ and $S\subseteq D\times A$
+are in $\B$, with $C,D,A$ blocks. Unless all three blocks are equal,
+\[
+           RS=(R\cup S)^2\cap(C\times A).                    \tag{6}
+\]
+Indeed $RR$ and $SS$ can meet the indicated rectangle only if all
+blocks agree. The reversed product $SR$ can be nonempty only if
+$A=C$, in which case it lies in $D\times D$.
+
+Start with the blocks $\{1\}$ and its complement $T$. Compose
+$E\cap(T\times\{1\})$ with $\{1\}\times U$, splitting the latter
+by target block to apply (6). This gives the unary predicate
+for $Y=\{t\in T:1\in P(t)\}$, and transposition gives the
+other position. Refine $T$ into $X=T\setminus Y$ and $Y$.
+Both are nonempty by the singleton rows.
+
+To multiply relations inside one block $C=X$ or $Y$, let $D$ be
+the other of these two blocks. There is a partial function from
+$D$ onto $C$ in $\B$. Take the least member of $P(t)\cap C$
+when present. Its graph is
+\[
+             L=E_{DC}\setminus E_{DC}O_{CC},
+\]
+where subscripts restrict to blocks and $O$ denotes strict
+order. Formula (6) applies. To reach $x\in X$ use a row
+$\{1,x\}$ in $Y$, and to reach $y\in Y$ use a row $\{y\}$
+in $X$. Thus $L^\top L$ is exactly the identity of $C$. For
+$R,S\subseteq C^2$ use
+\[
+                       RS=(RL^\top)(LS).
+\]
+Each product on the right is covered by (6). Within the singleton
+block the product is intersection. Splitting arbitrary relations
+by their source and target blocks finishes the proof.
+\end{proof}
+
+\section{The interpretation}
+
+At this point the hypotheses used for the interpretation in
+\cite[\S\S5--8]{M} have all been verified. We include the
+argument for ease of checking. A class below means a definable
+class in $(U,<,E)$, allowing parameters.
+
+Write $O$ for $<$ and use relational composition from left to
+right. The partial functions
+\[
+       L=E\setminus EO,\quad B=E\setminus EO^\top,\qquad
+       p=LL,\quad q=BL
+\]
+are in $\B$. The first two take the least and greatest row
+member when present. A nonempty row has a least member by
+Lemma~\ref{descent}. A greatest member need not exist.
+Given $x,y\in D_i$, choose successive singleton rows at
+$a<b$ in $D_{i+1},D_{i+2}$ respectively, then a row
+$\{a,b\}$ at $t\in D_{i+3}$. Thus $(p(t),q(t))=(x,y)$.
+This works also on the diagonal.
+
+\begin{lemma}\label{coding}
+Every parameter-free definable binary relation is in $\B$.
+Every unary class has the form $R(x,u)$ for $R\in\B$ and a
+single $u\in U$. Every fixed formula has internal truth tables
+on the standard samples containing its parameters.
+\end{lemma}
+\begin{proof}
+We spell out the pairing argument of relation algebra
+\cite{TG}. Code a one-tuple by itself, and append an entry by
+taking a pair code of the old code and the entry. Its coordinate
+maps $f_j$ are compositions of $p,q$ or the identity. Validity
+is the diagonal $I\cap\bigcap_j f_jf_j^\top$.
+
+Induct on formulas to obtain the diagonal relation on valid
+codes making the formula true. For an atom $R(x_i,x_j)$
+intersect the valid diagonal with $f_i R f_j^\top$. Boolean
+operations are relative to validity. To quantify a last variable,
+use $p^\top T p$ on the old valid diagonal, with $T$ the truth
+diagonal for the longer list. Every particular old code can be
+extended by every entry. For a formula on two variables recover
+its binary relation by $p^\top Tq$. Tuple parameters can now
+be supplied by one code $u$ and decoded in a parameter-free
+formula on $x,u$. For no parameters one may use a dummy $u$.
+
+Finally, tuples of $k\ge1$ entries of $D_i$ have codes by
+$D_{i+3(k-1)}$. Search that square using the internal matrices
+for the coordinate maps and truth diagonal there. This gives
+internal truth tables without a uniform satisfaction predicate.
+\end{proof}
+
+In particular every nonempty class has a least member.
+Every bounded class is a row arbitrarily late. Include its
+parameter code and both bounds in $F$, expose its trace by
+$R(x,u)$, and apply (a). An error on $U$ is witnessed in $H$
+by Lemma~\ref{descent} over $G$. We do not infer that arbitrary
+tuples from $F$ already have codes in $F$.
+
+\subsection*{Using one moving parameter}
+
+We now show why faces alone suffice. Fix a definable family of
+rows, given by a condition $R(t,u)$ on their indices. It must
+depend only on the row $P(t)$ once $u$ is fixed. After choosing
+$F$ containing $u$, take just the first copy of each such row
+above $c=\max F$. The resulting class is
+\[
+  X^*=\{t:R(t,u)\ \land\ M_0(t,c)\},\qquad
+  M_0(t,c)\ \Longleftrightarrow\
+     t>c\ \land\ \neg\exists s\,(c<s<t\land P(s)=P(t)).
+                                                               \tag{7}
+\]
+By Lemma~\ref{coding} both factors are binary relations in $\B$
+when the parameters of the family are coded by $u$. Their two
+bits expose the trace on $H$ by addition whenever it is nonempty.
+Any failure of the bound $\max G$ in $U$ would already occur
+in $H$ by adding one order condition to the conjunction and
+applying Lemma~\ref{descent} over $G$.
+
+\begin{lemma}\label{cycle}
+Fix six points $z_1<\cdots<z_6$ and a definable family of
+nonempty bounded subsets of $U$ given by a condition on rows.
+Adjoin to this family the six rows $\{z_j,z_{j+1}\}$, with
+$z_7=z_1$. Choose $F$ sufficiently late to include the six
+points, a parameter code for the enlarged family and codes
+for the six individual row conditions. For the
+first copies (7) suppose every sampled noncycle row in $G$
+has a coordinate in $K$ off the six anchors where it alone
+has a one. Then $X^*$ is bounded by $\max G$.
+\end{lemma}
+\begin{proof}
+The six first copies exist by bounded realization and leastness.
+Each belongs to $G$ by Lemma~\ref{descent}, using its individual
+row condition and (7). In any affine relation on the
+projected middle labels the private coordinates annihilate all
+coefficients off the cycle. Each anchor forces consecutive
+coefficients to be opposite. The alternating vector does sum
+to zero and gives a relation. These are internal matrix
+calculations in $M^*$ by the internal traces and finite
+induction there. Thus (b) applies. Now use the observation
+following (7).
+\end{proof}
+
+The point of choosing the family before $c$ is that (7) uses
+two binary columns. We will put a large value itself into its
+row, so that the index bounds the value automatically.
+\section{Constructing the sets}
+
+Put $Q(v)=P(v)$ for $v>w$ and $Q(v)=\{x:x<v\}$ otherwise.
+A point is canonical if it is the least with its $Q$-row.
+Let $V$ consist of points belonging to some $Q$-row made up of
+canonical points and closed under taking their $Q$-members.
+This is a first-order definition in $U$. Interpret membership
+by $x\in Q(y)$. Then $V$ is closed under membership and all
+its points are canonical.
+
+Every bounded class $A\subseteq V$ has a unique representative
+in $V$. Take the least $v$ with $Q(v)=A$ by bounded realization.
+If $h$ strictly bounds $A$, the class
+$\{x\in V:x<h\}\cup\{v\}$ is bounded, canonical pointwise and
+closed under members. It too is a row, so $v\in V$.
+This gives Extensionality, Empty Set, Pairing, Union and
+Separation, even for ambient definitions. Least members in the
+order give Foundation. Every point through $w$ is canonical
+since no earlier row contains its own index. This interval is
+bounded and closed under members, hence is a row. Its points
+belong to $V$, forming the ordinals through the first nonzero
+limit $w$. Indeed the order below $w$ is the cut $J=\bigcup_{i<\omega}[0,n_i)^{M^*}$, with
+zero, successors and a predecessor for every nonzero point.
+This gives Infinity and identifies $\omega^V$.
+
+\subsection*{Replacement}
+Let a class function on $A=Q(a)$, $a\in V$, take values
+$y_x\in V$. Choose $z_1<\cdots<z_6$ above $a$. Apply
+Lemma~\ref{cycle} to the family
+\[
+                 \{x,y_x\}\qquad(x\in A,\ y_x>z_6).
+\]
+Include $a$ in $F$. If the first copy $t_x$ is in $G$, the
+member below $a$ lies in $H$ by Lemma~\ref{descent} over $G$,
+using membership in the row and the order bound. This member
+$x$ supplies a private coordinate. Each discarded value is
+at most $z_6$. Every other value is less than $t_x$, hence
+bounded by the lemma. Realization in $V$ gives Replacement,
+including for ambient definitions.
+
+\subsection*{Power Set}
+Fix $a,A$ as above and let $\mathcal S=\{s\in V:Q(s)\subseteq A\}$.
+In $V$ form the set $h$ of all finite subsets of
+$a\times\{0,1\}$, allowing inconsistent assignments. Products
+use Replacement and Union. Starting with the family containing
+only the empty set, adjoin all one-element extensions at each
+step. Recursion on $\omega$ and Union collect the desired family.
+For clarity, a finite history exists by induction using one
+adjunction, and is unique by induction. Replacement collects
+the last values on $\omega$. This uses no Power Set.
+
+Put $D=Q(h)$. A member $r$ of $D$ is correct for $s$ if
+all its pairs give the true membership bits in $Q(s)$. Choose
+$z_1<\cdots<z_6$ above $h$ and use the rows
+\[
+       \{s\}\cup\{r\in D:r\text{ is correct for }s\}
+              \qquad(s\in\mathcal S,\ s>z_6).
+\]
+Include $h$ and a parameter code for $D$ in $F$. For the first
+copies $t_s$ above $c$, put $Y_0=\{t_s:t_s\in G\}$. These
+are exactly the middle labels of (7) other than the six cycle
+labels, so form an internal set. For $r\in D\cap H$ consider
+the column
+\[
+                    C_r=\{t\in Y_0:r\in P(t)\}.
+\]
+Every $r\in D$ gives the same column as some $r'\in D\cap H$.
+Apply Lemma~\ref{descent} over $G$ with membership in $D$ and
+the whole incidence diagram over $G$. In particular we have
+the full column by the empty assignment. We can separate
+each ordered pair by a one-pair assignment, since distinct sets
+in $V$ differ on a member. We can intersect two columns by
+taking the union of their assignments in $D$ and then moving
+that union into $H$.
+
+All three facts concern only the internal table on $Y_0$
+and $D\cap H$. In $M^*$ start with the full column, fix one
+row and eliminate each competitor by intersection. Internal
+finite induction gives a private column. No enumeration of
+$Y_0$ in $V$ is involved. The column lies below $h$, hence
+in $K$, and avoids all anchors. Lemma~\ref{cycle} bounds
+the first copies. Since $s<t_s$ for all retained $s$ and
+the others are bounded by $z_6$, realization in $V$ gives
+Power Set. The ambient order on any set belongs to $V$ by
+Separation on its square. Leastness makes this a well-order
+in $V$, giving Choice. Thus $V\models\ZFC$.
+
+\section{Arithmetic}
+
+Identify $b\in J$ with the label $b+1$ below $w$. This
+preserves zero and successor. For inputs from $D_i$ below $w$
+the output of addition in $V$ lies in a fixed later standard
+sample uniformly on the box. Indeed encode the two inputs
+and $w$ by $D_{i+6}$. The graph as a relation of output to
+code is parameter-free definable, so Lemmas~\ref{descent}
+and~\ref{coding} put the unique output in $D_{i+7}$. Its
+table is internal. The recursion equations hold throughout
+the box, so induction in $M^*$ on the second input gives the
+ambient sum. Thus $J$ is closed under addition with the right
+operation. Repeat for multiplication, using this agreement.
+
+Let $M_0$ be any model of $\PA$ and the first scheme. By
+compactness choose $M^*\succcurlyeq M_0$ with the list above
+and $M_0\preccurlyeq J\preccurlyeq M^*$. Here are the details.
+Include the elementary diagram of $M_0$, require nonstandard
+depth by all standard lower bounds, and put $n_0$ above every
+element of $M_0$. At each standard $i$ require, for each
+arithmetic existential formula with parameters below $n_i$,
+a witness below $n_{i+1}$ whenever true. For a finite fragment
+choose a definable $f(s)>s$ bounding all least witnesses of
+the finitely many formulas on boxes through $s$. Arithmetic
+induction gives the bound and all finite iterates. Starting
+above the finitely many specified elements, the iterates form
+a definable unbounded class. The first scheme supplies a passing
+list long enough from that class. This proves finite
+satisfiability. The witness criterion gives elementarity of
+$J$ in $M^*$, and the diagram gives the other inclusion.
+Thus every arithmetic theorem of $\ZFC$ holds in $J$ and in
+$M_0$. Completeness finishes the proof of Theorem~\ref{main}.
+
+\section{The change at order two}
+
+There is a sharp distinction between orders two and three. Use
+exactly the same problem, replacing order three by order two in
+(1). Write $h_i=n_{i+1}-n_i$.
+
+\begin{theorem}\label{invol}
+For involutions, $\PA$ proves both schemes. More precisely, the
+bounds
+\[
+                h_i\ge 2\cdot4^{n_i}\quad(0\le i\le d-2)
+\]
+are necessary and sufficient. The last gap may be one.
+\end{theorem}
+\begin{proof}
+In a triple, each $S\subseteq F$ gives two faces,
+$S$ and $S\cup(K\setminus F)$. For the first use the sum of
+equality bits, allowing the empty face separately. For the second
+maximize $[x\le c]-\sum_{a\in F\setminus S}[x=a]$. There are
+new lower labels, so these are distinct. The $2^{|F|+1}$ rows
+in (a) need different new upper labels in $G$.
+
+For sufficiency the case $d<2$ is immediate by using
+independent pair coordinates. Otherwise take initial segments in
+both halves. All lower rows and initial upper rows are empty.
+At each step $i\le d-2$ give a new upper vertex to every pair
+$(S,b)$, $S\subseteq D_i$, $b\in\{0,1\}$. Its row consists of
+$S$ and, if $b=1$, all lower labels beyond $n_i$. Extra vertices
+may repeat the empty row. At the final step give one new upper
+vertex the row $D_{d-1}$ and all others empty rows. Adjacency
+means orthogonality on distinct positive labels.
+
+Choose as pair coordinates the three required tables, adding
+$[x,y>0]$ and $[x=y=0]$ at every stage except the last.
+If $T^2=1$, then $\|u_x-Tu_y\|=\|u_y-Tu_x\|$. Any symmetric
+visible table is constant on the following five types of pairs.
+\[
+       (0,0),\quad\text{one zero},\quad
+       \text{equal positive},\quad
+       \text{adjacent},\quad\text{distinct positive nonadjacent}.
+\]
+Indeed symmetry forces equal coefficients for the two order
+tables. Before the last stage all five indicators are visible,
+since the positive diagonal is visible and $M$ off that diagonal
+detects positive nonadjacency.
+
+For (1) we need only check that the square of such a table is
+again constant on these types. Turns through zero or an endpoint
+are determined by the type, using symmetry to interchange the
+endpoints. At each step $i\le d-2$, all possible assignments of
+adjacencies to one or two old positive labels occur among the
+new upper labels. This settles all these steps.
+
+At the final step a symmetric visible table has the form
+$A=\alpha+\beta M+\gamma[x\ne y]$. Its value on distinct
+labels is $r=\alpha+\gamma$ or $r+\beta$, with $r$ applying
+to adjacent pairs and to pairs containing zero. For two positive
+endpoints the turn at zero gives $2r$. The cost $2(r+\beta)$
+also occurs, since there is a common nonneighbor distinct from
+both endpoints in $D_{d-1}$. Indeed, among the vertices assigned
+to $(S,b)$ at step $d-2$, avoiding an endpoint in $D_{d-2}$
+or a new lower endpoint fixes at most one bit to zero. Avoiding
+a new upper endpoint deletes just that label. There are at least
+three bits, so two such requirements always leave a choice.
+Thus the best turn away from the endpoints costs
+$2\min(r,r+\beta)$. With just one positive endpoint, a distinct
+nonneighbor is available by the same argument, and the final
+upper vertex with row $D_{d-1}$ supplies a neighbor. With both
+endpoints zero there is nothing to check. This proves (1).
+
+For the face tests, the labels of $H$ outside $F$ comprise one
+group of new lower labels and groups of new upper labels indexed
+by their trace $S$ on $F$. Each group has constant pair coordinates
+against $F$. Indeed old upper rows are uniform on new lower labels.
+Each group has its first member in $G$, proving (i), and the two
+choices of $b$ give (a). In (b) any selected upper group contributes
+in $G$ exactly two possible projected vectors up to affine change,
+\[
+                    (\one_S,0),\qquad(\one_S,\one_{K\setminus F}),
+\]
+both present. Repetitions give a two-term relation. Two different
+groups give a parallelogram. A single group without repetitions
+has only two labels. Thus the six-term test never triggers.
+
+All constructions are finite with elementary bounds. In $\PA$,
+successive eventuality follows directly, and a definable unbounded
+class supplies the required list by choosing its members successively.
+\end{proof}
+
+This proves optimality of order three among the fixed finite
+orders for this formulation, assuming consistency of $\PA$.
+The identity alone also satisfies the weaker upper bound.
+
+
+\begin{thebibliography}{9}
+\bibitem{M} \emph{Minkowski sums, two-edge paths and the arithmetic
+of set theory}, companion paper.
+\bibitem{TG} A.~Tarski and S.~Givant,
+\emph{A Formalization of Set Theory Without Variables},
+Amer. Math. Soc. Colloquium Publications 41, 1987.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,416 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9.15in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\Ar}{\operatorname{Ar}}
+\newcommand{\ev}{\forall^{\!*}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\lex}{\mathrm{lex}}
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\title[One label and omitted pairs]{One label and omitted pairs}
+\begin{abstract}
+One old label per face suffices to recover the arithmetic of
+set theory if the projection test may use a later sample.
+There is no separate pair axiom. For each label the first
+partner missing from a table of codes would itself be visible
+with that label as the only parameter. A face can then request
+the very pair whose code was missing. Two distance products
+implement this diagonal argument.
+\end{abstract}
+\maketitle
+
+\section{The problem}
+
+For $0<n_0<\cdots<n_d$, order $N=2n_d$ labels in two halves.
+Choose a row $P(v)\subseteq[1,v)$ at each label. Let $M$
+be symmetric with diagonal $2N$ and
+$M_{xv}=[x\notin P(v)]$ for $x<v$.
+Take nested $D_i$ consisting of the first $n_i$ lower labels
+and any $n_i$ upper labels including $w=n_d+1$.
+On $D_i^2$ take a rational vector space $\W_i$ of tables
+containing constants, both strict order indicators and $M$.
+For $A,B\in\W_{i+1}$ require that the table
+\[
+               \min_{z\in D_{i+1}}(A(x,z)+B(z,y))
+                      \qquad (x,y\in D_i)
+\]
+belong to $\W_i$. As in \cite{M} one may take the least
+spaces. A face on $D_j$ at $a$ consists of all maximizers
+of $A(x,a)$ on $D_j$ for some $A\in\W_j$.
+Allow the empty face as well.
+
+For every $F=D_i,G=D_{i+1},H=D_{i+2}$ let $c=\max F$.
+\begin{enumerate}
+\item[(i)] Each nonempty face on $H$ at any $a\in F$ has
+its least member in $G$.
+\item[(a)] For any face $X$ on $H$ at any $a\in F$,
+if $X\subseteq[1,c]$, some $v\in G$ above $c$ satisfies
+$P(v)\cap H=X$.
+\item[(b)] Put $L=D_{\min(i+6,d)}$. For each face $X$ on
+$H$ at any $a\in F$ with $X\subseteq(c,N]$, consider the rows
+\[
+        (1,\one_{P(v)\cap K})\qquad (v\in X\cap G),
+             \qquad K=L\cap[1,c].
+\]
+If their relation space has dimension one and a generator with
+three positive and three negative entries, require
+$X\subseteq[1,\max G]$.
+\end{enumerate}
+
+\begin{theorem}\label{main}
+Over $\PA$ each of the following schemes has deductive closure
+$\Ar(\ZFC)$, the first-order arithmetic theorems of $\ZFC$.
+For every standard $d$ require a passing list of length $d+1$
+in every unbounded arithmetically definable class of positive
+integers with parameters. Alternatively require
+$\forall n_0>0\ \ev n_1\cdots\ev n_d$ that the list passes,
+with $\ev$ meaning for all sufficiently large integers.
+In (b) the anchor $a=c$ alone suffices.
+\end{theorem}
+
+The same theorem holds if the face in (b) is taken on $L$
+instead. The proof below works for either choice. We keep
+the larger projection domain to make the missing-pair
+argument transparent. The companion paper \cite{D} shows
+that a single extra stage already suffices.
+
+Write $T^-$ for $\ZFC$ without Power Set, with a predicate
+$\prec$ for a setlike global well-order. This is a linear
+order having a least element on each nonempty set, whose
+proper initial segments cut off by individual points are
+sets. Include Separation and Replacement for formulas using
+$\prec$.
+
+\begin{theorem}\label{undelayed}
+Use $L=H$ throughout. Each scheme over $\PA$ proves
+every theorem of $\Ar(T^-)$. In (b) one may again allow
+only the anchor $c$.
+\end{theorem}
+
+The converse bound is addressed in \cite[Theorem~1]{P}.
+The argument for Theorem~\ref{undelayed} requires no
+restriction on the number of members of a sampled row,
+nor any prior bound on the complexity of a class formula.
+
+\section{The missing pair}
+
+Work in an ambient model of $\PA$ with a passing list of
+nonstandard depth. Use standard stages and put
+$U=\bigcup_{i<\omega}D_i$. All rows in the proof are
+restricted to $U$. A binary relation is available if its
+indicator and transpose have internal tables in $\W_j$
+at every standard $j$. The following preliminary facts use
+only (i).
+
+First, available relations are closed under Boolean operations
+and include order, equality and $E(v,x)=[x\in P(v)]$.
+Indeed for conjunction or disjunction, clip sums of bits
+at one by the entrywise truncation calculation of
+\cite[Lemma~4]{M}, starting five stages later.
+For $E$ combine order with $M-2N[x=y]$.
+Second, a nonempty section of an available relation at
+$a\in D_i$ has its first point in $D_{i+1}$.
+Any witness in a later sample descends one stage at a time
+by (i), never increasing. A smaller witness than the internal
+minimum in $D_{i+1}$ would descend too.
+
+Third, if the intermediate points in a relational composition
+on $D_i^2$ can always be found in $D_{i+r}$, uniformly for
+standard $i$ with a fixed positive $r$, then the composition
+is available. Take the distance product of the two complementary
+bits there, restrict to $D_i^2$ and detect the zeros.
+Restriction uses a further product with $3[x\ne y]$ for each
+step after the first. To obtain bits, start five stages
+later and clip at one, as above. Transpose by reversing the
+factors.
+
+In particular the partial function selecting the first point
+of a row of any available relation is available. To test for
+an earlier member it suffices to use the first member itself
+as the intermediate point, so $r=1$ works. Applying this
+twice, deleting the first member before the second application,
+gives available partial functions $f,g$ sending $v$ to the
+first and second members of $P(v)$ respectively. We write
+$[f(v)=a]=0$ when $f$ is undefined, and similarly for $g$.
+
+\begin{lemma}\label{missing}
+For every $a<b$ in $D_i$ there exists $t\in D_{i+4}$
+with $f(t)=a$ and $g(t)=b$.
+\end{lemma}
+\begin{proof}
+Fix $a\in D_i$. Form a table on $D_{i+3}^2$ by
+\[
+ C(x,a)=1+[x\le a]-
+   \min_{t\in D_{i+4}}\big([g(t)\ne x]+[f(t)\ne a]\big).
+\]
+This is a visible table by one product. On the indicated
+column it takes only the values zero and one. Indeed (a)
+gives a singleton row for $a$ at a point $v\in D_{i+1}$.
+Its true first member is $a$, since it lies in $D_{i+2}$
+by (i) and the requested trace there is $\{a\}$. Thus the
+minimum in the display is at most one. If $x\le a$, it
+equals one by strict increase of the first two members.
+Consequently $C(x,a)=0$ precisely when $x>a$ and the pair
+$(a,x)$ is missing among the codes in $D_{i+4}$.
+
+Suppose the pair $(a,b)$ is missing with $b\in D_i$.
+Take the internal first zero $\beta$ of this column.
+Then $a<\beta\le b$. The face of zeros on $D_{i+3}$
+has its least point in $D_{i+2}$ by (i). Hence $\beta\in H$.
+It need not lie in $F$.
+
+A second product gives on $H$ the score
+\[
+       \min_{z\in D_{i+3}}\big([z\ge x]+C(z,a)\big)
+                        -C(x,a)+[x=a].
+\]
+The minimum is exactly $[x\le\beta]$, as seen by using
+$z=\beta$ and the fact that every earlier entry is one.
+Here $C$ restricts to $H$ by a product with a large
+off-diagonal penalty. The maximizing labels are exactly
+$a,\beta$, both with score one. Since $\beta\le\max F$,
+clause (a) gives $t\in G$ with $P(t)\cap H=\{a,\beta\}$.
+Both $f(t)$ and $g(t)$ lie in $H$ by (i) at $t$, so these
+are their actual values in $U$. This contradicts
+$C(\beta,a)=0$.
+\end{proof}
+
+\begin{corollary}\label{comp}
+If $a,b\in D_i$ and $R,S$ are available, a satisfiable
+conjunction $R(x,a)\land S(x,b)$ has its first solution
+in $D_{i+5}$. All relational compositions are available.
+\end{corollary}
+\begin{proof}
+For $a=b$ use Boolean closure. Otherwise take $a<b$ after
+interchanging conditions if needed. For any available partial
+function $h$ and relation $R$ the relation $R(x,h(t))$
+is available, using one stage for the unique intermediate
+value whenever it exists. Thus the desired solutions
+are a single section at a code $t$ from Lemma~\ref{missing},
+via $R(x,f(t))\land S(x,g(t))$. Use (i) at $t$.
+The result on composition follows by taking the two sections
+whose common witness is the required intermediate point.
+\end{proof}
+
+\section{Applying the interpretation}
+
+We detail the changes to the proof of \cite{B} to keep
+track of the samples used by (b). For Theorem~\ref{main} the upper bound there
+by the construction in the constructible universe applies
+unchanged. In the passage from $F$ to $G$ it reserves
+first members, pairs with identical diagrams on the interval
+through $c$ whenever available, and rows for unions of
+bounded parts, for the extension partitions at \emph{every}
+remaining depth. A face with one label from $F$ on any of
+the later samples is a trace of such a union. The argument
+giving (b) thus applies to $L$, including the terminal cases.
+
+For the converse use $p=f\circ f$ and $q=f\circ g$.
+Every ordered pair $x,y\in D_i$ has a simultaneous preimage
+in $D_{i+6}$. Indeed request a singleton for $x$ in $D_{i+1}$
+and one for $y$ in $D_{i+2}$, at labels $a<b$, respectively.
+Use Lemma~\ref{missing} at stage $i+2$.
+Together with Corollary~\ref{comp}, these projections give
+the formula interpretation of \cite[\S3]{B}.
+One appends an entry to a tuple code using $p,q$.
+Atoms on codes are computed by composing with the coordinate
+projections. Existential quantification takes the image of
+the truth diagonal under the projection forgetting the last
+entry. Every old code extends by every point, which verifies
+the existential step. Thus every parameter-free binary
+formula is available and every unary class with parameters
+is a single section at a parameter code. Internal truth
+tables for tuples of length $k\ge1$ from $D_i$ are obtained
+by searching codes in $D_{i+6(k-1)}$.
+
+In particular every nonempty definable class has a least
+element. Every bounded definable class occurs arbitrarily
+late as a row. Otherwise the first offending parameter code
+for a fixed formula gives a parameter-free offending class.
+Use (a) at $c$ with $F$ sufficiently large. A discrepancy at
+the resulting row in $G$ would already have a first witness
+in $H$ by (i).
+
+\section{The undelayed interpretation}
+
+The preceding argument through the row property did not use
+(b). We now use that clause and allow either $L=H$ or the
+larger $L$ of Theorem~\ref{main}.
+
+\begin{lemma}\label{rank}
+Suppose a parameter-free definable family of bounded rows
+avoids six distinct parameter-free definable points
+$z_1,\ldots,z_6$ in $F$. Take the first copy of each row
+above $c$. If the copies in $G$ give affinely independent
+rows on $K$ internally, then the union of the family is
+bounded by $\max G$.
+\end{lemma}
+\begin{proof}
+Adjoin the six rows $\{z_j,z_{j+1}\}$ with $z_7=z_1$.
+Let $X^*$ be the first copies above $c$ of the enlarged family.
+The definition of $X^*$ is binary in an index and $c$, since
+equality of two rows is first-order definable. Each cycle
+copy belongs to $G$ by (i) applied to its individual
+definition at $c$. The traces $X^*\cap H$ and $X^*\cap L$
+are both faces at $c$ on the respective samples.
+
+In a relation on $X^*\cap G$ the six cycle columns force
+the edge coefficients to alternate. These coefficients
+contribute zero to every column, including the initial one.
+The other coefficients vanish by independence. The alternating
+vector itself works, so (b) gives $X^*\cap H\subseteq[1,\max G]$.
+
+Put $g=\max G$. If the original family has a member row
+containing some point above $g$, consider all indices of
+such rows, without any restriction on their occurrence.
+This is a single section at $g$. Its first point $t$ lies
+in $H$ by (i). It exceeds $g$ since rows consist of predecessors.
+Moreover $t$ is automatically the first copy above $c$,
+since any earlier copy would satisfy the very same condition.
+Thus $t\in X^*\cap H$, a contradiction.
+\end{proof}
+
+For the interpretation, put $Q(v)=P(v)$ above $w$ and
+$Q(v)=[1,v)$ otherwise, with intervals in $U$. Here $w$ is
+definable as the first nonminimum point with no immediate
+predecessor. Indeed the lower half is the successive union
+of initial intervals with strictly increasing lengths.
+Call a label canonical if it is first with its $Q$-row.
+Let $V$ consist of points lying in a $Q$-row of canonical
+points closed under taking $Q$-members. Interpret $x\in v$
+by $x\in Q(v)$ and $x\prec v$ by $x<v$.
+
+All points of $V$ are canonical and $V$ is closed under
+membership. Every bounded definable class $A\subseteq V$
+is represented in $V$. Take the first $v$ with $Q(v)=A$
+using the row property. If $h$ bounds $A$, the class
+$\{x\in V:x\le h\}\cup\{v\}$ consists of canonical points
+and is closed under membership. It is bounded, so is a
+row too, giving $v\in V$. In particular the initial segments
+of $\prec$ are sets.
+
+Extensionality follows from canonicity, and the least point of
+a nonempty set supplies Foundation. The preceding representation
+gives Empty Set, Pairing, Union and Separation for arbitrary
+ambient formulas. Every nonempty set has a $\prec$-least member,
+as does every nonempty definable class. All labels through
+$w$ are canonical, and they form a bounded class closed under
+membership. Hence they are in $V$, representing ordinals
+through the first nonzero limit. This gives Infinity and
+$\omega^V=w$.
+
+\subsection*{Replacement}
+Fix an ambient formula defining a function on $A=Q(a)$,
+$a\in V$, with values $y_x\in V$. If the values are unbounded,
+take the first code of such data, including $a$ and all
+parameters. This is possible by leastness and the coding in
+Section 3. The data are now parameter-free definable.
+Use the first six labels above $a$ as $z_1,\ldots,z_6$,
+take $F$ containing $a$ and these labels, and use the rows
+\[
+                 \{x,y_x\}\qquad (x\in A,\ y_x>z_6).
+\]
+Their union is unbounded and they avoid the six points.
+For a first copy $t\in G$ above $c$, the first member $x$
+of its row is in $H$ by (i) at $t$. This is a private
+column below $a$ in $K$, since the other outputs are above
+$a$ and the function has only one value for each input.
+Having a private column for every such row is an internal
+assertion by the tables of Section 3. Thus the rows are
+linearly independent internally, contrary to Lemma~\ref{rank}.
+
+The bounded range is represented, giving Replacement for
+ambient definitions, in particular those using $\prec$.
+Products now exist, so $\prec$ restricts to an actual
+well-order of each set by Separation. This gives Choice.
+Collection also follows, by taking the $\prec$-least
+witness before applying Replacement. Thus $V\models T^-$.
+
+\newpage\section{The delayed case and arithmetic}
+
+For the larger $L$ we may apply the proper-prefix argument
+of \cite[\S5]{B}. Suppose Power Set fails. There is a least
+ordinal $\alpha$ of failure. Indeed the order type of any
+well-ordered set exists by collecting the unique partial
+collapses by Replacement at each stage. Bijections transport
+power sets and Separation gives a first failure up to
+any witness. Hence $\alpha$ is parameter-free definable.
+The proper prefix pairs
+$(\xi,B)$ with $\xi<\alpha$ and $B\subseteq\xi$ form a set
+by Replacement. Use its canonical label as the bound, and
+the next six labels as cycle points. These points are all
+parameter-free definable. Take $F$ containing them. For each subset $s$ of $\alpha$
+indexed beyond the cycle points use the row
+\[
+          \{s\}\cup\{(\xi,B): B\cup\{\xi\}\le_{\lex}s\}.
+\]
+Order bit strings with zero before one at the first
+difference. If $s<_{\lex}s'$ in this order, take their first
+differing position $\xi$ and common prefix $B=s\cap\xi$.
+Then $s<_{\lex} B\cup\{\xi\}\le_{\lex}s'$. Thus the cuts
+are strictly nested.
+For two copies in $G$ the least witness to the proper
+difference is below the prefix bound and belongs to $L$
+by Corollary~\ref{comp}. The restricted cuts are therefore
+still distinct and nested. Internally, order them by size
+and take the initial column of ones together with a column
+gained at each strict inclusion. This triangular minor proves
+affine independence. Lemma~\ref{rank} now bounds all
+the $s$, since each large $s$ itself occurs in its row.
+Representing the bounded class of subsets contradicts the
+choice of $\alpha$. Thus the delayed interpretation satisfies
+$\ZFC$.
+
+For clarity we finish the arithmetic argument in both cases.
+Over any model $M_0$ of the selection scheme use its elementary
+diagram to obtain an elementary extension $M^*$ carrying the
+list of nonstandard depth used above. Require $n_0$ to exceed
+the elements of $M_0$. For each fixed arithmetic existential
+formula on parameters below $n_i$ and each standard $i$, require
+a witness below $n_{i+1}$ whenever a witness exists. For a
+finite fragment choose a definable $f(s)>s$ bounding the
+least witnesses for the finitely many formulas on parameter
+boxes through $s$. Induction in $\PA$ gives the bounds and
+the iterates. Apply selection on the unbounded class of
+iterates starting sufficiently high, at sufficiently large
+standard depth. This proves finite satisfiability.
+
+By the witness criterion
+$M_0\preccurlyeq J\preccurlyeq M^*$ where
+$J=\bigcup_{i<\omega}[0,n_i)^{M^*}$.
+The correspondence $b\mapsto b+1$ carries $J$ to the members
+of $w$, preserving zero and successor. The interpreted graph
+of addition is an ambient binary relation of output to pair
+code. Codes for inputs from $D_i$ occur in $D_{i+6}$, so (i)
+puts the outputs in $D_{i+7}$. The internal table there and
+the recursion equations give ambient addition by induction
+in $M^*$ on the second input in each old box. The same argument
+now applies to multiplication. This identifies the arithmetic
+of $V$ with $J$. Thus all arithmetic theorems of the respective
+set theory hold in $M_0$. The eventual scheme implies selection
+by successive choices. Completeness proves the claimed lower
+bounds, finishing both theorems.
+
+\begin{thebibliography}{9}
+\bibitem{M} \emph{Minkowski sums, two-edge paths and the
+arithmetic of set theory}, companion paper.
+\bibitem{B} \emph{Two anchors, lexicographic cuts and Power
+Set}, companion paper.
+\bibitem{D} \emph{One more sample for Power Set}, companion paper.
+\bibitem{P} \emph{The exact strength of one label without delay}, companion paper.
+\end{thebibliography}
+\end{document}
+

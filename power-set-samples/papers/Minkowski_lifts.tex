@@ -1,0 +1,766 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9.15in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\Ar}{\operatorname{Ar}}
+\newcommand{\ev}{\forall^{\!*}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[Minkowski sums and arithmetic]{Minkowski sums, two-edge paths\\and the arithmetic of set theory}
+\begin{abstract}
+We replace the recursive partition in the six-vertex rule by
+one configuration of ordered pairs per sample. Equal convex
+combinations of points must give equal Minkowski combinations
+of the polytopes of two-edge paths. Equivalently, maximal Lipschitz
+extension between congruent copies preserves affine measurements.
+Testing faces then gives
+exactly the arithmetic of ZFC over Peano arithmetic.
+The key finite identity recovers entrywise truncation from the
+distance product and linear operations, even on shrinking domains.
+A fixed family of rows and their first occurrences above a moving
+cut suffice for the set-theoretic part.
+\end{abstract}
+\maketitle
+
+\section{A problem about faces}
+Fix positive integers $n_0<\cdots<n_d$ and set $N=2n_d$.
+Take an ordered simplex $0,u_1,\ldots,u_N$ with Gram matrix
+$M$ on its nonzero vertices having diagonal $2N$ and off-diagonal
+entries zero or one. Equivalently choose arbitrary rows
+\[
+             P(v)=\{x<v:M_{xv}=0\}\subseteq[1,v).
+\]
+Strict diagonal dominance gives the converse. Take nested
+samples $D_j$ of the labels, consisting of the first $n_j$
+points in the lower half and any $n_j$ in the upper half
+including the first, $w=n_d+1$. Thus $D_d=[1,N]$.
+
+\subsection*{One condition on consecutive samples}
+For each sample take points $p_j(x,y)$ indexed by ordered
+pairs in $D_j^2$, allowing coincidences. Require each of
+\[
+             [x<y],\qquad [x>y],\qquad M_{xy}
+\]
+to be an affine function of $p_j(x,y)$. Brackets denote truth
+values. For $x,y\in D_j$, $j<d$, form the polytope
+\[
+ B_j(x,y)=\conv\{(p_{j+1}(x,z),p_{j+1}(z,y)):z\in D_{j+1}\}.
+\]
+For any probability vectors $\lambda,\mu$ on $D_j^2$ require
+\[
+     \sum\lambda_{xy}p_j(x,y)=\sum\mu_{xy}p_j(x,y)
+     \ \Longrightarrow\
+     \sum\lambda_{xy}B_j(x,y)=\sum\mu_{xy}B_j(x,y).
+                                                               \tag{1}
+\]
+The sums on the right are Minkowski sums. Equivalently the
+assignment $p_j(x,y)\mapsto B_j(x,y)$ extends to an affine map
+on the convex hull with values in the convex sets under
+Minkowski combination.
+
+\subsection*{Three consecutive samples}
+Write $F=D_i$, $G=D_{i+1}$, $H=D_{i+2}$, $c=\max F$ and
+$K=H\cap[1,c]$. In a product of $|F|$ copies of the space at
+$H$, form
+\[
+     C=\conv\{v_x:x\in H\},\qquad
+     v_x=(p_{i+2}(x,a):a\in F).
+\]
+For each face of $C$, including the empty face and $C$, take
+$X$ to be all labels on it and put $Y=X\cap G$. Require
+\begin{enumerate}
+\item[(i)] If $X\ne\varnothing$, then $\min X\in G$.
+\item[(a)] If $X\subseteq K$, then $P(v)\cap H=X$ for some
+$v\in G$ above $c$.
+\item[(b)] Suppose all points of $X$ exceed $c$. Project the
+$u_y$, $y\in Y$, orthogonally onto the span of the $u_z$, $z\in K$.
+If these labels are distinct vertices of an iterated pyramid
+over the cyclic four-polytope on six vertices, require
+$X\subseteq[1,\max G]$. Zero pyramid steps are allowed.
+\end{enumerate}
+
+\begin{theorem}\label{main}
+Let $L$ mean that these data exist. Each of the following schemes
+over $\PA$ has deductive closure $\Ar(\ZFC)$, the arithmetic
+theorems of $\ZFC$ on its natural numbers. The depth $d$ ranges
+over standard nonnegative integers.
+\begin{enumerate}
+\item Every arithmetically definable unbounded class of positive
+integers, with number parameters, contains a list of length $d+1$
+satisfying $L$.
+\item $\forall n_0>0\ \ev n_1\cdots\ev n_d\
+L(n_0,\ldots,n_d)$, where $\ev$ means for all sufficiently large
+integers.
+\end{enumerate}
+One can insist that each $p_j$ be an orthogonal projection of
+the tensor points $u_x\otimes u_y$. One can also replace faces
+by arbitrary closed halfspaces.
+\end{theorem}
+
+The three tests are those of \cite[Corollary 8]{N}. There is
+no partition or recursion on tuples in the statement. The
+construction still uses an order, nested samples and the three
+tests. No claim about a classical theorem on Minkowski sums
+alone is intended.
+
+\section{Eliminating the point configurations}
+Let $\W_j$ be the space of matrices on $D_j^2$
+obtained by applying an affine functional to $p_j$.
+We say that these matrices are visible at $j$. Write
+\[
+             (A\star B)(x,y)=
+                 \min_{z\in D_{j+1}}\{A(x,z)+B(z,y)\}
+                 \quad(x,y\in D_j) .                         \tag{2}
+\]
+This is a restriction of the min-plus or distance product
+\cite{D}. It takes the shortest two-edge path.
+
+\begin{lemma}\label{dual}
+Condition (1) is equivalent to $A\star B\in\W_j$ for all
+$A,B\in\W_{j+1}$. There is a least simultaneous choice of
+spaces containing the constants and the three prescribed
+matrices. Testing just this choice is equivalent to existence
+in Theorem~\ref{main}. Rational arithmetic suffices.
+\end{lemma}
+\begin{proof}
+Every affine relation is a scalar multiple of a difference
+of probability vectors. The minimum of a linear functional
+on a Minkowski combination is the corresponding combination
+of its minima. These minima determine a compact convex set
+by separation \cite{S}. On $B_j(x,y)$ the minimum is (2),
+up to a constant, since a functional on the product splits
+as a sum. Thus (1) asks precisely that every (2) respect all
+affine relations on $p_j$. This is membership in $\W_j$.
+
+Conversely any space containing the constants is realized by
+taking its basis functions as coordinates. It is also realized
+by orthogonal projection. The tensors in the statement are
+linearly independent. On their span take the subspace of
+vectors whose inner products with the tensors give a matrix
+in $\W_j$, and project onto that subspace. The possible linear
+functional values are exactly $\W_j$.
+
+Intersections preserve the requirements. Moreover any face
+exposed using smaller spaces is still exposed using larger
+ones, since its exposing values are sums
+$\sum_{a\in F} A_a(x,a)$ with $A_a\in\W_{i+2}$. The same
+holds for halfspaces. This proves the least-choice assertion.
+
+For an explicit algorithm start at the last sample with just
+the span of the required matrices and constants. Moving to a
+preceding sample add the span of all products (2) to that
+initial span. To compute it, write the inputs in the given
+rational bases. For each choice of minimizing indices impose
+the weak linear inequalities that make this choice correct.
+On this rational cone the output is linear. Compute the span
+of its image by successively looking for an output outside the
+span already found. This is a finite disjunction of linear
+feasibility tests after normalizing one strict inequality.
+Rational elimination suffices and the dimension bounds the
+number of increases. Faces and halfspaces likewise use linear
+feasibility. These finite loops and rational operations give
+a uniform arithmetic test, with their verification by induction
+in $\PA$. We use these rational spaces below.
+\end{proof}
+
+\subsection*{An equivalent extension principle on the original simplices}
+There is a classical metric way to state (1). For each $j<d$
+take \emph{any} two congruent copies $(u'_x),(u''_z)$ of the
+nonzero sample $D_{j+1}$ in a common Euclidean space, with
+their origins identified. Allow the ambient dimension to grow.
+Suppose the cross distances $A(x,z)=\|u'_x-u''_z\|$ are
+visible at $j+1$. Give the second copy heights $B(z,y)$
+visible at $j+1$, one function of $z$ for each $y\in D_{j+1}$.
+Assume each function is $1$-Lipschitz. Extend each to the first
+copy by its pointwise largest $1$-Lipschitz extension.
+Require that the resulting heights at $u'_x$ for $x,y\in D_j$
+be visible at $j$.
+
+\begin{proposition}\label{extension}
+This requirement is equivalent to (1). It suffices to use
+copies with the two spans arbitrarily close to orthogonal.
+\end{proposition}
+\begin{proof}
+The extension is (2) by the McShane--Whitney formula
+\cite[Theorem 2.3]{Gutev}. Indeed these values satisfy the
+Lipschitz inequalities by the triangle inequality, agree with
+the data on the second copy, and are upper bounds on any
+extension. Thus (1) suffices.
+
+Conversely take arbitrary visible matrices $A,B$ at $j+1$.
+Put $R=2\sqrt N$, the distance between vectors from orthogonal
+copies. Prescribe cross distances $R+\varepsilon A(x,z)$ for
+small positive $\varepsilon$, retaining both sample Gram
+matrices. This is possible. The required cross inner products are
+\[
+       2N-\tfrac12(R+\varepsilon A(x,z))^2
+          =-R\varepsilon A(x,z)-\tfrac12\varepsilon^2 A(x,z)^2 .
+\]
+The block Gram matrix stays positive definite since at zero it
+is the direct sum of two positive definite matrices. The cross
+distances are visible, and $\varepsilon B$ gives Lipschitz
+data for small enough $\varepsilon$ since the sample is finite.
+The prescribed extension is $R+\varepsilon(A\star B)$.
+Subtract the constant and divide by $\varepsilon$. Apply
+Lemma~\ref{dual}.
+\end{proof}
+
+Even the boundary heights can be distances. Take a third copy
+$(u'''_y)$ and use only $B(z,y)=\|u''_z-u'''_y\|$.
+These data are automatically Lipschitz. To recover arbitrary
+inputs in the converse, prescribe the two consecutive cross
+distance matrices $R+\varepsilon A$ and $R+\varepsilon B$,
+leaving the first and third spans orthogonal. The identical
+argument at the direct sum of three copies gives the answer
+$2R+\varepsilon(A\star B)$. Thus it suffices to require that
+visible distances between consecutive copies give visible
+shortest broken paths through a vertex of the middle copy.
+
+The two-copy formulation uses one sample at a time and no metric
+on words of growing length. The height measurements on ordered pairs are still
+part of the rule. Lemma~\ref{dual} gives a rational test even
+for this Euclidean formulation.
+
+\subsection*{The six-vertex calculation}
+For $y>c$ the projection in (b) has coordinates
+$\one_{P(y)\cap K}$ after a common invertible affine change.
+Indeed take inner products with the independent vectors indexed
+by $K$ and subtract each coordinate from one. The test in (b)
+asks that the row relations on
+\[
+              (1,\one_{P(y)\cap K})\qquad(y\in Y)
+\]
+have dimension one, with exactly three entries of each sign
+in a generator. Zeros are allowed. They are precisely the
+apices, as deleting any such point lowers affine dimension by
+one. On the other six labels the possible affine values are
+the vectors perpendicular to the relation. Thus a proper subset
+is exposed exactly when its complement meets both signs. This
+gives the face lattice of six points on the four-dimensional
+moment curve, by the alternating signs of the Vandermonde
+cofactors. Conversely that base is simplicial, so has no apex
+(a facet would have five vertices). Its complete graph rules
+out a sign class of size one or two. See also \cite{A}.
+
+\section{The upper bound}
+
+Every witness for the original six-vertex problem gives a
+witness here, even with halfspaces. To see this, give tuples
+at $D_d$ their order and Gram diagram. At $D_j$ record the
+diagram together with the set of records obtained by appending
+one member of $D_{j+1}$. Equal records stay equal on selecting
+coordinates, including permutations and repetitions, by induction.
+Take $p_j(x,y)$ to be the unit coordinate vector indexed by
+the record of the pair. Equal records give identical polytopes
+$B_j$ by selecting two subpairs of each extension. Distinct
+vectors are independent, proving (1). The vector $v_x$ depends
+only on the record of the list of $F$ followed by $x$. Thus
+all tests here were among the old ones.
+
+Here is the existence argument in brief. In the constructible
+universe, which has the same arithmetic \cite{G}, assign to
+each ordinal $v$ a row $P(v)\subseteq v$ so every set of ordinals
+occurs arbitrarily late. In the canonical set-like well-order
+process pairs $(A,\xi)$ of a set of ordinals and an ordinal.
+Give $A$ the first index above $\xi$, all members of $A$ and
+all earlier assigned indices. Each history is a set. Give the
+empty row to unused indices.
+
+Compute the records with all ordinals available for each
+extension, using order and incidence. For each fixed depth
+these are definable on finite tuples and there are finitely
+many possibilities at each arity, by taking finite power sets.
+Start at $w=\omega$ with the prescribed natural segment and
+any upper sample of size $n_0$ including $w$. From each sample
+$F$ make requests at every depth through $d$. Group the ordinals
+according to their records over $F$ at that depth. For each
+nonempty group request its first point. If possible also request
+two distinct members agreeing in their diagrams over the entire
+interval through $\max F$. Both exceed $\max F$. A group without
+such a pair is a set by Power Set and Replacement on the
+space of diagrams. For each union of these latter groups request
+a point above $\max F$ with that union as row.
+
+Every sufficiently large next size accommodates these finitely
+many requests. Number the final sample in order. The first-point
+requests ensure agreement with the ambient records at the
+remaining depths by backwards induction, since any extension
+of a tuple from a sample is represented over the entire sample.
+Thus (i) holds. A group with a reserved pair cannot occur in
+(a) or in the hypothesis of (b), since those two projected
+points coincide. All remaining unions have their requested
+row, which also implies the bound in (b). This proves successive
+eventuality and hence the upper bound for both schemes.
+
+\section{An identity for the distance product}
+
+We give some detail because (1) assumes no closure under entrywise
+products, Boolean operations or specializing a parameter.
+Write $D(x,y)=[x\ne y]$, $I=1-D$. These matrices are visible
+by the order requirements. A step means moving one sample
+back by (2). A matrix can be carried back unchanged on the
+smaller square, since $(L D)\star A$ restricts $A$ when $L$
+exceeds its oscillation. We can therefore synchronize calculations
+of different lengths.
+
+\begin{lemma}\label{clip}
+If $0\le A\le 2$ is visible, then the entrywise minimum
+$A\wedge 1$ is visible after at most five steps, whenever the
+steps are available. The bound is independent of the sample
+sizes.
+\end{lemma}
+\begin{proof}
+First we can read $a(y)=A(y,y)$ as a matrix constant in the
+first variable, by $0\star(A+5D)$. Also $p=\min D_j$ is
+the same label throughout. The column function $[y=p]$
+is $0\star [z\ge y]$, with $z$ the middle variable.
+
+For any available column function $b(y)$ with $0\le b\le2$,
+we can put it on the diagonal and zero elsewhere. Compute
+\[
+     \min_z\{10D(x,z)+10D(z,y)+15[z\ne p]+ b(z)\}
+                                                               \tag{3}
+\]
+and subtract the answer with $b=0$. This is a difference of
+two products. The minimizer is $z=x$ if $x=y$, and $p$
+otherwise. Indeed on an equal pair away from $p$ the two
+costs before perturbation are 15 and 20. On an unequal pair
+away from $p$ they are 25 at either endpoint and 20 at $p$.
+Pairs involving $p$ are immediate. Thus subtracting also
+$b(p)D$ gives $b(y)I(x,y)$. The scalar $b(p)$ is allowed
+since these are linear spaces.
+
+Put $A_0=A-a(y)I$ and compute
+\[
+             \big((5D)\star(A_0+5D+I)\big)-5+4I.             \tag{4}
+\]
+For $x\ne y$ the choices $z=x,y$ give $A(x,y)$ and $1$
+after subtracting 5. All other choices cost at least 5.
+On the diagonal the result is zero. This gives the desired
+answer off the diagonal. Run the same calculation in parallel
+with input $a(y)$ in place of $A$. Its off-diagonal answer
+is $a(y)\wedge1$. Read this as a column function by adding
+$3I$ and taking column minima, since each sample has at least
+two labels. Apply (3) to put it on the diagonal and add it to
+(4). Reading $a$ and the distinguished column, putting $a$
+on the diagonal, computing (4), taking minima and putting the
+result on the diagonal take five steps in all.
+\end{proof}
+
+\section{Binary relations at standard stages}
+
+Take a passing list of nonstandard depth in $M^*\models\PA$.
+Use the external unions
+\[
+ U=\bigcup_{i<\omega}D_i,\qquad
+ J=\bigcup_{i<\omega}[0,n_i)^{M^*}
+\]
+over standard stages. Use the inherited order and rows on $U$,
+restricting rows to $U$. A class is definable there with
+parameters. Below, stages are standard unless otherwise indicated.
+
+Let $\B$ be the binary relations on $U$ whose indicator and its
+transpose restrict to internal visible matrices at every standard
+stage. Equality and order belong to $\B$. So does
+$E(v,x)=[x\in P(v)]$. Indeed $M-2NI$ gives the nonorthogonality
+bit away from the diagonal, and we can combine bits by Boolean
+operations. To justify the latter, complements are linear with a
+constant and union is the sum clipped at one. Apply
+Lemma~\ref{clip} starting five stages later. There is no
+assumption that a single finite space is closed under clipping.
+
+\begin{lemma}\label{descent}
+A nonempty conjunction of conditions on $x$ of the form $R(x,a)$
+with $R\in\B$, $a\in F$, has its first witness in $G$. Here
+we mean a satisfiable finite list, allowing negated conditions.
+We may additionally prescribe the whole incidence and order
+diagram over $F$ of a given witness. The collection $\B$ is
+closed under relational composition.
+\end{lemma}
+\begin{proof}
+Suppose a witness is in $D_t$, $t\ge i+2$. On that sample
+sum the bits for the required conditions. The maximum is the
+number of summands. This exposes exactly the requested face
+for the triple ending at $D_t$. A complete diagram over $F$
+uses an internally finite sum of columns of the basic matrices,
+so the same argument works even for an externally infinite
+$F$. By (i) move to a no larger witness in $D_{t-1}$.
+Descend to $G$. Its nonempty internal trace has a minimum,
+and any smaller witness would descend, proving leastness.
+
+For $x,y\in D_j$, composition $RS$ asks for $z$ with
+$R(x,z)$ and $S(z,y)$. By the first assertion it suffices
+to use $D_{j+1}$. The product $(1-R)\star(1-S)$ has value
+zero exactly in this case and otherwise one or two. Starting
+at $j+6$ compute this product there on endpoints in $D_{j+5}$
+with middle points in $D_{j+6}$. It correctly detects composition
+on the whole smaller square. Clip at one and complement to
+obtain its indicator at $j$. Reverse the factors and transpose
+to get the converse relation. This proves the lemma.
+\end{proof}
+
+\subsection*{Pairs and parameters}
+By (a) every singleton and doubleton from $F$ occurs as a
+row above $c$ in $G$. The desired labels in $H$ are exposed
+by the sum of their equality indicators. The row agrees on $U$,
+since a discrepancy has a witness in $H$ by
+Lemma~\ref{descent} over $G$, taking one conjunction for
+each possible kind of error. Also (a) for the empty face forces
+strictly increasing maxima.
+
+Write $O$ for $<$ and use relational composition from left to
+right. The partial functions
+\[
+       L=E\setminus EO,\quad B=E\setminus EO^\top,\qquad
+       p=LL,\quad q=BL
+\]
+are in $\B$. The first two take the least and greatest row
+member when present. A nonempty row has a least member by
+Lemma~\ref{descent}. A greatest member need not exist.
+Given $x,y\in D_i$, choose successive singleton rows at
+$a<b$ in $D_{i+1},D_{i+2}$ respectively, then a row
+$\{a,b\}$ at $t\in D_{i+3}$. Thus $(p(t),q(t))=(x,y)$.
+This works also on the diagonal.
+
+\begin{lemma}\label{coding}
+Every parameter-free definable binary relation is in $\B$.
+Every unary class has the form $R(x,u)$ for $R\in\B$ and a
+single $u\in U$. Every fixed formula has internal truth tables
+on the standard samples containing its parameters.
+\end{lemma}
+\begin{proof}
+We spell out the pairing argument of relation algebra
+\cite{TG}. Code a one-tuple by itself, and append an entry by
+taking a pair code of the old code and the entry. Its coordinate
+maps $f_j$ are compositions of $p,q$ or the identity. Validity
+is the diagonal $I\cap\bigcap_j f_jf_j^\top$.
+
+Induct on formulas to obtain the diagonal relation on valid
+codes making the formula true. For an atom $R(x_i,x_j)$
+intersect the valid diagonal with $f_i R f_j^\top$. Boolean
+operations are relative to validity. To quantify a last variable,
+use $p^\top T p$ on the old valid diagonal, with $T$ the truth
+diagonal for the longer list. Every particular old code can be
+extended by every entry. For a formula on two variables recover
+its binary relation by $p^\top Tq$. Tuple parameters can now
+be supplied by one code $u$ and decoded in a parameter-free
+formula on $x,u$. For no parameters one may use a dummy $u$.
+
+Finally, tuples of $k\ge1$ entries of $D_i$ have codes by
+$D_{i+3(k-1)}$. Search that square using the internal matrices
+for the coordinate maps and truth diagonal there. This gives
+internal truth tables without a uniform satisfaction predicate.
+\end{proof}
+
+In particular every nonempty class has a least member.
+Every bounded class is a row arbitrarily late. Include its
+parameter code and both bounds in $F$, expose its trace by
+$R(x,u)$, and apply (a). An error on $U$ is witnessed in $H$
+by Lemma~\ref{descent} over $G$. We do not infer that arbitrary
+tuples from $F$ already have codes in $F$.
+
+\section{Using one moving parameter}
+
+We now show why faces alone suffice. Fix a definable family of
+rows, given by a condition $R(t,u)$ on their indices. It must
+depend only on the row $P(t)$ once $u$ is fixed. After choosing
+$F$ containing $u$, take just the first copy of each such row
+above $c=\max F$. The resulting class is
+\[
+  X^*=\{t:R(t,u)\ \land\ M_0(t,c)\},\qquad
+  M_0(t,c)\ \Longleftrightarrow\
+     t>c\ \land\ \neg\exists s\,(c<s<t\land P(s)=P(t)).
+                                                               \tag{5}
+\]
+By Lemma~\ref{coding} both factors are binary relations in $\B$
+when the parameters of the family are coded by $u$. Their two
+bits expose the trace on $H$ by addition whenever it is nonempty.
+Any failure of the bound $\max G$ in $U$ would already occur
+in $H$ by adding one order condition to the conjunction and
+applying Lemma~\ref{descent} over $G$.
+
+\begin{lemma}\label{cycle}
+Fix six points $z_1<\cdots<z_6$ and a definable family of
+nonempty bounded subsets of $U$ given by a condition on rows.
+Adjoin to this family the six rows $\{z_j,z_{j+1}\}$, with
+$z_7=z_1$. Choose $F$ sufficiently late to include the six
+points, a parameter code for the enlarged family and codes
+for the six individual row conditions. For the
+first copies (5) suppose every sampled noncycle row in $G$
+has a coordinate in $K$ off the six anchors where it alone
+has a one. Then $X^*$ is bounded by $\max G$.
+\end{lemma}
+\begin{proof}
+The six first copies exist by bounded realization and leastness.
+Each belongs to $G$ by Lemma~\ref{descent}, using its individual
+row condition and (5). In any affine relation on the
+projected middle labels the private coordinates annihilate all
+coefficients off the cycle. Each anchor forces consecutive
+coefficients to be opposite. The alternating vector does sum
+to zero and gives a relation. These are internal matrix
+calculations in $M^*$ by the internal traces and finite
+induction there. Thus (b) applies. Now use the observation
+following (5).
+\end{proof}
+
+The point of choosing the family before $c$ is that (5) uses
+two binary columns. We will put a large value itself into its
+row, so that the index bounds the value automatically.
+\section{Constructing the sets}
+
+Put $Q(v)=P(v)$ for $v>w$ and $Q(v)=\{x:x<v\}$ otherwise.
+A point is canonical if it is the least with its $Q$-row.
+Let $V$ consist of points belonging to some $Q$-row made up of
+canonical points and closed under taking their $Q$-members.
+This is a first-order definition in $U$. Interpret membership
+by $x\in Q(y)$. Then $V$ is closed under membership and all
+its points are canonical.
+
+Every bounded class $A\subseteq V$ has a unique representative
+in $V$. Take the least $v$ with $Q(v)=A$ by bounded realization.
+If $h$ strictly bounds $A$, the class
+$\{x\in V:x<h\}\cup\{v\}$ is bounded, canonical pointwise and
+closed under members. It too is a row, so $v\in V$.
+This gives Extensionality, Empty Set, Pairing, Union and
+Separation, even for ambient definitions. Least members in the
+order give Foundation. Every point through $w$ is canonical
+since no earlier row contains its own index. This interval is
+bounded and closed under members, hence is a row. Its points
+belong to $V$, forming the ordinals through the first nonzero
+limit $w$. Indeed the order below $w$ is the cut $J$, with
+zero, successors and a predecessor for every nonzero point.
+This gives Infinity and identifies $\omega^V$.
+
+\subsection*{Replacement}
+Let a class function on $A=Q(a)$, $a\in V$, take values
+$y_x\in V$. Choose $z_1<\cdots<z_6$ above $a$. Apply
+Lemma~\ref{cycle} to the family
+\[
+                 \{x,y_x\}\qquad(x\in A,\ y_x>z_6).
+\]
+Include $a$ in $F$. If the first copy $t_x$ is in $G$, the
+member below $a$ lies in $H$ by Lemma~\ref{descent} over $G$,
+using membership in the row and the order bound. This member
+$x$ supplies a private coordinate. Each discarded value is
+at most $z_6$. Every other value is less than $t_x$, hence
+bounded by the lemma. Realization in $V$ gives Replacement,
+including for ambient definitions.
+
+\subsection*{Power Set}
+Fix $a,A$ as above and let $\mathcal S=\{s\in V:Q(s)\subseteq A\}$.
+In $V$ form the set $h$ of all finite subsets of
+$a\times\{0,1\}$, allowing inconsistent assignments. Products
+use Replacement and Union. Starting with the family containing
+only the empty set, adjoin all one-element extensions at each
+step. Recursion on $\omega$ and Union collect the desired family.
+For clarity, a finite history exists by induction using one
+adjunction, and is unique by induction. Replacement collects
+the last values on $\omega$. This uses no Power Set.
+
+Put $D=Q(h)$. A member $r$ of $D$ is correct for $s$ if
+all its pairs give the true membership bits in $Q(s)$. Choose
+$z_1<\cdots<z_6$ above $h$ and use the rows
+\[
+       \{s\}\cup\{r\in D:r\text{ is correct for }s\}
+              \qquad(s\in\mathcal S,\ s>z_6).
+\]
+Include $h$ and a parameter code for $D$ in $F$. For the first
+copies $t_s$ above $c$, put $Y_0=\{t_s:t_s\in G\}$. These
+are exactly the middle labels of (5) other than the six cycle
+labels, so form an internal set. For $r\in D\cap H$ consider
+the column
+\[
+                    C_r=\{t\in Y_0:r\in P(t)\}.
+\]
+Every $r\in D$ gives the same column as some $r'\in D\cap H$.
+Apply Lemma~\ref{descent} over $G$ with membership in $D$ and
+the whole incidence diagram over $G$. In particular we have
+the full column by the empty assignment. We can separate
+each ordered pair by a one-pair assignment, since distinct sets
+in $V$ differ on a member. We can intersect two columns by
+taking the union of their assignments in $D$ and then moving
+that union into $H$.
+
+All three facts concern only the internal table on $Y_0$
+and $D\cap H$. In $M^*$ start with the full column, fix one
+row and eliminate each competitor by intersection. Internal
+finite induction gives a private column. No enumeration of
+$Y_0$ in $V$ is involved. The column lies below $h$, hence
+in $K$, and avoids all anchors. Lemma~\ref{cycle} bounds
+the first copies. Since $s<t_s$ for all retained $s$ and
+the others are bounded by $z_6$, realization in $V$ gives
+Power Set. The ambient order on any set belongs to $V$ by
+Separation on its square. Leastness makes this a well-order
+in $V$, giving Choice. Thus $V\models\ZFC$.
+
+\section{Arithmetic}
+
+Identify $b\in J$ with the label $b+1$ below $w$. This
+preserves zero and successor. For inputs from $D_i$ below $w$
+the output of addition in $V$ lies in a fixed later standard
+sample uniformly on the box. Indeed encode the two inputs
+and $w$ by $D_{i+6}$. The graph as a relation of output to
+code is parameter-free definable, so Lemmas~\ref{descent}
+and~\ref{coding} put the unique output in $D_{i+7}$. Its
+table is internal. The recursion equations hold throughout
+the box, so induction in $M^*$ on the second input gives the
+ambient sum. Thus $J$ is closed under addition with the right
+operation. Repeat for multiplication, using this agreement.
+
+Let $M_0$ be any model of $\PA$ and the first scheme. By
+compactness choose $M^*\succcurlyeq M_0$ with the list above
+and $M_0\preccurlyeq J\preccurlyeq M^*$. Here are the details.
+Include the elementary diagram of $M_0$, require nonstandard
+depth by all standard lower bounds, and put $n_0$ above every
+element of $M_0$. At each standard $i$ require, for each
+arithmetic existential formula with parameters below $n_i$,
+a witness below $n_{i+1}$ whenever true. For a finite fragment
+choose a definable $f(s)>s$ bounding all least witnesses of
+the finitely many formulas on boxes through $s$. Arithmetic
+induction gives the bound and all finite iterates. Starting
+above the finitely many specified elements, the iterates form
+a definable unbounded class. The first scheme supplies a passing
+list long enough from that class. This proves finite
+satisfiability. The witness criterion gives elementarity of
+$J$ in $M^*$, and the diagram gives the other inclusion.
+Thus every arithmetic theorem of $\ZFC$ holds in $J$ and in
+$M_0$. Completeness finishes the proof of Theorem~\ref{main}.
+
+\section{Three coordinates and the original projection}
+
+The hull $C$ used one ordered pair for each member of $F$.
+The following smaller configurations suffice. Write $\pi_F$
+for orthogonal projection onto the span of the original
+$u_a$ with $a\in F$ and put $p=p_{i+2}$.
+
+\begin{corollary}\label{few}
+In (i) it suffices to use the faces of the hulls on
+\[
+       \big(\pi_F u_x,\ p(x,a),\ p(x,b),\ p(x,e)\big)
+            \qquad (x\in H),\qquad a,b,e\in F .
+\]
+In (a) and (b) it suffices to use the hulls on
+$(p(x,a),p(x,b))$ for $a,b\in F$. Repetitions are allowed.
+These schemes still give exactly $\Ar(\ZFC)$.
+\end{corollary}
+\begin{proof}
+Each displayed configuration is an affine image of the old
+one. Indeed $\pi_F u_x$ is determined linearly by the Gram
+entries against $F$, which were prescribed affine coordinates.
+Thus the upper bound persists.
+
+For the lower bound use only the following instances of descent.
+Composition asks for two bits. Realizing a singleton or doubleton
+uses at most two equality indicators in (a), and a discrepancy
+has a witness specified by at most three bits, one for the row
+and two for equality. A bounded class uses one column, with
+two for a discrepancy. Formula (5) uses two, with three to see
+a violation above $\max G$. The six first copies each use
+two. The witness in Replacement uses two. Parameter coding and
+the arithmetic argument need only one column for an output.
+
+It remains to move an assignment into $H$ over $G$ in Power
+Set. First require membership in $D$ by one column. On this
+slice, every $r\in D$ lies below $h$, hence below every
+$t\in Y_0$. Consequently $M_{rt}$ takes just the values
+zero and one and gives the incidence bit by subtraction from
+one. Any prescribed pattern on the entire internal $Y_0$ is
+exposed there by summing the matching bits, each affine in
+$\pi_G u_r$. Multiply the membership indicator by a constant
+larger than the oscillation of this sum over the whole sample
+before adding. The desired labels then form a face of the
+displayed configuration. In each downward step the old sample
+contains $G$, so its projection gives the same measurements.
+This proves the last required instance of (i).
+\end{proof}
+
+Thus only the ordinary orthogonal projection in (i) has to
+measure many sampled points at once. Even the test admitting
+a genuine six-vertex dependence uses just two ordered pairs.
+
+\section{The three-sample check}
+
+For a list $a<b<c'$ the criterion is still $b-a\ge2\cdot4^a$.
+Indeed each $S\subseteq F$ and $S\cup(K\setminus F)$ is a
+face trace. Expose the former by the sum of equality bits
+for $S$ when nonempty, the latter by
+\[
+                   [x\le c]-\sum_{v\in F\setminus S}[x=v].
+\]
+The two choices differ since there are new lower points.
+Clause (a) requires distinct upper representatives for all of
+them. Conversely take initial segments in both halves and assign
+a new upper point of $G$ to each required row, giving empty
+rows elsewhere. At the last sample use the pair diagrams as
+unit coordinates as in Section 3. The labels in $F$ are
+singletons, the new lower labels have one common profile,
+and the new upper labels group by trace on $F$. First occurrences
+and (a) hold. In (b) a repetition gives a two-term relation.
+Without repetitions a single upper group gives only two points,
+and two groups give a parallelogram since their differences
+are the same vector $\one_{K\setminus F}$. Neither permits
+the specified unique relation. This proves sufficiency, also
+for halfspaces.
+
+\subsection*{A strict local change}
+Even on a passing triple the new family of tests can be smaller.
+Take $(1,9,10)$ with the construction just given. Now use the
+least spaces of Lemma~\ref{dual}. The two labels of $F$ give
+four traces for upper labels above $c$. On these labels the
+available scores are exactly
+\[
+                  \alpha+\beta [1\in P(x)]+\eta[w\in P(x)],
+\]
+since $H$ is the final sample. The original rule tests the
+union of the two upper groups of traces $\varnothing,F$.
+This union is unavailable even by a halfspace in the new
+rule. The sum of the scores at the two selected corners equals
+the sum at the two excluded corners. All four groups occur.
+Thus the change affects the actual sets tested, even though
+the calculation of passing triples is identical.
+
+The result for general lengths is an equality of arithmetic
+theories. We have not proved the converse finite implication
+to the old problem. A different extension principle giving
+the exact finite problem is in \cite{L}.
+
+\begin{thebibliography}{9}
+\bibitem{D} MIT 6.S078, \href{https://people.csail.mit.edu/virgi/6.s078/lecture8.pdf}{\emph{Equivalences with All-Pairs Shortest Paths}},
+Lecture 8, 25 September 2020, \S1.
+\bibitem{Gutev} V.~Gutev,
+\href{https://arxiv.org/abs/2002.07205}{\emph{Lipschitz extensions
+and approximations}}, arXiv:2002.07205.
+\bibitem{G} K.~G\"odel, \emph{The Consistency of the Axiom of Choice
+and of the Generalized Continuum-Hypothesis with the Axioms of
+Set Theory}, Annals of Mathematics Studies 3, 1940.
+\bibitem{S} R.~Schneider and W.~Weil,
+\emph{Stochastic and Integral Geometry}, Springer, 2008,
+Chapter 14, facts on support functions.
+\bibitem{TG} A.~Tarski and S.~Givant,
+\emph{A Formalization of Set Theory Without Variables},
+Amer. Math. Soc. Colloquium Publications 41, 1987.
+\bibitem{A} \emph{Six vertices and Power Set}, companion paper.
+\bibitem{L} \emph{Lipschitz quotients and the six-vertex rule},
+companion paper.
+\bibitem{N} \emph{Neighborly projections, perpendicular faces
+and the arithmetic of set theory}, preceding paper.
+\end{thebibliography}
+\end{document}

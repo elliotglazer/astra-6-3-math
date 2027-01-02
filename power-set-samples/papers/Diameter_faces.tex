@@ -1,0 +1,622 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.16in,textheight=9.15in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\Ar}{\operatorname{Ar}}
+\newcommand{\ev}{\forall^{\!*}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\lex}{\mathrm{lex}}
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\R}{\mathbb R}
+\title[Diameter edges and lifted faces]{Diameter edges, lifted faces\\and the arithmetic of set theory}
+\begin{abstract}
+One incidence condition on a Euclidean simplex suffices.
+Lift a point configuration at one old label by the order of the
+vertices. Each face on which projection preserves the dimension
+of the corresponding simplex must occur as the incoming neighbors
+of the head of a diameter edge. Together with closure under
+shortest two-edge paths this gives exactly the arithmetic of ZFC.
+The same condition supplies first occurrences, codes and bounds.
+It uses three consecutive samples with one old label per face
+and extends to configurations with affine dependences.
+\end{abstract}
+\maketitle
+
+\section{The problem}
+
+Let $0<n_0<\cdots<n_d$ and $N=2n_d$. Choose the ordered vertices
+$u_1,\ldots,u_N$ of a Euclidean simplex of diameter one. Use nested samples $D_i$ consisting of
+the first $n_i$ labels in $[1,n_d]$ and any $n_i$ labels in
+$[n_d+1,N]$ including $w=n_d+1$. In particular $D_d=[1,N]$.
+
+For each sample choose points $p_i(x,y)$ indexed by ordered pairs
+of its labels, in any finite dimension, with repetitions allowed.
+A table on these pairs is \emph{visible} if it is an affine
+function of the points. Require visibility of
+\[
+                 [x<y],\qquad [x>y],\qquad \|u_x-u_y\|.
+\]
+For visible $A,B$ on $D_{i+1}^2$, require visibility on $D_i^2$ of
+\[
+        (A\star B)(x,y)
+           =\min_{z\in D_{i+1}}\big(A(x,z)+B(z,y)\big).
+                                                               \tag{1}
+\]
+Equivalently take any three congruent copies of the larger
+sample with visible distances between successive copies.
+The shortest broken paths from the first to the last through
+vertices of the middle copy must be visible on the smaller sample.
+
+\subsection*{One test on three consecutive samples}
+For $F=D_i$, $G=D_{i+1}$, $H=D_{i+2}$, take any $b\in F$.
+Form the polyhedron
+\[
+       C_b=\conv\{(p_{i+2}(x,b),x):x\in H\}
+                   +\{(0,t):t\ge0\}.
+\]
+Take any nonempty face, possibly unbounded, and let $X$ be all
+its labels. Put $\Delta_X=\conv\{u_x:x\in X\}$.
+Write $\pi_b$ for orthogonal projection onto
+$\aff\{u_1,\ldots,u_b\}$, using the full ordered simplex.
+\begin{quote}
+If $\dim\pi_b\Delta_X=\dim\Delta_X$, there is a diameter edge
+$y<v$ in $G$ with
+\[
+             X=\{x\in H:x<v,\ \|u_x-u_v\|=1\}.               \tag{2}
+\]
+\end{quote}
+
+\begin{theorem}\label{main}
+Write $L$ for existence of these data. Each of the following
+schemes over $\PA$ gives exactly $\Ar(\ZFC)$, the arithmetic
+theorems of $\ZFC$, as $d$ ranges over standard nonnegative
+integers.
+\begin{enumerate}
+\item Every arithmetically definable unbounded class of positive
+integers, allowing number parameters, contains an increasing
+list of length $d+1$ satisfying $L$.
+\item $\forall n_0>0\ \ev n_1\cdots\ev n_d\ L(n_0,\ldots,n_d)$,
+where $\ev$ means for all sufficiently large integers.
+\end{enumerate}
+The conclusion also holds if all squared lengths are required
+to lie in $\{1-1/(2N),1\}$.
+\end{theorem}
+
+The incidence requirement is a restricted graph extension
+property, in the sense of prescribing neighbors and nonneighbors
+as in \cite[\S1.1]{C}. Here the choices come from faces, and
+the prescription applies to vertices preceding the new head.
+We use the familiar lower hull of a lifting
+\cite[\S2]{S}, retaining the vertical faces as well.
+Condition (2) combines three demands from the six-vertex
+problem of \cite{M}. Its precise combination with the ordered
+samples and (1) is proposed here. The arithmetic conclusion
+concerns the schemes over all lengths.
+
+\section{Finite geometry}
+
+Represent the ordered diameter graph by its incoming rows
+\[
+                  P(v)=\{x<v:\|u_x-u_v\|=1\}.
+\]
+Every graph with at least one edge occurs even with the two
+prescribed lengths. Use the symmetric Gram matrix with diagonal
+$2N$, entries zero on edges and one on other distinct pairs.
+It is positive definite by strict diagonal dominance. Divide
+the resulting vectors by $2\sqrt N$.
+
+The metric formulation of (1) uses any common Euclidean space
+of sufficiently large dimension. Place three copies in mutually
+orthogonal direction spaces, with circumcenters at the vertices
+of an equilateral triangle of side one in another plane.
+All distances between different copies are the same $R$. The
+vertices are affinely independent since their differences span
+all three direction spaces and the plane. Change the two successive
+tables of distances to $R+\epsilon A$ and $R+\epsilon B$, keeping
+all other distances fixed. For small positive $\epsilon$ the Gram
+matrix of differences from one vertex remains positive definite
+by continuity. This realizes the data. Subtract $2R$ from the
+path lengths and divide by $\epsilon$ to recover (1). The other
+implication is immediate.
+
+\subsection*{Faces and projections}
+Each nonempty face gives the maximizers on $H$ of
+\[
+                       A(x,b)-\lambda x,\qquad \lambda\ge0,    \tag{3}
+\]
+for a visible $A$, and conversely. For projection, affine
+coordinates on the span through $b$ can be taken to be
+\[
+                \|u_x-u_j\|^2-\|u_x-u_b\|^2,\quad j<b.         \tag{4}
+\]
+These are affine functions with independent gradients
+$2(u_b-u_j)$ parallel to that span. For $x>b$ with $b\in P(x)$,
+the coordinate at $j$ therefore satisfies
+\[
+        \|u_x-u_j\|^2-1
+        \begin{cases}
+          =0 & (j\in P(x)),\\
+          <0 & (j\notin P(x)).
+        \end{cases}                                            \tag{5}
+\]
+The proof will use only these signs for late vertices.
+For $X\subseteq[1,b]$ projection is the identity.
+
+\subsection*{An arithmetic formulation}
+For a fixed table of distances use the least visible spaces
+as in \cite[Lemma 2]{M}. Start with constants, order indicators
+and the distances. Working backwards, add the span of all
+products (1) from the next sample. For each choice of minimizing
+indices the coefficient vectors lie in a polyhedral cone and
+the output is linear. Its span can be computed by linear
+elimination, searching for vectors outside the span found so far
+until dimension stops increasing. Use basis functions as point
+coordinates. Smaller spaces expose fewer label sets by (3).
+Thus the least spaces suffice, and testing faces also uses
+linear elimination.
+
+In the two-length version use the diameter indicators in place
+of distances. In the presence of equality and constants these
+give the same real span. All tests, including (4), are rational.
+For arbitrary distances we specify the arithmetic convention.
+Guess positive distances with maximum one. Require positive
+definiteness of the Gram matrix of differences from one vertex,
+computed from squared distances. Test projection dimensions by
+minors in (4). These conditions together with the preceding
+finite construction are semialgebraic. Equivalently one can
+quantify directly over bases with at most $|D_i|^2$ vectors
+and impose (1) and (3). Thus by real closed field transfer
+\cite{K} a real witness exists exactly when one exists over the
+real algebraic numbers. Linear elimination for the spaces uses
+only the ordered field generated by the distances.
+
+For definiteness take the arithmetic assertion to require
+such a witness over a real number field. By the primitive
+element theorem one generator suffices. Code it by an irreducible
+rational polynomial $f$ and a rational interval with opposite
+endpoint signs, selecting a root by bisection. One can use an
+isolating interval for any desired root. The elementary operations
+in $\mathbb Q[t]/(f)$, including sign, obey the ordered field
+laws provably in $\PA$. Indeed on the nested intervals $f$
+becomes uniformly small by the polynomial difference formula.
+Each nonzero reduced representative $r$ remains bounded away
+from zero by a B\'ezout identity $af+br=1$. Bounds on the
+initial interval for coefficients of polynomial differences
+therefore suffice to certify a sign at a finite stage. A rational
+root hit exactly is handled directly. Addition and multiplication
+respect these signs by the same bounds since reduction changes
+values by a multiple of $f$. This convention lets the lower
+bound use only internal ordered field arithmetic.
+
+\section{Existence}
+
+We give details of the two changes to the construction in
+\cite[\S3]{M}. Work in the constructible universe, which has
+the same arithmetic. Assign to each ordinal $v$ a row
+$P(v)\subseteq v$ so that every set of ordinals occurs arbitrarily
+late. In the canonical set-like well-order process pairs $(A,\xi)$
+of a set of ordinals and an ordinal. Assign $A$ the first index
+above $\xi$, its members and all previously assigned indices.
+Every history is a set. Leave unused rows empty.
+
+For finite tuples of ordinals take their order and incidence
+diagram at depth zero. At depth $r+1$ take the diagram and the
+set of depth-$r$ records obtained by appending one ordinal.
+There are finitely many records at every fixed arity and
+depth. Equal records stay equal on selecting coordinates,
+including permutations and repetitions, by induction.
+
+Use $\omega$ as the first upper label, the first $n_0$ natural
+numbers and any $n_0$ upper labels including $\omega$.
+From a current sample $F$ group the ordinals by their records
+over the whole of $F$ at each depth through $d$. For each
+partition do the following.
+\begin{enumerate}
+\item Reserve the first member of each nonempty group. Also
+reserve two distinct members of each group with equal diagrams
+over the whole interval through $\max F$, if such a pair
+exists. Both are above $\max F$.
+\item Each group without such a pair is a set, since its members
+inject by a definable map into a set of diagrams. For every
+union of these groups reserve a vertex above the union whose
+row is that union.
+\item For every subset of the first members reserved for this
+partition, reserve a vertex above the subset having it as row.
+\end{enumerate}
+Use upper representatives for both row requests. These are
+finitely many requests and every sufficiently large next
+half-size accommodates them and the previous sample. Number
+the final sample in order, restricting rows to it. The graph
+can be taken nonempty, as the requests already ensure an edge
+when $d>0$. When $d=0$ an arbitrary simplex works.
+
+Give a pair in $D_j$ the unit coordinate vector of its ambient
+record at depth $d-j$. Equal pair records have identical sets
+of pairs of successor records of $(x,z),(z,y)$ with $z$ in
+the next sample. Indeed each ambient extension is represented
+over all of $D_j$ by a reserved first member. Hence (1) holds.
+
+Each profile $p_{i+2}(x,b)$ is constant on a group over $F$
+at depth $d-i-2$. When $\lambda>0$ in (3), $X$ is a subset
+of the first members. They lie in $G$, and the final reservation
+gives (2). This works with the heights given by the \emph{final}
+numbering, since only strict increase is needed. When $\lambda=0$,
+$X$ is a union of group traces. A group containing a reserved
+pair makes the projection identify two points by (4) and the
+two prescribed distances, preventing
+the dimension test. Otherwise the second reservation gives the
+desired row. A first member in $G$ supplies the other endpoint
+of the edge. This proves successive eventuality in $\ZFC$ and
+hence both upper bounds.
+
+\section{Coding from one label}
+
+Take a passing list of nonstandard depth in $M^*\models\PA$.
+Write $U=\bigcup_{i<\omega}D_i$ over the standard stages only.
+Use $<$ and $E(v,x)=[x\in P(v)]$ on $U$ with all rows
+restricted to $U$. Classes are definable with parameters in
+this structure. A binary relation is available if its indicator
+and its transpose have internal visible tables on every standard
+sample.
+
+\begin{lemma}\label{descent}
+A nonempty section $R(x,b)$ of an available relation, $b\in D_i$,
+has a least member, lying in $D_{i+1}$. Each $b\in D_i$ is
+the first row member of some $v\in D_{i+1}$.
+\end{lemma}
+\begin{proof}
+For any visible score on $H$ at $b\in F$, take a sufficiently
+small positive $\lambda$ in (3). This selects the first maximizer
+alone. Its projection has dimension zero, so (2) gives an edge
+in $G$ with precisely that maximizer as its tail. In particular
+the first maximizer belongs to $G$. Any witness in a later
+standard sample therefore descends one sample at a time without
+increasing. The internal minimum in $D_{i+1}$ is least in $U$.
+
+Use equality at $b$ to get $v\in G$ with $P(v)\cap H=\{b\}$.
+The actual least member of $P(v)$ is in $H$ by the first
+assertion, so it is $b$. Here $E$ is available by the Boolean
+closure described next.
+\end{proof}
+
+We record the table facts used below. Available relations
+include equality and order and are closed under Boolean operations.
+Apply entrywise truncation at one to sums of bits, starting a
+fixed number of samples later \cite[Lemma 4]{M}. Equivalently
+two rounds suffice by \cite[Theorem 1]{T}. Both calculations
+use just ordered field operations and finite comparisons, and
+neither uses a face condition. For arbitrary distances $d(x,y)$
+choose $0<\epsilon<1/2$ smaller than every positive gap from
+one. The diameter indicator is
+\[
+          \frac{d-(1-\epsilon)\min(1,d/(1-\epsilon))}{\epsilon}.
+\]
+The input to truncation lies in $[0,2]$. Combining with order
+gives $E$.
+
+Composition from left to right is available whenever its
+intermediate witnesses on $D_i^2$ can always be taken in
+$D_{i+r}$ for a fixed positive standard $r$. Take (1) on the
+two complementary bits at the later sample and restrict back.
+Restriction of a bounded table $A$ is $(L[x\ne y])\star A$
+for large $L$. The zeros detect the composition. To get the
+indicator start the calculation two stages later and apply
+entrywise truncation and complementation. For the transpose,
+reverse the factors and transpose each.
+
+Consequently the partial function returning the first row member
+of an available relation is available. To test for an earlier
+member one may use the first member as witness, so $r=1$ works.
+Applying this to $E$ and then deleting that first member and
+repeating gives partial functions $f,g$ returning the first
+and second members of $P(v)$. An equality to an undefined
+value is false.
+
+\begin{lemma}\label{pair}
+For $a<b$ in $D_i$ there exists $v\in D_{i+4}$ with
+$f(v)=a$ and $g(v)=b$.
+\end{lemma}
+\begin{proof}
+We reverse the omitted-pair argument of \cite{O}, so that
+projection through the sole anchor preserves the required edge.
+Hold $b$ fixed. On $D_{i+3}$ take the visible column
+\[
+ C(x,b)=1+[x\ge b]-
+       \min_{t\in D_{i+4}}\big([f(t)\ne x]+[g(t)\ne b]\big).
+\]
+By Lemma~\ref{descent} at $x$, the minimum is at most one.
+When $x\ge b$ it equals one, since $f(t)<g(t)$ whenever
+both are defined. Thus this is a bit, zero precisely for
+$x<b$ missing as a first partner of $b$.
+
+If $a$ is missing, let $\beta$ be the internal first zero.
+The tilt argument in Lemma~\ref{descent} on $D_{i+3}$ gives
+$\beta\in H$. On $H$ a second product gives the score
+\[
+     \min_{z\in D_{i+3}}\big([z\ge x]+C(z,b)\big)
+                            - C(x,b)+2[x=b].
+\]
+The minimum is $[x\le\beta]$, by taking $z=\beta$ and using
+that every earlier entry is one. The two maximizers are exactly
+$\beta,b$, both with score one. Use (3) with $\lambda=0$.
+The projection fixes their edge. Thus (2) gives $v\in G$
+with $P(v)\cap H=\{\beta,b\}$. The first and second members
+are in $H$ by Lemma~\ref{descent} at $v$, contradicting
+$C(\beta,b)=0$.
+\end{proof}
+
+Two available sections at $a,b\in D_i$ therefore have a common
+witness in $D_{i+5}$ if they have any. For $a<b$, pull the
+sections back to a code $v$ by $f,g$, respectively, and intersect.
+Composition through an available partial function uses $r=1$
+by Lemma~\ref{descent}. The intersection is a single section
+at $v$, so that lemma applies again. Equal anchors use Boolean
+closure directly. Thus all compositions are available.
+
+The maps $p=f\circ f$ and $q=f\circ g$ are jointly onto
+$U^2$. To code $x,y\in D_i$ first take $a\in G$ with $f(a)=x$.
+We have $y<\max G$ by the singleton request at $\max F$.
+Take $b\in D_{i+5}$ with first two members $y,\max G$, so
+$b>a$. A second use of Lemma~\ref{pair} gives $v\in D_{i+9}$
+with first two members $a,b$, as desired.
+
+\begin{lemma}\label{form}
+Every parameter-free binary definition gives an available
+relation. Every nonempty class has a least member. Each fixed
+formula has internal truth tables on the standard samples
+containing its parameters.
+\end{lemma}
+\begin{proof}
+Code a one-tuple by itself and append an entry by pairing.
+Coordinate projections $f_j$ are compositions of $p,q$ and
+the identity $I$. The diagonal of valid codes is
+$I\cap\bigcap_j f_j f_j^\top$ using left-to-right products.
+For an atom $R(x_j,x_k)$ intersect this diagonal with
+$f_j R f_k^\top$. Use Boolean operations relative to validity.
+If $T$ is the truth diagonal with one extra variable, intersect
+the old valid diagonal with $p^\top T p$ to quantify that
+variable existentially. Every old code can be extended by
+every entry. Recover a binary relation as $p^\top T q$.
+A class with parameters is thus a single section at a code of
+its parameters, so Lemma~\ref{descent} gives leastness.
+For internal tables on $k\ge1$ inputs from $D_i$, search
+the internal tables of the projections and truth diagonal at
+$D_{i+9(k-1)}$, where all needed codes exist.
+\end{proof}
+
+\section{From diameter edges to sets}
+
+For a row with greatest member $m(t)$, write
+$P^-(t)=P(t)\setminus\{m(t)\}$. Put $P^-(t)=\varnothing$
+when there is no greatest member.
+
+\begin{lemma}\label{trim}
+For every bounded class $A$ and every bound $h$ there is a
+$t$ with $P^-(t)=A$ and $m(t)>h$.
+\end{lemma}
+\begin{proof}
+Otherwise for a fixed defining formula take the least tuple
+code witnessing failure, including the parameters and $h$.
+The decoded data are now parameter-free definable. Let $b$
+be the first point strictly above $h$ and all members of $A$.
+This exists by boundedness, growth of maxima and leastness.
+Take $F$ containing $b$. The class $A\cup\{b\}$ has an available
+indicator by Lemma~\ref{form}, ignoring the second input.
+Its trace on $H$ is a face at $b$ with zero tilt. Projection
+fixes it, so (2) gives a row at $t\in G$ agreeing on $H$.
+Any disagreement in $U$ is a single section at $t$, since
+$A,b$ are parameter-free. It would occur in $H$ by
+Lemma~\ref{descent}. Thus $m(t)=b$ and the row contradicts
+failure.
+\end{proof}
+
+We use the set interpretation of \cite[\S7]{M} with the trimmed
+rows. Put $Q(v)=P^-(v)$ for $v>w$ and $Q(v)=[1,v)\cap U$
+otherwise. When using parameter-free definitions below, $w$
+is itself definable. It is the first noninitial point with no
+immediate predecessor, since the labels below $w$ form the
+successor segment of length
+$J=\bigcup_{i<\omega}[0,n_i)^{M^*}$ with no last point.
+
+Call a point canonical if it is least with its $Q$-row.
+Let $V$ consist of members of $Q$-rows made up of canonical
+points and closed under their $Q$-members. This is first-order
+definable in $U$. Interpret membership by $x\in Q(y)$.
+Every bounded class $A\subseteq V$ has a unique representative
+in $V$. Indeed take the first $v$ with $Q(v)=A$ using
+Lemma~\ref{trim}. If $h$ strictly bounds $A$, then
+$\{x\in V:x<h\}\cup\{v\}$ is bounded, canonical pointwise
+and closed under members. It too is a row, so $v\in V$.
+
+This gives Extensionality, Empty Set, Pairing, Union and
+Separation, even for ambient definitions. Least members give
+Foundation. Every point through $w$ is canonical since earlier
+rows omit their own indices. This bounded interval is a row
+closed under members. Thus its points belong to $V$, forming
+the ordinals through the first nonzero limit $w$. This gives
+Infinity and $\omega^V=w$.
+
+\subsection*{A bound with a fixed anchor}
+Fix a parameter-free definable point $h$ and a parameter-free
+definable family of individually bounded classes $A$ containing
+$h$. We mean a formula on their row representatives depending
+only on the represented class. For each such $A$ let $t_A$
+be its first representative in Lemma~\ref{trim} at this $h$.
+The resulting class $T$ of first representatives is
+parameter-free definable. Take $F$ containing $h$ and use the
+single anchor $b=h$.
+
+\begin{lemma}\label{bound}
+Suppose the sets $A$ for $t_A\in T\cap H$ restrict to a
+strict chain on the columns below $h$ from some fixed standard
+sample, internally in $M^*$. Then $T$ is bounded by $\max G$.
+\end{lemma}
+\begin{proof}
+The trace $X=T\cap H$, if nonempty, is a face by
+Lemma~\ref{form} with zero tilt. Every $t_A$ exceeds $h$,
+its extra row member exceeds $h$, and $h\in P(t_A)$.
+Inside $M^*$ sort the restricted rows by increasing cardinality
+and choose one column gained at each strict inclusion. The
+column gained at row $k+1$ in (5) is strictly negative through
+row $k$ and zero thereafter. With the column of ones at the
+end this gives an upper triangular matrix with nonzero diagonal.
+Thus (4) gives affine independence in the full projection,
+including any unsampled columns. By (2) all elements of $X$
+precede the head of a diameter edge of $G$.
+A violation of the bound in $U$ would have a witness in $H$ by
+Lemma~\ref{descent} at $\max G$, using the single section
+$t\in T\land t>\max G$. This also handles empty $X$.
+\end{proof}
+
+\subsection*{Replacement}
+Suppose a class function on $Q(a)$, $a\in V$, takes values
+$y_x\in V$ unbounded in $U$. As in Lemma~\ref{trim}, choose
+the least code of failing data for that formula. Put $h=a$
+and use the family
+\[
+               ([1,x]\cap U)\cup\{a,y_x\}\quad(x\in Q(a),\ y_x>a).
+\]
+For a first representative $t$ in $H$, its last row member
+below $a$ is $x$. This member belongs to $D_{i+3}$ by
+Lemma~\ref{descent} since $a$ is parameter-free definable.
+Thus these initial segments remain a strict chain on the indicated
+sample. Lemma~\ref{bound} applies. As $y_x<t$ for every first
+representative, all values are bounded, a
+contradiction. Realization in $V$ gives Replacement, including
+for ambient definitions. Products now exist and the ambient
+order on each set belongs to $V$ by Separation on its square.
+Leastness makes this a well-order, giving Choice.
+\subsection*{Power Set}
+Following \cite{B}, if Power Set fails there is a least ordinal $\alpha$ in
+$V$ for which the subsets do not form a set. Indeed every
+well-ordered set is isomorphic to an ordinal using Replacement
+alone over the axioms obtained. For each initial segment
+assign to each point the set of earlier values. The histories
+agree by least disagreement, and at a first failure one could
+collect the earlier unique values by Replacement and extend.
+The full range is a transitive set of ordinals. A bijection
+transports a power set by Replacement. Given any ordinal
+failure, Separation on its successor gives the least failure.
+Consequently $\alpha$ is parameter-free definable in $U$.
+
+Working in $V$, collect all the smaller power sets by
+Replacement. Products and Union now give a set $h$ with
+\[
+             D=Q(h)=\{(\xi,B):\xi\in\alpha,\ B\subseteq\xi\}.
+\]
+Here and below we use set notation for the interpreted
+objects, and the ambient order for comparisons of labels.
+Order the class $\mathcal S$ of subsets of $\alpha$ by the
+first differing membership bit, zero before one. For
+$s\in\mathcal S$ put
+\[
+         C_s=\{(\xi,B)\in D:
+                         B\cup\{\xi\}\le_{\lex}s\}.
+\]
+These cuts strictly increase. If $s<_{\lex}s'$ first
+differ at $\xi$, take $B=s\cap\xi$. The threshold
+$B\cup\{\xi\}$ is strictly above $s$ and at most $s'$.
+The least disagreement and the prefix use only Separation
+and the ordinal order in $V$.
+
+These data are parameter-free definable. For the anchor $h$
+apply Lemma~\ref{bound} to
+\[
+                    A_s=C_s\cup\{h,s\}\qquad
+                        (s\in\mathcal S,\ s>h).
+\]
+For two first representatives $t_s,t_{s'}\in H$ with
+$s<_{\lex}s'$, the difference $P(t_{s'})\setminus P(t_s)$
+has a member below $h$ by the preceding threshold calculation.
+Its first member belongs to $D_{i+7}$ by the two-section
+bound after Lemma~\ref{pair}. Hence on the columns below $h$
+of this fixed sample, all these rows remain distinct and form
+a chain under inclusion. Neither the retained $s$ nor the
+greatest row member affects those columns.
+
+This is a statement about an internal binary table by
+Lemma~\ref{form}. Lemma~\ref{bound} bounds all first copies.
+Since $s<t_s$ for $s>h$, the entire class of subsets is bounded,
+so has a representative in $V$, a contradiction. Thus
+$V\models\ZFC$.
+
+\section{Arithmetic}
+
+Via $b\mapsto b+1$, the cut $J$ has the right zero and
+successor. For two inputs below $w$ from $D_i$ their pair
+code can be taken in $D_{i+9}$. The graph of addition in
+$V$, viewed as a relation of output to code, is parameter-free.
+Lemmas~\ref{descent} and~\ref{form} give all outputs in
+$D_{i+10}$ and an internal table there. The recursion equations
+on the input box give the ambient sums by induction in $M^*$
+on the second input. This proves closure and agreement on
+$J$. The same argument for multiplication now applies.
+
+For any model $M_0$ of the first scheme use its elementary
+diagram to obtain $M^*\succcurlyeq M_0$ with such a list of
+nonstandard depth, $n_0$ above $M_0$, and for each standard
+$i$ and arithmetic existential formula with parameters below
+$n_i$, a witness below $n_{i+1}$ whenever true. For finite
+satisfiability take a definable $f(s)>s$ bounding all least
+witnesses of the finitely many formulas on boxes through $s$.
+Arithmetic induction gives the bounds and the iterates of
+$f$. Starting high enough, the iterates form a definable
+unbounded class. Apply the scheme at sufficiently large
+standard depth. This proves the compactness claim.
+The witness criterion gives $M_0\preccurlyeq J\preccurlyeq M^*$.
+All arithmetic theorems of $\ZFC$ therefore hold in $M_0$.
+The second scheme implies the first by successive choices.
+Completeness proves Theorem~\ref{main}.
+
+\begin{corollary}
+With (1) as stated on tables, Theorem~\ref{main} holds for
+arbitrary finite configurations of distinct Euclidean points
+of diameter one. Here $\Delta_X$ is the convex hull of the
+specified points and can have dimension less than $|X|-1$.
+\end{corollary}
+\begin{proof}
+The upper bound already uses simplices. In the arithmetic
+formulation one may guess coordinates in $\R^{N-1}$, or test
+positive semidefiniteness of the Gram matrix instead. The
+gradients of (4) still span the direction space of the projection
+target, so the functions together determine the projection.
+The proof for singletons and for faces with $X\subseteq[1,b]$
+uses only that projection fixes old points or preserves singleton
+dimension. In Lemma~\ref{bound} the triangular calculation
+certifies affine independence of the projected list and therefore
+also of the original list. These are all uses of (2). The
+interpretation by congruent copies in Section~2 used affine
+independence, so we retain the table condition here.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{C} P.~J.~Cameron, \href{https://arxiv.org/abs/1301.7544}
+{\emph{The random graph}}, arXiv:1301.7544.
+\bibitem{S} B.~Schr\"oter, \href{https://arxiv.org/abs/1707.02814}
+{\emph{Multi-splits and tropical linear spaces from nested matroids}},
+arXiv:1707.02814.
+\bibitem{K} S.~Kuhlmann, \href{https://www.math.uni-konstanz.de/~kuhlmann/Lehre/WS18-19-ReelleAlgGeo/Scripts/Notes09-181122.pdf}{\emph{Real algebraic geometry lecture notes}}, Note 09, 2018.
+\bibitem{M} \emph{Minkowski sums, two-edge paths and the arithmetic
+of set theory}, companion paper.
+\bibitem{T} \emph{Two rounds of distance products for entrywise
+interpolation}, companion paper.
+\bibitem{O} \emph{One label and omitted pairs}, companion paper.
+\bibitem{B} \emph{Two anchors, lexicographic cuts and Power Set},
+companion paper.
+\end{thebibliography}
+\end{document}
