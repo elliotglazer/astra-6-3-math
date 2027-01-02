@@ -1,0 +1,1055 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage[expansion=false]{microtype}
+\usepackage{graphicx,booktabs,tabularx}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\date{December 20, 2026. Version 0.3.0}
+\thanks{AI-assisted research draft prepared from a supplied manuscript.
+The research guide records dependencies and the limits of the checks.}
+\usepackage[letterpaper,textwidth=6in,textheight=9.15in,centering]{geometry}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\LT}{\mathsf{LT}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\THuge}{T_{\rm H}}
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\A}{\mathcal A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\lb}{\operatorname{lb}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\RFN}{\mathsf{RFN}}
+\newcommand{\rep}{\operatorname{Rep}}
+\begin{document}
+\title[Dyadic twins in Laver tables]{Dyadic twins and gaps in the rows of Laver tables}
+\begin{abstract}
+Start with the single generator $2^p$, for $p=4,16,256,\ldots$.
+Mark each level below $p^4$ where passing to the next Laver table
+doubles the size of the generated subalgebra. Every run of marks
+has length $p$ or $2p$. Yet saying that the \emph{number} of runs
+is unbounded is equivalent over Peano arithmetic to the Laver
+table principle. Assuming Hu's comparison, this gives uniform
+$\Sigma^0_1$ reflection for $\ZFC$ with a separate $n$-huge
+cardinal axiom for every standard $n\ge1$.
+
+For general rows we ask when deleting the lowest set bit of a
+doubling level gives another doubling level. A gap theorem
+restricts the possible first counterexamples. A finite calculation
+verifies the dyadic twin conjecture for all targets below $65536$.
+\end{abstract}
+\maketitle
+\noindent\emph{Reading order.} The finite test in this paper stops
+at $65536$. The companions on indecomposable generators and on
+column fifteen continue to $2^{32}$ and $2^{64}$ respectively,
+with strict upper endpoints. The runs theorem is independent of
+those computations.
+
+\section{The question}
+
+Write $A_n$ for the Laver table on $0,\ldots,2^n-1$, with zero
+ordered last, $a*1=a+1$ modulo $2^n$, and
+$a*(b*c)=(a*b)*(a*c)$. Thus $A_n$ has $2^n$ elements.
+Write $2^{R_n(a)}$ for the period of row $a$, reducing the label
+modulo $2^n$ when necessary. We say that $a$ \emph{hits} $h$ if
+$R_{h+1}(a)=R_h(a)+1$. For $h>0$ put $h^-=h-\lb(h)$, where
+$\lb(h)$ is the largest power of two dividing $h$.
+
+\medskip
+\noindent\textbf{Dyadic twin conjecture} \cite{R}.
+If $h^->0$, $0<a<2^{h^-}$ and $a$ hits $h$, then $a$ hits $h^-$.
+\medskip
+
+For $h$ odd this asks for the preceding level \cite[\S5.7]{J}.
+For $h=44$ it asks for level $40$, then $32$ if the label is
+small enough. We call $2,4,16,256,\ldots$ the square scales.
+Throughout the paper put
+\[
+ p=2^{2^j}\ge4,\quad P=p^2,\quad B=p^3,\quad N=p^4,\qquad
+ D=2^p,\quad M=2^P.
+\]
+
+\begin{theorem}[Gap]\label{gap}
+If $D\le a<M-2$, then $a$ has no hit in $[B,N)$. Equivalently,
+\[
+                         R_B(a)=R_N(a).
+\]
+The upper endpoint of the label range is sharp. In row $M-2$
+the hits below $N$ are $0,P,2P,\ldots,(P-1)P$.
+\end{theorem}
+
+\begin{theorem}[First failure]\label{first}
+If $h$ is the least failing target and $p\le h<N$, then
+\emph{every} witness has $1\le a\le D-2$.
+\end{theorem}
+
+Thus the conjecture is equivalent to a sequence of tests on
+the rows $1,\ldots,D-2$. Test that their hits in $[p,N)$ are
+closed under $h\mapsto h^-$ whenever $h^->0$. The only target
+below $4$ to check is $3$, immediate in $A_4$.
+There are at most $P$ hits per row by the square estimate at scale
+$P$. The gap and crossing arguments needed here are given below.
+
+\section{Finite calculus}
+
+We use the usual finite facts \cite[\S\S2--3]{B},
+\cite[\S\S3--4]{DJ}. Reduction is a homomorphism, row zero is the
+identity and $a*0=0$. A period increases strictly from $a+1$ to
+$0$ in the order with zero last. Its length is a power of two,
+unchanged or doubled on lifting one level. We allow $A_0$.
+Let $v$ be the valuation at $2$, capped at $m$ in $A_m$.
+For $L_a(x)=a*x$ put
+\[
+ J_a(i)=v(a*2^i)=\max\{h\le m:R_h(a)\le i\}.
+\]
+With no cap we take a supremum in $\N\cup\{\infty\}$.
+All actions at a finite level are truncations of these. In arithmetic
+the assertion $J_a(i)=h<\infty$ can always be read in $A_{h+1}$.
+The following formulas include saturation.
+\begin{align}
+ v(L_a(x)-L_a(y))&=J_a(v(x-y)), \label{iso}\\
+ v(a*b)&=J_a(v(b)),\qquad J_{a*b}J_a=J_aJ_b,\label{ld}\\
+ a\circ b&=a*(b+1)-1,\qquad L_{a\circ b}=L_a L_b,\qquad
+ J_{a\circ b}=J_aJ_b.\label{comp}
+\end{align}
+Indeed the outputs agree modulo $2^h$ just when the inputs agree
+modulo $2^{R_h(a)}$. This proves \eqref{iso}, and left distributivity
+gives \eqref{ld}. The maps in \eqref{comp} agree at the generator $1$.
+In particular $J_a$ increases strictly until saturation, fixes levels
+below $v(a)$ and moves the rest upwards before the cap. The last
+two facts follow by projecting at level $i+1$, where precisely the
+identity row has full period. Any unsaturated value $h$ is a zero
+bit of $a$, by projecting the output to $A_{h+1}$ where it is $2^h$.
+The values $J_a(0),J_a(1)$ are the first two zero bits, defaulting
+to the cap \cite[Corollary~10.3]{H}.
+
+Call a power of two dyadic, including $1$, and write $\lb(t)$ for
+the largest dyadic divisor of $t>0$. We recall two finite results
+of Hu \cite[Lemmas 10.1--10.2]{H}. With $p$ dyadic and $p\mid s$,
+\begin{align}
+ v(a)<s&\ \Longrightarrow\ J_a(s)\ge s+p,\qquad
+ J_{2^s-1}(i)=s+i\quad(0\le i\le p), \label{trans}\\
+ 2^s\mid V,\quad R_m(V+2^s-1)\le p
+ &\ \Longrightarrow\
+ \begin{cases}
+ R_m(V)=s+R_m(V+2^s-1),\\
+ V*z=V+z\quad(1\le z\le 2^s).
+ \end{cases}\label{insert}
+\end{align}
+In \eqref{trans} take $s>0$ and cap the right sides at $m$.
+In \eqref{insert} take $0\le s\le m$.
+
+We need the full insertion formula and a consequence. For
+$C=V+2^s-1$ as in \eqref{insert}, $R_m(C)\le p$, one has
+\begin{align}
+ V*(2^s w+j)&=C*(w+1)-2^s+j\quad(1\le j\le 2^s),\label{blockins}\\
+ R_m(V+l)&=R_{s+R_m(C)}(l)\quad(0\le l<2^s).\label{cut}
+\end{align}
+The first identity, read modulo $2^m$, is \cite[(10.1)]{H}, extended by periodicity.
+For the second use $V+l=V\circ l$.
+In particular $J_V(s+i)=J_C(i)$ up to the cap.
+If $m=s+j$, $0\le j\le p$, we have
+$R_m(C)=R_j(V/2^s)$ by Dougherty's block theorem
+\cite[Theorem~4.1 and Corollary~4.2]{D}, applied to the
+complement of the label with its bottom $s$ bits erased.
+Also, without the rank assumption, $J_V(s+p)\ge J_C(p)$
+by \cite[(10.4)]{H} when $s+p\le m$. The letter $p$ in these
+facts can be any power of two dividing $s$.
+
+For a square scale $q$ and $q\mid s$ we use the square estimate
+\cite[Theorem~7.2(b)]{D}, \cite[(11.2)]{H},
+\begin{equation}\label{sq}
+ a\bmod 2^{s+q}=2^s x+2^s-1,\quad 0<x<2^q-1
+ \quad\Longrightarrow\quad J_a(q)\ge s+q^2 .
+\end{equation}
+A block containing both bits is called mixed.
+
+\paragraph{Finite justification of the inputs.}
+Here are the reductions to the binary block identities in
+\cite[\S3]{G}. That section proves the rule for the first two zero bits,
+translation by $2^s-1$, the carry inequality for $J_V(s+p)$
+and \eqref{sq}. The triples used below are constructed in the
+proof of its Lemma~6. We detail the other direction of
+\eqref{trans} and give a proof of Hu's insertion formula
+using the carry identity.
+
+Write $B=2^s$. If $B\nmid a$, work at level $s+p$, lifting or
+projecting as needed. The reversed word $-1-a$ has a nonfull
+bottom segment of $s$ bits. With these bits cleared its exponent
+is at most $p$ by the zero-bit bound on the corresponding row.
+Restore the segment in the descending blocks of \cite[Lemma~5]{G}.
+At each cut the incoming exponent is at most the block length.
+A nonfull block bounds the new exponent by its length, and a
+full block adds its length. Starting at the first nonfull block
+this gives final exponent at most $s$, proving \eqref{trans}.
+
+Let $r=R_m(C)\le p$. We have $r\le m-s$ by counting zero bits.
+Filling the $s$ low places of $-1-C$ with ones adds $s$ to the
+exponent, so $R_m(V)=s+r$. The carry identity of \cite[\S3]{G}
+gives $V*B=V+B$, since $J_C(p)=m$. If $m<s+p$, first lift to
+$s+p$, where the rank bound still holds by counting zero bits.
+The first $B$ entries are therefore consecutive by strict increase,
+using the last representative for zero. This proves \eqref{insert}.
+
+To obtain the full blocks, induct on $m$ with $s$ fixed. The case
+$s=0$ is immediate. For $m=s$ or $r=0$ only the first block is
+needed. Otherwise take $0<i<2^r$ and $K=V\circ(Bi)$, a multiple
+of $B$ by projection. In the table of level $s+r$ the row $Bi$
+starts with $Bi+j$ for $1\le j\le B$. Indeed each intervening
+row $Bi+j$, $0<j<B$, has rank at most $s$ by \eqref{trans}, so
+recursion adds one. Thus $K*j=V*(Bi+j)$ throughout this block.
+
+At level $m-1$ the induction hypothesis at column $Bi+1$ gives
+$K+B-1=C\circ i$ there, with equality of residues. The projected
+hypothesis is available since rank cannot increase under projection.
+At level $m$ the right hand side has rank $R_r(i)<r$ since the
+row $i$ is nonzero in $A_r$. Hence $R_m(K+B-1)\le r$ by the
+one-step bound. Applying \eqref{insert} to $K$ shows the entire
+block is consecutive. Its endpoint is
+\[
+ K*B=V*(B(i+1))=C*(i+1).
+\]
+For the last equality, strip the full blocks of $-1-V$ as in
+the carry proof of \cite[\S3]{G}, now at the reversed column
+$-B(i+1)$. Division by $B$ gives $-(i+1)$ modulo $2^{m-s}$,
+hence modulo $2^r$. This proves \eqref{blockins} and completes
+the induction. The equality at multiples of $B$ also gives
+$J_V(s+i)=J_C(i)$. Finally $V+l=V\circ l$ for $0\le l<B$
+by the first block, giving \eqref{cut}.
+The following crossing argument is from \cite[Lemma~8]{R}.
+
+For a positive integer $h$ put $h^-=h-\lb(h)$. A nonempty binary
+prefix of $h$ is one of the positive values obtained by starting at
+$h$ and repeatedly deleting the lowest set bit, keeping the other
+bits in place. There are $\wt(h)$ such prefixes. Include $0$ when
+speaking of all prefixes.
+
+\begin{lemma}[Crossing]\label{cross}
+Suppose $t>0$, $b=\lb(t)$, and $r=R_t(a)>0$. Then
+\[
+                  J_a(r+\lb(r))\ge t+b .
+\]
+Consequently if $J_a(j)\in[t,t+b)$, then $r$ is a nonempty
+binary prefix of $j$.
+\end{lemma}
+\begin{proof}
+Put $u=\lb(r)$. A row $w$ of valuation $r-u$ sends the levels
+$r-u,r$ to $r,r+u$. Indeed $2^u-1$ gives the triple
+$0,u,2u$ by \eqref{trans}. Apply $L_{2^{r-u}-1}$ to that row
+and use \eqref{ld} and $2u\mid r-u$ to translate the triple
+by $r-u$ (the identity if $r=u$). Now
+\[
+ v(a*w)=J_a(r-u)<t,\qquad
+ J_a(r+u)=J_{a*w}(J_a(r))\ge J_{a*w}(t)\ge t+b .
+\]
+The last step is \eqref{trans}. Thus $r\le j<r+\lb(r)$, exactly
+the prefix assertion. One can perform the proof in any sufficiently
+large table and then project.
+\end{proof}
+
+\section{The exceptional digit}
+
+A triple $\alpha,\beta,d$ means a row $w$ with $v(w)=\alpha$,
+$J_w(\alpha)=\beta$ and $J_w(\beta)=d$. For $d$ dyadic the
+intervals $[d-2b,d-b]$ for $b=d/2,d/4,\ldots,1$ give such
+triples by the preceding proof. They cover $[0,d-1]$. For
+$d=p$ we can cover $[1,p-1]$ with $\alpha\ge1$ using also
+Hu's triples \cite[(11.1)]{H}, which cover $[1,p/2]$.
+Triples may be formed in a larger table and projected.
+
+\begin{lemma}\label{amp}
+Let $P\mid k$, $A=J_a$, and $d$ be dyadic. If
+$k<A(0)<k+P\le A(d-1)$, then $A(d)\ge k+N$.
+For $d=p$ the same conclusion holds with $A(1)$
+in place of $A(0)$.
+\end{lemma}
+\begin{proof}
+Choose a triple with $k<A(\alpha)<k+P\le A(\beta)$.
+For $K=a*w$, we have $k<v(K)<k+P$, so its $P$-bit
+block at $k$ is mixed. Replace its bottom $k$ bits by ones.
+By \eqref{sq} at scale $P$ the resulting row has rank at most
+$P$ at $k+N$. Restoring the bits by \eqref{cut} gives rank
+at most $k+P$. Hence $A(d)=J_K(A(\beta))\ge k+N$.
+\end{proof}
+
+\begin{theorem}\label{digitbound}
+Let $P\mid k$, $p\mid s$ and $k\le s<k+P$. Suppose $a$
+has $s$ low ones followed by a mixed $p$-bit digit $x$.
+Then $J_a(p)\ge k+N$ in either of the following cases.
+\begin{enumerate}
+\item $s>k$.
+\item $s=k$, there is a one in $[k+p,k+P)$, and the
+$P$-bit digit at $k$ is not $M-2$.
+\end{enumerate}
+In the omitted case of digit $M-2$ the bound $k+B$ holds.
+\end{theorem}
+\begin{proof}
+Work at $k+N$ and write $A=J_a$. The first two zero bits give
+$A(0)<k+P$. If $A(1)\ge k+P$ and $A(0)>k$, apply
+Lemma~\ref{amp}. If $A(1)\ge k+P$ and $A(0)=k$, the digit is
+$M-2$. In that case all gaps before saturation are at least $P$.
+Indeed every gap is at least the first, by transporting
+$0,1\mapsto i,i+1$ through $A$ using the translation row $2^i-1$.
+This gives $A(p)\ge k+B$.
+
+We may therefore assume $k<A(1)<k+P$, and by Lemma~\ref{amp}
+also $A(p-1)<k+P$. Descend on $x$. If $x<D-2$, choose a triple
+$\alpha,\beta,p$ with
+\[
+                 s<A(\alpha)<s+p\le A(\beta).
+\]
+Indeed $A(p-1)\ge s+p$ by counting zeros. If $A(1)<s+p$
+use the covering with $\alpha\ge1$. Otherwise take the triple
+$0,1,p$ from row $2^p-3$, since $A(0)=s$ would force $x=D-2$.
+Let $K=a*w$. Its valuation $A(\alpha)$ lies strictly inside
+the digit. Modulo $2^{s+p}$ this nonzero output exceeds $a$.
+Hence $a'=K+2^s-1$ has a strictly larger mixed digit, the
+upper bound $D-2$ following from the even digit of $K$.
+When $s=k$ the additional one persists by comparison also
+modulo $2^{k+P}$. The crucial point is that in this case $a'$
+cannot have digit $M-2$. Indeed \eqref{blockins} at cut $k$ with
+bound $P$ gives $J_K(k+i)=J_{a'}(i)$ through level $k+P$,
+whereas
+\[
+       J_K(A(\alpha))=A(\beta)\le A(p-1)<k+P,
+       \qquad A(\alpha)\ge k+1 .
+\]
+Thus $J_{a'}(1)<k+P$. By \cite[(10.4)]{H} and descent,
+$A(p)=J_K(A(\beta))\ge J_K(s+p)\ge J_{a'}(p)\ge k+N$.
+
+It remains to treat $x=D-2$. Now $A(0)=s$ and all gaps are
+at least $p$, so $A(i)\ge s+pi$. We will use the implication
+\begin{equation}\label{grow}
+ s<k+2pi\le A(i),\quad i\text{ dyadic},\quad i\le p/4
+ \quad\Longrightarrow\quad A(2i)\ge k+4pi .
+\end{equation}
+Transport $0,i,2i$ through $A$ and apply \eqref{trans} at $k+2pi$.
+For $s>k$ start with the largest dyadic $i\le(s-k)/p$.
+Then $i\le p/2$ and $s<k+2pi\le A(i)$. Iteration gives
+$A(p/2)\ge k+P$, contradicting our assumption.
+
+For $s=k$ choose dyadic $d\in[p,P/2]$ with a one in
+$[k+d,k+2d)$ and put $i=d/p$. We have $A(i)\ge k+d$.
+If the block is all ones, $A(i)\ge k+2d$ and \eqref{grow}
+again gives the contradiction. Otherwise replace the low $k+d$
+bits by ones, obtaining $c$. Then
+$k<J_c(0)<k+2d\le J_c(d-1)$ by the zero count.
+If $d=P/2$, Lemma~\ref{amp} gives $J_c(d)\ge k+N$.
+If $d<P/2$, the same triple argument with \eqref{trans} at $k+2d$
+gives $J_c(d)\ge k+4d$. In either case compress at $k+d$
+by \eqref{cut} at the indicated cap. The rank of $a$ there
+is bounded by the rank at $k+2d$ of $a\bmod 2^{k+d}$,
+which is at most $2i$ by the first gap estimate.
+For $d=P/2$ this proves the claim. Otherwise
+$A(2i)\ge k+4d$ and iteration finishes.
+\end{proof}
+
+\section{Repetition and the gap}
+
+Write $F_b$ for the map repeating each bit $b$ times, low bits
+first. Put $F=F_p$ and $G=L_{D-2}$ in $A_N$. We use the
+ordinary square formula
+\begin{equation}\label{ordinary}
+ L_{2^q-2}(x)=F_q(x\bmod 2^q)\quad\text{in }A_{q^2}
+\end{equation}
+at $q=p,P$ \cite[Lemma~11.1]{H}. To see it directly,
+for $q\mid s$, $2^{s+q}\mid H$ and $s+q\le q^2$,
+\begin{equation}\label{fill}
+ (H+2^s-1)*u=H+2^s u,\qquad 1\le u<2^q .
+\end{equation}
+At each step the preceding output $K=H+2^s j$, $1\le j\le 2^q-2$,
+satisfies $R_{q^2}(K+2^s-1)\le q$ by \eqref{sq}. Thus
+$K*(H+2^s)=K*2^s=K+2^s$ by insertion.
+Apply this at each carry of $F_q(z)$, with $s=qv(z+1)$, to
+get \eqref{ordinary}. The period follows from \eqref{sq}
+and the distinct outputs.
+
+\begin{lemma}\label{exact}
+At cap $N$, for $0\le x<M$,
+\[
+             G(x)=F(x)+(2^N-2^B)\mathbf 1_{\{x\ge D-1\}} .
+\]
+In particular $J_{D-2}(i)=pi$ for $0\le i<P$ and
+$J_{D-2}(P)=N$.
+\end{lemma}
+\begin{proof}
+For $s<P$ a multiple of $p$, \eqref{fill} with $q=p$ remains
+valid at cap $N$ when $0\le H<M$ and either $s>0$ or $H>0$,
+except for $s=0,H=M-D,u=D-1$. This follows by the same induction
+using Theorem~\ref{digitbound} at $k=0$. The case $s=H=0$ is
+the identity. Thus $G(z)=F(z)$ through $z=D-2$. At the exceptional
+step use \eqref{ordinary} with $q=P$ to obtain
+\[
+ G(D-1)=(M-2)*(M-D+1)=F_P(M-D+1)=2^N-2^B+M-1 .
+\]
+
+At cap $B$ these first $D-1$ entries permit ordinary repetition
+on all $P$ input bits. Here is the carry argument. Let $0<x<M-1$,
+write $x$ in base $D$, let $j$ count its trailing digits $D-1$,
+and let $u<D-1$ be the next digit. Put $s=Pj$. Then
+$F(x)=H+2^s F(u)+2^s-1$ with $2^{s+P}\mid H$.
+By \eqref{fill} at scale $P$ this is $(H+2^s-1)\circ F(u)$.
+As $F(u)*(D-1)=F(u+1)$ at this cap, applying the row of
+$F(x)$ to $D-1$ gives $F(x+1)$. The argument includes $u=0$.
+Consequently $G$ projects to $F$ on $[0,M)$ at cap $B$.
+Its rank at $N$ is at most $P$ by \eqref{sq} at scale $P$,
+and is therefore exactly $P$. The entry at $D-1$ is already
+the highest lift of its projection. Strict increase forces that
+lift at every subsequent nonzero entry of the period.
+\end{proof}
+
+\begin{lemma}[Interpolation]\label{interp}
+Suppose $L_w$ acts by repeating bits $b$ times on a table
+$A_e$, so $L_w(x)=F_b(x\bmod 2^e)$ at cap $be$, with $b$
+dyadic. Then at this cap
+\begin{equation}\label{int}
+ J_{F_b(k)}(bi+j)=\min(be,bJ_k(i)+j)\quad(0\le j<b).
+\end{equation}
+Here $J_k$ is taken in $A_e$. At cap $N$ the same formula for
+$b=p,e=P$ holds for $1\le k<D-1$ with each saturated answer
+$B$ replaced by $N$.
+\end{lemma}
+\begin{proof}
+Write $A=J_{F_b(k)}$. Transport by $w$ gives $A(bi)=bJ_k(i)$.
+Put $T=A(0)$ and $U=A(bi)$, assuming $U<be$.
+The first block of $b$ zeros starting at $T$ gives
+$A(j)=T+j$ for $j<b$ by \eqref{trans} and projection to $T+b$.
+For $i>0$ let $C=F_b(k)*(2^{bi}-1)$, again a repeated word
+since $L_w$ is a homomorphism. Then $v(C)=T$ and $J_C(T)=U$
+by transport. As $C=(C-1)*1$, $J_{C-1}(1)=U$ by \eqref{ld}.
+The first two zero bits of $C-1$ are therefore $T,U$ and
+$C=2^U-2^T\bmod 2^{U+b}$ by repetition. At level $U+b$,
+\eqref{blockins} at cut $T$ applies since $C+2^T-1=2^U-1$
+has rank $b$ there. It gives $J_C(T+j)=U+j$.
+Transporting the translation by $bi$ now gives \eqref{int}.
+
+For the last assertion first work at $B$ by Lemma~\ref{exact}.
+All unsaturated values persist. If $J_k(i)=P$ and $i<P$,
+then $J_{F(k)}(pi)=J_{D-2}(P)=N$ by transport at cap $N$,
+since $G(k)=F(k)$ and $J_{D-2}(i)=pi$. Such an $i$ exists
+by \eqref{sq}, since $R_P(k)\le p$. Thus there are no hits
+between the two caps.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gap}]
+For $a=F(k)$ the claim follows by interpolation. Otherwise
+take the \emph{highest} mixed digit $y$ at $s=pS$, and write
+\[
+ a=H+2^s y+l,\qquad 2^{s+p}\mid H,\qquad 0\le l<2^s,
+ \qquad a'=H+2^s y+2^s-1 .
+\]
+Now $H+2^s-1=F(k)$ for $1\le k<D-1$. Indeed $s=H=0$
+is ruled out by $a\ge D$. The extended form of \eqref{fill}
+in Lemma~\ref{exact} gives
+\begin{equation}\label{fact}
+                        a'=F(k)\circ y.
+\end{equation}
+The exceptional step would require $a=M-2$.
+By \eqref{comp}, $a'$ has no hit in $[B,N)$. If $s>0$,
+Theorem~\ref{digitbound} gives $R_N(a')\le p$, so \eqref{cut}
+at both caps gives equality for $a$ as well. For $s=0$ we have
+$a=a'$. The last statement follows from \eqref{ordinary}.
+\end{proof}
+
+\section{Localizing a first failure}
+
+\begin{proof}[Proof of Theorem~\ref{first}]
+Write $t=h^->0$ and take any offending label $a<2^t$.
+By minimality, every hit $z<h$ of any row $b$ forces every
+positive binary prefix $z'$ of $z$ for which $b<2^{z'}$.
+This also holds for row zero.
+
+First choose $q=p$ if $h<P$ and $q=P$ otherwise. Thus
+$q\le h<q^2$ and $t\ge q$. Write $t=qH+r$, $0\le r<q$,
+and $s=qH$. We claim that $a<2^s$. Otherwise $r>0$ and
+$a=2^s b+l$ with $0<b<2^r$ and $0\le l<2^s$.
+Here $h=s+z$ with $z<q$ and $z^-=r$. The cut formula gives
+\[
+ R_{s+i}(a)=R_{s+R_i(b)}(l)\quad(0\le i\le q).
+\]
+Thus $b$ hits $z$, and hence $r$. Put $\alpha=R_r(b)$,
+$\beta=R_z(b)$. Then $\alpha<\beta$, and $\alpha$ is a
+prefix of $\beta$ by Lemma~\ref{cross} if positive. Therefore
+$s+\alpha$ is a prefix of $s+\beta$. The same formula says
+that $l$ hits $s+\beta$ but misses $s+\alpha$. Since
+$\beta<z$ by $b>0$, this contradicts minimality.
+
+We give the remaining argument in a form also used for a second
+pass. Let $h=qw+i$, $0\le i<q$, with $w\ge H$. When $a=F_q(k)$,
+$k<2^H$, interpolation gives $J_k(u)=w$ for some $u$.
+If $i>0$, replace $i$ by $i^-$ to get $t$. If $i=0$,
+$w^-=H$ is forced in row $k$ by minimality, again giving $t$.
+
+Otherwise take the highest mixed digit $y$ at $qS$, with $S<H$.
+Let $l$ be the bottom $qS$ bits and let $a'$ replace them by
+ones. We have $a'=F_q(k)\circ y$, where $k<2^H$ has $S$
+low ones followed by a zero. This is \eqref{fill}.
+The criterion for the hit of $h$ is
+\begin{equation}\label{route}
+ J_k(u)=w,\qquad J_y(j)=qu+i,\qquad qS+j\text{ is a hit of }l
+\end{equation}
+for some $u,j$. Indeed the first two equalities give precisely
+$J_{a'}(j)=h$. Applying \eqref{cut} at $h,h+1$ gives the last
+test, since $R_{q^2}(a')\le q$ by \eqref{sq}.
+When $S=0$ this last test is automatic.
+
+If $k\ne0$, then $0<u<w$, since $J_k(0)=S<H$ and
+$v(k)<H$. Consequently $q\le qu+i<h$.
+For $i>0$ the prefix $qu+i^-$ is forced in row $y$.
+For $i=0$ first get $J_k(u')=H$ as in the repeated case.
+Then $u'>0$ and $u'$ is a prefix of $u$ by Lemma~\ref{cross},
+so $qu'$ is forced in row $y$. In both cases the corresponding
+input $j'$ is a prefix of $j$ by the same lemma, allowing zero.
+If $S>0$, then $j<q$ and $qS+j<qH\le h$. Hence the hit
+$qS+j'$ is forced in row $l$. This proves \eqref{route} for
+$t$, a contradiction. Thus $k=0$, $S=0$ and $a=y<2^q-1$.
+
+If $q=p$ we are done. For $q=P$ we have now obtained
+$a<M-1$. The label $M-2$ is harmless since its hits are all
+multiples of $P$ below $N$, including every positive prefix.
+For $h\ge B$, Theorem~\ref{gap} leaves only $a<D$.
+For $P\le h<B$, repeat the argument starting with $a<2^{pH}$
+where now $H=\lfloor t/p\rfloor\ge p$, using digits of size $p$.
+The words $k$ have $k<D-1$ in the repeated case unless $a=M-1$,
+and in the mixed case since bit $S$ is zero. Lemma~\ref{interp}
+and \eqref{fact} replace the square formulas. When $S>0$
+Theorem~\ref{digitbound} gives $j<p$, the only rank bound needed
+in the last test of \eqref{route}. All targets to which minimality
+was applied are still smaller than $h$. Finally $a=D-1=F(1)$
+is covered by the repeated case also when $h\ge B$ by
+Lemma~\ref{interp}. This proves the assertion.
+\end{proof}
+
+\begin{corollary}[A second restriction]\label{atom}
+For a first failing $h$, take the \emph{least} witness $a$ and
+work in $A_{h+1}$. Then $a+1$ is in none of the rows $1,\ldots,a-1$.
+\end{corollary}
+\begin{proof}
+Write $t=h^-$. The all-ones label $2^t-1$ hits $t$, so $a+1<2^t$.
+If $a+1=u*z$ with $0<u<a$, take $z$ in one period, starting at
+one. Then $1<z<2^s$ for $s=R_t(u)$, since column $2^s$ already
+has output divisible by $2^t$. We have $a=u\circ(z-1)$.
+Thus $J_u$ hits $h$, and by the choice of $a$ it hits $t$ at $s$.
+The input $v$ of $h$ in $J_u$ is a hit of $J_{z-1}$. Here
+$s<v<h$ by strict growth above $v_2(u)$, and $s$ is a prefix
+of $v$ by crossing. Minimality forces $J_{z-1}$ to hit $s$,
+which gives $t$ in $J_a$.
+\end{proof}
+
+\section{Computing the short rows}
+
+We detail the calculation because direct construction of the tables
+is out of reach and one tempting repetition rule is false.
+Until the numerical results all the formulas hold for arbitrary
+square scales $p\ge4$. The verification that the preparation
+succeeds uses the two particular values $p=4,16$.
+
+\subsection{Ordinary digits}
+
+Here and below $F_b(k)$ denotes a repeated word, with $b=P$ at
+cap $N$ or $b=p$ at cap $P$. We give the ordinary digit algorithm and its proof here. If $a=F_b(k)$, on repeated
+arguments $F_b(c)$ use $F_b(k*c)$ in the smaller table.
+For other arguments split at the lowest mixed digit,
+\[
+ x=x_u+l,\quad x_u=X+2^t u,\quad b\mid t,\quad
+ 2^{t+b}\mid X,\quad 1\le u<2^b-1,\quad 0\le l<2^t .
+\]
+Put $s=J_a(t)$. At saturation drop everything at and above
+$t$. Otherwise write $d=2^b-1$. Then
+\begin{equation}\label{digit}
+             a*x=a*x_d-(d-u)2^s+(a*l\bmod 2^s).
+\end{equation}
+Indeed $J_a(t+j)=s+j$ for $0\le j<b$. At cap $s+b$ the rank
+is $t+b$, and the nonzero multiples of $2^t$ in a period
+map in order onto all nonzero multiples of $2^s$. Thus
+$z_u=a*x_u\equiv 2^s u\bmod 2^{s+b}$. For $1\le u<d$,
+\eqref{sq} and insertion give $x_{u+1}=x_u*2^t$ and
+$z_{u+1}=z_u*(a*2^t)=z_u+2^s$. Likewise $x_u+l=x_u*l$ for
+$l>0$, and $a*l$ modulo $2^{s+b}$ is positive below $2^s$.
+This proves \eqref{digit}. The new arguments have fewer mixed digits.
+
+For a general label split at its lowest mixed digit,
+\[
+ a=H+2^s y+l,\quad 2^{s+b}\mid H,\quad 0\le l<2^s .
+\]
+First compute $z=l*x$ by the repeated rule. If $z=0$ return
+zero. Otherwise put $z=2^s w+j$, $1\le j\le2^s$. Then
+\begin{equation}\label{op}
+       a*x=(H+2^s-1)*\big(y*(w+1)\big)-2^s+j .
+\end{equation}
+Indeed $a=(H+2^s y)\circ l$ by insertion, and \eqref{blockins}
+and \eqref{fill} give the formula. We may reduce $w$ modulo
+$2^b$ since $R(H+2^s y+2^s-1)\le b$ at this cap.
+If $w=0$ simply return $H+2^s y+z$.
+
+At cap $P$ start with $A_p$ calculated by ordinary descending
+row recursion. Prepare the rows $1\le y<D-1$ of $A_P$, in
+decreasing order, by the same recursion, with \eqref{op}
+for each step. Each requested lookup in a smaller digit row is
+checked to have been prepared. This gives the routine
+\texttt{square\_product}. At cap $N$, \eqref{op} with $b=P$
+asks for rows below $M-1$. The next two subsections explain
+how we avoid preparing $M-2$ rows.
+
+\subsection{A second split at the same cap}
+
+For $D-1\le a<M-2$ split again by \eqref{op} with $b=p$,
+still at cap $N$. If there is a mixed digit, the label with
+lower bits replaced by ones satisfies Theorem~\ref{digitbound}
+at $k=0$, and \eqref{fact} holds even if higher digits are
+mixed, by the proof of Lemma~\ref{exact}. Thus the formula
+including reduction of $w$ is valid. The label $M-2$ is handled
+directly by \eqref{ordinary}. The remaining ingredients are
+the short rows and the products $a*x$ for $a=F(k)$,
+$1\le k<D-1$.
+
+For these repeated rows reduce $x$ modulo $2^{pR_P(k)}$ by
+Lemma~\ref{interp}. In particular $x<M$. At $x=F(c)$ return
+$G(k*c)$ using the product of $A_P$. Indeed $G(c)\equiv F(c)
+\bmod M$ and $G$ is a homomorphism. Otherwise use the notation of
+\eqref{digit} with $b=p$. The following details justify the branch
+in \texttt{rep} that corrects the last step of that formula.
+
+\begin{lemma}\label{exception}
+Formula \eqref{digit} holds at cap $N$ for these rows unless
+\begin{equation}\label{test}
+             P\mid s,\qquad z_{D-1}/2^s\equiv M-1\bmod M .
+\end{equation}
+Even in this case it holds at cap $B$.
+\end{lemma}
+\begin{proof}
+The input step at $t>0$ uses Theorem~\ref{digitbound} since
+$t<P$. At $t=0$ it is simply the successor operation. On the
+output side the argument for \eqref{digit} works with that
+theorem at $k'=P\lfloor s/P\rfloor$ unless $P\mid s$ and the
+$P$-bit digit of $z_u$ at $s$ is either $u$ or $M-2$.
+Here $s<B$ by interpolation.
+
+In the first case project to $s+P\le B$. There $a*2^t$ is
+positive and at most $2^s u$, since the reduced column of $x_u$
+is a nonzero multiple of $2^t$. Also $a*2^t\equiv2^s\bmod 2^{s+p}$.
+It must therefore equal $2^s$ at this projection. For
+$0<l<2^t$, $a*l$ reduces below $2^s$. Now use insertion with
+bound $P$ instead of $p$, justified by \eqref{sq} at scale $P$.
+
+In the second case $u=D-2$. At cap $B$ the weaker estimate
+in Theorem~\ref{digitbound} still suffices for the usual step.
+Thus the next entry has digit $M-1$ at $s$, which is visible
+already at $B$. This proves the assertion.
+\end{proof}
+
+Here is the rule when \eqref{test} holds. Call an output high
+if it is the largest lift of its projection to $B$. Once an
+entry is high, all later entries before the end of the period
+are high, by strict increase and equality of the ranks at $B,N$.
+On such a suffix use \eqref{digit} directly, since both the answer
+and the endpoint are high. The endpoint is in the same period
+because the reduced argument has at most $pR_P(k)$ bits.
+
+\begin{enumerate}
+\item If $s=0$, then $t=0$. Put $r=R_p(k)>0$.
+At level $P$ the rank of $a$ is $pr$. The output $M-1$ must
+be last before zero, so $X+D$ is a multiple of $2^{pr}$.
+If it exceeds $2^{pr}$ we are already high. Indeed the earlier
+column $F(2^r-1)=2^{pr}-1$ has output $G(k*(2^r-1))$ whose
+inner value is $D-1$ modulo $D$, by projection to $P$.
+Otherwise put $e=2^r-2$.
+\item If $s>0$, put $i=t/p$. When $X>0$ the earlier column
+$F(2^i)$ has output $G(k*2^i)$ with $v(k*2^i)=s/p\ge p$
+in $A_P$ and $k*2^i\ne0$, so again we are high.
+Otherwise put $e=2^i-1$.
+\end{enumerate}
+
+In the cases left, $x_1-1=F(e)$. Put $c=k*e$ in $A_P$.
+If $c\ge D-1$ the preceding entry is high. Otherwise, with
+$e>0$, $c>k$ by strict increase, and we compute
+\[
+ z_1=F(c)*(F(k)+1)
+\]
+by recursion on a larger repeated label. If $e=0$ use $z_1=a+1$.
+Return
+\begin{equation}\label{forward}
+                  z_1+(u-1)2^s+(a*l\bmod 2^s).
+\end{equation}
+All the forward steps here precede the possible exceptional
+step $D-2\mapsto D-1$. For the low remainder the only issue
+is $u=D-2$ and $s>0$. In this case $X=0$ and
+$a*(2^t-1)=F(c)<M\le2^s$, so insertion with bound $P$
+gives exactly the stated remainder. This completes the repeated
+row procedure.
+
+
+\subsection{Rows with a long period}
+
+The following alternative to storing a whole period uses just
+$D-1$ entries. The change of scale from $p$ to $P$ in the
+hypothesis is essential.
+
+\begin{lemma}\label{long}
+Let $0<y<D-1$, $Y=L_y$ at cap $N$. Suppose for some even
+$0\le c<M$ we have
+\begin{equation}\label{signature}
+ Y(u)=f(u)<M\quad(1\le u<D-1),\qquad Y(D-1)=F_P(c+1).
+\end{equation}
+Then $Y$ factors through $A_P$ and
+\begin{equation}\label{lift}
+ Y(F(h))=F_P(c*h),\qquad J_y(pi)=P J_c(i)
+ \quad(0\le h<D,\ 0\le i<p),
+\end{equation}
+using $A_P$ on the right. For $x=x_u+l<M$ as in
+\eqref{digit} with $b=p$, let $s=J_y(t)$. If $s=N$ return
+$Y(l)$. Otherwise
+\begin{equation}\label{longop}
+ Y(x)=Y(X+2^t-1)+1+2^s(f(u)-1)+(Y(l)\bmod 2^s).
+\end{equation}
+Both new arguments have fewer mixed digits.
+\end{lemma}
+\begin{proof}
+We have $R_N(y)\le P$ by \eqref{sq}. The homomorphisms
+$Y G$ and $L_{F_P(c)} L_{M-2}$ agree at $1$, since
+$F_P(c)*F_P(1)=F_P(c+1)$. They therefore agree everywhere.
+Now use $G(h)\equiv F(h)\bmod M$ and evaluate also at powers
+of two to get \eqref{lift}.
+
+
+The columns through $D-1$ lie in the first period.
+For $c>0$ a shorter period would repeat an earlier value below
+$M$ at column $D-1$, contradicting \eqref{signature}.
+For $c=0$ we have $J_y(p)=P<N$ by \eqref{lift}.
+All these entries remain nonzero on reduction to level $P$,
+the last reducing to $M-1$. Thus they also lie in one
+increasing period there.
+
+Write $t=pi$ and $W=Y(X+2^t-1)$. At cap $s+P$ the input
+period divides $2^{t+p}$, by \eqref{lift} and strict growth,
+or by $R_N(y)\le P$ for $i=p-1$. Hence
+\[
+ W\equiv Y(2^t-1)=F_P(c*(2^i-1))\equiv 2^s-1\pmod{2^{s+P}} .
+\]
+For the last congruence the number of trailing ones of
+$c*(2^i-1)$ is $J_c(i)=s/P$ by \eqref{ld}, including $i=0$
+by evenness of $c$. Thus $W=H+2^s-1$ with $2^{s+P}\mid H$.
+Also $Y(l)\bmod 2^{s+P}<2^s$ by strict increase through
+column $2^t-1$ at this projection, since the rank exceeds $t$.
+
+We claim $Y(x_u)=H+2^s f(u)$ for $1\le u\le D-2$.
+For $u=1$ apply \eqref{fill} to $W*(y+1)$. In particular
+$Y(2^t)\equiv2^s(y+1)\bmod 2^{s+P}$. For the induction
+step, $x_{u+1}=x_u*2^t$ in $A_P$. The output $V=H+2^s f(u)$
+has $R_N(V+2^s-1)\le P$ by \eqref{sq}, and
+$V+2^s-1=(H+2^s-1)\circ f(u)$ by \eqref{fill}.
+Consequently \eqref{blockins} gives
+\[
+ V*Y(2^t)=(H+2^s-1)*\big(f(u)*(y+1)\big)
+         =H+2^s f(u+1)
+\]
+when $u+1\le D-2$. Here $f(u)$ is a mixed $P$-bit digit,
+since $0<f(u)<M-1$ by \eqref{signature} and strict increase
+in $A_P$. Finally for $l>0$ use $x_u+l=x_u*l$ in $A_P$
+and insertion at $s$ on the output. This proves \eqref{longop}.
+\end{proof}
+
+\subsection{The verification}
+
+\begin{theorem}[Computer-assisted]\label{check}
+The dyadic twin conjecture holds at every target $h<65536$.
+In particular the odd case holds through $65535$.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{first} at $p=4,16$ and direct recursion for
+$h=3$. The companion program \texttt{Laver\_twin\_checks.py}
+implements the following finite steps, with assertions enabled.
+\begin{enumerate}
+\item Prepare the ordinary square table as described above.
+For each $y=D-2,\ldots,1$ in turn compute $Y(1)=y+1$ and then
+$Y(j+1)=Y(j)*(y+1)$, stopping at zero or column $D$.
+Every lookup in a short row must already be available. Thus
+termination with all assertions passing certifies the order of
+evaluation, without an assumption that a descending pass
+always works.
+\item At zero use the stored period. Otherwise check
+\eqref{signature} by comparing the first $D-2$ entries with
+the square table and decoding the next one into constant
+$P$-bit digits. Use Lemma~\ref{long} for this row, checking
+also the value at $D$. The exceptional pairs $(y,c)$ are
+\[
+\begin{array}{c|r|l}
+p&y& c\\\hline
+4&14&65520\\
+16&14&M-16\\
+16&65520&65520\\
+16&65534&M-D
+\end{array}
+\]
+\item Read $v(Y(2^i))$ through the first zero output. For
+each unsaturated $h\ge p$ check that $h\mathbin{\&}(h-1)$
+is zero or occurs in the same row. Here $\&$ denotes bitwise
+intersection. Check also the explicit lists below.
+\end{enumerate}
+There are $152$ stored entries at $p=4$ and $2{,}720{,}444$
+at $p=16$, in addition to the square preparation.
+The counts below restrict the output to $[p,m)$. The last
+column discards row labels before counting distinct pairs.
+\[
+\begin{array}{rr|rrr}
+ p&m&\text{labels}&\text{hits}&(i,J_y(i))\\\hline
+ 4&256&10&30&22\\
+16&256&296&424&82\\
+16&512&303&492&137\\
+16&1024&303&588&223\\
+16&2048&303&661&296\\
+16&4096&303&789&424\\
+16&65536&303&984&619
+\end{array}
+\]
+In the last interval $[4096,65536)$ only three tested labels
+occur. Their complete lists of hits below $65536$, in increasing
+order, are as follows. Put $f(4a+b)=16a+b$ for $0\le a,b<4$.
+\begin{align*}
+ J_{13}(i)&=4^i &&(0\le i<8),\\
+ J_{65533}(i)&=16^i &&(0\le i<4),\\
+ J_{65520}(16i+j)&=256 f(i)+f(j) &&(0\le i,j<16).
+\end{align*}
+These contribute $2,1,192$ entries respectively in that
+interval. In particular the last row simply inserts two zero
+bits between successive pairs of input bits.
+\end{proof}
+
+A useful check on the cutoff is row $14$. Its $64$ hits at
+this cap are $256i+4j$ for $0\le i<4$, $0\le j<16$.
+Ordinary fourfold repetition would have predicted $64$
+at index $16$, where the actual answer is $256$.
+The formula for row $65534$ is $J_{65534}(i)=16i$ for
+$0\le i<256$, as also follows from Lemma~\ref{exact}.
+
+The optional \texttt{--audit} run compares the two routes to
+$A_{256}$, using $4^4$ and $16^2$. It compares every column of
+a period for labels $1,\ldots,14$ and their fourfold repetitions.
+It also checks $16{,}000$ additional products with a fixed random
+seed. Sampling plays no part in the proof of Theorem~\ref{check}.
+
+
+\section{The last doubling and the number of runs}
+
+Let $I_p=[D-1,M-2)$ be an interval of integer labels. Including
+$D-1$ makes the next equality exact. Write $\mathcal H_m(a)$
+for the set of hits of $a$ below $m$.
+
+\begin{theorem}[The last doubling]\label{last}
+The following sets agree after restriction to $[P,N)$:
+\[
+ \bigcup_{a\in I_p}\mathcal H_N(a),\qquad
+ \bigcup_{1\le k<D-1}\ \bigcup_{w\in\mathcal H_P(k)}
+                         [pw,pw+p)\cap\N .
+\]
+If dyadic twins hold below $P$, the least $C$ with
+$R_C(a)=R_N(a)$ simultaneously for every $a\in I_p$ is
+\[
+                   C=p^3-p^2+p .
+\]
+At $p=256$ this conclusion is unconditional, and the unique
+row of $I_p$ hitting $C-1$ is $M-D$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{interp} the repeated rows give exactly the set
+on the right. For a mixed row use \eqref{fact} as in the gap
+proof. A hit above the cut survives as a hit of the adjusted
+label $a'$ by \eqref{cut}, hence occurs in the repeated row.
+
+Suppose now that twins hold below $P$. For $k$ in the displayed
+range and $p\le w=J_k(u)<P$ we have
+\begin{equation}\label{weight}
+                         \wt(w)\le\wt(u),
+\end{equation}
+where $\wt$ is binary weight. Indeed all nonempty binary prefixes
+$z$ of $w$ are hits, since each is at least $p$. Their inputs
+$R_z(k)$ are distinct positive prefixes of $u$ by
+Lemma~\ref{cross}. Since $u<p$ by \eqref{sq}, its weight is
+at most $\log_2 p$. Every $w$ strictly between $P-p$ and $P$
+has larger weight. Thus the last possible hit is $C-1$.
+It occurs in $F(D-2)=M-D$, by \eqref{ordinary} and interpolation.
+
+Equality requires $w=P-p$ and hence $u=p-1$.
+A mixed label would then require $J_y(j)=p(p-1)+p-1=P-1$
+in \eqref{route}, impossible by \eqref{weight} and $j<p$.
+For $p=256$, Theorem~\ref{check} supplies twins below $P$.
+Apply Theorem~\ref{gap} at the smaller scale $16$. No
+$2^{16}\le k<2^{256}-2$ can hit $65280$, and the three lists
+in Theorem~\ref{check} rule out every $k<2^{16}-1$.
+The remaining $k=2^{16}-1$ is the repeated row $F_{16}(1)$
+and has no hit there by Lemma~\ref{interp}. This leaves only
+$k=2^{256}-2$.
+\end{proof}
+
+For example, in the tables up to $A_{2^{32}}$ every subalgebra
+generated by a single integer
+\[
+               2^{256}\le x\le 2^{65536}-2
+\]
+has stabilized in size by level $16{,}711{,}936$. The unique
+last generator is $2^{65536}-2^{256}+1$. Indeed the subalgebra
+generated by $x$ is the image of $L_{x-1}$, since $1$ generates
+the table. Reduction between any two levels in this final
+interval is an isomorphism on each of these subalgebras.
+
+
+\begin{corollary}[Two generators suffice]\label{two}
+For $2^{20}\le n<2^{32}$ consider the event that at least one
+of the generators in $[2^{256},2^{65536}-2]$ generates a larger
+subalgebra in $A_{n+1}$ than in $A_n$. This happens at exactly
+$107{,}520$ levels. At every such level it happens for at least
+one of
+\[
+          x_1=2^{65536}-2^{256}+1,\qquad
+          x_2=2^{4096}-2^{1024}+1 .
+\]
+Both are necessary. More precisely, each has a level at which
+it is the only generator in the interval to grow.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{last} with $p=256$. The possible coarse
+levels $w=\lfloor n/256\rfloor$ are the hits in $[4096,65536)$
+of rows $1\le k\le2^{256}-2$. As in the proof there, only the
+three lists of Theorem~\ref{check} and the row $k=2^{256}-2$
+contribute. The latter gives
+\[
+ W_1=\{256i:16\le i<256\}.
+\]
+This includes the contributions of $13$ and $65533$.
+The remaining list is
+\[
+ W_2=\{256f(i)+f(j):4\le i<16,\ 0\le j<16\}
+\]
+from $k=65520$. The repeated labels for these two rows are
+precisely $x_1-1,x_2-1$. Each $w$ contributes all $256$ levels
+in its block. The intersection has $12$ members, obtained with
+$j=0$. The count is $256(240+192-12)$.
+
+The last doubling forces $x_1$. For $x_2$ take
+$n=256\cdot13107+255$. The only coarse row hitting $13107$
+is $65520$, at input $255$. A mixed label would require
+$J_y(j)=256\cdot255+255=65535$ in \eqref{route}, again
+impossible by \eqref{weight}. Thus $x_2$ is forced as well.
+\end{proof}
+
+
+\begin{corollary}[Single-row congruence]\label{noret}
+There is no solution of
+\[
+  a*2^i\equiv 2^{d+i}\pmod{2^{d+i+1}},
+  \qquad 0<a<2^d-1,\quad 0\le i<d,\quad d\text{ dyadic},
+\]
+with $d<65536$. If the dyadic twin conjecture holds, there
+is no solution at any width.
+\end{corollary}
+\begin{proof}
+The congruence says $J_a(i)=d+i$. As in \eqref{weight},
+twins through $d+i$ would give $\wt(i)\ge1+\wt(i)$.
+For dyadic $d<65536$ the required targets are all below $65536$.
+\end{proof}
+
+\begin{remark}
+The unrestricted congruence question remains open. The next
+argument uses only the proved interpolation and crossing statements.
+\end{remark}
+
+\subsection{A finite principle of reflection strength}
+
+At each level $0\le n\le p^4$ reduce the same integer $2^p$ to
+$A_n$ and form its generated subalgebra. Mark $n<p^4$ when
+the size strictly increases on passing to $n+1$. Let $U(p)$
+count the maximal runs of consecutive marks. This only uses
+finite tables and a single generator for each experiment.
+
+\begin{theorem}\label{runs}
+Every run has length $p$ or $2p$. Over $\PA$, unboundedness of
+$U(p)$ on the square scales is equivalent to unbounded first-row
+periods. Assuming Hu's comparison theorem, these are also
+equivalent to uniform arithmetical $\Sigma^0_1$ reflection for
+$\THuge$, where $\THuge$ is $\ZFC$ with a separate axiom asserting
+an $n$-huge cardinal for each standard $n\ge1$.
+
+More precisely let $q(k)=\min\{m:R_m(1)\ge k\}$, with empty
+minimum infinite. For $k\ge1$,
+\[
+ U(p)\ge k\ \Longrightarrow\ p^2\ge q(k),\qquad
+ p^2\ge q(2k-1)\ \Longrightarrow\ U(p)\ge k .
+\]
+\end{theorem}
+\begin{proof}
+The marks are the hits of $D-1=F(1)$, so by Lemma~\ref{interp}
+they are exactly the intervals $[pw,pw+p)$ for hits $w$ of
+row $1$ below $P$. There is no pair of hits $w,w+1$ in row $1$
+with $w$ even. Indeed $J_1(0)=1$ excludes $w=0$.
+If $J_1(r)=w$ and $J_1(r+1)=w+1$, then $r>0$.
+Transport the translation $0,1\mapsto r,r+1$ through $J_1$.
+Since $J_1(0)=1$ and $J_1(1)=2$, the resulting row sends
+$1,2$ to $w,w+1$, contradicting Lemma~\ref{cross} at $w$.
+Thus consecutive runs downstairs have length one or two.
+It follows that
+\[
+ R_N(2^p-1)=pR_P(1),\qquad U(p)\le R_P(1)\le 2U(p).
+\]
+This gives both bounds. Unboundedness of $R_P(1)$ along these
+cofinal levels is unboundedness of the first-row periods.
+All the reductions are finite inductions formalizable in $\PA$.
+Only the reflection conclusion uses Hu's Theorem~A \cite{H}.
+\end{proof}
+
+Assuming Hu's domination theorem and unbounded first-row periods,
+the least scale with at least $k$ runs eventually
+exceeds every $\THuge$-provably total function of $k$.
+Indeed apply the domination result for $q$ \cite[Theorem~B
+and Corollary~18.3]{H} to the square of that function.
+The run theorem uses no twin conjecture and no numerical test.
+The universal twin conjecture itself is $\Pi^0_1$.
+The calculation leaves its truth, and the existence of a return
+at width $65536$ or larger, undecided.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{B}
+P.~Biane, \href{https://www.mat.univie.ac.at/~slc/wpapers/s80biane.pdf}
+{\emph{Laver tables and combinatorics}}, S\'em. Lothar. Combin.
+\textbf{80} (2019), Art.~B80c.
+\bibitem{D}
+R.~Dougherty, \href{https://arxiv.org/abs/math/9503204}
+{\emph{Critical points in an algebra of elementary embeddings, II}},
+arXiv:math/9503204, 1995.
+\bibitem{DJ}
+R.~Dougherty and T.~Jech, \href{https://arxiv.org/abs/math/9209202}
+{\emph{Finite left-distributive algebras and embedding algebras}},
+Adv. Math. \textbf{130} (1997), 201--241.
+\bibitem{G}
+\emph{Random endomorphisms of Laver tables and the geometry of their images},
+companion manuscript, \S3, \texttt{laver-geometry.pdf}.
+\bibitem{H}
+B.~Hu, \href{https://hexagonmath.org/pdf/2612.03816v1}
+{\emph{Classical Laver tables and the Wholeness Axiom}},
+Hexagon 2612.03816v1, 18 December 2026.
+\bibitem{J}
+T.~Jech, \href{https://personal.science.psu.edu/txj1/preprints/large.pdf}{\emph{Large ordinals}},
+\S5.7.
+\bibitem{R}
+\emph{Distinct entries, eight-element subalgebras and returns in Laver tables},
+companion manuscript, unpublished working note cited in the supplied source (unavailable).
+\end{thebibliography}
+\end{document}

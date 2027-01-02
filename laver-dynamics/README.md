@@ -1,0 +1,23 @@
+# Laver tables, random rows and positive braids
+
+Research draft 0.10.0 · 22 December 2026
+
+A random endomorphism of the inverse limit almost surely has finite image, yet its expected image size is infinite. The finite question has a striking jump. Four strict image drops under one endomorphism of a finite faithful monogenic shelf are possible on 32 elements. For five, even a tower of 32 twos is too small.
+
+| Paper | Files | Start here |
+| --- | --- | --- |
+| Random endomorphisms of Laver tables and the geometry of their images | [PDF](manuscript/laver-geometry.pdf) · [TeX](manuscript/laver-geometry.tex) | [Limiting law](manuscript/laver-geometry.pdf#page=1), [finite shelf question](manuscript/laver-geometry.pdf#page=2), [block recurrence](manuscript/laver-geometry.pdf#page=7), [positive mass](manuscript/laver-geometry.pdf#page=12) |
+| Full twists and survival times in Laver tables | [PDF](manuscript/braid-dynamics.pdf) · [TeX](manuscript/braid-dynamics.tex) | [Bounds and examples](manuscript/braid-dynamics.pdf#page=2), [two-strand reduction](manuscript/braid-dynamics.pdf#page=4), [arbitrary words](manuscript/braid-dynamics.pdf#page=5) |
+| Indecomposable generators in Laver tables | [PDF](manuscript/laver-atoms.pdf) · [TeX](manuscript/laver-atoms.tex) | [Greedy factorization](manuscript/laver-atoms.pdf#page=1), [intervals and LT](manuscript/laver-atoms.pdf#page=3), [eight growing images](manuscript/laver-atoms.pdf#page=12) |
+| Dyadic twins and gaps in the rows of Laver tables | [PDF](manuscript/laver-twins.pdf) · [TeX](manuscript/laver-twins.tex) | [First failure](manuscript/laver-twins.pdf#page=1), [finite test](manuscript/laver-twins.pdf#page=8), [runs of doublings](manuscript/laver-twins.pdf#page=12) |
+| Column fifteen and the diagonal in finite Laver tables | [PDF](manuscript/laver-fifteen.pdf) · [TeX](manuscript/laver-fifteen.tex) | [One-point criterion](manuscript/laver-fifteen.pdf#page=3), [short proof](manuscript/laver-fifteen.pdf#page=5), [next bit](manuscript/laver-fifteen.pdf#page=13) |
+
+The first two papers use the same sequence. Start at 1 and repeatedly take the first level whose first-row period reaches two to the current power. The resulting levels begin 1, 2, 3, 5. The first paper relates them to strict image drops in finite shelves. The second relates them to how long colors survive braid crossings.
+
+[Section 9 of the geometry paper](manuscript/laver-geometry.pdf#page=14) connects the new papers. A run of 33 atoms forces a first-row period of at least 32 at a strictly earlier level. For the fixed translation by $2^{256}-3$, a proposed next-bit identity implies that the fourth strict drop first occurs at level $2^{2048}+1$. The [Lean proof](formal/StrictSteps.lean) derives the diagonal, the next bit and the cutoff from [six open inputs](verification/DIAGONAL.md#remaining-inputs-in-0100) about small rows and the bottom digit. It constructs all the strict transitions at width 256 from these inputs. The [new appendix](manuscript/laver-fifteen.pdf#page=18) explains how Lean proves the unshifted rank and jump bounds independently. It proves the [repetition formula](formal/WideScale.lean) on all 65,536 input bits and computes the exceptional columns unconditionally. The [audit](verification/DIAGONAL.md) distinguishes this argument from the existing work of hzyhhzy.
+
+**Review status.** These are proposed paper proofs with reproducible finite checks. The distribution and finite bounds use no assumption of unbounded first-row periods. The applications to arithmetic reflection and provably total programs explicitly invoke results of Hu's preprint. See the [scope](PROJECT.md), [research guide](RESEARCH.md), [proof inventory](verification/CLAIMS.md), [source applications](verification/SOURCES.md) and [findings](verification/FINDINGS.md). Independent review and Protocol_A release checks remain open.
+
+The [quantitative law in Lean](formal/LimitingLaw.lean) gives exact support, $0.52851<\omega_2<0.529366$, an executable approximation with a uniform error guarantee and the Hausdorff dimension bound $11/12$. [LimitShelf](formal/LimitShelf.lean) proves automatic continuity and the parametrization of all abstract endomorphisms. [Congruence](formal/Congruence.lean) classifies all congruences. [Moments](formal/Moments.lean) proves almost-sure finiteness and infinite expectation. The [supplement](formal/README.md) also proves the finite shelf minimum and uniqueness, the strand-independent twist bounds and both corresponding equivalences with LT. The internal PA arguments remain on paper.
+
+From the repository root run `python3 laver-dynamics/verification/check.py`. See [reproduction instructions](verification/RELEASE.md) for the environment and limitations.

@@ -1,0 +1,54 @@
+Checked classification directly at levels 2 to 16.
+Level 256 short row entries: 2650588
+Long row 65534 coarse label 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000
+Long row 65520 coarse label 0xfff0
+Reached row 57344
+Reached row 49152
+Reached row 40960
+Reached row 32768
+Reached row 24576
+Reached row 16384
+Reached row 8192
+Long row 14 coarse label 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0
+Stored entries 2720444
+Digit transition 14 14 4 65520
+Digit transition 15 240 8 65280
+Digit transition 240 240 8 65280
+Digit transition 255 240 8 61440
+Digit transition 3840 3840 12 61440
+Digit transition 8192 12288 14 61440
+Digit transition 12288 12288 14 49152
+Digit transition 16384 16384 15 32768
+Digit transition 32768 16384 15 49152
+Digit transition 49152 12288 14 61440
+Digit transition 61440 3840 12 65280
+Digit transition 65280 240 8 65520
+Digit transition 65520 14 4 65534
+Level 16 atoms in 1..65534 28
+Level 17 atoms in 1..65534 31
+Level 20 atoms in 1..65534 33
+Level 24 atoms in 1..65534 34
+Level 32 atoms in 1..65534 34
+Level 48 atoms in 1..65534 35
+Level 64 atoms in 1..65534 35
+Level 128 atoms in 1..65534 36
+Level 256 atoms in 1..65534 36
+Level 257 atoms in 1..65534 45
+Level 65536 atoms in 1..65534 45
+Short rows with room to grow [(1, 4, 8), (2, 4, 16), (3, 4, 8), (4, 4, 5), (5, 2, 4), (6, 2, 4), (7, 3, 4), (9, 3, 4), (10, 3, 4), (11, 3, 4), (12, 16, 256), (13, 8, 16), (14, 64, 256), (65295, 12, 16), (65504, 7, 8), (65519, 3, 4), (65533, 4, 8), (65534, 256, 65536)]
+Last digit bounds [4, 4, 4, 4, 2, 2, 2, 4, 2, 2, 2, 4, 4, 65536]
+Checked the eight lists, 65691 levels, four exclusive witnesses.
+Atoms for digit width 4 at level 256 36 with 13 distinct block scans
+Atoms for digit width 16 at level 65536 641 with 327 distinct block scans
+Atoms for digit width 16 at level 65537 642 with 327 distinct block scans
+All finite certificates passed.
+Exceptions in the short-row scan: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12]
+Checked the carry bounds, the dense-digit transitions and small products.
+Union from the three formulas: 4294902237
+One-point criterion at base, exponent: 2 2 passing/geometric: 2 2
+One-point criterion at base, exponent: 2 4 passing/geometric: 8 128
+One-point criterion at base, exponent: 4 2 passing/geometric: 8 2048
+Endpoint counterexamples confirmed.
+Two-square triples, short exceptions, and exact transition table checked.
+Transport identity verified through cap 8.
+Endpoint transitions and indexed actions checked.
